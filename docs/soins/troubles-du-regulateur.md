@@ -10,7 +10,7 @@ La température commande tout. Au-delà de 60 °C (K-T01), la compensation du ba
 
 ## Comment ça marche
 
-Le malade ne s'en aperçoit pas le premier : il juge le temps avec la pièce qui est faussée. Ce sont les autres qui remarquent qu'il répond trop tôt, qu'il salue deux fois ou qu'il redemande la date. Le mécanicien pose le marteau d'écoute sur la tempe, puis met le patient une heure sous une [horloge publique](../bestiaire/fixes/horloges-publiques.md) et compte l'écart. Une visite d'écoute coûte 1 th (local) ; repolir un pivot et reboucher son palier, 20,5 th (local). Le barème des pertes tient un régulateur pour irremplaçable ([vétérans](../guerre/veterans-et-mutiles.md)) : on répare les pièces, jamais l'ensemble.
+Le malade ne s'en aperçoit pas le premier : il juge le temps avec la pièce qui est faussée. Ce sont les autres qui remarquent qu'il répond trop tôt, qu'il salue deux fois ou qu'il redemande la date. Le mécanicien pose le marteau d'écoute sur la tempe, puis met le patient une heure sous une [horloge publique](../bestiaire/fixes/horloges-publiques.md) et compte l'écart. Une visite d'écoute coûte 1,5 th (local, tampon et un quart d'heure) ; repolir un pivot et reboucher son palier, 20,5 th (local). Le barème des pertes tient un régulateur pour irremplaçable ([vétérans](../guerre/veterans-et-mutiles.md)) : on répare les pièces, jamais l'ensemble.
 
 ## Éléments
 

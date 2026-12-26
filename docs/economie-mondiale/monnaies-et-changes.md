@@ -35,7 +35,7 @@ Depuis la [Semaine des Jetons Froids](crises-et-faillites.md), chaque jeton frap
 Comptoir de laiton aux Arcades, à gradins, où l'on échange 1 th contre 9 crans, alors que la parité est 12,8. La différence, 3,8 crans par therme, reste au changeur. La guilde des câbles prend une part (local). La table a neuf trous pour ranger les jetons du client, et un dixième, invisible sous le rebord, pour ceux de la maison.
 
 ### ECM-MON-04 La changeuse Cyprienne Lamé
-Affranchie de série III, montée sur un siège à vis, un balancier de vérification dans le bras droit, une loupe à ressort à la place de l'œil. Elle reconnaît un jeton à la note qu'il rend en tombant sur sa plaque de fonte : 16 g de laiton tintent, 16 g dont le cœur est au plomb rendent un coup mat.
+Affranchie de série III, montée sur un siège à vis, un balancier de vérification dans le bras droit, une loupe à ressort à la place de l'œil. Elle reconnaît un jeton à la note qu'il rend en tombant sur sa plaque de fonte : 16 g de laiton tintent, 16 g fourrés de plomb rendent un coup mat.
 
 ### ECM-MON-05 Le therme fourré
 Deux disques de laiton mince sertis sur une galette de plomb. Les faussaires des Galeries en frappent des séries (voir [faussaires](../crime-et-justice/faussaires-et-voleurs-de-cames.md)). La peine est la refonte, parce que la Fonderie considère le faux comme un vol de vapeur.

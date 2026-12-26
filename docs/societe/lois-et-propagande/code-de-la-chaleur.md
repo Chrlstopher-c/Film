@@ -1,6 +1,6 @@
 # SOC-LOI-CODE : Le code de la chaleur
 
-Sous-système : [lois et propagande](README.md). Constantes : K-A04 à K-A08, K-E08, K-E09, K-P02, K-P07, K-P08, K-V01. Règles : R-S01, R-S02, R-S03, R-S05, R-D06, R-M08.
+Sous-système : [lois et propagande](README.md). Constantes : K-A04, K-A06, K-A07, K-E09, K-P02, K-P07, K-P08. Règles : R-S01, R-S02, R-S03, R-S05, R-D06, R-M08.
 
 ## Fonction
 
@@ -10,9 +10,11 @@ Le titre officiel est « Conditions de Fourniture » ([gouverner Hautfourneau](.
 
 Une infraction se mesure en jours. Un endetté perd 1,6 th par jour (K-A07) : 0,2 th valent 3 heures de dérive sur 24, 5 th en valent 3 jours, 40 th en valent 25, 260 th en valent 162. La suspension est plus courte à calculer : le corps arrêté a 3 h 20 (K-E09).
 
-Le panneau tient sur une seule tôle. À 4 mm de haut, un signe avance de 2,8 mm ; 412 articles de 140 signes font 57 680 signes, soit 147 lignes de 1 100 mm, réparties en trois colonnes. Avec un pas de 6 mm, le texte occupe 880 mm de hauteur cumulée : tout est lisible, personne n'a quatre minutes (K-P02) pour le lire.
+Le texte tient sur une seule tôle. À 4 mm de haut, un signe avance de 2,8 mm ; 412 articles de 140 signes font 57 680 signes, soit trois colonnes de 147 lignes de 370 mm, au pas de 6 : 880 mm de haut. Lire les quelque 10 000 mots à 150 par minute prend 67 minutes, presque dix-sept arrêts au poste (K-P02).
 
 ## Articles
+
+Les montants absents des constantes sont locaux et tiennent sur la réglette.
 
 ### SOC-LOI-CODE-01 Le service
 
@@ -65,6 +67,7 @@ L'article 203 ne vise pas un coupable : la scie passe avant la question. L'artic
 > **Art. 251.** Le matériel fixe annonce sa mesure sans la commenter.
 > **Art. 254.** Le crieur lit en entier toute carte déposée par la Compagnie.
 > **Art. 258.** Une plaque dont le texte ne sort pas d'une presse de la Compagnie est à reprendre. Son porteur est suspendu en salle de veille.
+> **Art. 262.** Une plaque rayée est facturée au corps inscrit dont l'alcôve est la plus proche.
 
 La règle vise la plaque, jamais le mot : un rythme frappé sur un tuyau ou un air d'[orgue](../../bestiaire/fixes/orgues-et-crieurs.md) n'a pas de support à saisir. La tentative de 93 contre les frappes a échoué, les Vanniers ayant besoin des leurs.
 
@@ -85,12 +88,12 @@ L'article 412 rend le refus égal au froid : qui conteste le texte cesse de se r
 | Champ | Valeur |
 |---|---|
 | Fonction | Porter les 412 articles et changer un prix sans réémailler |
-| Matière | Tôle d'acier émaillée blanc, lettres noires ; réglettes de tôle emboutie ; glissières de laiton |
+| Matière | Tôle d'acier émaillée blanc, lettres noires ; réglettes de fer-blanc embouti ; glissières de laiton |
 | Cotes (mm) | Panneau 1 200 × 1 000 × 1 ; réglette 400 × 18 × 0,5, 28 g |
 | Liaison | Quatre vis à tête carrée sur la façade du poste (K-P07) |
-| Mouvement | La réglette coulisse par la droite, arrêtée par une goupille plombée |
+| Mouvement | La réglette coulisse par la droite, arrêtée par une vis plombée |
 | Usure visible | Émail éclaté aux vis, coin noirci par les doigts devant l'article 17 |
-| Son | Grincement de glissière, puis le clic de la goupille |
+| Son | Grincement de glissière, puis le couinement de la vis |
 | Défaillance | Glissière gelée : deux postes voisins affichent deux prix, et le plus cher est facturé |
 
 Un tarif changé pèse 2,2 t de réglettes pour la ville.
@@ -99,11 +102,11 @@ Un tarif changé pèse 2,2 t de réglettes pour la ville.
 
 1. Visser le panneau, vérifier l'aplomb au fil à plomb.
 2. Glisser les réglettes du jour, de l'article 1 vers le 412.
-3. Goupiller, plomber, frapper le numéro du poste dans l'angle.
+3. Visser les réglettes, plomber, frapper le numéro du poste dans l'angle.
 
 ## Pannes et réparation de fortune
 
-Éclat d'émail : le postier passe de l'huile sur le fer nu, sans retoucher la lettre. Réglette perdue : l'article reste facturé au dernier prix lu au Compte, et le client ne peut plus le montrer.
+Éclat d'émail : le postier passe de l'huile sur l'acier nu, sans retoucher la lettre. Réglette perdue : l'article reste facturé au dernier prix lu au Compte, et le client ne peut plus le montrer.
 
 ## Pour la 3D
 
@@ -111,4 +114,4 @@ Générateurs : vis, glissières, réglettes en série ; texte composé depuis l
 
 ## Un détail qui raconte
 
-Derrière le panneau du poste 4-0112, quand le vent le soulève, on voit dépasser une bande d'émail bleu de la Charte, avec la moitié d'un mot : « CHACUN ».
+Au poste 4-0112, le panneau est plus étroit de 15 mm que celui qu'il recouvre. Le long du bord droit dépasse une bande d'émail bleu de la Charte, avec la moitié d'un mot : « CHACUN ».

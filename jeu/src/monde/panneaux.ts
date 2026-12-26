@@ -14,7 +14,7 @@ export type Sens = 'gauche' | 'droite' | 'haut' | 'bas';
 
 export interface LignePanneau {
   texte: string;
-  /** hauteur de capitale (ou de picto, flèche, filet, rangée de trous), en mètres */
+  /** hauteur de capitale (ou de picto, flèche, filet, rangée de trous), en mètres ; grossie jusqu'à 1,6 fois s'il reste de la place */
   taille: number;
   police: NomPolice;
   couleur: string;
@@ -63,8 +63,15 @@ export interface Panneau {
   largeur: number;
   hauteur: number;
   pxParMetre: number;
-  /** vrai si la découpe exige alphaTest (formes, décalques) */
+  /** plus petite hauteur de capitale dessinée, en mètres (lisible jusqu'à environ 250 fois cette distance) */
+  capMin: number;
+  /** vrai si la découpe exige au moins alphaTest (formes, coins arrondis, décalques) */
   transparent: boolean;
+  /**
+   * lettres seules, sans support : à poser sur un mur en mélange alpha, légèrement devant lui.
+   * Activer premultiplyAlpha sur la texture et la matière, sinon liseré sombre au loin.
+   */
+  decalque: boolean;
   def: DefPanneau;
 }
 
@@ -141,10 +148,11 @@ function hasard(graine: number): Alea {
 }
 const borne = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
 
-function toile(l: number, h: number): [HTMLCanvasElement, Ctx] {
+/** `relue` : canvas dont on relit les pixels (hauteur), gardé en mémoire centrale */
+function toile(l: number, h: number, relue = false): [HTMLCanvasElement, Ctx] {
   const c = document.createElement('canvas');
   c.width = l; c.height = h;
-  const x = c.getContext('2d');
+  const x = c.getContext('2d', relue ? { willReadFrequently: true } : undefined);
   if (!x) throw new Error('Canvas 2D indisponible');
   return [c, x];
 }
@@ -274,9 +282,9 @@ const TRAITS: Record<string, string> = {
   e: '0.2,4 2.8,4 2.8,3 2,2.2 1,2.2 0.2,3 0.2,5.2 1,6 2.2,6 2.8,5.5',
 };
 const ACCENTS: Record<string, [string, string]> = {
-  É: ['E', '1.4,-0.7 3,-1.8'], È: ['E', '1.4,-1.8 3,-0.7'], Ê: ['E', '0.8,-0.7 2,-1.7 3.2,-0.7'],
-  À: ['A', '1,-1.9 2.6,-0.8'], Ç: ['C', '2.2,6 2,6.8 2.8,7.4 1.6,7.8'], Î: ['I', '-0.8,-0.7 0.4,-1.7 1.6,-0.7'],
-  Ô: ['O', '0.8,-0.7 2,-1.7 3.2,-0.7'], Û: ['U', '0.8,-0.7 2,-1.7 3.2,-0.7'],
+  É: ['E', '1.4,-1.4 3,-2.5'], È: ['E', '1.4,-2.5 3,-1.4'], Ê: ['E', '0.8,-1.4 2,-2.5 3.2,-1.4'],
+  À: ['A', '1,-2.5 2.6,-1.4'], Ç: ['C', '2.2,6 2,6.8 2.8,7.4 1.6,7.8'], Î: ['I', '-0.8,-1.4 0.4,-2.5 1.6,-1.4'],
+  Ô: ['O', '0.8,-1.4 2,-2.5 3.2,-1.4'], Û: ['U', '0.8,-1.4 2,-2.5 3.2,-1.4'],
 };
 const largeurGlyphe = (g: string): number => Math.max(0.8, ...g.split(/[ ;]/).map((p) => Number(p.split(',')[0])));
 
@@ -291,7 +299,7 @@ function traitsDe(texte: string, cap: number, al?: Alea): { lignes: [number, num
     const g = TRAITS[acc ? acc[0] : car] ?? TRAITS[car.toUpperCase()];
     if (!g) continue;
     const def = acc ? `${g};${acc[1]}` : g;
-    const saut = al ? (al() - 0.5) * u * 0.9 : 0, pente = al ? (al() - 0.6) * 0.22 : 0, echelle = al ? 0.9 + al() * 0.2 : 1;
+    const saut = al ? (al() - 0.5) * u * 0.9 : 0, pente = al ? (al() - 0.6) * 0.16 : 0, echelle = al ? 0.9 + al() * 0.2 : 1;
     for (const trait of def.split(';')) {
       lignes.push(trait.split(' ').map((p) => {
         const [a, b] = p.split(',').map(Number) as [number, number];
@@ -299,9 +307,9 @@ function traitsDe(texte: string, cap: number, al?: Alea): { lignes: [number, num
         return [x + a * u - py * pente, py + saut] as [number, number];
       }));
     }
-    x += (largeurGlyphe(g) + 1.6) * u;
+    x += (largeurGlyphe(g) + 2.1) * u;
   }
-  return { lignes, largeur: Math.max(0, x - 1.6 * u) };
+  return { lignes, largeur: Math.max(0, x - 2.1 * u) };
 }
 
 // ------------------------------------------------------------------------------------------------ pictogrammes et flèches
@@ -355,10 +363,12 @@ function picto(nom: NomPicto, cx: number, cy: number, s: number): Forme {
       anneau(0, 0, 0.12, 0.045);
       break;
     case 'crochet':
-      anneau(0.06, -0.38, 0.11, 0.05);
-      barre(0.06, -0.3, 0.06, 0.14, 0.1);
-      arc(-0.1, 0.14, 0.16, 0.1, 0, Math.PI * 1.05);
-      poly(-0.32, 0.16, -0.22, 0.14, -0.3, -0.04);
+      anneau(0.09, -0.36, 0.14, 0.06);
+      poly(0.02, -0.25, 0.16, -0.25, 0.19, -0.1, -0.01, -0.1);
+      barre(0.09, -0.14, 0.09, 0.15, 0.14);
+      arc(-0.12, 0.15, 0.21, 0.14, 0, Math.PI);
+      barre(-0.33, 0.16, -0.33, 0.03, 0.14);
+      poly(-0.4, 0.04, -0.26, 0.04, -0.27, -0.2);
       break;
     case 'volant':
       anneau(0, 0, 0.47, 0.36);
@@ -466,8 +476,10 @@ function preparer(k: Calques, def: DefPanneau, brique: boolean): Plan {
       if (def.largeur > 1.3) vis.push([l / 2, d], [l / 2, t - d]);
     }
   }
-  let mx = Math.max(petit * 0.075, vis.length ? rv * 3.4 : 0);
-  const my = Math.max(petit * 0.065, vis.length ? rv * 1.5 : 0);
+  const retrait = s === 'fer_blanc_embouti' || (emaille(s) && def.cadre === 'filet') ? 0.11
+    : s === 'laiton_grave' || s === 'fonte_relief' ? 0.1 : 0.065;
+  let mx = Math.max(petit * Math.max(0.075, retrait), vis.length ? rv * 3.4 : 0);
+  const my = Math.max(petit * retrait, vis.length ? rv * 1.5 : 0);
   if (forme === 'rond') mx = (l - petit) / 2 + petit * 0.15;
   const plan: Plan = { def, al, age, contour, vis, rayonVis: rv, marge: [mx, forme === 'rond' ? petit * 0.14 : my], decalque };
 
@@ -564,15 +576,16 @@ function brique(k: Calques, al: Alea): void {
 function encrer(k: Calques, plan: Plan, forme: Forme, couleur: string, cap: number): void {
   const mm = k.pxm / 1000;
   const b = borne(cap * 0.042, 0.35, Math.max(0.35, 2.4 * mm));
-  const maigre = cap < 30 ? 0.45 : 0;
   const s = plan.def.style;
   switch (s) {
-    case 'laiton_grave':
-      // lèvre claire sous la gravure, puis creux noirci
-      poser(k, { c: cap < 30 ? 'rgba(255,230,160,0.35)' : 'rgba(255,230,160,0.65)' }, forme, 0, 0, Math.max(1, b * 0.7));
-      poser(k, { h: ht(-0.3) }, forme, b * 0.7);
-      poser(k, { c: couleur, r: rm(0.62, 0.15), h: ht(-0.7) }, forme, maigre);
+    case 'laiton_grave': {
+      // lèvre claire sous la gravure, puis creux noirci ; trait engraissé, sinon les déliés se perdent au loin
+      const gras = borne(cap * 0.022, 0.55, 1.6 * mm);
+      poser(k, { c: cap < 30 ? 'rgba(255,230,160,0.4)' : 'rgba(255,230,160,0.65)' }, forme, gras, 0, Math.max(1, b * 0.8));
+      poser(k, { h: ht(-0.3) }, forme, gras + b * 0.7);
+      poser(k, { c: couleur, r: rm(0.62, 0.15), h: ht(-0.7) }, forme, gras);
       break;
+    }
     case 'livret_cuivre':
       poser(k, { c: 'rgba(255,205,160,0.6)' }, forme, 0, 0, Math.max(1, b * 0.6));
       poser(k, { c: couleur, r: rm(0.6, 0.3), h: ht(-0.6) }, forme);
@@ -662,10 +675,10 @@ function percer(k: Calques, trous: [number, number, number], cy: number, x0: num
 }
 
 // ------------------------------------------------------------------------------------------------ mise en page
-/** espaces fines et apostrophe française, à la composition seulement */
+/** espaces insécables et apostrophe française, à la composition seulement */
 const typo = (s: string): string => s
-  .replace(/ ([?!;])/g, '\u202f$1').replace(/ :/g, '\u00a0:').replace(/« /g, '«\u202f').replace(/ »/g, '\u202f»')
-  .replace(/'/g, '’').replace(/(\d) (\d{3})/g, '$1\u202f$2');
+  .replace(/ ([?!;:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+  .replace(/'/g, '’').replace(/(\d) (\d{3})/g, '$1\u00a0$2');
 
 const rapports = new Map<string, number>();
 /** hauteur de capitale rapportée au corps, mesurée sur la police chargée */
@@ -709,7 +722,7 @@ function replier(c: Ctx, li: LignePanneau, cap: number, larg: number): LignePann
   c.font = `${cap / rapportCap(c, famille)}px ${famille}`;
   const mesure = (t: string) => c.measureText(t).width;
   // un nombre reste avec son unité, la ponctuation double avec son mot
-  const lie = li.texte.replace(/ ([?!;:»·])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+  const lie = li.texte.replace(/ ([/=]) /g, '\u00a0$1\u00a0').replace(/ ([?!;:»·])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
     .replace(/(\d) (?=(?:th|TH|h|bar|kg|m|cm|V|W|s|min|°C|%|jours|heures|secondes)(?![\p{L}]))/gu, '$1\u00a0');
   if (mesure(lie) <= larg * 1.08) return [li];
   const mots = lie.split(' ');
@@ -720,7 +733,9 @@ function replier(c: Ctx, li: LignePanneau, cap: number, larg: number): LignePann
     const v = Math.max(mesure(a), mesure(b)) * (/[,.:;?!»·]$/.test(a) ? 0.72 : 1);
     if (v < score) { score = v; mieux = i; }
   }
-  return [{ ...li, texte: mots.slice(0, mieux).join(' ') }, { ...li, texte: mots.slice(mieux).join(' ') }];
+  // pas de point médian pendu en fin de ligne
+  const debut = mots.slice(0, mieux).join(' ').replace(/\u00a0·$/, '');
+  return [{ ...li, texte: debut }, { ...li, texte: mots.slice(mieux).join(' ') }];
 }
 function hauteurLigne(li: LignePanneau): number {
   if (li.filet || li.picto || li.fleche) return li.filet ? 1 : 1.06;
@@ -728,7 +743,35 @@ function hauteurLigne(li: LignePanneau): number {
   return estTrait(li.police) ? 1.45 : 1.4;
 }
 
-function composer(k: Calques, plan: Plan): void {
+/** largeur qu'occupe une ligne sans être resserrée, en pixels */
+function largeurDe(c: Ctx, li: LignePanneau, cap: number): number {
+  if (li.filet || li.trous) return 0;
+  if (li.picto) return cap;
+  if (li.fleche) return cap * (li.fleche === 'gauche' || li.fleche === 'droite' ? 3.4 : 1);
+  if (estTrait(li.police)) return traitsDe(typo(li.texte), cap).largeur;
+  const [famille] = POLICES[li.police];
+  const corps = cap / rapportCap(c, famille);
+  const app = li.approche ?? 0;
+  const g = texteEn(c, famille, corps, typo(li.texte), app).largeur;
+  return li.droite ? g + texteEn(c, famille, corps, typo(li.droite), app).largeur + cap * 0.9 : g;
+}
+
+/** tout grossir d'un même facteur (hiérarchie gardée) tant que chaque ligne tient sans être écrasée */
+function ajuster(c: Ctx, def: DefPanneau, source: LignePanneau[], pxm: number, larg: number, haut: number): { lignes: LignePanneau[]; facteur: number } {
+  const plier = (f: number) => source.flatMap((li) => replier(c, li, li.taille * pxm * f, larg));
+  // le livret est poinçonné au pas de la machine : pas de grossissement
+  if (def.style !== 'livret_cuivre') {
+    for (let f = 1.6; f > 1.04; f -= 0.1) {
+      const lignes = plier(f);
+      const total = lignes.reduce((a, li) => a + li.taille * pxm * f * hauteurLigne(li), 0);
+      if (total <= haut * 0.9 && lignes.every((li) => largeurDe(c, li, li.taille * pxm * f) <= larg * 0.98)) return { lignes, facteur: f };
+    }
+  }
+  return { lignes: plier(1), facteur: 1 };
+}
+
+/** rend la plus petite capitale de texte réellement dessinée, en pixels */
+function composer(k: Calques, plan: Plan): number {
   const { def } = plan;
   const { l, t, pxm, c } = k;
   let [x0, y0] = plan.marge;
@@ -748,8 +791,10 @@ function composer(k: Calques, plan: Plan): void {
   }
 
   const larg = x1 - x0, haut = y1 - y0;
-  lignes = lignes.flatMap((li) => replier(c, li, li.taille * pxm, larg));
-  const tailles = lignes.map((li) => li.taille * pxm);
+  const ajuste = ajuster(c, def, lignes, pxm, larg, haut);
+  lignes = ajuste.lignes;
+  const tailles = lignes.map((li) => li.taille * pxm * ajuste.facteur);
+  let capMin = Infinity;
   const total = lignes.reduce((a, li, i) => a + tailles[i]! * hauteurLigne(li), 0);
   const reduction = Math.min(1, haut / total);
   const libre = haut - total * reduction;
@@ -776,10 +821,11 @@ function composer(k: Calques, plan: Plan): void {
     } else if (li.trous) {
       percer(k, li.trous, milieu, x0, x1);
     } else if (estTrait(li.police)) {
-      const main_ = li.police === 'pointe' ? hasard(graineDe(def.id + li.texte)) : undefined;
-      let tr = traitsDe(typo(li.texte), cap, main_);
+      const tremble = li.police === 'pointe' ? hasard(graineDe(def.id + li.texte)) : undefined;
+      let tr = traitsDe(typo(li.texte), cap, tremble);
       let h = cap;
-      if (tr.largeur > larg) { h = cap * (larg / tr.largeur); tr = traitsDe(typo(li.texte), h, main_); }
+      if (tr.largeur > larg) { h = cap * (larg / tr.largeur); tr = traitsDe(typo(li.texte), h, tremble); }
+      capMin = Math.min(capMin, h);
       const ox = cx - tr.largeur / 2, base = milieu + h / 2;
       if (li.police === 'pointe') griffer(k, plan, tr.lignes, li.couleur, h, ox, base);
       else poinconner(k, tr.lignes, li.couleur, h, ox, base);
@@ -800,6 +846,7 @@ function composer(k: Calques, plan: Plan): void {
         serre = Math.min(1, larg / m.w);
       }
       const h = corps * rapportCap(c, famille);
+      capMin = Math.min(capMin, h);
       const base = milieu + h / 2;
       // chasse resserrée autour de x0 ou du centre
       const ancre = droite ? x0 : cx;
@@ -818,6 +865,7 @@ function composer(k: Calques, plan: Plan): void {
       for (const x of [k.c, k.r, k.h]) x.restore();
     }
   });
+  return capMin;
 }
 
 // ------------------------------------------------------------------------------------------------ cadres, usure, visserie
@@ -980,7 +1028,7 @@ function visserie(k: Calques, plan: Plan): void {
 }
 
 /** réclame peinte : fond appliqué à la brosse, lettres, puis délavage qui rend la brique */
-function peindreMur(k: Calques, plan: Plan): void {
+function peindreMur(k: Calques, plan: Plan): number {
   const { def, al, age } = plan;
   const { l, t, pxm } = k;
   const mm = pxm / 1000;
@@ -1009,7 +1057,7 @@ function peindreMur(k: Calques, plan: Plan): void {
     poser(couche, { c: rgba(def.lignes[0]!.couleur, 0.85) }, (x) => { x.lineWidth = 8 * mm; x.stroke(f); });
     plan.marge = [Math.max(plan.marge[0], m * 3), Math.max(plan.marge[1], m * 2.8)];
   }
-  composer(couche, plan);
+  const capMin = composer(couche, plan);
 
   // délavage : écailles, joints qui boivent la peinture, pluie
   for (const x of [c, r]) {
@@ -1033,7 +1081,7 @@ function peindreMur(k: Calques, plan: Plan): void {
   }
   if (!plan.decalque) {
     // les joints restent visibles sous la peinture
-    const [masque, mc] = toile(l, t);
+    const [masque, mc] = toile(l, t, true);
     mc.drawImage(k.h.canvas, 0, 0);
     const img = mc.getImageData(0, 0, l, t);
     for (let i = 0; i < img.data.length; i += 4) {
@@ -1047,21 +1095,23 @@ function peindreMur(k: Calques, plan: Plan): void {
   }
   k.c.save(); k.c.globalAlpha = 0.96 - age * 0.14; k.c.drawImage(cc, 0, 0); k.c.restore();
   k.r.drawImage(cr, 0, 0);
+  return capMin;
 }
 
-function dessiner(k: Calques, def: DefPanneau, brique_: boolean): boolean {
+function dessiner(k: Calques, def: DefPanneau, brique_: boolean): { transparent: boolean; decalque: boolean; capMin: number } {
   const plan = preparer(k, def, brique_);
+  let capMin: number;
   if (def.style === 'peint_mur') {
-    if (def.lignes.some((li) => li.police === 'pointe')) composer(k, plan);
-    else peindreMur(k, plan);
+    capMin = def.lignes.some((li) => li.police === 'pointe') ? composer(k, plan) : peindreMur(k, plan);
   } else {
     cadre(k, plan);
-    composer(k, plan);
+    capMin = composer(k, plan);
   }
   usure(k, plan);
   visserie(k, plan);
-  return plan.decalque || (def.forme ?? 'rect') !== 'rect' || def.style === 'livret_cuivre'
+  const transparent = plan.decalque || (def.forme ?? 'rect') !== 'rect' || def.style === 'livret_cuivre'
     || def.style === 'fer_blanc_embouti' || emaille(def.style);
+  return { transparent, decalque: plan.decalque, capMin: capMin / k.pxm };
 }
 
 // ------------------------------------------------------------------------------------------------ atlas
@@ -1085,30 +1135,40 @@ export async function composerPanneaux(donnees: DonneesPanneaux, options: Option
   const facteur = (options.modeLeger ? 0.5 : 1) * (options.densite ?? 1);
 
   // placement en étagères, les plus hauts d'abord
-  const boites = donnees.panneaux.map((def) => {
-    let pxm = densiteDe(def) * facteur;
-    pxm = Math.min(pxm, (taille - 2 * GOUTTIERE) / Math.max(def.largeur, def.hauteur));
-    return { def, pxm, l: Math.max(8, Math.round(def.largeur * pxm)), t: Math.max(8, Math.round(def.hauteur * pxm)), x: 0, y: 0, page: 0 };
-  }).sort((a, b) => b.t - a.t || b.l - a.l);
-  const etageres: { page: number; x: number; y: number; t: number }[] = [];
-  let pages = 1, bas = 0;
-  for (const b of boites) {
-    const L = b.l + 2 * GOUTTIERE, T = b.t + 2 * GOUTTIERE;
-    let e = etageres.find((s) => s.x + L <= taille && T <= s.t);
-    if (!e) {
-      if (bas + T > taille) { pages++; bas = 0; }
-      e = { page: pages - 1, x: 0, y: bas, t: T };
-      etageres.push(e);
-      bas += T;
+  const placer = (f: number) => {
+    const boites = donnees.panneaux.map((def) => {
+      let pxm = densiteDe(def) * f;
+      pxm = Math.min(pxm, (taille - 2 * GOUTTIERE) / Math.max(def.largeur, def.hauteur));
+      return { def, pxm, l: Math.max(8, Math.round(def.largeur * pxm)), t: Math.max(8, Math.round(def.hauteur * pxm)), x: 0, y: 0, page: 0 };
+    }).sort((a, b) => b.t - a.t || b.l - a.l);
+    const etageres: { page: number; x: number; y: number; t: number }[] = [];
+    let pages = 1, bas = 0;
+    for (const b of boites) {
+      const L = b.l + 2 * GOUTTIERE, T = b.t + 2 * GOUTTIERE;
+      let e = etageres.find((s) => s.x + L <= taille && T <= s.t);
+      if (!e) {
+        if (bas + T > taille) { pages++; bas = 0; }
+        e = { page: pages - 1, x: 0, y: bas, t: T };
+        etageres.push(e);
+        bas += T;
+      }
+      b.x = e.x + GOUTTIERE; b.y = e.y + GOUTTIERE; b.page = e.page;
+      e.x += L;
     }
-    b.x = e.x + GOUTTIERE; b.y = e.y + GOUTTIERE; b.page = e.page;
-    e.x += L;
+    return { boites, pages, reste: bas / taille };
+  };
+  // une page à peine entamée coûte autant qu'une pleine : resserrer un peu la densité pour l'éviter
+  let plan = placer(facteur);
+  for (let f = facteur * 0.96; f > facteur * 0.87 && plan.pages > 1 && plan.reste < 0.15; f *= 0.96) {
+    const essai = placer(f);
+    if (essai.pages < plan.pages) plan = essai;
   }
+  const { boites, pages } = plan;
 
   const atlas: AtlasPanneaux = { pages: [], panneaux: new Map(), liste: [] };
   const ctxs: Ctx[][] = [];
   for (let i = 0; i < pages; i++) {
-    const [couleur, c] = toile(taille, taille), [rugositeMetal, r] = toile(taille, taille), [hauteur, h] = toile(taille, taille);
+    const [couleur, c] = toile(taille, taille), [rugositeMetal, r] = toile(taille, taille), [hauteur, h] = toile(taille, taille, true);
     r.fillStyle = rm(0.8, 0); r.fillRect(0, 0, taille, taille);
     h.fillStyle = ht(0); h.fillRect(0, 0, taille, taille);
     atlas.pages.push({ couleur, rugositeMetal, hauteur, taille });
@@ -1116,12 +1176,13 @@ export async function composerPanneaux(donnees: DonneesPanneaux, options: Option
   }
 
   let fait = 0;
+  let reprise = performance.now();
   for (const b of boites) {
     const { def, l, t, x, y } = b;
     const [cc, c] = toile(l, t), [cr, r] = toile(l, t), [ch, h] = toile(l, t);
     r.fillStyle = rm(0.8, 0); r.fillRect(0, 0, l, t);
     h.fillStyle = ht(0); h.fillRect(0, 0, l, t);
-    const transparent = dessiner({ c, r, h, l, t, pxm: b.pxm }, def, options.brique ?? true);
+    const nature = dessiner({ c, r, h, l, t, pxm: b.pxm }, def, options.brique ?? true);
     [cc, cr, ch].forEach((src, i) => {
       const dest = ctxs[b.page]![i]!;
       const g = GOUTTIERE - 1;
@@ -1133,7 +1194,7 @@ export async function composerPanneaux(donnees: DonneesPanneaux, options: Option
       dest.drawImage(src, x, y);
     });
     const p: Panneau = {
-      id: def.id, page: b.page, largeur: def.largeur, hauteur: def.hauteur, pxParMetre: b.pxm, transparent, def,
+      id: def.id, page: b.page, largeur: def.largeur, hauteur: def.hauteur, pxParMetre: b.pxm, ...nature, def,
       px: { x, y, largeur: l, hauteur: t },
       uv: { u0: x / taille, v0: 1 - (y + t) / taille, u1: (x + l) / taille, v1: 1 - y / taille },
     };
@@ -1141,7 +1202,10 @@ export async function composerPanneaux(donnees: DonneesPanneaux, options: Option
     fait++;
     options.progres?.(fait, boites.length);
     // rendre la main au navigateur sans geler l'image
-    if (fait % 6 === 0) await new Promise<void>((ok) => setTimeout(ok, 0));
+    if (performance.now() - reprise > 12) {
+      await new Promise<void>((ok) => setTimeout(ok, 0));
+      reprise = performance.now();
+    }
   }
   atlas.liste = donnees.panneaux.map((d) => atlas.panneaux.get(d.id)!);
   return atlas;

@@ -13,9 +13,9 @@ Le fer arrive en ville par quatre files.
 | Fonte impériale | lingots de 1 kg, le carré, payés 4 th (local) | l'Empire vend, la Fonderie est seule acheteuse en gros |
 | Billes des Hauts-Carreaux | 1 200 t de minerai par jour à 32 % de fer, soit 384 t de métal (local) | les houillères |
 | Récupération de la Casse | épaves, obus désarmés, bâtis | les bandes, contre houille et batteries |
-| Refonte des corps | environ 28 000 corps par an en ville (local) | la Fonderie (R-S02) |
+| Refonte des corps | environ 48 000 corps par an en ville, 120 par jour (local, [refonte](../societe/fonderie/procedure-de-refonte.md)) | la Fonderie (R-S02) |
 
-La dernière file est maigre en poids : 110 kg de métal par gabarit (local), environ 3 100 t par an, contre 154 000 t tirées des billes. Elle vaut pourtant davantage, parce que les pièces sortent déjà formées, percées et au module de la maison (K-M01). Un coude sain ne va pas au four : il est retaillé, poinçonné et revendu. Le four ne reçoit que ce que le trieur refuse.
+La dernière file est maigre en poids : 110 kg de métal par gabarit (local), environ 5 300 t par an, contre 154 000 t tirées des billes. Elle vaut pourtant davantage, parce que les pièces sortent déjà formées, percées et au module de la maison (K-M01). Un coude sain ne va pas au four : il est retaillé, poinçonné et revendu. Le four ne reçoit que ce que le trieur refuse.
 
 Le tri précède tout. Un plateau aimanté soulève le fer et laisse le laiton ; la meule juge les aciers à la gerbe ([métallurgie](../techniques/metallurgie.md)). Un capotage de cuivre oublié dans un lot fait gercer 30 t d'acier au forgeage.
 

@@ -15,7 +15,7 @@ Puissance K-G12. Ressorts, poids, neige fondue. 3 millions d'Ouvrés dans les va
 
 ## Principe et cause
 
-Un ressort est un très mauvais réservoir : environ 200 J par kilogramme d'acier (local). Un Ouvré de 40 kg chargé de 2,5 kg de barillets emporte 500 J et, à 36 W et 1 m/s, va **quatorze mètres**. L'énergie des Cantons n'est donc pas dans les corps. Elle est dans la pente : l'eau de fonte tombe de 500 m, tourne des roues, et les roues tirent des câbles sans fin qui parcourent toutes les rues. Les Ouvrés ne portent pas leur force, ils la saisissent au passage.
+Un ressort est un très mauvais réservoir : environ 240 J par kilogramme d'acier (local). Un Ouvré de 40 kg chargé de 2,1 kg de barillets emporte 500 J et, à 36 W et 1 m/s, va **quatorze mètres**. L'énergie des Cantons n'est donc pas dans les corps. Elle est dans la pente : l'eau de fonte tombe de 500 m, tourne des roues, et les roues tirent des câbles sans fin qui parcourent toutes les rues. Les Ouvrés ne portent pas leur force, ils la saisissent au passage.
 
 ## Comment ça marche
 

@@ -8,7 +8,7 @@ Transformer des besoins en indices. Un Ouvré doit boire de la vapeur huit fois 
 
 ## Principe et calcul
 
-**Au poste.** 18 inscrits (K-P06) font 144 injections par jour, soit, sur 77 800 postes (K-P07), 11,2 millions. Le surpresseur donne 47 coups par kilogramme comprimé : 6 768 coups par poste et par jour. Le froid change le rendement des soupapes, la Compagnie tolère donc 2 % d'écart (local), 135 coups, près de trois injections. Les Souffleurs en prennent deux, jamais trois. Sur la ville, cela ferait au plus 155 t de vapeur par jour, 6,5 t à l'heure, 1,4 % des injections (K-N09). La Compagnie le sait et juge un compteur plus fin plus cher que la fuite.
+**Au poste.** 18 inscrits (K-P06) font 144 injections par jour, soit, sur 77 800 postes (K-P07), 11,2 millions. Le surpresseur donne 47 coups par injection pour comprimer 0,46 kg ([caisse et livret](../../energie/poste-de-recharge/caisse-et-livret.md)) : 6 768 coups par poste et par jour. Le froid change le rendement des soupapes, la Compagnie tolère donc 2 % d'écart (local), 135 coups, près de trois injections. Les Souffleurs en prennent deux, jamais trois. Sur la ville, cela ferait au plus 155 t de vapeur par jour, 6,5 t à l'heure, 1,4 % des injections (K-N09). La Compagnie le sait et juge un compteur plus fin plus cher que la fuite.
 
 **Au Compte.** Les anomalies tirées des livrets et des bordereaux font environ 7 000 fiches par jour (local). Le [Bureau des Soifs](../../frontieres/espions.md) a six calculateurs ; à une minute par fiche et douze heures, ils en lisent 4 320. Il en reste 2 680, classées sans avoir été vues. Celui qu'on arrête est suspect, et il a aussi eu la malchance de tomber dans le bon casier.
 
@@ -74,7 +74,7 @@ Les trous disent : soif de 11 au lieu de 8, injection loin de l'atelier, fourné
 | Son | Glissement, puis une chute en éventail |
 | Défaillance | Tringle pliée : des dossiers restent levés et passent pour sains |
 
-La tringle travaille à 325 MPa : acier trempé obligatoire. Énergie : réseau 110 V ; rejet : limaille, bruit ; entretien : un graisseur à chaque équipe. 7 000 fiches font 35 piles ; six questions à 8 s demandent 28 minutes. Trier est rapide, lire est lent.
+La tringle travaille à 325 MPa : acier trempé obligatoire. Énergie : réseau 110 V ; rejet : limaille, bruit ; entretien : un graisseur à chaque équipe. 7 000 fiches font 35 piles ; six questions à 8 s demandent 28 minutes, contre douze heures pour n'en lire que 4 320.
 
 ### SOC-LOI-SURV-05 Le mur des tambours
 
@@ -104,7 +104,7 @@ La directrice Clarisse Étiage (local) y lit des soifs, jamais des noms. Un vole
 | Son | Froissement de fer-blanc, jetons dans le godet |
 | Défaillance | Horloge de porte en retard : un voisin est accusé |
 
-Deux kilos de moins sur un seuil : une plaque vendue, ou un doigt donné.
+Deux kilos de moins sur un seuil désignent une plaque de capotage vendue, que le tampon n'a pas vue.
 
 ## Montage dans l'ordre
 
@@ -118,7 +118,7 @@ Un corps froid, invisible au [Miroir](../../bestiaire/ordre-et-police/oeil-de-ru
 
 ## Pannes et réparation de fortune
 
-Tube gelé : un coursier porte les bandes à pied. Tamis cassé : on trie au doigt, et la file de fiches monte jusqu'au plafond. Les Souffleurs encochent des fiches de calculateurs pour noyer le casier rouge.
+Tube gelé : un coursier porte les bandes à pied. Tamis cassé : on trie au doigt, et la file de fiches monte jusqu'au plafond. Un bras acquis aux Souffleurs encoche des fiches au hasard pour noyer le casier rouge.
 
 ## Pour la 3D
 
@@ -126,4 +126,4 @@ Générateurs : fiches à trous pilotés par une grille, tambours chiffrés, eng
 
 ## Un détail qui raconte
 
-Au bas du mur, un tambour ne porte aucun quartier. Il compte les fiches non lues. Il est à cinq chiffres et a fait le tour deux fois.
+Au bas du mur, un tambour ne porte aucun quartier. Il compte les fiches non lues sur cinq chiffres, repasse à zéro tous les 37 jours, et personne ne le relève.

@@ -10,7 +10,7 @@ Les Conditions ne demandent aucune cérémonie. Elles fixent des gestes à heure
 
 Tout rituel coûte de la chaleur, payée par celui qui l'exécute. Capot de cuve ouvert, la perte passe de 140 W (K-E08) à environ 400 (local) : 260 W de plus pendant 4 minutes (K-P02) font 62 kJ, environ 29 g de vapeur par corps. Le 3 de chaque fournée, sur 1,4 million (K-V01), la ville laisse dans la rue environ 41 t de vapeur, et la Compagnie les facture.
 
-Aucune porte-voix n'atteint tout le monde : chaque rite passe par un son porté dans l'acier, une plaque vissée ou un geste vu de dos (R-M07).
+Aucun porte-voix n'atteint tout le monde : chaque rite passe par un son porté dans l'acier, une plaque vissée ou un geste vu de dos (R-M07).
 
 ## Unités
 
@@ -18,16 +18,16 @@ Aucune porte-voix n'atteint tout le monde : chaque rite passe par un son porté 
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Rendre un tarif exigible à la même aube partout |
-| Matière | Réglettes de tôle, tournevis à lame plate, goupilles plombées |
+| Fonction | Rendre un tarif exigible partout au même matin |
+| Matière | Réglettes de tôle, tournevis à lame plate, vis plombées neuves |
 | Cotes (mm) | 400 × 18 × 0,5 |
 | Liaison | Glissières du [panneau](code-de-la-chaleur.md) |
-| Mouvement | Le coursier ôte, glisse, goupille, repart |
+| Mouvement | Le coursier ôte, glisse, visse, repart |
 | Usure visible | Sacoche de mailles gonflée d'anciennes réglettes |
-| Son | Grincement, clic, puis la voix du postier qui lit |
+| Son | Grincement, tour de vis, puis la voix du postier qui lit |
 | Défaillance | Coursier en retard : deux prix dans la même rue |
 
-À 30 postes à l'heure et dix heures, 260 [coursiers](../../bestiaire/gabarits/coursiers.md) couvrent les 77 800 (K-P07). La file ne commente pas. Les petites coulées réclament les vieilles réglettes, qu'elles taillent en peignes à soifs.
+À 30 postes à l'heure, 260 [coursiers](../../bestiaire/gabarits/coursiers.md) couvrent les 77 800 (K-P07) en une nuit de dix heures. La file du matin ne commente pas. Les petites coulées réclament les vieilles réglettes, qu'elles rivent en grattoirs à suie.
 
 ### SOC-LOI-RIT-02 Les trois coups et le calfeutrage
 
@@ -69,7 +69,7 @@ L'attente va jusqu'à 9,6 s par corps ([peloton](../../bestiaire/ordre-et-police
 | Liaison | Charnière haute, deux vis à tête fendue (K-M05) |
 | Mouvement | Capot relevé dès la dalle, maintenu par une tige |
 | Usure visible | Vis mangées, peinture vierge là où le capot ne s'ouvre qu'une fois par fournée |
-| Son | Claquement de 18 capots à la suite |
+| Son | Claquements de capots d'un bout à l'autre de la file |
 | Défaillance | Vis grippée : la visite repart avec un constat |
 
 Le postier voit les plombs par son miroir et perce une case. Anatole Virole (local) ouvre toujours avant d'être devant le miroir ; il a huit ans de plombs sans défaut et une cuve plus froide que ses voisins.
@@ -83,11 +83,11 @@ Le postier voit les plombs par son miroir et perce une case. Anatole Virole (loc
 | Cotes (mm) | Trait de 72 × 1 sous la dernière ligne percée |
 | Liaison | Petit bras du postier |
 | Mouvement | Une course lente de gauche à droite |
-| Usure visible | Un trait tous les quelques rangs, comme les graduations d'une règle |
+| Usure visible | Un trait tous les dix rangs environ, comme les graduations d'une règle |
 | Son | Crissement long, unique |
 | Défaillance | Trait trop profond : la feuille se fend et un jour disparaît |
 
-Le soir du Fanal, les livrets sont tendus à la file avant l'injection. On compare les épaisseurs entre voisins, en silence, les doigts sur la tranche.
+Le soir du Fanal, les livrets sont tendus à la file avant l'injection. Entre voisins, on compte du doigt les rangs qui séparent deux traits : plus il y en a, plus la fournée a coûté.
 
 ### SOC-LOI-RIT-06 La criée des reprises
 
@@ -117,11 +117,11 @@ Les matricules sont lus, jamais les surnoms. Aux murs, les proches répondent pa
 | Son | Grincement de pointe, la nuit |
 | Défaillance | Nom rayé d'un mort : ses proches ne veillent pas |
 
-La plaque rayée se paie au voisin le plus proche ([affiche 20](affiches-emaillees-et-slogans.md)) ; on tourne donc qui dort devant la porte. La rayure ne rouvre aucun livret. Elle dit aux voisins de partager leur vapeur.
+L'[article 262](code-de-la-chaleur.md) fait payer l'alcôve la plus proche ; son occupant ne raye jamais, les autres se relaient et remboursent par tours. La rayure ne rouvre aucun livret : elle prévient les voisins qu'il faudra partager la vapeur avec un corps qui n'est plus servi.
 
 ## Montage dans l'ordre
 
-Une journée de tête de fournée enchaîne : réglettes à l'aube, liste revissée, criée à la relève de 8 h (local), puis contrôle au poste le 3, coups et calfeutrage si le plan le prévoit.
+Une journée de tête de fournée enchaîne : réglettes posées dans la nuit, liste revissée, criée à la relève de 8 h (local), puis contrôle au poste le 3, coups et calfeutrage si le plan le prévoit.
 
 ## Pannes et réparation de fortune
 

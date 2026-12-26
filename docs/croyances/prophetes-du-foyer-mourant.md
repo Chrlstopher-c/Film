@@ -6,7 +6,7 @@ Domaine [Croyances](README.md). Voir [le Foyer](../cosmos/le-foyer-etoile-mouran
 
 L'étoile se couvre de taches, les Escarbilles, et donne 0,70 % de moins par siècle (K-G03). La preuve est au Verre-Blanc, sous scellés. Dans la rue, il n'en arrive que des morceaux : des taches visibles à l'œil quand la brume filtre, des tables de charbon que les Vanniers voient monter depuis 60 ans, et la rumeur d'un silence acheté. Les prophètes assemblent ces morceaux sans la mesure. Ils ont la direction juste et les dates fausses. Les Observants qui ont les chiffres ne crient pas.
 
-Ce que le registre dit : la houille connue finit vers l'an 138 (comptes de l'an 68), et la glace n'atteindra pas la ville avant plus de mille ans. Ce que la rue entend : le Foyer s'éteint. Les deux ne sont pas le même événement.
+Ce que disent les chiffres officiels : la houille comptée dure jusqu'à l'an 138 (comptes de l'an 68), et la glace n'atteindra pas la ville avant plus de mille ans. Ce que la rue entend : le Foyer s'éteint. Les deux ne sont pas le même événement.
 
 ## Comment c'est né
 
@@ -26,13 +26,13 @@ Leur date courte a une raison : personne ne bouge pour un millénaire. Ils le di
 Le commis de la nuit des fils, nommé par ses collègues pour sa tôle roussie. Il n'a jamais demandé de date : ses disciples lui en ont donné une après sa refonte.
 
 ### CRO-FOYER-02 Le verre à suie
-Disque de verre de 40 mm (local), tenu par un cercle de fer-blanc, noirci à la flamme d'une mèche. Il coupe la lumière assez pour voir les grandes Escarbilles sans dommage. Les enfants de moule en font des lunettes de jeu.
+Disque de verre de 40 mm (local), tenu par un cercle de fer-blanc, noirci à la flamme d'un bec à huile. Il coupe la lumière assez pour voir les grandes Escarbilles sans dommage. Les enfants de moule en font des lunettes de jeu.
 
 ### CRO-FOYER-03 La craie des dates
 Craie minérale, jaune soufre pour la prochaine date, blanche pour les manquées. Les effacer coûte à la compagnie un bras de façade ; elle préfère que la liste des erreurs reste.
 
 ### CRO-FOYER-04 Les Brûlés
-Qui fixe le Foyer sans verre, diaphragme ouvert à 20 mm (local), concentre sur sa mosaïque une tache de 0,3 mm (local), à environ 2,6 MW par mètre carré (local). La mosaïque de série VII, 19 × 19 points (K-C04), 10 mm de côté (local), en a un tous les 0,5 mm : chaque regard de trop en brûle un. Les vieux crieurs voient le monde percé de points noirs et les comptent comme des preuves. La Fonderie les tient pour preuve de dérèglement.
+Qui fixe le Foyer sans verre, diaphragme ouvert à 20 mm (local), concentre sur sa mosaïque une tache de 0,3 mm (local), à environ 2 MW par mètre carré (local). La mosaïque de série VII, 19 × 19 points (K-C04), 10 mm de côté (local), en a un tous les 0,5 mm : chaque regard de trop en brûle un. Les vieux crieurs voient le monde percé de points noirs et les comptent comme des preuves. La Fonderie les tient pour preuve de dérèglement.
 
 ### CRO-FOYER-05 Les Couche-Tôt
 Branche qui ne crie pas : ils vivent au minimum, chaudière à peine chaude, pour user moins avant la fin, et parfois choisissent l'[arrêt volontaire](../vie-quotidienne/repos-et-arret-volontaire.md). Les autres les traitent de voleurs de leur propre force. Les Huissiers les traitent de fraudeurs : un corps qui ne travaille pas ne s'endette pas assez vite.
@@ -44,7 +44,7 @@ Réfugiée du Blanc qui porte sur elle une plaque scellée et ne l'ouvre jamais.
 
 La Fonderie a une réponse solide : une ville qui croit mourir demain cesse de prêter, de couler et de livrer le charbon, et gèle cet hiver pour une menace de mille ans. Les Cantons prêtent sur 200 ans (local). Elle fait embouter des plaques à ses guichets : « HOUILLE LIVRÉE CE MATIN : 5 760 TONNES. » Le chiffre est vrai (K-N02) et se tait sur le stock. Les crieurs ont tort de prétendre savoir le jour. Ils ont raison de dire qu'on leur cache quelque chose.
 
-Entre eux, les crieurs et les Silencieux se haïssent, et les uns et les autres s'opposent aux Dévots, qui répondent que la Chaudière-mère chauffe quoi qu'il arrive à l'étoile. Elle donne 64 W/m² à la ville, mais brûle un stock de houille qui ne se refait pas ([le Foyer](../cosmos/le-foyer-etoile-mourante.md)).
+Entre eux, les crieurs et les Couche-Tôt se haïssent, et les uns et les autres s'opposent aux Dévots, qui répondent que la Chaudière-mère chauffe quoi qu'il arrive à l'étoile. Elle donne 64 W/m² à la ville, mais brûle un stock de houille qui ne se refait pas ([le Foyer](../cosmos/le-foyer-etoile-mourante.md)).
 
 ## La question de l'Étincelle
 

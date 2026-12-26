@@ -33,7 +33,7 @@ Honorine Vernier est élue pour 400 jours par les onze guildes. À la [Table des
 Chaque ville de la Ligue verse dans un bassin commun une mesure d'eau dans l'une de deux cuves, une par parti (local) ; on lit les niveaux au flotteur. Le Prévôt Gaspard Jusant n'ajoute la sienne qu'en cas d'égalité. En 94, sur la clause de péage, les cuves sont à 7 contre 7 : le sud veut fermer, le nord, dont les bornes gèlent, veut signer. Toute la guerre ou la paix tient dans un godet que Jusant n'ose pas vider.
 
 ### POL-REG-04 La succession par la Pesée
-Sa Masse Bourdon IV, 38 t, fêlé dans le dos depuis 89, sera remplacé par le plus lourd de ses héritiers. Les prétendants font grossir leur coulée et ont besoin d'une gloire qui justifie la fonte dépensée : la guerre. Le Grand Marteleur, qui juge les notes, est donc le personnage le plus sollicité de l'Empire. On lui fait sonner des corps creux et il les trouve pleins.
+Sa Masse Bourdon IV, 38 t, fêlé dans le dos depuis 89, sera remplacé par le plus lourd de ses héritiers. Les prétendants se font recharger en fonte et ont besoin d'une gloire qui justifie la fonte dépensée : la guerre. Le Grand Marteleur, qui juge les notes, est donc le personnage le plus sollicité de l'Empire. On lui fait sonner des corps creux et il les trouve pleins.
 
 ### POL-REG-05 Le tirage des polisseurs
 Le Verre-Blanc tire au sort son Prieur entre les trois meilleurs polisseurs. Le mérite désigne les candidats, le hasard ferme la brigue : acheter trois corps d'élite pour un tiers de chance ne paie pas. Le défaut est qu'un Prieur sait polir au dix-millième et ne sait pas forcément dire non à un fournisseur de houille.
@@ -56,6 +56,6 @@ Les comparaisons sont le loisir des files d'attente. « Chez les Cantons, au moi
 ## À l'image
 1. Quatorze rigoles versent dans deux cuves de bronze ; les flotteurs montent à la même marque et un godet reste suspendu, au bout d'un bras qui ne s'abaisse pas.
 2. Le Grand Marteleur frappe l'héritier ; la note est sourde, il hoche la tête comme pour une note claire, et les Piliers s'inclinent.
-3. À Clairance, deux étages de filoirs s'arrêtent net : un seul levier serré, des centaines de corps suspendus, pattes repliées.
+3. À Clairance, deux étages de filoirs s'arrêtent net : un seul levier serré, des centaines de corps suspendus, jambes repliées.
 
 Voisins : [les huit puissances](../nations/README.md), [ambassades](../frontieres/ambassades.md), [banques des Cantons](../economie-mondiale/banques-des-cantons.md).

@@ -31,7 +31,7 @@ const ETAPES_INJECTION: Etape[] = [
   { s: 168, nom: 'purge' }, { s: 170, nom: 'retrait' }, { s: 174, nom: 'depart' },
 ];
 
-export interface Client { id: number; corps: Corps; livret: Livret; espece?: string }
+export interface Client { id: number; corps: Corps; livret: Livret }
 
 export interface Poste {
   id: number;
@@ -142,9 +142,7 @@ export function avancerArret(p: Poste, client: Client, g: Gabarit, dt: number, j
     }
     if (nom === 'poincon' && p.avecInjection) {
       const part = g.capaciteVapeur / CAPACITE_VAPEUR; // 1 th par charge standard
-      // Le veilleur ne paie qu'une charge de ses deux cuves : la Fonderie prend l'autre et la répercute (BES-GAB-VEIL).
-      const prix = client.espece === 'veilleur' ? INJECTION : INJECTION * part;
-      inscrire(client.livret, jour, sJour, 'injection', Math.round(prix));
+      inscrire(client.livret, jour, sJour, 'injection', Math.round(INJECTION * part));
       p.kgFactures += part; p.injections++; p.tampon -= 1;
       publier({ type: 'injection', t, poste: p.id, habitant: client.id });
     }

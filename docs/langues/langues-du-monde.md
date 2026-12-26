@@ -32,7 +32,7 @@ La phrase se mesure en coups de soufflet : une idée, un soupir. Les verbes marq
 
 ### LAN-PAR-05 L'Arc (Voltar)
 
-Les lèvres sont deux cornes. La voix de gorge dit les mots, l'arc entre les cornes dit l'attitude : grésillement serré pour la moquerie, claquement unique pour la foi. Deux registres : celui des clercs, qui appelle la charge « don du ciel », et celui des comptables, qui l'appelle « kilo de zinc ». La Haute Conductrice parle les deux dans la même audience.
+La bouche est faite de deux cornes. Une anche dit les mots, l'arc entre les cornes dit l'attitude : grésillement serré pour la moquerie, claquement unique pour la foi. Deux registres : celui des clercs, qui appelle la charge « don du ciel », et celui des comptables, qui l'appelle « kilo de zinc ». La Haute Conductrice parle les deux dans la même audience.
 
 ### LAN-PAR-06 Le Sifflé (Vents-Libres)
 

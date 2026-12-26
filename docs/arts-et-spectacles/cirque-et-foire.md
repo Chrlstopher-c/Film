@@ -6,7 +6,7 @@ Domaine : [Arts, jeux et spectacles](README.md).
 Un spectacle qui voyage doit emporter sa chaleur : au-delà de 16 km du dernier poste, un gabarit est froid (K-G01). Les forains de Hautfourneau ne voyagent donc pas. Ils suivent la chaleur perdue. La Chaudière-mère rejette 576 t de cendre par jour (K-N03), qui sortent brûlantes et restent tièdes plusieurs jours sous leur croûte. La foire s'installe sur la coulée la plus récente du crassier des Galeries (local), et déménage à chaque fournée quand la coulée refroidit.
 
 ## Comment ça marche
-Les baraques sont des cadres de tube couverts de tôle, posés sur des semelles de brique pour ne pas cuire leurs pieds. Le public y vient pour les attractions et pour le sol : une file qui attend le spectacle se chauffe. La compagnie, propriétaire de la cendre, loue chaque emplacement 1 th par jour (local) et affiche le plan de la foire comme elle affiche les Purges. Les forains sont presque tous endettés ; leur numéro est inscrit comme journée et rapporte zéro au livret. La recette va au loyer, à l'huile et au tronc.
+Les baraques sont des cadres de tube couverts de tôle, posés sur des semelles de brique pour ne pas cuire leurs pieds. Le public y vient pour les attractions et pour le sol : une file qui attend le spectacle se chauffe. La compagnie, propriétaire de la cendre, loue chaque emplacement 1 th par jour (local) et affiche le plan de la foire comme elle affiche les Purges. Les forains sont presque tous endettés ; leur numéro est poinçonné comme une journée à zéro therme, qui écarte le poinçon rouge et ne paie rien. La recette en jetons va au loyer, à l'huile et au tronc.
 
 ## Éléments nommés
 
@@ -28,8 +28,8 @@ Des [scarabées riveurs](../bestiaire/menuaille/scarabees-riveurs.md), non consc
 ### SPE-CIR-06 Le Pendule de la Haute-Amarre
 Au-dessus de la Casse, au rassemblement des [Vents-Libres](../nations/vents-libres.md), une voltigeuse se laisse tomber de la nef sur 40 m de câble, balance d'un bord à l'autre et se raccroche au mousqueton d'un voisin. Elle ne porte pas de vessie. La foule, amarrée elle aussi, regarde les dynamomètres plutôt qu'elle.
 
-### SPE-CIR-07 La Fête des soupapes
-Une fois par an, à la sortie des Purges (local), les chauffeurs ôtent les poids de leurs soupapes et laissent siffler toutes les purges ensemble, à heure fixe, pendant qu'on passe des lampes dans la buée. La Fonderie n'y offre rien : chaque sifflement est inscrit au livret de celui qui l'a lâché.
+### SPE-CIR-07 La Nuit des Purges au Crassier
+Au premier jour des Purges ([fêtes](../croyances/fetes-du-calendrier.md)), quand toute la ville ouvre ses purges à la même heure, les chauffeurs de la foire ôtent en plus les poids de leurs soupapes, et l'on passe des lampes dans la buée. La Fonderie n'y offre rien : chaque sifflement est inscrit au livret de celui qui l'a lâché.
 
 ## Contradiction
 La compagnie loue la cendre aux forains et tolère le Dernier Cran. Une mort sur la piste lui rend un corps à la refonte, sans grève et sans jugement ; son inspecteur vient avec un crochet et une plaque vierge. La foire est aussi le marché des pièces sans tampon : un genou y passe sous la table, derrière la Baraque des Dépareillés. Le Huissier qui loue l'emplacement sait où regarder et regarde ailleurs tant que le loyer rentre. Quand la coulée refroidit, il regarde.

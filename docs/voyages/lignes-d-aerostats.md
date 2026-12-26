@@ -10,7 +10,7 @@ Au 34e parallèle, le tour mesure 33 300 km. À 12 m/s en basse couche (local), 
 ## Comment ça marche
 Le capitaine dirige peu et choisit beaucoup. En descendant ou en remontant de quelques centaines de mètres, il change de vent. L'ancre de ciel, pendue 800 m plus bas dans une couche lente, lui donne une vitesse relative : il peut alors dévier de quelques degrés et faire tourner ses rotors ([Vents-Libres](../nations/vents-libres.md)). Une route est une liste de couches apprise par cœur et recalée sur les repères au sol, la Grise, les sept cheminées, les Crémaillères.
 
-Un passager à vapeur ne monte pas chaud. Il vide son accumulateur au mât, ferme sa purge, se couche en soute. Ses bras sont morts, son régulateur tourne sur la batterie et le barillet. Il paie au volume de gaz qui le porte : 145 kg demandent 117 m³. Le gaz ne se consomme pas, mais la toile fuit d'un pour cent par jour, et le clan vend cette fuite et sa place : environ 4 cubes par jour, soit 8 cubes vers Clairance, 176 th (local, cube à 22 th).
+Un passager à vapeur ne monte pas chaud. Il vide son accumulateur au mât, ferme sa purge, se couche en soute. Ses bras sont morts, son régulateur tourne sur la batterie et le barillet. Il paie au volume de gaz qui le porte : 145 kg demandent 117 m³. Le gaz ne se consomme pas, mais la toile fuit d'un pour cent par jour, et le clan vend cette fuite et sa place : environ 4 cubes par jour entamé, soit 8 cubes vers Clairance, 176 th (local, cube à 22 th).
 
 À l'arrivée il faut le rallumer. Porter 6,5 kg d'eau de −9 à 201 °C (K-E01) demande 6 MJ, près de trois kilogrammes de vapeur, facturés au poste.
 
@@ -35,7 +35,7 @@ Coque engagée chez la Fonderie contre de l'hydrogène à crédit, marquée d'un
 Pylône de 80 m à tête tournante, sur la Verrière, loué 30 th l'heure d'amarre (local). Ascenseur à contrepoids, bascule au pied, poinçonneur à chaque départ. Les clans montent le passager éteint par la cage, comme un colis, et tiennent le compte à la minute.
 
 ### VOY-AER-06 Le sémaphore de basse couche
-Avant un départ, un gréeur lâche un ballonnet de 2 m³ avec une lanterne sourde et le suit à la longue vue. La dérive et la montée donnent le vent jusqu'à 600 m. Si le ballonnet part vers le sud, c'est la Lame, et la nef reste au mât à ses frais. La compagnie encaisse l'heure de toute façon.
+Avant un départ, un gréeur lâche un ballonnet de 2 m³ avec une petite lampe à pile sous volet et le suit à la longue vue. La dérive et la montée donnent le vent jusqu'à 600 m. Si le ballonnet part vers le sud, c'est la Lame, et la nef reste au mât à ses frais. La compagnie encaisse l'heure de toute façon.
 
 ## Contradiction et conflit
 La route à sens unique fait des clans les seuls à passer au-dessus de la Ligne sans bascule. La [contrebande de chaleur](../frontieres/contrebande-de-chaleur.md) paie leur gaz ; la Fonderie le leur vend. Ils ne peuvent refuser ni l'une ni l'autre. Entre clans, on se dispute le mât : amarrer chez la compagnie rapporte des passagers déclarés et expose la coque à la saisie ; amarrer aux Galeries, sur un pylône clandestin, rapporte des passagers sans plaque et casse parfois une toile sur une cheminée.

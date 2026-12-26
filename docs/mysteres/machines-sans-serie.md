@@ -6,7 +6,7 @@ Domaine [Mystères et légendes](README.md). Code `MYS-SERIE`.
 Chaque pièce d'un corps porte un numéro et la mention « Propriété de la Fonderie » (R-S02). On signale pourtant, depuis quelques années, des Ouvrés au front vierge, sans plaque de poitrine, sans livret sous le capot. La rue les nomme les Lisses. La cause du scandale est comptable : un corps sans numéro n'a pas de dette de naissance, donc pas d'intérêt à 3 th par jour (K-A06). Il dépense 8 th de vapeur et 4,6 th de batterie (K-A04, K-A05), soit 12,6 th, et garde le reste. S'il en existe un seul, le barème n'est plus une loi de nature.
 
 ## Ce qu'on raconte, et comment cela circule
-Un Lisse paie sa borne en jetons, comme un affranchi. Le Postier ne demande pas de nom : son trieur pèse le jeton, 13 g à 0,4 près, et ouvre la vanne. La rumeur part de là, d'un arrêt de 4 minutes (K-P02) où un voisin regarde un front et ne trouve rien à lire. On dit qu'ils ne se givrent jamais, qu'ils travaillent la nuit chez les Souffleurs, qu'ils partent si on leur demande leur fournée de coulée.
+Un Lisse paie sa borne en jetons, comme un affranchi. Le Postier ne demande pas de nom : son trieur pèse le jeton, 16 g à 0,4 près, et ouvre la vanne. La rumeur part de là, d'un arrêt de 4 minutes (K-P02) où un voisin regarde un front et ne trouve rien à lire. On dit qu'ils ne se givrent jamais, qu'ils travaillent la nuit chez les Souffleurs, qu'ils partent si on leur demande leur fournée de coulée.
 
 ## Les indices visibles
 - Une tôle de front au grain d'usine, sans creux ni marque de lime.
@@ -37,7 +37,7 @@ Rufin Mallart, peseur de refonte retiré, grave sur une tôle cachée les Lisses
 Sous le capot, là où les anneaux d'un livret devraient passer, le châssis d'un Lisse porte quatre trous de fixation, percés et jamais occupés. Le modèle de coulée est donc celui de la maison, et personne n'a pris la peine de le corriger. C'est l'indice le plus solide et le moins regardé : il faut démonter douze vis pour le voir (R-M08).
 
 ### MYS-SERIE-05 Les halles de nuit
-La Fonderie coule environ 120 corps par jour (local, [machines de la coulée](../bestiaire/machines-de-la-coulee/README.md)). La Matrice pèse le métal qu'on lui donne et les grappes qu'elle rend ; l'écart autorisé part en fumée, car le zinc bout à 907 °C et le laiton se coule plus chaud. La nuit, une seule équipe tient le creuset. Les halles de nuit ont mauvaise réputation parce qu'on y voit des lampes après la fermeture.
+La Fonderie coule environ 130 corps par jour (local, [industrie](../economie-mondiale/industrie-et-production.md)). La Matrice pèse le métal qu'on lui donne et les grappes qu'elle rend ; l'écart autorisé part en fumée, car le zinc bout à 907 °C et le laiton se coule plus chaud. La nuit, une seule équipe tient le creuset. Les halles de nuit ont mauvaise réputation parce qu'on y voit des lampes après la fermeture.
 
 ## La contradiction
 La Fonderie doit les nier : reconnaître un corps sans numéro, c'est admettre qu'il peut en sortir de ses moules, et les banquiers des Cantons prêtent sur des listes complètes. Elle doit aussi les prendre, car un Lisse saisi devient un actif gratuit, à inscrire au prix fort. Les Souffleurs les protègent et s'en méfient : un corps qui n'a jamais rien dû ne comprend pas la peur du quarantième jour. Odile, elle, voudrait un numéro. Sans lui, aucun mécanicien patenté ne lui vend une pièce, et une soupape fendue la condamnerait.

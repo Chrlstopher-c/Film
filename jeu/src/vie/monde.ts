@@ -4,7 +4,7 @@ import { Horloge, JOUR, HEURE, DUREE_JOUR_REELLE, debutService } from './horloge
 import type { Evenement } from './evenements.ts';
 import { Graphe, Circulation } from './navigation.ts';
 import {
-  BORNE, MARCHE, REPOS, TRAVAIL, VEILLE, DELAI_GEL_S, RESSORT_S, cadence, causeArret, consommer, creerCorps, echangerBatterie,
+  BORNE, REPOS, TRAVAIL, VEILLE, DELAI_GEL_S, RESSORT_S, cadence, causeArret, consommer, creerCorps, echangerBatterie,
   injecter, remonter, remplirEau, BATTERIE_WH,
 } from './energie.ts';
 import type { Effort } from './energie.ts';
@@ -49,6 +49,8 @@ export class Vie {
   vannier: Habitant;
   /** Matricules que l'huissier cherche (identifiants). */
   listeSaisie: number[] = [];
+  /** Courant emporté dans les caisses saisies (pour fermer le bilan). */
+  whSaisis = 0;
   private coupures: Coupure[] = [];
   private secoursDe: Record<number, number> = {}; // arrêté -> secoureur
   private saisieJour = -1;
@@ -283,7 +285,7 @@ export class Vie {
       cloreJour(h.livret, jour);
       h.joursSansJournee = h.journeeFaite ? 0 : h.joursSansJournee + 1;
       h.journeeFaite = false;
-      if (h.travail < 0 && h.joursSansJournee >= 20 && !this.listeSaisie.includes(h.id) && h.etat !== 'saisi') this.listeSaisie.push(h.id);
+      if (h.travail < 0 && h.joursSansJournee >= 30 && !this.listeSaisie.includes(h.id) && h.etat !== 'saisi') this.listeSaisie.push(h.id);
     }
     if (h.etat === 'gele') return;
     if (h.etat === 'saisi') {
@@ -392,7 +394,8 @@ export class Vie {
     if (h.but === 'fuir' && h.activite === 'trajet') return;
     const but = decider(h, s);
     if (but !== h.but || h.activite === 'aucune') this.viser(h, but, p);
-    else if (but === 'recharge' && h.activite === 'trajet' && p >= 0 && h.poste >= 0 && this.postes[h.poste].enPanne) this.viser(h, but, p);
+    // Poste visé tombé en panne, en route comme dans la file : on va ailleurs.
+    else if (but === 'recharge' && p >= 0 && p !== h.poste && h.poste >= 0 && this.postes[h.poste].enPanne) this.viser(h, but, p);
   }
 
   /** Lieu où le corps se tient quand il n'est pas en route. */
@@ -610,6 +613,7 @@ export class Vie {
     this.listeSaisie.shift();
     this.quitterFile(c);
     inscrire(c.livret, jour, t % JOUR, 'saisie', SAISIE);
+    this.whSaisis += echangerBatterie(c.corps, 0); // vanne de nuque fermée, caisse emportée (BES-ORD-HUIS)
     c.etat = 'saisi'; c.immobile = true; c.cadence = 0; c.tActivite = t; c.activite = 'aucune'; c.but = 'aucun';
     this.publier({ type: 'saisie', t, habitant: c.id });
   }
@@ -677,7 +681,7 @@ export class Vie {
       version: 1, graine: this.graine, hasard: this.hasard.etat, t: this.horloge.t, dureeJour: this.horloge.dureeJour,
       artere: this.reseau.artere, rues: this.reseau.rues, postes: this.postes, habitants: this.habitants,
       circulation: { tete: Array.from(c.tete), queue: Array.from(c.queue), devant: Array.from(c.devant), derriere: Array.from(c.derriere), sur: Array.from(c.sur) },
-      listeSaisie: this.listeSaisie, coupures: this.coupures, secoursDe: this.secoursDe, saisieJour: this.saisieJour, tSecours: this.tSecours,
+      listeSaisie: this.listeSaisie, coupures: this.coupures, secoursDe: this.secoursDe, saisieJour: this.saisieJour, tSecours: this.tSecours, whSaisis: this.whSaisis,
     });
   }
 
@@ -697,7 +701,7 @@ export class Vie {
     c.tete.set(d.circulation.tete); c.queue.set(d.circulation.queue); c.devant.set(d.circulation.devant);
     c.derriere.set(d.circulation.derriere); c.sur.set(d.circulation.sur);
     this.listeSaisie = d.listeSaisie; this.coupures = d.coupures; this.secoursDe = d.secoursDe;
-    this.saisieJour = d.saisieJour; this.tSecours = d.tSecours;
+    this.saisieJour = d.saisieJour; this.tSecours = d.tSecours; this.whSaisis = d.whSaisis;
     this.evenements.length = 0; this.attente.length = 0;
     return this;
   }

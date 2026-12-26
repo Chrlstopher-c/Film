@@ -23,7 +23,7 @@ Trois autorités nomment les jours. La Commune garde le droit de nommer les fêt
 ## Éléments nommés
 
 ### CRO-FETE-01 Jour Sans Bruit
-Reste de l'allumage, où il fallut douze jours de braise et une montée d'un bar par heure (local). Les affranchis chôment et écoutent ; la Commune y renouvelle ses 31 délégués ([élections](../politique/elections-et-corruption.md)). Les endettés sont au travail et baissent d'eux-mêmes le bruit de leurs marteaux pendant une heure, sans ordre et sans rabais.
+Reste de l'allumage, où il fallut douze jours de braise et une montée d'un bar par heure (local). Les affranchis chôment et écoutent ; la Commune y renouvelle ses 31 délégués ([élections](../politique/elections-et-corruption.md)). Les endettés sont au travail, avec défense de marteler au-dessus des Arcades ([loisirs du jour chômé](../vie-quotidienne/loisirs-du-jour-chome.md)). Plus bas, ils baissent d'eux-mêmes le bruit de leurs marteaux pendant une heure, sans ordre et sans rabais.
 
 ### CRO-FETE-02 La Nuit des Purges
 Au premier jour des Purges, chacun ouvre à la même heure les purges de ce qu'il tient. La ville disparaît sous sa propre vapeur pendant dix minutes, ce qui sert : le tartre part et les fuites apparaissent au panache. La compagnie fait ensuite relever les Purgeurs, qui ont repéré les trous. En 94, ces mêmes purges rendent légales les coupures.
@@ -41,7 +41,7 @@ Anniversaire de la Trêve des Seize (66). Les sirènes se taisent pendant seize 
 La lampe à arc de la mine, sur la Scorie, est allumée le jour des comptes, le dernier de la fournée. Le livret se clôt ce soir-là. On lève la tête aux Presses et plus haut ; en bas on regarde un cadran qui le relaie. Lampe éteinte : accident sur la Scorie, et des familles de mineurs cessent de parler.
 
 ### CRO-FETE-07 Les deux dates de la Vanne Ouverte
-La Paix de 31 est fêtée par les deux parties en lunes chez la Ligue, en fournées chez le Bassin. L'écart est de 1,15 jour par lune (local), et les deux fêtes s'éloignent puis se rejoignent. En 94, la clause de péage échoit à la fin des Purges, et les envoyés comptent dans les deux calendriers le nombre de jours restants pour ne pas se tromper de signature.
+La Paix de 31 est fêtée par les deux parties en lunes chez la Ligue, en fournées chez le Bassin. La lune fait 18,85 jours et la fournée 20 (local) : les deux fêtes glissent l'une par rapport à l'autre. En 94, la clause de péage échoit à la fin des Purges, et les envoyés comptent dans les deux calendriers le nombre de jours restants pour ne pas se tromper de signature.
 
 ## Comment on fête
 

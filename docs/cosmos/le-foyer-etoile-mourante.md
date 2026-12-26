@@ -16,7 +16,7 @@ Le signal est plus petit que le bruit d'une journée. Un nuage retire la moitié
 |---|---|---|
 | −36 | 4,8 | 642,8 |
 | 0 | 5,2 | 641,2 |
-| 52 | 5,7 | 638,9 |
+| 52 | 5,5 | 639,8 |
 | 94 | 6,2 | 637,0 |
 
 La courbe prolongée, avec le profil de température des [climats](../geographie/climats-et-vents.md) et 0,9 K perdu par pour cent de flux (bilan de chaleur, local) :
@@ -28,7 +28,7 @@ La courbe prolongée, avec le profil de température des [climats](../geographie
 | 2 % | 380 | −10,8 °C | 40,5° |
 | 5 % | 808 | −13,5 °C | 38,4° |
 
-La glace ne prendra pas la ville avant plus de mille ans. La Grande Nappe avance de 30 m par an et se trouve à 1 500 km ([GEO-BAS-04](../geographie/le-bassin.md)). Ce qui presse est ailleurs. Les comptes de la Fonderie de l'an 68 donnaient environ 70 ans de houille exploitable ([conquête du vide](../histoire/conquete-du-vide.md)) : vers **l'an 138**, il ne resterait que le Foyer. Or le Foyer ne rendra jamais ce qu'il a retiré. Les eaux de fonte des Cantons raccourcissent, les miroirs doivent grandir, les hivers consomment davantage. La société de la chaleur brûle un stock en attendant un retour qui n'existe pas : c'est un sursis. Les 40 dernières années de relevés donnent 1,1 % par siècle, sans que personne puisse dire si la pente s'est raidie pour de bon.
+La glace ne prendra pas la ville avant plus de mille ans. La Grande Nappe avance de 30 m par an et se trouve à 1 500 km ([GEO-BAS-04](../geographie/le-bassin.md)). Ce qui presse est ailleurs. Les comptes de la Fonderie de l'an 68 donnaient environ 70 ans de houille exploitable ([conquête du vide](../histoire/conquete-du-vide.md)) : vers **l'an 138**, il ne resterait que le Foyer. C'est encore le chiffre officiel ; au rythme d'extraction de 94, les veines finiraient vers 116. Or le Foyer ne rendra jamais ce qu'il a retiré. Les eaux de fonte des Cantons raccourcissent, les miroirs doivent grandir, les hivers consomment davantage. La société de la chaleur brûle un stock en attendant un retour qui n'existe pas : c'est un sursis. Les 40 dernières années de relevés donnent 1,1 % par siècle, sans que personne puisse dire si la pente s'est raidie pour de bon.
 
 ## Éléments
 
@@ -51,7 +51,7 @@ An 77, saison des Serrages. Une éruption du Foyer, née d'un grand groupe d'Esc
 
 La Fonderie livre au Verre-Blanc charbon et acier contre un silence sur deux sujets : le déclin et les lueurs ([continent du Blanc](../geographie/continent-du-blanc.md)). Sa raison tient en une ligne de comptable. Les Cantons prêtent sur 200 ans, le Mortier est financé sur 60 ans, chaque livret suppose une ville qui chauffe encore dans un siècle (R-S03). Une date de fin vaudrait zéro à la signature.
 
-À Grand-Azimut, deux partis sous la Prieure Isaure Tain. Les **Scellés** tiennent l'accord parce qu'un hiver polaire ne tolère pas un retard de livraison. Les **Ouverts** estiment que 41 millions d'Ouvrés (K-G05) ont droit à la date. Les [prophètes du Foyer mourant](../croyances/prophetes-du-foyer-mourant.md) crient la conclusion sans les chiffres et passent pour des déréglés. Ceux qui ont les chiffres ne crient pas.
+À Grand-Azimut, deux partis sous le Prieur Évariste Tain ; la Prieure Isaure Tain, du même moule, garde les plaques. Les **Scellés** tiennent l'accord parce qu'un hiver polaire ne tolère pas un retard de livraison. Les **Ouverts** estiment que 41 millions d'Ouvrés (K-G05) ont droit à la date. Les [prophètes du Foyer mourant](../croyances/prophetes-du-foyer-mourant.md) crient la conclusion sans les chiffres et passent pour des déréglés. Ceux qui ont les chiffres ne crient pas.
 
 ## Vu depuis Hautfourneau
 

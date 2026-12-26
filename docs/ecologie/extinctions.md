@@ -31,7 +31,7 @@ Des trieurs et des racleurs moulés avant les filetages actuels : vis à profil 
 Les premières [puces de came](../bestiaire/menuaille/puces-de-came.md) mesuraient l'usure sur une bande de plomb. Un moule-nid clandestin a remplacé leur pointe par une lime ; l'espèce honnête a disparu au profit de la voleuse. Il reste, à la connaissance des gratteurs, une seule jauge d'origine qui mesure encore.
 
 ### ECL-EXT-07 Les condamnés à terme
-Trois populations vivent sur un stock. Les [Entêtés](machines-sauvages.md) du Seuil ne tiendront pas plus que la ferraille et le bitume, soit environ onze ans au rythme actuel. Les [Fourchettes](machines-sauvages.md) finiront avec les trains de houille, vers l'an 138 d'après les comptes de l'an 68. Les Goutteuses mourront le jour où les conduites seront étanches, ce qui n'arrivera pas.
+Trois populations vivent sur un stock. Les [Entêtés](machines-sauvages.md) du Seuil ne tiendront pas plus que la ferraille et le bitume, soit environ onze ans au rythme actuel. Les [Fourchettes](machines-sauvages.md) finiront avec les trains de houille : vers l'an 116 au rythme de 94, bien avant la date officielle de 138. Les Goutteuses mourront le jour où les conduites seront étanches, ce qui n'arrivera pas.
 
 ## La contradiction
 

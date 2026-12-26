@@ -107,8 +107,8 @@ def eclats(graine, nombre, rmin, rmax):
     champ = np.full((N, N), 9.0, F32)
     foyers = rng.random((max(3, nombre // 6), 2)) * N
     for i in range(nombre):
-        if rng.random() < 0.65:
-            cx, cy = foyers[rng.integers(len(foyers))] + rng.standard_normal(2) * 40
+        if rng.random() < 0.3:
+            cx, cy = foyers[rng.integers(len(foyers))] + rng.standard_normal(2) * 55
         else:
             cx, cy = rng.random(2) * N
         ray = rmin + (rmax - rmin) * rng.random() ** 2.6
@@ -129,7 +129,7 @@ def email(graine, couleur, nombre):
     r = 0.13 + 0.025 * nuance
     h = 0.0006 + orange * 0.000018 + bruit(g + 2, 3.2, 3, 20) * 0.0004
 
-    noyau, fer = eclats(g + 3, nombre, 5, 46)
+    noyau, fer = eclats(g + 3, nombre, 4, 23)
     petits = piqures(g + 4, 0.06, 0.45)
     bord = np.clip(noyau - fer, 0, 1)
     halo = np.clip(flou(noyau, 7) * 2.6, 0, 1) * (1 - noyau)
@@ -173,11 +173,11 @@ def email(graine, couleur, nombre):
 
 
 def email_blanc():
-    return email(2500, (0.70, 0.68, 0.61), 44)
+    return email(2500, (0.66, 0.64, 0.57), 110)
 
 
 def email_bleu():
-    return email(2600, (0.014, 0.058, 0.235), 36)
+    return email(2600, (0.014, 0.058, 0.235), 90)
 
 
 def faiencage(graine, nx, largeur=0.035):
@@ -234,7 +234,7 @@ def brique_vernissee():
     v2 = par_cellule(g + 4, num, nb)
     v3 = par_cellule(g + 5, num, nb)
     email_c = melange(plein((0.58, 0.50, 0.31)), (0.66, 0.60, 0.43), v1)
-    email_c = melange(email_c, (0.44, 0.35, 0.19), lisse(0.82, 1.0, v2))
+    email_c = melange(email_c, (0.44, 0.35, 0.19), lisse(0.84, 1.0, v2) * 0.7)
     email_c *= (1 + 0.04 * bruit(g + 6, 2.4, 6, 120))[..., None]
     # glacure plus epaisse et plus soutenue pres des chants
     chant = 1 - lisse(joint_px, joint_px + 9 * mm, d)

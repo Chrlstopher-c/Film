@@ -10,7 +10,7 @@ Le verre se fond en pots, se brasse à la tige de terre pour chasser les stries,
 
 Les monastères du [Verre-Blanc](../nations/verre-blanc.md) alignent des champs de miroirs orientés par horloges vers une chaudière perchée. Avec 4 000 miroirs de 2 m² et 500 W/m² reçus (local), le champ ramasse 4 MW de chaleur ; après pertes de miroir, de chaudière et de machine, environ 480 kW de travail. Huit mille mètres carrés pour la puissance de pointe de 800 gabarits (K-E05). La concentration a une borne : on ne chauffe jamais plus qu'à la surface de l'étoile, et le rapport maximal, pour un Foyer vu sous 0,3° de rayon (local), est d'environ 36 000. En champ, on en obtient quelques centaines.
 
-La lunette a aussi sa borne. Un miroir de 1,5 m sépare en théorie 0,1 seconde d'arc ; l'air qui tremble limite à 1 seconde. À 40 millions de kilomètres, distance supposée de Creuset au plus près (local), une seconde couvre près de 200 km.
+La lunette a aussi sa borne. Un miroir de 1,5 m sépare en théorie 0,1 seconde d'arc ; l'air qui tremble limite à 1 seconde. À environ 120 millions de kilomètres, distance de Creuset au plus près, une seconde couvre près de 600 km.
 
 ## État de l'art en 94
 **Possible** : lentilles de phare à échelons, objectifs d'un mètre, plaques d'argent iodé qui gardent une image après une pose de plusieurs secondes, miroirs des [vaisseaux](../vaisseaux/vaisseaux-a-miroirs.md) (K-X07).

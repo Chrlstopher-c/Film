@@ -38,7 +38,7 @@ flowchart LR
 | Houille extraite | 52 000 t par jour | les houillères, la Fonderie | cendre, poussier, sols affaissés |
 | Eau d'appoint | 990 m³/h (K-N04) | Cantons, puis Fonderie | tartre, panaches |
 | Fer des billes | 384 t de métal par jour | les houillères | laitier |
-| Refonte des corps | 3 100 t par an en ville | la Fonderie | cames effacées |
+| Refonte des corps | 5 300 t par an en ville | la Fonderie | cames effacées |
 | Schiste à huile | 3 500 t par jour pour la ville | la Fonderie | terrils qui s'enflamment |
 | Cuivre | acheté au Voltar | la mer et ses écluses | gaines, limaille |
 | Étain | filons cantonais et désétamage | les Cantons | boues de lessive |

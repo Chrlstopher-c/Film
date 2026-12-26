@@ -6,7 +6,8 @@ import { MATIERES } from './matieres';
 import type { NomMatiere } from './matieres';
 import { VOIX, synthetiserVoix } from './voix';
 
-const MURMURES = ['oui mais le joint', 'deux thermes la nuit', 'il gèle encore', 'ta hanche boit trop', 'pas avant la relève', 'qui a vu la clé ?', 'on ferme la veine', 'quatre minutes, pas plus'];
+// bribes courtes : la synthèse de voix est le calcul le plus cher de la banque
+const MURMURES = ['le joint', 'deux thermes', 'il gèle', 'ta hanche', 'qui a la clé ?', 'pas plus'];
 const BOUCHES = ['jarre', 'chauffeur', 'coursier', 'porte', 'postier', 'veilleur'] as const;
 
 export class Banque {

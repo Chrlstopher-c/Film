@@ -65,7 +65,7 @@ Brique, fer riveté (rivets de 20 mm, K-M06), passerelles superposées ; la clas
 
 ## Le paradoxe et le conflit
 
-La nation qui coule le plus de corps est celle où le moins d'Ouvrés possèdent le leur : 2 % (K-A02). Et la Fonderie elle-même n'est pas libre. L'eau de ses chaudières (990 m³/h, K-N04) descend des réservoirs des [Cantons](cantons-du-ressort.md) ; ses barges de houille et son unique mer passent par les portes de la [Ligue des Écluses](ligue-des-ecluses.md). La compagnie qui menace de couper la vapeur peut être coupée de l'amont comme de l'aval. En l'an 94, la clause de péage de la Paix de la Vanne Ouverte, conclue pour 63 ans (local), échoit à la fin de la saison des Purges.
+La nation qui coule le plus de corps est celle où le moins d'Ouvrés possèdent le leur : 2 % (K-A02). Et la Fonderie elle-même n'est pas libre. L'eau de ses chaudières (990 m³/h, K-N04) descend des réservoirs des [Cantons](cantons-du-ressort.md) ; ses barges de houille et, dès que le Port de la Trempe prend dans les glaces, tout son trafic de mer passent par les portes de la [Ligue des Écluses](ligue-des-ecluses.md). La compagnie qui menace de couper la vapeur peut être coupée de l'amont comme de l'aval. En l'an 94, la clause de péage de la Paix de la Vanne Ouverte, conclue pour 63 ans (local), échoit à la fin de la saison des Purges.
 
 ## Vu depuis Hautfourneau
 

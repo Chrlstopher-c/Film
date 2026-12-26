@@ -8,7 +8,7 @@ Une industrie est une file de transformations de chaleur. La houille donne la va
 
 La chaîne d'un corps commence à la refonte. Le tri à l'étincelle écarte le cuivre et le soufre, qui fendent l'acier (voir [métallurgie](../techniques/metallurgie.md)). Le haut fourneau, le convertisseur et le creuset donnent trois qualités. Les pièces sont coulées, forgées, tournées aux normes de la Fonderie (K-M01 à K-M07) : modules autorisés, filetage à 55 degrés, rivets de 3 à 20 mm. Puis les ateliers de montage, où des Bras et des gabarits réunissent ossature, accumulateur (6,5 kg, K-E01), batterie, régulateur et livret.
 
-La capitale coule environ 130 corps par jour (local), 52 000 par an, dont 40 pour l'exportation. Cela fait 18,9 t de métal refondu par jour, et surtout 546 000 th de créances neuves par jour (130 × 4 200). La production réelle de la Fonderie n'est pas le métal : ce sont des dettes à corps.
+La capitale coule environ 130 corps par jour (local), 52 000 par an, dont 40 pour l'exportation. Cela fait 18,9 t de métal coulé par jour, pris pour l'essentiel sur les morts récents ([refonte](../societe/fonderie/procedure-de-refonte.md)), et surtout 546 000 th de créances neuves par jour (130 × 4 200). La production réelle de la Fonderie n'est pas le métal : ce sont des dettes à corps.
 
 La paie de l'atelier est uniforme, 14 th pour douze heures (K-A02), jamais versée aux endettés (K-A03). L'atelier n'a donc pas de salaire à décaisser : sa seule dépense de chaleur est la vapeur qu'il consomme et qu'il revend en injections aux mêmes corps.
 
@@ -34,7 +34,7 @@ La machine de Numérie Vautrin, endettée, manque de 20 000 pièces (voir [calcu
 
 ## Contradiction
 
-Toute amélioration de rendement menace un revenu. La turbine, l'acier neuf, le transformateur du Voltar, la machine qui choisit sa carte : chacun ferait perdre à la compagnie la rareté qui lui sert de laisse. Elle les achète, les enferme ou les laisse mourir sur le banc. Pourtant la houille s'épuise vers l'an 138, et la seule chose qui allonge le sursis est l'économie de charbon qu'elle refuse. La Fonderie protège sa rente contre sa propre survie.
+Toute amélioration de rendement menace un revenu. La turbine, l'acier neuf, le transformateur du Voltar, la machine qui choisit sa carte : chacun ferait perdre à la compagnie la rareté qui lui sert de laisse. Elle les achète, les enferme ou les laisse mourir sur le banc. Pourtant la houille est comptée : 138, disent les comptes officiels de l'an 68, et [plus tôt au rythme actuel](../ressources/epuisement.md). Or la seule chose qui allonge le sursis est l'économie de charbon qu'elle refuse. La Fonderie protège sa rente contre sa propre survie.
 
 ## Vu depuis Hautfourneau
 

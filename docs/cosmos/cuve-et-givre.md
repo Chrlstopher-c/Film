@@ -40,7 +40,7 @@ Les plaques de Givre sont moins protégées que le Registre des Flux, parce qu'e
 
 ## Vu depuis Hautfourneau
 
-Cuve est le point blanc le plus stable du ciel après la Scorie ; aux Arcades on le prend pour le signal d'un aérostat. Les Quatre Dés ne se voient qu'en lunette, mais chaque horloge-mère du Bassin est recalée sur leurs éclipses, et le Vannier qui coupe un quartier « à l'heure » obéit à une lune de Cuve sans le savoir. Givre n'est connu en ville que par une enseigne d'alcôve glaciale aux Presses, « Au Givre », 2 th la nuit chauffée (K-A09).
+Cuve est le point blanc le plus stable du ciel après la Scorie ; aux Arcades on le prend pour le signal d'un aérostat. Les Quatre Dés ne se voient qu'en lunette, mais chaque horloge-mère du Bassin est recalée sur leurs éclipses, et le Vannier qui coupe un quartier « à l'heure » obéit à une lune de Cuve sans le savoir. Givre n'est connu en ville que par une enseigne d'alcôve aux Presses, « Au Givre », 2 th la nuit chauffée (K-A09).
 
 ## À l'image
 

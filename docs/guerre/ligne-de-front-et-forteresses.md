@@ -8,7 +8,7 @@ Il n'y a pas de front continu sur Enclume : il y a des chapelets de feux. Une fo
 ## Comment ça marche
 La frontière du Bassin avec la Fonte est la Ligne Froide : 16 km démantelés sur environ 1 400 km (local), 22 400 km², à 2 720 km de Hautfourneau. Du côté du Bassin, un four de veille tous les 16 km, soit 88 forts de 300 gabarits (local). Du côté du Seuil, les Piliers gardent leurs fours de halte. Chaque four brûle environ 0,75 t de houille par jour pour sa garnison : 66 t pour la ligne, un train quotidien avec un jour d'avance au pire.
 
-Les règles de garde sont thermiques. Une sentinelle avance de 8 km puis revient : le reste de sa cuve est son retour. La nuit, la distance baisse à mesure que le vent fraîchit (13 km à -55 °C, 7 km avec une bise doublant la perte). Les forts communiquent par sémaphores à lampes, et par coups frappés sur les rails.
+Les règles de garde sont thermiques. Une sentinelle branche sa pompe de passage, avance de 8 km puis revient : la seconde moitié de sa portée est son retour. La nuit, le vent raccourcit la portée totale (15 km à −20 °C, 8 km avec une bise doublant la perte), et la sentinelle fait demi-tour à la moitié. Les forts communiquent par sémaphores à lampes, et par coups frappés sur les rails.
 
 ## Éléments nommés
 

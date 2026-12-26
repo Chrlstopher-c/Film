@@ -25,7 +25,7 @@ Salut entre fidèles : au lieu de se toucher, chacun pose la main sur le tuyau q
 Reste du Jour Sans Bruit, où l'on montait la pression d'un bar par heure en écoutant la tôle. Trente fidèles assis, le front contre une cuve hors service, et un seul Purgeur qui ouvre un pointeau au quart de dent. Au premier tintement anormal, tous se lèvent. Deux salles des Presses ont ainsi trouvé une fissure avant la rupture.
 
 ### CRO-CHAUD-03 Le rendu d'eau
-Au mort, on purge la tête (0,5 L, K-T04) et la cuve (6,5 kg, K-E01) non dans le caniveau mais dans un robinet de retour, par un tube de fer-blanc que la famille apporte. Cent rendus par jour (local) ne font que 650 kg, rien devant les 810 t/h de condensats. Les Dévots le savent. Ils le font pour que le mort ne soit pas compté dans les 55 % perdus.
+Au mort, on purge la tête (0,5 L, K-T04) et la cuve (6,5 kg, K-E01) non dans le caniveau mais dans un robinet de retour, par un tube de fer-blanc que la famille apporte. Cent rendus par jour (local) ne font que 700 kg, rien devant les 810 t/h de condensats. Les Dévots le savent. Ils le font pour que le mort ne soit pas compté dans les 55 % perdus.
 
 ### CRO-CHAUD-04 La trappe du Premier Ballon
 Le premier réservoir de la ville, hors service, est enfermé à l'intérieur de la Chaudière actuelle ([histoire](../histoire/allumage-et-fondation.md)). Les chauffeurs y passent la main par une trappe ; la tôle est polie au point du contact. La compagnie vend l'accès aux Dévots 2 th (local), une visite par fournée. La file fait trente corps, chacun tient sa monnaie serrée pour qu'on ne la lui débite pas deux fois.

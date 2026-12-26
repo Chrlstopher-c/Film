@@ -6,9 +6,9 @@ Domaine [Guerre et armées](README.md). Liens : [mécaniciens et dispensaires](.
 Le corps appartient à la Fonderie (R-S02). Perdre un bras à la guerre, c'est abîmer un bien qui n'est pas à soi : la part manquante reste due, et le remplacement se facture. Un brigadier rentre avec plus de dette et moins de moyens de la réduire. Comme sa solde de guerre n'a jamais été versée (K-A03), il n'a pas d'épargne.
 
 ## Comment ça marche
-Six années de guerre, soit 2 400 jours, ajoutent au livret environ 3 840 th (−1,6 th par jour, K-A07). Un retour sans emploi est pire : sans les 14 th inscrits, les intérêts (3 th, K-A06), la vapeur (8 th, K-A04) et les batteries (4,6 th, K-A05) montent la dette de 15,6 th par jour, soit environ 6 240 th par an, près d'un corps et demi de série VII. Personne ne tient longtemps : il faut un métier, une béquille de laiton et un tampon.
+Six années de guerre, soit 2 400 jours, ajoutent au livret environ 3 840 th (−1,6 th par jour, K-A07). Un retour sans emploi est pire. À vivre comme en service, sans les 14 th inscrits, les intérêts (3 th, K-A06), la vapeur (8 th, K-A04) et les batteries (4,6 th, K-A05) montent la dette de 15,6 th par jour, soit environ 6 240 th par an, près d'un corps et demi de série VII. Au vingtième jour les postes n'avancent plus rien ([chômage](../travail/chomage-et-insolvabilite.md)) ; abrité en alcôve, le vétéran creuse encore de 9 th par jour (local). Personne ne tient longtemps : il faut un métier, une béquille de laiton et un tampon.
 
-Le barème des pertes, affiché aux dispensaires (local), fixe le prix des pièces : une main 90 th, un bras 420 th, une jambe 560 th, un régulateur jamais remplacé. La greffe hors barème, donnée par un ami ou un camarade, est illégale depuis 84 (Loi du Tampon, local).
+Le barème des pertes, affiché aux dispensaires (local), fixe le prix des pièces : un avant-bras avec sa main 90 th, un bras entier 420 th, une jambe 560 th, un régulateur jamais remplacé. La greffe hors barème, donnée par un ami ou un camarade, est illégale depuis 84 (Loi du Tampon, local).
 
 ## Éléments nommés
 

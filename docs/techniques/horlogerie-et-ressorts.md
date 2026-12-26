@@ -6,7 +6,7 @@ Domaine : [Techniques du monde](README.md). Un Ouvré pense au rythme d'un balan
 Un ressort spiral rend peu à peu le travail qu'on lui a donné. L'échappement empêche qu'il le rende d'un coup : un balancier oscille à fréquence fixe et libère une dent par oscillation (R-M07). La cause économique est la densité d'énergie, très faible. Un ressort d'acier sollicité à 1 500 MPa (local) emmagasine σ²/6E, soit environ 240 J par kilogramme. Il suffit pour un esprit, pas pour une jambe. Stocker la charge d'un accumulateur de gabarit, 26,6 Wh (K-E04), demanderait 400 kg de ressort.
 
 ## Comment ça marche
-La régulation d'un gabarit demande 0,2 mW (local). Sur 30 h (K-E13), cela fait 21,6 J, soit 130 g de lame à 70 % de restitution. Le barillet tient dans le creux d'une main d'acier, se remonte par la marche ou par la clé carrée de 9 mm (K-E14). Un rat de [menuaille](../ecologie/machines-sauvages.md) qui dépense 1 W pendant une heure (K-B01) emporte 22 g de ressort : voilà pourquoi la menuaille court par saccades puis attend qu'on la remonte.
+Le train de la régulation d'un gabarit demande 127 J sur 30 h (K-E13), environ 1,2 mW ; il faut pour cela 0,80 kg de lame, qui en rend 134 ([barillet](../automate/regulateur/barillet-et-remontage.md)). Le barillet tient dans le creux d'une main d'acier, se remonte par la marche ou par la clé carrée de 9 mm (K-E14). Un [rat de laiton](../bestiaire/menuaille/rats-de-laiton.md), qui roule à 0,24 W (K-B01), porte 120 g de ressort pour 29 J, de quoi courir cinquante mètres : voilà pourquoi la menuaille court par saccades puis cherche un arbre où se remonter.
 
 La précision se joue sur la température. Un spiral d'acier non compensé perd environ 10 s par jour et par degré de plus (calcul sur la perte de raideur de l'acier). De 20 à 60 °C, l'esprit prendrait 7 minutes de retard par jour. Le remède est le balancier bimétallique : jante coupée, laiton dehors, acier dedans ; quand il fait chaud, les bras se courbent vers l'axe et compensent. La compensation n'est exacte qu'à deux températures. Au-delà de 60 °C (K-T01), rien ne rattrape l'écart, et les huiles se fluidifient jusqu'à fuir les paliers. Détails du mécanisme : [échappement et balancier](../automate/regulateur/echappement-et-balancier.md).
 
@@ -44,6 +44,6 @@ Un spiral qui ne se dilate pas reculerait la limite des 60 °C. Les Ouvrés pour
 Un spiral des Cantons vaut 60 th (local), plus de quatre journées (K-A02). On en voit les faux, bleuis à la peinture, sur les étals des Galeries. Les vrais arrivent en boîtes de fer-blanc plombées, par la [route des matières](../economie-mondiale/matieres-premieres-et-routes.md). Qu'un convoi soit bloqué et les ateliers d'arrêt se remplissent d'Ouvrés qui attendent, immobiles, une pièce de 2 g.
 
 ## À l'image
-1. Très gros plan : dans un hublot, le balancier bimétallique s'ouvre et se referme d'un cheveu de fil quand une porte de four s'entrouvre.
+1. Très gros plan : dans un hublot, le balancier bimétallique s'ouvre et se referme de l'épaisseur d'un fil quand une porte de four s'entrouvre.
 2. Plan moyen : un bleuisseur fait glisser la lame devant le foyer ; la couleur court du jaune au violet au bleu, il plonge.
 3. Plan large des Cantons : sous la neige, des dizaines de masses montent et descendent à des vitesses différentes dans des puits à claire-voie, et aucune cheminée ne fume (R-D03).

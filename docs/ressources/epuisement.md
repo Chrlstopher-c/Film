@@ -61,7 +61,7 @@ Le stock de guerre de la Casse finit vers 105 et mettra 4 millions d'Ouvrés dev
 La Gérante a un argument : une date de fin vaudrait zéro à toute signature. Les ateliers cesseraient d'embaucher, les Cantons couperaient le crédit, la ville se battrait pour les derniers tas vingt ans trop tôt. Elle a raison sur la panique. Elle a tort de croire que le silence ne coûte rien : chaque année de retard sur les économies est une année brûlée. Les Vanniers voient leurs tables de consommation monter depuis 60 ans et les attribuent aux fuites. Les mineurs de Culot voient les tailles s'éloigner. Personne ne rapproche les deux, sauf une comptable au pesage (R-F06).
 
 ## Vu depuis Hautfourneau
-La ville vit déjà avec l'épuisement sans son nom : seau plus petit, conduites tièdes en fin de nuit, chalands à moitié chargés qu'on dit retenus par la glace. Le [Foyer](../cosmos/le-foyer-etoile-mourante.md) pâlit sur des siècles ; la houille manquera du vivant de ceux qui lisent les affiches. La Fonderie montre le premier au ciel et ne dit rien de l'autre sous les pieds.
+La ville vit déjà avec l'épuisement sans son nom : seau plus petit, conduites tièdes en fin de nuit, chalands à moitié chargés qu'on dit retenus par la glace. Le [Foyer](../cosmos/le-foyer-etoile-mourante.md) pâlit sur des siècles ; la houille manquera du vivant de ceux qui lisent les affiches. La Fonderie paie le silence sur le premier et ne dit rien de l'autre sous les pieds.
 
 ## À l'image
 1. Quai de la Gueuse à la nuit tombée : la vieille comptable écrit un tonnage, l'efface, l'écrit de nouveau, un chaland vide derrière elle.

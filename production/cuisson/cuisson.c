@@ -8,6 +8,10 @@
  *  - A : moyenne spherique de la luminance ; une lampe d'intensite I a la distance r donne A = I/(4 pi r^2).
  *  - emission d'un triangle : luminance (cd/m2) de sa face avant, comptee dans lampes.bin.
  *  - lecture : p + n * 0,5 * cellule, voir lecture.glsl.
+ *  - un verre ou un globe opaque autour d'une lampe l'eteint : le retirer de scene.bin, le marquer
+ *    translucide, ou donner a la lampe un rayon plus grand que lui.
+ *  - portee.bin (en plus du contrat) : jusqu'ou chaque cellule reste du bon cote d'une paroi,
+ *    sur les six axes ; sert a lireVolumeMur contre les fuites au pied des murs minces.
  */
 #define _POSIX_C_SOURCE 200809L
 #include <float.h>
@@ -145,15 +149,21 @@ static void construire_bvh(Tri *brut, uint32_t n) {
     for (uint32_t i = 0; i < n; i++) {
         V3 a = brut[i].v0, b = add(a, brut[i].e1), c = add(a, brut[i].e2);
         const float s[3][3] = {{a.x, a.y, a.z}, {b.x, b.y, b.z}, {c.x, c.y, c.z}};
+        /* la boite doit couvrir la marge barycentrique de touche(), qui grandit avec le triangle */
+        float marge = 1e-4f + 5e-5f * maxi(norme(brut[i].e1), norme(brut[i].e2));
         for (int k = 0; k < 3; k++) {
-            p[i].mn[k] = mini(s[0][k], mini(s[1][k], s[2][k])) - 1e-4f;
-            p[i].mx[k] = maxi(s[0][k], maxi(s[1][k], s[2][k])) + 1e-4f;
+            p[i].mn[k] = mini(s[0][k], mini(s[1][k], s[2][k])) - marge;
+            p[i].mx[k] = maxi(s[0][k], maxi(s[1][k], s[2][k])) + marge;
             p[i].c[k] = 0.5f * (p[i].mn[k] + p[i].mx[k]);
         }
         p[i].id = i;
     }
-    noeuds = alloue(sizeof *noeuds * (2u * (size_t)n + 2));
-    nnoeuds = 1;
+    /* aligne, racine seule : chaque paire de soeurs tient dans une ligne de cache */
+    size_t taille = (sizeof *noeuds * (2u * (size_t)n + 2) + 63) & ~(size_t)63;
+    noeuds = aligned_alloc(64, taille);
+    if (!noeuds) { fprintf(stderr, "cuisson : memoire insuffisante (%zu octets)\n", taille); exit(1); }
+    memset(noeuds, 0, taille);
+    nnoeuds = 2;
     if (n) construire(p, 0, 0, n, 0);
     tris = alloue(sizeof *tris * n);
     for (uint32_t i = 0; i < n; i++) tris[i] = brut[p[i].id];
@@ -177,6 +187,21 @@ static inline int boite(const Noeud *n, const Rayon *r, float tmax, float *entre
     q = _mm_min_ps(q, _mm_movehl_ps(q, q)); q = _mm_min_ss(q, _mm_shuffle_ps(q, q, 1));
     *entree = _mm_cvtss_f32(p);
     return _mm_comile_ss(p, q);
+}
+
+/* Le meme test sur deux boites soeurs a la fois : bit 0 = n[0] touchee, bit 1 = n[1]. */
+static inline int boites(const Noeud *n, const Rayon *r, float tmax, float *ta, float *tb) {
+    __m256 o = _mm256_set_m128(r->o4, r->o4), inv = _mm256_set_m128(r->inv4, r->inv4);
+    __m256 bas = _mm256_blend_ps(_mm256_loadu2_m128(n[1].mn, n[0].mn), _mm256_setzero_ps(), 0x88);
+    __m256 haut = _mm256_blend_ps(_mm256_loadu2_m128(n[1].mx, n[0].mx), _mm256_set1_ps(tmax), 0x88);
+    __m256 a = _mm256_mul_ps(_mm256_sub_ps(bas, o), inv), b = _mm256_mul_ps(_mm256_sub_ps(haut, o), inv);
+    __m256 p = _mm256_min_ps(a, b), q = _mm256_max_ps(a, b);
+    p = _mm256_max_ps(p, _mm256_permute_ps(p, 0x4e)); p = _mm256_max_ps(p, _mm256_permute_ps(p, 0xb1));
+    q = _mm256_min_ps(q, _mm256_permute_ps(q, 0x4e)); q = _mm256_min_ps(q, _mm256_permute_ps(q, 0xb1));
+    *ta = _mm256_cvtss_f32(p);
+    *tb = _mm_cvtss_f32(_mm256_extractf128_ps(p, 1));
+    int m = _mm256_movemask_ps(_mm256_cmp_ps(p, q, _CMP_LE_OQ));
+    return (m & 1) | ((m >> 3) & 2);
 }
 
 static inline int touche(const Tri *t, const Rayon *r, float tmax, float *th) {
@@ -214,7 +239,7 @@ static int tracer(const Rayon *r, float tmax, int opaques, float *t_sortie) {
             }
         } else {
             float ta, tb;
-            int a = boite(&noeuds[n->g], r, tmax, &ta), b = boite(&noeuds[n->g + 1], r, tmax, &tb);
+            int m = boites(&noeuds[n->g], r, tmax, &ta, &tb), a = m & 1, b = m >> 1;
             if (a && b) {
                 uint32_t pres = n->g, loin = n->g + 1;
                 if (tb < ta) { pres++; loin--; float x = ta; ta = tb; tb = x; }
@@ -245,14 +270,17 @@ static int sonder(V3 o, V3 d, float u, float *t_sortie) {
     }
 }
 
-/* Transmission entre deux points : 0 si un opaque coupe, moitie par paroi translucide. */
-static float transmission(V3 a, V3 b) {
+/* Transmission entre deux points : 0 si un opaque coupe, moitie par paroi translucide.
+ * memo (facultatif, propre a une cellule pour rester reproductible) : dernier triangle occultant. */
+static float transmission(V3 a, V3 b, uint32_t *memo) {
     V3 d = sub(b, a);
     float l = norme(d);
     if (!ntris || l < 1e-6f) return 1.f;
     Rayon r = rayon(a, mul(d, 1.f / l));
     float tmax = l - 1e-4f, tr = 1.f, e;
     uint32_t pile[96]; int haut = 0;
+    float t0;                         /* des rayons d'ombre voisins butent souvent sur le meme triangle */
+    if (memo && *memo < ntris && touche(&tris[*memo], &r, tmax, &t0)) return 0.f;
     if (!boite(&noeuds[0], &r, tmax, &e)) return 1.f;
     pile[haut++] = 0;
     while (haut) {
@@ -261,12 +289,14 @@ static float transmission(V3 a, V3 b) {
             for (uint32_t i = n->g; i < n->g + n->n; i++) {
                 float t;
                 if (!touche(&tris[i], &r, tmax, &t)) continue;
-                if (!(tris[i].drapeaux & TRANSLUCIDE)) return 0.f;
+                if (!(tris[i].drapeaux & TRANSLUCIDE)) { if (memo) *memo = i; return 0.f; }
                 tr *= 0.5f;
             }
         } else {
-            if (boite(&noeuds[n->g], &r, tmax, &e)) pile[haut++] = n->g;
-            if (boite(&noeuds[n->g + 1], &r, tmax, &e)) pile[haut++] = n->g + 1;
+            float ta, tb;
+            int m = boites(&noeuds[n->g], &r, tmax, &ta, &tb);
+            if (m & 1) pile[haut++] = n->g;
+            if (m & 2) pile[haut++] = n->g + 1;
         }
     }
     return tr;
@@ -362,7 +392,8 @@ static void departs(V3 p, uint32_t *g, V3 *s, uint64_t *rayons) {
         if (l > 1e-6f) {
             Rayon r = rayon(p, mul(d, 1.f / l));
             (*rayons)++;
-            if (tracer(&r, l, 1, &t) >= 0) q = add(p, mul(d, 0.8f * t / l));
+            /* un peu au dela du point tire : pose sur la paroi, il la traverserait */
+            if (tracer(&r, l + 1e-3f * cellule, 1, &t) >= 0) q = add(p, mul(d, 0.8f * mini(t, l) / l));
         }
         s[k] = q;
     }
@@ -372,6 +403,7 @@ static void eclairer_lampes(size_t c, Lum *l, uint64_t *rayons) {
     V3 p = pos[c], dep[OMBRES];
     uint32_t g = hache((uint32_t)c * 0x9e3779b9u + 5u);
     int prets = 0;
+    uint32_t occulteur = UINT32_MAX;
     for (uint32_t j = 0; j < nlampes; j++) {
         const Lampe *L = &lampes[j];
         V3 v = sub(L->p, p);
@@ -396,7 +428,7 @@ static void eclairer_lampes(size_t c, Lum *l, uint64_t *rayons) {
             float z = 2 * alea(&g) - 1, phi = 2 * PI_F * alea(&g), h = sqrtf(maxi(0, 1 - z * z));
             V3 w = v3(h * cosf(phi), z, h * sinf(phi));
             if (dot(w, sub(dep[k], L->p)) < 0) w = mul(w, -1);
-            vis += transmission(dep[k], add(L->p, mul(w, L->rayon)));
+            vis += transmission(dep[k], add(L->p, mul(w, L->rayon)), &occulteur);
         }
         *rayons += OMBRES;
         ajoute(l, val * vis / OMBRES, dir);
@@ -418,7 +450,7 @@ static uint64_t calculer_liens(void) {
             size_t v = indice(x, y, z);
             if (!valide[v]) continue;
             rayons++;
-            if (transmission(pos[c], pos[v]) > 0) liens[c] |= 1u << code;
+            if (transmission(pos[c], pos[v], NULL) > 0) liens[c] |= 1u << code;
         }
     }
     return rayons;
@@ -459,7 +491,7 @@ static void lire_volume(const Sonde *vol, V3 h, V3 n, V3 vers, float *e_ciel, fl
         if (best < 0) break;
         essayes |= 1 << best;
         if (hors) ancre = best;
-        else { (*rayons)++; if (transmission(depart, pos[coin[best]]) > 0) ancre = best; }
+        else { (*rayons)++; if (transmission(depart, pos[coin[best]], NULL) > 0) ancre = best; }
     }
     *e_ciel = *e_lampes = 0;
     if (ancre < 0) return;
@@ -520,6 +552,50 @@ static void dilater(Sonde *vol) {
     }
     #undef VOISINES
     free(etat); free(file); free(suite);
+}
+
+static void echec(const char *quoi, const char *chemin);
+
+/* ---------- portee des cellules le long des axes ---------- */
+#define PORTEE_ZERO 96      /* octet d'une borne posee sur le centre de la cellule */
+#define PORTEE_PAS 64       /* pas par cellule ; 255 = aucune paroi a portee */
+#define PORTEE_MAX 1.5f     /* au dela (en cellules) le lecteur n'interroge jamais la cellule */
+
+static inline V3 centre_de(size_t c) {
+    int i = (int)(c % (size_t)nx), j = (int)(c / (size_t)nx % (size_t)ny), k = (int)(c / (size_t)nx / (size_t)ny);
+    return add(origine, v3((i + 0.5f) * cellule, (j + 0.5f) * cellule, (k + 0.5f) * cellule));
+}
+
+/* Texture 3D nx x ny x 2nz : tranches [0,nz[ = -x,+x,-y,+y ; tranches [nz,2nz[ = -z,+z.
+ * Octet = borne signee depuis le CENTRE de la cellule ; cellule invalide : tout a 0 (jamais lue). */
+static uint64_t ecrire_portee(const char *dossier) {
+    uint8_t *o = alloue(ncell * 8);
+    uint64_t rayons = 0;
+    #pragma omp parallel for schedule(dynamic, 64) reduction(+ : rayons)
+    for (size_t c = 0; c < ncell; c++) {
+        o[4 * (ncell + c) + 3] = 255;
+        if (!valide[c]) continue;
+        V3 ec = sub(pos[c], centre_de(c));
+        const float e[3] = {ec.x / cellule, ec.y / cellule, ec.z / cellule};
+        for (int cote = 0; cote < 6; cote++) {
+            int a = cote / 2;
+            float s = cote & 1 ? 1.f : -1.f, depart = s * e[a], reste = PORTEE_MAX - depart, t = 0;
+            uint8_t v = 255;
+            if (reste > 0) {
+                Rayon r = rayon(pos[c], v3(a == 0 ? s : 0, a == 1 ? s : 0, a == 2 ? s : 0));
+                rayons++;
+                if (tracer(&r, reste * cellule, 1, &t) >= 0)      /* arrondi vers le bas : prudent */
+                    v = (uint8_t)borne(floorf((depart + t / cellule) * PORTEE_PAS) + PORTEE_ZERO, 0, 254);
+            }
+            o[cote < 4 ? 4 * c + cote : 4 * (ncell + c) + cote - 4] = v;
+        }
+    }
+    char chemin[4096];
+    snprintf(chemin, sizeof chemin, "%s/portee.bin", dossier);
+    FILE *f = fopen(chemin, "wb");
+    if (!f || fwrite(o, 8, ncell, f) != ncell || fclose(f)) echec("ecriture impossible", chemin);
+    free(o);
+    return rayons;
 }
 
 /* ---------- entrees et sorties ---------- */
@@ -627,7 +703,8 @@ int main(int argc, char **argv) {
     cellule = strtof(argv[10], 0);
     if (argc > 11) nrayons = atoi(argv[11]);
     if (argc > 12) nrebonds = atoi(argv[12]);
-    if (nx < 1 || ny < 1 || nz < 1 || !(cellule > 0) || nrayons < 8 || nrayons > 65536 || nrebonds < 0 ||
+    if (nx < 1 || ny < 1 || nz < 1 || !(cellule > 0) || !isfinite(cellule) ||
+        !isfinite(origine.x) || !isfinite(origine.y) || !isfinite(origine.z) || nrayons < 8 || nrayons > 65536 || nrebonds < 0 ||
         (double)nx * ny * nz > 64e6) {
         fprintf(stderr, "cuisson : grille ou reglages invalides\n");
         return 2;
@@ -659,8 +736,8 @@ int main(int argc, char **argv) {
         Impact *tmp = alloue(sizeof *tmp * nrayons);
         #pragma omp for schedule(dynamic, 16)
         for (size_t c = 0; c < ncell; c++) {
-            int i = (int)(c % (size_t)nx), j = (int)(c / (size_t)nx % (size_t)ny), k = (int)(c / (size_t)nx / (size_t)ny);
-            V3 p = add(origine, v3((i + 0.5f) * cellule, (j + 0.5f) * cellule, (k + 0.5f) * cellule));
+            /* leger decalage : un centre pose exactement sur un sol verrait a travers lui */
+            V3 p = add(centre_de(c), mul(v3(0.0043f, 0.0071f, 0.0057f), cellule));
             directions(c, dirs);
             Impact *imp = cache ? cache + c * nrayons : tmp;
             Sondage s = lancer(p, c, dirs, imp);
@@ -732,6 +809,8 @@ int main(int argc, char **argv) {
     }
     double t_rebonds = omp_get_wtime();
 
+    uint64_t r_portee = ecrire_portee(sortie);
+    double t_portee = omp_get_wtime() - t_rebonds;
     dilater(vol);
     float max_ciel = centile(vol, 0), max_lampes = centile(vol, 1);
     ecrire(sortie, "ciel.bin", vol, 0, max_ciel);
@@ -744,12 +823,13 @@ int main(int argc, char **argv) {
             origine.x, origine.y, origine.z, nx, ny, nz, cellule, max_ciel, max_lampes);
     if (fclose(f)) echec("ecriture impossible", chemin);
 
-    double t1 = omp_get_wtime(), tracage = t_rebonds - t_bvh;
-    uint64_t total = r_sondes + r_ombres + r_liens + r_rebonds;
+    double t1 = omp_get_wtime(), tracage = t_rebonds - t_bvh + t_portee;
+    uint64_t total = r_sondes + r_ombres + r_liens + r_rebonds + r_portee;
     printf("triangles %u  lampes %u  cellules %zu (sorties de la matiere %zu, dilatees %zu)  fils %d\n",
            ntris, nlampes, ncell, sorties, perdues, omp_get_max_threads());
-    printf("rayons : sondes %llu, ombres %llu, liens %llu, rebonds %llu%s\n", (unsigned long long)r_sondes,
+    printf("rayons : sondes %llu, ombres %llu, liens %llu, rebonds %llu, portee %llu%s\n", (unsigned long long)r_sondes,
            (unsigned long long)r_ombres, (unsigned long long)r_liens, (unsigned long long)r_rebonds,
+           (unsigned long long)r_portee,
            cache ? " (impacts gardes en memoire)" : "");
     printf("temps : bvh %.2f s, direct %.2f s, rebonds %.2f s, total %.2f s\n",
            t_bvh - t0, t_direct - t_bvh, t_rebonds - t_direct, t1 - t0);

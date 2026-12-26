@@ -36,7 +36,7 @@ Devant Pierre-Sourde et au flanc du Bigorne, des fosses larges de 30 m remplies 
 Le colosse est la preuve que l'Empire ne peut pas perdre et la raison pour laquelle il ne peut pas gagner. Une ville marcheuse ne fait pas plus de 6 km par jour : assez lente pour qu'on la voie venir de loin, assez lourde pour qu'on ne puisse pas la contourner. La Fonderie en tire ses emprunts de défense, qu'elle vend sur la crainte d'une arrivée qu'aucun calendrier ne place avant plus d'un an.
 
 ## Vu depuis Hautfourneau
-Le colosse vit dans la mémoire des affiches : le Tertre-Marchant couché, foyer ouvert. Les grues de chantier rappellent le spectacle, et des chauffeurs au repos refusent de marcher sous leurs flèches. Par nuit calme, les faubourgs sud entendent ou croient entendre le Pas : un coup toutes les cinq secondes dans le sol gelé.
+Le colosse vit dans la mémoire des affiches : le Tertre-Marchant couché, foyer ouvert. Les grues de chantier rappellent le spectacle, et des chauffeurs au repos refusent de marcher sous leurs flèches. Par nuit calme, les faubourgs est jurent entendre le Pas, un coup toutes les cinq secondes dans le sol gelé. Aucun porteur n'approche à moins de 2 700 km : ils entendent des pilons de forge.
 
 ## À l'image
 1. Contre-plongée : un pied de 40 m² descend sur la neige, la glace craque en étoile, puis une jambe entière s'enfonce d'un étage.

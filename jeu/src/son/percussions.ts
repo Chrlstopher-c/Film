@@ -15,7 +15,8 @@ function plaque(graine: number, f0: number, n: number, t60: number): Mode[] {
   const m: Mode[] = [];
   let f = f0;
   for (let i = 0; i < n; i++) {
-    m.push([f, a.entre(0.25, 1) / Math.sqrt(1 + i * 0.25), t60 * a.entre(0.35, 1.2) / (1 + i * 0.07)]);
+    // les modes très graves rayonnent mal : on les retient, la tôle reste du métal
+    m.push([f, (a.entre(0.25, 1) * Math.min(1, Math.sqrt(f / 380))) / Math.sqrt(1 + i * 0.12), t60 * a.entre(0.35, 1.2) / (1 + i * 0.07)]);
     f *= a.entre(1.07, 1.24);
   }
   return m;
@@ -79,8 +80,8 @@ export const pilon: Recette = (sr, al) => {
 
 export const rivet: Recette = (sr, al) => {
   const s = vide(sr, 0.6);
-  resonne(s, sr, 0, varie(plaque(311, 190, 16, 0.28), al, 0.01), contact(sr, 0.00028), 0.45);
-  resonne(s, sr, 0, varie([[3140, 0.35, 0.09], [5020, 0.2, 0.05]], al), contact(sr, 0.00012));
+  resonne(s, sr, 0, varie(plaque(311, 190, 16, 0.28), al, 0.01), contact(sr, 0.0002), 0.4);
+  resonne(s, sr, 0, varie([[1480, 0.4, 0.07], [3140, 0.55, 0.09], [5020, 0.32, 0.05]], al), contact(sr, 0.00012));
   ajoute(s, grain(sr, al, 0.012, 2600, 0.7), sr, 0, 0.8);
   return bords(s, sr, 0.08);
 };
@@ -114,10 +115,10 @@ export function pas(surface: 'pave' | 'tole' | 'grille' | 'escalier', classe: 0 
     const poids = contact(sr, 0.0045 * lourd);
     const pied: Mode[] = [[1870 * grave, 0.09, 0.07], [3310 * grave, 0.06, 0.045]];
     if (surface === 'pave') {
-      resonne(s, sr, 0, varie([[84 * grave, 0.85, 0.1], [137 * grave, 0.5, 0.075], [226 * grave, 0.25, 0.05]], al, 0.09), poids, lourd);
+      resonne(s, sr, 0, varie([[84 * grave, 0.45, 0.1], [137 * grave, 0.32, 0.075], [226 * grave, 0.22, 0.05]], al, 0.09), poids, lourd);
       for (const [t, g] of [[0, 1], [pointe, 0.55]] as const) {
-        ajoute(s, grain(sr, al, 0.014, 2300 * al.autour(0.3), 1.1), sr, t, 0.55 * g);
-        resonne(s, sr, t, varie([[1090, 0.2, 0.018], [2540, 0.16, 0.012]], al, 0.12), talon, g);
+        ajoute(s, grain(sr, al, 0.014, 2300 * al.autour(0.3), 1.1), sr, t, 1.1 * g);
+        resonne(s, sr, t, varie([[1090, 0.42, 0.022], [2540, 0.34, 0.015], [4180, 0.2, 0.01]], al, 0.12), talon, g);
         resonne(s, sr, t, varie(pied, al, 0.04), talon, g);
       }
       const gravier = bruit(Math.round(sr * 0.11), al);
@@ -127,10 +128,10 @@ export function pas(surface: 'pave' | 'tole' | 'grille' | 'escalier', classe: 0 
       ajoute(s, gravier, sr, 0.008, 0.16);
     } else if (surface === 'tole') {
       const p = plaque(901, 118 * Math.pow(lourd, -0.15), 20, 0.5);
-      resonne(s, sr, 0, varie(p, al, 0.012, 0.6), talon, 0.3 * Math.sqrt(lourd));
-      resonne(s, sr, pointe, varie(p, al, 0.012, 0.6), talon, 0.16 * Math.sqrt(lourd));
-      resonne(s, sr, 0, [[72 * grave, 0.6, 0.12]], poids, lourd);
-      ajoute(s, grain(sr, al, 0.01, 3000, 0.8), sr, 0, 0.35);
+      resonne(s, sr, 0, varie(p, al, 0.012, 0.6), talon, 0.6 * Math.sqrt(lourd));
+      resonne(s, sr, pointe, varie(p, al, 0.012, 0.6), talon, 0.32 * Math.sqrt(lourd));
+      resonne(s, sr, 0, [[72 * grave, 0.28, 0.12]], poids, lourd);
+      ajoute(s, grain(sr, al, 0.01, 3000, 0.8), sr, 0, 0.7);
     } else if (surface === 'grille') {
       const barreaux: Mode[] = [];
       for (const f0 of [618, 655, 702]) BARRE.slice(0, 4).forEach((r, i) => barreaux.push([f0 * r, 0.3 / (1 + i * 0.6), 0.22 / (1 + i * 0.4)]));
@@ -146,11 +147,11 @@ export function pas(surface: 'pave' | 'tole' | 'grille' | 'escalier', classe: 0 
     } else {
       // marche de fonte creuse : la volée entière répond
       const marcheFonte = plaque(433, 176 * Math.pow(lourd, -0.12), 14, 0.42);
-      resonne(s, sr, 0, varie(marcheFonte, al, 0.015, 0.5), contact(sr, 0.0008 * lourd), 0.36 * Math.sqrt(lourd));
-      resonne(s, sr, 0, varie([[63 * grave, 0.8, 0.22], [101 * grave, 0.55, 0.17]], al, 0.05), poids, lourd);
+      resonne(s, sr, 0, varie(marcheFonte, al, 0.015, 0.5), contact(sr, 0.00045 * lourd), 0.66 * Math.sqrt(lourd));
+      resonne(s, sr, 0, varie([[63 * grave, 0.36, 0.22], [101 * grave, 0.3, 0.17]], al, 0.05), poids, lourd);
       resonne(s, sr, pointe, varie(marcheFonte, al, 0.015), talon, 0.13);
       resonne(s, sr, al.entre(0.1, 0.16), varie([[540, 0.2, 0.2], [1230, 0.14, 0.12]], al, 0.02), talon, 0.4);
-      ajoute(s, grain(sr, al, 0.012, 1800, 0.9), sr, 0, 0.3);
+      ajoute(s, grain(sr, al, 0.012, 1800, 0.9), sr, 0, 0.7);
     }
     return bords(s, sr, 0.06);
   };
@@ -261,8 +262,8 @@ export const porteClaque: Recette = (sr, al) => {
   enveloppe(air, sr, (t) => Math.pow(t / 0.18, 2));
   ajoute(s, air, sr, 0, 0.3);
   resonne(s, sr, 0.18, varie([[54, 1, 1.4], [93, 0.9, 1.1], [157, 0.7, 0.85], [243, 0.5, 0.7], [391, 0.35, 0.55], [612, 0.24, 0.4], [938, 0.15, 0.3]], al, 0.012), contact(sr, 0.0042));
-  resonne(s, sr, 0.18, varie(plaque(52, 330, 14, 0.4), al), contact(sr, 0.0007), 0.13);
-  ajoute(s, grain(sr, al, 0.05, 1200, 0.5), sr, 0.18, 0.55);
+  resonne(s, sr, 0.18, varie(plaque(52, 330, 14, 0.4), al), contact(sr, 0.0004), 0.38);
+  ajoute(s, grain(sr, al, 0.05, 1700, 0.5), sr, 0.18, 0.9);
   const loquet = 0.18 + al.entre(0.09, 0.14);
   resonne(s, sr, loquet, varie([[820, 0.3, 0.15], [1910, 0.22, 0.1], [3340, 0.12, 0.07]], al), contact(sr, 0.0002));
   resonne(s, sr, loquet + al.entre(0.05, 0.08), varie([[835, 0.15, 0.1], [1930, 0.1, 0.07]], al), contact(sr, 0.0002));
@@ -283,8 +284,8 @@ export const clocheTram: Recette = (sr, al) => {
 
 export const chocTole: Recette = (sr, al, v) => {
   const s = vide(sr, 1.8);
-  resonne(s, sr, 0, varie(plaque(1200 + v, 92 + 14 * v, 34, 1.2), al), contact(sr, 0.0006), 0.35);
-  ajoute(s, grain(sr, al, 0.02, 1900, 0.6), sr, 0, 0.45);
+  resonne(s, sr, 0, varie(plaque(1200 + v, 92 + 14 * v, 34, 1.2), al), contact(sr, 0.00035), 0.42);
+  ajoute(s, grain(sr, al, 0.02, 2300, 0.6), sr, 0, 0.7);
   return bords(s, sr, 0.3);
 };
 
@@ -292,12 +293,12 @@ export const chocTuyau: Recette = (sr, al, v) => {
   const s = vide(sr, 2.6);
   const f0 = 171 * (1 + v * 0.015);
   const modes: Mode[] = BARRE.flatMap((r, i) => [
-    [f0 * r, 0.8 / (1 + i * 0.5), 2.2 / (1 + i * 0.55)] as const,
-    [f0 * r * 1.0047, 0.5 / (1 + i * 0.5), 1.8 / (1 + i * 0.55)] as const,
+    [f0 * r, [0.35, 0.6, 0.55, 0.42, 0.3][i]!, 2.2 / (1 + i * 0.45)] as const,
+    [f0 * r * 1.0047, [0.22, 0.4, 0.35, 0.26, 0.18][i]!, 1.8 / (1 + i * 0.45)] as const,
   ]);
   modes.push([f0 * 2.02, 0.25, 0.7], [f0 * 4.05, 0.18, 0.45]);
-  resonne(s, sr, 0, varie(modes, al, 0.0015), contact(sr, 0.00035 * al.autour(0.3)));
-  ajoute(s, grain(sr, al, 0.012, 2800, 0.9), sr, 0, 0.35);
+  resonne(s, sr, 0, varie(modes, al, 0.0015), contact(sr, 0.00018 * al.autour(0.3)));
+  ajoute(s, grain(sr, al, 0.012, 3400, 0.9), sr, 0, 0.6);
   return bords(s, sr, 0.4);
 };
 

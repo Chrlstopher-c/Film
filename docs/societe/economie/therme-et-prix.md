@@ -61,18 +61,21 @@ La dernière colonne divise le prix par le solde de 1,6 th (K-A07) : des jours d
 | | **Amendes** | | | |
 | 33 | Seuil sous la bague de cendre | 40 | 25 | ENE-FLUX-CENDRE |
 | 34 | Plomb de passage rompu | 12 | 7,5 | FRO-DOU-03 |
+| | **Visites** | | | |
+| 35 | Visite de suspension, par l'agent | 6 | 3,8 | SOC-LOI-CODE-04 |
+| 36 | Minute d'arrêt au-delà des quatre | 0,1 | 0,1 | SOC-LOI-CODE-02 |
 | | **Rue, courrier, salles** | | | |
-| 35 | Tronçon de tube pneumatique | 0,5 | 0,3 | COM-TUB |
-| 36 | Place de théâtre aux Arcades | 3 | 1,9 | SPE-THE-06 |
-| 37 | Banc à dossier chauffant | 8 | 5 | SPE-THE-06 |
-| 38 | Tabouret de lunette, l'heure | 1 | 0,6 | VIE-LOIS-04 |
-| 39 | Bague contre l'arrêt | 1,5 | 0,9 | CRO-SUPER |
+| 37 | Tronçon de tube pneumatique | 0,5 | 0,3 | COM-TUB |
+| 38 | Place de théâtre aux Arcades | 3 | 1,9 | SPE-THE-06 |
+| 39 | Banc à dossier chauffant | 8 | 5 | SPE-THE-06 |
+| 40 | Tabouret de lunette, l'heure | 1 | 0,6 | VIE-LOIS-04 |
+| 41 | Bague contre l'arrêt | 1,5 | 0,9 | CRO-SUPER |
 | | **Sans tampon (voir marché noir)** | | | |
-| 40 | Genou de série VII au matricule | 18 | 11,2 | ECM-COR-02 |
-| 41 | Le même, matricule limé | 6 | 3,8 | ECM-COR-02 |
-| 42 | Spiral de régulateur | 60 | 37,5 | ECM-COR |
-| 43 | Batterie d'occasion | 90 | 56,2 | ECM-COR |
-| 44 | Rançon d'un enlèvement | 60 | 37,5 | CRI-BAN-01 |
+| 42 | Genou de série VII au matricule | 18 | 11,2 | ECM-COR-02 |
+| 43 | Le même, matricule limé | 6 | 3,8 | ECM-COR-02 |
+| 44 | Spiral de régulateur | 60 | 37,5 | ECM-COR |
+| 45 | Batterie d'occasion | 90 | 56,2 | ECM-COR |
+| 46 | Rançon d'un enlèvement | 60 | 37,5 | CRI-BAN-01 |
 ## Pièces
 
 ### SOC-ECO-THE-01 Jeton d'un therme
@@ -103,7 +106,7 @@ Un endetté qui en sort un à la buvette attire un huissier : ses 14 th ne lui s
 | Son | Cliquetis de tôle quand la soupape du poste décharge |
 | Défaillance | Chiffre volé : le postier repeint à la main, on conteste |
 
-Texte du tableau : « UN KILO : UN THERME. LIVRET EN MAIN. » La plaque dit « un kilo » et tait les 0,24 kg perdus en purge et en réchauffage de la lance (R-A06). La lance est froide à chaque client, et c'est le client qui la réchauffe.
+Texte du tableau : « UN KILO : UN THERME. LIVRET EN MAIN. » La plaque dit « un kilo » et tait les 0,24 kg perdus en purge et en réchauffage de la lance (R-A06), que l'article 5 du [Code de la chaleur](../lois-et-propagande/code-de-la-chaleur.md) laisse à la charge du corps. La lance est froide à chaque client, et c'est le client qui la réchauffe.
 
 ### SOC-ECO-THE-03 Mesure plombée de burette
 
@@ -131,7 +134,7 @@ Texte du tableau : « UN KILO : UN THERME. LIVRET EN MAIN. » La plaque dit « u
 | Son | Grésil qui glisse, anse qui claque |
 | Défaillance | Grains mouillés : le poids y est, le charbon non |
 
-Retourné devant une porte, le seau vide est un signal de grève interdit depuis 91. La Fonderie ramasse les seaux, et perd à chaque fois un prix de 1,5 th qu'elle doit ensuite refaire.
+Retourné devant une porte, le seau vide est un signal de grève interdit depuis 91. La Fonderie les ramasse, et le propriétaire en rachète un plein pour ravoir une anse.
 
 ### SOC-ECO-THE-05 Fiche de loyer d'alcôve
 

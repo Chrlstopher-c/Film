@@ -38,7 +38,7 @@ Le cuivre voltarien est vendu comme un métal de mine. Or le tonnage débarqué 
 En bas de la ville, la querelle porte sur l'étain. Le brasero d'atelier qui vend une réparation au rabais emploie du pur. Au premier gel, le joint de la burette fuit, puis celui du manomètre. Le plaignant montre une poignée de grains ; le braseur jure avoir posé du tenu, et les deux métaux ont le même éclat le jour de la pose. Seule épreuve : plier la baguette près de l'oreille. L'étain pur crie ; l'allié crie moins. L'écart est mince, et les oreilles des tribunaux sont celles de la Fonderie.
 
 ## Vu depuis Hautfourneau
-Le cuivre est partout et personne ne le possède : conduites verdies sous les fuites (R-V03), numéros frappés sur les barres. L'étain se remarque quand il manque. Aux Galeries, on rentre les burettes contre la conduite tiède pendant le Grand Froid, et l'on jette par-dessus bord celles qui cloquent avant qu'elles contaminent les autres. Les vieilles plaques de fer-blanc des ruelles, désétamées par le gel, rouillent en laissant lire deux réclames superposées.
+Le cuivre est partout et personne ne le possède : conduites verdies sous les fuites (R-V03), numéros frappés sur les barres. L'étain se remarque quand il manque. Aux Galeries, on rentre les burettes contre la conduite tiède pendant le Grand Froid, et l'on jette au caniveau celles qui cloquent avant qu'elles contaminent les autres. Les vieilles plaques de fer-blanc des ruelles, désétamées par le gel, rouillent en laissant lire deux réclames superposées.
 
 ## À l'image
 1. Gros plan : une burette sur un rebord givré ; sa soudure boursoufle, grisonne, et le fond se détache avec une coulée d'huile brune.

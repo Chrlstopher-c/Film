@@ -35,14 +35,14 @@ Trois à cinq semaines de Dégel (local, [climats](../geographie/climats-et-vent
 Les clans des [Vents-Libres](../nations/vents-libres.md) se rassemblent deux fois l'an au-dessus de la Casse. Les aiguillettes et les petits engins à gaz tombés des nefs s'éparpillent après le départ. Le Seuil connaît ainsi deux « pluies » de pièces légères par an, que les bandes vendent aux gréeurs suivants.
 
 ### ECL-SAIS-06 La Nuit des fils
-An 77, saison des Serrages : une éruption du Foyer fit cracher les télégraphes du Bassin et mit un ciel vert jusqu'à Hautfourneau. Les engins à petits moteurs qui couraient sur des rails ou des conduites eurent leurs bobinages brûlés (R-M06), les seuls mécaniques à ressort repartirent. Les nicheurs en gardent une règle : un fil de terre à toute cage, à partir de la quatorzième fournée.
+An 77, saison des Serrages : une éruption du Foyer fit cracher les télégraphes du Bassin et mit un ciel vert jusqu'à Hautfourneau. Les engins à petits moteurs qui couraient sur des rails ou des conduites eurent leurs bobinages brûlés (R-M06), seuls les engins à ressort repartirent. Les nicheurs en gardent une règle : un fil de terre à toute cage, à partir de la quatorzième fournée.
 
 ### ECL-SAIS-07 Le long jour et la longue nuit
 À 79° nord, environ 110 jours de nuit continue (local) puis autant de jour. Les engins à miroirs du [Verre-Blanc](creatures-des-nations-etrangeres.md) s'arrêtent sous le givre et repartent au premier rayon, avec le même grincement que les grands champs.
 
 ## La contradiction
 
-Les Postiers du nord tiennent que la matrice des Voiliers recule : la Nappe avance de 30 m par an et les premiers engins arrivent chaque saison un peu plus tard à la couronne. La Fonderie affiche un climat stable et paie les relevés pour les ranger. Reconnaître la route des Voiliers, c'est reconnaître celle de la glace, et baisser d'autant toute dette à long terme. Sur un point elle a raison : un retard d'arrivée peut venir de vents faibles autant que de la glace.
+Les Postiers du nord tiennent que la glace gagne sur la matrice des Voiliers : la Nappe avance de 30 m par an et les premiers engins arrivent chaque saison un peu plus tard à la couronne. La Fonderie affiche un climat stable et paie les relevés pour les ranger. Reconnaître la route des Voiliers, c'est reconnaître celle de la glace, et faire tomber le prix de toute dette à long terme. Sur un point elle a raison : un retard d'arrivée peut venir de vents faibles autant que de la glace.
 
 ## Vu depuis Hautfourneau
 

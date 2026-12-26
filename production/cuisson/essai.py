@@ -5,7 +5,7 @@
 Les fichiers de travail vont dans $CUISSON_TRAVAIL (dossier temporaire sinon) ;
 la coupe est ecrite a cote de ce script : essai_coupe.png.
 """
-import json, os, struct, subprocess, sys, tempfile
+import json, os, shutil, struct, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -60,6 +60,8 @@ class Volume:
         self.max = {"ciel": j["max_ciel"], "lampes": j["max_lampes"]}
         self.brut = {k: np.fromfile(os.path.join(dossier, k + ".bin"), np.uint8).reshape(nz, ny, nx, 4)
                      for k in ("ciel", "lampes")}
+        self.portee = np.fromfile(os.path.join(dossier, "portee.bin"), np.uint8).reshape(2 * nz, ny, nx, 4)
+        self.dossier = dossier
 
     def A(self, k):
         """tableau [z, y, x]"""
@@ -103,6 +105,38 @@ class Volume:
             A = t[0] ** 2 * self.max[k]
             D = A * (t[1:] * 2 - 1)
         return geomerics(A, D, n)
+
+
+    def lire_mur(self, k, pos, n):
+        """Meme calcul que lireVolumeMur."""
+        pos, n = np.array(pos, float), np.array(n, float)
+        nz = self.dims[2]
+        g = np.clip((pos + n * 0.5 * self.c - self.origine) / self.c - 0.5, 0, self.dims - 1)
+        b = np.minimum(np.floor(g), np.maximum(self.dims - 2, 0)).astype(int)
+        f = g - b
+        q = (pos + n * 0.05 * self.c - self.origine) / self.c - 0.5
+        A, D, total = 0.0, np.zeros(3), 0.0
+        for m in range(8):
+            o = np.array([m & 1, (m >> 1) & 1, (m >> 2) & 1])
+            c = np.minimum(b + o, self.dims - 1)
+            xy = self.portee[c[2], c[1], c[0]].astype(float)
+            z = self.portee[c[2] + nz, c[1], c[0], :2].astype(float)
+            bas, haut = np.array([xy[0], xy[2], z[0]]), np.array([xy[1], xy[3], z[1]])
+            bas = np.where(bas > 254.5, 1e4, (bas - 96) / 64)
+            haut = np.where(haut > 254.5, 1e4, (haut - 96) / 64)
+            d = q - c
+            vu = np.clip(1 - np.maximum(d - haut, -d - bas) / 0.04, 0, 1)
+            w = np.prod(np.where(o == 1, f, 1 - f)) * np.prod(vu)
+            if w <= 0:
+                continue
+            v = self.brut[k][c[2], c[1], c[0]] / 255.0
+            a = v[0] ** 2 * self.max[k]
+            A += w * a
+            D += w * a * (v[1:] * 2 - 1)
+            total += w
+        if total <= 1e-6:
+            return self.lire(k, pos, n, precis=True)
+        return geomerics(A / total, D / total, n)
 
 
 def geomerics(A, D, n):
@@ -293,7 +327,7 @@ def essai_fuite():
     c = 0.5
     print("     paroi x=0..e, lampe cote x<0 ; lecture sur la face sombre / face eclairee (pire cas sur 8 calages)")
     for e in (0.0, 0.25, 0.5):
-        pires = {("rapide", .5): 0, ("precis", .5): 0, ("rapide", 1.0): 0}
+        pires = {("rapide", .5): 0, ("precis", .5): 0, ("mur", .5): 0, ("rapide", 1.0): 0}
         brut = 0
         for k in range(8):
             dx = k / 8 * c
@@ -304,13 +338,127 @@ def essai_fuite():
             v = cuire("fuite", paroi, [lampe((-2, 0, 0), 200)], (-3 + dx, -1, -1), (12, 4, 4), c, rayons=256)
             clair = v.lire("lampes", (0, 0, 0), (-1, 0, 0))
             for mode, dec in pires:
-                s = v.lire("lampes", (e, 0, 0), (1, 0, 0), precis=(mode == "precis"), decalage=dec)
+                if mode == "mur":
+                    s = v.lire_mur("lampes", (e, 0, 0), (1, 0, 0))
+                else:
+                    s = v.lire("lampes", (e, 0, 0), (1, 0, 0), precis=(mode == "precis"), decalage=dec)
                 pires[(mode, dec)] = max(pires[(mode, dec)], s / clair)
         t = "  ".join(f"{m} h={d}c : {x*100:5.1f} %" for (m, d), x in pires.items())
         print(f"     e = {e:4.2f} m ({e/c:.1f} cellule) : {t}")
-        verifie(f"fuite, lecture precise, e={e}", pires[("precis", .5)] < 0.01, f"{pires[('precis', .5)]*100:.2f} %")
+        verifie(f"fuite sur la face, lecture precise, e={e}", pires[("precis", .5)] < 0.01, f"{pires[('precis', .5)]*100:.2f} %")
+        verifie(f"fuite sur la face, lecture mur, e={e}", pires[("mur", .5)] < 0.01, f"{pires[('mur', .5)]*100:.2f} %")
         if e >= c:
-            verifie("fuite, lecture rapide, mur d'une cellule", pires[("rapide", .5)] < 0.01, f"{pires[('rapide', .5)]*100:.2f} %")
+            verifie("fuite sur la face, lecture rapide, mur d'une cellule", pires[("rapide", .5)] < 0.01, f"{pires[('rapide', .5)]*100:.2f} %")
+
+
+# ---------- 5 bis. le coin : sol sombre au pied d'une paroi ----------
+def essai_coin():
+    c, I = 0.5, 200
+    print("     sol cote sombre, au pied d'une paroi ; lampe de l'autre cote ; % de l'eclairement du cote clair")
+    sol_ = quad((-8, 0, 8), (8, 0, 8), (8, 0, -8), (-8, 0, -8))
+    for e in (0.0, 0.1, 0.25, 0.5, 0.75):
+        pire = {"rapide": 0.0, "precis": 0.0, "mur": 0.0}
+        for k in range(8):
+            paroi = (quad((0, 0, -8), (0, 0, 8), (0, 6, 8), (0, 6, -8), drapeaux=DEUX) if e == 0
+                     else boite((-e, 0, -8), (0, 6, 8)))
+            v = cuire("coin", sol_ + paroi, [lampe((-2, 3, 0), I)], (-3 + k / 8 * c, -0.5, -1), (12, 6, 4), c,
+                      rayons=256, rebonds=0)
+            clair = I * (3 / np.hypot(2 - e, 3)) / (np.pi * ((2 - e) ** 2 + 9))     # exact, au pied cote lampe
+            for x in (0.02, 0.05, 0.1, 0.2):
+                p, n = (x, 0, 0.07), (0, 1, 0)
+                for nom, val in (("rapide", v.lire("lampes", p, n)), ("precis", v.lire("lampes", p, n, precis=True)),
+                                 ("mur", v.lire_mur("lampes", p, n))):
+                    pire[nom] = max(pire[nom], val / clair)
+        print(f"     e = {e:4.2f} m ({e/c:.1f} cellule) : " + "  ".join(f"{m} {x*100:5.1f} %" for m, x in pire.items()))
+        verifie(f"coin, lecture mur, e={e}", pire["mur"] < 0.01, f"{pire['mur']*100:.2f} %")
+
+
+def essai_libre():
+    """Loin de toute paroi, ou sur une pente, lireVolumeMur ne doit rien inventer ni faire de marches."""
+    c = 0.5
+    v = cuire("libre", sol(albedo=0.3), [lampe((0.1, 3, 0.1), 200)], (-4, -0.5, -4), (16, 10, 16), c, rayons=256)
+    ecart = max(abs(v.lire_mur(k, (x, 0, z), (0, 1, 0)) / v.lire(k, (x, 0, z), (0, 1, 0), precis=True) - 1)
+                for k in ("ciel", "lampes") for x in np.linspace(-2, 2, 23) for z in (-1.3, 0.11, 0.9))
+    verifie("sol libre, lecture mur = lecture du plan", ecart < 0.01, f"ecart max {ecart*100:.2f} %")
+    for angle in (20, 45, 70):
+        t = np.radians(angle)
+        u, n = np.array([np.cos(t), np.sin(t), 0]), np.array([-np.sin(t), np.cos(t), 0])
+        coin = lambda a, z: tuple(u * a + np.array([0, 2.0, z]))
+        pente = quad(coin(-3, 3), coin(3, 3), coin(3, -3), coin(-3, -3), albedo=0.3)
+        v = cuire("pente", sol() + pente, [], (-4, -0.5, -2), (16, 16, 8), c, rayons=1024, rebonds=0)
+        pts = [u * a + np.array([0, 2.0, 0.1]) for a in np.linspace(-1.5, 1.5, 121)]
+        r = {nom: np.array([f(p) for p in pts]) for nom, f in
+             (("plan", lambda p: v.lire("ciel", p, n, precis=True)), ("mur", lambda p: v.lire_mur("ciel", p, n)))}
+        marche = {k: np.abs(np.diff(x)).max() / x.mean() for k, x in r.items()}
+        verifie(f"pente a {angle} degres, pas de marches", marche["mur"] < 0.06,
+                f"saut max entre points a 2,5 cm : mur {marche['mur']*100:.2f} %, plan {marche['plan']*100:.2f} % ; "
+                f"ecart mur/plan max {np.abs(r['mur']/r['plan']-1).max()*100:.1f} %")
+
+
+def essai_grille_sur_sol():
+    """Centres de cellules exactement sur le sol : la rangee ne doit pas voir a travers."""
+    a, b = (cuire("surcentres", sol(albedo=0.3), [lampe((0.1, 3, 0.1), 200)], (-2, oy, -2), (8, 6, 8), 0.5,
+                  rayons=256) for oy in (-0.25, -0.5))
+    ciel = a.A("ciel")[:, 0].mean() / b.A("ciel")[:, 1].mean()      # rangee a y=0 contre rangee a y=+0,25
+    lum = a.A("lampes")[:, 0].mean() / a.A("lampes")[:, 1].mean()
+    verifie("centres sur le sol", abs(ciel - 1) < 0.02 and 0.7 < lum < 1,
+            f"ciel rangee au sol / au-dessus {ciel:.3f} (1 attendu), lampes {lum:.3f} (lampe a 3 m : 0,84 attendu)")
+
+
+def essai_four():
+    """Piece close a parois emissives 1 et albedo 0,5 : chaque rebond ajoute la moitie du precedent."""
+    piece_ = boite((0, 0, 0), (4, 3, 4), dedans=True, albedo=0.5, emission=1.0)
+    for nb in (0, 2, 4):
+        A = cuire("four", piece_, [], (0, 0, 0), (8, 6, 8), 0.5, rayons=256, rebonds=nb).A("lampes")
+        att = sum(0.5 ** i for i in range(nb + 1))
+        verifie(f"four, {nb} rebonds", np.abs(A / att - 1).max() < 0.01,
+                f"A {A.min():.4f}..{A.max():.4f} (attendu {att:.4f})")
+    d = os.path.join(TRAVAIL, "four")
+    sorties = []
+    for fils in ("1", "4"):
+        s = os.path.join(d, "fils" + fils)
+        subprocess.run([BIN, d + "/scene.bin", d + "/lampes.bin", s, "0", "0", "0", "8", "6", "8", "0.5"],
+                       check=True, capture_output=True, env={**os.environ, "OMP_NUM_THREADS": fils})
+        sorties.append(b"".join(open(os.path.join(s, f), "rb").read() for f in ("ciel.bin", "lampes.bin", "portee.bin")))
+    verifie("memes octets avec 1 fil et 4 fils", sorties[0] == sorties[1], f"{len(sorties[0])} octets")
+
+
+# ---------- GLSL contre Python, dans Chromium ----------
+def essai_glsl():
+    if not shutil.which("node"):
+        print("     GLSL non verifie : node absent")
+        return
+    scene = sol(-0.01, albedo=0.3) + piece(0.6) + boite((2.0, 0, 0.0), (2.1, 2.4, 2.6), albedo=0.6)
+    v = cuire("glsl", scene, [lampe((0.7, 2.2, 0.8), 40, portee=8)], (-0.5, -0.25, -0.5), (20, 14, 20), 0.25)
+    g = np.random.default_rng(3)
+    points = []
+    for _ in range(64):
+        axe, signe = g.integers(3), g.choice([-1, 1])
+        n = np.zeros(3)
+        n[axe] = signe
+        points.append((g.uniform((0, 0, 0), (4, 3, 4)).tolist(), n.tolist()))
+    points += [([2.12, 0.0, 1.0], [0, 1, 0]), ([1.98, 0.0, 1.0], [0, 1, 0]), ([2.1, 1.0, 1.0], [1, 0, 0])]
+    fiche = os.path.join(TRAVAIL, "glsl", "points.json")
+    json.dump({"dossier": v.dossier, "points": points}, open(fiche, "w"))
+    racine = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    r = subprocess.run(["node", os.path.join(ICI, "essai_glsl.js"), fiche], capture_output=True, text=True,
+                       env={**os.environ, "NODE_PATH": racine}, timeout=180)
+    if r.returncode:
+        verifie("GLSL dans Chromium", False, r.stderr.strip()[-600:])
+        return
+    lu = json.loads(r.stdout)
+    pire = {}
+    for k in ("ciel", "lampes"):
+        for mode, f in (("lireVolume", v.lire), ("lireVolumePrecis", lambda *a: v.lire(*a, precis=True)),
+                        ("lireVolumeMur", v.lire_mur)):
+            ref = np.array([f(k, p, n) for p, n in points])
+            vu = np.array(lu[k][mode])
+            # le filtrage materiel n'a que 8 bits de poids : tolerance ramenee a l'echelle du volume
+            echelle = max(ref.max(), 1e-9)
+            pire[mode] = max(pire.get(mode, 0), float(np.abs(vu - ref).max() / echelle))
+    ok = pire["lireVolume"] < 0.02 and pire["lireVolumePrecis"] < 1e-4 and pire["lireVolumeMur"] < 1e-4
+    verifie("GLSL dans Chromium = Python", ok,
+            f"{len(points)} points x 2 volumes, ecart max / maximum : " + ", ".join(f"{m} {x:.1e}" for m, x in pire.items()))
 
 
 # ---------- 6. debit ----------
@@ -369,6 +517,8 @@ def essai_coupe():
             return [f(P), f(Q)]
 
         coupe = 1 if axe == "y" else 2
+        lx, ly = pix(lampes[0][:3], lampes[0][:3])[0]
+        g.ellipse([lx - 6, ly - 6, lx + 6, ly + 6], outline=(255, 230, 60), width=2)
         for t in scene:                                           # trace des parois dans le plan de coupe
             s = np.array(t[:3], float)
             pts = []
@@ -382,8 +532,11 @@ def essai_coupe():
         out.paste(img, (0, 46))
         g = ImageDraw.Draw(out)
         g.text((6, 3), nom, fill=(255, 255, 255), font=titre)
+        xm = out.width - 8 - E / c                                                                  # 1 m
+        g.line([xm, 16, xm + E / c, 16], fill=(90, 230, 120), width=3)
+        g.text((xm - 30, 8), "1 m", fill=(90, 230, 120), font=police)
         unite = "" if k == "ciel" else " cd/m2"
-        g.text((6, 27), f"gris : A (blanc >= {haut:.3g}{unite}, gamma 2,2) ; trait : d", fill=(180, 180, 180), font=police)
+        g.text((6, 27), f"gris : A (blanc >= {haut:.3g}{unite}, gamma 2,2) ; trait : d ; rond : lampe", fill=(180, 180, 180), font=police)
         return out
 
     j = int((1.5 - v.origine[1]) / c)
@@ -397,12 +550,50 @@ def essai_coupe():
     toile = Image.new("RGB", (W, H), (90, 90, 96))
     for n, im in enumerate(vues):
         toile.paste(im, ((n % 2) * (vues[0].width + 12), (n // 2) * (vues[0].height + 12)))
+    ext = (v.centres()[..., 0] < 0) & (v.centres()[..., 1] > 0) & (v.centres()[..., 1] < 3) \
+        & (v.centres()[..., 2] > 0) & (v.centres()[..., 2] < 4)
+    fuites = int((v.A("lampes")[ext] > 0.002).sum())
+    verifie("coupe, rien derriere le mur plein", fuites == 0, f"{fuites} cellule(s) eclairee(s) sur {ext.sum()}")
     toile.save(os.path.join(ICI, "essai_coupe.png"))
     print("     coupe ecrite :", os.path.join(ICI, "essai_coupe.png"))
 
 
+# ---------- ce que voit le rendu : le sol d'un local coupe en deux ----------
+def essai_lectures():
+    c = 0.5
+    scene = sol(-0.01) + piece(0.5, ((1.2, 2.2), (0.5, 1.0)))[:]
+    scene += boite((1.9, 0, 0.0), (2.0, 3.0, 4.0), albedo=0.5)       # cloison pleine de 10 cm
+    v = cuire("lectures", scene, [lampe((0.8, 2.2, 2.0), 60, portee=10)], (-0.37, -0.25, -0.5), (10, 8, 10), c, rayons=512)
+    xs, zs = np.linspace(0.02, 3.98, 200), np.linspace(0.02, 3.98, 200)
+    sombre = (xs > 2.0)
+    police, titre = ImageFont.load_default(size=14), ImageFont.load_default(size=17)
+    cartes = {}
+    for nom, f in (("lireVolume", v.lire), ("lireVolumePrecis", lambda *a: v.lire(*a, precis=True)),
+                   ("lireVolumeMur", v.lire_mur)):
+        cartes[nom] = np.array([[f("lampes", (x, 0, z), (0, 1, 0)) for x in xs] for z in zs])
+    haut = np.percentile(cartes["lireVolumeMur"], 99)
+    toile = Image.new("RGB", (3 * 400 + 24, 400 + 56), (24, 24, 28))
+    for i, (nom, a) in enumerate(cartes.items()):
+        img = Image.fromarray((np.clip(a / haut, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8), "L").resize((400, 400), Image.NEAREST)
+        x0 = i * 412
+        toile.paste(img.convert("RGB"), (x0, 56))
+        g = ImageDraw.Draw(toile)
+        g.rectangle([x0 + 190, 56, x0 + 200, 455], fill=(60, 170, 255))                 # la cloison
+        g.ellipse([x0 + 75, 56 + 195, x0 + 85, 56 + 205], fill=(255, 150, 40))           # la lampe
+        g.text((x0 + 4, 3), nom, fill=(255, 255, 255), font=titre)
+        g.text((x0 + 4, 30), f"cote sombre : {a[:, sombre].mean() / a[:, ~(xs > 1.9)].mean() * 100:.1f} % du clair, "
+               f"pointe {a[:, sombre].max():.2f}", fill=(180, 180, 180), font=police)
+    toile.save(os.path.join(ICI, "essai_lectures.png"))
+    clair = cartes["lireVolumeMur"][:, ~(xs > 1.9)].mean()
+    verifie("local cloisonne, sol sombre noir avec lireVolumeMur", cartes["lireVolumeMur"][:, sombre].max() < 0.01 * clair,
+            f"pointe cote sombre : rapide {cartes['lireVolume'][:, sombre].max()/clair*100:.1f} %, "
+            f"precis {cartes['lireVolumePrecis'][:, sombre].max()/clair*100:.1f} %, "
+            f"mur {cartes['lireVolumeMur'][:, sombre].max()/clair*100:.2f} % du clair moyen")
+
+
 if __name__ == "__main__":
-    for essai in (essai_vide, essai_ciel, essai_boites, essai_fenetre, essai_fuite, essai_coupe, essai_debit):
+    for essai in (essai_vide, essai_ciel, essai_boites, essai_four, essai_grille_sur_sol, essai_fenetre, essai_fuite,
+                  essai_coin, essai_libre, essai_glsl, essai_lectures, essai_coupe, essai_debit):
         essai()
     print("Echecs :", ", ".join(ECHECS) if ECHECS else "aucun")
     sys.exit(1 if ECHECS else 0)

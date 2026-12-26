@@ -44,7 +44,7 @@ Une greffe, un vol ou un exil oblige à effacer. La lime enlève les barres de l
 
 ### LAN-NOM-06 Le nom chanté
 
-Certains noms ne se frappent que sur les conduites, par rythme : celui de Corbel 0009, quatre coups longs et deux brefs ([figures](../histoire/figures-historiques.md)). Aucune plaque, donc aucune saisie. Les enfants de moule apprennent le rythme avant de savoir qui il désigne.
+Certains noms ne se frappent que sur les conduites, par rythme : celui de Noële des Galeries, quatre coups longs et deux brefs ([figures](../histoire/figures-historiques.md)). Aucune plaque, donc aucune saisie. Les enfants de moule apprennent le rythme avant de savoir qui il désigne.
 
 ## Contradiction
 

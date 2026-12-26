@@ -8,9 +8,9 @@ Le schiste à huile est une roche feuilletée qui renferme une matière grasse s
 ## Comment ça marche
 Le sous-sol de la Cuvette est un schiste gris. Ses bancs riches, au-dessus des anciennes galeries du Grand Banc, rendent environ 100 L d'huile par tonne (local). On les abat à ciel ouvert à l'est de la ville, on concasse, on charge des cornues verticales chauffées par leurs propres gaz. La [distillation](../techniques/chimie-et-houille.md) sépare ensuite la coupe lourde des paliers, la moyenne des vérins (1,4 L par gabarit, K-H09) et la fine qu'on avale.
 
-La demande vient des fuites et des burettes. Aucun joint n'est souple : tous les Ouvrés suintent. À environ un quart de litre par tête et par jour (local), la capitale use 350 m³, soit 3 500 t de schiste quotidiennes et quelque 2 000 m³ de pierre cuite à entasser (local).
+La demande vient des fuites et des burettes. Aucun joint n'est souple : tous les Ouvrés suintent. Un gabarit ne boit qu'environ 10 mL par jour, mais les Bras, les colosses, les paliers d'atelier et les conduites portent la moyenne à environ un quart de litre par habitant et par jour (local) : la capitale use 350 m³, soit 3 500 t de schiste quotidiennes et quelque 2 000 m³ de pierre cuite à entasser (local).
 
-La Grande Casse fait l'inverse : elle brûle la roche. Elle consomme 8 000 t d'équivalent-houille par jour, dont environ 70 % de schiste et de bitume. Un schiste chauffe trois fois moins qu'une houille (local) : il faut en remuer près de 19 000 t par jour, à la pelle et au treuil, sur des carrières qui suivent les bandes.
+La Grande Casse fait l'inverse : elle brûle la roche. Elle consomme 8 000 t d'équivalent-houille par jour, dont environ 70 % de schiste et de bitume. Un schiste chauffe trois fois moins qu'une houille (local) : il faut en remuer près de 17 000 t par jour, à la pelle et au treuil, sur des carrières qui suivent les bandes.
 
 ## Éléments nommés
 

@@ -40,7 +40,7 @@ Douze foyers sous les Rues de Mi-Marée, qui tiédissent les conduites. Leur cha
 Atelier où l'on coupe les conduites à la scie pour voir ce que le sel a fait. Il dure douze ans au plus. Sur les 900 km de la ville (local), il en faudrait 75 par année ; les trois dernières, on en a changé 40.
 
 ## Une scène
-Étale du matin. Jusant ouvre le vote sur la clause du péage qui échoit en 94 (local). Les villes du sud veulent fermer les Portes à tout chaland ; celles du nord, bornes gelées, veulent signer. Le plancher commence à bouger avant la fin. Un délégué du sud allonge sa phrase. Sous eux, une conduite percée par le sel crève dans la Rue Basse, un geyser à 50 bar coupe la galerie, et le plancher penche d'une main. Jusant se lève sur ses soufflets et dit « Clos » une seconde avant que la cuve ne frémisse. Le vote est acquis d'une voix, la sienne. Personne n'a vu dans quel sens il a voté : le stylet de la greffière est mouillé.
+Étale du matin. Jusant ouvre le vote sur la clause du péage qui échoit en 94 (local). Les villes du sud veulent fermer les Portes à tout chaland ; celles du nord, bornes gelées, veulent signer. Le plancher commence à bouger avant la fin. Un délégué du sud allonge sa phrase. Les deux cuves affichent la même marque, sept contre sept, et le godet de Jusant est encore plein. Sous eux, une conduite percée par le sel crève dans la Rue Basse, un geyser à 50 bar coupe la galerie, et le plancher penche d'une main. Jusant se lève sur ses soufflets et dit « Clos » une seconde avant que la cuve ne frémisse, sans avoir versé. Le vote est valable et ne décide rien : la clause attendra une autre étale, et les bornes du nord aussi.
 
 ## Contradiction
 Le peuple de l'eau meurt par son eau. Le sel qui le protège du gel perce ses tuyaux, et le charbon qui le protège du sel vient de l'adversaire qu'il veut asphyxier. Fermer les Portes priverait la Fonderie de houille au bout de 40 jours de stock (local), mais les ports du nord, eux, gèleraient en douze. Les villes du sud font le premier calcul, les ports du nord le second.
@@ -51,4 +51,4 @@ Des Mouillés aux Galeries, qui posent en cachette des réseaux d'eau que les va
 ## À l'image
 1. Marée montante, un seul plan : les étals se replient, les vannes de rue s'ouvrent, l'eau prend les pavés, les soufflets gonflent et les corps montent d'un étage.
 2. Gros plan : la tige des rondelles de bronze se remplit pendant que l'aiguille d'une cloche passe de 40 à 100 bar, buée et cliquetis.
-3. Le plancher des Quatorze qui commence à pencher pendant qu'une main tremblante poinçonne encore.
+3. Le plancher des Quatorze qui commence à pencher pendant qu'un godet plein tremble au-dessus des deux cuves.

@@ -44,37 +44,49 @@ export const MATIERES: Record<NomMatiere, (sr: number, al: Alea) => Signal> = {
   },
 
   dynamo(sr, al) {
-    const duree = 6.4;
+    const duree = 5.6;
     const s = vide(sr, duree);
     const n = s.length;
     // arbre à 23,4 tr/s : balourd, lames du collecteur, encoches. Chaque partiel respire à part.
     const rot = 23.4;
-    for (const [h, a] of [[2, 0.5], [3, 0.22], [5, 0.12], [11, 0.1], [12.02, 0.16], [24.05, 0.09], [36, 0.11], [36.11, 0.07], [72.2, 0.035]] as const) {
-      const m = marche(n, sr, al, al.entre(0.09, 0.4));
-      const j = marche(n, sr, al, 0.05);
+    const bloc = 64;
+    for (const [h, a] of [[2, 0.4], [3, 0.2], [5, 0.12], [11, 0.1], [12.02, 0.14], [24.05, 0.08], [36, 0.09], [36.11, 0.06]] as const) {
+      // l'amplitude et le régime ne sont recalculés que tous les 64 échantillons
+      const m = marche(Math.ceil(n / bloc), sr / bloc, al, al.entre(0.09, 0.4));
+      const j = marche(Math.ceil(n / bloc), sr / bloc, al, 0.05);
       let ph = al.entre(0, 6.28);
-      for (let i = 0; i < n; i++) {
-        ph += (2 * Math.PI * rot * h * (1 + 0.0016 * j[i]!)) / sr;
-        s[i] = s[i]! + Math.sin(ph) * a * Math.max(0, 0.65 + 0.6 * m[i]!);
+      let x = Math.sin(ph), y = Math.cos(ph);
+      for (let k = 0; k < m.length; k++) {
+        const w = (2 * Math.PI * rot * h * (1 + 0.005 * j[k]!)) / sr;
+        const c = Math.cos(w), d = Math.sin(w);
+        const g = a * Math.max(0, 0.65 + 0.6 * m[k]!);
+        const fin = Math.min(n, (k + 1) * bloc);
+        for (let i = k * bloc; i < fin; i++) {
+          s[i] = s[i]! + x * g;
+          const t = x * c + y * d;
+          y = y * c - x * d;
+          x = t;
+        }
+        ph += w * bloc;
       }
     }
     // les balais crépitent à chaque lame
     let t = 0;
     while (t < duree) {
       const i = Math.round(t * sr);
-      const a = Math.pow(al.suivant(), 3) * 0.9;
+      const a = Math.pow(al.suivant(), 3) * 1.7;
       for (let k = 0; k < 40 && i + k < n; k++) s[i + k] = s[i + k]! + a * (al.suivant() - 0.5) * Math.exp(-k / 11);
       t += (1 / (rot * 36)) * al.entre(0.5, 2.2);
     }
     const air = bruit(n, al);
-    filtre(air, sr, 'bande', 640, 0.6);
+    filtre(air, sr, 'bande', 720, 0.6);
     const b = marche(n, sr, al, 1 / rot);
     for (let i = 0; i < n; i++) air[i] = air[i]! * (0.75 + 0.45 * b[i]!);
-    ajoute(s, air, sr, 0, 0.45);
+    ajoute(s, air, sr, 0, 1.0);
     // le bâti de fonte répond
     const bati = s.slice();
     filtre(bati, sr, 'bande', 187, 7);
-    ajoute(s, bati, sr, 0, 1.4);
+    ajoute(s, bati, sr, 0, 0.7);
     return cale(boucleSansCouture(s, sr, 0.4));
   },
 

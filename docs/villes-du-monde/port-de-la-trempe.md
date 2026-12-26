@@ -40,7 +40,7 @@ Bureau des huissiers, à l'entrée de la gare. On y recopie les livrets d'arriv�
 Quai de bout de baie où partent, l'été, les brise-glace pour la mer Close, et en toute saison les aérostats vers le [Verre-Blanc](monastere-des-miroirs.md). C'est là que se chargent les sels de la Ligue et les cylindres que personne ne veut avoir écoutés.
 
 ## Une scène
-Fournée 3 : la saison est fermée depuis des semaines. Un armateur, Jalle-Vieux-Gouvernail, veut remettre à l'eau et suivre un chenal scié, cale pleine, avant que sa dette ne dépasse le prix de sa coque. La Toise dit 62 cm ; la règle exige 40. Il décroche son raccord de la conduite. Trois quartiers de navires perdent leur pression ensemble ; les Scieuses s'arrêtent. Les Postiers sonnent. Sous la lampe, l'huissier du port calcule à voix haute le manque de vapeur, l'ajoute à son livret, avec les frais. Jalle regarde les cheminées froides de ses voisins, puis son manomètre, qui tombe aussi. Il revisse le raccord.
+Fournée 3 : la saison est fermée depuis des semaines. Un armateur, Jalle-Vieux-Gouvernail, veut remettre à l'eau et suivre un chenal scié, cale pleine, avant que sa dette ne dépasse le prix de sa coque. La Toise dit 62 cm ; la règle interdit d'appareiller au-delà de 40. Il décroche son raccord de la conduite. Trois quartiers de navires perdent leur pression ensemble ; les Scieuses s'arrêtent. Les Postiers sonnent. Sous la lampe, l'huissier du port calcule à voix haute le manque de vapeur, l'ajoute à son livret, avec les frais. Jalle regarde les cheminées froides de ses voisins, puis son manomètre, qui tombe aussi. Il revisse le raccord.
 
 ## Contradiction
 La ville est à la fois port et chaufferie, et ces deux métiers veulent des choses contraires : sortir le plus tard possible, et rester le plus longtemps possible. La Fonderie vend des contrats d'hiver comme si la saison n'avait pas raccourci, et paie les relevés de la Toise pour les ranger. Elle y perd un jour de mer tous les trois ans et y gagne une flotte captive. Les armateurs qui le savent passent par les Portes de la Ligue, et la Fonderie taxe plus lourd encore.
@@ -49,6 +49,6 @@ La ville est à la fois port et chaufferie, et ces deux métiers veulent des cho
 La mer arrive en croûte blanche sur les caisses et en marins qui se servent d'huile à part. Les trains de sel et d'huile de l'Ambre qui manquent à la fin de l'été annoncent l'arrêt du port. Les Arcades jurent que les quais sont neufs ; les chauffeurs de la gare disent qu'ils sont rongés.
 
 ## À l'image
-1. En plongée : quarante coques sur la neige, cheminées alignées fumant à la même cadence, et au fond la banquise.
+1. En plongée : vingt et une coques sur la neige, cheminées alignées fumant à la même cadence, et au fond la banquise.
 2. Gros plan : la scie circulaire mord la glace, un jet d'eau noire, une traîne de tuyau qui gèle.
 3. Le raccord revissé : une main tourne la vis, les lampes reviennent une à une le long des coques.

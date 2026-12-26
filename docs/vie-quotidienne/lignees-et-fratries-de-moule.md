@@ -4,7 +4,7 @@ Domaine : [Vie quotidienne](README.md). Constantes : K-C02, K-C03, K-M01, K-M05,
 
 ## Principe et cause
 
-Un moule donne plusieurs centaines de corps avant de se fendre ou d'être rebouché (environ 400, local). Les pièces de ces corps sont presque interchangeables : mêmes filetages, mêmes entraxes, mêmes défauts aux mêmes places. La **lignée** est le moule. La **fratrie** est le lot sorti du même moule dans la même campagne. Il n'y a ni géniteurs ni éducation venue d'eux : ce que la fratrie a en commun, c'est la compatibilité. Une patte de frère se monte sans retouche ; celle d'un étranger demande une heure d'ajusteur.
+Le moule d'une lignée est la plaque-modèle de bronze : elle donne jusqu'à 10 000 tirages avant que ses arêtes s'émoussent ([noms et matricules](../langues/noms-et-matricules.md)). Les pièces de ces corps sont presque interchangeables : mêmes filetages, mêmes entraxes, mêmes défauts aux mêmes places. La **lignée** est le moule. La **fratrie** est le lot, quelques centaines de corps, sorti du même moule dans la même campagne. Il n'y a ni géniteurs ni éducation venue d'eux : ce que la fratrie a en commun, c'est la compatibilité. Une patte de frère se monte sans retouche ; celle d'un étranger demande une heure d'ajusteur.
 
 ## Comment ça marche
 
@@ -20,13 +20,13 @@ Rien ne passe d'un moule à l'autre par nature. Les gestes viennent des cames ([
 Une soufflure de fonte dans le moule donne à chaque corps la même piqûre au même endroit, à 40 mm sous l'aisselle droite, par exemple. La fratrie la nomme d'après ce défaut : « les Piqués » pour la 212 (local), dont la bride de hanche casse au gel depuis le Grand Froid de l'an 90. Quand un Piqué entend ce craquement à côté de lui, il sait quoi faire avant qu'on lui demande : une cale de laiton, une brasure à la forge de la rue et le prix partagé entre six.
 
 ### VIE-FRAT-02 L'aîné de rang
-Le plus petit numéro de coulée d'un lot est tenu pour aîné. Il accueille les petites coulées du moule ([petites coulées](../bestiaire/gabarits/petites-coulees.md)), leur apprend où se graisser, leur prête une couverture à la première Purge. La Fonderie lui retire 1 th d'intérêts par jour (local) et le lui reprend à la première casse. Perpétue, rang 3 de la campagne 212, a formé onze cadets et porte une plaque de rechange de chacun.
+Le plus petit numéro de coulée d'un lot est tenu pour aîné. Il accueille les petites coulées du moule ([petites coulées](../bestiaire/gabarits/petites-coulees.md)), leur apprend où se graisser, leur prête une couverture à la première Purge. Pour cela la Fonderie lui remet 1 th d'intérêts par jour (local) et le lui reprend à la première casse. Perpétue, rang 3 de la campagne 212, a formé onze cadets et porte une plaque de rechange de chacun.
 
 ### VIE-FRAT-03 Le tiroir de fratrie
 Une armoire de tôle où l'on garde les pièces des frères passés à la refonte : brides, rotules, ressorts, une patte complète. Chaque pièce porte le matricule du donneur, rayé d'un trait. La posséder est légal ; la monter sans poinçon vaut refonte (Loi du Tampon, 84). L'ancienne armoire de la fratrie 212 tient dans un faux mur, derrière un râtelier à sangles.
 
 ### VIE-FRAT-04 Le jour du moule brisé
-Quand un moule est retiré, la fratrie est close : il n'y aura plus de cadet. On frappe la nouvelle sur les conduites, puis on se réunit dans une chambrée, chacun dit son rang à voix haute, et le plus jeune répète les numéros de ceux qui sont froids. On y distribue des morceaux du moule, achetés au poids à la fonderie de rebut, dents de grès noirci de la taille d'un doigt. Ils servent de poids de pesée.
+Quand une plaque-modèle est retirée, la lignée est close : il n'y aura plus de cadet. On frappe la nouvelle sur les conduites, puis on se réunit dans une chambrée, chacun dit son rang à voix haute, et le plus jeune répète les numéros de ceux qui sont froids. On y distribue des morceaux du moule, achetés au poids à la fonderie de rebut, dents de bronze noirci de la taille d'un doigt. Ils servent de poids de pesée.
 
 ### VIE-FRAT-05 La demi-fratrie
 Les corps recomposés posent un problème. La moitié droite du 0417 est de série VII, la gauche de série III, de deux moules différents, réunies à la couture ([le 0417](../00-canon/01-vision.md), K-C03). Un frère de sa droite l'accueille au comptoir des Sept Cheminées ; un ancien de sa gauche reconnaît l'entraxe du coude et se tait. Ni l'une ni l'autre fratrie ne l'inscrit dans son armoire. Le héros ne sait pas pourquoi un chauffeur de série III corrige sans un mot sa façon de tenir le ringard.

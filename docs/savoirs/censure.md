@@ -24,11 +24,11 @@ Toute presse capable d'emboutir une plaque porte un numéro, et chaque matrice d
 ### SAV-CEN-04 L'article de l'attroupement
 L'article 17 des Conditions majore de 0,2 th (local) l'injection de qui attend au poste avec plus de huit autres. Le Bureau l'applique aux salles à volets en comptant les spectateurs comme des clients du poste voisin. La majoration s'ajoute à la séance de 0,5 th, soit 40 % de plus pour un habitué. Les montreurs font entrer par huit, à dix minutes d'écart.
 
-### SAV-CEN-05 Le silence du treizième cylindre
+### SAV-CEN-05 Le silence acheté
 La compagnie paie au [Verre-Blanc](../nations/verre-blanc.md), en charbon et en acier, un silence sur le déclin du Foyer et sur les lueurs. Elle ne peut rien saisir à 5 220 km : ses convois prennent du retard, et une plaque publiée coûterait à Grand-Azimut un hiver de chauffe.
 
 ### SAV-CEN-06 Les quatre longs
-Le rythme de Noële, quatre coups longs et deux brefs, accompagne les insolvables à la refonte. Aucune pièce ne le porte : il passe de main en main sur les conduites. La compagnie sait facturer un tuyau abîmé et ne trouve aucune pièce à saisir. Elle a essayé de faire frapper le même rythme par ses propres coursiers aux changements d'équipe pour le noyer ; les Galeries ont ajouté un bref.
+Le rythme de Noële, quatre coups longs et deux brefs, accompagne les insolvables à la refonte. Aucune pièce ne le porte : il passe de main en main sur les conduites. La compagnie sait facturer un tuyau abîmé et ne trouve aucune pièce à saisir. Elle a essayé de faire frapper le même rythme par ses propres coursiers aux changements d'équipe pour le noyer ; les Galeries font précéder le rythme du matricule du partant, que ces coursiers ne connaissent pas.
 
 ### SAV-CEN-07 Le contrôle de première voie
 Aux portiques des ateliers, un contrôleur ouvre l'orbite d'un Ouvré sur dix (local) et regarde la première bande de son porte-bande à silhouettes ([œil optique](../automate/tete/oeil-optique.md)). Une forme d'Huissier y est tolérée, celle d'un meneur connu ne l'est pas. Les prudents rangent ce qu'ils aiment en huitième voie, où il faut 30 s pour arriver.

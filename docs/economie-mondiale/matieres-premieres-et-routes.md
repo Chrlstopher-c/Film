@@ -45,7 +45,7 @@ La Fonderie vend sa cendre aux briqueteries : 576 t par jour, 230 000 t par an. 
 
 La compagnie qui possède les vannes ne possède pas ses routes. Sa houille arrive par la Grise, son eau des réservoirs des Cantons (K-N04), son débouché par des portes qui ne sont pas à elle. Elle se ravitaille et s'étrangle par les mêmes tuyaux. La [Grande Casse](../nations/grande-casse.md) brûle 8 000 t par jour, et son stock de guerre n'en couvre au mieux que 7 % : le reste est schiste, bitume et houille troquée contre du métal. Dans onze ans (local) le métal à troquer sera parti, et quatre millions d'Ouvrés viendront chercher leur chaleur à la frontière du Bassin.
 
-Les comptes de l'an 68 donnaient 70 années de veines, donc un épuisement vers 138. Chaque contrat de long terme dépasse cette date ou s'arrête exprès avant elle (voir [épuisement](../ressources/epuisement.md)).
+Les comptes de l'an 68 donnaient 70 années de veines, donc un épuisement vers 138. Chaque contrat de long terme dépasse cette date ou s'arrête exprès avant elle Ce chiffre reste l'officiel ; au rythme d'extraction actuel, la fin tombe plus tôt (voir [épuisement](../ressources/epuisement.md)).
 
 ## Vu depuis Hautfourneau
 

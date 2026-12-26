@@ -36,7 +36,7 @@ flowchart TD
 
 | Sujet | Valeur |
 |---|---|
-| Déclin du Foyer | 0,70 % par siècle, sans retour ; 1,1 % sur les 40 dernières années |
+| Déclin du Foyer | 0,70 % par siècle, sans retour ; 1,1 % par siècle sur les 40 dernières années |
 | Sursis | houille vers l'an 138 (comptes de l'an 68) ; la glace à la ville, pas avant plus de mille ans |
 | Lunaison | 18,85 jours ; année : 20 fournées de 20 jours |
 | Creuset | 36 jours par tour, revient en aspect tous les 39,6 jours |

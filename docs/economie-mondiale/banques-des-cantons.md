@@ -8,11 +8,11 @@ Les [Cantons du Ressort](../nations/cantons-du-ressort.md) sont le seul lieu où
 
 Chaque poids porte un poinçon de propriétaire et se trouve tenu par un frein à mâchoires. Déposer, c'est apporter de l'eau, du métal ou des pièces que la banque convertit en travail : ses roues hissent le bloc. Retirer, c'est lâcher le frein ; le bloc descend, un câble tourne, et le client reçoit une puissance. Payer un tiers ne déplace rien : on change le poinçon. Ce titre gravé sur une plaque de cuivre s'appelle la lettre de frein.
 
-Le système double comme réservoir d'énergie. Le jour, l'eau de fonte entraîne les filoirs (environ 120 MW de pointe, local) ; la nuit, les poids descendent. Il faut 2 700 blocs pour tenir douze heures, 540 millions de crans, 60 millions de therme au cours. Chaque matin il faut les remonter : 1 471 MWh, ou environ 1,7 million de m³ d'eau tombant de 500 m avec 64 % de rendement, en plus des 1,3 million pour les filoirs de jour (calculs locaux à partir de la puissance de la nation).
+Le système double comme réservoir d'énergie. Le jour, l'eau de fonte entraîne les filoirs (environ 120 MW de pointe, local) ; la nuit, les poids descendent. Pour tout le pays, et non pour la seule [Clairance](../villes-du-monde/capitale-des-cantons.md), il faut 2 700 blocs pour tenir douze heures, 540 millions de crans, 60 millions de therme au cours. Chaque matin il faut les remonter : 1 471 MWh, ou environ 1,7 million de m³ d'eau tombant de 500 m avec 64 % de rendement, en plus des 1,3 million pour les filoirs de jour (calculs locaux à partir de la puissance de la nation).
 
 Voilà la clé : une banque qui ne peut relever un bloc ne peut plus honorer son poids à sa hauteur. La valeur est la masse multipliée par la hauteur ; un poids resté bas vaut moins.
 
-Les jauges montrent un débit en recul de 4 % en dix ans (local), que le Foyer mourant (K-G03) continuera. À l'échelle de la nuit entière, cela laisserait environ 190 blocs par matin trop bas. La Syndique prolonge la Lenteur, cette demi-vitesse hivernale, et cache le reste par la **Tournante** : un roulement qui décide à qui revient, chaque semaine, le poids non relevé.
+Les jauges montrent un débit en recul de 4 % en dix ans (local), que le Foyer mourant (K-G03) continuera. À l'échelle de la nuit entière, cela laisserait environ 190 blocs par matin trop bas. La Syndique prolonge la Lenteur, cette demi-vitesse hivernale, et cache le reste par la **Tournante** : un roulement qui décide à qui revient, chaque fournée, le poids non relevé.
 
 ## Éléments nommés
 
@@ -36,7 +36,7 @@ Serrer le frein d'un bloc au nom d'un État et poser un cadenas à deux clés, l
 
 ## Contradiction
 
-La neutralité est une promesse de capacité : « tous les poids se relèvent ». La Tournante la rompt en silence, et la Syndique est la seule à tenir le frein. La Fonderie dépose à Clairance pour payer ses achats étrangers, car le therme ne franchit pas la frontière. Si les puissances apprennent que 1 poids sur 14 peut un matin ne pas être à sa place (190 sur 2 700), elles viendront la même semaine réclamer le leur. Les blocs descendus ensemble donneraient plus que les câbles ne transmettent, ceux restés bas rendraient moins que leur poinçon, et il faudrait des semaines d'eau pour relever les autres. Les Coupeurs savent comment on tranche un brin ; la Syndique sait comment on lâche un frein.
+La neutralité est une promesse de capacité : « tous les poids se relèvent ». La Tournante la rompt en silence, et la Syndique est la seule à tenir le frein. La Fonderie dépose à Clairance pour payer ses achats étrangers, car le therme ne franchit pas la frontière. Si les puissances apprennent que 1 poids sur 14 peut un matin ne pas être à sa place (190 sur 2 700), elles viendront la même fournée réclamer le leur. Les blocs descendus ensemble donneraient plus que les câbles ne transmettent, ceux restés bas rendraient moins que leur poinçon, et il faudrait des semaines d'eau pour relever les autres. Les Coupeurs savent comment on tranche un brin ; la Syndique sait comment on lâche un frein.
 
 ## Vu depuis Hautfourneau
 

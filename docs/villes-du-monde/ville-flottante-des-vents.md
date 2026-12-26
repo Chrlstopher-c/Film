@@ -3,7 +3,7 @@
 Rassemblement des [Vents-Libres](../nations/vents-libres.md), deux fois l'an au-dessus de la [Grande Casse](../geographie/deserts-et-grande-casse.md). Jusqu'à 400 nefs, 12 000 Ouvrés. Doyenne d'Amarre : Perrine Drisse.
 
 ## Principe et cause
-En route, une nef n'a pas de vent à son bord : elle ne tire d'énergie que de la différence entre deux couches, par une ancre de ciel. Sa marge est mince. Amarrée au sol, tout change : elle reçoit le vent entier. À 10 m/s, chacun de ses deux rotors de 100 m² donne environ 23 kW, là où 13 kW suffisent à combler la fuite de gaz (1 % par jour, [aérostation](../techniques/aerostation-et-vol.md)). Le surplus vaut 14 kg d'hydrogène par nef et par jour, soit 5,8 t pour la ville entière, environ 64 000 cubes. La Haute-Amarre est la saison des moissons.
+En route, une nef n'a pas de vent à son bord : elle ne tire d'énergie que de la différence entre deux couches, par une ancre de ciel. Sa marge est mince. Amarrée au sol, tout change : elle reçoit le vent entier. À 10 m/s, chacun de ses deux rotors de 100 m² donne environ 23 kW, là où 13 kW suffisent à combler la fuite de gaz (1 % par jour, [aérostation](../techniques/aerostation-et-vol.md)). Le surplus vaut 14 kg d'hydrogène par nef et par jour, soit 5,8 t pour la ville entière, environ 64 000 cubes. À la Haute-Amarre, on remplit les bouteilles pour l'année.
 
 L'attache a un prix. Au vent de 10 m/s, la traînée des 400 nefs et de leurs rotors tire 3,4 MN, soit 340 t. Treize câbles de 32 mm prennent 260 kN chacun ; les treize treuils de la [foire de Treize-Treuils](foire-de-la-casse.md), logés dans le colosse couché de 3 200 t, les retiennent. La ville volante est ancrée au plus lourd objet de la Casse.
 
@@ -46,7 +46,7 @@ Deuxième semaine de l'amarrage de printemps. Le vent monte : un Râteau de pous
 Les libres ne sont libres qu'en route, mais ils ne deviennent riches qu'attachés. Chaque amarrage les met à portée de ceux qui les tiennent : la Fonderie, qui détient des coques en gage, sait quand et où les trouver. La foire prête ses treuils contre une part du gaz, et la part monte chaque année. Certains clans veulent s'amarrer plus au sud, sur des rochers, où aucune main ne tiendrait leurs câbles ; aucun rocher ne porte 340 t dans la Casse.
 
 ## Vu depuis Hautfourneau
-Un fuseau gris qui ne s'arrête jamais longtemps, sauf quand on voit les prix de l'hydrogène baisser aux mâts et les gréeurs proposer du courrier à moitié tarif : la moisson a été bonne. Les endettés connaissent les dates par les affiches de saisie, placardées un mois à l'avance.
+Un fuseau gris qui ne s'arrête jamais longtemps, sauf quand on voit les prix de l'hydrogène baisser aux mâts et les gréeurs proposer du courrier à moitié tarif : la moisson a été bonne. Les endettés connaissent les dates par les affiches de saisie, placardées une fournée à l'avance.
 
 ## À l'image
 1. Vue d'en bas : treize câbles convergeant dans le colosse couché, et 400 fuseaux immobiles qui couvrent la moitié du ciel.

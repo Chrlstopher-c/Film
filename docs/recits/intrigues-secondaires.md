@@ -25,7 +25,7 @@ Les Souffleurs veulent les six cylindres pour leur cache : 108 images d'un chauf
 Rivure vend des burettes à la sortie des trains ([vétérans](../guerre/veterans-et-mutiles.md)). Au premier acte, elle pose sa pince sur le creux de l'épaule gauche d'Anselme, salut des porteurs de série III, et attend la réponse. Il s'excuse et recule. Vers la fin, elle repasse, cherche le creux, trouve une tôle plate louée à 0,2 th par jour, et pose quand même sa pince dessus.
 
 ### REC-INTR-05 La goupille et la Cloche
-La voisine d'Yselde 6120 monte chaque soir clair aux Arcades, goupille à l'épaule, regarder ce que seul le Verre-Blanc peut voir ([expédition](../vaisseaux/expedition-vers-creuset.md)). La compagnie vend le retour de l'équipage qu'elle a inscrit mort au bout de 40 jours sans injection. C'est la même règle qui menace Anselme pendant le Siège. Aucune nouvelle n'arrive avant la fin : le film ne dit rien des lueurs.
+La voisine d'Yselde 6120 monte chaque soir clair aux Arcades, goupille à l'épaule, regarder ce que seul le Verre-Blanc peut voir ([expédition](../vaisseaux/expedition-vers-creuset.md)). La compagnie vend le retour de l'équipage qu'elle a inscrit mort au bout de 40 jours sans injection. C'est la même administration qui compte les 400 jours de la petite. Aucune nouvelle n'arrive avant la fin : le film ne dit rien des lueurs.
 
 ### REC-INTR-06 Le second volant de Mathurine
 En 91, elle a refusé de fermer les Cendres. Depuis 92, les vannes hautes ont un second jeu de volants et, pendant la Purge de 94, plus personne ne lui demande son avis. La nuit de la séquence 18, elle ne peut que garder la petite contre sa façade et lui tenir le compte des heures. Elle a 30 heures de barillet (K-E13) et les clients la remontent à tour de rôle.
@@ -35,7 +35,7 @@ Recule 2291 a cuit son régulateur un soir de suie et ajoute une pelletée par d
 
 ## La contradiction
 
-La turbine, qui retire leur travail aux chauffeurs, économiserait le charbon dont l'échéance tombe vers l'an 138 d'après les comptes de l'an 68. Les grévistes qui voudraient la briser hâtent le froid qu'ils redoutent ; la compagnie qui l'applaudit compte surtout l'employer à liquéfier de l'air pour tirer plus souvent.
+La turbine, qui retire leur travail aux chauffeurs, économise un charbon qui manquera vers l'an 116, vingt-deux ans avant la date affichée, et ne repousse cette échéance que de six fournées. Les grévistes qui voudraient la briser hâtent le froid qu'ils redoutent ; la compagnie qui l'applaudit compte surtout l'employer à liquéfier de l'air pour tirer plus souvent.
 
 ## Vu depuis Hautfourneau
 

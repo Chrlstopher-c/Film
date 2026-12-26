@@ -23,7 +23,7 @@ Dans un corps, la batterie nickel-fer (K-E10) donne 24 V. Elle supporte la surch
 Bâti de fonte haut de 3 m, induit à tambour, balais de charbon pressé. Un graisseur veille les balais : le collecteur crache des étincelles bleues quand la charge monte. Si elle dépasse la mesure, un fusible de plomb fond et un quartier s'éteint.
 
 ### TEC-ELEC-02 Jarres à foudre du Voltar
-Batteries de grandes bouteilles de verre armées d'étain, au pied de mâts de cuivre. Un coup transfère environ 15 C à 50 kV (local), soit 0,2 kWh récupérable : moins qu'une batterie de gabarit. Le reste du tonnerre part en chaleur dans l'air. Les jarres qui claquent projettent du verre à 20 m.
+Batteries de grandes bouteilles de verre armées d'étain, au pied de mâts de cuivre. Un coup transfère environ 15 C à 50 kV (local), soit 0,2 kWh récupérable : moins qu'une batterie de gabarit. Le reste du tonnerre part en chaleur dans l'air. Les grands bassins de piles des Tables, avec leurs barres et leurs bobines qui étalent le coup, en retiennent davantage, environ 25 kWh ([continent de l'Ambre](../geographie/continent-de-l-ambre.md)). Les jarres qui claquent projettent du verre à 20 m.
 
 ### TEC-ELEC-03 Pile à zinc
 Vase de porcelaine, plaque de zinc, cuivre, sulfates. Un kilogramme de zinc rend 0,9 kWh, mais il a fallu environ 4 kg de houille (local) pour le distiller : 3 % de la chaleur du charbon arrivent au fil. La « foudre captée » des temples fournit la liturgie ; la pile fournit le courant.

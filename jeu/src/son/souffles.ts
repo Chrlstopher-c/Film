@@ -217,8 +217,7 @@ export const sireneEquipe: Recette = (sr, al) => {
     const fa = f * al.autour(0.004);
     let ph = al.entre(0, 1);
     const air = bruit(n, al);
-    filtre(air, sr, 'bande', fa * 2.01, 9);
-    filtre(air, sr, 'bande', fa * 2.01, 3);
+    filtre(air, sr, 'bande', fa * 2.01, 8);
     for (let i = 0; i < n; i++) {
       const t = i / sr;
       const p = pression(t);
@@ -226,7 +225,10 @@ export const sireneEquipe: Recette = (sr, al) => {
       const freq = fa * (0.84 + 0.16 * Math.sqrt(p)) * (1 + 0.006 * houle[i]! + 0.0025 * trem[i]!);
       ph += freq / sr;
       const x = 2 * Math.PI * ph;
-      const corps = Math.sin(x) + 0.42 * Math.sin(2 * x + 0.6) + 0.3 * Math.sin(3 * x + 1.1) + 0.12 * Math.sin(4 * x) + 0.07 * Math.sin(5 * x + 2);
+      // harmoniques par récurrence : un seul sinus et un seul cosinus par échantillon
+      const h1 = Math.sin(x), c = 2 * Math.cos(x);
+      const h2 = c * h1, h3 = c * h2 - h1, h4 = c * h3 - h2, h5 = c * h4 - h3;
+      const corps = h1 + 0.42 * h2 + 0.3 * h3 + 0.12 * h4 + 0.07 * h5;
       s[i] = s[i]! + g * p * p * (corps * (1 + 0.09 * trem[i]!) + air[i]! * 3.5);
     }
   }

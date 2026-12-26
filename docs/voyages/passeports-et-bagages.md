@@ -30,10 +30,10 @@ Une batterie de rechange coûte plus à transporter que deux échanges au wagon.
 Laiton de 80 sur 50 mm (local), 34 g, percé d'un trou pour le fil. On y frappe le matricule, la masse à 100 g près, la destination, la date en an, fournée, jour, le nombre d'injections autorisées et, pour les endettés, la date de retour en grands chiffres. Elle pend au cou ou se rivette au capotage. Une plaquette dont la date est passée vaut mandat : le premier Huissier qui la lit peut saisir.
 
 ### VOY-PAS-02 L'ordre de route
-Disque de cuivre à crans, délivré au Bureau des Comptes. Son pourtour porte autant de crans que de jours accordés ; on en lime un à chaque poste de contrôle. Un voyageur arrivé au bout de ses crans est en fuite, où qu'il soit. Le guichet vend les crans supplémentaires à 3 th (local), autant que l'intérêt d'un jour (K-A06).
+Disque de cuivre à crans, délivré au Bureau des Comptes. Son pourtour porte autant de crans que de jours accordés ; le premier poste de contrôle de chaque journée en lime un. Un voyageur arrivé au bout de ses crans est en fuite, où qu'il soit. Le guichet vend les crans supplémentaires à 3 th (local), autant que l'intérêt d'un jour (K-A06).
 
 ### VOY-PAS-03 La fiche de masse
-Feuille de cuivre rivetée au livret, avec la masse de coulée et toutes les corrections tamponnées. Un corps à deux séries, comme le 0417, y porte deux numéros et une colonne de greffes. La bascule trouve l'écart qu'elle cherche ; le commis passe plus de temps sur lui que sur dix autres, et la file le sait.
+Feuille de cuivre rivetée au livret, avec la masse de coulée et toutes les corrections tamponnées. Un corps remonté de plusieurs séries y porte plusieurs numéros et une colonne de greffes. La bascule trouve l'écart qu'elle cherche ; le commis passe plus de temps sur lui que sur dix autres, et la file le sait.
 
 ### VOY-PAS-04 Le plomb de bagage
 Pastille écrasée sur le fil de chaque sac, frappée de la gare et du jour. Elle ne protège rien : elle dit si l'on a ouvert. Un sac sans plomb à l'arrivée se confisque ; un plomb refait se repère à la boucle, qui garde la marque du premier serrage ([poste](../communications/poste-et-colis.md)).

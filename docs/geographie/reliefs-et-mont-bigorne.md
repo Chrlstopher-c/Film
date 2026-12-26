@@ -5,7 +5,7 @@
 ## Principe et cause
 Enclume a la pesanteur de 9,81 m/s² (K-G02). Hisser le 0417 (145 kg, K-C01) du fond de la Cuvette jusqu'à 4 800 m demande au strict minimum 1,8 kWh, soit 68 charges complètes d'accumulateur (26,6 Wh chacune, K-E04), sans compter les frottements. C'est pourquoi on ne gravit pas les montagnes à pied : on y monte en crémaillère, en benne ou en ascenseur à contrepoids, et ceux qui tiennent la machine tiennent la montagne.
 
-L'air se raréfie : environ 0,53 bar à 4 800 m, 0,39 bar à 7 240 m (local). L'eau y bout vers 83 puis 75 °C, les foyers tirent mal, les soufflets poussent moins de masse. Le froid s'ajoute : de −31 °C au niveau du Mortier à −47 °C au sommet (local).
+L'air se raréfie : environ 0,53 bar à 4 800 m, 0,38 bar à 7 240 m (local). L'eau y bout vers 83 puis 75 °C, les foyers tirent mal, les soufflets poussent moins de masse. Le froid s'ajoute : de −39 °C au niveau du Mortier à −55 °C au sommet (local).
 
 ## Comment ça marche
 Trois familles de reliefs comptent : les chaînes plissées (Crémaillères, Vert-de-Gris, Rubans), les plateaux (Coulées Noires, Tables) et les volcans isolés, dont le **mont Bigorne**. Celui-ci se dresse seul à 90 km au sud-est de Hautfourneau (local), au-dessus des contreforts de la Cuvette. Son sommet fendu forme deux cornes, l'une ronde et l'autre carrée, comme l'enclume d'atelier qui lui a donné son nom.

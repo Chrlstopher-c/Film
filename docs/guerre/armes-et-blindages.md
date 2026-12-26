@@ -10,7 +10,7 @@ Une cuve pleine contient 6,5 kg d'eau à 201 °C (K-E01). Percée, elle en déte
 
 Le blindage se paie. Une plaque d'acier de 5 mm sur 1 m² pèse environ 40 kg. Un gabarit de 145 kg (K-C01) passe à 185 kg ; si le courant des moteurs croît avec la masse, l'autonomie électrique tombe de 5 h 15 (K-E12) à environ 4 h 20 (local). Un corps blindé est plus sûr contre la fléchette et mort plus tôt contre le temps.
 
-La protection la plus précieuse n'est pas le fer mais la laine. La cuve perd 140 W à travers 25 mm de laine de laitier (K-E08). Portée à 50 mm, la perte descend vers 80 W (local), le sursis passe à près de 5 h 40, et la marche à 28 km au lieu de 16. Le coût est d'un kilo environ. La double laine existe ; elle est réservée aux Huissiers et aux officiers. Un brigadier qui marche 28 km franchit la Ligne Froide : la Fonderie tient ses soldats par une couche d'isolant qu'elle ne leur donne pas.
+La protection la plus précieuse n'est pas le fer mais la laine. La cuve perd 140 W à travers 25 mm de laine de laitier (K-E08). Portée à 50 mm, la perte descend vers 80 W (local), le sursis passe à près de 5 h 40, et la cuve tiendrait 28 km au lieu de 16 ; la batterie, elle, s'arrête vers 25. Le coût est d'un kilo environ. La double laine existe ; elle est réservée aux Huissiers et aux officiers. Un brigadier qui marche 25 km franchit la Ligne Froide : la Fonderie tient ses soldats par une couche d'isolant qu'elle ne leur donne pas.
 
 La même laine, mouillée, conduit beaucoup mieux la chaleur. À une perte quadruplée (local), la cuve tombe en 50 minutes. C'est le secret des [lances à glacer](../nations/ligue-des-ecluses.md) et la raison des bâches de brai enduites par-dessus le capotage.
 
@@ -29,7 +29,7 @@ Arme des Coupeurs : carreau de 200 g à 90 m/s, soit 810 J, et 4 kg de ressort. 
 Bobine au bout d'une hampe de porcelaine, portée 1 m, alimentée par un râtelier de jarres porté au dos. Le spiral touché bat trop vite, les cames s'emballent, l'Ouvré perd le temps puis lui-même. La pièce reste intacte : on la revend. Deux parades : un boîtier de fer doux autour du régulateur, ou un spiral antimagnétique des Cantons à 60 th, soit quatre journées.
 
 ### GUE-ARMES-05 La fléchette de ciel
-Barre de 1 kg d'acier à ailettes larguée en grappes. Elle arrive vers 170 m/s avec 15 kJ. Elle tombe sur les toits de cuves et les couronnes de tête. On se protège avec une tuile de fonte rivée au berceau dorsal, ou en dormant sous les passerelles.
+Barre de 1 kg d'acier à ailettes larguée par paquets. Elle arrive vers 170 m/s avec 15 kJ. Elle tombe sur les toits de cuves et les couronnes de tête. On se protège avec une tuile de fonte rivée au berceau dorsal, ou en dormant sous les passerelles.
 
 ### GUE-ARMES-06 La bâche et le manteau de brai
 Toile d'amiante enduite, doublée d'un matelas de laine sur la cuve. Elle arrête l'eau, pas la fléchette. Au gel elle craque, à la chaleur elle poisse : le brigadier la rapièce chaque soir à la spatule tiède. Une bâche fendue est le premier signe qu'on est mal ravitaillé.

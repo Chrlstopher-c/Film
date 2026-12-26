@@ -10,7 +10,7 @@ import { COUPS, NAPPES, estCoup, estNappe } from './catalogue';
 import type { NomSon } from './catalogue';
 import { LIEUX, Reverbe } from './reverbe';
 import type { Lieu } from './reverbe';
-import { Chaine, audibilite, vecteur } from './spatial';
+import { Chaine, audibilite, distance, vecteur } from './spatial';
 import type { Placement, Position, Vecteur } from './spatial';
 import { VOIX, synthetiserVoix } from './voix';
 import type { NomVoix, Syllabe, Timbre, Ton } from './voix';
@@ -73,6 +73,8 @@ interface Voie extends Placement {
   fabrique: ((sortie: AudioNode, t: number) => Nappe) | null;
 }
 
+interface Replique { tampon: AudioBuffer; syllabes: Syllabe[] }
+
 export const INERTE: Poignee = {
   nom: '', actif: false, audible: false, arreter() {}, position() {}, volume() {}, occlusion() {}, regler() {},
 };
@@ -103,6 +105,8 @@ export class MoteurSon {
   private horloge: ReturnType<typeof setInterval> | null = null;
   private compte = 0;
   private lieuForce: Lieu | null = null;
+  private clefAmbiance = '';
+  private repliques = new Map<string, Replique>();
 
   constructor(ctx: BaseAudioContext, options: { graine?: number; volume?: number; limiteur?: boolean } = {}) {
     this.ctx = ctx;
@@ -112,14 +116,14 @@ export class MoteurSon {
     if (options.limiteur === false) this.melange.connect(ctx.destination);
     else {
       const lim = ctx.createDynamicsCompressor();
-      lim.threshold.value = -8;
-      lim.knee.value = 4;
-      lim.ratio.value = 16;
+      lim.threshold.value = -3;
+      lim.knee.value = 0;
+      lim.ratio.value = 20;
       lim.attack.value = 0.002;
       lim.release.value = 0.22;
       // le compresseur du navigateur rajoute son propre gain : on le retire, puis on borne
       const rattrape = ctx.createGain();
-      rattrape.gain.value = Math.pow(10, -(0.6 * 7.5) / 20) / 3;
+      rattrape.gain.value = Math.pow(10, -(0.6 * 2.85) / 20) / 3;
       const forme = ctx.createWaveShaper();
       forme.curve = courbe();
       this.melange.connect(lim);
@@ -217,7 +221,7 @@ export class MoteurSon {
     durables.sort((a, b) => this.score(b) - this.score(a));
     const gardees: Voie[] = [];
     for (const v of durables) {
-      const entendu = audibilite(v, this.ecoute) > (v.chaine ? 0.003 : 0.005);
+      const entendu = audibilite(v, this.ecoute) > (v.chaine ? 0.009 : 0.012);
       if (entendu && libres > 0) { libres--; gardees.push(v); } else if (v.chaine) this.faireTaire(v, 0.08);
     }
     for (const v of gardees) if (!v.chaine) this.reveiller(v, this.ctx.currentTime > v.debut + 0.05 ? 0.15 : 0);
@@ -268,6 +272,7 @@ export class MoteurSon {
       },
       position(p) {
         const q = vecteur(p);
+        if (v.position && distance(q, v.position) < 0.05) return;
         if (v.chaine) v.chaine.placer(q, moteur.ecoute, moteur.ctx.currentTime);
         else v.position = q;
       },
@@ -320,7 +325,8 @@ export class MoteurSon {
   boucle(nom: NomSon, o: OptionsSon = {}): Poignee {
     if (!estNappe(nom) && !estCoup(nom)) return INERTE;
     this.nettoyer();
-    const fiche = estNappe(nom) ? NAPPES[nom] : COUPS[nom];
+    // un son bref mis en boucle applique déjà son niveau à chaque coup : ne pas l'atténuer deux fois
+    const fiche = estNappe(nom) ? NAPPES[nom] : { ...COUPS[nom], niveau: 1 };
     const v = this.voie(nom, o, fiche);
     v.durable = true;
     if (o.duree !== undefined) v.fin = v.debut + o.duree;
@@ -337,14 +343,32 @@ export class MoteurSon {
   parler(texte: string, voix: NomVoix | Timbre, position?: Position, o: OptionsParole = {}): Enonce {
     this.nettoyer();
     const timbre: Timbre = typeof voix === 'string' ? VOIX[voix] : voix;
-    const r = synthetiserVoix(texte, timbre, this.ctx.sampleRate, o.graine ?? 0, o.ton);
-    const tampon = this.ctx.createBuffer(1, r.signal.length, this.ctx.sampleRate);
-    tampon.getChannelData(0).set(r.signal);
+    const r = this.replique(texte, timbre, o.ton, o.graine);
+    const tampon = r.tampon;
     const v = this.voie('parole', { ...o, ...(position && { position }) }, { portee: timbre.portee, envoi: 0.25, priorite: 8, niveau: timbre.niveau });
     const vitesse = o.hauteur ?? 1;
     const p = this.lancer(v, tampon, vitesse) ? this.poignee(v) : INERTE;
     const syllabes = r.syllabes.map((s) => ({ ...s, debut: s.debut / vitesse, duree: s.duree / vitesse }));
-    return Object.defineProperties({ duree: r.duree / vitesse, syllabes } as Enonce, Object.getOwnPropertyDescriptors(p));
+    return Object.defineProperties({ duree: tampon.duration / vitesse, syllabes } as Enonce, Object.getOwnPropertyDescriptors(p));
+  }
+
+  private replique(texte: string, timbre: Timbre, ton?: Ton, graine = 0): Replique {
+    const clef = [timbre.organe, timbre.hauteur, timbre.debit, ton ?? '', graine, texte].join('|');
+    let r = this.repliques.get(clef);
+    if (!r) {
+      const s = synthetiserVoix(texte, timbre, this.ctx.sampleRate, graine, ton);
+      const tampon = this.ctx.createBuffer(1, s.signal.length, this.ctx.sampleRate);
+      tampon.getChannelData(0).set(s.signal);
+      r = { tampon, syllabes: s.syllabes };
+      if (this.repliques.size >= 48) this.repliques.delete(this.repliques.keys().next().value!);
+      this.repliques.set(clef, r);
+    }
+    return r;
+  }
+
+  /** Calcule une réplique d'avance (quelques dizaines de ms), pour qu'elle parte sans à-coup. */
+  preparerParole(texte: string, voix: NomVoix | Timbre, ton?: Ton, graine = 0): void {
+    this.replique(texte, typeof voix === 'string' ? VOIX[voix] : voix, ton, graine);
   }
 
   private nettoyer(): void {
@@ -352,11 +376,22 @@ export class MoteurSon {
     if (this.voies.length > 64) this.voies = this.voies.filter((v) => !v.morte && v.fin > t);
   }
 
+  /** Peut être appelé à chaque image : on ne retouche les couches que si l'état a vraiment changé. */
   ambiance(etat: Partial<EtatAmbiance>): void {
+    const n = { ...this.amb.etat, ...etat };
+    const clef = [Math.round(n.hauteur), Math.round(Number(n.interieur) * 20), Math.round(n.pression * 50), Math.round(n.heure * 20), Math.round(n.densite * 50), n.lieu].join(' ');
+    if (clef === this.clefAmbiance) return;
+    this.clefAmbiance = clef;
     const t = this.ctx.currentTime;
     const e = this.amb.regler(etat, t);
     this.reverbe.changer(this.lieuForce ?? lieuDe(e), t);
     this.amb.programmer(t + 0.3);
+  }
+
+  /** Fait taire l'ambiance (menu, séquence) ; le prochain `ambiance` la relance. */
+  couperAmbiance(): void {
+    this.amb.arreter(this.ctx.currentTime);
+    this.clefAmbiance = '';
   }
 
   /** Impose la réverbération (null : suit l'ambiance). */

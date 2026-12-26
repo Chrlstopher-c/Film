@@ -25,7 +25,7 @@ Au crépuscule, les roues ralentissent l'une après l'autre. Au Champ des Puits,
 Chaque bouche porte une plaque : numéro, déposant, masse, hauteur. Une règle de laiton coulisse avec le câble, visible de la passerelle. Relever un bloc de 400 m à la roue demande environ 530 m³ d'eau tombant de 500 m (75 % de rendement, local). Il faut donc 113 000 m³ par jour pour tout remonter. Panne : un tambour qui file fait hurler les sabots et lève une odeur de fonte brûlée (R-M09).
 
 ### CIT-CLA-02 La Salle du Frein
-Rotonde posée au-dessus des huit puits des puissances. La [Table des Poids](../nations/relations-et-alliances.md) y siège. La Syndique ne vote pas : elle est assise contre un levier de 3 m qui commande tous les sabots. Huit aiguilles lui disent les hauteurs.
+Rotonde posée au-dessus du Puits Maître, où chacune des huit puissances a son secteur. La [Table des Poids](../nations/relations-et-alliances.md) y siège. La Syndique ne vote pas : elle est assise contre un levier de 3 m qui commande tous les sabots. Huit aiguilles lui disent les hauteurs.
 
 ### CIT-CLA-03 Les Orgues
 Trois conduites forcées de fer riveté, diamètre 900 mm (local), avec cloches à air contre le coup de bélier ([hydraulique](../techniques/hydraulique.md)). Elles chantent à des hauteurs différentes ; une bouchée de givre se reconnaît à l'oreille depuis la ville.
@@ -40,7 +40,7 @@ Loge au ras du sol, où un treuil à bras ramène pour 1 cran (local) ceux qui o
 Cloche de bronze de 800 kg (local) dans un clocher sans cadran. Trois coups : les roues passent à demi-régime, les audiences sont suspendues, les prix des remontages doublent.
 
 ## Une scène
-Aube de la fournée 8. Vernier compte les blocs à la lampe depuis la Salle du Frein. Sept aiguilles touchent le trait haut. La huitième, celle de la Fonderie, s'arrête à 40 m dessous : la prise d'eau du quartier des Balanciers a gelé. Le délégué du Comptoir monte l'escalier en chaise portée. Elle a deux minutes. Elle ouvre la vanne du brin de sa propre guilde vers la roue des puits. Aux Balanciers, les corps suspendus ralentissent puis pendent, immobiles, en grappes, à quatorze mètres de tout. L'aiguille monte. Le délégué regarde le cadran et signe. Par la fenêtre, on entend des timbres de détresse, un par un.
+Aube de la fournée 8. Vernier compte les blocs à la lampe depuis la Salle du Frein. Sept aiguilles touchent le trait haut. La huitième, celle de la Fonderie, s'arrête à 40 m dessous : la prise d'eau du quartier des Balanciers a gelé. Le délégué du Comptoir monte l'escalier en chaise portée. Elle a deux minutes. Elle ouvre la vanne du brin de sa propre guilde vers la roue des puits. Aux Balanciers, les corps suspendus ralentissent puis pendent, immobiles, par paquets, à quatorze mètres de tout. L'aiguille monte. Le délégué regarde le cadran et signe. Par la fenêtre, on entend des timbres de détresse, un par un.
 
 ## Contradiction
 La neutralité de Clairance repose sur des blocs qui doivent être en haut, et ils sont en bas la moitié de la nuit. Tant que personne ne regarde avant l'aube, le dépôt est intact. Or le Foyer décline (K-G03), la saison de fonte raccourcit, et certaines semaines l'eau ne remonte plus tout. La Syndique interdit de publier les jauges. Un graisseur de brin, qui voit les règles de laiton d'en haut, vend désormais ses relevés ; les Coupeurs le cherchent, et deux ambassades aussi.
@@ -51,4 +51,4 @@ Le Comptoir des Cantons aux Arcades, avec son filoir privé entraîné à la vap
 ## À l'image
 1. Heure de pointe : deux nappes de corps glissant en sens contraires, perches tendues, galets qui fument ; aucun bruit de pas (R-D03).
 2. Le Champ des Puits de nuit : en plongée, des centaines de tambours tournent à peine, une seule lampe descend le long d'une règle de laiton.
-3. Le quartier arrêté : des grappes d'Ouvrés immobiles sous un câble mort, givre qui monte sur les jambes repliées, un timbre qui tinte.
+3. Le quartier arrêté : des paquets d'Ouvrés immobiles sous un câble mort, givre qui monte sur les jambes repliées, un timbre qui tinte.

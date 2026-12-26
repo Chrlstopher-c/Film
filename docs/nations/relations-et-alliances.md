@@ -56,7 +56,7 @@ Coutume non écrite : on ne tire pas sur une nef amarrée à un mât déclaré. 
 
 ### NAT-REL-05 La clause des miroirs
 
-Contrat entre la Fonderie et la Prieure : le Verre-Blanc livre les miroirs de la conquête du vide (K-X07), la Fonderie réduit la fumée des fonderies du nord. La première moitié est exécutée. La seconde consiste à ce jour en une cheminée rehaussée.
+Contrat entre la Fonderie et le Prieur : le Verre-Blanc livre les miroirs de la conquête du vide (K-X07), la Fonderie réduit la fumée des fonderies du nord. La première moitié est exécutée. La seconde consiste à ce jour en une cheminée rehaussée.
 
 ### NAT-REL-06 La demi-roue des ambassades
 

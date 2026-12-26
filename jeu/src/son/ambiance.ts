@@ -84,7 +84,7 @@ const NIVEAU: Record<Couche, [number, number]> = {
   foule: [NAPPES.foule.niveau, NAPPES.foule.envoi],
   conduites: [NAPPES.conduites.niveau, NAPPES.conduites.envoi],
   lointain: [NAPPES.lointain.niveau, NAPPES.lointain.envoi],
-  gouttes: [0.6, COUPS.goutte.envoi],
+  gouttes: [1.6, COUPS.goutte.envoi],
   horloge: [0.5, 0.3],
   froid: [0.8, 0.5],
 };

@@ -40,7 +40,7 @@ Porter de nuit, remonter à la clé, gratter des tôles, guetter les Huissiers. 
 En saison des Purges, la Fonderie recrute des chômeurs au jour, pour détartrer des tronçons isolés 6 h chacun (local). La journée rouvre le livret. Elle expose à la conduite brûlante sans geste gravé, donc sans Constat favorable ([accidents](accidents-du-travail.md)).
 
 ### TRA-CHOM-06 La Saisie
-L'[Huissier de chaleur](../histoire/rachat-de-la-ville.md) consulte la liste, frappe au volet, ferme la vanne d'isolement ou retire la batterie (R-M08). Puis la refonte : le métal est trié, pesé, les cames rabotées. La dette de l'éteint est passée en perte, et la perte répartie dans le calcul du prix de la série suivante.
+L'[Huissier de chaleur](../histoire/rachat-de-la-ville.md) consulte la liste, frappe au volet, ferme la vanne d'isolement ou retire la batterie (R-M08). Puis la refonte : le métal est trié, pesé, les cames rabotées. La dette de l'éteint est portée au compte du quartier ; ce qui n'y est pas recouvré entre dans le prix de la série suivante.
 
 ## Et les affranchis
 Ceux-là (2 %, K-A02) ne peuvent pas être saisis, mais doivent payer la vapeur comptant. Un affranchi ruiné vend ses pièces une à une, un œil, un bras, jusqu'à ne plus pouvoir travailler avec ce qui reste.

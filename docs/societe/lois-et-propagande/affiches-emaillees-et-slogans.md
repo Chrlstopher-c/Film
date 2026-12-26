@@ -1,14 +1,14 @@
 # SOC-LOI-AFF : Affiches émaillées et slogans
 
-Sous-système : [lois et propagande](README.md). Constantes : K-A01, K-A09, K-V05, K-P02, K-P07. Règles : R-D06, R-B02, R-S01, R-M01.
+Sous-système : [lois et propagande](README.md). Constantes : K-A01, K-A09, K-V05, K-P02, K-P07. Règles : R-D06, R-B02, R-S01, R-P04.
 
 ## Fonction
 
-Dire un prix, un délai ou une menace à un passant pressé. Neuf mots au plus, lus en trois secondes. L'atelier des plaques, aux Arcades, travaille pour les services de la Compagnie ; Tiburce Molard (local), son chef, facture chaque signe 0,1 th à celui qui commande et raye les adjectifs pour rester sous le budget. La plaque ment par ce qu'elle laisse dehors.
+Dire un prix, un délai ou une menace à un passant pressé. Neuf mots au plus, lus en trois secondes. L'atelier des plaques, aux Arcades, travaille pour les services de la Compagnie ; Tiburce Molard (local), son chef, facture chaque signe 0,1 th à celui qui commande et raye les adjectifs pour rester sous le budget. Chaque texte est exact ; ce qu'il omet est noté ici après « Tait ».
 
 ## Principe et calcul
 
-Tôle d'acier de 0,8 mm, 600 × 900 : 3,4 kg, plus 0,4 kg d'émail. Trois cuissons vers 820 °C (local), masse, fond et noir, demandent 5,9 MJ utiles ; à 20 % de rendement de four, environ 1 kg de houille par plaque. Elle dure vingt ans (local), une [plaque de fer-blanc](../../communications/presse-de-fer-blanc.md) une journée : on émaille ce qu'on ne compte pas retirer, on emboutit ce qui change.
+Tôle d'acier de 0,8 mm, 600 × 900 : 3,4 kg, plus 0,4 kg d'émail. Trois cuissons vers 820 °C (local), masse, fond et noir, demandent 5,9 MJ utiles ; à 20 % de rendement de four, environ 1 kg de houille par plaque, moins cher qu'un seau (1,5 th, K-A09). Elle dure vingt ans (local), une [plaque de fer-blanc](../../communications/presse-de-fer-blanc.md) une journée : on émaille ce qu'on ne compte pas retirer, on emboutit ce qui change.
 
 Lettres : lecture confortable jusqu'à 250 fois leur hauteur (local). À l'Étage de Cendre, visibilité 40 m (K-V05), dépasser 160 mm ne sert à rien. Une plaque de porte, lue à 10 m, porte 40 mm.
 
@@ -28,7 +28,7 @@ Lettres : lecture confortable jusqu'à 250 fois leur hauteur (local). À l'Étag
 ## Les vingt plaques
 
 ### SOC-LOI-AFF-01 Froid
-« FROID ? 1 TH. » Image : une cuve sur fond bleu-gris, l'aiguille couchée. Lieu : au-dessus des bornes, format A. Tait : un kilogramme payé, 0,76 reçu.
+« FROID ? 1 TH. » Image : une cuve sur fond bleu-gris, l'aiguille couchée. Lieu : au-dessus des 77 800 bornes (K-P07), format A. Tait : 1 kg payé (K-A01), 0,76 reçu.
 
 ### SOC-LOI-AFF-02 Le trois
 « VOTRE CORPS EST CONTRÔLÉ LE 3. » Image : un capot ouvert, un plomb, un grand 3 rouge. Lieu : paliers des immeubles d'alcôves. Tait : la chaleur perdue capot ouvert est à votre charge.
@@ -46,7 +46,7 @@ Lettres : lecture confortable jusqu'à 250 fois leur hauteur (local). À l'Étag
 « LIVRET PERDU : NOUS RETENONS LE PLUS GROS TOTAL. » Image : une chaînette rompue. Lieu : sous la tirette des guichets, format B. Tait : qui conserve les totaux.
 
 ### SOC-LOI-AFF-07 Cuivre
-« CUIVRE BOUCHÉ : 260 TH LA CUVE. » Image : une cheminée dorsale traversée d'un clou, la cuve fendue. Lieu : ateliers de chaudronnerie. Tait : le prix d'une soupape neuve, que personne ne vend seule.
+« CUIVRE BOUCHÉ : 260 TH LA CUVE. » Image : une cheminée dorsale traversée d'un clou, la cuve fendue. Lieu : ateliers de chaudronnerie. Tait : pourquoi on la bride, pour gagner du souffle et tenir la cadence.
 
 ### SOC-LOI-AFF-08 Tampon
 « DOIGT SANS TAMPON : NOUS REPRENONS LE PORTEUR. » Image : deux mains échangeant un doigt, un poinçon au-dessus. Lieu : devant les établis des [ajusteurs](../../bestiaire/gabarits/ajusteurs-a-quatre-bras.md). Tait : la cour recule presque toujours.
@@ -82,10 +82,10 @@ Lettres : lecture confortable jusqu'à 250 fois leur hauteur (local). À l'Étag
 « VOUS GARANTISSEZ L'HÔTE ? VOUS PAYEZ SES INJECTIONS. » Image : deux plaques de poitrine liées par une chaîne. Lieu : quais des gares, format A. Tait : le répondant n'est pas prévenu des impayés.
 
 ### SOC-LOI-AFF-19 Cinquième minute
-« QUATRE MINUTES. LA CINQUIÈME SE PAIE. » Image : une came à cinq secteurs, le dernier rouge. Lieu : sur la borne, format B. Tait : un bras d'injection lent compte contre le client.
+« QUATRE MINUTES. LA CINQUIÈME SE PAIE. » Image : une came à cinq secteurs, le dernier rouge. Lieu : sur la borne, format B ; l'arrêt dure 4 minutes (K-P02). Tait : un bras d'injection lent compte contre le client.
 
 ### SOC-LOI-AFF-20 La rayure
-« PLAQUE RAYÉE : LE PLUS PROCHE PAIE. » Image : une pointe, un compas ouvert. Lieu : vissée sur les listes des quarante jours. Tait : la pesée du corps coupable n'a jamais eu lieu.
+« PLAQUE RAYÉE : LE PLUS PROCHE PAIE. » Image : une pointe, un compas ouvert. Lieu : vissée sur les listes des quarante jours. Tait : la Compagnie ne cherche pas qui a rayé (article 262).
 
 D'autres services ont leurs plaques, déjà posées ailleurs : [peloton](../../bestiaire/ordre-et-police/peloton-de-surveillance.md), [cendres](../../energie/charbon-eau-cendres/evacuation-des-cendres.md), [tramways](../../ville/transports/tramways-a-cable.md).
 

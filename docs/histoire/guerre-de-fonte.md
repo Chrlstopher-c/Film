@@ -15,7 +15,7 @@ La Fonderie mobilise par contrat : le temps de guerre est inscrit à la dette, m
 |---|---|
 | 60 | Trois colosses franchissent les Hauts-Carreaux |
 | 61 | Série IV (local), coulée à la chaîne : jambes larges, une batterie de secours |
-| 63 | Bataille des Cinq-Cheminées : le colosse de tête est abattu par la rupture de ses genouillères |
+| 63 | Bataille des Cinq-Cheminées : le colosse de tête tombe, palier de hanche scié puis genouillères rompues |
 | 64 | Hiver de siège : la ligne de postes du Bassin recule de 90 km (local) |
 | 65 | Le Verre-Blanc vend des miroirs de signalisation aux deux camps (local) |
 | 66 | Trêve des Seize : la Ligne Froide |
@@ -23,7 +23,7 @@ La Fonderie mobilise par contrat : le temps de guerre est inscrit à la dette, m
 ## Éléments nommés
 
 ### HIS-FON-01 Le Tertre-Marchant
-Colosse impérial de tête : 68 m, 3 200 t (local), une équipe interne de 400 ouvriers vivant dans ses flancs. Tombé en 63 quand des sapeurs ont scié le palier de sa hanche droite. Couché, il est devenu une ville de la Grande Casse : ses côtes de fonte abritent des foires.
+Colosse impérial de tête : 68 m, 3 200 t (local), une équipe interne de 400 ouvriers vivant dans ses flancs. Tombé en 63 quand des sapeurs ont scié le palier de sa hanche droite : le poids s'est reporté et les genouillères ont rompu. Couché, il est devenu une ville de la Grande Casse : ses côtes de fonte abritent des foires.
 
 ### HIS-FON-02 Le Siège Froid
 Doctrine écrite sur une tôle de 40 lignes par le commandant Héloïse Fourneuf (local) : « Ne frappe pas le corps, frappe le seau. » Elle prescrit d'abattre les postes, puis d'éventer l'eau avant de brûler le charbon, car l'eau se remplace moins vite.

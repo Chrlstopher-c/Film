@@ -23,7 +23,7 @@ Un bassin de 40 km² fermé par des portes retient 9 m d'eau : 16 TJ par marée 
 
 Le Courant Tiède tient les estuaires libres, mais Grand-Pertuis gèle en moyenne (−1 °C) et les villes du nord bien davantage. L'eau du réseau est donc une saumure à 23 % qui ne prend qu'à −21 °C ; aux grandes nuits, on chauffe quand même les conduites à la houille, achetée au Bassin.
 
-Dans chaque corps, une cloche d'acier de 40 L, moitié eau, moitié air comprimé à 100 bar. Détendue jusqu'à 40 bar, elle rend environ 183 kJ, 51 Wh : **50 minutes** à 60 W. On se recharge à la borne en 90 secondes. Soupape, manomètre et purge obligatoires (R-M10).
+Dans chaque corps, une cloche d'acier de 50 L, trois cinquièmes d'eau, le reste d'air comprimé à 100 bar. Détendue jusqu'à 40 bar, elle rend environ 183 kJ, 51 Wh : **50 minutes** à 60 W. On se recharge à la borne en 90 secondes. Soupape, manomètre et purge obligatoires (R-M10).
 
 ## Cinq corps
 

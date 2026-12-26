@@ -101,11 +101,35 @@
   "licence": "CC0-1.0",
   "relief_m": 0.002
  },
+ "brique": {
+  "taille_m": 2.0,
+  "source": "calcul + ambientcg:Concrete034, ambientcg:Rock030",
+  "licence": "CC0-1.0",
+  "relief_m": 0.01291
+ },
  "brique_vernissee": {
   "taille_m": 1.5,
   "source": "calcul",
   "licence": "CC0-1.0",
   "relief_m": 0.00372
+ },
+ "pierre": {
+  "taille_m": 2.0,
+  "source": "calcul + ambientcg:Concrete034, ambientcg:Rock030",
+  "licence": "CC0-1.0",
+  "relief_m": 0.01872
+ },
+ "pave": {
+  "taille_m": 2.0,
+  "source": "calcul + ambientcg:Asphalt031, ambientcg:Rock030",
+  "licence": "CC0-1.0",
+  "relief_m": 0.03139
+ },
+ "beton": {
+  "taille_m": 1.5,
+  "source": "calcul + ambientcg:Concrete034",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00579
  },
  "email_blanc": {
   "taille_m": 0.8,
@@ -125,10 +149,58 @@
   "licence": "CC0-1.0",
   "relief_m": 0.002
  },
+ "charbon": {
+  "taille_m": 0.8,
+  "source": "calcul + ambientcg:Rock030",
+  "licence": "CC0-1.0",
+  "relief_m": 0.10538
+ },
+ "cendre": {
+  "taille_m": 1.5,
+  "source": "calcul + ambientcg:Gravel022",
+  "licence": "CC0-1.0",
+  "relief_m": 0.05097
+ },
+ "bitume": {
+  "taille_m": 2.0,
+  "source": "calcul + ambientcg:Asphalt031",
+  "licence": "CC0-1.0",
+  "relief_m": 0.01699
+ },
+ "toile": {
+  "taille_m": 0.6,
+  "source": "calcul",
+  "licence": "CC0-1.0",
+  "relief_m": 0.01247
+ },
+ "mailles": {
+  "taille_m": 0.36,
+  "source": "calcul",
+  "licence": "CC0-1.0",
+  "relief_m": 0.01156
+ },
+ "laine_laitier": {
+  "taille_m": 0.6,
+  "source": "calcul",
+  "licence": "CC0-1.0",
+  "relief_m": 0.02054
+ },
+ "refractaire": {
+  "taille_m": 1.35,
+  "source": "calcul + ambientcg:Concrete034, ambientcg:Rock030",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00803
+ },
  "plaque_sol": {
   "taille_m": 0.8,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
-  "relief_m": 0.00407
+  "relief_m": 0.00401
+ },
+ "carreau_ciment": {
+  "taille_m": 1.6,
+  "source": "calcul + ambientcg:Concrete034",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00335
  }
 }

@@ -3,7 +3,7 @@
 `GEO-DES` · Là où il n'y a pas de poste, il n'y a pas de pays. Là où il y a de la ferraille, il y a quand même du monde.
 
 ## Principe et cause
-Sans plante ni bête, un désert ne se définit pas par la pluie mais par l'absence de recharge. Est désert tout espace où les postes sont distants de plus de 16 km (K-G01). La majorité des terres d'Enclume l'est. Les grands déserts minéraux sont aussi secs : à l'abri des reliefs, sous l'air descendant du 28e parallèle, ou au cœur des continents.
+Sans plante ni bête, un désert ne se définit pas par la pluie mais par l'absence de recharge. Est désert tout espace où les postes sont distants de plus de 16 km (K-G01). La majorité des terres d'Enclume l'est. Les grands déserts minéraux sont aussi secs : à l'abri des reliefs, sous l'air descendant du 28e parallèle, ou loin à l'intérieur des continents.
 
 La **Grande Casse** est un désert particulier : on y trouve son combustible et ses pièces au sol. Elle occupe le Seuil, isthme d'environ 2 200 km d'ouest en est et 1 300 km du nord au sud dans son plus étroit (local), entre la mer Grise au nord, prise par les glaces la moitié de l'année, et le golfe Gras de l'Huileuse au sud. C'est le passage obligé entre le Bassin et la Fonte, donc le champ de bataille de 60 à 66 (K-G18, 4 M d'habitants).
 

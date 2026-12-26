@@ -28,7 +28,7 @@ Dans la Vallée des Ressorts, des bornes de basalte alignées sur 70 km, espacé
 Au sud de la Trempe, une colonne de fumée droite, sans île sur les cartes, observée par des vigies depuis l'an 40. Les hydrographes parlent d'un évent volcanique. Les équipages disent que la fumée s'arrête trois jours par année, toujours les mêmes, comme un atelier.
 
 ### GEO-LEG-06 Le Pays sans Vent
-Au cœur des Terres Muettes de l'Ambre, un plateau où les aérostats tombent en panne de voilure et où l'on distingue, par temps clair, des lignes droites de plusieurs dizaines de kilomètres. Les Vents-Libres le contournent et refusent d'en dresser la carte.
+Au milieu des Terres Muettes de l'Ambre, un plateau où les aérostats tombent en panne de voilure et où l'on distingue, par temps clair, des lignes droites de plusieurs dizaines de kilomètres. Les Vents-Libres le contournent et refusent d'en dresser la carte.
 
 ## Contradiction
 La Fonderie condamne ces récits comme incitation à la désertion et en vit : son journal de fer-blanc publie chaque saison une légende démentie, qui fait vendre, et ses propres agents financent des expéditions discrètes vers le Dernier Poste et la Ville sous la Glace. Si l'un de ces lieux offrait une chaleur gratuite, toute la dette des corps (R-S03) perdrait son fondement ; la compagnie veut être la première à le savoir pour être la seule.

@@ -13,7 +13,7 @@ On ne « crée » pas une pression d'un coup. Il faut chauffer la brique à la b
 ## Éléments nommés
 
 ### HIS-ALL-01 Le Premier Ballon
-Il existe encore, hors service, enfermé au cœur de la Chaudière actuelle. Les chauffeurs passent la main sur sa tôle par une trappe de visite ; le point de contact est poli comme un miroir de cuivre (R-V03).
+Il existe encore, hors service, enfermé à l'intérieur de la Chaudière actuelle. Les chauffeurs passent la main sur sa tôle par une trappe de visite ; le point de contact est poli comme un miroir de cuivre (R-V03).
 
 ### HIS-ALL-02 La Braise Portée
 La braise venue d'un feu de veine, transportée 410 km (local) en pot, avec des escouades qui se relaient. Trois pots sur sept se sont éteints. La Fonderie prétend conserver la flamme originelle derrière une porte aux Presses ; les chauffeurs savent que le foyer a été éteint pour recuvage en 29.

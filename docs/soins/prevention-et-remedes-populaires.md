@@ -41,7 +41,7 @@ Les mécaniciens combattent les remèdes de rue et en vivent : une fiole de gren
 
 ## Vu depuis Hautfourneau
 
-Les étals de remèdes se tiennent contre les postes, où les Ouvrés attendent quatre minutes sans pouvoir partir (K-P02). On y voit des fioles bouchées à la cire de brai, des peignes aimantés, des sachets de craie, des clés à louer. Une vieille conduite porte à la craie de soufre les dates du 3 d'une chambrée entière, pour que personne n'oublie celle d'un autre. Aux Arcades, on achète les mêmes fioles dans des flacons de verre taillé, dix fois plus cher.
+Les étals de remèdes se tiennent contre les postes, où les Ouvrés attendent quatre minutes sans pouvoir partir (K-P02). On y voit des fioles bouchées au brai, des peignes aimantés, des sachets de craie, des clés à louer. Une vieille conduite porte à la craie de soufre les dates du 3 d'une chambrée entière, pour que personne n'oublie celle d'un autre. Aux Arcades, on achète les mêmes fioles dans des flacons de verre taillé, dix fois plus cher.
 
 ## À l'image
 

@@ -44,10 +44,10 @@ def base_metal(graine, teinte, ternie, profonde, *, couv_ternie, couv_profonde, 
     La couleur reste calme ; ce sont la rugosite, les rayures et les traces
     qui racontent l'age de la piece.
     """
-    n1 = bruit(graine, 3.2, 3, 60)
+    n1 = bruit(graine, 2.9, 5, 70)
     n2 = bruit(graine + 1, 2.0, 16, 260)
     n3 = bruit(graine + 2, 1.2, 80, 360)
-    nuage = bruit(graine + 3, 2.8, 2.5, 30)
+    nuage = bruit(graine + 3, 2.4, 4, 40)
     teinte = np.asarray(teinte, F32)
     ternie = np.asarray(ternie, F32)
 
@@ -97,7 +97,7 @@ def base_metal(graine, teinte, ternie, profonde, *, couv_ternie, couv_profonde, 
     r = r - 0.11 * gras
 
     # suie : voile par nappes, plus dense par endroits, et quelques mouchetures
-    s = seuil(bruit(graine + 22, 3.1, 3, 90), suie_couv, 1.1) * np.clip(0.85 + 0.08 * n3, 0, 1)
+    s = seuil(bruit(graine + 22, 2.8, 6, 90), suie_couv, 1.1) * np.clip(0.85 + 0.08 * n3, 0, 1)
     c, r = suie(c, r, s, 0.45)
     mouchetis = flou(lisse(2.9, 3.6, bruit(graine + 23, 0.6, 90, 260)) * lisse(-0.2, 1.2, nuage), 0.6)
     c, r = suie(c, r, mouchetis, 0.7)
@@ -271,7 +271,7 @@ def tole_rouillee():
         champ = (champ - champ.mean()) / (champ.std() + 1e-6)
     else:
         champ = bruit(g + 3, 1.9, 4, 300)
-    champ = 0.65 * champ + 0.75 * bruit(g + 4, 2.3, 3, 90) + 0.25 * grain
+    champ = 0.65 * champ + 0.6 * bruit(g + 4, 2.0, 7, 90) + 0.25 * grain
     m = seuil(champ, 0.66, 0.18)
     halo = np.clip(seuil(champ, 0.82, 0.5) - m, 0, 1)
     c = melange(c, (0.23, 0.10, 0.035), halo * 0.75)

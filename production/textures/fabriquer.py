@@ -28,7 +28,7 @@ RACINE = os.path.dirname(os.path.dirname(ICI))
 SORTIE = os.path.join(RACINE, "jeu", "public", "textures")
 QUALITE = 90
 # plafond par fichier (octets) : au-dela on baisse a 88 puis on adoucit le grain le plus fin
-PLAFOND = {"c": 170_000, "n": 190_000, "r": 135_000}
+PLAFOND = {"c": 165_000, "n": 175_000, "r": 128_000}
 
 
 def registre():
@@ -63,7 +63,7 @@ def cartes(m):
     hb = (h - (bas + haut) / 2) / relief + 0.5
     c = octet(lin_vers_srgb(m["c"]))
     nn = octet(np.dstack([n[..., 0] * 0.5 + 0.5, n[..., 1] * 0.5 + 0.5, flou(hb, 0.8)]))
-    r = octet(np.dstack([m["r"], flou(m["p"], 1.3), flou(m["k"], 1.0)]))
+    r = octet(np.dstack([flou(m["r"], 0.6), flou(m["p"], 1.3), flou(m["k"], 1.0)]))
     return {"c": c, "n": nn, "r": r}, relief
 
 

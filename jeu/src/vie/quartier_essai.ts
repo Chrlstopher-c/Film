@@ -22,6 +22,7 @@ export function quartierEssai(nombre = 300, colonnes = 7, lignes = 4, pas = 30):
 
   /** Un lieu au bout d'une courte impasse, à l'écart du flot. */
   const lieu = (j: number, i: number, dx: number, dz: number, l: Omit<Lieu, 'noeud' | 'rue'>): void => {
+    j %= lignes; i %= colonnes;
     const n = noeud(i * pas + dx, 0, j * pas + dz);
     lier(g[j][i], n, 'trottoir', 2);
     lieux.push({ ...l, noeud: n, rue: j });
@@ -34,7 +35,11 @@ export function quartierEssai(nombre = 300, colonnes = 7, lignes = 4, pas = 30):
   const nAteliers = lignes * 3;
   for (let k = 0; k < nAteliers; k++) lieu(k % lignes, (k * 3 + 1) % colonnes, -7, -5, { type: 'atelier', places: Math.ceil(nombre / nAteliers / 2) });
   const nPostes = Math.ceil(nombre / 18); // K-P06 : 18 inscrits par poste
-  for (let k = 0; k < nPostes; k++) lieu(k % lignes, (k * 2 + Math.floor(k / lignes)) % colonnes, k % 2 ? 8 : -8, 3, { type: 'poste' });
+  // d'abord un poste au coin de chaque atelier, le reste réparti
+  for (let k = 0; k < nPostes; k++) {
+    const i = k < nAteliers ? (k * 3 + 1) % colonnes : (k * 2 + Math.floor(k / lignes)) % colonnes;
+    lieu(k % lignes, i, k < nAteliers ? -8 : 8, 3, { type: 'poste' });
+  }
   lieu(1, 2, 8, -6, { type: 'estaminet', nom: 'La Burette' });
   lieu(2 % lignes, 5 % colonnes, -8, 6, { type: 'estaminet', nom: 'Au Seau' });
   lieu(0, 3, 3, -8, { type: 'fontaine' });

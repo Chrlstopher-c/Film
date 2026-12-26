@@ -36,7 +36,7 @@ Le contrat du vide : un an de dette effacé par voyage (local). Sur 1,6 th par j
 
 ## Contradiction
 
-La Fonderie affiche que ses comptes sont les plus solides du monde. Ils le sont, en thermes de livret. Ses livrets montent d'environ 880 millions de th par an, soit 5 % de tout ce que la Chaudière-mère produit en un an (17,3 milliards de kg, K-N01) ; leur total, à environ 9 000 th de moyenne (local), dépasse 12 milliards, plus de 280 jours de Chaudière. Personne ne pourra jamais payer ; personne ne le doit non plus, puisque la refonte solde au décès. La créance est un moyen de retenue, pas un espoir de recouvrement. Si on la traitait comme une richesse (la compagnie la met en gage aux Cantons), il suffirait que Clairance demande à en voir le recouvrement pour que la crise commence.
+La Fonderie affiche que ses comptes sont les plus solides du monde. Ils le sont, en thermes de livret. Ses livrets montent d'environ 880 millions de th par an, soit 5 % de tout ce que la Chaudière-mère produit en un an (17,3 milliards de kg, K-N01) ; leur total, à environ 9 000 th de moyenne (local), dépasse 12 milliards, plus de 280 jours de Chaudière. Personne ne pourra jamais payer. La refonte ne solde rien : elle porte le reste au compte du quartier, puis dans le prix de la série suivante. La créance est un moyen de retenue, pas un espoir de recouvrement. Si on la traitait comme une richesse (la compagnie la met en gage aux Cantons), il suffirait que Clairance demande à en voir le recouvrement pour que la crise commence.
 
 ## Vu depuis Hautfourneau
 

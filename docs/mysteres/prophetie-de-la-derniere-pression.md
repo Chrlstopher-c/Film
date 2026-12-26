@@ -15,7 +15,7 @@ La phrase se frappe, se chante au rythme des [rites de mort](../croyances/rites-
 - Une crainte précise des Vanniers : aucun ne laisse descendre l'Artère sous 12 bar, même en Purge, alors que les consignes l'autorisent à 8 (local).
 - Dans la salle des cadrans, un cadran maître à part, entretenu deux fois par jour, dont le verre est neuf et le bâti ancien.
 - L'Acte de Cession de 38 est exposé sur huit plaques numérotées. Le bâti en compte neuf logements.
-- Au plus fort de la Grève des Chauffes de 91, quand les Capillaires de la Verrière sont tombés à 4 bar, deux Huissiers ont gardé la salle des cadrans, où aucun gréviste n'allait.
+- Au plus fort de la Grève des Chauffes de 91, quand la Verrière n'a plus reçu que du Capillaire, à 4 bar, deux Huissiers ont gardé la salle des cadrans, où aucun gréviste n'allait.
 
 ## Trois explications rivales
 **La fin de la chaleur.** Les crieurs : l'aiguille descendra quand la houille manquera, vers l'an 138 selon les comptes de 68, et les livrets gèleront avec leurs porteurs. Cela se tient. Cela n'explique pas pourquoi la phrase est plus vieille de trente ans que le comptage de 68.

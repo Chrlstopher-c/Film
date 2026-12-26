@@ -1,0 +1,22 @@
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
+from base import *; from meca import *; from anim import *; from export import exporter
+demarrer('essai','creature')
+boite('Socle',(0,0,4),(60,40,8),'fonte',.6); 
+for x in (-26,26):
+    for y in (-16,16): vis((x,y,8),UZ,.8)
+A=repere((-10,-12,40),-UY); axes,w=train('Train',A,[(.2,14,56,.5),(.2,12,48,2.2)],.8)
+boite('Bati',(0,-6,24),(50,6,34),'peinture_verte',.4)
+for a in axes: p=a.translation; barre('Palier',p,p+UY*7,1.1,'bronze')
+cadran(repere((14,-10,48),(0,-1,.2)),6,20,16,11,animer=(.03,3)); boite('Support',(14,-6.5,44),(8,3,10),'laiton',.3)
+B=pivot('epaule',(18,8,40),None,(1,0,0)); boite('Colonne',(18,8,24),(8,8,34),'fer_noir',.5)
+with pris(B): longeron((18,8,40),(18,-30,58),UX,5,3.6,1.2,2.5,'laiton',3); longeron((18,8,40),(18,-30,58),UX,5,3.6,1.2,-2.5,'laiton',3); tourillon((18,8,40),UX,5,8,'laiton_mat')
+C=pivot('main',(18,-30,58),B,(1,0,0))
+with pris(C): tourillon((18,-30,58),UX,3.6,8,'laiton_mat'); boite('Marteau',(18,-30,46),(7,7,16),'acier',.6); barre('Manche',(18,-30,56),(18,-30,50),2,'acier_poli')
+verin((18,-8,12),(18,-14,50.5),5,2.2,.4,pivots=(None,B))
+cheminee((-22,8,8),52,3); vapeur((-22,8,60),genre='fumee'); lampe_ampoule((-2,-9,46),(0,-1,.3),2)
+conduite([(-22,8,20),(-12,8,20),(-12,2,30)],1.2,'cuivre',coude=4); robinet((-17,8,20),UX,UZ,1.2)
+flexible([(0,-8.6,14),(6,-16,20),(17,-11,20)],.6)
+plaque_id((-14,-9.02,30),-UY,[('ESSAI 0001',1.2)],12,3)
+cycle('repos',2,lambda t: (tourner(B,z=4*onde(t)),tourner(C,z=3*onde(t,1,.2))))
+cycle('travail',1,lambda t: (tourner(B,z=-14+22*max(0,onde(t))**2),tourner(C,z=6*onde(t))))
+exporter(dict(titre='Essai'))

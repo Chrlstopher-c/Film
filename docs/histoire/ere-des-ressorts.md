@@ -1,12 +1,12 @@
 # HIS-RES : L'ère des Ressorts (−140 à −90)
 
 ## Principe et cause
-De −140 à −90, la puissance du monde passe aux **Cantons du Ressort**. La cause est simple : leurs vallées reçoivent chaque saison chaude une eau de fonte qui tombe de haut, et cette chute remonte des barillets sans brûler un gramme de charbon. Un barillet commun rend environ 254 J pour 40 tours de clé (K-E14, couple de 1,01 N·m) et fait marcher la régulation d'un corps pendant 30 h (K-E13), soit à peine 2,4 mW. L'esprit coûte très peu ; c'est la force qui coûte cher. Les Cantons ont donc fabriqué des corps dont presque tout était esprit : petits, précis, silencieux, économes.
+De −140 à −90, la puissance du monde passe aux **Cantons du Ressort**. La cause est simple : leurs vallées reçoivent chaque saison chaude une eau de fonte qui tombe de haut, et cette chute remonte des barillets sans brûler un gramme de charbon. Un [barillet](../automate/regulateur/barillet-et-remontage.md) commun rend environ 134 J pour 40 tours de clé (K-E14, couple à la main de 0,74 N·m) et fait marcher la régulation d'un corps pendant 30 h (K-E13), soit à peine 1,2 mW. L'esprit coûte très peu ; c'est la force qui coûte cher. Les Cantons ont donc fabriqué des corps dont presque tout était esprit : petits, précis, silencieux, économes.
 
-La limite est la même physique retournée. Un ressort d'acier stocke quelques centaines de joules par kilogramme, environ 0,2 kJ/kg (local), quand l'accumulateur d'un gabarit de série VII en donne 15 et sa batterie 90 (local). Avec des ressorts, on écrit, on grave, on calcule ; on ne forge pas de poutre et on ne creuse pas de tunnel.
+La limite est la même physique retournée. Un ressort d'acier stocke quelques centaines de joules par kilogramme, environ 0,24 kJ/kg (local), quand l'accumulateur d'un gabarit de série VII en donne 15 et sa batterie 90 (local). Avec des ressorts, on écrit, on grave, on calcule ; on ne forge pas de poutre et on ne creuse pas de tunnel.
 
 ## Comment ça marchait
-Au pied d'une chute, une roue à augets entraîne un arbre de couche. Sur l'arbre, des **bancs de remontage** : des fourreaux à carré de 9 mm, débrayés par un limiteur de couple dès que le barillet est plein (R-M08). Une roue de 40 m de chute et 0,6 m³/s donne environ 140 kW (local), de quoi remonter des millions de barillets par jour. La ressource n'était donc pas l'énergie mais le trajet : il fallait **venir** se faire remonter. Qui habitait à plus de 25 h de marche de la roue ne pouvait pas faire l'aller et le retour sur sa propre tension. Les vallées se sont bâties en cercles autour de cette contrainte, avec des remontoirs-relais où des manœuvres remontaient les voyageurs à la manivelle contre une part de métal.
+Au pied d'une chute, une roue à augets entraîne un arbre de couche. Sur l'arbre, des **bancs de remontage** : des fourreaux à carré de 9 mm, débrayés par un limiteur de couple dès que le barillet est plein (R-M08). Une chute de 40 m qui débite 0,6 m³/s donne aux roues environ 140 kW (local), de quoi remonter des millions de barillets par jour. La ressource n'était donc pas l'énergie mais le trajet : il fallait **venir** se faire remonter. Qui habitait à plus de 25 h de marche de la roue ne pouvait pas faire l'aller et le retour sur sa propre tension. Les vallées se sont bâties en cercles autour de cette contrainte, avec des remontoirs-relais où des manœuvres remontaient les voyageurs à la manivelle contre une part de métal.
 
 ## Éléments nommés
 
@@ -17,7 +17,7 @@ Mis en service en −137 (local). Roue de 18 m de diamètre (local), 64 carrés 
 En −122 (local), la Convention des Clés impose un carré unique de 9 mm et un sens de remontage unique. Avant elle, chaque lignée avait son carré : on pouvait mourir devant un remontoir étranger. La norme a survécu à tout ; le 0417 la porte dans le dos (K-E14).
 
 ### HIS-RES-03 L'Échappement de Tessaret
-Vers −131 (local), Aubine Tessaret, horlogère à trois bras, adapte au régulateur un échappement à levées qui ne perd qu'une fraction de seconde par jour. Les esprits cessent de dériver quand le ressort faiblit. Tout régulateur moderne en descend, y compris le balancier à 2,5 Hz du 0417 (K-C05).
+Vers −131 (local), Aubine Tessaret, horlogère à trois bras, adapte au régulateur un échappement à levées qui ne dérive plus que de quelques secondes par jour à température égale. Les esprits cessent de dériver quand le ressort faiblit. Tout régulateur moderne en descend, y compris le balancier à 2,5 Hz du 0417 (K-C05).
 
 ### HIS-RES-04 Les Registres de laiton
 Les Cantons inventent l'archive : feuilles de laiton de 0,3 mm (local), poinçonnées, reliées par des anneaux. On y écrit les remontages dus et rendus. C'est l'ancêtre direct du livret de cuivre de la Fonderie : le premier texte conservé de l'histoire est un compte de dettes.

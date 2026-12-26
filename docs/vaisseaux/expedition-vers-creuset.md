@@ -8,7 +8,7 @@ Depuis 91, des éclats réguliers viennent de [Creuset](../cosmos/creuset-et-ses
 ## Comment ça marche
 **Aller.** La voie la moins chère dure 93 jours. Depuis l'orbite basse il faut environ 8,4 km/s, donnés par des étages à huile : pour 4 t qui partent, 145 t à assembler à la station, soit onze tirs entiers (local). Ces onze tirs ont pris 440 000 t de vapeur, 440 millions de thermes au gage, près de quatre fois la dette de la ville en 38.
 
-**Ne pas s'arrêter.** À l'arrivée, le navire va 18 km/s plus vite que Creuset. Un foyer à miroirs (K-X07) devrait peser à vide 1 part sur 20 000 (local). Il passe, ou il s'écrase.
+**Ne pas s'arrêter.** À l'arrivée, le navire va 18 km/s plus vite que Creuset. Un foyer à miroirs (K-X07) devrait peser à vide 1 part sur 16 000 (local). Il passe, ou il s'écrase.
 
 **Le tour à vide.** La date de départ servait les comptes annuels, pas le ciel : au premier périhélie (31 millions de km), 93, fournée 20, Creuset était ailleurs. Là, sous un flux 25 fois celui d'Enclume, les miroirs donnent leur seul grand effort : jusqu'à 0,5 km/s, une tonne d'eau, pour ajuster la période du tour suivant. Une demi-année plus tard, le navire repasse et Creuset est là. Rencontre attendue : an 94, fournée 9, jour 14.
 
@@ -28,7 +28,7 @@ Série VI, ancienne porte-plaque d'un atelier d'optique, 210 kg avec trousse (lo
 Pilote, série IV, greffé à gauche d'un bras de réglage. Il a servi trois ans sur La Patiente. Il est monté parce qu'aucun cargo ne prend plus les IV. Il remonte Yselde à l'heure dite et lui laisse toujours deux tours de plus que le règlement.
 
 ### VAI-EXP-04 La Fenêtre
-Passage au plus près à 3 000 km (local). Sous 20 000 km, environ 36 minutes. La lunette y voit des détails de 10 m, vingt mille fois plus fin que la meilleure d'Enclume. Le porte-plaque à came compense le défilement. Les plaques ne reviendront jamais : ils doivent les révéler à bord, les regarder, et les dire.
+Passage au plus près à 3 000 km (local). Sous 20 000 km, environ 36 minutes. La lunette y voit des détails de 10 m, soixante mille fois plus fin que la meilleure d'Enclume. Le porte-plaque à came compense le défilement. Les plaques ne reviendront jamais : ils doivent les révéler à bord, les regarder, et les dire.
 
 ### VAI-EXP-05 Le Dictionnaire des éclats
 Plaque de codes : un trait, une lettre, cinq éclats de 2 s. Les 36 minutes de la Fenêtre ne porteraient qu'environ 40 mots. Tout ce que le monde saura de Creuset tiendra dans ce que deux Ouvrés auront eu la patience de dire, pendant les fournées suivantes, tant que la lunette d'en bas les suit.

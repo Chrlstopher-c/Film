@@ -68,7 +68,7 @@ const NIVEAU = {
     foule: [catalogue_1.NAPPES.foule.niveau, catalogue_1.NAPPES.foule.envoi],
     conduites: [catalogue_1.NAPPES.conduites.niveau, catalogue_1.NAPPES.conduites.envoi],
     lointain: [catalogue_1.NAPPES.lointain.niveau, catalogue_1.NAPPES.lointain.envoi],
-    gouttes: [0.6, catalogue_1.COUPS.goutte.envoi],
+    gouttes: [1.6, catalogue_1.COUPS.goutte.envoi],
     horloge: [0.5, 0.3],
     froid: [0.8, 0.5],
 };
@@ -150,7 +150,8 @@ const dsp_1 = require("./dsp");
 const catalogue_1 = require("./catalogue");
 const matieres_1 = require("./matieres");
 const voix_1 = require("./voix");
-const MURMURES = ['oui mais le joint', 'deux thermes la nuit', 'il gèle encore', 'ta hanche boit trop', 'pas avant la relève', 'qui a vu la clé ?', 'on ferme la veine', 'quatre minutes, pas plus'];
+// bribes courtes : la synthèse de voix est le calcul le plus cher de la banque
+const MURMURES = ['le joint', 'deux thermes', 'il gèle', 'ta hanche', 'qui a la clé ?', 'pas plus'];
 const BOUCHES = ['jarre', 'chauffeur', 'coursier', 'porte', 'postier', 'veilleur'];
 class Banque {
     coups = new Map();
@@ -262,11 +263,23 @@ class Atelier {
     ctx;
     al;
     sources = [];
+    derive;
     p;
     constructor(p) {
         this.p = p;
         this.ctx = p.ctx;
         this.al = p.alea;
+        this.derive = p.t0;
+    }
+    /** Chaque boucle glisse un peu en hauteur, donc en phase : son motif ne retombe jamais au même endroit. */
+    deriver(jusqua) {
+        if (this.derive < this.ctx.currentTime - 0.05)
+            this.derive = this.ctx.currentTime;
+        while (this.derive < jusqua) {
+            for (const s of this.sources)
+                s.detune.setTargetAtTime(this.al.entre(-90, 90), this.derive, 0.4);
+            this.derive += this.al.entre(0.6, 1.8);
+        }
     }
     gain(valeur, vers = this.p.sortie) {
         const g = this.ctx.createGain();
@@ -383,7 +396,7 @@ function habille(f) {
     return (p) => {
         const a = new Atelier(p);
         const n = f(a, p.reglages);
-        return { programmer: (j) => n.programmer(j), regler: (r, t) => n.regler(r, t), arreter: (t) => a.couper(t) };
+        return { programmer: (j) => { n.programmer(j); a.deriver(j); }, regler: (r, t) => n.regler(r, t), arreter: (t) => a.couper(t) };
     };
 }
 exports.FABRIQUES = {
@@ -678,7 +691,7 @@ exports.FABRIQUES = {
                         a.choc('verin_course', t, g * 0.4, a.al.entre(1, 1.6), vers);
                     else {
                         const s = a.ctx.createBufferSource();
-                        s.buffer = a.p.banque.murmure(a.al.entier(8));
+                        s.buffer = a.p.banque.murmure(a.al.entier(6));
                         s.playbackRate.value = a.al.entre(0.82, 1.15);
                         const v = a.gain(g * 0.4, vers);
                         s.connect(v);
@@ -826,10 +839,10 @@ exports.COUPS = {
     pilon: coup(P.pilon, 3, 1.0, 18, 0.45, 8, 0.38, 0.05),
     rivet: coup(P.rivet, 5, 0.55, 6, 0.35, 4, 6, 0.15),
     rivetage: coup(P.rivetage, 3, 0.65, 8, 0.35, 5, 0.3, 0.3),
-    pas_pave: coup(lesPas('pave'), 5, 0.42, 2, 0.2, 3, 1.7, 0.08),
-    pas_tole: coup(lesPas('tole'), 5, 0.45, 2.5, 0.3, 3, 1.7, 0.08),
-    pas_grille: coup(lesPas('grille'), 5, 0.42, 2.5, 0.3, 3, 1.7, 0.08),
-    pas_escalier: coup(lesPas('escalier'), 5, 0.48, 2.5, 0.35, 3, 1.5, 0.08),
+    pas_pave: coup(lesPas('pave'), 4, 0.55, 2, 0.2, 3, 1.7, 0.08),
+    pas_tole: coup(lesPas('tole'), 4, 0.45, 2.5, 0.3, 3, 1.7, 0.08),
+    pas_grille: coup(lesPas('grille'), 4, 0.42, 2.5, 0.3, 3, 1.7, 0.08),
+    pas_escalier: coup(lesPas('escalier'), 4, 0.48, 2.5, 0.35, 3, 1.5, 0.08),
     crampons: coup(P.crampons, 5, 0.4, 2, 0.15, 3, 1.5, 0.12),
     goutte: coup(P.goutte, 6, 0.3, 1.5, 0.6, 1, 0.9, 0.75),
     tampon: coup(P.tamponLivret, 3, 0.65, 2, 0.2, 7, 0.4, 0.15),
@@ -849,8 +862,8 @@ exports.COUPS = {
     tube_pneumatique: coup(S.tubePneumatique, 3, 0.55, 4, 0.3, 5, 0.2, 0.3),
     pelletage: coup(P.pelletage, 3, 0.65, 5, 0.3, 4, 0.42, 0.12),
     arc_bref: coup(S.arcElectrique, 4, 0.5, 6, 0.3, 5, 0.7, 0.8),
-    sirene_equipe: coup(S.sireneEquipe, 2, 0.85, 60, 0.45, 9, 0.1, 0.05),
-    cor_colosse: coup(S.corColosse, 2, 0.95, 90, 0.5, 9, 0.1, 0.1),
+    sirene_equipe: coup(S.sireneEquipe, 1, 0.85, 60, 0.45, 9, 0.1, 0.05),
+    cor_colosse: coup(S.corColosse, 1, 0.95, 90, 0.5, 9, 0.1, 0.1),
     dent: coup(P.dent, 8, 0.24, 2, 0.15, 2, 14, 0.06, 0.8),
     cliquet: coup(P.cliquet, 6, 0.4, 3, 0.2, 3, 7, 0.08),
     maillon: coup(P.maillon, 8, 0.25, 3, 0.2, 2, 12, 0.6, 0.8),
@@ -858,7 +871,7 @@ exports.COUPS = {
     tac: coup(P.battement(true), 4, 0.3, 1, 0.1, 3, 2.5, 0.004, 0.8),
     coup_bielle: coup(P.coupBielle, 5, 0.5, 6, 0.3, 4, 3.2, 0.05),
     morceau_charbon: coup(P.bloc, 8, 0.25, 2, 0.15, 1, 6, 0.8, 0.8),
-    contraction: coup(P.contraction, 6, 0.2, 3, 0.4, 1, 1.1, 0.85, 0.7),
+    contraction: coup(P.contraction, 6, 0.36, 3, 0.4, 1, 1.1, 0.85, 0.7),
 };
 const nappe = (niveau, portee, envoi, priorite, duree = 3) => ({ niveau, portee, envoi, priorite, duree });
 exports.NAPPES = {
@@ -872,13 +885,13 @@ exports.NAPPES = {
     dynamo: nappe(0.4, 4, 0.2, 4, 3),
     foyer: nappe(0.6, 3, 0.2, 5, 4),
     arc_electrique: nappe(0.45, 6, 0.3, 5, 1.5),
-    verin: nappe(0.55, 4, 0.25, 4, 1.75),
-    volant_vanne: nappe(0.55, 3, 0.3, 6, 2.7),
-    foule: nappe(0.6, 8, 0.45, 4, 6),
-    vent: nappe(0.5, 10, 0.1, 3, 6),
-    grondement: nappe(0.65, 30, 0.05, 3, 6),
-    conduites: nappe(0.3, 8, 0.4, 2, 6),
-    lointain: nappe(0.6, 20, 0.8, 2, 12),
+    verin: nappe(1.0, 4, 0.25, 4, 1.75),
+    volant_vanne: nappe(1.0, 3, 0.3, 6, 2.7),
+    foule: nappe(1.0, 8, 0.45, 4, 6),
+    vent: nappe(1.0, 10, 0.1, 3, 6),
+    grondement: nappe(0.34, 30, 0.05, 3, 6),
+    conduites: nappe(0.6, 8, 0.4, 2, 6),
+    lointain: nappe(1.1, 20, 0.8, 2, 12),
 };
 const estCoup = (nom) => Object.prototype.hasOwnProperty.call(exports.COUPS, nom);
 exports.estCoup = estCoup;
@@ -1188,7 +1201,9 @@ exports.Son = {
     parler(texte, voix, position, options) {
         return moteur ? moteur.parler(texte, voix, position, options) : muet(texte, voix);
     },
+    preparerParole(texte, voix, ton, graine) { moteur?.preparerParole(texte, voix, ton, graine); },
     ecouteur(position, avant, haut) { moteur?.ecouteur(position, avant, haut); },
+    couperAmbiance() { moteur?.couperAmbiance(); },
     reverberation(lieu) { moteur?.reverberation(lieu); },
     volume(v) { moteur?.volume(v); },
     volumeAmbiance(v) { moteur?.volumeAmbiance(v); },
@@ -1269,39 +1284,51 @@ exports.MATIERES = {
         return cale((0, dsp_1.boucleSansCouture)(s, sr, 0.8));
     },
     dynamo(sr, al) {
-        const duree = 6.4;
+        const duree = 5.6;
         const s = (0, dsp_1.vide)(sr, duree);
         const n = s.length;
         // arbre à 23,4 tr/s : balourd, lames du collecteur, encoches. Chaque partiel respire à part.
         const rot = 23.4;
-        for (const [h, a] of [[2, 0.5], [3, 0.22], [5, 0.12], [11, 0.1], [12.02, 0.16], [24.05, 0.09], [36, 0.11], [36.11, 0.07], [72.2, 0.035]]) {
-            const m = (0, dsp_1.marche)(n, sr, al, al.entre(0.09, 0.4));
-            const j = (0, dsp_1.marche)(n, sr, al, 0.05);
+        const bloc = 64;
+        for (const [h, a] of [[2, 0.4], [3, 0.2], [5, 0.12], [11, 0.1], [12.02, 0.14], [24.05, 0.08], [36, 0.09], [36.11, 0.06]]) {
+            // l'amplitude et le régime ne sont recalculés que tous les 64 échantillons
+            const m = (0, dsp_1.marche)(Math.ceil(n / bloc), sr / bloc, al, al.entre(0.09, 0.4));
+            const j = (0, dsp_1.marche)(Math.ceil(n / bloc), sr / bloc, al, 0.05);
             let ph = al.entre(0, 6.28);
-            for (let i = 0; i < n; i++) {
-                ph += (2 * Math.PI * rot * h * (1 + 0.0016 * j[i])) / sr;
-                s[i] = s[i] + Math.sin(ph) * a * Math.max(0, 0.65 + 0.6 * m[i]);
+            let x = Math.sin(ph), y = Math.cos(ph);
+            for (let k = 0; k < m.length; k++) {
+                const w = (2 * Math.PI * rot * h * (1 + 0.005 * j[k])) / sr;
+                const c = Math.cos(w), d = Math.sin(w);
+                const g = a * Math.max(0, 0.65 + 0.6 * m[k]);
+                const fin = Math.min(n, (k + 1) * bloc);
+                for (let i = k * bloc; i < fin; i++) {
+                    s[i] = s[i] + x * g;
+                    const t = x * c + y * d;
+                    y = y * c - x * d;
+                    x = t;
+                }
+                ph += w * bloc;
             }
         }
         // les balais crépitent à chaque lame
         let t = 0;
         while (t < duree) {
             const i = Math.round(t * sr);
-            const a = Math.pow(al.suivant(), 3) * 0.9;
+            const a = Math.pow(al.suivant(), 3) * 1.7;
             for (let k = 0; k < 40 && i + k < n; k++)
                 s[i + k] = s[i + k] + a * (al.suivant() - 0.5) * Math.exp(-k / 11);
             t += (1 / (rot * 36)) * al.entre(0.5, 2.2);
         }
         const air = (0, dsp_1.bruit)(n, al);
-        (0, dsp_1.filtre)(air, sr, 'bande', 640, 0.6);
+        (0, dsp_1.filtre)(air, sr, 'bande', 720, 0.6);
         const b = (0, dsp_1.marche)(n, sr, al, 1 / rot);
         for (let i = 0; i < n; i++)
             air[i] = air[i] * (0.75 + 0.45 * b[i]);
-        (0, dsp_1.ajoute)(s, air, sr, 0, 0.45);
+        (0, dsp_1.ajoute)(s, air, sr, 0, 1.0);
         // le bâti de fonte répond
         const bati = s.slice();
         (0, dsp_1.filtre)(bati, sr, 'bande', 187, 7);
-        (0, dsp_1.ajoute)(s, bati, sr, 0, 1.4);
+        (0, dsp_1.ajoute)(s, bati, sr, 0, 0.7);
         return cale((0, dsp_1.boucleSansCouture)(s, sr, 0.4));
     },
     vent(sr, al) {
@@ -1414,6 +1441,8 @@ class MoteurSon {
     horloge = null;
     compte = 0;
     lieuForce = null;
+    clefAmbiance = '';
+    repliques = new Map();
     constructor(ctx, options = {}) {
         this.ctx = ctx;
         this.banque = new banque_1.Banque(ctx, options.graine ?? 417);
@@ -1423,14 +1452,14 @@ class MoteurSon {
             this.melange.connect(ctx.destination);
         else {
             const lim = ctx.createDynamicsCompressor();
-            lim.threshold.value = -8;
-            lim.knee.value = 4;
-            lim.ratio.value = 16;
+            lim.threshold.value = -3;
+            lim.knee.value = 0;
+            lim.ratio.value = 20;
             lim.attack.value = 0.002;
             lim.release.value = 0.22;
             // le compresseur du navigateur rajoute son propre gain : on le retire, puis on borne
             const rattrape = ctx.createGain();
-            rattrape.gain.value = Math.pow(10, -(0.6 * 7.5) / 20) / 3;
+            rattrape.gain.value = Math.pow(10, -(0.6 * 2.85) / 20) / 3;
             const forme = ctx.createWaveShaper();
             forme.curve = courbe();
             this.melange.connect(lim);
@@ -1532,7 +1561,7 @@ class MoteurSon {
         durables.sort((a, b) => this.score(b) - this.score(a));
         const gardees = [];
         for (const v of durables) {
-            const entendu = (0, spatial_1.audibilite)(v, this.ecoute) > (v.chaine ? 0.003 : 0.005);
+            const entendu = (0, spatial_1.audibilite)(v, this.ecoute) > (v.chaine ? 0.009 : 0.012);
             if (entendu && libres > 0) {
                 libres--;
                 gardees.push(v);
@@ -1593,6 +1622,8 @@ class MoteurSon {
             },
             position(p) {
                 const q = (0, spatial_1.vecteur)(p);
+                if (v.position && (0, spatial_1.distance)(q, v.position) < 0.05)
+                    return;
                 if (v.chaine)
                     v.chaine.placer(q, moteur.ecoute, moteur.ctx.currentTime);
                 else
@@ -1649,7 +1680,8 @@ class MoteurSon {
         if (!(0, catalogue_1.estNappe)(nom) && !(0, catalogue_1.estCoup)(nom))
             return exports.INERTE;
         this.nettoyer();
-        const fiche = (0, catalogue_1.estNappe)(nom) ? catalogue_1.NAPPES[nom] : catalogue_1.COUPS[nom];
+        // un son bref mis en boucle applique déjà son niveau à chaque coup : ne pas l'atténuer deux fois
+        const fiche = (0, catalogue_1.estNappe)(nom) ? catalogue_1.NAPPES[nom] : { ...catalogue_1.COUPS[nom], niveau: 1 };
         const v = this.voie(nom, o, fiche);
         v.durable = true;
         if (o.duree !== undefined)
@@ -1666,25 +1698,53 @@ class MoteurSon {
     parler(texte, voix, position, o = {}) {
         this.nettoyer();
         const timbre = typeof voix === 'string' ? voix_1.VOIX[voix] : voix;
-        const r = (0, voix_1.synthetiserVoix)(texte, timbre, this.ctx.sampleRate, o.graine ?? 0, o.ton);
-        const tampon = this.ctx.createBuffer(1, r.signal.length, this.ctx.sampleRate);
-        tampon.getChannelData(0).set(r.signal);
+        const r = this.replique(texte, timbre, o.ton, o.graine);
+        const tampon = r.tampon;
         const v = this.voie('parole', { ...o, ...(position && { position }) }, { portee: timbre.portee, envoi: 0.25, priorite: 8, niveau: timbre.niveau });
         const vitesse = o.hauteur ?? 1;
         const p = this.lancer(v, tampon, vitesse) ? this.poignee(v) : exports.INERTE;
         const syllabes = r.syllabes.map((s) => ({ ...s, debut: s.debut / vitesse, duree: s.duree / vitesse }));
-        return Object.defineProperties({ duree: r.duree / vitesse, syllabes }, Object.getOwnPropertyDescriptors(p));
+        return Object.defineProperties({ duree: tampon.duration / vitesse, syllabes }, Object.getOwnPropertyDescriptors(p));
+    }
+    replique(texte, timbre, ton, graine = 0) {
+        const clef = [timbre.organe, timbre.hauteur, timbre.debit, ton ?? '', graine, texte].join('|');
+        let r = this.repliques.get(clef);
+        if (!r) {
+            const s = (0, voix_1.synthetiserVoix)(texte, timbre, this.ctx.sampleRate, graine, ton);
+            const tampon = this.ctx.createBuffer(1, s.signal.length, this.ctx.sampleRate);
+            tampon.getChannelData(0).set(s.signal);
+            r = { tampon, syllabes: s.syllabes };
+            if (this.repliques.size >= 48)
+                this.repliques.delete(this.repliques.keys().next().value);
+            this.repliques.set(clef, r);
+        }
+        return r;
+    }
+    /** Calcule une réplique d'avance (quelques dizaines de ms), pour qu'elle parte sans à-coup. */
+    preparerParole(texte, voix, ton, graine = 0) {
+        this.replique(texte, typeof voix === 'string' ? voix_1.VOIX[voix] : voix, ton, graine);
     }
     nettoyer() {
         const t = this.ctx.currentTime;
         if (this.voies.length > 64)
             this.voies = this.voies.filter((v) => !v.morte && v.fin > t);
     }
+    /** Peut être appelé à chaque image : on ne retouche les couches que si l'état a vraiment changé. */
     ambiance(etat) {
+        const n = { ...this.amb.etat, ...etat };
+        const clef = [Math.round(n.hauteur), Math.round(Number(n.interieur) * 20), Math.round(n.pression * 50), Math.round(n.heure * 20), Math.round(n.densite * 50), n.lieu].join(' ');
+        if (clef === this.clefAmbiance)
+            return;
+        this.clefAmbiance = clef;
         const t = this.ctx.currentTime;
         const e = this.amb.regler(etat, t);
         this.reverbe.changer(this.lieuForce ?? (0, ambiance_2.lieuDe)(e), t);
         this.amb.programmer(t + 0.3);
+    }
+    /** Fait taire l'ambiance (menu, séquence) ; le prochain `ambiance` la relance. */
+    couperAmbiance() {
+        this.amb.arreter(this.ctx.currentTime);
+        this.clefAmbiance = '';
     }
     /** Impose la réverbération (null : suit l'ambiance). */
     reverberation(lieu) {
@@ -1757,7 +1817,8 @@ function plaque(graine, f0, n, t60) {
     const m = [];
     let f = f0;
     for (let i = 0; i < n; i++) {
-        m.push([f, a.entre(0.25, 1) / Math.sqrt(1 + i * 0.25), t60 * a.entre(0.35, 1.2) / (1 + i * 0.07)]);
+        // les modes très graves rayonnent mal : on les retient, la tôle reste du métal
+        m.push([f, (a.entre(0.25, 1) * Math.min(1, Math.sqrt(f / 380))) / Math.sqrt(1 + i * 0.12), t60 * a.entre(0.35, 1.2) / (1 + i * 0.07)]);
         f *= a.entre(1.07, 1.24);
     }
     return m;
@@ -1823,8 +1884,8 @@ const pilon = (sr, al) => {
 exports.pilon = pilon;
 const rivet = (sr, al) => {
     const s = (0, dsp_1.vide)(sr, 0.6);
-    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(plaque(311, 190, 16, 0.28), al, 0.01), (0, dsp_1.contact)(sr, 0.00028), 0.45);
-    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)([[3140, 0.35, 0.09], [5020, 0.2, 0.05]], al), (0, dsp_1.contact)(sr, 0.00012));
+    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(plaque(311, 190, 16, 0.28), al, 0.01), (0, dsp_1.contact)(sr, 0.0002), 0.4);
+    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)([[1480, 0.4, 0.07], [3140, 0.55, 0.09], [5020, 0.32, 0.05]], al), (0, dsp_1.contact)(sr, 0.00012));
     (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.012, 2600, 0.7), sr, 0, 0.8);
     return (0, dsp_1.bords)(s, sr, 0.08);
 };
@@ -1858,10 +1919,10 @@ function pas(surface, classe) {
         const poids = (0, dsp_1.contact)(sr, 0.0045 * lourd);
         const pied = [[1870 * grave, 0.09, 0.07], [3310 * grave, 0.06, 0.045]];
         if (surface === 'pave') {
-            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)([[84 * grave, 0.85, 0.1], [137 * grave, 0.5, 0.075], [226 * grave, 0.25, 0.05]], al, 0.09), poids, lourd);
+            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)([[84 * grave, 0.45, 0.1], [137 * grave, 0.32, 0.075], [226 * grave, 0.22, 0.05]], al, 0.09), poids, lourd);
             for (const [t, g] of [[0, 1], [pointe, 0.55]]) {
-                (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.014, 2300 * al.autour(0.3), 1.1), sr, t, 0.55 * g);
-                (0, dsp_1.resonne)(s, sr, t, (0, dsp_1.varie)([[1090, 0.2, 0.018], [2540, 0.16, 0.012]], al, 0.12), talon, g);
+                (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.014, 2300 * al.autour(0.3), 1.1), sr, t, 1.1 * g);
+                (0, dsp_1.resonne)(s, sr, t, (0, dsp_1.varie)([[1090, 0.42, 0.022], [2540, 0.34, 0.015], [4180, 0.2, 0.01]], al, 0.12), talon, g);
                 (0, dsp_1.resonne)(s, sr, t, (0, dsp_1.varie)(pied, al, 0.04), talon, g);
             }
             const gravier = (0, dsp_1.bruit)(Math.round(sr * 0.11), al);
@@ -1873,10 +1934,10 @@ function pas(surface, classe) {
         }
         else if (surface === 'tole') {
             const p = plaque(901, 118 * Math.pow(lourd, -0.15), 20, 0.5);
-            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(p, al, 0.012, 0.6), talon, 0.3 * Math.sqrt(lourd));
-            (0, dsp_1.resonne)(s, sr, pointe, (0, dsp_1.varie)(p, al, 0.012, 0.6), talon, 0.16 * Math.sqrt(lourd));
-            (0, dsp_1.resonne)(s, sr, 0, [[72 * grave, 0.6, 0.12]], poids, lourd);
-            (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.01, 3000, 0.8), sr, 0, 0.35);
+            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(p, al, 0.012, 0.6), talon, 0.6 * Math.sqrt(lourd));
+            (0, dsp_1.resonne)(s, sr, pointe, (0, dsp_1.varie)(p, al, 0.012, 0.6), talon, 0.32 * Math.sqrt(lourd));
+            (0, dsp_1.resonne)(s, sr, 0, [[72 * grave, 0.28, 0.12]], poids, lourd);
+            (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.01, 3000, 0.8), sr, 0, 0.7);
         }
         else if (surface === 'grille') {
             const barreaux = [];
@@ -1895,11 +1956,11 @@ function pas(surface, classe) {
         else {
             // marche de fonte creuse : la volée entière répond
             const marcheFonte = plaque(433, 176 * Math.pow(lourd, -0.12), 14, 0.42);
-            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(marcheFonte, al, 0.015, 0.5), (0, dsp_1.contact)(sr, 0.0008 * lourd), 0.36 * Math.sqrt(lourd));
-            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)([[63 * grave, 0.8, 0.22], [101 * grave, 0.55, 0.17]], al, 0.05), poids, lourd);
+            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(marcheFonte, al, 0.015, 0.5), (0, dsp_1.contact)(sr, 0.00045 * lourd), 0.66 * Math.sqrt(lourd));
+            (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)([[63 * grave, 0.36, 0.22], [101 * grave, 0.3, 0.17]], al, 0.05), poids, lourd);
             (0, dsp_1.resonne)(s, sr, pointe, (0, dsp_1.varie)(marcheFonte, al, 0.015), talon, 0.13);
             (0, dsp_1.resonne)(s, sr, al.entre(0.1, 0.16), (0, dsp_1.varie)([[540, 0.2, 0.2], [1230, 0.14, 0.12]], al, 0.02), talon, 0.4);
-            (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.012, 1800, 0.9), sr, 0, 0.3);
+            (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.012, 1800, 0.9), sr, 0, 0.7);
         }
         return (0, dsp_1.bords)(s, sr, 0.06);
     };
@@ -2012,8 +2073,8 @@ const porteClaque = (sr, al) => {
     (0, dsp_1.enveloppe)(air, sr, (t) => Math.pow(t / 0.18, 2));
     (0, dsp_1.ajoute)(s, air, sr, 0, 0.3);
     (0, dsp_1.resonne)(s, sr, 0.18, (0, dsp_1.varie)([[54, 1, 1.4], [93, 0.9, 1.1], [157, 0.7, 0.85], [243, 0.5, 0.7], [391, 0.35, 0.55], [612, 0.24, 0.4], [938, 0.15, 0.3]], al, 0.012), (0, dsp_1.contact)(sr, 0.0042));
-    (0, dsp_1.resonne)(s, sr, 0.18, (0, dsp_1.varie)(plaque(52, 330, 14, 0.4), al), (0, dsp_1.contact)(sr, 0.0007), 0.13);
-    (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.05, 1200, 0.5), sr, 0.18, 0.55);
+    (0, dsp_1.resonne)(s, sr, 0.18, (0, dsp_1.varie)(plaque(52, 330, 14, 0.4), al), (0, dsp_1.contact)(sr, 0.0004), 0.38);
+    (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.05, 1700, 0.5), sr, 0.18, 0.9);
     const loquet = 0.18 + al.entre(0.09, 0.14);
     (0, dsp_1.resonne)(s, sr, loquet, (0, dsp_1.varie)([[820, 0.3, 0.15], [1910, 0.22, 0.1], [3340, 0.12, 0.07]], al), (0, dsp_1.contact)(sr, 0.0002));
     (0, dsp_1.resonne)(s, sr, loquet + al.entre(0.05, 0.08), (0, dsp_1.varie)([[835, 0.15, 0.1], [1930, 0.1, 0.07]], al), (0, dsp_1.contact)(sr, 0.0002));
@@ -2034,8 +2095,8 @@ const clocheTram = (sr, al) => {
 exports.clocheTram = clocheTram;
 const chocTole = (sr, al, v) => {
     const s = (0, dsp_1.vide)(sr, 1.8);
-    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(plaque(1200 + v, 92 + 14 * v, 34, 1.2), al), (0, dsp_1.contact)(sr, 0.0006), 0.35);
-    (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.02, 1900, 0.6), sr, 0, 0.45);
+    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(plaque(1200 + v, 92 + 14 * v, 34, 1.2), al), (0, dsp_1.contact)(sr, 0.00035), 0.42);
+    (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.02, 2300, 0.6), sr, 0, 0.7);
     return (0, dsp_1.bords)(s, sr, 0.3);
 };
 exports.chocTole = chocTole;
@@ -2043,12 +2104,12 @@ const chocTuyau = (sr, al, v) => {
     const s = (0, dsp_1.vide)(sr, 2.6);
     const f0 = 171 * (1 + v * 0.015);
     const modes = BARRE.flatMap((r, i) => [
-        [f0 * r, 0.8 / (1 + i * 0.5), 2.2 / (1 + i * 0.55)],
-        [f0 * r * 1.0047, 0.5 / (1 + i * 0.5), 1.8 / (1 + i * 0.55)],
+        [f0 * r, [0.35, 0.6, 0.55, 0.42, 0.3][i], 2.2 / (1 + i * 0.45)],
+        [f0 * r * 1.0047, [0.22, 0.4, 0.35, 0.26, 0.18][i], 1.8 / (1 + i * 0.45)],
     ]);
     modes.push([f0 * 2.02, 0.25, 0.7], [f0 * 4.05, 0.18, 0.45]);
-    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(modes, al, 0.0015), (0, dsp_1.contact)(sr, 0.00035 * al.autour(0.3)));
-    (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.012, 2800, 0.9), sr, 0, 0.35);
+    (0, dsp_1.resonne)(s, sr, 0, (0, dsp_1.varie)(modes, al, 0.0015), (0, dsp_1.contact)(sr, 0.00018 * al.autour(0.3)));
+    (0, dsp_1.ajoute)(s, (0, dsp_1.grain)(sr, al, 0.012, 3400, 0.9), sr, 0, 0.6);
     return (0, dsp_1.bords)(s, sr, 0.4);
 };
 exports.chocTuyau = chocTuyau;
@@ -2511,8 +2572,7 @@ const sireneEquipe = (sr, al) => {
         const fa = f * al.autour(0.004);
         let ph = al.entre(0, 1);
         const air = (0, dsp_1.bruit)(n, al);
-        (0, dsp_1.filtre)(air, sr, 'bande', fa * 2.01, 9);
-        (0, dsp_1.filtre)(air, sr, 'bande', fa * 2.01, 3);
+        (0, dsp_1.filtre)(air, sr, 'bande', fa * 2.01, 8);
         for (let i = 0; i < n; i++) {
             const t = i / sr;
             const p = pression(t);
@@ -2520,7 +2580,10 @@ const sireneEquipe = (sr, al) => {
             const freq = fa * (0.84 + 0.16 * Math.sqrt(p)) * (1 + 0.006 * houle[i] + 0.0025 * trem[i]);
             ph += freq / sr;
             const x = 2 * Math.PI * ph;
-            const corps = Math.sin(x) + 0.42 * Math.sin(2 * x + 0.6) + 0.3 * Math.sin(3 * x + 1.1) + 0.12 * Math.sin(4 * x) + 0.07 * Math.sin(5 * x + 2);
+            // harmoniques par récurrence : un seul sinus et un seul cosinus par échantillon
+            const h1 = Math.sin(x), c = 2 * Math.cos(x);
+            const h2 = c * h1, h3 = c * h2 - h1, h4 = c * h3 - h2, h5 = c * h4 - h3;
+            const corps = h1 + 0.42 * h2 + 0.3 * h3 + 0.12 * h4 + 0.07 * h5;
             s[i] = s[i] + g * p * p * (corps * (1 + 0.09 * trem[i]) + air[i] * 3.5);
         }
     }

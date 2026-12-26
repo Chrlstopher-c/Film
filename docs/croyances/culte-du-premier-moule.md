@@ -18,7 +18,7 @@ Le fidèle mesure. Avec un compas de bronze, il compare une pièce de sa lignée
 | 40 | 55 % | 3,37 m |
 | 94 | 24 % | 7,62 m |
 
-Le calcul n'a qu'une entrée, le nombre de générations, et nul ne la connaît. Selon qu'on en suppose 40 ou 94, l'ancêtre est un porteur ou un colosse. D'où deux partis. Les **Grands** tiennent que le Premier Moule était haut comme une cheminée et que chaque lignée en est une réduction. Les **Justes** répondent qu'il était à la bonne taille et que le retrait est une perte qu'il faut compenser.
+Le calcul n'a qu'une entrée, le nombre de générations, et nul ne la connaît. Selon qu'on en suppose 40 ou 94, l'ancêtre est un porteur ou presque un colosse. D'où deux partis. Les **Grands** tiennent que le Premier Moule était haut comme une cheminée et que chaque lignée en est une réduction. Les **Justes** répondent qu'il était à la bonne taille et que le retrait est une perte qu'il faut compenser.
 
 La Fonderie compense. Ses modeleurs tracent avec une règle dont les graduations sont allongées de la valeur du retrait, et la pièce sort à la cote. Les Justes y voient la preuve que la chose est possible ; les Grands appellent cet outil « la Règle qui ment » et refusent d'y toucher. Ce qui est vrai : un corps de série est coulé sur modèle corrigé, et ne rapetisse pas.
 

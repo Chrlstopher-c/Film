@@ -51,7 +51,7 @@ La Fonderie veut le corps au travail et le met au rebut ; elle facture la déten
 
 ## Vu depuis Hautfourneau
 
-On n'en voit que les soupiraux, à ras des Galeries, d'où sort une buée molle et un crépitement d'ongles. Aux postes, les familles se reconnaissent à la seconde batterie portée sur l'épaule.
+On n'en voit que les soupiraux, à ras des Galeries, d'où sort une buée molle et un crépitement de doigts d'acier. Aux postes, les familles se reconnaissent à la seconde batterie portée sur l'épaule.
 
 ## À l'image
 

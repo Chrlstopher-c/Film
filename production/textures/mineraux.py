@@ -42,9 +42,9 @@ def brique():
     num, du, dv, larg, haut = appareil(assises, xw, yw)
     nb = 13 * 9 + 13 * 18
     # joint montant 7 mm, joint d'assise 12 mm
-    du2 = du - 3.5 * mm
+    du2 = du - 4.5 * mm
     dv2 = dv - 6.0 * mm
-    d = bord_arrondi(du2, dv2, larg - 7 * mm, haut - 12 * mm, 4 * mm)
+    d = bord_arrondi(du2, dv2, larg - 9 * mm, haut - 12 * mm, 4 * mm)
     ebreche = bruit(g + 2, 1.7, 24, 300)
     d = d + 0.9 * ebreche - 0.3
     face = lisse(-0.8, 0.8, d)
@@ -86,7 +86,7 @@ def brique():
     h = melange(h_m, h_b, face)
 
     # suie : croute noire par nappes, coulures de pluie grasse, dessous des joints saillants
-    croute = bruit(g + 21, 2.5, 3, 120) + 0.35 * g2 + 0.5 * (par_cellule(g + 22, num, nb) - 0.5)
+    croute = bruit(g + 21, 2.1, 7, 140) + 0.35 * g2 + 0.5 * (par_cellule(g + 22, num, nb) - 0.5)
     s = seuil(croute, 0.42, 0.9)
     c, r = suie(c, r, s, 0.68)
     noir = lisse(0.5, 2.2, bruit(g + 23, 2.0, 5, 160, etire=(1, 8)))
@@ -139,7 +139,7 @@ def pierre():
     v3 = par_cellule(g + 10, num, nb)
 
     base = melange(plein((0.235, 0.205, 0.160)), (0.175, 0.170, 0.160), v1)
-    base = melange(base, (0.27, 0.21, 0.14), lisse(0.75, 1.0, v2))
+    base = melange(base, (0.245, 0.205, 0.15), lisse(0.75, 1.0, v2) * 0.6)
     base *= (1 + 0.14 * g2 + 0.05 * bruit(g + 11, 0.8, 60, 350) + (v3 - 0.5) * 0.14)[..., None]
 
     # ciselure lisse sur le pourtour, parement eclate puis boucharde au centre
@@ -148,7 +148,7 @@ def pierre():
     boucharde = flou(piqures(g + 12, 0.75, 0.42), 0.6)
     outil = np.sin((x * 0.72 + y * 0.69 + 2 * bruit(g + 13, 2.0, 10, 60)) * 2 * np.pi / (7 * mm))
     h_p = (0.0018 * np.sqrt(np.clip(d / (6 * mm), 0, 1))
-           + bombe * (0.004 + g1 * 0.0021) - boucharde * 0.0014 * (1 - ciselure)
+           + bombe * (0.007 + g1 * 0.0026) - boucharde * 0.0014 * (1 - ciselure)
            + outil * 0.00035 * ciselure + (v2 - 0.5) * 0.003 + g1 * 0.0003)
     base = melange(base, base * 1.12, ciselure * 0.6)
 
@@ -164,12 +164,12 @@ def pierre():
     h = melange(-0.0045 + grav * 0.0005, h_p, face)
 
     # croute noire de gypse et de suie ; la pluie lave des bandes plus claires
-    croute = bruit(g + 16, 2.4, 3, 140) + 0.45 * grain_scan("ambientcg", "Concrete034", "Color", g + 17) \
+    croute = bruit(g + 16, 2.0, 7, 160) + 0.45 * grain_scan("ambientcg", "Concrete034", "Color", g + 17) \
         + 0.4 * (par_cellule(g + 18, num, nb) - 0.5) - 0.3 * np.clip(g1, -1, 1)
-    s = seuil(croute, 0.46, 0.35)
+    s = seuil(croute, 0.46, 0.85)
     lave = lisse(0.7, 2.0, bruit(g + 19, 2.1, 5, 140, etire=(1, 9)))
-    s = s * (1 - 0.75 * lave)
-    c, r = suie(c, r, s, 0.80)
+    s = s * (1 - 0.55 * lave)
+    c, r = suie(c, r, s, 0.66)
     c, r = suie(c, r, 0.34 * (1 - lave))
     sous = np.clip(coulures(1 - face, 14) * 2.5 - 0.12, 0, 1) * face
     c, r = suie(c, r, sous, 0.6)
@@ -381,9 +381,9 @@ def refractaire():
     h = melange(-0.0028 + grav * 0.0004, h_b, face)
 
     # coups de feu, mache-fer vitrifie, fissures
-    feu = seuil(bruit(g + 24, 2.5, 3, 100) + 0.25 * g1, 0.42, 1.0)
-    c = melange(c, c * np.array([0.34, 0.24, 0.20], F32), feu * 0.85)
-    verre = seuil(bruit(g + 25, 2.4, 4, 90) + 0.5 * feu - 0.5 + 0.25 * bruit(g + 26, 1.4, 40, 300), 0.10, 0.12)
+    feu = seuil(bruit(g + 24, 2.1, 7, 120) + 0.25 * g1, 0.42, 1.0)
+    c = melange(c, c * np.array([0.42, 0.30, 0.24], F32), feu * 0.8)
+    verre = seuil(bruit(g + 25, 2.4, 4, 90) + 0.5 * feu - 0.5 + 0.25 * bruit(g + 26, 1.4, 40, 300), 0.055, 0.25)
     c = melange(c, melange(plein((0.040, 0.030, 0.018)), (0.090, 0.050, 0.018), lisse(-0.5, 1.5, g2)), verre * 0.9)
     r = melange(r, 0.20 + 0.06 * g2, verre)
     h = h + verre * 0.0009 * flou(verre, 3)
@@ -392,7 +392,7 @@ def refractaire():
     c = melange(c, (0.022, 0.014, 0.009), fis * 0.85)
     h = h - fis * 0.0022
     noir = lisse(0.6, 2.3, bruit(g + 30, 2.0, 5, 180, etire=(1, 7)))
-    c, r = suie(c, r, noir, 0.55)
+    c, r = suie(c, r, noir, 0.45)
     liseret = (1 - lisse(0.0, 6 * mm, d)) * face
     c, r = suie(c, r, liseret, 0.4)
     c, r = suie(c, r, 0.14 + 0.0 * feu)
@@ -513,7 +513,7 @@ def morceaux(graine, nx, base, rayon, pente, faces=5, presence=1.0, xy=None):
     h0 = (rng.random((ny, nx)) * 0.55).astype(F32)
     taille = (0.65 + 0.7 * rng.random((ny, nx)) ** 1.5).astype(F32)
     ang = (rng.random((faces, ny, nx)) * 0.9 + np.arange(faces)[:, None, None]) * (2 * np.pi / faces)
-    inc = (pente * (0.25 + 1.3 * rng.random((faces, ny, nx)))).astype(F32)
+    inc = (pente * (0.65 + 1.1 * rng.random((faces, ny, nx)))).astype(F32)
     off = (rayon * (0.35 + 0.65 * rng.random((faces, ny, nx)))).astype(F32)
     ca, sa = np.cos(ang).astype(F32), np.sin(ang).astype(F32)
     x, y = grille() if xy is None else xy
@@ -539,7 +539,7 @@ def morceaux(graine, nx, base, rayon, pente, faces=5, presence=1.0, xy=None):
                 hh = np.where(plus_bas, hk, hh)
                 fk = np.where(plus_bas, k + 1, fk)
             dist = np.sqrt(dx * dx + dy * dy) / t
-            hh = hh - np.maximum(dist - 0.85 * rayon, 0) * 6.0
+            hh = hh - np.maximum(dist - 1.0 * rayon, 0) * 6.0
             ok = pres[cj, ci] & (hh > 0)
             z = np.where(ok, base + h0[cj, ci] * (10.0 / nx) * 2 + hh * (10.0 / nx), -9.0)
             dessus = z > H
@@ -552,15 +552,15 @@ def morceaux(graine, nx, base, rayon, pente, faces=5, presence=1.0, xy=None):
 def charbon():
     g = 3600
     taille = 0.8
-    xy = tordre(g, 4.0, 14, 200)
+    xy = tordre(g, 2.2, 14, 160)
     H = np.full((N, N), 0.0, F32)
     face = np.zeros((N, N), np.int32)
     num = np.zeros((N, N), np.int32)
     couche = np.zeros((N, N), np.int32)
     H += 0.08 * bruit(g + 1, 1.6, 20, 260)
     for i, (nx, base, ray, pente, pres) in enumerate((
-            (30, 0.05, 0.85, 1.2, 1.0), (17, 0.20, 0.85, 1.1, 0.85), (9, 0.30, 0.80, 0.95, 0.75),
-            (64, 0.12, 0.8, 1.3, 0.55))):
+            (28, 0.05, 0.9, 1.15, 1.0), (15, 0.22, 0.9, 1.0, 0.9), (9, 0.30, 0.85, 0.85, 0.7),
+            (60, 0.08, 0.8, 1.2, 0.5))):
         h, n, f = morceaux(g + 10 + i, nx, base, ray, pente, 6, pres, xy)
         dessus = h > H
         H = np.where(dessus, h, H)
@@ -573,21 +573,21 @@ def charbon():
     vf = par_cellule(g + 5, face, 30011)
     vn = par_cellule(g + 6, num, 20011)
     morceau = (couche > 0).astype(F32)
-    h = H * (taille / 10.0) * 0.62 + morceau * (cassure * 0.0005 + roc * 0.0006 + feuil * 0.00025 * (vn > 0.5))
+    h = H * (taille / 10.0) * 0.62 + morceau * (cassure * 0.00012 + flou(roc, 2.5) * 0.00007 + feuil * 0.00009 * (vn > 0.5))
 
-    c = plein((0.020, 0.0195, 0.021)) * (1 + (vn - 0.5) * 0.55 + (vf - 0.5) * 0.35 + 0.16 * cassure)[..., None]
+    c = plein((0.020, 0.0195, 0.021)) * (1 + (vn - 0.5) * 0.55 + (vf - 0.5) * 0.80 + 0.07 * cassure)[..., None]
     c = melange(c, (0.038, 0.030, 0.024), lisse(0.85, 0.97, vn) * 0.8)
     c = melange(c, (0.075, 0.072, 0.070), lisse(1.4, 2.6, feuil + 0.4 * cassure) * (vf > 0.6) * 0.55)
-    r = 0.20 + 0.42 * vf * vf + 0.07 * cassure + 0.20 * (vn > 0.72)
+    r = 0.24 + 0.36 * vf * vf + 0.03 * cassure + 0.22 * (vn > 0.72)
     r = melange(0.9, r, morceau)
 
     fond = np.clip((flou(h, 14) - h) / 0.012, 0, 1)
-    poussiere = lisse(0.05, 0.6, fond + 0.18 * bruit(g + 7, 2.0, 6, 200)) + (1 - morceau)
+    poussiere = lisse(0.25, 0.85, fond + 0.18 * bruit(g + 7, 2.6, 6, 120)) + (1 - morceau)
     poussiere = np.clip(poussiere, 0, 1)
     grain = flou(bruit(g + 8, 0.8, 60, 320), 0.6)
     c = melange(c, plein((0.0085, 0.0075, 0.007)) * (1 + 0.5 * grain)[..., None], poussiere)
     r = melange(r, 0.94, poussiere)
-    h = h + poussiere * grain * 0.0007
+    h = h + lisse(0.6, 1.0, poussiere) * grain * 0.00025
     cendre = seuil(bruit(g + 9, 2.2, 8, 260) + 0.5 * grain, 0.05, 0.4) * (1 - poussiere * 0.5)
     c = melange(c, (0.085, 0.078, 0.070), cendre * 0.55)
     r = melange(r, 0.95, cendre)
@@ -602,20 +602,20 @@ def cendre():
     grav = grain_scan("ambientcg", "Gravel022", "Displacement", g)
     nuage = bruit(g + 1, 2.6, 3, 80)
     poudre = flou(bruit(g + 2, 0.9, 60, 340), 0.6)
-    h = nuage * 0.004 + bruit(g + 3, 2.2, 14, 140) * 0.0016 + grav * 0.0012 + poudre * 0.0003
+    h = nuage * 0.004 + bruit(g + 3, 2.6, 14, 100) * 0.0012 + flou(grav, 1.6) * 0.0006 + poudre * 0.00006
     c = plein((0.100, 0.090, 0.080)) * (1 + 0.11 * nuage + 0.13 * poudre + 0.13 * grav)[..., None]
     c = melange(c, (0.175, 0.160, 0.140), lisse(0.3, 2.0, bruit(g + 4, 2.4, 4, 90)) * 0.65)
     r = 0.92 + 0.02 * poudre
     xy = tordre(g + 5, 6.0, 20, 200)
     vus = np.zeros((N, N), F32)
-    for i, (nx, pres) in enumerate(((22, 0.20), (48, 0.34), (100, 0.45))):
+    for i, (nx, pres) in enumerate(((20, 0.24), (44, 0.38), (90, 0.4))):
         H, num, face = morceaux(g + 10 + i, nx, 0.0, 0.62, 0.9, 6, pres, xy)
         m = lisse(0.0, 0.05, H)
         hm = np.where(H > 0, H, 0) * (taille / 10.0) * 0.30
         v = par_cellule(g + 20 + i, num, 20011)
         vf = par_cellule(g + 30 + i, face, 30011)
-        teinte = melange(plein((0.040, 0.036, 0.035)), (0.11, 0.055, 0.033), lisse(0.55, 0.75, v))
-        teinte = melange(teinte, (0.20, 0.18, 0.16), lisse(0.84, 0.94, v))
+        teinte = melange(plein((0.032, 0.029, 0.029)), (0.135, 0.062, 0.033), lisse(0.55, 0.75, v))
+        teinte = melange(teinte, (0.25, 0.23, 0.205), lisse(0.84, 0.94, v))
         teinte *= (1 + (vf - 0.5) * 0.35 + 0.22 * poudre)[..., None]
         c = melange(c, teinte, m)
         r = melange(r, 0.55 + 0.4 * v, m)
@@ -644,25 +644,25 @@ def bitume():
     ad = grain_scan("ambientcg", "Asphalt031", "Displacement", g + 1)
     nuage = bruit(g + 2, 2.8, 3, 60)
     c = plein((0.030, 0.028, 0.027)) * (1 + 0.20 * ag + 0.14 * nuage)[..., None]
-    c = melange(c, (0.115, 0.105, 0.092), lisse(1.2, 2.3, ag) * 0.55)
+    c = melange(c, (0.135, 0.122, 0.105), lisse(0.9, 2.0, ag) * 0.65)
     r = 0.66 + 0.06 * ag + 0.05 * nuage
     h = ad * 0.00055 + ag * 0.00025 + bruit(g + 3, 3.0, 3, 30) * 0.003
 
     # rustines de goudron coule : noires, lisses, a bord fige
-    champ = bruit(g + 4, 2.5, 4, 90) + 0.12 * bruit(g + 5, 1.5, 40, 260)
-    piece = seuil(champ, 0.16, 0.05)
-    c = melange(c, plein((0.013, 0.012, 0.012)) * (1 + 0.08 * ag)[..., None], piece * 0.95)
-    r = melange(r, 0.30 + 0.06 * nuage, piece)
+    champ = bruit(g + 4, 2.4, 9, 60, etire=(1, 2)) + 0.10 * bruit(g + 5, 1.5, 40, 260)
+    piece = seuil(champ, 0.045, 0.10)
+    c = melange(c, plein((0.015, 0.014, 0.014)) * (1 + 0.14 * ag)[..., None], piece * 0.65)
+    r = melange(r, 0.34 + 0.06 * nuage, piece)
     h = h * (1 - 0.75 * piece) + piece * 0.0018 + np.clip(piece - flou(piece, 4), 0, 1) * 0.001
 
     # fissures colmatees : cordons luisants
     f1, f2, _, _, _ = cellules(g + 6, 5, 5, 1.0, tordre(g + 7, 30, 6, 180))
-    zone = seuil(bruit(g + 8, 2.4, 3, 30), 0.55, 0.4)
-    cordon = (1 - lisse(0.010, 0.024, f2 - f1)) * zone
+    zone = seuil(bruit(g + 8, 2.4, 3, 30), 0.65, 0.3)
+    cordon = (1 - lisse(0.016, 0.034, f2 - f1)) * zone
     ouverte = (1 - lisse(0.002, 0.009, f2 - f1)) * (1 - zone)
-    c = melange(c, (0.010, 0.009, 0.009), cordon)
-    r = melange(r, 0.22, cordon)
-    h = h + cordon * 0.0022 - ouverte * 0.003
+    c = melange(c, (0.007, 0.0065, 0.0065), cordon)
+    r = melange(r, 0.18, cordon)
+    h = h + cordon * 0.0028 - ouverte * 0.003
     c = melange(c, (0.005, 0.004, 0.004), ouverte)
 
     poussiere = seuil(bruit(g + 9, 2.3, 4, 160) + 0.5 * bruit(g + 10, 1.0, 50, 320), 0.28, 1.0) * (1 - piece)

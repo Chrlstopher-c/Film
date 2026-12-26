@@ -35,7 +35,7 @@ Trois images reviennent aux presses de la compagnie : la cloche de fonte qui dom
 La propagande étrangère ment peu. L'eau ne fume pas, l'Empire coule entier, les clans ne tiennent pas de livret des nuits, les cours sont exacts. Chacune tait sa propre chaîne. La Fonderie, qui ment, a besoin des mêmes pays pour vivre : elle affiche des soufflets étrangleurs au-dessus de quais où elle décharge leur sel et attend leur signature pour la fin des Purges. En 94, l'affiche au soufflet a disparu des Galeries en une nuit : la compagnie négocie. Les délégués cendreux disaient depuis des mois que le voisin n'est pas l'ennemi ; le dévissage de la Fonderie leur donne raison malgré elle.
 
 ## Vu depuis Hautfourneau
-Les murs sont des palimpsestes de tôles : une plaque vissée sur une autre, et les bords de la précédente dépassent. Les nouveaux coulés apprennent la géographie par ces caricatures. Les Voltariens refusent de commenter leur paradis. Les Mouillés des Galeries, confondus avec l'affiche, ne sortent pas les jours de pose.
+Les murs sont des couches de tôles : une plaque vissée sur une autre, et les bords de la précédente dépassent. Les nouveaux coulés apprennent la géographie par ces caricatures. Les Voltariens refusent de commenter leur paradis. Les Mouillés des Galeries, confondus avec l'affiche, ne sortent pas les jours de pose.
 
 ## À l'image
 1. Gros plan : une scie traverse un lingot ; les mots en creux apparaissent lettre par lettre dans la section.

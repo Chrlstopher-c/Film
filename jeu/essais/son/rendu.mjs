@@ -94,7 +94,7 @@ const longs = { sirene_equipe: 6.5, cor_colosse: 8, pilon: 3.5 };
 for (const [n, portee] of noms.coups) cas.push([n, longs[n] ?? 3.6, `m.jouer('${n}', { position: [0, 0, -${portee}] })`]);
 for (const [n, portee] of noms.nappes) cas.push([`nappe_${n}`, n === 'lointain' ? 16 : 8, `m.boucle('${n}', { position: [0, 0, -${portee}] })`]);
 const phrase = 'Votre vanne est ouverte. Qui a payé le joint ? Fermez la purge ! Euh... je crois que non.';
-for (const v of noms.voix) cas.push([`voix_${v}`, 14, `const e = m.parler(${JSON.stringify(phrase)}, '${v}', [0, 0, -SonModule.VOIX.${v}.portee]); if (e.duree > d) console.warn('voix coupée', e.duree)`]);
+for (const v of noms.voix) cas.push([`voix_${v}`, 19, `const e = m.parler(${JSON.stringify(phrase)}, '${v}', [0, 0, -SonModule.VOIX.${v}.portee]); if (e.duree > d) console.warn('voix coupée', e.duree)`]);
 for (const [n, ton] of [['question', 'Tu as vu la clé de neuf millimètres ?'], ['ordre', 'Fermez la vanne, tout de suite !'], ['hesitation', 'Je... euh... je ne sais pas... peut-être.'], ['neutre', 'La relève commence à cinq heures et quart.']]) {
   cas.push([`ton_${n}`, 6, `m.parler(${JSON.stringify(ton)}, 'postier', [0, 0, -4])`]);
 }

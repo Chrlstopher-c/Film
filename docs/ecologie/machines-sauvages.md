@@ -19,10 +19,10 @@ Chaque fiche courte répond aux cinq questions (R-M01) : énergie, mécanisme qu
 2 kg. **Énergie** : l'écart entre jour et nuit. Un soufflet de tôle rempli d'ammoniaque d'eaux de four se gonfle à l'aube : 200 cm³ sous 0,6 bar utile, 12 J par jour (local). **Mécanisme** : un bilame l'oriente vers le plus tiède ; elle avance 3 m, puis se cale. En un an elle fait un peu plus d'un kilomètre, toujours vers la ville. **Rejet** : un grincement. **Entretien** : un soufflet percé empeste et la condamne.
 
 ### ECL-SAUV-03 Saunier
-3 kg, marcheur des sels. **Énergie** : deux métaux dans la saumure. Il enfonce un clou ramassé entre ses plaques de cuivre ; le fer se dissout et donne 0,48 Wh par gramme sous 0,5 V (local), soit 0,1 W avec 5 g par jour. **Mécanisme** : petit moteur, six pattes, pince. **Rejet** : boue rouge, fines bulles d'hydrogène. **Entretien** : il renouvelle sa fiole aux flaques salées ; gelé sous −21 °C, il attend. Il ronge les attaches de rail du Seuil.
+3 kg, marcheur des sels. **Énergie** : deux métaux dans la saumure. Il enfonce un clou ramassé entre ses plaques de cuivre ; le fer se dissout et donne 0,48 Wh par gramme sous 0,5 V (local), soit 0,1 W avec 5 g par jour. **Mécanisme** : petit moteur, six pattes, pince. **Rejet** : boue rouge, fines bulles d'hydrogène. **Entretien** : il renouvelle sa fiole aux flaques salées ; gelé sous −21 °C, il attend. Il ronge les vieilles attaches de rail laissées par la guerre au Seuil.
 
 ### ECL-SAUV-04 Fourchette
-300 g. **Énergie** : les trains. Une masselotte de 40 g secouée une cinquantaine de fois par convoi remonte le barillet ; à 40 convois par jour, environ 4 J (local). **Mécanisme** : une fourche retourne le ballast et garde les éclats noirs, qui sont de la houille. **Rejet** : cliquetis. **Entretien** : les [bandes](../crime-et-justice/bandes.md) de la voie des Hauts-Carreaux le remontent à la clé, vident sa trémie et le reposent. Sur environ 1 % de charbon perdu (local), il est leur meilleur ouvrier.
+300 g. **Énergie** : les trains. Une masselotte de 40 g secouée une cinquantaine de fois par convoi remonte le barillet ; à 40 convois par jour, environ 4 J (local). **Mécanisme** : une fourche retourne le ballast et garde les éclats noirs, qui sont de la houille. **Rejet** : cliquetis. **Entretien** : les [bandes](../crime-et-justice/bandes.md) de la voie des Hauts-Carreaux le remontent à la clé, vident sa trémie et le reposent. Sur le charbon que les convois sèment, environ 1 % (local), elle est leur meilleure ouvrière.
 
 ### ECL-SAUV-05 Balayette
 200 g, à Clairance. **Énergie** : l'axe des poulies-relais de filoir, qu'il saisit du nez comme un rat saisit un arbre. **Mécanisme** : brosse rotative qui ramasse sous les câbles la limaille de bronze des galets de pince. **Rejet** : petits tas de fer. **Entretien** : un graisseur de brin le décroche à la perche, ou l'épargne : sa rue reste propre ([Clairance](../villes-du-monde/capitale-des-cantons.md)).
@@ -37,7 +37,7 @@ Chaque fiche courte répond aux cinq questions (R-M01) : énergie, mécanisme qu
 8 t (K-B04), wagon-foyer d'approvisionnement de 60 à 66. **Énergie** : bitume et houille ramassés au râteau, environ 4 kg par heure à 1 m/s et 5 % de rendement (local). **Mécanisme** : une came de ronde de 12 km, une grille à chargeur, des roues crantées ; la neige fondue alimente la chaudière. **Rejet** : fumée jaune, cendre en ruban. **Entretien** : aucun. La soupape tient encore ; quand elle grippe, la chaudière saute (R-M09, R-M10).
 
 ### ECL-SAUV-09 La matrice oubliée
-L'assembleur, et non une espèce : une presse à came abandonnée sous une bride ou dans un hangar, qui emboutit tant qu'on lui apporte des chutes et une secousse. Sa came s'use, et ses engins dérivent d'un demi-millimètre par saison. C'est la seule reproduction possible dehors.
+L'assembleur, et non une espèce : une presse à came abandonnée sous une bride ou dans un hangar, qui emboutit tant qu'on lui apporte des chutes et une secousse. Sa came s'use, et ses engins dérivent d'un demi-millimètre par saison. Avec le nicheur, c'est la seule façon d'obtenir des engins neufs dehors.
 
 ## La contradiction
 

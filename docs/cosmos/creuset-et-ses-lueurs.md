@@ -12,7 +12,7 @@ C'est donc un monde « fondu, métallique » au sens propre et local : des mers 
 
 **La distance.** La lumière met 6,7 à 10 minutes pour venir de Creuset : un échange aller et retour prend 13 à 20 minutes. Toute « réponse » doit attendre au moins autant.
 
-**Y aller.** La trajectoire la plus économe dure 93 jours. Mais à l'arrivée, le voyageur file 18 km/s plus vite que Creuset. Un moteur à miroirs (K-X07) qui devrait les annuler aurait besoin de plus d'un million de fois sa masse finale au départ. Aucun étage connu ne s'arrête : une sonde ou une expédition passe devant Creuset en quelques heures, ou s'y écrase. Voir [expédition vers Creuset](../vaisseaux/expedition-vers-creuset.md).
+**Y aller.** La trajectoire la plus économe dure 93 jours. Mais à l'arrivée, le voyageur file 18 km/s plus vite que Creuset. Un moteur à miroirs (K-X07) qui devrait les annuler aurait besoin de plus de 15 000 fois sa masse finale au départ. Aucun étage connu ne s'arrête : une sonde ou une expédition passe devant Creuset en quelques heures, ou s'y écrase. Voir [expédition vers Creuset](../vaisseaux/expedition-vers-creuset.md).
 
 ## Éléments
 

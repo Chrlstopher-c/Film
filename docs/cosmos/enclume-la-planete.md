@@ -46,4 +46,4 @@ Depuis le sommet des cheminées, les rares matins nets, l'horizon se courbe et l
 
 1. **Très grand large.** Depuis le sommet d'une cheminée de 240 m : la ville fumante dans sa cuvette, l'anneau de neige grise, le blanc jusqu'à la courbure. Douze mouvements : trains, grues, aérostats, panaches motivés (R-V04).
 2. **Plan moyen.** Une borne de fonte millésimée 12, à demi prise dans le front de la Nappe. Un arpenteur rampant y colle son mètre d'acier et recule : la borne suivante a disparu.
-3. **Gros plan.** Au Bigorne, l'eau d'une bâche de tête bout à petites bulles sans fumer beaucoup, le thermomètre gravé dit 83.
+3. **Gros plan.** Au Bigorne, sur le poêle d'une halte, l'eau d'un bidon d'appoint bout à petites bulles sans fumer beaucoup, le thermomètre gravé dit 83.

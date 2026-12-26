@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hautfourneau : écoute des sons</title>
+<style>
+  body { margin: 0; padding: 16px 20px 40px; background: #17130f; color: #e6d8bd; font: 15px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 8px; color: #e0b25c; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: #b98d45; border-bottom: 1px solid #4a3b26; padding-bottom: 4px; margin: 22px 0 10px; }
+  button, select, textarea, input { font: inherit; color: inherit; background: #2a2219; border: 1px solid #6b5330; border-radius: 4px; }
+  button { padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: #e0b25c; }
+  button.on { background: #7a4a1c; border-color: #ffc46b; }
+  .grille { display: flex; flex-wrap: wrap; gap: 6px; }
+  .reglage { display: inline-flex; align-items: center; gap: 8px; margin: 0 18px 8px 0; }
+  .reglage output { min-width: 3.5em; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 160px; accent-color: #e0b25c; border: 0; }
+  textarea { width: min(640px, 100%); height: 56px; padding: 6px; }
+  #etat { color: #9fb0b8; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>Hautfourneau : tous les sons</h1>
+<p>Tout est calculé ici, dans la page. <button id="demarrer">Démarrer le son</button> <button id="taire">Tout arrêter</button> <span id="etat">en attente</span></p>
+<div id="general"></div>
+<h2>Sons brefs (un clic, un coup)</h2>
+<div class="grille" id="coups"></div>
+<h2>Sons continus (clic pour lancer, clic pour arrêter)</h2>
+<div id="reglages-nappes"></div>
+<div class="grille" id="nappes"></div>
+<h2>Sons brefs répétés en cadence</h2>
+<div class="grille" id="repetitions"></div>
+<h2>Voix des Ouvrés</h2>
+<textarea id="texte">Deux thermes la nuit. Vous payez, ou je ferme la vanne ? Euh... je ne sais pas. Fermez !</textarea>
+<div><label class="reglage">Ton <select id="ton"><option value="">selon la ponctuation</option><option value="question">question</option><option value="ordre">ordre</option><option value="hesitation">hésitation</option><option value="neutre">neutre</option></select></label></div>
+<div class="grille" id="voix"></div>
+<h2>Ambiance</h2>
+<div id="ambiance"></div>
+<p><button id="amb-on">Activer l'ambiance</button></p>
+<script src="son.bundle.js" onerror="document.getElementById('etat').textContent = 'son.bundle.js manque : lancer « node construire.mjs » dans ce dossier'"></script>
+<script>
+'use strict';
+(function () {
+  const $ = (id) => document.getElementById(id);
+  if (!window.SonModule) return;
+  const { Son, COUPS, NAPPES, VOIX } = window.SonModule;
+
+  function curseur(parent, nom, min, max, pas, valeur, change) {
+    const l = document.createElement('label');
+    l.className = 'reglage';
+    const i = document.createElement('input');
+    const o = document.createElement('output');
+    Object.assign(i, { type: 'range', min, max, step: pas, value: valeur });
+    o.textContent = valeur;
+    i.oninput = () => { o.textContent = i.value; change && change(Number(i.value)); };
+    l.append(nom, i, o);
+    parent.append(l);
+    return i;
+  }
+  function bouton(parent, nom, clic) {
+    const b = document.createElement('button');
+    b.textContent = nom;
+    b.dataset.son = nom;
+    b.onclick = () => { Son.demarrer(); clic(b); };
+    parent.append(b);
+    return b;
+  }
+
+  const en_cours = new Map();
+  const distance = curseur($('general'), 'Distance (× portée)', 0.5, 20, 0.5, 1, () => majNappes());
+  const volume = curseur($('general'), 'Volume', 0, 1.2, 0.05, 0.9, (v) => Son.volume(v));
+  const poids = curseur($('general'), 'Poids des pas (kg)', 60, 400, 5, 145);
+  const occlusion = curseur($('general'), 'Occlusion', 0, 1, 0.05, 0, (v) => en_cours.forEach((p) => p.occlusion(v)));
+  const lieu = document.createElement('label');
+  lieu.className = 'reglage';
+  lieu.innerHTML = 'Réverbération <select id="lieu"><option value="">selon l\'ambiance</option><option>rue</option><option>halle</option><option>galerie</option><option>salle</option><option>tuyau</option></select>';
+  $('general').append(lieu);
+  $('lieu').onchange = (e) => Son.reverberation(e.target.value || null);
+
+  const place = (nom) => ({ position: [0, 0, -((COUPS[nom] || NAPPES[nom]).portee) * Number(distance.value)], occlusion: Number(occlusion.value), poids: Number(poids.value) });
+
+  const rn = $('reglages-nappes');
+  const cadence = curseur(rn, 'Cadence (× défaut)', 0.25, 4, 0.05, 1, () => majNappes());
+  const intensite = curseur(rn, 'Intensité', 0, 1, 0.05, 0.8, () => majNappes());
+  const hauteur = curseur(rn, 'Hauteur', 0.5, 2, 0.05, 1, () => majNappes());
+  const BASE = { piston: 2.6, bielle: 1.6, engrenage: 14, echappement: 5, treuil: 7, dynamo: 1, foule: 9, verin: 0.4, volant_vanne: 0.3 };
+  const reglages = (nom) => {
+    const base = BASE[nom] || (COUPS[nom] && COUPS[nom].cadence);
+    return { intensite: Number(intensite.value), hauteur: Number(hauteur.value), ...(base && { cadence: base * Number(cadence.value) }) };
+  };
+  function majNappes() {
+    en_cours.forEach((p, clef) => { p.regler(reglages(p.nom)); p.position(place(p.nom).position); });
+  }
+  function bascule(clef, nom) {
+    return (b) => {
+      if (en_cours.has(clef)) { en_cours.get(clef).arreter(); en_cours.delete(clef); b.classList.remove('on'); return; }
+      en_cours.set(clef, Son.boucle(nom, { ...place(nom), ...reglages(nom) }));
+      b.classList.add('on');
+    };
+  }
+
+  for (const n of Object.keys(COUPS)) {
+    bouton($('coups'), n, () => Son.jouer(n, { ...place(n), hauteur: Number(hauteur.value) }));
+    bouton($('repetitions'), n, bascule('r:' + n, n));
+  }
+  for (const n of Object.keys(NAPPES)) bouton($('nappes'), n, bascule('n:' + n, n));
+  for (const v of Object.keys(VOIX)) {
+    bouton($('voix'), v, () => Son.parler($('texte').value, v, [0, 0, -VOIX[v].portee * Number(distance.value)], { ton: $('ton').value || undefined, occlusion: Number(occlusion.value) }));
+  }
+
+  let ambiance = false;
+  const etat = { hauteur: 8, interieur: 0, pression: 1, heure: 12, densite: 0.6 };
+  const maj = () => { if (ambiance) Son.ambiance(etat); };
+  const A = $('ambiance');
+  for (const [clef, nom, min, max, pas] of [['hauteur', 'Hauteur (m)', -60, 180, 1], ['interieur', 'Intérieur', 0, 1, 1], ['pression', 'Pression du réseau', 0, 1, 0.05], ['heure', 'Heure', 0, 24, 0.25], ['densite', 'Foule', 0, 1, 0.05]]) {
+    curseur(A, nom, min, max, pas, etat[clef], (v) => { etat[clef] = v; maj(); });
+  }
+  $('amb-on').onclick = () => {
+    Son.demarrer();
+    ambiance = !ambiance;
+    $('amb-on').classList.toggle('on', ambiance);
+    if (ambiance) Son.ambiance(etat);
+    else Son.couperAmbiance();
+  };
+
+  $('demarrer').onclick = () => Son.demarrer().then(() => { $('etat').textContent = 'prêt'; Son.volume(Number(volume.value)); });
+  $('taire').onclick = () => {
+    Son.arreter();
+    en_cours.clear();
+    ambiance = false;
+    document.querySelectorAll('button.on').forEach((b) => b.classList.remove('on'));
+    $('etat').textContent = 'arrêté';
+  };
+  setInterval(() => {
+    const s = Son.stats();
+    if (s) $('etat').textContent = `${s.voix} voix, ${s.endormies} en sommeil, ${s.couches} couches d'ambiance, banque ${s.calculBanque} ms`;
+  }, 400);
+})();
+</script>
+</body>
+</html>

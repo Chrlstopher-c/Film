@@ -41,12 +41,23 @@ export interface Poste {
 class Atelier {
   readonly ctx: BaseAudioContext;
   readonly al: Alea;
-  private sources: AudioScheduledSourceNode[] = [];
+  private sources: AudioBufferSourceNode[] = [];
+  private derive: number;
   readonly p: Poste;
   constructor(p: Poste) {
     this.p = p;
     this.ctx = p.ctx;
     this.al = p.alea;
+    this.derive = p.t0;
+  }
+
+  /** Chaque boucle glisse un peu en hauteur, donc en phase : son motif ne retombe jamais au même endroit. */
+  deriver(jusqua: number): void {
+    if (this.derive < this.ctx.currentTime - 0.05) this.derive = this.ctx.currentTime;
+    while (this.derive < jusqua) {
+      for (const s of this.sources) s.detune.setTargetAtTime(this.al.entre(-90, 90), this.derive, 0.4);
+      this.derive += this.al.entre(0.6, 1.8);
+    }
   }
 
   gain(valeur: number, vers: AudioNode = this.p.sortie): GainNode {
@@ -173,7 +184,7 @@ function habille(f: Fabrique): (p: Poste) => Nappe {
   return (p) => {
     const a = new Atelier(p);
     const n = f(a, p.reglages);
-    return { programmer: (j) => n.programmer(j), regler: (r, t) => n.regler(r, t), arreter: (t) => a.couper(t) };
+    return { programmer: (j) => { n.programmer(j); a.deriver(j); }, regler: (r, t) => n.regler(r, t), arreter: (t) => a.couper(t) };
   };
 }
 
@@ -464,7 +475,7 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
           else if (x < 0.86) a.choc('verin_course', t, g * 0.4, a.al.entre(1, 1.6), vers);
           else {
             const s = a.ctx.createBufferSource();
-            s.buffer = a.p.banque.murmure(a.al.entier(8));
+            s.buffer = a.p.banque.murmure(a.al.entier(6));
             s.playbackRate.value = a.al.entre(0.82, 1.15);
             const v = a.gain(g * 0.4, vers);
             s.connect(v);

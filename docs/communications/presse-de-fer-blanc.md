@@ -42,6 +42,6 @@ Le Relevé doit être exact pour servir de loi : un tarif faux serait contestabl
 La ville est tapissée de tôle : affiches émaillées qui restent des années, plaques du jour qui brillent puis ternissent. Aux Cendres, la file au poste lit la même ligne en murmurant ; on entend une rue entière compter les heures de coupure. La [menuaille](../bestiaire/menuaille/rats-de-laiton.md) vole les plaques tombées pour l'étain.
 
 ## À l'image
-1. Une presse : le coulisseau tombe, la plaque sort en relief, un bras la pince et la jette sur une pile qui monte à la cadence d'une seconde et demie.
+1. Une presse : le coulisseau tombe, la plaque sort en relief, un bras la pince et la jette sur une pile qui monte à la cadence d'une plaque toutes les six secondes.
 2. Un poste au petit matin : cinq têtes penchées dans la buée, le Postier gratte le givre d'un mot et lit « 14 » deux fois ; personne ne parle après.
 3. Aux Galeries, à la lampe basse : Léontine abaisse le levier de sa presse, la burette aplatie prend les lettres, elle souffle la limaille et compte vingt disques.

@@ -15,7 +15,7 @@ Budget : la série réemploie les décors et les pièces du film ([plan du jeu](
 ## Éléments nommés
 
 ### REC-SUITE-01 Le Rendu (long métrage, an 95)
-La compagnie a baissé son avoir et rendu la restitution obligatoire pour toute pièce dépareillée lue à la Grande lecteuse. Ce qui fut une porte de sortie devient une saisie de masse. Une équipe d'ajusteurs doit choisir entre démonter ses voisins au barème ou perdre son tampon. Le Siège, qui a créé la règle, ne peut pas la défaire sans acquitter contre un poinçon.
+La compagnie a baissé le taux de l'avoir et rendu la restitution obligatoire pour toute pièce dépareillée lue à la Grande lecteuse. Ce qui fut une porte de sortie devient une saisie de masse. Une équipe d'ajusteurs doit choisir entre démonter ses voisins au barème ou perdre son tampon. Le Siège, qui a créé la règle, ne peut pas la défaire sans acquitter contre un poinçon.
 
 ### REC-SUITE-02 Dix-huit Inscrits (série)
 Un épisode par client de Mathurine, filmé depuis son œil de linteau et son miroir. Contrainte : quatre minutes par arrêt (K-P02), jamais de sortie de champ autre que celle du poste. La saison suit une Purge entière et le carré de remontage qui s'arrondit. Soixante-Deux est l'inscrite de l'épisode 8, avec une cuve désormais trop petite.
@@ -41,7 +41,7 @@ Une suite vend ce que le film condamne : une seconde vie pour une matière déj�
 
 ## Vu depuis Hautfourneau
 
-Entre le film et ses suites, la ville a changé à petits signes : la turbine siffle sous la nef II, des manches sont vides dans la file du poste, les paris sur la Cloche sont clos, et la houille se vend une saison d'avance. Le Grand Cadran garde sa vitesse.
+Entre le film et ses suites, la ville a changé à petits signes : la turbine siffle sous la nef II, des épaules sans bras passent dans la file du poste, les paris sur la Cloche sont clos, et la houille se vend une saison d'avance. Le Grand Cadran garde sa vitesse.
 
 ## À l'image
 

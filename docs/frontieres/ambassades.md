@@ -8,7 +8,7 @@ Qui branche un envoyé peut le débrancher. Aucune puissance n'accepte que son r
 Les distances expliquent le reste. Marchefer est à 7 170 km, Fulminal à 12 650 : un envoyé décide seul pendant des semaines, et ses ordres arrivent quand la situation a changé.
 
 ## Comment ça marche
-La présentation a son rite. L'arrivant pose sa demi-roue sur le banc, la Gérante la sienne, tubes et tringles les approchent ; les dents doivent engrener sans jeu (R-M03, même module, R-M02). Alors seulement le courrier est reçu. Les lettres sont des bandes de cuivre poinçonnées, ou de vive anche.
+La présentation a son rite. L'arrivant pose sa demi-roue sur le banc, la Gérante la sienne, tubes et tringles les approchent ; les dents doivent engrener sans jeu (même module, R-M02). Alors seulement le courrier est reçu. Les lettres sont des bandes de cuivre poinçonnées, ou de vive anche.
 
 Chaque mission vit sur sa propre infrastructure :
 
@@ -45,7 +45,7 @@ Chaque mission déclare sa réserve à la compagnie, qui n'a pas le droit de l'i
 Les consulats délivrent les [plaques d'hôte](exil-et-refugies.md) et les raccords. La consule des Écluses, Alix Radoub, en vend deux par jour à des endettés du Bassin déguisés en mariniers ; la Gérante le sait, garde l'information et la ressortira au renouvellement du péage.
 
 ## Contradiction et conflit
-La Fonderie ne peut ni couper une ambassade ni se passer de ce qu'elle représente. Elle agit par les bords : retarder un wagon de zinc, déclarer une Purge sur la Veine qui alimente la Tour à filoir, augmenter le charbon de l'Empire. La Grève des Chauffes de 91 l'a montré : quand le Capillaire est tombé à 4 bar à la Verrière, trois missions ont tenu sur leurs soutes, la Verre-Blanc a failli perdre son envoyé, et la compagnie a promis des excuses qu'elle n'a pas gravées.
+La Fonderie ne peut ni couper une ambassade ni se passer de ce qu'elle représente. Elle agit par les bords : retarder un wagon de zinc, déclarer une Purge sur la Veine qui alimente la Tour à filoir, augmenter le charbon de l'Empire. La Grève des Chauffes de 91 l'a montré : quand la Verrière n'a plus reçu que le Capillaire, à 4 bar, trois missions ont tenu sur leurs soutes, le Verre-Blanc a failli perdre son envoyé, et la compagnie a promis des excuses qu'elle n'a pas gravées.
 
 En 94, la saison des Purges met les consulats en concurrence pour la houille. Au même moment, le péage expire.
 

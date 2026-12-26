@@ -4,7 +4,7 @@ Domaine [Croyances](README.md). Voir [ère des Ressorts](../histoire/ere-des-res
 
 ## Principe et cause
 
-Chez un Ouvré, l'esprit et la mémoire tiennent à une réserve minuscule : 30 heures de barillet (K-E13), environ 254 J pour 40 tours d'une clé de 9 mm (K-E14). Un tour vaut 6,35 J et 45 minutes de pensée. La force s'achète à la vapeur ; la conscience, elle, se donne à la main, et le donneur n'y perd que quelques secondes de travail.
+Chez un Ouvré, l'esprit et la mémoire tiennent à une réserve minuscule : 30 heures de barillet (K-E13), environ 134 J pour 40 tours d'une clé de 9 mm (K-E14, [barillet](../automate/regulateur/barillet-et-remontage.md)). Un tour vaut 3,35 J et 45 minutes de pensée. La force s'achète à la vapeur ; la conscience, elle, se donne à la main, et le donneur n'y perd que quelques secondes de travail.
 
 La Foi naît de la Part du Ressort, décidée en −101 (local) par le conseil des guildes de Val-Tintant après trois ans de querelle et 1 900 arrêts : un tour et demi par jour à tout corps du canton. La foi tient que ce tour et demi est dû, mais que le reste se donne. Ce qui reste d'un Ouvré, ce sont les tours qu'il a mis dans les barillets des autres.
 
@@ -20,7 +20,7 @@ La Foi naît de la Part du Ressort, décidée en −101 (local) par le conseil d
 
 ## La prudence
 
-Un ressort cassé lâche ses 254 J d'un coup, autant qu'une masse de 26 kg tombant d'un mètre, sur un organe de quelques centaines de grammes. Il tord les cames voisines. La Foi a donc son geste prudent : on écoute le loquet, et l'on s'arrête au premier cran dur. Un fidèle qui force commet la faute la plus lourde après celle qui suit.
+Un ressort cassé lâche ses 134 J d'un coup, autant qu'une masse de 14 kg tombant d'un mètre, sur un organe de quelques centaines de grammes. Il tord les cames voisines. La Foi a donc son geste prudent : on écoute le loquet, et l'on s'arrête au premier cran dur. Un fidèle qui force commet la faute la plus lourde après celle qui suit.
 
 ## Le consentement
 

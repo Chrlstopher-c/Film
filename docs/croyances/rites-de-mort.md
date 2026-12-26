@@ -18,7 +18,7 @@ Deux décisions sont prises avant la batterie vide. Faut-il remonter ? À la [Fo
 
 ## Le coût
 
-Le veilleur ne travaille pas. La vapeur, la batterie et l'intérêt courent quand même : ce jour-là sa dette monte de 15,6 th au lieu de 1,6 (K-A04 à K-A07). Puis vient le partage du solde. Un série VII coulé en 81 et occupé chaque jour doit 12 520 th en 94 (K-A08, K-A07). Portés au compte d'un quartier de 5 000 corps (local), cela fait 2,5 th par tête. Pendant la Veillée, on calcule la part qu'on héritera. Des familles se brouillent là.
+Le veilleur ne travaille pas. La chaleur, la batterie et l'intérêt courent quand même : ce jour-là, à l'abri d'une alcôve, sa dette monte d'environ 9 th au lieu de 1,6 (K-A07, [chômage](../travail/chomage-et-insolvabilite.md)). Puis vient le partage du solde. Un série VII coulé en 81 et occupé chaque jour doit 12 520 th en 94 (K-A08, K-A07). Portés au compte d'un quartier de 5 000 corps (local), cela fait 2,5 th par tête. Pendant la Veillée, on calcule la part qu'on héritera. Des familles se brouillent là.
 
 ## Éléments nommés
 
@@ -38,7 +38,7 @@ Les [Dévots de la Chaudière](devots-de-la-chaudiere.md) purgent la cuve et la 
 Depuis 92 (local), un livret sans injection pendant quarante jours vaut mort, vivant ou pas. La liste est clouée à la porte du quartier. Les familles qui savent un proche vivant barrent son nom à la pointe et ne veillent pas. Celles qui l'ignorent veillent autour d'une alcôve vide, avec une clé posée sur la paillasse de toile.
 
 ### CRO-MORT-06 La Veillée sans fin
-En remontant un barillet chaque jour, on peut garder un corps immobile pendant des mois, conscient et sans rien devoir de plus que les intérêts. Une alcôve des Cendres en garderait un depuis huit mois (local). Les Toujours l'appellent miracle ; les Demandeurs, torture ; la compagnie, rétention de gage.
+En remontant un barillet chaque jour, on peut garder un corps immobile pendant des mois : le balancier bat, et les yeux s'ouvrent quand on lui prête une batterie. Une alcôve des Cendres en garderait un depuis huit mois (local). Les Toujours l'appellent miracle ; les Demandeurs, torture ; la compagnie, rétention de gage.
 
 ## La contradiction
 

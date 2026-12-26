@@ -6,7 +6,7 @@
 Une information se transporte à la vitesse d'un corps, d'un câble, d'un son dans l'acier ou d'un éclat de miroir. Les trois derniers passent par des ouvrages que quelqu'un tient. Le secret qu'on veut vraiment emporter s'emporte en soi, gravé dans des cames ou retenu par une mémoire. Or l'espion, comme chacun, reçoit environ 8 injections par jour (K-A04) et 2,3 échanges de batterie (K-A05), chacun inscrit. Il n'y a pas d'agent invisible, seulement des registres que l'on lit plus ou moins bien.
 
 ## Comment ça marche
-À Hautfourneau, 700 000 Ouvrés actifs font environ 5,6 millions d'injections poinçonnées par jour (local). Personne ne les lit toutes. Les 130 [machines à différences](../techniques/calcul-mecanique.md) repassent les livrets et sortent les anomalies : un corps injecté loin de son atelier, une soif de 11 injections au lieu de 8 (il a marché), une fournée sans aucune (il a une autre source).
+À Hautfourneau, 1,4 million d'Ouvrés font environ 11,2 millions d'injections poinçonnées par jour (8 par corps, K-A04, K-N08). Personne ne les lit toutes. Les 130 [machines à différences](../techniques/calcul-mecanique.md) repassent les livrets et sortent les anomalies : un corps injecté loin de son atelier, une soif de 11 injections au lieu de 8 (il a marché), une fournée sans aucune (il a une autre source).
 
 Pour écouter, on colle un cornet sur une conduite : le son court dans l'acier à près de 5 km/s et un coup frappé à six rues arrive net. Pour copier, la plaque d'argent iodé à longue pose, une heure d'immobilité, sans double. Pour transporter, le cahier de cames : un agent apprend un plan en exécutant mille fois le geste de le dessiner, et le redessine à l'arrivée. S'il est refondu en route, tout s'efface.
 

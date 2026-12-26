@@ -34,7 +34,7 @@ Distances à vol : table de [géographie](../geographie/README.md). La voie ajou
 | Ambre, depuis le Port | cargo | 11 000 km | 26 jours, 35 avec escales | 240 th |
 | Foire de la Casse, depuis la Ligne | caravane | 1 140 km de piste | 38 jours | 2 280 boulons |
 
-Une journée d'Ouvré vaut 14 th (K-A02). Aller à Clairance par le rail coûte donc dix journées et demie, et un endetté qui perd déjà 1,6 th par jour (K-A07) ajoute à sa ligne l'équivalent de trois mois de dérive.
+Une journée d'Ouvré vaut 14 th (K-A02). Aller à Clairance par le rail coûte donc dix journées et demie, et un endetté qui perd déjà 1,6 th par jour (K-A07) ajoute à sa ligne l'équivalent de 91 jours de dérive, quatre fournées et demie.
 
 ## Fiches
 

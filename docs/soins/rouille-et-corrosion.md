@@ -34,7 +34,7 @@ La laine de laitier qui isole l'accumulateur (K-E08) boit les fuites. L'eau rest
 Un corps immobile ne renouvelle plus son film d'huile. Détenus des [Tièdes](../crime-et-justice/prisons-tiedes.md), chômeurs couchés, réservistes oubliés : au réveil, les chevilles ne plient plus. On dégrippe au pétrole une nuit entière, puis à la clé longue, par petits allers-retours. Forcer d'un coup casse le téton du graisseur, et parfois l'axe.
 
 ### SOI-ROU-06 Le sou de zinc
-Pastille de zinc de 5 g vissée contre le fer près de la jonction. Le zinc, moins noble encore, se dissout à sa place. Pour un courant de 0,3 mA, il perd environ 3,7 g par an : la pastille tient plus d'un an si on la visse sur du métal nu. Peinte ou graissée, elle ne sert à rien. Elle coûte 2 th (local), et se paie de plus en plus cher : le zinc part d'abord vers les piles du [Voltar](../nations/voltar.md). Les Souffleurs en découpent dans de vieux godets de batterie.
+Pastille de zinc de 5 g vissée contre le fer près de la jonction. Le zinc, moins noble encore, se dissout à sa place. Pour un courant de 0,3 mA, il perd environ 3,5 g par an : la pastille tient plus d'un an si on la visse sur du métal nu. Peinte ou graissée, elle ne sert à rien. Elle coûte 2 th (local), et se paie de plus en plus cher : le zinc part d'abord vers les piles du [Voltar](../nations/voltar.md). Les Souffleurs en découpent dans de vieux godets de batterie.
 
 ## Conflit
 

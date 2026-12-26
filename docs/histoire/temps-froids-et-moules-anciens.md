@@ -31,13 +31,13 @@ Cylindre de bronze de 62 mm de diamètre (local), couvert de 1 140 piqûres (loc
 Pot de fonte à couvercle percé, garni d'argile réfractaire, où un fragment de feu de veine reste vif 2 jours (local) si on le nourrit d'escarbilles. Il permit les premières marches hors des évents. Les fondateurs de Hautfourneau en porteront un jusqu'à leur première grille.
 
 ### HIS-TEM-06 La Grande Extinction d'Évents
-Vers −165 (local), une nappe d'eau de fonte noie la moitié des feux du Creux-Muet. Des lignées entières sont restées assises sur leurs évents morts, retrouvées là, en rang, couvertes de givre figé en tartre.
+Vers −165 (local), une nappe d'eau de fonte noie la moitié des feux du Creux-Muet. Des lignées entières sont restées assises sur leurs évents morts, retrouvées là, en rang, couvertes d'une croûte de tartre.
 
 ## La contradiction
 La Fonderie enseigne que toute lignée descend d'une coulée qu'elle a perfectionnée : sa propriété sur les corps se présente comme un héritage (R-S02). La Strate Noire montre des corps coulés 250 ans avant la compagnie, sans dette, sans numéro, avec des plaques-modèles transmises et non vendues. L'administration a réponse à cela : ce qui n'a pas de matricule n'a pas existé juridiquement. Les fouilleurs qui publient leurs relevés sur tôle sont poursuivis pour recel de métal, puisque la Strate, déclarée gisement, appartient au concessionnaire.
 
 ## Vu depuis Hautfourneau
-Presque rien, et c'est ce qui compte. Aux Presses, des marchands ambulants vendent des « dents d'Ancien » vertes, dont les trois quarts sont de la fonte récente trempée dans le vinaigre. Les Galeries connaissent une peur ancienne : le sol tiède qui s'affaisse. Et chaque coulée de la Fonderie garde, sans l'expliquer, l'habitude de poser une braise au pied du moule avant le métal.
+Presque rien, et c'est ce qui compte. Aux Presses, des marchands ambulants vendent des « dents d'Ancien » vertes, dont les trois quarts sont de la fonte récente trempée dans les eaux ammoniacales des cokeries. Les Galeries connaissent une peur ancienne : le sol tiède qui s'affaisse. Et chaque coulée de la Fonderie garde, sans l'expliquer, l'habitude de poser une braise au pied du moule avant le métal.
 
 ## À l'image
 1. Plan large, nuit bleue dans la Grande Casse : une fissure rouge traverse des épaves, et une rangée de silhouettes assises, figées depuis des siècles, se découpe sur la lueur tandis qu'un ferrailleur à quatre bras scie la première.

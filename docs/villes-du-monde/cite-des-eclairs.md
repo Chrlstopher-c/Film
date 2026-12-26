@@ -11,7 +11,7 @@ On ne peut pas envoyer ce courant par câble. Monter 1 MW à 900 m de hauteur en
 La cité occupe le bord d'une Table. Au centre, la **Borne-Mère** et ses dômes. En anneau, onze districts, un par docteur du Synode. Le long de la falaise, les râteliers d'échange. Sous la falaise, dans un canyon interdit, les salles de dynamos. Au sud, vers la Poudrière d'où viennent les orages, les mâts de 60 m.
 
 ## Silhouette d'horizon
-Une forêt de colonnes de porcelaine blanche empilée, chacune coiffée de deux cornes de cuivre, et au-dessus des coupoles de mailles qui brillent sans rien cacher. Aucune cheminée. Aucun réservoir ouvert. Quand le ciel est chargé, des aigrettes violettes courent sur les pointes.
+Des centaines de colonnes de porcelaine blanche empilée, chacune coiffée de deux cornes de cuivre, et au-dessus des coupoles de mailles qui brillent sans rien cacher. Aucune cheminée. Aucun réservoir ouvert. Quand le ciel est chargé, des aigrettes violettes courent sur les pointes.
 
 ## Une rue
 La rue des Sectionneurs est dallée de porcelaine vernie, sonore sous les pieds. Des caniveaux de cuivre relient chaque façade à la terre. Les clercs marchent bras écartés pour ne pas accrocher leurs disques ; les porte-jarres occupent la moitié de la chaussée et l'on leur cède. Aux carrefours, un levier à manche isolant coupe la rue entière : il faut un jeton de porcelaine gravé pour le toucher. Aucun clerc n'a de chaudière, rien que des moteurs et des câbles (R-M06). Des bleuettes crépitent sur les barres, et l'on s'arrête quand elles crépitent fort.
@@ -46,7 +46,7 @@ Nuit sans orage de la fournée 3. Un coup de vent couche la poussière de la Pou
 La religion de la foudre est entretenue par ceux qui tiennent les livres du zinc. La [Poudrière](../geographie/continent-de-l-ambre.md) glisse vers le sud : les Cheminées ne sont plus cachées aussi bien, les grands bassins captent moins, et il faut plus de batteries montées la nuit. Le comptable Basile Shunt a gravé ces chiffres sur cylindres en 92 et s'est enfui. Le Synode le poursuit pour « court-circuit », puisque les chiffres sont justes. Les districts appauvris achètent du charbon directement au Bassin, ce qui leur ôte le besoin de monter des jarres, donc le besoin du Synode. La Haute Conductrice doit choisir entre Ampholte, qui sauve la ville et détruit son pouvoir, et le silence.
 
 ## Vu depuis Hautfourneau
-Des wagons de zinc partent de nuit sous bâche, marqués « ferraille ». La houille du Voltar, près de 1 100 t par jour pour la seule capitale (local), se compte aux ports, pas aux affiches. Le cuivre des bobines porte l'estampille à trois pointes, et les vendeurs jurent qu'il a « de la foudre dedans ».
+Des wagons de zinc partent de nuit sous bâche, marqués « ferraille ». La houille du Voltar, près de 1 100 t par jour d'équivalent pour la seule capitale, zinc distillé compris (local), se compte aux ports, pas aux affiches. Le cuivre des bobines porte l'estampille à trois pointes, et les vendeurs jurent qu'il a « de la foudre dedans ».
 
 ## À l'image
 1. Plan large d'orage : un coup frappe la Borne-Mère, les dômes blanchissent, et derrière la falaise une fumée monte que personne ne regarde.

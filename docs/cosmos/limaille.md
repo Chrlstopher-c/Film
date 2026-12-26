@@ -2,7 +2,7 @@
 
 ## Principe et cause
 
-Au-delà d'Enclume, à environ 330 millions de km du Foyer, tourne **Limaille**, ceinture de fer (K-X01) : des débris de 3 mètres à 600 km, sur 100 millions de km de large. Ce sont les restes d'un petit monde brisé avant d'avoir fini de se rassembler : les gros blocs montrent son cœur métallique, les petits son écorce de roche (local). La géante [Cuve](./cuve-et-givre.md), plus loin, l'a empêché de se reformer en tirant sur les débris à chaque tour.
+Au-delà d'Enclume, à environ 330 millions de km du Foyer, tourne **Limaille**, ceinture de fer (K-X01) : des débris de 3 mètres à 600 km, sur 100 millions de km de large. Ce sont les restes d'un petit monde brisé avant d'avoir fini de se rassembler : les gros blocs montrent son cœur métallique, les petits sa croûte de roche (local). La géante [Cuve](./cuve-et-givre.md), plus loin, l'a empêché de se reformer en tirant sur les débris à chaque tour.
 
 Masse totale : 3 × 10²¹ kg (local), moins d'un dixième de la Scorie. Un bloc y fait le tour du Foyer en 3,1 années d'Enclume, soit 1 256 jours.
 

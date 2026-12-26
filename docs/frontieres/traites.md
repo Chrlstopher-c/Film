@@ -35,13 +35,13 @@ Le péage se pèse sur un seul instrument. Un éclusier et un vannier ont chacun
 La Trêve de 66 tient sur une tôle d'acier : « Ni poste, ni conduite, ni tas, ni chaudière, sur seize kilomètres. » Quatre interdits, aucun sur ce qui marche avec son propre feu, rien sur ce qui passe au-dessus. Les porteurs impériaux et les nefs des Vents-Libres ne violent donc aucun mot.
 
 ### FRO-TRA-04 La Convention des Raccords
-Passée en 69 (local) entre le Bassin, la Ligue et les Cantons pour que les trains internationaux puissent s'injecter : un collet de 40 mm, six boulons de M10, un joint de tresse. L'Empire a gardé son collet carré. Cette différence de 4 pièces arrête ses trains à la frontière mieux qu'une garnison.
+Passée en 69 (local) entre le Bassin, la Ligue et les Cantons pour que les trains internationaux puissent s'injecter : un collet de 40 mm, six boulons de M10, un joint de tresse. L'Empire a gardé son collet carré, qui ne se boulonne pas sur un collet rond : ses trains s'arrêtent à la frontière mieux que devant une garnison.
 
 ### FRO-TRA-05 La Clause des Héliographes
 Annexe au contrat des miroirs (voir [relations](../nations/relations-et-alliances.md)) : le Verre-Blanc ne répondra à aucun signal du ciel sans avis de la Fonderie. Ajoutée en 92 (local), un an après les premières [lueurs de Creuset](../cosmos/creuset-et-ses-lueurs.md), elle n'a jamais été lue hors de trois bureaux.
 
 ### FRO-TRA-06 La demi-roue dépareillée
-Quand un gouvernement change, il garde la demi-roue, pas la signature. Le Synode des Bornes en détient une qui n'engrène plus avec celle de la Fonderie qu'avec 0,19 mm de battement, tout près du refus (R-M03) : l'une des deux a été limée. Chacun accuse l'autre ; les livraisons de zinc continuent.
+Quand un gouvernement change, il garde la demi-roue, pas la signature. Le Synode des Bornes en détient une qui n'engrène plus avec celle de la Fonderie qu'avec 0,19 mm de battement, tout près du refus (R-M02) : l'une des deux a été limée. Chacun accuse l'autre ; les livraisons de zinc continuent.
 
 ## Contradiction et conflit
 La Paix de 31 est le traité le mieux tenu du monde et il expire à la fin de la saison des Purges de cette année. Son article 9 laisse au choix des parties « reconduire ou rouvrir ». La Ligue est divisée : les villes du sud veulent fermer les portes tant que la voie de fer ne suffit pas à les contourner ; celles du nord, dont les bornes gèlent, ont besoin de la houille et signeraient à n'importe quel taux ([Ligue](../nations/ligue-des-ecluses.md)). La Fonderie propose une sur trente. Elle sait que son Port de la Trempe est pris par les glaces 150 jours par an et qu'elle ne peut pas perdre les estuaires.

@@ -34,7 +34,7 @@ Les [tubes pneumatiques](../communications/tubes-pneumatiques.md) de la Commune,
 Puisatier de nuit, oreille de cuivre agrandie à la main, qui loue son écoute 0,4 th. Il colle le pavillon aux murs et suit une voix de joint en joint jusqu'à la perdre. Il a dessiné sur une tôle douze trajets (local). Neuf finissent à une conduite chaude. Trois finissent au même pilier des Galeries, derrière lequel un Ouvré le prie de ne plus venir.
 
 ### MYS-VOIX-04 La phrase du graisseur
-« Encore un quart de tour, Jacinthe, il fuit. » Douze voisins l'ont entendue, toujours avec un silence de deux secondes avant le nom. Jacinthe est ajusteuse aux Tanks. Le graisseur qui parlait ainsi est parti à la refonte en 93 (local). Elle refuse d'aller écouter, puis y va chaque nuit, et sa batterie finit les journées à sec.
+« Encore un quart de tour, Jacinthe, il fuit. » Douze voisins l'ont entendue, toujours avec un silence de deux secondes avant le nom. Jacinthe est ajusteuse aux Tanks. Le graisseur qui parlait ainsi est parti à la refonte en 93 (local). Elle refuse d'aller écouter, puis y va chaque nuit, et sa batterie finit les journées à sec. La phrase s'affaiblit d'une fournée à l'autre.
 
 ### MYS-VOIX-05 La réponse
 Certains parlent au mur. Il n'est jamais revenu de réplique qui tienne compte de la question. Les fidèles répondent que les morts sont distraits. Un veilleur a frappé deux coups contre la conduite ; la voix a continué sa phrase, l'a terminée, et l'a recommencée depuis le début.

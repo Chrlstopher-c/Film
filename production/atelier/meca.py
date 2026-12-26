@@ -16,7 +16,7 @@ def couronne_vis(Mx, R0, n, r, z=0., mat='acier', tete='carree', a0=0.):
     nn = Mx.to_3x3()@UZ
     for i in range(n): a = a0+i*2*np.pi/n; vis(Mx@V3((R0*math.cos(a), R0*math.sin(a), z)), nn, r, mat, tete)
 def graisseur(p, n, r=.45):
-    tour('Graisseur', arrondir([(r*.45,-.2), (r*.45,r*.5), (r*.9,r*.6), (r*.9,r*1.2), (r*1.05,r*1.3), (r*1.05,r*2.4), (r*.7,r*2.75), (0,r*2.8)], r*.14), repere(p, n), 'laiton', 10 if R['mode'] == 'jeu' else 28)
+    tour('Graisseur', arrondir([(r*.45,-.2-r*.3), (r*.45,r*.5), (r*.9,r*.6), (r*.9,r*1.2), (r*1.05,r*1.3), (r*1.05,r*2.4), (r*.7,r*2.75), (0,r*2.8)], r*.14), repere(p, n), 'laiton', 10 if R['mode'] == 'jeu' else 28)
 
 # ---------------- engrenages (K-M01 à K-M04). module en cm : 0,03 0,05 0,1 0,2 0,4 0,8 2
 def _developpante(m, z, pa=14.5, trou=0., bras=0, moyeu=0., jante=0., k=None):
@@ -71,7 +71,7 @@ def tourillon(p, axe, r, L, mat, n=8, gr=True, vr=None):
     p = V3(p); ax = V3(axe).normalized(); h = L/2; b = min(.3, r*.12)
     tour('Moyeu', arrondir([(0,-h), (r*.62,-h), (r*.7,-h+b), (r*.98,-h+b*1.2), (r*.98,-h*.45), (r*.86,-h*.4), (r*.86,h*.4), (r*.98,h*.45), (r*.98,h-b*1.2), (r*.7,h-b), (r*.62,h), (0,h)], b*.35), repere(p, ax), mat)
     for s in (1,-1): F = repere(p+ax*s*h, ax*s); tour('Axe', arrondir([(r*.34,-.1), (r*.34,r*.1), (r*.26,r*.14), (0,r*.14)], .05), F, 'acier'); couronne_vis(F, r*.5, n if R['mode'] == 'film' or r > 3 else min(n, 5), vr or max(.12, r*.085), -.02)
-    if gr: d = UZ if abs(ax.z) < .8 else -UY; graisseur(p+d*r*.9, d, max(.25, r*.11))
+    if gr: d = UZ if abs(ax.z) < .8 else -UY; graisseur(p+d*r*.84, d, max(.25, r*.11))
 def longeron(p, q, axe, r0, r1, ep, dec, mat, trous=3):
     """joue ajourée entre deux articulations p et q, décalée de dec le long de l'axe"""
     p, q = V3(p), V3(q); L = (q-p).length; Mx = base3(p+V3(axe).normalized()*dec, q-p, axe); lp = [capsule(L, r0, r1), cercle(0, 0, r0*.42), cercle(L, 0, r1*.42)]; a, b = r0*1.35, L-r1*1.35; s = (b-a)/max(trous, 1)
@@ -138,7 +138,7 @@ def cadran(Mx, r, maxi, rouge, valeur, divisions=40, animer=None):
     tour('Pivot', [(r*.1,z), (r*.1,z+r*.05), (0,z+r*.07)], Mx, 'laiton', 10)
 def cheminee(p, h, r, mat='tole', brides=3, pavillon=True):
     """tuyère verticale avec brides et pavillon ouvert, conduit noir visible du dessus"""
-    F = repere(p, UZ); tour('Cheminee', arrondir([(r,0), (r,h-r*2)]+([(r*1.35,h-r*.9), (r*1.35,h-r*.1), (r*1.2,h)] if pavillon else [(r,h)])+[(r*.84,h-r*.2), (r*.84,h-r*3)], r*.08), F, mat); tour('Conduit', [(r*.84,h-r*3), (0,h-r*3)], F, 'trou')
+    F = repere(p, UZ); tour('Cheminee', arrondir([(r,0), (r,h-r*2)]+([(r*1.35,h-r*.9), (r*1.35,h-r*.1), (r*1.2,h)] if pavillon else [(r,h)])+[(r*.84,h-r*.2), (r*.84,h-r*3)], r*.08), F, mat); tour('Conduit', [(r*.92,h-r*3), (0,h-r*3)], F, 'trou')
     for z in np.linspace(h*.12, h-r*3, brides) if brides else (): tour('Bride_ch', arrondir([(r,z-r*.16), (r*1.28,z-r*.16), (r*1.28,z+r*.16), (r,z+r*.16)], r*.04), F, 'laiton_mat'); couronne_vis(repere(V3(p)+UZ*(z+r*.16), UZ), r*1.14, 6, r*.06)
 
 # ---------------- habillage

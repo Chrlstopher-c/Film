@@ -8,7 +8,7 @@ Il n'y a aucun fil pour la voix et la brume de l'Étage de Cendre arrête l'œil
 
 ## Comment ça marche
 
-Trois règles valent partout. **Le nombre** dit la nature du message, **la durée** son urgence, **le silence** qui suit s'il faut répondre. Un Ouvré répète le premier groupe avant de continuer ; sans répétition, on tient le message pour perdu. Un sifflet de Ø 8 à 16 bar avale environ 10 g de vapeur par seconde (local) : la charge entière d'un gabarit, 0,76 kg (K-E03), ne donne que 76 s de sifflet. Une lampe d'œil de 8 W (K-C04) se distingue à 75 m dans la suie des Cendres, 200 m aux Presses, 1 km par nuit claire à la Verrière (local).
+Trois règles valent partout. **Le nombre** dit la nature du message, **la durée** son urgence, **le silence** qui suit s'il faut répondre. Un Ouvré répète le premier groupe avant de continuer ; sans répétition, on tient le message pour perdu. Un sifflet à fente de 5 mm² alimenté à 16 bar avale environ 10 g de vapeur par seconde (local) : la charge entière d'un gabarit, 0,76 kg (K-E03), ne donne que 76 s de sifflet. Une lampe d'œil de 8 W (K-C04) se distingue à 75 m dans la suie des Cendres, 200 m aux Presses, 1 km par nuit claire à la Verrière (local).
 
 ## Éléments
 
@@ -21,7 +21,7 @@ Six sifflets de cheminée, de 5 h 15 à 6 h 30, à 15 minutes d'écart, puis de 
 | Rythme | Sens | Qui frappe |
 |---|---|---|
 | trois coups égaux | je vais couper | le [Vannier](../histoire/guerre-des-vannes.md), avant de tourner |
-| quatre longs, deux brefs | un des nôtres part à la refonte | voisins et Souffleurs, rythme de Corbel et de Noële |
+| quatre longs, deux brefs | un des nôtres part à la refonte | voisins et Souffleurs, rythme de Noële |
 | deux longs, répétés | je suis tombé, venez | tout corps coincé |
 | un mat, un clair, un roulé | fait, attention, je n'y crois pas | les Bras |
 

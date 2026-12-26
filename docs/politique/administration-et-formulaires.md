@@ -40,8 +40,8 @@ L'administration est le seul endroit où un endetté peut légalement contester.
 La file du Compte est un quartier à elle seule. On y vend de la toile goudronnée pour se calorifuger le réservoir, des clés à remonter les voisins et des places à un demi-therme (local). Les Postiers du coin se plaignent : les solliciteurs arrivent froids et demandent l'injection à crédit. Les vieux apprennent aux nouveaux coulés à se ranger dos à dos pour perdre moins. Les Voltariens, qui n'ont pas de vapeur à perdre, y sont haïs pour leur patience.
 
 ## À l'image
-1. Plan large : une file en escargot sur trois paliers, des couronnes qui fument de moins en moins à mesure qu'on remonte vers le bout ; au premier plan, un porteur de place tend sa main ouverte.
-2. Gros plan : un pointeau frappe à travers une fenêtre usée, le trou tombe à cheval sur deux cases.
+1. Plan large : une file en spirale sur trois paliers, des couronnes qui fument de moins en moins à mesure qu'on remonte vers le bout ; au premier plan, un porteur de place tend sa main ouverte.
+2. Gros plan : un pointeau frappe à travers une fenêtre usée, le trou mord sur deux cases.
 3. Plan moyen : le volet du Guichetier se ferme à l'heure ; le solliciteur de tête reste le bras levé, la cartouche à la main, tandis que le givre gagne son épaule.
 
 Voisins : [gouverner Hautfourneau](gouverner-hautfourneau.md), [impôts et taxes](impots-et-taxes.md), [censure](../savoirs/censure.md), [mémoire et copie](../savoirs/memoire-et-copie.md).

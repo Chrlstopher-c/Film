@@ -6,7 +6,7 @@ import type { NomSon } from './catalogue';
 import type { Lieu } from './reverbe';
 import type { Position } from './spatial';
 import { VOIX, prosodie } from './voix';
-import type { NomVoix, Timbre } from './voix';
+import type { NomVoix, Timbre, Ton } from './voix';
 import { Alea } from './dsp';
 
 let moteur: MoteurSon | null = null;
@@ -41,7 +41,9 @@ export const Son = {
   parler(texte: string, voix: NomVoix | Timbre, position?: Position, options?: OptionsParole): Enonce {
     return moteur ? moteur.parler(texte, voix, position, options) : muet(texte, voix);
   },
+  preparerParole(texte: string, voix: NomVoix | Timbre, ton?: Ton, graine?: number): void { moteur?.preparerParole(texte, voix, ton, graine); },
   ecouteur(position: Position, avant?: Position, haut?: Position): void { moteur?.ecouteur(position, avant, haut); },
+  couperAmbiance(): void { moteur?.couperAmbiance(); },
   reverberation(lieu: Lieu | null): void { moteur?.reverberation(lieu); },
   volume(v: number): void { moteur?.volume(v); },
   volumeAmbiance(v: number): void { moteur?.volumeAmbiance(v); },

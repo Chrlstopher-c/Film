@@ -22,7 +22,7 @@ Les prisons comptent leurs veilles par tranches de 39 jours, et les superstitieu
 ## Les hérésies
 
 ### CRO-SUPER-01 Les Limeurs
-Ils effacent à la lime le matricule de leur front. Leur raisonnement vient de la loi elle-même : ce qui n'a pas de matricule n'a pas existé juridiquement, donc ne peut pas devoir. Vrai sur la forme, faux sur le fond : le livret est riveté sous le capot, et un poste refuse un front lisse. Les Limeurs vivent des Souffleurs, qui les prennent au double du prix (local), et forment la clientèle la plus captive des Cendres.
+Ils effacent à la lime le matricule de leur front. Leur raisonnement vient de la loi elle-même : ce qui n'a pas de matricule n'a pas existé juridiquement, donc ne peut pas devoir. Vrai sur la forme, faux sur le fond : le livret, lié à la hanche, porte le même matricule, et un poste refuse un front lisse. Les Limeurs vivent des Souffleurs, qui les prennent au double du prix (local), et forment la clientèle la plus captive des Cendres.
 
 ### CRO-SUPER-02 Les Cousus
 Ils tiennent que toute greffe porte une part de son donneur, et qu'un corps de pièces prêtées est plusieurs corps. Les armoires de chambrée leur servent d'argument, chaque pièce portant le matricule du donneur ([guildes](../travail/guildes.md)). Le vrai à côté : un doigt, un segment, un spiral ne portent aucune came ; un cahier non effacé, lui, porte des gestes. La Fonderie nie les deux pour ne pas avoir à partager la dette d'un corps entre deux livrets. Un chauffeur monté de deux moitiés, comme le 0417, serait leur preuve rêvée.
@@ -48,7 +48,7 @@ Le greffe ne juge pas les idées. Il juge ce qu'elles font au métal. Le Limeur 
 
 ## Les marchands de protection
 
-Un colporteur de fixation vend des bagues contre l'arrêt à 1,5 th, le prix d'un seau de charbon (K-A09). La bague ne contient rien. Elle se remarque : un endetté qui la porte annonce qu'il a peur, et les Huissiers commencent leur ronde par les peureux.
+Des colporteurs vendent des bagues contre l'arrêt à 1,5 th, le prix d'un seau de charbon (K-A09). La bague ne fait rien. Elle se remarque : un endetté qui la porte annonce qu'il a peur, et les Huissiers commencent leur ronde par les peureux.
 
 ## La contradiction
 

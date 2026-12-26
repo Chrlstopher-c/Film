@@ -17,7 +17,7 @@ Un envoi privé coûte 0,5 th par tronçon (local). Une plaque qui monte des Cen
 ## Éléments nommés
 
 ### COM-TUB-01 La cartouche à bourrelet
-Cylindre de laiton (K-M07) de 56 mm de diamètre et 200 mm, 450 g, fermé d'un couvercle à baïonnette. Deux anneaux de feutre minéral font l'étanchéité ; faute de matière souple, ils s'usent en quelques dizaines de trajets et la cartouche se met à siffler. Elle porte un numéro frappé et une fenêtre où glisse un jeton de destination. Dedans : une bande de cuivre de 0,1 mm roulée, d'environ 400 signes (local), ou une petite came emballée de laine de laitier.
+Cylindre de laiton (K-M07) de 56 mm de diamètre et 200 mm, 450 g, fermé d'un couvercle à baïonnette. Deux tresses d'amiante graphitée font l'étanchéité ; faute de matière souple, elles s'usent en quelques dizaines de trajets et la cartouche se met à siffler. Elle porte un numéro frappé et une fenêtre où glisse un jeton de destination. Dedans : une bande de cuivre de 0,1 mm roulée, d'environ 400 signes (local), ou une petite came emballée de laine de laitier.
 
 ### COM-TUB-02 La soufflante de quartier
 Fixe (K-B09) à roue de tôle de 800 mm, vissé dans un caveau des Presses. Elle parle par son régime : grave quand la ligne est pleine, aiguë quand un bouchon la bloque et que l'air ne passe plus. Soupape, manomètre et purge (R-M10).

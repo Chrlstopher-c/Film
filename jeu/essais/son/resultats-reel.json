@@ -1,0 +1,72 @@
+{
+ "reel": {
+  "avant_demarrage_duree_s": 1.29,
+  "demarrage_ms": 2034,
+  "horloge_audio_pc": 90,
+  "programmation_pc_fil_principal": 2.4,
+  "programmation_pire_ms": 10.5,
+  "voix": 41,
+  "endormies": 38,
+  "couches": 7,
+  "crete_avant_limiteur": 0.99,
+  "apres_arret": {
+   "voix": 2,
+   "endormies": 0,
+   "couches": 5,
+   "calculBanque": 1478
+  },
+  "actifs_apres_arret": 0
+ },
+ "boucles": {
+  "queue_rue_s": 1.45,
+  "queue_halle_s": 3.42,
+  "queue_galerie_s": 2.61,
+  "queue_salle_s": 0.88,
+  "queue_tuyau_s": 1.51,
+  "jet_vapeur": {
+   "correlation_max": 0.32,
+   "retard_s": 6.05
+  },
+  "fuite": {
+   "correlation_max": 0.41,
+   "retard_s": 5.2
+  },
+  "foyer": {
+   "correlation_max": 0.51,
+   "retard_s": 14.6
+  },
+  "dynamo": {
+   "correlation_max": 0.34,
+   "retard_s": 15.5
+  },
+  "vent": {
+   "correlation_max": 0.33,
+   "retard_s": 13.65
+  },
+  "grondement": {
+   "correlation_max": 0.13,
+   "retard_s": 14.5
+  },
+  "conduites": {
+   "correlation_max": 0.28,
+   "retard_s": 11.15
+  },
+  "piston": {
+   "correlation_max": 0.85,
+   "retard_s": 2.3
+  },
+  "engrenage": {
+   "correlation_max": 0.26,
+   "retard_s": 2.5
+  },
+  "treuil": {
+   "correlation_max": 0.45,
+   "retard_s": 18.05
+  },
+  "bielle": {
+   "correlation_max": 0.92,
+   "retard_s": 7.5
+  }
+ },
+ "erreurs": []
+}

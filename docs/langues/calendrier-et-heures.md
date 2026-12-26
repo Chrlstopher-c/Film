@@ -53,7 +53,7 @@ L'horloge-mère des Arcades se recale sur les éclipses des Quatre Dés, lunes d
 
 ### LAN-CAL-04 La double date
 
-La Ligue compte en lunes de 18,85 jours, parce que ses portes obéissent à la marée. Les contrats portent les deux dates. L'an 94, fournée 8, jour 13, est environ la 1 345e lune depuis la Vanne Ouverte (local). La clause de péage de 63 ans échoit à la fin des Purges, fournée 10, jour 20 ; convertie en 1 337 lunes, elle court 2 jours et demi de plus (local). Si les deux comptes partent du même jour, les deux chancelleries préparent leurs portes pour deux soirs différents.
+La Ligue compte en lunes de 18,85 jours, parce que ses portes obéissent à la marée. Les contrats portent les deux dates. L'an 94, fournée 8, jour 13, est environ la 1 335e lune depuis la Vanne Ouverte (local). La clause de péage de 63 ans échoit à la fin des Purges, fournée 10, jour 20 ; convertie en 1 337 lunes, elle court 2 jours et demi de plus (local). Si les deux comptes partent du même jour, les deux chancelleries préparent leurs portes pour deux soirs différents.
 
 ### LAN-CAL-05 Le compte du Blanc
 

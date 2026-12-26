@@ -10,7 +10,7 @@ La marée d'Enclume l'a freinée jusqu'à la caler : elle montre toujours la mê
 
 **Marées.** La différence d'attraction entre le centre d'Enclume et la côte qui fait face à la Scorie est de 1,3 millionième de m/s². Le Foyer ajoute environ un tiers de cet effet. À Scorie pleine et neuve les deux s'alignent : grandes eaux, tous les 9,4 jours ; la pleine mer revient toutes les 12 h 42 (voir [les océans](../geographie/oceans-trempe-et-huileuse.md)). La [Ligue des Écluses](../nations/ligue-des-ecluses.md) vit de ces chutes d'eau, avec des marnages de 8 à 9 m dans les estuaires en entonnoir.
 
-**Surface.** Sans air : +47 °C au plus chaud du jour, −170 °C dans la nuit (local). Aux pôles, des fonds de cratères n'ont jamais vu le Foyer : −230 °C, glace conservée depuis toujours. Il faut 1,9 km/s pour s'en arracher et 1,35 km/s pour tourner au ras.
+**Surface.** Sans air : +47 °C au plus chaud du jour, −170 °C dans la nuit (local). Aux pôles, des fonds de cratères n'ont jamais vu le Foyer : −230 °C, où la glace reste intacte. Il faut 1,9 km/s pour s'en arracher et 1,35 km/s pour tourner au ras.
 
 **Trajet.** Depuis une orbite basse, un étage qui ajoute 3,1 km/s atteint la Scorie en 3,3 jours, contre 89 minutes pour un tour d'Enclume. Se poser coûte encore environ 2,3 km/s (local). Avec une éjection de 1,86 km/s (K-X07), les seuls 3,1 km/s de départ exigent déjà une masse de départ égale à 5,3 fois la masse arrivée. C'est la raison de la mine : la glace polaire refait la masse éjectée sur place. Voir [mine de la Scorie](../vaisseaux/mine-de-la-scorie.md), ouverte en l'an 88.
 

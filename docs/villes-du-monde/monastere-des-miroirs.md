@@ -38,13 +38,13 @@ Un flotteur d'acier dans chaque puits, relié par fil à une aiguille murale. La
 Terrasse où les veilleuses exposent les plaques d’argent iodé, des nuits entières : une seule épreuve, inversée, sans copie.
 
 ## Une scène
-Jour 71 de la nuit. La cote du quatrième puits passe sous le trait. Deux veilleurs apportent la nouvelle : la barge de sel de la Ligue est retardée, et le convoi de houille du Bassin attend au Port. Au Cloître, la Prieure Isaure Tain pose une plaque de flux sur la table : le Foyer a perdu 0,70 % par siècle depuis le premier trait. Les Ouverts veulent la diffuser ; le Prieur rappelle qu'on publie une fois et qu'on gèle tout l'hiver. Sœur Lunule entre avec ses tambours, les lueurs ont gardé leur intervalle. Sur le mur, l'aiguille descend d'un demi-cran. Évariste Tain prend la clé du septième puits, la pèse, et la repose.
+Jour 71 de la nuit. La cote du quatrième puits passe sous le trait. Deux veilleurs apportent la nouvelle : le convoi de sel de la Ligue est retardé, et le convoi de houille du Bassin attend au Port. Au Cloître, la Prieure Isaure Tain pose une plaque de flux sur la table : le Foyer a perdu 0,70 % par siècle depuis le premier trait. Les Ouverts veulent la diffuser ; le Prieur rappelle qu'on publie une fois et qu'on gèle tout l'hiver. Sœur Lunule entre avec ses tambours, les lueurs ont gardé leur intervalle. Sur le mur, l'aiguille descend d'un demi-cran. Évariste Tain prend la clé du septième puits, la pèse, et la repose.
 
 ## Contradiction
 Le pays veut ne servir que la vérité du ciel et dépend de ce qu'on lui livre pour survivre à la nuit. La Fonderie ne menace jamais : ses convois prennent seulement du retard. Les Scellés tiennent l'accord, les Ouverts estiment que 41 millions d'Ouvrés (K-G05) ont droit à la date. Et la couronne, qui nourrit la ville, serait l'arme la plus longue du monde si la Règle cédait.
 
 ## Vu depuis Hautfourneau
-Des lentilles d'œil et des hublots sans bulle. La lueur au ras de l'horizon nord, les soirs clairs, qu'aucun miroir ne peut donner à cette distance. Une veilleuse de passage aux Arcades, capuchonnée, qui ne parle que par éclats.
+Des lentilles d'œil et des hublots sans bulle. De la Tour Noire, rien : à 5 220 km, elle est loin sous l'horizon. Une veilleuse de passage aux Arcades, capuchonnée, qui ne parle que par éclats.
 
 ## À l'image
 1. Quatre mille miroirs pivotent d'un cran ; la tour noire blanchit et le givre du sommet tombe en plaques.

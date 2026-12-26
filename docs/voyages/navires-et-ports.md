@@ -10,7 +10,7 @@ Du Bassin à l'Ambre par la [Trempe](../geographie/oceans-trempe-et-huileuse.md)
 
 Un passager de 145 kg (K-C01) paie environ 240 th de traversée (local, 0,15 th le kilogramme et le millier de kilomètres), puis 12,6 th par jour de vapeur et de batterie, soit 328 th en 26 jours. Un endetté ne s'embarque qu'avec un ordre de route ; la somme entière s'inscrit à son livret.
 
-Les routes suivent les vents d'ouest à l'aller et les courants au retour. Sur l'Huileuse, la voile ne sert à rien la moitié du temps. Sur la Trempe, la marée ne se voit qu'aux ports : pleine mer toutes les 12 h 42, grandes marées tous les 9,4 jours, à cause de la Scorie (K-X02).
+Les vents d'ouest poussent au retour d'Ambre ; à l'aller on les a de face, et c'est la houille qui paie. Sur l'Huileuse, la voile ne sert à rien la moitié du temps. Sur la Trempe, la marée ne se voit qu'aux ports : pleine mer toutes les 12 h 42, grandes marées tous les 9,4 jours, à cause de la Scorie (K-X02).
 
 | Port | Tenu par | Fermé | Ce qui le rend indispensable |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Entre chaufferie et soute à houille, là où la paroi est tiède sans dépasser
 Anneau forgé de 20 mm, boulonné à l'ossature derrière la tête. Tout marin le porte. Une chaîne à mousqueton le relie à la main courante dès que la mer monte. Sans elle, un gabarit tombé à l'eau coule à pic : il déplace moins de 20 L pour 145 kg. L'eau tire sa chaleur vingt-cinq fois plus vite que l'air : le manomètre tombe sous 4 bar en huit minutes environ. La règle du bord : on repêche dans les huit minutes ou on cherche le métal.
 
 ### VOY-NAV-04 Le sac de flottaison
-Outre de toile bitumée doublée de tôle mince, 130 L (local), pliée dans le dos des passagers payants. Une goupille libère de l'air comprimé. Elle ne garde pas le corps chaud ; elle garde l'endroit où le trouver. Les endettés voyagent sans, parce que le sac se loue 3 th la traversée.
+Poche de toile d'amiante bitumée doublée de tôle mince, 130 L (local), pliée dans le dos des passagers payants. Une goupille libère de l'air comprimé. Elle ne garde pas le corps chaud ; elle garde l'endroit où le trouver. Les endettés voyagent sans, parce que le sac se loue 3 th la traversée.
 
 ### VOY-NAV-05 Le brise-glace de la mer Close
 Coque courte à étrave inclinée, qui monte sur la banquise et la casse de son poids. L'été seulement, il ouvre la route du Môle du Blanc vers le [Verre-Blanc](../villes-du-monde/monastere-des-miroirs.md), à travers des crêtes de 8 m ([Blanc](../geographie/continent-du-blanc.md)). Ceux qui se font prendre dérivent de 3 km par jour avec la glace.

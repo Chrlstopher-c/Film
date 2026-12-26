@@ -1,10 +1,10 @@
 # SOC-LOI : Lois, surveillance et propagande
 
-Sous-système de la [société](../../00-canon/05-nomenclature.md). Code `SOC-LOI`.
+Sous-système de la société. Code `SOC-LOI`.
 
 ## Rôle
 
-La Compagnie gouverne sans titre : ses lois sont des conditions de vente, sa police un recouvrement, sa morale des plaques vissées. Ce sous-système fixe le texte que l'on oppose à un Ouvré, les murs qui le lui répètent, les instruments qui le prennent en défaut et les gestes publics qui en découlent. Ce qui fait tenir l'ensemble est simple : la vanne est unique et un corps coupé a 3 h 20 (K-E09).
+La Fonderie, qui signe « la Compagnie », gouverne sans titre : ses lois sont des conditions de vente, sa police un recouvrement, sa morale des plaques vissées. Ce sous-système fixe le texte que l'on oppose à un Ouvré, les murs qui le lui répètent, les instruments qui le prennent en défaut et les gestes publics qui en découlent. Ce qui fait tenir l'ensemble est simple : la vanne est unique et un corps coupé a 3 h 20 (K-E09).
 
 ## Schéma
 
@@ -40,7 +40,7 @@ flowchart LR
 
 | Code | Fiche | Contenu |
 |---|---|---|
-| SOC-LOI-CODE | [Code de la chaleur](code-de-la-chaleur.md) | 29 articles rédigés, panneau à réglettes |
+| SOC-LOI-CODE | [Code de la chaleur](code-de-la-chaleur.md) | 30 articles rédigés, panneau à réglettes |
 | SOC-LOI-AFF | [Affiches émaillées et slogans](affiches-emaillees-et-slogans.md) | La plaque et vingt textes avec image et lieu |
 | SOC-LOI-SURV | [Surveillance mécanique](surveillance-mecanique.md) | Livret, bordereau, fiche à encoches, tamis, tambours |
 | SOC-LOI-RIT | [Rituels publics](rituels-publics.md) | Sept gestes à heure fixe |
@@ -59,4 +59,4 @@ Des murs où les plaques se vissent les unes sur les autres. Une réglette qui g
 
 ## La contradiction
 
-La Compagnie affirme qu'un prix n'est pas une loi et que personne n'est obligé d'acheter. Sur le second point, elle ment par omission : refuser d'acheter, c'est froid en quelques heures. Sur la sécurité, elle a souvent raison, et la rue a tort de traiter toute soupape bridée comme une liberté.
+La Compagnie affirme qu'un prix n'est pas une loi et que personne n'est obligé d'acheter. Sur le second point, elle ment par omission : qui refuse d'acheter est froid en 3 h 20. Sur la sécurité, elle a souvent raison, et la rue a tort de traiter toute soupape bridée comme une liberté.
