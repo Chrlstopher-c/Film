@@ -1,0 +1,70 @@
+// Point d'entrée du son (contrat, section 6). Tout est synthétisé, rien n'est téléchargé.
+import { INERTE, MoteurSon } from './moteur';
+import type { Enonce, OptionsParole, OptionsSon, Poignee } from './moteur';
+import type { EtatAmbiance } from './ambiance';
+import type { NomSon } from './catalogue';
+import type { Lieu } from './reverbe';
+import type { Position } from './spatial';
+import { VOIX, prosodie } from './voix';
+import type { NomVoix, Timbre } from './voix';
+import { Alea } from './dsp';
+
+let moteur: MoteurSon | null = null;
+let pret: Promise<void> | null = null;
+
+/** Sans moteur, la réplique garde sa durée : les sous-titres marchent quand même. */
+function muet(texte: string, voix: NomVoix | Timbre): Enonce {
+  const notes = prosodie(texte, typeof voix === 'string' ? VOIX[voix] : voix, new Alea(1));
+  const syllabes = notes.map((n) => ({ debut: n.debut, duree: n.duree, texte: n.texte, ouverture: 0.5 }));
+  return Object.assign({ duree: notes.reduce((m, n) => Math.max(m, n.debut + n.duree), 0) + 0.25, syllabes }, INERTE);
+}
+
+export const Son = {
+  /** À appeler depuis un geste du joueur (clic, touche). La promesse se résout quand tout est calculé. */
+  demarrer(options: { graine?: number; volume?: number; contexte?: AudioContext } = {}): Promise<void> {
+    if (moteur) {
+      void (moteur.ctx as AudioContext).resume?.();
+      return pret!;
+    }
+    const ctx = options.contexte ?? new AudioContext({ latencyHint: 'interactive' });
+    void ctx.resume();
+    moteur = new MoteurSon(ctx, options);
+    moteur.demarrerHorloge();
+    pret = moteur.preparer();
+    return pret;
+  },
+  get pret(): boolean { return moteur !== null; },
+  get moteur(): MoteurSon | null { return moteur; },
+  jouer(nom: NomSon, options?: OptionsSon): Poignee { return moteur ? moteur.jouer(nom, options) : INERTE; },
+  boucle(nom: NomSon, options?: OptionsSon): Poignee { return moteur ? moteur.boucle(nom, options) : INERTE; },
+  ambiance(etat: Partial<EtatAmbiance>): void { moteur?.ambiance(etat); },
+  parler(texte: string, voix: NomVoix | Timbre, position?: Position, options?: OptionsParole): Enonce {
+    return moteur ? moteur.parler(texte, voix, position, options) : muet(texte, voix);
+  },
+  ecouteur(position: Position, avant?: Position, haut?: Position): void { moteur?.ecouteur(position, avant, haut); },
+  reverberation(lieu: Lieu | null): void { moteur?.reverberation(lieu); },
+  volume(v: number): void { moteur?.volume(v); },
+  volumeAmbiance(v: number): void { moteur?.volumeAmbiance(v); },
+  volumeEffets(v: number): void { moteur?.volumeEffets(v); },
+  stats() { return moteur?.stats() ?? null; },
+  arreter(): void {
+    if (!moteur) return;
+    moteur.arreter();
+    void (moteur.ctx as AudioContext).close?.();
+    moteur = null;
+    pret = null;
+  },
+};
+
+export { MoteurSon, VOIX_MAX } from './moteur';
+export type { Enonce, OptionsParole, OptionsSon, Poignee } from './moteur';
+export { NOMS_SONS, COUPS, NAPPES } from './catalogue';
+export type { NomSon, NomCoup } from './catalogue';
+export type { NomNappe, Reglages } from './boucles';
+export { activite, dosage, hauteurSireneStrate, lieuDe } from './ambiance';
+export type { EtatAmbiance } from './ambiance';
+export { LIEUX } from './reverbe';
+export type { Lieu } from './reverbe';
+export type { Position } from './spatial';
+export { VOIX, analyser, enLettres, syllabes, synthetiserVoix } from './voix';
+export type { NomVoix, Syllabe, Timbre, Ton, Organe } from './voix';

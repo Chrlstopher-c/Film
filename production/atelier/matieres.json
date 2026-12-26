@@ -1,0 +1,542 @@
+[
+{
+"id": 0,
+"nom": "laiton",
+"metal": 1.0,
+"teinte": [
+0.8,
+0.56,
+0.25
+],
+"taille_m": 0.9,
+"texture": true
+},
+{
+"id": 1,
+"nom": "laiton_mat",
+"metal": 1.0,
+"teinte": [
+0.42,
+0.29,
+0.14
+],
+"taille_m": 0.8,
+"texture": true
+},
+{
+"id": 2,
+"nom": "cuivre",
+"metal": 1.0,
+"teinte": [
+0.72,
+0.36,
+0.24
+],
+"taille_m": 0.8,
+"texture": true
+},
+{
+"id": 3,
+"nom": "bronze",
+"metal": 1.0,
+"teinte": [
+0.5,
+0.33,
+0.17
+],
+"taille_m": 0.6,
+"texture": true
+},
+{
+"id": 4,
+"nom": "fer_noir",
+"metal": 1.0,
+"teinte": [
+0.06,
+0.056,
+0.054
+],
+"taille_m": 0.8,
+"texture": true
+},
+{
+"id": 5,
+"nom": "fonte",
+"metal": 1.0,
+"teinte": [
+0.11,
+0.105,
+0.1
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 6,
+"nom": "acier",
+"metal": 1.0,
+"teinte": [
+0.42,
+0.41,
+0.4
+],
+"taille_m": 0.7,
+"texture": true
+},
+{
+"id": 7,
+"nom": "acier_poli",
+"metal": 1.0,
+"teinte": [
+0.62,
+0.61,
+0.6
+],
+"taille_m": 0.7,
+"texture": true
+},
+{
+"id": 8,
+"nom": "tole",
+"metal": 1.0,
+"teinte": [
+0.27,
+0.27,
+0.27
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 9,
+"nom": "tole_rouillee",
+"metal": 0.6,
+"teinte": [
+0.22,
+0.1,
+0.05
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 10,
+"nom": "zinc",
+"metal": 1.0,
+"teinte": [
+0.36,
+0.38,
+0.4
+],
+"taille_m": 1.5,
+"texture": true
+},
+{
+"id": 11,
+"nom": "fer_blanc",
+"metal": 1.0,
+"teinte": [
+0.52,
+0.52,
+0.5
+],
+"taille_m": 0.9,
+"texture": true
+},
+{
+"id": 12,
+"nom": "peinture_noire",
+"metal": 0.0,
+"teinte": [
+0.022,
+0.022,
+0.024
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 13,
+"nom": "peinture_verte",
+"metal": 0.0,
+"teinte": [
+0.025,
+0.075,
+0.05
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 14,
+"nom": "peinture_rouge",
+"metal": 0.0,
+"teinte": [
+0.24,
+0.045,
+0.025
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 15,
+"nom": "peinture_creme",
+"metal": 0.0,
+"teinte": [
+0.52,
+0.45,
+0.31
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 16,
+"nom": "peinture_bleue",
+"metal": 0.0,
+"teinte": [
+0.02,
+0.045,
+0.1
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 17,
+"nom": "brique",
+"metal": 0.0,
+"teinte": [
+0.17,
+0.075,
+0.048
+],
+"taille_m": 2.0,
+"texture": true
+},
+{
+"id": 18,
+"nom": "brique_vernissee",
+"metal": 0.0,
+"teinte": [
+0.5,
+0.45,
+0.34
+],
+"taille_m": 1.2,
+"texture": true
+},
+{
+"id": 19,
+"nom": "pierre",
+"metal": 0.0,
+"teinte": [
+0.17,
+0.155,
+0.135
+],
+"taille_m": 2.4,
+"texture": true
+},
+{
+"id": 20,
+"nom": "pave",
+"metal": 0.0,
+"teinte": [
+0.075,
+0.07,
+0.068
+],
+"taille_m": 2.0,
+"texture": true
+},
+{
+"id": 21,
+"nom": "beton",
+"metal": 0.0,
+"teinte": [
+0.16,
+0.15,
+0.14
+],
+"taille_m": 2.0,
+"texture": true
+},
+{
+"id": 22,
+"nom": "email_blanc",
+"metal": 0.0,
+"teinte": [
+0.7,
+0.67,
+0.58
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 23,
+"nom": "email_bleu",
+"metal": 0.0,
+"teinte": [
+0.02,
+0.06,
+0.2
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 24,
+"nom": "porcelaine",
+"metal": 0.0,
+"teinte": [
+0.78,
+0.75,
+0.68
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 25,
+"nom": "verre",
+"metal": 0.0,
+"teinte": [
+0.9,
+0.95,
+0.93
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 26,
+"nom": "verre_ambre",
+"metal": 0.0,
+"teinte": [
+1.0,
+0.52,
+0.14
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 27,
+"nom": "vitre_sale",
+"metal": 0.0,
+"teinte": [
+0.3,
+0.26,
+0.2
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 28,
+"nom": "charbon",
+"metal": 0.0,
+"teinte": [
+0.018,
+0.018,
+0.02
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 29,
+"nom": "cendre",
+"metal": 0.0,
+"teinte": [
+0.12,
+0.112,
+0.105
+],
+"taille_m": 2.0,
+"texture": true
+},
+{
+"id": 30,
+"nom": "bitume",
+"metal": 0.0,
+"teinte": [
+0.016,
+0.015,
+0.015
+],
+"taille_m": 1.5,
+"texture": true
+},
+{
+"id": 31,
+"nom": "toile",
+"metal": 0.0,
+"teinte": [
+0.05,
+0.036,
+0.026
+],
+"taille_m": 0.6,
+"texture": true
+},
+{
+"id": 32,
+"nom": "mailles",
+"metal": 1.0,
+"teinte": [
+0.3,
+0.29,
+0.28
+],
+"taille_m": 0.25,
+"texture": true
+},
+{
+"id": 33,
+"nom": "laine_laitier",
+"metal": 0.0,
+"teinte": [
+0.42,
+0.38,
+0.3
+],
+"taille_m": 0.6,
+"texture": true
+},
+{
+"id": 34,
+"nom": "refractaire",
+"metal": 0.0,
+"teinte": [
+0.34,
+0.17,
+0.085
+],
+"taille_m": 1.2,
+"texture": true
+},
+{
+"id": 35,
+"nom": "braise",
+"metal": 0.0,
+"teinte": [
+1.0,
+0.17,
+0.02
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 36,
+"nom": "lampe",
+"metal": 0.0,
+"teinte": [
+1.0,
+0.62,
+0.26
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 37,
+"nom": "lueur",
+"metal": 0.0,
+"teinte": [
+1.0,
+0.45,
+0.14
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 38,
+"nom": "arc",
+"metal": 0.0,
+"teinte": [
+0.55,
+0.75,
+1.0
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 39,
+"nom": "signal_rouge",
+"metal": 0.0,
+"teinte": [
+1.0,
+0.05,
+0.02
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 40,
+"nom": "encre",
+"metal": 0.0,
+"teinte": [
+0.006,
+0.006,
+0.006
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 41,
+"nom": "encre_rouge",
+"metal": 0.0,
+"teinte": [
+0.22,
+0.012,
+0.008
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 42,
+"nom": "trou",
+"metal": 0.0,
+"teinte": [
+0.001,
+0.001,
+0.001
+],
+"taille_m": 1.0,
+"texture": false
+},
+{
+"id": 43,
+"nom": "plaque_sol",
+"metal": 1.0,
+"teinte": [
+0.17,
+0.165,
+0.16
+],
+"taille_m": 1.0,
+"texture": true
+},
+{
+"id": 44,
+"nom": "carreau_ciment",
+"metal": 0.0,
+"teinte": [
+0.19,
+0.17,
+0.15
+],
+"taille_m": 1.6,
+"texture": true
+}
+]

@@ -1,0 +1,134 @@
+{
+ "laiton": {
+  "taille_m": 0.8,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "laiton_mat": {
+  "taille_m": 0.8,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "cuivre": {
+  "taille_m": 0.8,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "bronze": {
+  "taille_m": 0.6,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "fer_noir": {
+  "taille_m": 0.8,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00211
+ },
+ "fonte": {
+  "taille_m": 0.6,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "acier": {
+  "taille_m": 0.6,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "acier_poli": {
+  "taille_m": 0.6,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "tole": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00388
+ },
+ "tole_rouillee": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Rust004, ambientcg:Scratches003, polyhaven:rusty_metal_04",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00549
+ },
+ "zinc": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.01211
+ },
+ "fer_blanc": {
+  "taille_m": 0.8,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00489
+ },
+ "peinture_noire": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "peinture_verte": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "peinture_rouge": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "peinture_creme": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "peinture_bleue": {
+  "taille_m": 1.0,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "brique_vernissee": {
+  "taille_m": 1.5,
+  "source": "calcul",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00372
+ },
+ "email_blanc": {
+  "taille_m": 0.8,
+  "source": "calcul",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00247
+ },
+ "email_bleu": {
+  "taille_m": 0.8,
+  "source": "calcul",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00237
+ },
+ "porcelaine": {
+  "taille_m": 0.8,
+  "source": "calcul",
+  "licence": "CC0-1.0",
+  "relief_m": 0.002
+ },
+ "plaque_sol": {
+  "taille_m": 0.8,
+  "source": "calcul + ambientcg:Scratches003",
+  "licence": "CC0-1.0",
+  "relief_m": 0.00407
+ }
+}

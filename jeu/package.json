@@ -1,0 +1,14 @@
+{
+  "name": "hautfourneau",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "types": "tsc --noEmit",
+    "essais": "node --test essais/"
+  },
+  "dependencies": { "three": "0.188.0", "three-mesh-bvh": "^0.9.0" },
+  "devDependencies": { "@types/three": "^0.188.0", "meshoptimizer": "^1.0.0", "typescript": "^5.9.0", "vite": "^8.0.0" }
+}

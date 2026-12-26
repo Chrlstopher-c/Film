@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.blend
+*.blend1
+*.brut
+*.so
+.vite/
