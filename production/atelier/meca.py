@@ -6,11 +6,12 @@ import base
 def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
     """vis à tête carrée ou fendue, avec rondelle. r = demi-largeur de tête, en cm"""
     F = repere(p, n, (p[0]*7+p[2]*13) % 3.1)
-    if rondelle: tour('Rondelle', [(r*1.55, 0), (r*1.55, r*.24), (r*1.4, r*.3), (0, r*.3)], F, 'fer_noir', 8 if R['mode'] == 'jeu' else 20)
-    if tete == 'carree': tour('Vis', [(r*1.25, r*.2), (r*1.25, r*1.0), (r*.95, r*1.25), (0, r*1.25)], F, mat, 4)
+    if rondelle: tour('Rondelle', [(r*1.55, -r*.12), (r*1.55, r*.24), (r*1.4, r*.3), (0, r*.3)], F, 'fer_noir', 8 if R['mode'] == 'jeu' else 20)
+    b = r*.2 if rondelle else -r*.25
+    if tete == 'carree': tour('Vis', [(r*1.25, b), (r*1.25, r*1.0), (r*.95, r*1.25), (0, r*1.25)], F, mat, 4)
     else:
-        tour('Vis', [(r*1.15, r*.2), (r*1.1, r*.6), (r*.7, r*.92), (0, r*.97)], F, mat, 8 if R['mode'] == 'jeu' else 20)
-        maillage('Fente', [(-r*1.0,-r*.13,r*.99), (r*1.0,-r*.13,r*.99), (r*1.0,r*.13,r*.99), (-r*1.0,r*.13,r*.99)], [(0,1,2,3)], 'trou').matrix_world = F
+        tour('Vis', [(r*1.15, b), (r*1.1, r*.6), (r*.7, r*.92), (0, r*.97)], F, mat, 8 if R['mode'] == 'jeu' else 20)
+        maillage('Fente', [(-r*1.0,-r*.13,r*.5), (r*1.0,-r*.13,r*.5), (r*.62,-r*.13,r*1.0), (-r*.62,-r*.13,r*1.0), (-r*1.0,r*.13,r*.5), (r*1.0,r*.13,r*.5), (r*.62,r*.13,r*1.0), (-r*.62,r*.13,r*1.0)], [(3,2,6,7),(0,3,7,4),(2,1,5,6)], 'trou').matrix_world = F
 def couronne_vis(Mx, R0, n, r, z=0., mat='acier', tete='carree', a0=0.):
     """n vis en cercle de rayon R0 sur une bride de repère Mx"""
     nn = Mx.to_3x3()@UZ

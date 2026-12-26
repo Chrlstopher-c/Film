@@ -1,5 +1,5 @@
 /** Le poste de recharge : râtelier de 12 caisses (K-P03), file, arrêt de 4 minutes en étapes nommées (ENE-POSTE-RIT), tampon de vapeur. */
-import { BATTERIE_WH, CAPACITE_VAPEUR, echangerBatterie, injecter, remplirEau } from './energie.ts';
+import { BATTERIE_WH, CAPACITE_VAPEUR, echangerBatterie, injecter } from './energie.ts';
 import type { Corps, Gabarit } from './energie.ts';
 import { ECHANGE, INJECTION, inscrire, percerInterets } from './dette.ts';
 import type { Livret } from './dette.ts';
@@ -31,7 +31,11 @@ const ETAPES_INJECTION: Etape[] = [
   { s: 168, nom: 'purge' }, { s: 170, nom: 'retrait' }, { s: 174, nom: 'depart' },
 ];
 
-export interface Client { id: number; corps: Corps; livret: Livret }
+export interface Client {
+  id: number; corps: Corps; livret: Livret;
+  seuilCaisse?: number;    // part de batterie sous laquelle il veut une caisse (0,3 par défaut)
+  vapeurOfferte?: boolean; // injection payée par la Fonderie (BES-GAB-VEIL)
+}
 
 export interface Poste {
   id: number;
@@ -102,7 +106,7 @@ export function puiserVapeur(p: Poste, joules: number): number {
 /** Commence l'arrêt du client, qui doit être en tête de file. Rend faux si le poste n'a rien à lui vendre. */
 export function commencerArret(p: Poste, client: Client, g: Gabarit, rue: Rue, jour: number, s: number, publier: Publier, t: number): boolean {
   const c = client.corps;
-  const veutCaisse = c.batterie < 0.3 * g.capaciteBatterie;
+  const veutCaisse = c.batterie < (client.seuilCaisse ?? 0.3) * g.capaciteBatterie;
   const caisse = veutCaisse ? caisseDisponible(p, rue) : -1;
   const vapeur = g.capaciteVapeur > 0 && c.vapeur < 0.8 * g.capaciteVapeur && livraisonVapeur(p) > 0;
   if (caisse < 0 && !vapeur) return false;
@@ -142,13 +146,12 @@ export function avancerArret(p: Poste, client: Client, g: Gabarit, dt: number, j
     }
     if (nom === 'poincon' && p.avecInjection) {
       const part = g.capaciteVapeur / CAPACITE_VAPEUR; // 1 th par charge standard
-      inscrire(client.livret, jour, sJour, 'injection', Math.round(INJECTION * part));
+      if (!client.vapeurOfferte) inscrire(client.livret, jour, sJour, 'injection', Math.round(INJECTION * part));
       p.kgFactures += part; p.injections++; p.tampon -= 1;
       publier({ type: 'injection', t, poste: p.id, habitant: client.id });
     }
   }
   if (s1 < dureeArret(p)) return false;
-  remplirEau(client.corps);
   p.arrets++; p.client = -1; p.s = 0; p.etape = 0;
   publier({ type: 'arret_fin', t, poste: p.id, habitant: client.id });
   return true;

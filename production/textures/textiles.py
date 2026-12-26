@@ -40,7 +40,7 @@ def toile():
     h = z * 0.0016 + fibres * 0.00008
 
     # goudron : remplit d'abord les creux, puis nappe tout
-    nappe = bruit(g + 8, 2.0, 8, 120) + 0.18 * bruit(g + 9, 1.6, 30, 300)
+    nappe = bruit(g + 8, 2.8, 5, 90) + 0.14 * bruit(g + 9, 1.6, 30, 300)
     quantite = lisse(-1.4, 2.0, nappe)
     niveau = quantite * 1.05
     noye = lisse(-0.12, 0.14, niveau - z)

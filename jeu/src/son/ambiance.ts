@@ -62,7 +62,7 @@ export function dosage(e: EtatAmbiance): Record<Couche, Dose> {
   const foule = e.densite * Math.min(1, act) * (0.35 + 0.65 * calme);
   const pont = (volume: number, reglages: Reglages = {}): Dose => ({ volume, reglages });
   return {
-    grondement: pont((0.15 + 0.85 * p) * (0.35 + 0.65 * calme) * (1 - 0.45 * dedans) * (sous ? 1.15 : 1), { intensite: 0.35 + 0.65 * p }),
+    grondement: pont((0.15 + 0.85 * p) * (0.2 + 0.8 * calme) * (1 - 0.45 * dedans) * (sous ? 1.15 : 1), { intensite: 0.35 + 0.65 * p }),
     vent: pont((1 - 0.9 * dedans) * (sous ? 0.06 : 0.45 + 0.55 * rampe(0, 90, h) - 0.45 * rampe(110, 160, h)) * (1 + 0.25 * nuit), { intensite: 0.25 + 0.45 * rampe(0, 100, h) + 0.2 * nuit - 0.3 * rampe(110, 160, h) }),
     foule: pont(e.densite > 0.02 ? (0.35 + 0.65 * foule) * (0.4 + 0.6 * calme) : 0, { cadence: 16 * foule * (0.4 + 0.6 * p), intensite: 0.5 + 0.5 * foule }),
     conduites: pont(p * p * (0.3 + 0.7 * calme) * (1 - 0.3 * dedans), { intensite: p }),
@@ -153,6 +153,8 @@ export class Ambiance {
     for (const c of this.couches.values()) {
       c.fondu.gain.setTargetAtTime(0, t, 0.05);
       c.nappe.arreter(t + 0.3);
+      // débrancher après le fondu, sinon les nœuds restent accrochés à la sortie
+      if (typeof setTimeout === 'function') setTimeout(() => { c.fondu.disconnect(); c.envoi.disconnect(); }, 600);
     }
     this.couches.clear();
   }

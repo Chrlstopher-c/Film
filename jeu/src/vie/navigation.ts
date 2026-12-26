@@ -139,6 +139,7 @@ export interface Marcheur {
   placeX: number; placeZ: number; // poste debout par rapport au nœud, hors trajet
   metres: number;       // parcourus depuis la dernière mise à jour
   vitesse: number;      // m/s effectifs au dernier pas
+  allure: number;       // m/s permis à ce pas, posé par l'appelant
   immobile: boolean;
 }
 
@@ -147,6 +148,8 @@ export class Circulation {
   /** Listes chaînées par arête orientée : premier entré devant. */
   tete: Int32Array; queue: Int32Array; devant: Int32Array; derriere: Int32Array; sur: Int32Array;
   private marcheurs: Marcheur[];
+  /** Durée du pas en cours (s réelles). En champ, comme l'allure : un réel passé en argument serait alloué à chaque corps. */
+  dt = 0;
 
   constructor(graphe: Graphe, marcheurs: Marcheur[], capacite: number) {
     this.graphe = graphe; this.marcheurs = marcheurs;
@@ -158,11 +161,15 @@ export class Circulation {
 
   enTrajet(m: Marcheur): boolean { return m.iChemin < m.chemin.length; }
 
+  /** Insère à sa place dans la file de l'arête : un demi-tour n'arrive pas forcément en queue. */
   private entrer(i: number, o: number): void {
-    const q = this.queue[o];
-    this.devant[i] = q; this.derriere[i] = -1;
+    const s = this.marcheurs[i].s;
+    let q = this.queue[o], apres = -1;
+    while (q >= 0 && this.marcheurs[q].s < s) { apres = q; q = this.devant[q]; }
+    this.devant[i] = q; this.derriere[i] = apres;
     if (q >= 0) this.derriere[q] = i; else this.tete[o] = i;
-    this.queue[o] = i; this.sur[i] = o;
+    if (apres >= 0) this.devant[apres] = i; else this.queue[o] = i;
+    this.sur[i] = o;
   }
   sortir(i: number): void {
     const o = this.sur[i];
@@ -181,7 +188,7 @@ export class Circulation {
       const L = g.longueur[o >> 1];
       const c = m.chemin;
       c.length = 0; c.push(o);
-      if (!g.chemin(g.arrivee(o), but, c)) return false;
+      if (!g.chemin(g.arrivee(o), but, c)) { m.iChemin = 0; return false; }
       const parDevant = L - m.s + g.cout;
       const n = c.length;
       if (g.chemin(g.origine(o), but, c) && m.s + g.cout < parDevant) {
@@ -197,9 +204,10 @@ export class Circulation {
     return true;
   }
 
-  /** Avance d'un pas. Rend vrai à l'instant où le marcheur atteint sa destination. */
-  avancer(m: Marcheur, dt: number, vmax: number): boolean {
+  /** Avance d'un pas de `this.dt` à l'allure du marcheur. Rend vrai à l'instant où il atteint sa destination. */
+  avancer(m: Marcheur): boolean {
     const g = this.graphe;
+    const dt = this.dt, vmax = m.allure;
     let cx: number, cy: number, cz: number;
     let arrive = false;
     m.vitesse = 0;
@@ -252,7 +260,8 @@ export class Circulation {
       lateral += Math.max(-0.8 * dt, Math.min(0.8 * dt, voie - lateral));
       m.decalage = lateral;
     }
-    if (!arrive && this.enTrajet(m)) {
+    const enRoute = !arrive && this.enTrajet(m);
+    if (enRoute) {
       const o = m.chemin[m.iChemin];
       const p = g.noeuds[g.origine(o)], q = g.noeuds[g.arrivee(o)];
       const L = g.longueur[o >> 1];
@@ -270,8 +279,10 @@ export class Circulation {
     const dist2 = dx * dx + dy * dy + dz * dz;
     if (dist2 > 1e-8) {
       const dist = Math.sqrt(dist2);
-      const pas = Math.max(vmax, 0.3) * 1.8 * dt;
+      // en route on rattrape sa voie ; à l'arrêt on rejoint sa place au pas, et la vitesse le dit (pas de glissade)
+      const pas = Math.max(vmax, 0.3) * (enRoute ? 1.8 : 1) * dt;
       const k = pas >= dist ? 1 : pas / dist;
+      if ((!enRoute || m.vitesse === 0) && dt > 0 && dist > 0.02) m.vitesse = (dist * k) / dt;
       m.x += dx * k; m.y += dy * k; m.z += dz * k;
       if (dist > 0.05 && dx * dx + dz * dz > 1e-6) m.cap = Math.atan2(dx, dz);
     }

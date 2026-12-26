@@ -5,18 +5,20 @@ import type { EtatAmbiance } from './ambiance';
 import type { NomSon } from './catalogue';
 import type { Lieu } from './reverbe';
 import type { Position } from './spatial';
-import { VOIX, prosodie } from './voix';
+import { decouper, timbreDe } from './voix';
 import type { NomVoix, Timbre, Ton } from './voix';
-import { Alea } from './dsp';
 
 let moteur: MoteurSon | null = null;
-let pret: Promise<void> | null = null;
+let attente: Promise<void> | null = null;
+let prete = false;
+/** Un contexte fourni par le jeu reste à lui : on ne le ferme pas. */
+let aMoi = true;
 
 /** Sans moteur, la réplique garde sa durée : les sous-titres marchent quand même. */
-function muet(texte: string, voix: NomVoix | Timbre): Enonce {
-  const notes = prosodie(texte, typeof voix === 'string' ? VOIX[voix] : voix, new Alea(1));
-  const syllabes = notes.map((n) => ({ debut: n.debut, duree: n.duree, texte: n.texte, ouverture: 0.5 }));
-  return Object.assign({ duree: notes.reduce((m, n) => Math.max(m, n.debut + n.duree), 0) + 0.25, syllabes }, INERTE);
+function muet(texte: string, voix: NomVoix | Timbre, o: OptionsParole = {}): Enonce {
+  const { syllabes, duree } = decouper(texte, timbreDe(voix), o.graine, o.ton);
+  const v = o.hauteur ?? 1;
+  return Object.assign({ duree: duree / v, syllabes: syllabes.map((s) => ({ ...s, debut: s.debut / v, duree: s.duree / v })) }, INERTE);
 }
 
 export const Son = {
@@ -24,22 +26,25 @@ export const Son = {
   demarrer(options: { graine?: number; volume?: number; contexte?: AudioContext } = {}): Promise<void> {
     if (moteur) {
       void (moteur.ctx as AudioContext).resume?.();
-      return pret!;
+      return attente!;
     }
+    aMoi = !options.contexte;
     const ctx = options.contexte ?? new AudioContext({ latencyHint: 'interactive' });
     void ctx.resume();
-    moteur = new MoteurSon(ctx, options);
-    moteur.demarrerHorloge();
-    pret = moteur.preparer();
-    return pret;
+    const m = new MoteurSon(ctx, options);
+    moteur = m;
+    m.demarrerHorloge();
+    attente = m.preparer().then(() => { if (moteur === m) prete = true; });
+    return attente;
   },
-  get pret(): boolean { return moteur !== null; },
+  /** Vrai quand la banque et les réverbérations sont calculées. */
+  get pret(): boolean { return prete; },
   get moteur(): MoteurSon | null { return moteur; },
   jouer(nom: NomSon, options?: OptionsSon): Poignee { return moteur ? moteur.jouer(nom, options) : INERTE; },
   boucle(nom: NomSon, options?: OptionsSon): Poignee { return moteur ? moteur.boucle(nom, options) : INERTE; },
   ambiance(etat: Partial<EtatAmbiance>): void { moteur?.ambiance(etat); },
   parler(texte: string, voix: NomVoix | Timbre, position?: Position, options?: OptionsParole): Enonce {
-    return moteur ? moteur.parler(texte, voix, position, options) : muet(texte, voix);
+    return moteur ? moteur.parler(texte, voix, position, options) : muet(texte, voix, options);
   },
   preparerParole(texte: string, voix: NomVoix | Timbre, ton?: Ton, graine?: number): void { moteur?.preparerParole(texte, voix, ton, graine); },
   ecouteur(position: Position, avant?: Position, haut?: Position): void { moteur?.ecouteur(position, avant, haut); },
@@ -52,9 +57,10 @@ export const Son = {
   arreter(): void {
     if (!moteur) return;
     moteur.arreter();
-    void (moteur.ctx as AudioContext).close?.();
+    if (aMoi) void (moteur.ctx as AudioContext).close?.();
     moteur = null;
-    pret = null;
+    attente = null;
+    prete = false;
   },
 };
 
@@ -68,5 +74,5 @@ export type { EtatAmbiance } from './ambiance';
 export { LIEUX } from './reverbe';
 export type { Lieu } from './reverbe';
 export type { Position } from './spatial';
-export { VOIX, analyser, enLettres, syllabes, synthetiserVoix } from './voix';
+export { VOIX, analyser, decouper, enLettres, lireChiffres, syllabes, synthetiserVoix } from './voix';
 export type { NomVoix, Syllabe, Timbre, Ton, Organe } from './voix';

@@ -14,7 +14,7 @@ import {
   NB_CAISSES, avancerArret, avancerPoste, caisseDisponible, commencerArret, creerPoste, livraisonVapeur, meilleureCaisse, puiserVapeur,
 } from './poste.ts';
 import type { Poste } from './poste.ts';
-import { ESPECES, Habitant, decider, phaseService } from './habitants.ts';
+import { ESPECES, Habitant, decider, phaseService, seuilBatterie } from './habitants.ts';
 import type { But, Situation } from './habitants.ts';
 import { genererHabitants } from './affluence.ts';
 import type { Quartier, TypeLieu } from './affluence.ts';
@@ -24,8 +24,9 @@ export interface OptionsVie { dureeJour?: number; heureDepart?: number }
 const PERIODE_ESPRIT = 10; // s de jeu entre deux décisions d'un même habitant
 const PAS_MAX = 0.5;       // s réelles par sous-pas
 const ECART_FILE = 0.9;
+const DETOUR_FONTAINE = 25; // m : au-delà, on se graisse sur les marches de chez soi (VIE-JOUR-05)
 
-interface Coupure { rue: number; duree: number; etat: 'aller' | 'manoeuvre' | 'attente' | 'retour'; reste: number }
+interface Coupure { rue: number; duree: number; etat: 'aller' | 'manoeuvre' | 'attente' | 'retour'; reste: number; rouvre: boolean }
 
 export interface Statistiques {
   habitants: number; activites: Record<string, number>; etats: Record<string, number>;
@@ -62,6 +63,7 @@ export class Vie {
   private lieuxDe: Partial<Record<TypeLieu, number[]>> = {};
   private situation: Situation = { heure: 0, jourService: 0, metresVersPoste: 0, sVersPoste: 0, sVersTravail: 0, posteUtile: true, menace: false };
   private distLieu = new Map<number, Float32Array>();
+  private pris = new Uint8Array(0); // places occupées d'un lieu, réutilisé
 
   constructor(graine: number, quartier: Quartier, options: OptionsVie = {}) {
     this.graine = graine;
@@ -70,8 +72,14 @@ export class Vie {
     this.horloge = new Horloge(options.heureDepart ?? 4.5, options.dureeJour ?? DUREE_JOUR_REELLE);
     this.reseau = new Reseau(quartier.rues);
     this.graphe = new Graphe(quartier.noeuds, quartier.aretes);
-    quartier.lieux.forEach((l, i) => { (this.lieuxDe[l.type] ??= []).push(i); });
+    quartier.lieux.forEach((l, i) => {
+      if (!quartier.noeuds[l.noeud] || !quartier.rues[l.rue]) throw new Error(`lieu ${i} (${l.type}) : nœud ou rue inconnus`);
+      (this.lieuxDe[l.type] ??= []).push(i);
+    });
     for (const t of ['alcove', 'poste'] as TypeLieu[]) if (!this.lieuxDe[t]) throw new Error(`quartier sans lieu « ${t} »`);
+    // Un lieu hors d'atteinte laisserait ses gens plantés : on le dit tout de suite.
+    const depuis = this.distancesVers(quartier.lieux[(this.lieuxDe.alcove as number[])[0]].noeud);
+    quartier.lieux.forEach((l, i) => { if (depuis[l.noeud] >= 1e9) throw new Error(`lieu ${i} (${l.type}) inaccessible à pied`); });
     for (const i of this.lieuxDe.poste as number[]) {
       const l = quartier.lieux[i];
       const caisses = [];
@@ -84,6 +92,7 @@ export class Vie {
     this.huissier = this.agent('huissier', "L'Huissier", "Celui qu'on appelle le Guichet : sa bouche est un tiroir à livrets.", this.premierLieu('bureau'));
     this.vannier = this.agent('vannier', 'Le Vannier', 'Il porte à son dos les clés de toutes les vannes du quartier.', this.premierLieu('vannes'));
     this.circulation = new Circulation(this.graphe, this.habitants, this.habitants.length);
+    this.pris = new Uint8Array(this.habitants.length + 1);
     this.installer();
   }
 
@@ -95,6 +104,7 @@ export class Vie {
     h.espece = espece; h.nom = nom; h.raisonNom = raison; h.metier = ESPECES[espece].metiers[0];
     h.matricule = espece === 'huissier' ? '0046' : '0010';
     h.logement = lieu; h.travail = -1; h.serie = 'V'; h.anneeCoulee = 68;
+    h.vapeurOfferte = true; h.seuilCaisse = 0.4;
     h.corps = creerCorps(ESPECES[espece].gabarit, 1, 1);
     h.livret = creerLivret(0);
     this.habitants.push(h);
@@ -127,11 +137,25 @@ export class Vie {
     }
   }
 
-  /** Décalage d'un corps debout autour du nœud d'un lieu (alcôve : dans sa niche). */
+  /** Première place que personne n'occupe dans ce lieu. */
+  private placeLibre(h: Habitant, lieu: number): number {
+    const pris = this.pris, hs = this.habitants;
+    pris.fill(0);
+    for (let i = 0; i < hs.length; i++) {
+      const o = hs[i];
+      if (o !== h && o.lieuPlace === lieu && o.etat !== 'refondu' && o.place >= 0) pris[o.place] = 1;
+    }
+    let k = 0;
+    while (pris[k] === 1) k++;
+    return k;
+  }
+
+  /** Décalage d'un corps debout autour du nœud d'un lieu (alcôve : niches en rangs). Deux corps n'ont jamais la même place. */
   private placer(h: Habitant, lieu: number): void {
-    const l = this.quartier.lieux[lieu];
-    if (l.type === 'alcove') { h.placeX = ((h.id % 5) - 2) * 0.8; h.placeZ = ((h.id % 3) - 1) * 0.5; return; }
-    const a = h.id * 2.39996, r = 0.6 + 0.23 * Math.sqrt(h.id % 40);
+    if (h.lieuPlace !== lieu) { h.place = this.placeLibre(h, lieu); h.lieuPlace = lieu; }
+    const k = h.place;
+    if (this.quartier.lieux[lieu].type === 'alcove') { h.placeX = ((k % 6) - 2.5) * 0.8; h.placeZ = (Math.floor(k / 6) - 0.5) * 0.75; return; }
+    const a = k * 2.39996, r = 0.55 * Math.sqrt(k + 1);
     h.placeX = Math.cos(a) * r; h.placeZ = Math.sin(a) * r;
   }
 
@@ -147,12 +171,15 @@ export class Vie {
 
   // ----- commandes du joueur et du récit -----
   /** Coupure affichée : le vannier marche jusqu'à la vanne, la ferme, revient la rouvrir après `heures`. */
-  couperVanne(rue: number, heures = 6): void { this.coupures.push({ rue, duree: heures * HEURE, etat: 'aller', reste: 0 }); }
+  couperVanne(rue: number, heures = 6): void {
+    if (!this.reseau.rues[rue]) throw new Error(`rue inconnue : ${rue}`);
+    this.coupures.push({ rue, duree: heures * HEURE, etat: 'aller', reste: 0, rouvre: false });
+  }
   /** Manœuvre immédiate (le joueur tourne le volant). */
   fermerVanne(rue: number): void { this.reseau.fermer(rue, this.horloge.t, this.publier); }
   ouvrirVanne(rue: number): void { this.reseau.ouvrir(rue, this.horloge.t, this.publier); }
   /** Pression de l'Artère, en bar (16 en service). */
-  reglerPression(bar: number): void { this.reseau.artere = bar; }
+  reglerPression(bar: number): void { this.reseau.artere = Math.max(0, bar); }
 
   // ----- boucle -----
   /** Avance de dt secondes réelles. */
@@ -160,6 +187,7 @@ export class Vie {
     this.evenements.length = 0;
     for (let i = 0; i < this.attente.length; i++) this.evenements.push(this.attente[i]);
     this.attente.length = 0;
+    if (!(dt > 0)) return;
     this.enCours = true;
     const n = Math.max(1, Math.ceil(dt / PAS_MAX - 1e-9));
     const pas = dt / n;
@@ -173,11 +201,13 @@ export class Vie {
     const t = this.horloge.t;
     this.reseau.avancer(dtJ, temperatureDehors(t));
     this.avancerPostes(dtJ);
-    const hs = this.habitants;
+    const hs = this.habitants, c = this.circulation;
+    c.dt = dt;
     for (let i = 0; i < hs.length; i++) {
       const h = hs[i];
       if (h.etat === 'refondu') continue;
-      if (this.circulation.avancer(h, dt, ESPECES[h.espece].vitesse * (h.cadence > 0 ? Math.max(0.35, h.cadence) : 0))) this.arriver(h);
+      h.allure = ESPECES[h.espece].vitesse * (h.cadence > 0 ? Math.max(0.35, h.cadence) : 0);
+      if (c.avancer(h)) this.arriver(h);
       if (t - h.tMaj >= PERIODE_ESPRIT) { const d = t - h.tMaj; h.tMaj = t; this.penser(h, d); }
     }
     this.avancerCoupures(dtJ);
@@ -194,7 +224,7 @@ export class Vie {
         const h = this.habitants[p.client];
         if (avancerArret(p, h, ESPECES[h.espece].gabarit, dtJ, jour, s, this.publier, t)) {
           h.activite = 'aucune'; h.but = 'aucun'; h.immobile = false; h.tMaj = t - PERIODE_ESPRIT;
-          this.placer(h, h.logement);
+          this.devantBorne(h, p, -1); // il dégage de l'autre côté de la file
         }
       } else if (p.file.length > 0) {
         const h = this.habitants[p.file[0]];
@@ -202,18 +232,20 @@ export class Vie {
         // Il s'avance encore. Un corps tombé dans la file est servi là où il est : la lance va le chercher.
         if (h.cadence > 0 && Math.abs(h.x - n.x - h.placeX) + Math.abs(h.z - n.z - h.placeZ) > 1.2) continue;
         p.file.shift();
-        if (commencerArret(p, h, ESPECES[h.espece].gabarit, rue, jour, s, this.publier, t)) h.activite = 'recharge';
-        else {
+        if (commencerArret(p, h, ESPECES[h.espece].gabarit, rue, jour, s, this.publier, t)) {
+          h.activite = 'recharge';
+          this.devantBorne(h, p, 0.2);
+        } else {
           h.activite = 'aucune'; h.but = 'aucun'; h.evitePoste = p.id; h.eviteJusqua = t + 1800;
-          this.placer(h, h.logement);
+          this.devantBorne(h, p, -1);
         }
         this.rangerFile(p);
       }
     }
   }
 
-  /** La file s'allonge le long de la rue ; le premier attend à la borne. */
-  private rangerFile(p: Poste): void {
+  /** Place un corps à `d` mètres de la borne, le long de la rue (négatif : de l'autre côté). */
+  private devantBorne(h: Habitant, p: Poste, d: number): void {
     const o = this.graphe.uneArete(p.noeud);
     let ux = 1, uz = 0;
     if (o >= 0) {
@@ -221,11 +253,12 @@ export class Vie {
       const L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
       ux = (b.x - a.x) / L; uz = (b.z - a.z) / L;
     }
-    for (let k = 0; k < p.file.length; k++) {
-      const h = this.habitants[p.file[k]];
-      const d = (k + 0.3) * ECART_FILE;
-      h.placeX = ux * d; h.placeZ = uz * d;
-    }
+    h.placeX = ux * d; h.placeZ = uz * d;
+  }
+
+  /** La file s'allonge le long de la rue ; le premier attend à un pas de celui qu'on sert. */
+  private rangerFile(p: Poste): void {
+    for (let k = 0; k < p.file.length; k++) this.devantBorne(this.habitants[p.file[k]], p, 1.1 + k * ECART_FILE);
   }
 
   private quitterFile(h: Habitant): void {
@@ -309,7 +342,7 @@ export class Vie {
     const metres = enTournee ? 0 : h.metres;
     const dureeMarche = metres / e.vitesse;
     const route = metres > 0 && (h.activite === 'trajet' || h.activite === 'flane' || h.activite === 'secours');
-    const surPlace = route ? 0 : Math.max(0, dt - dureeMarche * this.horloge.echelle);
+    const surPlace = dt;
     consommer(h.corps, g, surPlace, enTournee ? TRAVAIL : this.effortDe(h), temp, couvert, metres, dureeMarche, temperatureDehors(t));
     if (enTournee) remonter(h.corps, (h.metres * 120) / 2700); // la marche remonte le ressort (K-E14)
     h.metres = 0;
@@ -325,7 +358,10 @@ export class Vie {
     }
     // Le vannier prend sa vapeur sur la conduite même (BES-ORD-VANN) ; la Fonderie fait remonter ses deux agents.
     if (h === this.vannier && h.activite === 'aucune') injecter(h.corps, g, (g.capaciteVapeur * dt) / 600);
-    if (agent && h.activite === 'aucune' && h.corps.ressort < 0.5 * RESSORT_S) remonter(h.corps, 20);
+    if (agent && h.activite === 'aucune') {
+      remplirEau(h.corps);
+      if (h.corps.ressort < 0.5 * RESSORT_S) remonter(h.corps, 20);
+    }
 
     const cad = cadence(h.corps, g);
     h.cadence = cad;
@@ -373,8 +409,10 @@ export class Vie {
       h.minuterie -= dt;
       if (h.minuterie <= 0) this.finActivite(h);
     }
-    // La pause des couronnes (TRA-CAD-02)
-    if (h.corps.eau < 90 && h.activite === 'travail') { h.activite = 'pause_eau'; h.minuterie = 360; return; }
+    // La pause des couronnes, vers la huitième heure (TRA-CAD-02, VIE-JOUR-04)
+    if (h.activite === 'travail' && (h.corps.eau < 90 || (phase >= 8 && phase < 11.5 && h.pauseJour !== this.jourService(h)))) {
+      h.pauseJour = this.jourService(h); h.activite = 'pause_eau'; h.minuterie = 360; return;
+    }
     if (h.activite === 'pause_eau') return;
 
     const s = this.situation;
@@ -393,6 +431,7 @@ export class Vie {
     }
     if (h.but === 'fuir' && h.activite === 'trajet') return;
     const but = decider(h, s);
+    if (but === 'recharge') h.seuilCaisse = Math.max(0.3, seuilBatterie(h, g, s) + 0.02);
     if (but !== h.but || h.activite === 'aucune') this.viser(h, but, p);
     // Poste visé tombé en panne, en route comme dans la file : on va ailleurs.
     else if (but === 'recharge' && p >= 0 && p !== h.poste && h.poste >= 0 && this.postes[h.poste].enPanne) this.viser(h, but, p);
@@ -417,6 +456,7 @@ export class Vie {
     if (h.activite === 'huile') {
       inscrire(h.livret, jour, this.horloge.t % JOUR, 'huile', BURETTE / 2); // une burette à deux
       h.huileJour = this.jourService(h);
+      if (h.cibleLieu === h.logement) remplirEau(h.corps); // le bassin de palier
     }
     h.activite = 'aucune'; h.but = 'aucun';
   }
@@ -432,6 +472,20 @@ export class Vie {
     return choix;
   }
 
+  /** La fontaine si elle est sur le chemin du retour, sinon les marches de la maison. */
+  private lieuGraissage(h: Habitant): number {
+    const l = this.lieuxDe.fontaine;
+    if (!l) return h.logement;
+    const chez = this.distancesVers(this.quartier.lieux[h.logement].noeud);
+    let choix = h.logement, mieux = DETOUR_FONTAINE;
+    for (let i = 0; i < l.length; i++) {
+      const n = this.quartier.lieux[l[i]].noeud;
+      const detour = this.distancesVers(n)[h.noeud] + chez[n] - chez[h.noeud];
+      if (detour < mieux) { mieux = detour; choix = l[i]; }
+    }
+    return choix;
+  }
+
   private lieuAuHasard(): number { return this.hasard.entier(this.quartier.lieux.length); }
 
   /** Change de but : choisit la destination et trace le chemin. */
@@ -442,9 +496,13 @@ export class Vie {
     switch (but) {
       case 'alcove': lieu = h.logement; break;
       case 'travail': lieu = ESPECES[h.espece].tournee ? this.lieuAuHasard() : h.travail; break;
-      case 'recharge': h.poste = poste; if (poste < 0) return; break;
+      case 'recharge':
+        h.poste = poste; if (poste < 0) return;
+        h.vapeurOfferte = h.espece === 'huissier' || h.espece === 'vannier' || (h.espece === 'veilleur' && phaseService(h, this.horloge.heure) < 12);
+        h.lieuPlace = -1;
+        break;
       case 'social': lieu = this.lieuProche('estaminet', h.noeud); break;
-      case 'huile': lieu = this.lieuProche('fontaine', h.noeud); break;
+      case 'huile': lieu = this.lieuGraissage(h); break;
       case 'flaner': lieu = this.lieuAuHasard(); break;
       case 'fuir': {
         let mieux = -1;
@@ -459,7 +517,6 @@ export class Vie {
       default: break;
     }
     if (but === 'social' && lieu < 0) lieu = h.logement;
-    if (but === 'huile' && lieu < 0) lieu = h.logement;
     h.cibleLieu = lieu;
     const dest = but === 'recharge' ? this.postes[poste].noeud : this.quartier.lieux[lieu].noeud;
     if (but !== 'recharge') this.placer(h, lieu); else { h.placeX = 0; h.placeZ = 0; }
@@ -525,7 +582,7 @@ export class Vie {
       const r = this.habitants[choix];
       this.secoursDe[h.id] = choix;
       r.but = 'secourir'; r.cibleHabitant = h.id; r.activite = 'trajet'; r.minuterie = 0;
-      r.placeX = 0.7; r.placeZ = 0;
+      r.lieuPlace = -1; r.placeX = 0.7; r.placeZ = 0;
       this.circulation.tracer(r, this.noeudDe(h));
       if (!this.circulation.enTrajet(r)) r.activite = 'secours';
     }
@@ -550,6 +607,7 @@ export class Vie {
     let vap = g.capaciteVapeur > 0 && h.corps.vapeur < 0.2 * g.capaciteVapeur;
     let bat = h.corps.batterie < 0.2 * g.capaciteBatterie;
     const ordre = this.postes.map((_, i) => i).sort((a, b) => this.distPoste[a][n] - this.distPoste[b][n]);
+    let donne = false;
     for (const i of ordre) {
       const p = this.postes[i];
       if (vap) {
@@ -557,7 +615,7 @@ export class Vie {
         if (j > 0) {
           injecter(h.corps, g, j);
           inscrire(h.livret, jour, s, 'secours', Math.round((INJECTION * j) / 1_650_000));
-          vap = false;
+          vap = false; donne = true;
         }
       }
       if (bat) {
@@ -565,15 +623,15 @@ export class Vie {
         if (p.caisses[k] >= 0.3 * BATTERIE_WH) {
           p.caisses[k] = echangerBatterie(h.corps, p.caisses[k]); p.echanges++;
           inscrire(h.livret, jour, s, 'secours', ECHANGE);
-          bat = false;
+          bat = false; donne = true;
         }
       }
       if (!vap && !bat) break;
     }
-    if (h.corps.ressort < 0.2 * RESSORT_S) remonter(h.corps, 10);
+    if (h.corps.ressort < 0.2 * RESSORT_S) { remonter(h.corps, 10); donne = true; }
     remplirEau(h.corps);
     delete this.secoursDe[h.id];
-    this.publier({ type: 'secours', t: this.horloge.t, habitant: h.id, valeur: r.id });
+    if (donne) this.publier({ type: 'secours', t: this.horloge.t, habitant: h.id, valeur: r.id });
     h.tMaj = this.horloge.t - PERIODE_ESPRIT;
     fin();
   }
@@ -587,13 +645,23 @@ export class Vie {
       if (p >= 0 && !(h.but === 'recharge' && h.activite === 'trajet')) this.viser(h, 'recharge', p);
       return;
     }
+    // Un identifiant inconnu ou déjà réglé sort de la liste, sans quoi il la bloquerait.
+    while (this.listeSaisie.length > 0) {
+      const c = this.habitants[this.listeSaisie[0]];
+      if (c && c !== h && c !== this.vannier && c.etat !== 'saisi' && c.etat !== 'refondu' && c.etat !== 'gele') break;
+      this.listeSaisie.shift();
+    }
     const cible = this.listeSaisie.length > 0 && this.saisieJour !== jour && heure >= 6 && heure < 20 ? this.habitants[this.listeSaisie[0]] : null;
     if (cible) {
-      if (cible.etat === 'saisi' || cible.etat === 'refondu' || cible.etat === 'gele' || cible.travail >= 0) { this.listeSaisie.shift(); return; }
-      if (Math.hypot(cible.x - h.x, cible.z - h.z) < 2.5) { this.saisir(cible); return; }
+      // à bout de bras, et au même niveau : pas à travers la passerelle
+      if (Math.hypot(cible.x - h.x, cible.z - h.z) < 2.5 && Math.abs(cible.y - h.y) < 1.5) { this.saisir(cible); return; }
       const n = this.noeudDe(cible);
+      // arrivé au nœud sans être à portée : le corps est à sa place, on s'y rend au bout du bras
+      if (h.but === 'saisir' && h.cibleLieu === n && h.noeud === n && !this.circulation.enTrajet(h)) {
+        h.placeX = cible.x - this.graphe.noeuds[n].x; h.placeZ = cible.z - this.graphe.noeuds[n].z;
+      }
       if (h.but !== 'saisir' || h.cibleLieu !== n) {
-        h.but = 'saisir'; h.cibleLieu = n; h.activite = 'trajet'; h.placeX = 0; h.placeZ = 0;
+        h.but = 'saisir'; h.cibleLieu = n; h.activite = 'trajet'; h.lieuPlace = -1; h.placeX = 0; h.placeZ = 0;
         this.circulation.tracer(h, n);
       }
       return;
@@ -612,6 +680,7 @@ export class Vie {
     this.saisieJour = jour;
     this.listeSaisie.shift();
     this.quitterFile(c);
+    for (const p of this.postes) if (p.client === c.id) { p.client = -1; p.s = 0; p.etape = 0; p.caisseChoisie = -1; }
     inscrire(c.livret, jour, t % JOUR, 'saisie', SAISIE);
     this.whSaisis += echangerBatterie(c.corps, 0); // vanne de nuque fermée, caisse emportée (BES-ORD-HUIS)
     c.etat = 'saisi'; c.immobile = true; c.cadence = 0; c.tActivite = t; c.activite = 'aucune'; c.but = 'aucun';
@@ -627,31 +696,44 @@ export class Vie {
     }
     const c = this.coupures[0];
     if (c) {
-      if ((c.etat === 'aller' || c.etat === 'retour') && h.but !== 'vanne') {
-        const l = (this.lieuxDe.vannes ?? []).find(i => this.quartier.lieux[i].rue === c.rue) ?? h.logement;
-        h.but = 'vanne'; h.cibleLieu = l; h.activite = 'trajet'; this.placer(h, l);
-        this.circulation.tracer(h, this.quartier.lieux[l].noeud);
+      if (c.etat === 'aller' || c.etat === 'retour') {
+        const l = this.lieuVanne(c.rue);
+        if (h.but !== 'vanne' || h.cibleLieu !== l) {
+          h.but = 'vanne'; h.cibleLieu = l; h.activite = 'trajet'; this.placer(h, l);
+          this.circulation.tracer(h, this.quartier.lieux[l].noeud);
+          if (!this.circulation.enTrajet(h)) h.activite = 'aucune';
+        }
       }
     } else if (h.but === 'vanne' && h.activite !== 'trajet') { h.but = 'bureau'; h.activite = 'aucune'; }
   }
 
+  /** La chambre de vannes de la rue ; à défaut n'importe laquelle, à défaut chez le vannier. */
+  private lieuVanne(rue: number): number {
+    const l = this.lieuxDe.vannes;
+    if (!l) return this.vannier.logement;
+    for (let i = 0; i < l.length; i++) if (this.quartier.lieux[l[i]].rue === rue) return l[i];
+    return l[0];
+  }
+
   private avancerCoupures(dt: number): void {
+    if (this.coupures.length === 0) return;
     const c = this.coupures[0];
-    if (!c) return;
     const h = this.vannier;
-    const surPlace = h.but === 'vanne' && !this.circulation.enTrajet(h) && this.quartier.lieux[h.cibleLieu].noeud === h.noeud;
-    if (c.etat === 'aller' && surPlace && this.quartier.lieux[h.cibleLieu].rue === c.rue) { c.etat = 'manoeuvre'; c.reste = 72; h.activite = 'travail'; }
-    else if (c.etat === 'manoeuvre') {
+    const surPlace = h.but === 'vanne' && !this.circulation.enTrajet(h) && this.quartier.lieux[h.cibleLieu].noeud === h.noeud && h.cadence > 0;
+    if ((c.etat === 'aller' || c.etat === 'retour') && surPlace && h.cibleLieu === this.lieuVanne(c.rue)) {
+      c.rouvre = c.etat === 'retour'; c.etat = 'manoeuvre'; c.reste = 72; h.activite = 'travail';
+    } else if (c.etat === 'manoeuvre') {
+      // parti au poste au milieu du geste : il revient, le volant n'a pas tourné
+      if (!surPlace) { c.etat = c.rouvre ? 'retour' : 'aller'; return; }
       c.reste -= dt;
-      if (c.reste <= 0) {
-        const fermee = !this.reseau.rues[c.rue].vanneOuverte;
-        if (fermee) { this.ouvrirVanne(c.rue); this.coupures.shift(); h.but = 'bureau'; h.activite = 'aucune'; }
-        else { this.fermerVanne(c.rue); c.etat = 'attente'; c.reste = c.duree; h.activite = 'aucune'; }
-      }
+      if (c.reste > 0) return;
+      // Le geste est celui du plan affiché, même si le joueur a tourné le volant entre-temps.
+      if (c.rouvre) { this.ouvrirVanne(c.rue); this.coupures.shift(); h.but = 'bureau'; h.activite = 'aucune'; }
+      else { this.fermerVanne(c.rue); c.etat = 'attente'; c.reste = c.duree; h.activite = 'aucune'; }
     } else if (c.etat === 'attente') {
       c.reste -= dt;
-      if (c.reste <= 0) { c.etat = 'retour'; h.but = 'bureau'; }
-    } else if (c.etat === 'retour' && surPlace) { c.etat = 'manoeuvre'; c.reste = 72; h.activite = 'travail'; }
+      if (c.reste <= 0) c.etat = 'retour';
+    }
   }
 
   // ----- lecture -----
@@ -678,7 +760,7 @@ export class Vie {
   sauver(): string {
     const c = this.circulation;
     return JSON.stringify({
-      version: 1, graine: this.graine, hasard: this.hasard.etat, t: this.horloge.t, dureeJour: this.horloge.dureeJour,
+      version: 1, quartier: this.quartier.nom, graine: this.graine, hasard: this.hasard.etat, t: this.horloge.t, dureeJour: this.horloge.dureeJour,
       artere: this.reseau.artere, rues: this.reseau.rues, postes: this.postes, habitants: this.habitants,
       circulation: { tete: Array.from(c.tete), queue: Array.from(c.queue), devant: Array.from(c.devant), derriere: Array.from(c.derriere), sur: Array.from(c.sur) },
       listeSaisie: this.listeSaisie, coupures: this.coupures, secoursDe: this.secoursDe, saisieJour: this.saisieJour, tSecours: this.tSecours, whSaisis: this.whSaisis,
@@ -689,7 +771,9 @@ export class Vie {
   charger(json: string): this {
     const d = JSON.parse(json);
     if (d.version !== 1) throw new Error(`sauvegarde de version inconnue : ${d.version}`);
-    if (d.habitants.length !== this.habitants.length || d.postes.length !== this.postes.length) throw new Error('sauvegarde d’un autre quartier');
+    if (d.quartier !== this.quartier.nom || d.habitants.length !== this.habitants.length || d.postes.length !== this.postes.length) {
+      throw new Error('sauvegarde d’un autre quartier');
+    }
     this.graine = d.graine; this.hasard.etat = d.hasard;
     this.horloge.t = d.t; this.horloge.dureeJour = d.dureeJour;
     this.reseau.artere = d.artere;

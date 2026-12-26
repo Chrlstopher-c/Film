@@ -28,7 +28,7 @@ RACINE = os.path.dirname(os.path.dirname(ICI))
 SORTIE = os.path.join(RACINE, "jeu", "public", "textures")
 QUALITE = 90
 # plafond par fichier (octets) : au-dela on baisse a 88 puis on adoucit le grain le plus fin
-PLAFOND = {"c": 165_000, "n": 175_000, "r": 128_000}
+PLAFOND = {"c": 160_000, "n": 170_000, "r": 122_000}
 
 
 def registre():

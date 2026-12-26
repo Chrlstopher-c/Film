@@ -24,6 +24,10 @@ export interface FicheCoup extends Fiche {
   cadence: number;
   /** Irrégularité de la cadence (0..1). */
   gigue: number;
+  /** Écart de hauteur d'un coup à l'autre, si les micro-variations ne suffisent pas. */
+  etendue?: number;
+  /** Dispersion stéréo quand le son est répété : les coups ne viennent pas d'un seul point. */
+  epars?: number;
 }
 
 const coup = (recettes: Recette | Recette[], variantes: number, niveau: number, portee: number, envoi: number, priorite: number, cadence = 1, gigue = 0.1, crete = 0.9): FicheCoup =>
@@ -42,7 +46,7 @@ export const COUPS = {
   pas_grille: coup(lesPas('grille'), 4, 0.42, 2.5, 0.3, 3, 1.7, 0.08),
   pas_escalier: coup(lesPas('escalier'), 4, 0.48, 2.5, 0.35, 3, 1.5, 0.08),
   crampons: coup(P.crampons, 5, 0.4, 2, 0.15, 3, 1.5, 0.12),
-  goutte: coup(P.goutte, 6, 0.3, 1.5, 0.6, 1, 0.9, 0.75),
+  goutte: { ...coup(P.goutte, 6, 0.3, 1.5, 0.6, 1, 0.9, 0.75), etendue: 0.3, epars: 0.8 },
   tampon: coup(P.tamponLivret, 3, 0.65, 2, 0.2, 7, 0.4, 0.15),
   guichet: coup(P.guichet, 3, 0.55, 2.5, 0.25, 6, 0.3, 0.2),
   porte_fonte: coup(P.porteFonte, 3, 0.7, 5, 0.4, 6, 0.2, 0.2),
@@ -67,9 +71,9 @@ export const COUPS = {
   maillon: coup(P.maillon, 8, 0.25, 3, 0.2, 2, 12, 0.6, 0.8),
   tic: coup(P.battement(false), 4, 0.32, 1, 0.1, 3, 2.5, 0.004, 0.8),
   tac: coup(P.battement(true), 4, 0.3, 1, 0.1, 3, 2.5, 0.004, 0.8),
-  coup_bielle: coup(P.coupBielle, 5, 0.5, 6, 0.3, 4, 3.2, 0.05),
+  coup_bielle: coup(P.coupBielle, 8, 0.5, 6, 0.3, 4, 3.2, 0.05),
   morceau_charbon: coup(P.bloc, 8, 0.25, 2, 0.15, 1, 6, 0.8, 0.8),
-  contraction: coup(P.contraction, 6, 0.36, 3, 0.4, 1, 1.1, 0.85, 0.7),
+  contraction: { ...coup(P.contraction, 6, 0.36, 3, 0.4, 1, 1.1, 0.85, 0.7), etendue: 0.25, epars: 0.7 },
 } satisfies Record<string, FicheCoup>;
 
 export type NomCoup = keyof typeof COUPS;

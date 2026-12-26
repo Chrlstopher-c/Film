@@ -3,7 +3,7 @@
 import { Alea } from './dsp';
 import type { Banque } from './banque';
 import { COUPS } from './catalogue';
-import type { NomCoup } from './catalogue';
+import type { FicheCoup, NomCoup } from './catalogue';
 import type { NomMatiere } from './matieres';
 
 export type NomNappe = 'jet_vapeur' | 'fuite' | 'piston' | 'bielle' | 'engrenage' | 'echappement' | 'treuil' | 'dynamo' | 'foyer'
@@ -98,7 +98,7 @@ class Atelier {
   /** Un choc à l'instant `t`. */
   choc(nom: NomCoup, t: number, gain: number, vitesse = 1, vers: AudioNode = this.p.sortie, classe = 0): void {
     const s = this.ctx.createBufferSource();
-    s.buffer = this.p.banque.coup(nom, this.al.entier(COUPS[nom].variantes), classe);
+    s.buffer = this.p.banque.tirer(nom, this.al, classe);
     s.playbackRate.value = vitesse;
     const g = this.gain(gain * COUPS[nom].niveau, vers);
     s.connect(g);
@@ -156,7 +156,7 @@ type Fabrique = (a: Atelier, r: Reglages) => Omit<Nappe, 'arreter'>;
 /** Nappe faite d'un son percussif répété à une cadence donnée. */
 export function repetition(nom: NomCoup): (p: Poste) => Nappe {
   return habille((a, r) => {
-    const fiche = COUPS[nom];
+    const fiche: FicheCoup = COUPS[nom];
     const b = new Battue(a.p.t0);
     let reg = { ...r };
     return {
@@ -164,15 +164,19 @@ export function repetition(nom: NomCoup): (p: Poste) => Nappe {
         b.avance(jusqua, a.ctx.currentTime, (t) => {
           const cadence = borne(reg.cadence, fiche.cadence, 0.02, 40);
           let classe = 0;
-          let vitesse = (reg.hauteur ?? 1) * a.al.autour(0.025);
+          let vitesse = (reg.hauteur ?? 1) * a.al.autour(fiche.etendue ?? 0.025);
           if (fiche.recettes.length === 3) {
             const kg = borne(reg.poids, 145, 40, 600);
             classe = kg < 105 ? 0 : kg < 230 ? 1 : 2;
             vitesse *= Math.pow([80, 145, 350][classe]! / kg, 0.12);
           }
           const pair = b.n % 2 ? 0.86 : 1;
-          a.choc(nom, t, borne(reg.intensite, 1, 0, 1.5) * a.al.autour(0.18) * (nom.startsWith('pas_') ? pair : 1), vitesse, a.p.sortie, classe);
-          return (1 / cadence) * a.al.autour(fiche.gigue);
+          const vers = fiche.epars ? a.pan(a.al.entre(-fiche.epars, fiche.epars), a.p.sortie) : a.p.sortie;
+          const force = fiche.epars ? a.al.entre(0.35, 1.2) : a.al.autour(0.18);
+          a.choc(nom, t, borne(reg.intensite, 1, 0, 1.5) * force * (nom.startsWith('pas_') ? pair : 1), vitesse, vers, classe);
+          // très irrégulier : des intervalles de hasard pur, avec des silences et des grappes
+          const attente = fiche.gigue > 0.5 ? Math.min(3, Math.max(0.12, -Math.log(1 - a.al.suivant()))) : a.al.autour(fiche.gigue);
+          return (1 / cadence) * attente;
         });
       },
       regler(n) { reg = { ...reg, ...n }; },
@@ -212,9 +216,9 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
   fuite: habille((a, r) => {
     let i = borne(r.intensite, 0.6, 0, 1);
     const sortie = a.gain(0);
-    const h = r.hauteur ?? 1;
-    a.tourne('fuite', h, sortie);
-    a.tourne('vapeur', 1.7 * h, a.filtre('highpass', 5000, 0.7, a.gain(0.18, sortie)));
+    let h = r.hauteur ?? 1;
+    const s1 = a.tourne('fuite', h, sortie);
+    const s2 = a.tourne('vapeur', 1.7 * h, a.filtre('highpass', 5000, 0.7, a.gain(0.18, sortie)));
     const eg = new Errance(sortie.gain, a.al, a.p.t0, 0.3 + 0.7 * i, 0.22, 0.4);
     const crachat = new Battue(a.p.t0 + 0.4);
     return {
@@ -225,7 +229,11 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
           return a.al.entre(0.7, 4);
         });
       },
-      regler(n) { i = borne(n.intensite, i, 0, 1); eg.base = 0.3 + 0.7 * i; },
+      regler(n, t) {
+        i = borne(n.intensite, i, 0, 1);
+        eg.base = 0.3 + 0.7 * i;
+        if (n.hauteur) { h = n.hauteur; s1.playbackRate.setTargetAtTime(h, t, 0.1); s2.playbackRate.setTargetAtTime(1.7 * h, t, 0.1); }
+      },
     };
   }),
 
@@ -238,13 +246,16 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
     const b = new Battue(a.p.t0);
     // quatre échappements par tour de roue, jamais égaux
     const accent = [1, 0.7, 0.86, 0.62];
+    // la pression et la charge flottent : le régime aussi
+    let derive = 0;
     return {
       programmer(j) {
         b.avance(j, a.ctx.currentTime, (t, n) => {
           const vite = Math.min(1.45, Math.max(0.85, Math.pow(cad / 2.6, 0.3)));
-          a.choc('coup_piston', t, accent[n % 4]! * (0.45 + 0.55 * i) * a.al.autour(0.1), h * vite * a.al.autour(0.03));
-          if (n % 2 === 0) a.choc('coup_bielle', t + 0.45 / cad, 0.3, h * a.al.autour(0.03));
-          return (1 / cad) * a.al.autour(0.025) * (n % 4 === 0 ? 1.03 : 0.99);
+          derive = 0.9 * derive + a.al.entre(-0.016, 0.016);
+          a.choc('coup_piston', t, accent[n % 4]! * (0.45 + 0.55 * i) * (1 - 3 * derive) * a.al.autour(0.18), h * vite * a.al.autour(0.05));
+          if (n % 2 === 0) a.choc('coup_bielle', t + (0.45 * a.al.autour(0.08)) / cad, 0.3 * a.al.entre(0.4, 1.4), h * a.al.autour(0.06));
+          return (1 / cad) * (1 + derive) * a.al.autour(0.025) * (n % 4 === 0 ? 1.03 : 0.99);
         });
       },
       regler(n, t) {
@@ -264,12 +275,17 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
     const bande = a.filtre('bandpass', 700, 0.8, glisse);
     a.tourne('frottement', 0.55, bande);
     const b = new Battue(a.p.t0);
+    let derive = 0;
     return {
       programmer(j) {
         b.avance(j, a.ctx.currentTime, (t, n) => {
-          const demi = 0.5 / cad;
+          derive = 0.88 * derive + a.al.entre(-0.022, 0.022);
+          const demi = (0.5 / cad) * (1 + derive);
           const aller = n % 2 === 0;
-          a.choc('coup_bielle', t, (aller ? 0.95 : 0.6) * (0.5 + 0.5 * i), h * (aller ? 1 : 1.19) * a.al.autour(0.02));
+          const force = (aller ? 0.95 : 0.6) * (0.5 + 0.5 * i) * a.al.entre(0.65, 1.15);
+          a.choc('coup_bielle', t, force, h * (aller ? 1 : 1.19) * a.al.autour(0.06));
+          // le jeu dans le palier : de temps en temps la clavette retape
+          if (a.al.suivant() < 0.14) a.choc('coup_bielle', t + a.al.entre(0.035, 0.09), 0.25 * force, h * a.al.entre(1.25, 1.6));
           // le patin frotte d'un bout à l'autre de la glissière
           glisse.gain.setTargetAtTime(0.2 * i * a.al.autour(0.2), t + demi * 0.12, demi * 0.18);
           glisse.gain.setTargetAtTime(0.015, t + demi * 0.6, demi * 0.14);
@@ -368,7 +384,7 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
     let cad = borne(r.cadence, 1, 0.1, 2);
     let i = borne(r.intensite, 0.8, 0, 1);
     const sortie = a.gain(0.3 + 0.7 * i);
-    const h = r.hauteur ?? 1;
+    let h = r.hauteur ?? 1;
     const s1 = a.tourne('dynamo', cad * h, sortie);
     // une seconde machine voisine, jamais tout à fait au même régime : battements lents
     const s2 = a.tourne('dynamo', cad * h * 0.987, a.gain(0.45, sortie));
@@ -380,6 +396,7 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
       regler(n) {
         cad = borne(n.cadence, cad, 0.1, 2);
         i = borne(n.intensite, i, 0, 1);
+        h = n.hauteur ?? h;
         e1.base = cad * h;
         e2.base = cad * h * 0.987;
         eg.base = 0.3 + 0.7 * i;
@@ -414,7 +431,7 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
   arc_electrique: habille((a, r) => {
     let i = borne(r.intensite, 0.8, 0, 1);
     const sortie = a.gain(0);
-    a.tourne('arc', r.hauteur ?? 1, sortie);
+    const source = a.tourne('arc', r.hauteur ?? 1, sortie);
     const b = new Battue(a.p.t0);
     return {
       programmer(j) {
@@ -427,7 +444,7 @@ export const FABRIQUES: Record<NomNappe, (p: Poste) => Nappe> = {
           return d + a.al.entre(0.02, 0.4) * (1.2 - i);
         });
       },
-      regler(n) { i = borne(n.intensite, i, 0, 1); },
+      regler(n, t) { i = borne(n.intensite, i, 0, 1); if (n.hauteur) source.playbackRate.setTargetAtTime(n.hauteur, t, 0.1); },
     };
   }),
 

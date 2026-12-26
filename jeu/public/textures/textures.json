@@ -27,7 +27,7 @@
   "taille_m": 0.8,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
-  "relief_m": 0.00211
+  "relief_m": 0.00212
  },
  "fonte": {
   "taille_m": 0.6,
@@ -57,13 +57,13 @@
   "taille_m": 1.0,
   "source": "calcul + ambientcg:Rust004, ambientcg:Scratches003, polyhaven:rusty_metal_04",
   "licence": "CC0-1.0",
-  "relief_m": 0.00549
+  "relief_m": 0.00547
  },
  "zinc": {
   "taille_m": 1.0,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
-  "relief_m": 0.01211
+  "relief_m": 0.0121
  },
  "fer_blanc": {
   "taille_m": 0.8,
@@ -141,7 +141,7 @@
   "taille_m": 0.8,
   "source": "calcul",
   "licence": "CC0-1.0",
-  "relief_m": 0.00237
+  "relief_m": 0.00235
  },
  "porcelaine": {
   "taille_m": 0.8,
@@ -165,7 +165,7 @@
   "taille_m": 2.0,
   "source": "calcul + ambientcg:Asphalt031",
   "licence": "CC0-1.0",
-  "relief_m": 0.01699
+  "relief_m": 0.01694
  },
  "toile": {
   "taille_m": 0.6,
@@ -189,7 +189,7 @@
   "taille_m": 1.35,
   "source": "calcul + ambientcg:Concrete034, ambientcg:Rock030",
   "licence": "CC0-1.0",
-  "relief_m": 0.00803
+  "relief_m": 0.00802
  },
  "plaque_sol": {
   "taille_m": 0.8,

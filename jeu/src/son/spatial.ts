@@ -31,10 +31,12 @@ export class Chaine {
   private panner: PannerNode | null = null;
   private readonly ctx: BaseAudioContext;
   private readonly p: Placement;
+  private readonly sec: AudioNode;
 
   constructor(ctx: BaseAudioContext, p: Placement, sec: AudioNode, reverbe: AudioNode, ecoute: Vecteur, t: number) {
     this.ctx = ctx;
     this.p = p;
+    this.sec = sec;
     this.entree = ctx.createGain();
     this.vol = ctx.createGain();
     this.filtre = ctx.createBiquadFilter();
@@ -43,20 +45,23 @@ export class Chaine {
     this.envoi = ctx.createGain();
     this.entree.connect(this.vol);
     this.vol.connect(this.filtre);
-    if (p.position) {
-      const n = ctx.createPanner();
-      n.panningModel = 'equalpower';
-      n.distanceModel = 'inverse';
-      n.refDistance = p.portee;
-      n.rolloffFactor = 1;
-      this.panner = n;
-      this.filtre.connect(n);
-      n.connect(sec);
-      this.poser(p.position, t, true);
-    } else this.filtre.connect(sec);
+    if (p.position) this.spatialiser(p.position, t);
+    else this.filtre.connect(sec);
     this.filtre.connect(this.envoi);
     this.envoi.connect(reverbe);
     this.actualiser(ecoute, t, true);
+  }
+
+  private spatialiser(v: Vecteur, t: number): void {
+    const n = this.ctx.createPanner();
+    n.panningModel = 'equalpower';
+    n.distanceModel = 'inverse';
+    n.refDistance = this.p.portee;
+    n.rolloffFactor = 1;
+    this.panner = n;
+    this.filtre.connect(n);
+    n.connect(this.sec);
+    this.poser(v, t, true);
   }
 
   private poser(v: Vecteur, t: number, tout_de_suite = false): void {
@@ -72,7 +77,11 @@ export class Chaine {
 
   placer(v: Vecteur, ecoute: Vecteur, t: number): void {
     this.p.position = v;
-    this.poser(v, t);
+    if (this.panner) this.poser(v, t);
+    else {
+      this.filtre.disconnect(this.sec);
+      this.spatialiser(v, t);
+    }
     this.actualiser(ecoute, t);
   }
 

@@ -4,7 +4,7 @@ Sous-système : [Personnages principaux](README.md). Famille : greffes et chimè
 
 ## 2. Fonction
 
-Elle monte des pièces sans poinçon, à la frontière du réseau des [Souffleurs](../factions/souffleurs.md) : elle travaille dans leur [cabine](../../ville/interieurs/atelier-clandestin-des-souffleurs.md), prend ses honoraires en pièces et en vapeur, et n'obéit à aucun de leurs horaires. Trois des reprises sur le corps d'Anselme viennent d'elle. Quand la Souffleuse Octavie Brasure veut les six cylindres de fer, c'est Pélagie qui refuse d'ouvrir la calotte.
+Elle monte des pièces sans poinçon, à la frontière du réseau des [Souffleurs](../factions/souffleurs.md) : elle travaille dans leur [cabine](../../ville/interieurs/atelier-clandestin-des-souffleurs.md), prend ses honoraires en pièces et en vapeur, et n'obéit à aucun de leurs horaires. Le réseau la compte parmi les siens ; elle, non. Trois des reprises sur le corps d'Anselme viennent d'elle. Quand la Souffleuse Octavie Brasure veut les six cylindres de fer, c'est Pélagie qui refuse d'ouvrir la calotte.
 
 ## 3. Principe et calculs
 
@@ -72,14 +72,14 @@ Elle parle peu et par pièces : « Filet de droite. » « Pas celle-là. » Elle
 | Champ | Valeur |
 |---|---|
 | Fonction | Gabarit des semelles de compensation |
-| Matière | Semelle de sabot en bronze, arrachée de sa jambe droite avant la saisie |
+| Matière | Semelle de sabot en bronze, détachée de sa jambe droite avant la saisie |
 | Cotes (mm) | 220 × 110 × 9 ; trois encoches à 10, 20 et 30 |
 | Liaison | Au bout d'une chaînette, au rail |
 | Usure | Bord de talon biseauté par ses propres pas ; encoches ajoutées à la lime |
 | Son | Heurt clair contre le rail quand la salle tourne |
 | Défaillance | Encoche usée : la semelle d'un client boite d'un millimètre de plus |
 
-La jambe qui allait avec a sans doute été vissée sur quelqu'un qui marche. Elle regarde les pieds gauches dans la rue et compare.
+La jambe qui allait avec a sans doute été vissée sur quelqu'un qui marche. Dans la rue, elle regarde les sabots droits et compare.
 
 ### SOC-PERSO-GREF-06 Secret : la neuvième anche
 
@@ -104,7 +104,7 @@ Il ne sait pas pourquoi elle a refusé les cylindres à Octavie. Il croit qu'ell
 
 ## 6. Pannes et réparation de fortune
 
-Galet bloqué : un coup de maillet et de la graisse chaude. Broche perdue : une clé carrée en travers du coude, qu'il faut retirer pour fuir. Jambes louées non rendues : le Posé la dénonce au rythme sur la conduite, sans la nommer. Elle meurt froide à son rail si la nourrice s'arrête : 6,5 kg d'eau ne tiennent pas une nuit sans injection.
+Galet bloqué : un coup de maillet et de la graisse chaude. Broche perdue : une clé carrée en travers du coude, qu'il faut retirer pour fuir. Jambes louées non rendues : le Posé la dénonce au rythme sur la conduite, sans la nommer. Elle meurt froide à son rail si la nourrice s'arrête : une cuve immobile est sous 4 bar en 3 h 20 (K-E09).
 
 ## 7. Pour la 3D
 

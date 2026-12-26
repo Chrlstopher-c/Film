@@ -12,6 +12,8 @@ Il porte le film et son moteur : deux moitiés de deux moules, deux esprits, un 
 
 **L'eau de tête.** La réserve tient 8 h (K-T04), le quart en dure 12 (K-A02). Il lui manque 4 h à 60 g/h (K-T02), soit **240 g d'eau** à chaque fin de poste. Au-dessus de 48 °C la moitié gauche se met à tourner ([mémoire et double esprit](../../automate/regulateur/memoire-et-double-esprit.md)) ; à 60 °C il se dérègle (K-T01). Refaire le plein au robinet de nef laisse la façade sans chauffeur, et le [Pointeur](../../energie/chaudiere-mere/equipes-de-chauffe.md) poinçonne la façade ouverte : il attend la relève.
 
+**Le chapeau.** Une de ses tulipes de fer porte un chapeau embouti dans un bouchon de burette par [Norbert](le-bras-de-poutre.md).
+
 **Le corps.** 1,84 m, 145 kg (K-C01). À droite, laiton et acier de série VII ; à gauche, fer noir riveté de série III (K-C03). La [couture](../../automate/couture-des-deux-moities/cicatrices-et-reprises.md) descend du front au bassin.
 
 ## 4. Unités P4
@@ -29,7 +31,7 @@ Il porte le film et son moteur : deux moitiés de deux moules, deux esprits, un 
 | 92 | Vis 19 cisaillée, remplacée par une vis III trop longue de 8 mm | Seule tête noire de la file droite |
 | 93, F9 J14 | Une Grosse-Tête de série IX est livrée près de son poste de recharge | Premier trou dans la bande du tambour de vue |
 | 94, F8 J13 | Devant la grille, le bras de fer monte et reste levé | Début du film |
-| 94, F9 J13 | Restitution : bras, jambe, demi-visage et capotage gauches rendus, 43 kg | Demi-châssis loué 0,2 th par jour ; 102 kg |
+| 94, F9, avant J13 | Restitution : bras, jambe, demi-visage et capotage gauches rendus, 43 kg | Demi-châssis loué 0,2 th par jour ; 102 kg |
 
 La date de sa droite est 81, celle de sa gauche 52 : au moment du film, une moitié a treize ans, l'autre quarante-deux. Les six cylindres de mémoire de gauche tiennent la vie entière de III-6158.
 

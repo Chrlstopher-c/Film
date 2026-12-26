@@ -197,11 +197,11 @@ def porcelaine():
     a = faiencage(g + 5, 18, 0.022) * zone
     b = faiencage(g + 7, 52, 0.04) * seuil(bruit(g + 9, 2.4, 3, 60), 0.22, 0.6)
     fil = np.clip(a + b * 0.6, 0, 1)
-    c = melange(c, (0.24, 0.185, 0.115), fil * 0.6)
+    c = melange(c, (0.17, 0.125, 0.075), fil * 0.72)
     r = melange(r, 0.3, fil)
     h = h - fil * 0.00004
-    voile_s = seuil(bruit(g + 10, 2.9, 3, 90), 0.20, 1.2)
-    c, r = suie(c, r, voile_s, 0.14)
+    voile_s = seuil(bruit(g + 10, 2.5, 5, 90), 0.36, 1.2)
+    c, r = suie(c, r, voile_s, 0.22)
     mouche = flou(lisse(2.8, 3.5, bruit(g + 11, 0.6, 90, 280)), 0.6)
     c, r = suie(c, r, mouche, 0.6)
     ray = rayures(g + 12, 40, (20, 120), 0.9, 1.6, 0.6, 0.5)

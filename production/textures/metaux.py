@@ -13,6 +13,7 @@ LAITON = (0.85, 0.66, 0.36)
 CUIVRE = (0.90, 0.56, 0.45)
 BRONZE = (0.64, 0.45, 0.27)
 FER = (0.53, 0.50, 0.47)
+CAMBOUIS = (0.032, 0.019, 0.009)       # suie grasse, plus brune que la suie seche
 
 
 def rayures_scan(nom, decalage=(0, 0), tourne=False):
@@ -58,10 +59,10 @@ def base_metal(graine, teinte, ternie, profonde, *, couv_ternie, couv_profonde, 
     # voile d'oxydation : grandes nappes aux bords fondus, a peine liserees
     tache = n1 + 0.06 * n2 + 0.35 * nuage
     t = seuil(tache, couv_ternie, 1.0)
-    c = melange(c, melange(teinte, ternie, 0.68), t * np.clip(0.85 + 0.12 * n2, 0, 1))
+    c = melange(c, melange(teinte, ternie, 0.58), t * np.clip(0.85 + 0.12 * n2, 0, 1))
     r = melange(r, rug_ternie + 0.025 * n3, t)
     lisere = np.exp(-((t - 0.45) / 0.14) ** 2) * lisse(-0.2, 1.4, bruit(graine + 7, 2.0, 6, 80))
-    c = melange(c, ternie, lisere * 0.35)
+    c = melange(c, ternie, lisere * 0.25)
 
     # oxydation profonde : petits foyers au milieu des nappes
     d = seuil(0.7 * tache + 1.1 * bruit(graine + 6, 2.8, 8, 120), couv_profonde, 1.3)
@@ -98,7 +99,8 @@ def base_metal(graine, teinte, ternie, profonde, *, couv_ternie, couv_profonde, 
 
     # suie : voile par nappes, plus dense par endroits, et quelques mouchetures
     s = seuil(bruit(graine + 22, 2.8, 6, 90), suie_couv, 1.1) * np.clip(0.85 + 0.08 * n3, 0, 1)
-    c, r = suie(c, r, s, 0.45)
+    c = melange(c, CAMBOUIS, s * 0.45)
+    r = melange(r, 0.92, s * 0.45)
     mouchetis = flou(lisse(2.9, 3.6, bruit(graine + 23, 0.6, 90, 260)) * lisse(-0.2, 1.2, nuage), 0.6)
     c, r = suie(c, r, mouchetis, 0.7)
     h += s * 0.000015
@@ -211,7 +213,7 @@ def fonte():
 
 def acier():
     c, h, r, p = base_metal(700, (0.56, 0.545, 0.52), (0.25, 0.20, 0.145), (0.13, 0.062, 0.028),
-                            couv_ternie=0.24, couv_profonde=0.045, rug=0.34, rug_ternie=0.50,
+                            couv_ternie=0.16, couv_profonde=0.035, rug=0.34, rug_ternie=0.50,
                             rayer=0.9, huile=1.2, suie_couv=0.15, taille=0.6, trous=0.2)
     # stries d'usinage : passes d'outil fines et irregulieres
     fil = 0.55 * bruit(701, 0.6, 30, 420, etire=(60, 1))

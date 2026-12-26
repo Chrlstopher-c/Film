@@ -1,28 +1,31 @@
 {
  "reel": {
-  "avant_demarrage_duree_s": 1.29,
-  "demarrage_ms": 2034,
-  "horloge_audio_pc": 90,
-  "programmation_pc_fil_principal": 2.4,
-  "programmation_pire_ms": 10.5,
+  "avant_demarrage_duree_s": 1.25,
+  "demarrage_ms": 1355,
+  "horloge_audio_pc": 100,
+  "programmation_pc_fil_principal": 2,
+  "programmation_pire_ms": 5.7,
   "voix": 41,
-  "endormies": 38,
+  "endormies": 35,
   "couches": 7,
-  "crete_avant_limiteur": 0.99,
+  "crete_avant_limiteur": 0.96,
   "apres_arret": {
-   "voix": 2,
+   "voix": 4,
    "endormies": 0,
    "couches": 5,
-   "calculBanque": 1478
+   "calculBanque": 939
   },
   "actifs_apres_arret": 0
  },
+ "controles": {
+  "rates": []
+ },
  "boucles": {
-  "queue_rue_s": 1.45,
+  "queue_rue_s": 1.44,
   "queue_halle_s": 3.42,
-  "queue_galerie_s": 2.61,
-  "queue_salle_s": 0.88,
-  "queue_tuyau_s": 1.51,
+  "queue_galerie_s": 2.6,
+  "queue_salle_s": 1,
+  "queue_tuyau_s": 1.41,
   "jet_vapeur": {
    "correlation_max": 0.32,
    "retard_s": 6.05
@@ -32,7 +35,7 @@
    "retard_s": 5.2
   },
   "foyer": {
-   "correlation_max": 0.51,
+   "correlation_max": 0.5,
    "retard_s": 14.6
   },
   "dynamo": {
@@ -52,8 +55,8 @@
    "retard_s": 11.15
   },
   "piston": {
-   "correlation_max": 0.85,
-   "retard_s": 2.3
+   "correlation_max": 0.63,
+   "retard_s": 12.45
   },
   "engrenage": {
    "correlation_max": 0.26,
@@ -64,8 +67,8 @@
    "retard_s": 18.05
   },
   "bielle": {
-   "correlation_max": 0.92,
-   "retard_s": 7.5
+   "correlation_max": 0.36,
+   "retard_s": 2.5
   }
  },
  "erreurs": []

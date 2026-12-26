@@ -1173,6 +1173,7 @@ export async function composerPanneaux(donnees: DonneesPanneaux, options: Option
     h.fillStyle = ht(0); h.fillRect(0, 0, taille, taille);
     atlas.pages.push({ couleur, rugositeMetal, hauteur, taille });
     ctxs.push([c, r, h]);
+    await new Promise<void>((ok) => setTimeout(ok, 0));
   }
 
   let fait = 0;

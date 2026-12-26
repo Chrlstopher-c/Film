@@ -152,12 +152,13 @@ const matieres_1 = require("./matieres");
 const voix_1 = require("./voix");
 // bribes courtes : la synthèse de voix est le calcul le plus cher de la banque
 const MURMURES = ['le joint', 'deux thermes', 'il gèle', 'ta hanche', 'qui a la clé ?', 'pas plus'];
-const BOUCHES = ['jarre', 'chauffeur', 'coursier', 'porte', 'postier', 'veilleur'];
+const PARLEURS = ['jarre', 'chauffeur', 'coursier', 'porte', 'postier', 'veilleur'];
 class Banque {
     coups = new Map();
     matieres = new Map();
     murmures = [];
     attente = null;
+    derniers = new Map();
     /** Temps de calcul cumulé, en millisecondes. */
     calcul = 0;
     ctx;
@@ -193,6 +194,16 @@ class Banque {
         }
         return b;
     }
+    /** Une variante au hasard, jamais deux fois la même de suite (sinon le pas devient une mitraille). */
+    tirer(nom, al, c = 0) {
+        const n = catalogue_1.COUPS[nom].variantes;
+        const avant = this.derniers.get(nom);
+        let v = al.entier(avant === undefined || n < 2 ? n : n - 1);
+        if (avant !== undefined && n > 1 && v >= avant)
+            v++;
+        this.derniers.set(nom, v);
+        return this.coup(nom, v, c);
+    }
     matiere(nom) {
         let b = this.matieres.get(nom);
         if (!b) {
@@ -206,7 +217,7 @@ class Banque {
         const k = i % MURMURES.length;
         let b = this.murmures[k];
         if (!b) {
-            b = this.chrono(() => this.range((0, voix_1.synthetiserVoix)(MURMURES[k], voix_1.VOIX[BOUCHES[k % BOUCHES.length]], this.ctx.sampleRate, k).signal));
+            b = this.chrono(() => this.range((0, voix_1.synthetiserVoix)(MURMURES[k], voix_1.VOIX[PARLEURS[k % PARLEURS.length]], this.ctx.sampleRate, k).signal));
             this.murmures[k] = b;
         }
         return b;
@@ -315,7 +326,7 @@ class Atelier {
     /** Un choc à l'instant `t`. */
     choc(nom, t, gain, vitesse = 1, vers = this.p.sortie, classe = 0) {
         const s = this.ctx.createBufferSource();
-        s.buffer = this.p.banque.coup(nom, this.al.entier(catalogue_1.COUPS[nom].variantes), classe);
+        s.buffer = this.p.banque.tirer(nom, this.al, classe);
         s.playbackRate.value = vitesse;
         const g = this.gain(gain * catalogue_1.COUPS[nom].niveau, vers);
         s.connect(g);
@@ -377,15 +388,19 @@ function repetition(nom) {
                 b.avance(jusqua, a.ctx.currentTime, (t) => {
                     const cadence = borne(reg.cadence, fiche.cadence, 0.02, 40);
                     let classe = 0;
-                    let vitesse = (reg.hauteur ?? 1) * a.al.autour(0.025);
+                    let vitesse = (reg.hauteur ?? 1) * a.al.autour(fiche.etendue ?? 0.025);
                     if (fiche.recettes.length === 3) {
                         const kg = borne(reg.poids, 145, 40, 600);
                         classe = kg < 105 ? 0 : kg < 230 ? 1 : 2;
                         vitesse *= Math.pow([80, 145, 350][classe] / kg, 0.12);
                     }
                     const pair = b.n % 2 ? 0.86 : 1;
-                    a.choc(nom, t, borne(reg.intensite, 1, 0, 1.5) * a.al.autour(0.18) * (nom.startsWith('pas_') ? pair : 1), vitesse, a.p.sortie, classe);
-                    return (1 / cadence) * a.al.autour(fiche.gigue);
+                    const vers = fiche.epars ? a.pan(a.al.entre(-fiche.epars, fiche.epars), a.p.sortie) : a.p.sortie;
+                    const force = fiche.epars ? a.al.entre(0.35, 1.2) : a.al.autour(0.18);
+                    a.choc(nom, t, borne(reg.intensite, 1, 0, 1.5) * force * (nom.startsWith('pas_') ? pair : 1), vitesse, vers, classe);
+                    // très irrégulier : des intervalles de hasard pur, avec des silences et des grappes
+                    const attente = fiche.gigue > 0.5 ? Math.min(3, Math.max(0.12, -Math.log(1 - a.al.suivant()))) : a.al.autour(fiche.gigue);
+                    return (1 / cadence) * attente;
                 });
             },
             regler(n) { reg = { ...reg, ...n }; },
@@ -426,9 +441,9 @@ exports.FABRIQUES = {
     fuite: habille((a, r) => {
         let i = borne(r.intensite, 0.6, 0, 1);
         const sortie = a.gain(0);
-        const h = r.hauteur ?? 1;
-        a.tourne('fuite', h, sortie);
-        a.tourne('vapeur', 1.7 * h, a.filtre('highpass', 5000, 0.7, a.gain(0.18, sortie)));
+        let h = r.hauteur ?? 1;
+        const s1 = a.tourne('fuite', h, sortie);
+        const s2 = a.tourne('vapeur', 1.7 * h, a.filtre('highpass', 5000, 0.7, a.gain(0.18, sortie)));
         const eg = new Errance(sortie.gain, a.al, a.p.t0, 0.3 + 0.7 * i, 0.22, 0.4);
         const crachat = new Battue(a.p.t0 + 0.4);
         return {
@@ -439,7 +454,15 @@ exports.FABRIQUES = {
                     return a.al.entre(0.7, 4);
                 });
             },
-            regler(n) { i = borne(n.intensite, i, 0, 1); eg.base = 0.3 + 0.7 * i; },
+            regler(n, t) {
+                i = borne(n.intensite, i, 0, 1);
+                eg.base = 0.3 + 0.7 * i;
+                if (n.hauteur) {
+                    h = n.hauteur;
+                    s1.playbackRate.setTargetAtTime(h, t, 0.1);
+                    s2.playbackRate.setTargetAtTime(1.7 * h, t, 0.1);
+                }
+            },
         };
     }),
     piston: habille((a, r) => {
@@ -451,14 +474,17 @@ exports.FABRIQUES = {
         const b = new Battue(a.p.t0);
         // quatre échappements par tour de roue, jamais égaux
         const accent = [1, 0.7, 0.86, 0.62];
+        // la pression et la charge flottent : le régime aussi
+        let derive = 0;
         return {
             programmer(j) {
                 b.avance(j, a.ctx.currentTime, (t, n) => {
                     const vite = Math.min(1.45, Math.max(0.85, Math.pow(cad / 2.6, 0.3)));
-                    a.choc('coup_piston', t, accent[n % 4] * (0.45 + 0.55 * i) * a.al.autour(0.1), h * vite * a.al.autour(0.03));
+                    derive = 0.9 * derive + a.al.entre(-0.016, 0.016);
+                    a.choc('coup_piston', t, accent[n % 4] * (0.45 + 0.55 * i) * (1 - 3 * derive) * a.al.autour(0.18), h * vite * a.al.autour(0.05));
                     if (n % 2 === 0)
-                        a.choc('coup_bielle', t + 0.45 / cad, 0.3, h * a.al.autour(0.03));
-                    return (1 / cad) * a.al.autour(0.025) * (n % 4 === 0 ? 1.03 : 0.99);
+                        a.choc('coup_bielle', t + (0.45 * a.al.autour(0.08)) / cad, 0.3 * a.al.entre(0.4, 1.4), h * a.al.autour(0.06));
+                    return (1 / cad) * (1 + derive) * a.al.autour(0.025) * (n % 4 === 0 ? 1.03 : 0.99);
                 });
             },
             regler(n, t) {
@@ -477,12 +503,18 @@ exports.FABRIQUES = {
         const bande = a.filtre('bandpass', 700, 0.8, glisse);
         a.tourne('frottement', 0.55, bande);
         const b = new Battue(a.p.t0);
+        let derive = 0;
         return {
             programmer(j) {
                 b.avance(j, a.ctx.currentTime, (t, n) => {
-                    const demi = 0.5 / cad;
+                    derive = 0.88 * derive + a.al.entre(-0.022, 0.022);
+                    const demi = (0.5 / cad) * (1 + derive);
                     const aller = n % 2 === 0;
-                    a.choc('coup_bielle', t, (aller ? 0.95 : 0.6) * (0.5 + 0.5 * i), h * (aller ? 1 : 1.19) * a.al.autour(0.02));
+                    const force = (aller ? 0.95 : 0.6) * (0.5 + 0.5 * i) * a.al.entre(0.65, 1.15);
+                    a.choc('coup_bielle', t, force, h * (aller ? 1 : 1.19) * a.al.autour(0.06));
+                    // le jeu dans le palier : de temps en temps la clavette retape
+                    if (a.al.suivant() < 0.14)
+                        a.choc('coup_bielle', t + a.al.entre(0.035, 0.09), 0.25 * force, h * a.al.entre(1.25, 1.6));
                     // le patin frotte d'un bout à l'autre de la glissière
                     glisse.gain.setTargetAtTime(0.2 * i * a.al.autour(0.2), t + demi * 0.12, demi * 0.18);
                     glisse.gain.setTargetAtTime(0.015, t + demi * 0.6, demi * 0.14);
@@ -578,7 +610,7 @@ exports.FABRIQUES = {
         let cad = borne(r.cadence, 1, 0.1, 2);
         let i = borne(r.intensite, 0.8, 0, 1);
         const sortie = a.gain(0.3 + 0.7 * i);
-        const h = r.hauteur ?? 1;
+        let h = r.hauteur ?? 1;
         const s1 = a.tourne('dynamo', cad * h, sortie);
         // une seconde machine voisine, jamais tout à fait au même régime : battements lents
         const s2 = a.tourne('dynamo', cad * h * 0.987, a.gain(0.45, sortie));
@@ -590,6 +622,7 @@ exports.FABRIQUES = {
             regler(n) {
                 cad = borne(n.cadence, cad, 0.1, 2);
                 i = borne(n.intensite, i, 0, 1);
+                h = n.hauteur ?? h;
                 e1.base = cad * h;
                 e2.base = cad * h * 0.987;
                 eg.base = 0.3 + 0.7 * i;
@@ -622,7 +655,7 @@ exports.FABRIQUES = {
     arc_electrique: habille((a, r) => {
         let i = borne(r.intensite, 0.8, 0, 1);
         const sortie = a.gain(0);
-        a.tourne('arc', r.hauteur ?? 1, sortie);
+        const source = a.tourne('arc', r.hauteur ?? 1, sortie);
         const b = new Battue(a.p.t0);
         return {
             programmer(j) {
@@ -636,7 +669,8 @@ exports.FABRIQUES = {
                     return d + a.al.entre(0.02, 0.4) * (1.2 - i);
                 });
             },
-            regler(n) { i = borne(n.intensite, i, 0, 1); },
+            regler(n, t) { i = borne(n.intensite, i, 0, 1); if (n.hauteur)
+                source.playbackRate.setTargetAtTime(n.hauteur, t, 0.1); },
         };
     }),
     verin: (p) => repetition('verin_course')(p),
@@ -844,7 +878,7 @@ exports.COUPS = {
     pas_grille: coup(lesPas('grille'), 4, 0.42, 2.5, 0.3, 3, 1.7, 0.08),
     pas_escalier: coup(lesPas('escalier'), 4, 0.48, 2.5, 0.35, 3, 1.5, 0.08),
     crampons: coup(P.crampons, 5, 0.4, 2, 0.15, 3, 1.5, 0.12),
-    goutte: coup(P.goutte, 6, 0.3, 1.5, 0.6, 1, 0.9, 0.75),
+    goutte: { ...coup(P.goutte, 6, 0.3, 1.5, 0.6, 1, 0.9, 0.75), etendue: 0.3, epars: 0.8 },
     tampon: coup(P.tamponLivret, 3, 0.65, 2, 0.2, 7, 0.4, 0.15),
     guichet: coup(P.guichet, 3, 0.55, 2.5, 0.25, 6, 0.3, 0.2),
     porte_fonte: coup(P.porteFonte, 3, 0.7, 5, 0.4, 6, 0.2, 0.2),
@@ -869,9 +903,9 @@ exports.COUPS = {
     maillon: coup(P.maillon, 8, 0.25, 3, 0.2, 2, 12, 0.6, 0.8),
     tic: coup(P.battement(false), 4, 0.32, 1, 0.1, 3, 2.5, 0.004, 0.8),
     tac: coup(P.battement(true), 4, 0.3, 1, 0.1, 3, 2.5, 0.004, 0.8),
-    coup_bielle: coup(P.coupBielle, 5, 0.5, 6, 0.3, 4, 3.2, 0.05),
+    coup_bielle: coup(P.coupBielle, 8, 0.5, 6, 0.3, 4, 3.2, 0.05),
     morceau_charbon: coup(P.bloc, 8, 0.25, 2, 0.15, 1, 6, 0.8, 0.8),
-    contraction: coup(P.contraction, 6, 0.36, 3, 0.4, 1, 1.1, 0.85, 0.7),
+    contraction: { ...coup(P.contraction, 6, 0.36, 3, 0.4, 1, 1.1, 0.85, 0.7), etendue: 0.25, epars: 0.7 },
 };
 const nappe = (niveau, portee, envoi, priorite, duree = 3) => ({ niveau, portee, envoi, priorite, duree });
 exports.NAPPES = {
@@ -1166,40 +1200,46 @@ function sature(s, k) {
 M['./index'] = (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.synthetiserVoix = exports.syllabes = exports.enLettres = exports.analyser = exports.VOIX = exports.LIEUX = exports.lieuDe = exports.hauteurSireneStrate = exports.dosage = exports.activite = exports.NAPPES = exports.COUPS = exports.NOMS_SONS = exports.VOIX_MAX = exports.MoteurSon = exports.Son = void 0;
+exports.synthetiserVoix = exports.syllabes = exports.lireChiffres = exports.enLettres = exports.decouper = exports.analyser = exports.VOIX = exports.LIEUX = exports.lieuDe = exports.hauteurSireneStrate = exports.dosage = exports.activite = exports.NAPPES = exports.COUPS = exports.NOMS_SONS = exports.VOIX_MAX = exports.MoteurSon = exports.Son = void 0;
 // Point d'entrée du son (contrat, section 6). Tout est synthétisé, rien n'est téléchargé.
 const moteur_1 = require("./moteur");
 const voix_1 = require("./voix");
-const dsp_1 = require("./dsp");
 let moteur = null;
-let pret = null;
+let attente = null;
+let prete = false;
+/** Un contexte fourni par le jeu reste à lui : on ne le ferme pas. */
+let aMoi = true;
 /** Sans moteur, la réplique garde sa durée : les sous-titres marchent quand même. */
-function muet(texte, voix) {
-    const notes = (0, voix_1.prosodie)(texte, typeof voix === 'string' ? voix_1.VOIX[voix] : voix, new dsp_1.Alea(1));
-    const syllabes = notes.map((n) => ({ debut: n.debut, duree: n.duree, texte: n.texte, ouverture: 0.5 }));
-    return Object.assign({ duree: notes.reduce((m, n) => Math.max(m, n.debut + n.duree), 0) + 0.25, syllabes }, moteur_1.INERTE);
+function muet(texte, voix, o = {}) {
+    const { syllabes, duree } = (0, voix_1.decouper)(texte, (0, voix_1.timbreDe)(voix), o.graine, o.ton);
+    const v = o.hauteur ?? 1;
+    return Object.assign({ duree: duree / v, syllabes: syllabes.map((s) => ({ ...s, debut: s.debut / v, duree: s.duree / v })) }, moteur_1.INERTE);
 }
 exports.Son = {
     /** À appeler depuis un geste du joueur (clic, touche). La promesse se résout quand tout est calculé. */
     demarrer(options = {}) {
         if (moteur) {
             void moteur.ctx.resume?.();
-            return pret;
+            return attente;
         }
+        aMoi = !options.contexte;
         const ctx = options.contexte ?? new AudioContext({ latencyHint: 'interactive' });
         void ctx.resume();
-        moteur = new moteur_1.MoteurSon(ctx, options);
-        moteur.demarrerHorloge();
-        pret = moteur.preparer();
-        return pret;
+        const m = new moteur_1.MoteurSon(ctx, options);
+        moteur = m;
+        m.demarrerHorloge();
+        attente = m.preparer().then(() => { if (moteur === m)
+            prete = true; });
+        return attente;
     },
-    get pret() { return moteur !== null; },
+    /** Vrai quand la banque et les réverbérations sont calculées. */
+    get pret() { return prete; },
     get moteur() { return moteur; },
     jouer(nom, options) { return moteur ? moteur.jouer(nom, options) : moteur_1.INERTE; },
     boucle(nom, options) { return moteur ? moteur.boucle(nom, options) : moteur_1.INERTE; },
     ambiance(etat) { moteur?.ambiance(etat); },
     parler(texte, voix, position, options) {
-        return moteur ? moteur.parler(texte, voix, position, options) : muet(texte, voix);
+        return moteur ? moteur.parler(texte, voix, position, options) : muet(texte, voix, options);
     },
     preparerParole(texte, voix, ton, graine) { moteur?.preparerParole(texte, voix, ton, graine); },
     ecouteur(position, avant, haut) { moteur?.ecouteur(position, avant, haut); },
@@ -1213,9 +1253,11 @@ exports.Son = {
         if (!moteur)
             return;
         moteur.arreter();
-        void moteur.ctx.close?.();
+        if (aMoi)
+            void moteur.ctx.close?.();
         moteur = null;
-        pret = null;
+        attente = null;
+        prete = false;
     },
 };
 var moteur_2 = require("./moteur");
@@ -1235,7 +1277,9 @@ Object.defineProperty(exports, "LIEUX", { enumerable: true, get: function () { r
 var voix_2 = require("./voix");
 Object.defineProperty(exports, "VOIX", { enumerable: true, get: function () { return voix_2.VOIX; } });
 Object.defineProperty(exports, "analyser", { enumerable: true, get: function () { return voix_2.analyser; } });
+Object.defineProperty(exports, "decouper", { enumerable: true, get: function () { return voix_2.decouper; } });
 Object.defineProperty(exports, "enLettres", { enumerable: true, get: function () { return voix_2.enLettres; } });
+Object.defineProperty(exports, "lireChiffres", { enumerable: true, get: function () { return voix_2.lireChiffres; } });
 Object.defineProperty(exports, "syllabes", { enumerable: true, get: function () { return voix_2.syllabes; } });
 Object.defineProperty(exports, "synthetiserVoix", { enumerable: true, get: function () { return voix_2.synthetiserVoix; } });
 
@@ -1665,15 +1709,16 @@ class MoteurSon {
         const fiche = catalogue_1.COUPS[nom];
         const v = this.voie(nom, o, fiche);
         const al = new dsp_1.Alea(this.banque.graine + ++this.compte * 7919);
+        al.suivant();
         let classe = 0;
-        let vitesse = (o.hauteur ?? 1) * al.autour(nom.startsWith('sirene') || nom === 'cloche_tram' ? 0.004 : 0.03);
+        let vitesse = (o.hauteur ?? 1) * al.autour(fiche.etendue ?? (nom.startsWith('sirene') || nom === 'cloche_tram' ? 0.004 : 0.03));
         if (fiche.recettes.length === 3) {
             const kg = o.poids ?? 145;
             classe = kg < 105 ? 0 : kg < 230 ? 1 : 2;
             vitesse *= Math.pow([80, 145, 350][classe] / kg, 0.12);
         }
         v.volume *= (o.intensite ?? 1) * al.autour(0.08);
-        return this.lancer(v, this.banque.coup(nom, al.entier(fiche.variantes), classe), vitesse) ? this.poignee(v) : exports.INERTE;
+        return this.lancer(v, this.banque.tirer(nom, al, classe), vitesse) ? this.poignee(v) : exports.INERTE;
     }
     /** Son continu (nappe) ou répété (son bref à une cadence). */
     boucle(nom, o = {}) {
@@ -1697,7 +1742,7 @@ class MoteurSon {
     /** Fait parler un Ouvré : voir `VOIX` pour les timbres. */
     parler(texte, voix, position, o = {}) {
         this.nettoyer();
-        const timbre = typeof voix === 'string' ? voix_1.VOIX[voix] : voix;
+        const timbre = (0, voix_1.timbreDe)(voix);
         const r = this.replique(texte, timbre, o.ton, o.graine);
         const tampon = r.tampon;
         const v = this.voie('parole', { ...o, ...(position && { position }) }, { portee: timbre.portee, envoi: 0.25, priorite: 8, niveau: timbre.niveau });
@@ -1707,7 +1752,7 @@ class MoteurSon {
         return Object.defineProperties({ duree: tampon.duration / vitesse, syllabes }, Object.getOwnPropertyDescriptors(p));
     }
     replique(texte, timbre, ton, graine = 0) {
-        const clef = [timbre.organe, timbre.hauteur, timbre.debit, ton ?? '', graine, texte].join('|');
+        const clef = [...Object.values(timbre), ton ?? '', graine, texte].join('|');
         let r = this.repliques.get(clef);
         if (!r) {
             const s = (0, voix_1.synthetiserVoix)(texte, timbre, this.ctx.sampleRate, graine, ton);
@@ -1722,7 +1767,7 @@ class MoteurSon {
     }
     /** Calcule une réplique d'avance (quelques dizaines de ms), pour qu'elle parte sans à-coup. */
     preparerParole(texte, voix, ton, graine = 0) {
-        this.replique(texte, typeof voix === 'string' ? voix_1.VOIX[voix] : voix, ton, graine);
+        this.replique(texte, (0, voix_1.timbreDe)(voix), ton, graine);
     }
     nettoyer() {
         const t = this.ctx.currentTime;
@@ -1793,6 +1838,9 @@ class MoteurSon {
         }
         this.voies = [];
         this.amb.arreter(this.ctx.currentTime);
+        // le temps du fondu, puis plus rien n'atteint la sortie (contexte prêté par le jeu)
+        if (typeof setTimeout === 'function')
+            setTimeout(() => this.melange.disconnect(), 250);
     }
 }
 exports.MoteurSon = MoteurSon;
@@ -2655,9 +2703,11 @@ class Chaine {
     panner = null;
     ctx;
     p;
+    sec;
     constructor(ctx, p, sec, reverbe, ecoute, t) {
         this.ctx = ctx;
         this.p = p;
+        this.sec = sec;
         this.entree = ctx.createGain();
         this.vol = ctx.createGain();
         this.filtre = ctx.createBiquadFilter();
@@ -2666,22 +2716,24 @@ class Chaine {
         this.envoi = ctx.createGain();
         this.entree.connect(this.vol);
         this.vol.connect(this.filtre);
-        if (p.position) {
-            const n = ctx.createPanner();
-            n.panningModel = 'equalpower';
-            n.distanceModel = 'inverse';
-            n.refDistance = p.portee;
-            n.rolloffFactor = 1;
-            this.panner = n;
-            this.filtre.connect(n);
-            n.connect(sec);
-            this.poser(p.position, t, true);
-        }
+        if (p.position)
+            this.spatialiser(p.position, t);
         else
             this.filtre.connect(sec);
         this.filtre.connect(this.envoi);
         this.envoi.connect(reverbe);
         this.actualiser(ecoute, t, true);
+    }
+    spatialiser(v, t) {
+        const n = this.ctx.createPanner();
+        n.panningModel = 'equalpower';
+        n.distanceModel = 'inverse';
+        n.refDistance = this.p.portee;
+        n.rolloffFactor = 1;
+        this.panner = n;
+        this.filtre.connect(n);
+        n.connect(this.sec);
+        this.poser(v, t, true);
     }
     poser(v, t, tout_de_suite = false) {
         const n = this.panner;
@@ -2700,7 +2752,12 @@ class Chaine {
     }
     placer(v, ecoute, t) {
         this.p.position = v;
-        this.poser(v, t);
+        if (this.panner)
+            this.poser(v, t);
+        else {
+            this.filtre.disconnect(this.sec);
+            this.spatialiser(v, t);
+        }
         this.actualiser(ecoute, t);
     }
     /** Recalcule ce qui dépend de la distance et de l'obstacle. */
@@ -2742,11 +2799,13 @@ exports.Chaine = Chaine;
 M['./voix'] = (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.VOIX = void 0;
+exports.timbreDe = exports.VOIX = void 0;
 exports.enLettres = enLettres;
+exports.lireChiffres = lireChiffres;
 exports.syllabes = syllabes;
 exports.analyser = analyser;
 exports.prosodie = prosodie;
+exports.decouper = decouper;
 exports.synthetiserVoix = synthetiserVoix;
 // Voix des Ouvrés : un texte français devient une prosodie jouée par un organe mécanique.
 const dsp_1 = require("./dsp");
@@ -2765,13 +2824,16 @@ exports.VOIX = {
     chauffeur: { organe: 'vapeur', hauteur: 116, debit: 4.0, rugosite: 0.6, etendue: 0.85, taille: 0.82, niveau: 0.62, portee: 4 },
     bras: { organe: 'chaine', hauteur: 290, debit: 5.2, rugosite: 0.5, etendue: 0.9, taille: 1.0, niveau: 0.6, portee: 5 },
 };
+/** Un nom inconnu venu des données ne doit pas faire tomber le jeu : il parle comme un postier. */
+const timbreDe = (v) => (typeof v === 'string' ? exports.VOIX[v] ?? exports.VOIX.postier : v);
+exports.timbreDe = timbreDe;
 const FORMANTS = {
     a: [760, 1220, 1], ai: [560, 1800, 0.75], e: [420, 2000, 0.55], i: [290, 2350, 0.3], o: [460, 860, 0.7], u: [310, 1750, 0.35],
     ou: [320, 740, 0.3], eu: [430, 1420, 0.55], an: [660, 980, 0.9], on: [450, 720, 0.6], in: [640, 1620, 0.7], neutre: [500, 1450, 0.5],
 };
 const UNITES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix sept', 'dix huit', 'dix neuf'];
 const DIZAINES = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre vingt', 'quatre vingt'];
-/** Nombre entier en toutes lettres (jusqu'à 999 999). */
+/** Nombre entier en toutes lettres (jusqu'à 999 999 999). */
 function enLettres(n) {
     if (n < 20)
         return UNITES[n];
@@ -2790,6 +2852,10 @@ function enLettres(n) {
         const m = Math.floor(n / 1000);
         return (m > 1 ? enLettres(m) + ' ' : '') + 'mille' + (n % 1000 ? ' ' + enLettres(n % 1000) : '');
     }
+    if (n < 1e9) {
+        const m = Math.floor(n / 1e6);
+        return enLettres(m) + (m > 1 ? ' millions' : ' million') + (n % 1e6 ? ' ' + enLettres(n % 1e6) : '');
+    }
     return String(n).split('').map((c) => UNITES[Number(c)]).join(' ');
 }
 const VOY = 'aàâäeéèêëiîïoôöuùûüyœæ';
@@ -2800,6 +2866,37 @@ const NOYAUX = [
 ];
 const SIMPLES = { a: 'a', à: 'a', â: 'a', ä: 'a', e: 'neutre', é: 'e', è: 'ai', ê: 'ai', ë: 'ai', i: 'i', î: 'i', ï: 'i', y: 'i', o: 'o', ô: 'o', ö: 'o', u: 'u', ù: 'u', û: 'u', ü: 'u', œ: 'eu', æ: 'e' };
 const PLEINS_EN_ENT = new Set(['vent', 'cent', 'dent', 'argent', 'accident', 'absent', 'content', 'moment', 'comment', 'parent', 'urgent', 'agent', 'souvent', 'pourtant', 'lent', 'talent', 'serpent', 'présent']);
+const SYMBOLES = {
+    th: 'thermes', TH: 'thermes', Th: 'thermes', kg: 'kilos', g: 'grammes', t: 'tonnes', km: 'kilomètres', m: 'mètres', 'm³': 'mètres cubes', cm: 'centimètres', mm: 'millimètres',
+    L: 'litres', mL: 'millilitres', s: 'secondes', min: 'minutes', W: 'watts', kW: 'kilowatts', MW: 'mégawatts', Wh: 'wattheures', kWh: 'kilowattheures', V: 'volts', A: 'ampères', Ah: 'ampères heures',
+};
+const SYMBOLE = new RegExp(`(\\d)\\s*(${Object.keys(SYMBOLES).sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}³])`, 'gu');
+/** « 05 » se lit « zéro cinq », comme le matricule « 0417 ». */
+const lireEntier = (n) => {
+    const zeros = n.length - n.replace(/^0+(?=\d)/, '').length;
+    return 'zéro '.repeat(zeros) + enLettres(Number(n));
+};
+const ordinal = (n) => enLettres(n).replace(/cinq$/, 'cinqu').replace(/neuf$/, 'neuv').replace(/e$/, '') + 'ième';
+/** Prix, heures, matricules, unités : tout ce qui s'écrit en chiffres sur une plaque se dit en mots. */
+function lireChiffres(texte) {
+    // sur une plaque toute en capitales, « A » veut dire « à », pas « ampères »
+    const capitales = !/\p{Ll}/u.test(texte);
+    return texte
+        .replace(/[\u00a0\u202f]/g, ' ')
+        .replace(/(\d) (?=\d{3}(?!\d))/g, '$1')
+        .replace(/[nN]°\s*/g, ' numéro ')
+        .replace(/°\s*[cC]?/g, ' degrés ')
+        .replace(/%/g, ' pour cent ')
+        .replace(/\+/g, ' plus ')
+        .replace(/(^|[\s(:])[−-](?=\d)/g, '$1 moins ')
+        .replace(/(\d+)\s*[hH](?!\p{L})(?:\s*(\d{1,2})(?!\d))?/gu, (_, h, m) => ` ${Number(h) === 1 ? 'une heure' : `${lireEntier(h)} heures`} ${m && Number(m) ? enLettres(Number(m)) : ''} `)
+        .replace(/(?<!\d)1\s*(?:er)(?!\p{L})/gu, ' premier ')
+        .replace(/(?<!\d)1\s*(?:re|ère)(?!\p{L})/gu, ' première ')
+        .replace(/(\d+)(?:e|ème)(?!\p{L})/gu, (_, n) => ` ${ordinal(Number(n))} `)
+        .replace(SYMBOLE, (tout, d, u) => (capitales && u.length === 1 ? tout : `${d} ${SYMBOLES[u]}`))
+        .replace(/(\d+),(\d+)/g, (_, a, b) => ` ${lireEntier(a)} virgule ${lireEntier(b)} `)
+        .replace(/\d+/g, (n) => ` ${lireEntier(n)} `);
+}
 function classe(c) {
     if (!c)
         return 'aucune';
@@ -2863,18 +2960,17 @@ function syllabes(mot) {
     return out;
 }
 function analyser(texte) {
-    const prep = texte.toLowerCase()
+    const prep = lireChiffres(texte).toLowerCase()
         .replace(/\.{2,}/g, '…')
-        .replace(/(\d)\s*th\b/g, (_, d) => `${d} thermes`)
-        .replace(/\d+/g, (n) => ` ${enLettres(Number(n))} `)
         .replace(/[’']/g, '');
     const groupes = [];
     let mots = [];
     for (const j of prep.match(/[a-zàâäéèêëîïôöùûüçœæ]+|[.!?…,;:—]/g) ?? []) {
         if (/[.!?…,;:—]/.test(j)) {
             const prec = groupes[groupes.length - 1];
+            // « ?! » reste une question
             if (!mots.length) {
-                if (prec && /[!?…]/.test(j))
+                if (prec && prec.ponct !== '?' && /[!?…]/.test(j))
                     prec.ponct = j;
                 continue;
             }
@@ -2984,6 +3080,8 @@ const scie = (ph, dph) => {
     }
     return v;
 };
+/** Saturation de l'anche : approximation rapide de tanh. */
+const doux = (x) => (x > 3 ? 1 : x < -3 ? -1 : (x * (27 + x * x)) / (27 + 9 * x * x));
 function pistes(notes, voix, sr, n, al) {
     const f0 = new Float32Array(n).fill(voix.hauteur);
     const amp = new Float32Array(n);
@@ -3000,13 +3098,19 @@ function pistes(notes, voix, sr, n, al) {
         c2 *= voix.taille;
         const depart2 = note.consonne === 'nasale' ? 260 : note.consonne === 'liquide' ? c2 * 0.7 : p2;
         const queue = Math.round(0.04 * sr);
+        // glissé de hauteur par produit successif : une puissance par note, pas par échantillon
+        let f = voix.hauteur * Math.pow(2, note.h0 / 12);
+        const raison = Math.pow(2, (note.h1 - note.h0) / (12 * Math.max(1, L)));
+        const grain0 = voix.rugosite * 0.035;
         for (let k = 0; k < L + queue && d + k < n; k++) {
             const i = d + k;
             const x = Math.min(1, k / L);
             const glisse = Math.min(1, k / (0.045 * sr));
             f1[i] = p1 + (c1 - p1) * glisse;
             f2[i] = depart2 + (c2 - depart2) * glisse;
-            f0[i] = voix.hauteur * Math.pow(2, (note.h0 + (note.h1 - note.h0) * x) / 12) * (1 + jit[i] * voix.rugosite * 0.035);
+            f0[i] = f * (1 + jit[i] * grain0);
+            if (k < L)
+                f *= raison;
             const t = k / sr;
             let a = Math.min(1, t / note.attaque) * (1 - 0.3 * x) * (k < L ? 1 : Math.max(0, 1 - (k - L) / queue));
             if (note.consonne === 'liquide' && t < 0.07)
@@ -3044,6 +3148,8 @@ function formants(src, p, sr, q1, q2, g1, g2) {
         a[i] = a[i] * g1 + b[i] * g2;
     return a;
 }
+/** Résonance étroite qui suit la note, au rang donné. */
+const suit = (s, sr, f0, rang, q) => (0, dsp_1.filtre)(s, sr, 'bande', (t) => f0[Math.min(f0.length - 1, Math.round(t * sr))] * rang, q);
 const fois = (s, amp) => {
     for (let i = 0; i < s.length; i++)
         s[i] = s[i] * amp[i];
@@ -3061,13 +3167,20 @@ function consonnes(out, notes, sr, al, clac, force) {
         }
     }
 }
-/** Synthèse d'une réplique entière. Rend le signal et le découpage pour animer l'Ouvré. */
-function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
+/** Découpage d'une réplique sans la synthétiser : sous-titres et animation, avec ou sans son. */
+function decouper(texte, voix, graine = 0, ton) {
     const al = new dsp_1.Alea((0, dsp_1.graineDe)(texte + voix.organe + voix.hauteur) + graine);
     const notes = prosodie(texte, voix, al, ton);
     const fin = notes.reduce((m, x) => Math.max(m, x.debut + x.duree), 0);
     const queue = voix.organe === 'cloche' || voix.organe === 'chaine' ? 0.7 : 0.25;
-    const n = Math.round((fin + queue) * sr);
+    const syllabes = notes.map((x) => ({ debut: x.debut, duree: x.duree, texte: x.texte, ouverture: FORMANTS[x.voyelle][2] * Math.min(1, x.force) }));
+    return { al, notes, syllabes, duree: fin + queue };
+}
+/** Synthèse d'une réplique entière. Rend le signal et le découpage pour animer l'Ouvré. */
+function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
+    const { al, notes, syllabes: decoupage, duree } = decouper(texte, voix, graine, ton);
+    const fin = notes.reduce((m, x) => Math.max(m, x.debut + x.duree), 0);
+    const n = Math.round(duree * sr);
     const p = pistes(notes, voix, sr, n, al);
     let out = new Float32Array(n);
     const src = new Float32Array(n);
@@ -3081,7 +3194,7 @@ function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
             a -= Math.floor(a);
             b += d * 1.0083;
             b -= Math.floor(b);
-            src[i] = Math.tanh((scie(a, d) + 0.7 * scie(b, d)) * (1.1 + r)) * (1 + r * 0.6 * grum[i]) * p.amp[i];
+            src[i] = doux((scie(a, d) + 0.7 * scie(b, d)) * (1.1 + r)) * (1 + r * 0.6 * grum[i]) * p.amp[i];
         }
         out = formants(src, p, sr, 5, 7, 2.6, 2.0);
         (0, dsp_1.ajoute)(out, (0, dsp_1.filtre)(src.slice(), sr, 'bas', 700, 0.7), sr, 0, 0.35);
@@ -3119,9 +3232,10 @@ function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
     else if (voix.organe === 'sifflet') {
         const glou = (0, dsp_1.marche)(n, sr, al, 0.021);
         const bulle = (0, dsp_1.marche)(n, sr, al, 0.033);
-        let a = 0;
+        let a = 0, vow = 1;
         for (let i = 0; i < n; i++) {
-            const vow = Math.pow(p.f2[i] / 1400, 0.22);
+            if ((i & 63) === 0)
+                vow = Math.pow(p.f2[i] / 1400, 0.22);
             a += (p.f0[i] * vow * (1 + r * 0.09 * glou[i])) / sr;
             const x = 2 * Math.PI * a;
             const eau = 1 - r * 0.9 * Math.max(0, bulle[i]);
@@ -3149,9 +3263,11 @@ function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
             v += (p.f0[i] / 6.3) * (1 + r * 0.5 * irr[i]) / sr;
             v -= Math.floor(v);
             const volet = v < 0.62 ? 1 : 0.12;
-            src[i] = (scie(a, d) * 0.6 + air[i] * 0.55) * volet * p.amp[i];
+            src[i] = (scie(a, d) * 0.75 + air[i] * 0.2) * volet * p.amp[i];
         }
         out = formants(src, p, sr, 8, 10, 3.0, 3.2);
+        // le conduit derrière les volets suit la note : sans lui, on n'entend ni question ni ordre
+        (0, dsp_1.ajoute)(out, suit(src.slice(), sr, p.f0, 2, 6), sr, 0, 2.6);
         const nez = (0, dsp_1.filtre)(src.slice(), sr, 'bande', 2650 * voix.taille, 9);
         (0, dsp_1.ajoute)(out, nez, sr, 0, 2.2);
         for (const note of notes) {
@@ -3171,6 +3287,8 @@ function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
         }
         out = formants(src, p, sr, 9, 11, 5, 4.2);
         (0, dsp_1.ajoute)(out, (0, dsp_1.filtre)(src.slice(), sr, 'haut', 3800, 0.7), sr, 0, 0.14);
+        // le bec du tuyau siffle la note : le souffle seul ne porte pas l'intonation
+        (0, dsp_1.ajoute)(out, suit(fois((0, dsp_1.bruit)(n, al), p.amp), sr, p.f0, 4, 30), sr, 0, 45);
         consonnes(out, notes, sr, al, [[640, 0.35, 0.04], [1780, 0.2, 0.025]], 0.55);
     }
     else if (voix.organe === 'disque') {
@@ -3201,7 +3319,8 @@ function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
     }
     else if (voix.organe === 'cloche') {
         for (const note of notes) {
-            const f = voix.hauteur * Math.pow(2, note.h0 / 12);
+            // la frappe prend le milieu de la glissade, sinon la question ne monte pas
+            const f = voix.hauteur * Math.pow(2, (note.h0 + note.h1) / 24);
             const [, c2] = FORMANTS[note.voyelle];
             const clair = Math.min(1, c2 / 2300);
             const modes = [[f, 0.6, 0.55], [f * 1.003, 0.4, 0.5], [f * 2.32, 0.15 + 0.3 * clair, 0.3], [f * 4.25, 0.05 + 0.16 * clair, 0.16], [f * 6.63, 0.06 * clair, 0.08]];
@@ -3256,7 +3375,6 @@ function synthetiserVoix(texte, voix, sr, graine = 0, ton) {
             out[i] = Math.sign(v) * (0.55 + 0.4 * Math.tanh((a - 0.55) / 0.4));
     }
     (0, dsp_1.bords)(out, sr, 0.03, 0.002);
-    const decoupage = notes.map((x) => ({ debut: x.debut, duree: x.duree, texte: x.texte, ouverture: FORMANTS[x.voyelle][2] * Math.min(1, x.force) }));
     return { signal: out, syllabes: decoupage, duree: n / sr };
 }
 

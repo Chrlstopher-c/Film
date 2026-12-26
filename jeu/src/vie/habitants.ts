@@ -83,12 +83,18 @@ export class Habitant implements Marcheur {
   chemin: number[] = [];
   iChemin = 0; s = 0; decalage = 0; attente = 0; placeX = 0; placeZ = 0; metres = 0; vitesse = 0;
   immobile = false;
+  allure = 0;         // m/s permis au pas en cours
+  place = -1;         // place debout ou niche dans le lieu lieuPlace
+  lieuPlace = -1;
+  seuilCaisse = 0.3;  // part de batterie sous laquelle il prend une caisse au poste
+  vapeurOfferte = false; // la Fonderie paie son injection (veilleur en ronde, ses agents)
 
   tMaj = 0;           // dernière mise à jour de son esprit (s de jeu)
   tActivite = 0;      // début de l'état en cours
   minuterie = 0;      // s de jeu restantes pour l'activité
   presence = 0;       // s de service accomplies
   huileJour = -1;
+  pauseJour = -1;
   loyerJour = -1;
   cleJour = -1;
   joursSansJournee = 0;

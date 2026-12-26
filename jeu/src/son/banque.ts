@@ -8,13 +8,14 @@ import { VOIX, synthetiserVoix } from './voix';
 
 // bribes courtes : la synthèse de voix est le calcul le plus cher de la banque
 const MURMURES = ['le joint', 'deux thermes', 'il gèle', 'ta hanche', 'qui a la clé ?', 'pas plus'];
-const BOUCHES = ['jarre', 'chauffeur', 'coursier', 'porte', 'postier', 'veilleur'] as const;
+const PARLEURS = ['jarre', 'chauffeur', 'coursier', 'porte', 'postier', 'veilleur'] as const;
 
 export class Banque {
   private coups = new Map<string, AudioBuffer>();
   private matieres = new Map<NomMatiere, AudioBuffer>();
   private murmures: AudioBuffer[] = [];
   private attente: Promise<void> | null = null;
+  private derniers = new Map<NomCoup, number>();
   /** Temps de calcul cumulé, en millisecondes. */
   calcul = 0;
   readonly ctx: BaseAudioContext;
@@ -55,6 +56,16 @@ export class Banque {
     return b;
   }
 
+  /** Une variante au hasard, jamais deux fois la même de suite (sinon le pas devient une mitraille). */
+  tirer(nom: NomCoup, al: Alea, c = 0): AudioBuffer {
+    const n = COUPS[nom].variantes;
+    const avant = this.derniers.get(nom);
+    let v = al.entier(avant === undefined || n < 2 ? n : n - 1);
+    if (avant !== undefined && n > 1 && v >= avant) v++;
+    this.derniers.set(nom, v);
+    return this.coup(nom, v, c);
+  }
+
   matiere(nom: NomMatiere): AudioBuffer {
     let b = this.matieres.get(nom);
     if (!b) {
@@ -69,7 +80,7 @@ export class Banque {
     const k = i % MURMURES.length;
     let b = this.murmures[k];
     if (!b) {
-      b = this.chrono(() => this.range(synthetiserVoix(MURMURES[k]!, VOIX[BOUCHES[k % BOUCHES.length]!], this.ctx.sampleRate, k).signal));
+      b = this.chrono(() => this.range(synthetiserVoix(MURMURES[k]!, VOIX[PARLEURS[k % PARLEURS.length]!], this.ctx.sampleRate, k).signal));
       this.murmures[k] = b;
     }
     return b;

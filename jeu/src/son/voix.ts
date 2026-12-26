@@ -38,6 +38,9 @@ export const VOIX = {
 } as const satisfies Record<string, Timbre>;
 
 export type NomVoix = keyof typeof VOIX;
+
+/** Un nom inconnu venu des données ne doit pas faire tomber le jeu : il parle comme un postier. */
+export const timbreDe = (v: NomVoix | Timbre): Timbre => (typeof v === 'string' ? VOIX[v] ?? VOIX.postier : v);
 export type Ton = 'neutre' | 'question' | 'ordre' | 'hesitation';
 
 export interface Syllabe {
@@ -59,7 +62,7 @@ const FORMANTS: Record<Voyelle, [number, number, number]> = {
 const UNITES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix sept', 'dix huit', 'dix neuf'];
 const DIZAINES = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre vingt', 'quatre vingt'];
 
-/** Nombre entier en toutes lettres (jusqu'à 999 999). */
+/** Nombre entier en toutes lettres (jusqu'à 999 999 999). */
 export function enLettres(n: number): string {
   if (n < 20) return UNITES[n]!;
   if (n < 100) {
@@ -76,6 +79,10 @@ export function enLettres(n: number): string {
     const m = Math.floor(n / 1000);
     return (m > 1 ? enLettres(m) + ' ' : '') + 'mille' + (n % 1000 ? ' ' + enLettres(n % 1000) : '');
   }
+  if (n < 1e9) {
+    const m = Math.floor(n / 1e6);
+    return enLettres(m) + (m > 1 ? ' millions' : ' million') + (n % 1e6 ? ' ' + enLettres(n % 1e6) : '');
+  }
   return String(n).split('').map((c) => UNITES[Number(c)]).join(' ');
 }
 
@@ -87,6 +94,42 @@ const NOYAUX: [string, Voyelle, boolean][] = [
 ];
 const SIMPLES: Record<string, Voyelle> = { a: 'a', à: 'a', â: 'a', ä: 'a', e: 'neutre', é: 'e', è: 'ai', ê: 'ai', ë: 'ai', i: 'i', î: 'i', ï: 'i', y: 'i', o: 'o', ô: 'o', ö: 'o', u: 'u', ù: 'u', û: 'u', ü: 'u', œ: 'eu', æ: 'e' };
 const PLEINS_EN_ENT = new Set(['vent', 'cent', 'dent', 'argent', 'accident', 'absent', 'content', 'moment', 'comment', 'parent', 'urgent', 'agent', 'souvent', 'pourtant', 'lent', 'talent', 'serpent', 'présent']);
+
+const SYMBOLES: Record<string, string> = {
+  th: 'thermes', TH: 'thermes', Th: 'thermes', kg: 'kilos', g: 'grammes', t: 'tonnes', km: 'kilomètres', m: 'mètres', 'm³': 'mètres cubes', cm: 'centimètres', mm: 'millimètres',
+  L: 'litres', mL: 'millilitres', s: 'secondes', min: 'minutes', W: 'watts', kW: 'kilowatts', MW: 'mégawatts', Wh: 'wattheures', kWh: 'kilowattheures', V: 'volts', A: 'ampères', Ah: 'ampères heures',
+};
+const SYMBOLE = new RegExp(`(\\d)\\s*(${Object.keys(SYMBOLES).sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}³])`, 'gu');
+
+/** « 05 » se lit « zéro cinq », comme le matricule « 0417 ». */
+const lireEntier = (n: string): string => {
+  const zeros = n.length - n.replace(/^0+(?=\d)/, '').length;
+  return 'zéro '.repeat(zeros) + enLettres(Number(n));
+};
+
+const ordinal = (n: number): string => enLettres(n).replace(/cinq$/, 'cinqu').replace(/neuf$/, 'neuv').replace(/e$/, '') + 'ième';
+
+/** Prix, heures, matricules, unités : tout ce qui s'écrit en chiffres sur une plaque se dit en mots. */
+export function lireChiffres(texte: string): string {
+  // sur une plaque toute en capitales, « A » veut dire « à », pas « ampères »
+  const capitales = !/\p{Ll}/u.test(texte);
+  return texte
+    .replace(/[\u00a0\u202f]/g, ' ')
+    .replace(/(\d) (?=\d{3}(?!\d))/g, '$1')
+    .replace(/[nN]°\s*/g, ' numéro ')
+    .replace(/°\s*[cC]?/g, ' degrés ')
+    .replace(/%/g, ' pour cent ')
+    .replace(/\+/g, ' plus ')
+    .replace(/(^|[\s(:])[−-](?=\d)/g, '$1 moins ')
+    .replace(/(\d+)\s*[hH](?!\p{L})(?:\s*(\d{1,2})(?!\d))?/gu, (_, h: string, m?: string) =>
+      ` ${Number(h) === 1 ? 'une heure' : `${lireEntier(h)} heures`} ${m && Number(m) ? enLettres(Number(m)) : ''} `)
+    .replace(/(?<!\d)1\s*(?:er)(?!\p{L})/gu, ' premier ')
+    .replace(/(?<!\d)1\s*(?:re|ère)(?!\p{L})/gu, ' première ')
+    .replace(/(\d+)(?:e|ème)(?!\p{L})/gu, (_, n: string) => ` ${ordinal(Number(n))} `)
+    .replace(SYMBOLE, (tout, d: string, u: string) => (capitales && u.length === 1 ? tout : `${d} ${SYMBOLES[u]}`))
+    .replace(/(\d+),(\d+)/g, (_, a: string, b: string) => ` ${lireEntier(a)} virgule ${lireEntier(b)} `)
+    .replace(/\d+/g, (n) => ` ${lireEntier(n)} `);
+}
 
 interface Phoneme { texte: string; voyelle: Voyelle; consonne: Consonne }
 
@@ -144,17 +187,16 @@ export interface Note {
 interface Groupe { mots: string[]; ponct: string }
 
 export function analyser(texte: string): Groupe[] {
-  const prep = texte.toLowerCase()
+  const prep = lireChiffres(texte).toLowerCase()
     .replace(/\.{2,}/g, '…')
-    .replace(/(\d)\s*th\b/g, (_, d: string) => `${d} thermes`)
-    .replace(/\d+/g, (n) => ` ${enLettres(Number(n))} `)
     .replace(/[’']/g, '');
   const groupes: Groupe[] = [];
   let mots: string[] = [];
   for (const j of prep.match(/[a-zàâäéèêëîïôöùûüçœæ]+|[.!?…,;:—]/g) ?? []) {
     if (/[.!?…,;:—]/.test(j)) {
       const prec = groupes[groupes.length - 1];
-      if (!mots.length) { if (prec && /[!?…]/.test(j)) prec.ponct = j; continue; }
+      // « ?! » reste une question
+      if (!mots.length) { if (prec && prec.ponct !== '?' && /[!?…]/.test(j)) prec.ponct = j; continue; }
       groupes.push({ mots, ponct: j });
       mots = [];
     } else mots.push(j);
@@ -227,6 +269,9 @@ const scie = (ph: number, dph: number): number => {
   return v;
 };
 
+/** Saturation de l'anche : approximation rapide de tanh. */
+const doux = (x: number): number => (x > 3 ? 1 : x < -3 ? -1 : (x * (27 + x * x)) / (27 + 9 * x * x));
+
 interface Pistes { f0: Float32Array; amp: Float32Array; f1: Float32Array; f2: Float32Array; souffle: Float32Array }
 
 function pistes(notes: Note[], voix: Timbre, sr: number, n: number, al: Alea): Pistes {
@@ -244,13 +289,18 @@ function pistes(notes: Note[], voix: Timbre, sr: number, n: number, al: Alea): P
     c1 *= voix.taille; c2 *= voix.taille;
     const depart2 = note.consonne === 'nasale' ? 260 : note.consonne === 'liquide' ? c2 * 0.7 : p2;
     const queue = Math.round(0.04 * sr);
+    // glissé de hauteur par produit successif : une puissance par note, pas par échantillon
+    let f = voix.hauteur * Math.pow(2, note.h0 / 12);
+    const raison = Math.pow(2, (note.h1 - note.h0) / (12 * Math.max(1, L)));
+    const grain0 = voix.rugosite * 0.035;
     for (let k = 0; k < L + queue && d + k < n; k++) {
       const i = d + k;
       const x = Math.min(1, k / L);
       const glisse = Math.min(1, k / (0.045 * sr));
       f1[i] = p1 + (c1 - p1) * glisse;
       f2[i] = depart2 + (c2 - depart2) * glisse;
-      f0[i] = voix.hauteur * Math.pow(2, (note.h0 + (note.h1 - note.h0) * x) / 12) * (1 + jit[i]! * voix.rugosite * 0.035);
+      f0[i] = f * (1 + jit[i]! * grain0);
+      if (k < L) f *= raison;
       const t = k / sr;
       let a = Math.min(1, t / note.attaque) * (1 - 0.3 * x) * (k < L ? 1 : Math.max(0, 1 - (k - L) / queue));
       if (note.consonne === 'liquide' && t < 0.07) a *= 0.65 + 0.35 * Math.cos(2 * Math.PI * 34 * t);
@@ -281,6 +331,10 @@ function formants(src: Signal, p: Pistes, sr: number, q1: number, q2: number, g1
   return a;
 }
 
+/** Résonance étroite qui suit la note, au rang donné. */
+const suit = (s: Signal, sr: number, f0: Float32Array, rang: number, q: number): Signal =>
+  filtre(s, sr, 'bande', (t) => f0[Math.min(f0.length - 1, Math.round(t * sr))]! * rang, q);
+
 const fois = (s: Signal, amp: Float32Array): Signal => {
   for (let i = 0; i < s.length; i++) s[i] = s[i]! * amp[i]!;
   return s;
@@ -298,13 +352,21 @@ function consonnes(out: Signal, notes: Note[], sr: number, al: Alea, clac: Mode[
   }
 }
 
-/** Synthèse d'une réplique entière. Rend le signal et le découpage pour animer l'Ouvré. */
-export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine = 0, ton?: Ton): { signal: Signal; syllabes: Syllabe[]; duree: number } {
+/** Découpage d'une réplique sans la synthétiser : sous-titres et animation, avec ou sans son. */
+export function decouper(texte: string, voix: Timbre, graine = 0, ton?: Ton): { al: Alea; notes: Note[]; syllabes: Syllabe[]; duree: number } {
   const al = new Alea(graineDe(texte + voix.organe + voix.hauteur) + graine);
   const notes = prosodie(texte, voix, al, ton);
   const fin = notes.reduce((m, x) => Math.max(m, x.debut + x.duree), 0);
   const queue = voix.organe === 'cloche' || voix.organe === 'chaine' ? 0.7 : 0.25;
-  const n = Math.round((fin + queue) * sr);
+  const syllabes = notes.map((x) => ({ debut: x.debut, duree: x.duree, texte: x.texte, ouverture: FORMANTS[x.voyelle][2] * Math.min(1, x.force) }));
+  return { al, notes, syllabes, duree: fin + queue };
+}
+
+/** Synthèse d'une réplique entière. Rend le signal et le découpage pour animer l'Ouvré. */
+export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine = 0, ton?: Ton): { signal: Signal; syllabes: Syllabe[]; duree: number } {
+  const { al, notes, syllabes: decoupage, duree } = decouper(texte, voix, graine, ton);
+  const fin = notes.reduce((m, x) => Math.max(m, x.debut + x.duree), 0);
+  const n = Math.round(duree * sr);
   const p = pistes(notes, voix, sr, n, al);
   let out: Signal = new Float32Array(n);
   const src = new Float32Array(n);
@@ -317,7 +379,7 @@ export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine 
       const d = p.f0[i]! / sr;
       a += d; a -= Math.floor(a);
       b += d * 1.0083; b -= Math.floor(b);
-      src[i] = Math.tanh((scie(a, d) + 0.7 * scie(b, d)) * (1.1 + r)) * (1 + r * 0.6 * grum[i]!) * p.amp[i]!;
+      src[i] = doux((scie(a, d) + 0.7 * scie(b, d)) * (1.1 + r)) * (1 + r * 0.6 * grum[i]!) * p.amp[i]!;
     }
     out = formants(src, p, sr, 5, 7, 2.6, 2.0);
     ajoute(out, filtre(src.slice(), sr, 'bas', 700, 0.7), sr, 0, 0.35);
@@ -351,9 +413,9 @@ export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine 
   } else if (voix.organe === 'sifflet') {
     const glou = marche(n, sr, al, 0.021);
     const bulle = marche(n, sr, al, 0.033);
-    let a = 0;
+    let a = 0, vow = 1;
     for (let i = 0; i < n; i++) {
-      const vow = Math.pow(p.f2[i]! / 1400, 0.22);
+      if ((i & 63) === 0) vow = Math.pow(p.f2[i]! / 1400, 0.22);
       a += (p.f0[i]! * vow * (1 + r * 0.09 * glou[i]!)) / sr;
       const x = 2 * Math.PI * a;
       const eau = 1 - r * 0.9 * Math.max(0, bulle[i]!);
@@ -377,9 +439,11 @@ export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine 
       a += d; a -= Math.floor(a);
       v += (p.f0[i]! / 6.3) * (1 + r * 0.5 * irr[i]!) / sr; v -= Math.floor(v);
       const volet = v < 0.62 ? 1 : 0.12;
-      src[i] = (scie(a, d) * 0.6 + air[i]! * 0.55) * volet * p.amp[i]!;
+      src[i] = (scie(a, d) * 0.75 + air[i]! * 0.2) * volet * p.amp[i]!;
     }
     out = formants(src, p, sr, 8, 10, 3.0, 3.2);
+    // le conduit derrière les volets suit la note : sans lui, on n'entend ni question ni ordre
+    ajoute(out, suit(src.slice(), sr, p.f0, 2, 6), sr, 0, 2.6);
     const nez = filtre(src.slice(), sr, 'bande', 2650 * voix.taille, 9);
     ajoute(out, nez, sr, 0, 2.2);
     for (const note of notes) {
@@ -397,6 +461,8 @@ export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine 
     }
     out = formants(src, p, sr, 9, 11, 5, 4.2);
     ajoute(out, filtre(src.slice(), sr, 'haut', 3800, 0.7), sr, 0, 0.14);
+    // le bec du tuyau siffle la note : le souffle seul ne porte pas l'intonation
+    ajoute(out, suit(fois(bruit(n, al), p.amp), sr, p.f0, 4, 30), sr, 0, 45);
     consonnes(out, notes, sr, al, [[640, 0.35, 0.04], [1780, 0.2, 0.025]], 0.55);
   } else if (voix.organe === 'disque') {
     const air = bruit(n, al);
@@ -421,7 +487,8 @@ export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine 
     consonnes(out, notes, sr, al, [[1720, 0.25, 0.02], [3900, 0.15, 0.012]], 0.4);
   } else if (voix.organe === 'cloche') {
     for (const note of notes) {
-      const f = voix.hauteur * Math.pow(2, note.h0 / 12);
+      // la frappe prend le milieu de la glissade, sinon la question ne monte pas
+      const f = voix.hauteur * Math.pow(2, (note.h0 + note.h1) / 24);
       const [, c2] = FORMANTS[note.voyelle];
       const clair = Math.min(1, c2 / 2300);
       const modes: Mode[] = [[f, 0.6, 0.55], [f * 1.003, 0.4, 0.5], [f * 2.32, 0.15 + 0.3 * clair, 0.3], [f * 4.25, 0.05 + 0.16 * clair, 0.16], [f * 6.63, 0.06 * clair, 0.08]];
@@ -469,7 +536,6 @@ export function synthetiserVoix(texte: string, voix: Timbre, sr: number, graine 
     if (a > 0.55) out[i] = Math.sign(v) * (0.55 + 0.4 * Math.tanh((a - 0.55) / 0.4));
   }
   bords(out, sr, 0.03, 0.002);
-  const decoupage = notes.map((x) => ({ debut: x.debut, duree: x.duree, texte: x.texte, ouverture: FORMANTS[x.voyelle][2] * Math.min(1, x.force) }));
   return { signal: out, syllabes: decoupage, duree: n / sr };
 }
 

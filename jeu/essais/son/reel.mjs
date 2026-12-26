@@ -72,6 +72,51 @@ const reel = await page.evaluate(async () => {
 });
 console.log(JSON.stringify(reel));
 
+// contrôles précis : chiffres lus à voix haute, sous-titres, état, contexte prêté, spatialisation tardive
+const controles = await page.evaluate(async () => {
+  const { Son, MoteurSon, VOIX, analyser, synthetiserVoix } = SonModule;
+  const rates = [];
+  const verifie = (nom, ok, vu) => { if (!ok) rates.push(vu === undefined ? nom : `${nom} : ${vu}`); };
+  const lu = (t) => analyser(t).map((g) => g.mots.join(' ') + g.ponct).join(' | ');
+  for (const [t, attendu] of [
+    ['La burette coûte 0,4 th.', 'la burette coûte zéro virgule quatre thermes.'],
+    ['Solde : −1,6 th. Dette : 4 200 th.', 'solde: | moins un virgule six thermes. | dette: | quatre mille deux cent thermes.'],
+    ['Relève à 5 h 15.', 'relève à cinq heures quinze.'],
+    ['Matricule 0417.', 'matricule zéro quatre cent dix sept.'],
+    ['Le 1er, à la 3e heure.', 'le premier, | à la troisième heure.'],
+    ['−9 °C, 16 bar, 300 Wh, 25 %.', 'moins neuf degrés, | seize bar, | trois cent wattheures, | vingt cinq pour cent.'],
+    ['PAS PLUS DE 8 A LA FILE', 'pas plus de huit a la file.'],
+    ['Qui va là ?!', 'qui va là?'],
+  ]) verifie('lecture', lu(t) === attendu, `${t} -> ${lu(t)}`);
+  for (const v of Object.keys(VOIX)) {
+    const muet = Son.parler('Deux thermes. Pas un de moins !', v, undefined, { graine: 7 });
+    const vrai = synthetiserVoix('Deux thermes. Pas un de moins !', VOIX[v], 22050, 7);
+    verifie('sous-titres sans son', Math.abs(muet.duree - vrai.duree) < 0.001 && muet.syllabes.length === vrai.syllabes.length, v);
+  }
+  verifie('voix inconnue', Son.parler('Oui.', 'personne').duree > 0);
+  const prete = new AudioContext();
+  const fin = Son.demarrer({ contexte: prete });
+  verifie('pret avant calcul', Son.pret === false);
+  await fin;
+  verifie('pret après calcul', Son.pret === true);
+  const p = Son.boucle('foyer');
+  p.position([3, 0, -4]);
+  verifie('position donnée après coup', p.actif);
+  Son.arreter();
+  await new Promise((r) => setTimeout(r, 400));
+  verifie('contexte prêté resté ouvert', prete.state !== 'closed', prete.state);
+  await prete.close();
+  // une variante ne sort jamais deux fois de suite
+  const m = new MoteurSon(new OfflineAudioContext(2, 22050, 22050));
+  const al = { entier: (n) => Math.floor(Math.random() * n) };
+  let avant = null, doublons = 0;
+  for (let i = 0; i < 200; i++) { const b = m.banque.tirer('pas_pave', al, 1); if (b === avant) doublons++; avant = b; }
+  verifie('variante répétée', doublons === 0, doublons);
+  return { rates };
+});
+console.log(JSON.stringify(controles));
+erreurs.push(...controles.rates);
+
 // réverbération présente, et aucune nappe ne tourne en rond : autocorrélation de l'enveloppe sur 45 s
 const boucles = await page.evaluate(async () => {
   const SR = 22050;
@@ -116,6 +161,6 @@ const boucles = await page.evaluate(async () => {
 });
 console.log(JSON.stringify(boucles));
 if (erreurs.length) console.log('ERREURS', [...new Set(erreurs)].slice(0, 20));
-writeFileSync(join(ici, 'resultats-reel.json'), JSON.stringify({ reel, boucles, erreurs }, null, 1));
+writeFileSync(join(ici, 'resultats-reel.json'), JSON.stringify({ reel, controles, boucles, erreurs }, null, 1));
 await navigateur.close();
 process.exit(erreurs.length ? 1 : 0);

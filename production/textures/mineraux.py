@@ -140,7 +140,7 @@ def pierre():
 
     base = melange(plein((0.235, 0.205, 0.160)), (0.175, 0.170, 0.160), v1)
     base = melange(base, (0.245, 0.205, 0.15), lisse(0.75, 1.0, v2) * 0.6)
-    base *= (1 + 0.14 * g2 + 0.05 * bruit(g + 11, 0.8, 60, 350) + (v3 - 0.5) * 0.14)[..., None]
+    base *= (1 + 0.14 * g2 + 0.05 * bruit(g + 11, 0.8, 60, 350) + (v3 - 0.5) * 0.30)[..., None]
 
     # ciselure lisse sur le pourtour, parement eclate puis boucharde au centre
     ciselure = 1 - lisse(22 * mm, 30 * mm, d)
@@ -150,7 +150,7 @@ def pierre():
     h_p = (0.0018 * np.sqrt(np.clip(d / (6 * mm), 0, 1))
            + bombe * (0.007 + g1 * 0.0026) - boucharde * 0.0014 * (1 - ciselure)
            + outil * 0.00035 * ciselure + (v2 - 0.5) * 0.003 + g1 * 0.0003)
-    base = melange(base, base * 1.12, ciselure * 0.6)
+    base = melange(base, base * 1.35, ciselure * 0.8)
 
     # epaufrures aux aretes
     casse = seuil(bruit(g + 14, 2.0, 12, 200) - 0.07 * d, 0.035, 0.08) * face
@@ -164,12 +164,12 @@ def pierre():
     h = melange(-0.0045 + grav * 0.0005, h_p, face)
 
     # croute noire de gypse et de suie ; la pluie lave des bandes plus claires
-    croute = bruit(g + 16, 2.0, 7, 160) + 0.45 * grain_scan("ambientcg", "Concrete034", "Color", g + 17) \
-        + 0.4 * (par_cellule(g + 18, num, nb) - 0.5) - 0.3 * np.clip(g1, -1, 1)
-    s = seuil(croute, 0.46, 0.85)
+    croute = bruit(g + 16, 2.8, 5, 120) + 0.20 * grain_scan("ambientcg", "Concrete034", "Color", g + 17) \
+        + 0.5 * (par_cellule(g + 18, num, nb) - 0.5) - 0.2 * np.clip(g1, -1, 1) + 1.3 * (dv / haut - 0.55)
+    s = seuil(croute, 0.44, 0.75)
     lave = lisse(0.7, 2.0, bruit(g + 19, 2.1, 5, 140, etire=(1, 9)))
     s = s * (1 - 0.55 * lave)
-    c, r = suie(c, r, s, 0.66)
+    c, r = suie(c, r, s, 0.58)
     c, r = suie(c, r, 0.34 * (1 - lave))
     sous = np.clip(coulures(1 - face, 14) * 2.5 - 0.12, 0, 1) * face
     c, r = suie(c, r, sous, 0.6)

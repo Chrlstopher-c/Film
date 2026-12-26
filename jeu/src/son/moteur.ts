@@ -12,10 +12,14 @@ import { LIEUX, Reverbe } from './reverbe';
 import type { Lieu } from './reverbe';
 import { Chaine, audibilite, distance, vecteur } from './spatial';
 import type { Placement, Position, Vecteur } from './spatial';
-import { VOIX, synthetiserVoix } from './voix';
+import { synthetiserVoix, timbreDe } from './voix';
 import type { NomVoix, Syllabe, Timbre, Ton } from './voix';
 
 export const VOIX_MAX = 48;
+
+/** Niveau de l'ambiance sous les bruitages, et ce qu'il en reste quand un Ouvré parle tout près. */
+const AMBIANCE = 0.75;
+const SOUS_LA_VOIX = 0.42;
 
 export interface OptionsSon extends Reglages {
   /** Sans position, le son est « dans la tête » (interface, héros). */
@@ -96,6 +100,8 @@ export class MoteurSon {
   private readonly melange: GainNode;
   private readonly busEffets: GainNode;
   private readonly busAmbiance: GainNode;
+  private readonly retrait: GainNode;
+  private finParole = 0;
   private readonly reverbe: Reverbe;
   private readonly amb: Ambiance;
   private voies: Voie[] = [];
@@ -134,7 +140,10 @@ export class MoteurSon {
     this.busEffets = ctx.createGain();
     this.busEffets.connect(this.melange);
     this.busAmbiance = ctx.createGain();
-    this.busAmbiance.connect(this.melange);
+    this.retrait = ctx.createGain();
+    this.retrait.gain.value = AMBIANCE;
+    this.busAmbiance.connect(this.retrait);
+    this.retrait.connect(this.melange);
     this.reverbe = new Reverbe(ctx, this.melange);
     this.reverbe.changer('rue', 0);
     this.amb = new Ambiance(ctx, this.banque, this.busAmbiance, this.reverbe.entree);
@@ -310,15 +319,16 @@ export class MoteurSon {
     const fiche = COUPS[nom];
     const v = this.voie(nom, o, fiche);
     const al = new Alea(this.banque.graine + ++this.compte * 7919);
+    al.suivant();
     let classe = 0;
-    let vitesse = (o.hauteur ?? 1) * al.autour(nom.startsWith('sirene') || nom === 'cloche_tram' ? 0.004 : 0.03);
+    let vitesse = (o.hauteur ?? 1) * al.autour(fiche.etendue ?? (nom.startsWith('sirene') || nom === 'cloche_tram' ? 0.004 : 0.03));
     if (fiche.recettes.length === 3) {
       const kg = o.poids ?? 145;
       classe = kg < 105 ? 0 : kg < 230 ? 1 : 2;
       vitesse *= Math.pow([80, 145, 350][classe]! / kg, 0.12);
     }
     v.volume *= (o.intensite ?? 1) * al.autour(0.08);
-    return this.lancer(v, this.banque.coup(nom, al.entier(fiche.variantes), classe), vitesse) ? this.poignee(v) : INERTE;
+    return this.lancer(v, this.banque.tirer(nom, al, classe), vitesse) ? this.poignee(v) : INERTE;
   }
 
   /** Son continu (nappe) ou répété (son bref à une cadence). */
@@ -342,18 +352,29 @@ export class MoteurSon {
   /** Fait parler un Ouvré : voir `VOIX` pour les timbres. */
   parler(texte: string, voix: NomVoix | Timbre, position?: Position, o: OptionsParole = {}): Enonce {
     this.nettoyer();
-    const timbre: Timbre = typeof voix === 'string' ? VOIX[voix] : voix;
+    const timbre = timbreDe(voix);
     const r = this.replique(texte, timbre, o.ton, o.graine);
     const tampon = r.tampon;
     const v = this.voie('parole', { ...o, ...(position && { position }) }, { portee: timbre.portee, envoi: 0.25, priorite: 8, niveau: timbre.niveau });
     const vitesse = o.hauteur ?? 1;
     const p = this.lancer(v, tampon, vitesse) ? this.poignee(v) : INERTE;
+    // une réplique qu'on doit comprendre : la rue s'efface le temps qu'elle dure
+    if (p !== INERTE && audibilite(v, this.ecoute) > 0.3) this.effacerLaRue(v.debut, v.fin);
     const syllabes = r.syllabes.map((s) => ({ ...s, debut: s.debut / vitesse, duree: s.duree / vitesse }));
     return Object.defineProperties({ duree: tampon.duration / vitesse, syllabes } as Enonce, Object.getOwnPropertyDescriptors(p));
   }
 
+  private effacerLaRue(debut: number, fin: number): void {
+    const g = this.retrait.gain;
+    const t = this.ctx.currentTime;
+    this.finParole = Math.max(this.finParole, fin);
+    g.cancelScheduledValues(t);
+    g.setTargetAtTime(AMBIANCE * SOUS_LA_VOIX, Math.max(t, debut - 0.1), 0.08);
+    g.setTargetAtTime(AMBIANCE, this.finParole, 0.4);
+  }
+
   private replique(texte: string, timbre: Timbre, ton?: Ton, graine = 0): Replique {
-    const clef = [timbre.organe, timbre.hauteur, timbre.debit, ton ?? '', graine, texte].join('|');
+    const clef = [...Object.values(timbre), ton ?? '', graine, texte].join('|');
     let r = this.repliques.get(clef);
     if (!r) {
       const s = synthetiserVoix(texte, timbre, this.ctx.sampleRate, graine, ton);
@@ -368,7 +389,7 @@ export class MoteurSon {
 
   /** Calcule une réplique d'avance (quelques dizaines de ms), pour qu'elle parte sans à-coup. */
   preparerParole(texte: string, voix: NomVoix | Timbre, ton?: Ton, graine = 0): void {
-    this.replique(texte, typeof voix === 'string' ? VOIX[voix] : voix, ton, graine);
+    this.replique(texte, timbreDe(voix), ton, graine);
   }
 
   private nettoyer(): void {
@@ -434,5 +455,7 @@ export class MoteurSon {
     for (const v of this.voies) { this.faireTaire(v, 0.05); v.morte = true; }
     this.voies = [];
     this.amb.arreter(this.ctx.currentTime);
+    // le temps du fondu, puis plus rien n'atteint la sortie (contexte prêté par le jeu)
+    if (typeof setTimeout === 'function') setTimeout(() => this.melange.disconnect(), 250);
   }
 }

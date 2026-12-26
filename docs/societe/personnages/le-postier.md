@@ -56,7 +56,7 @@ En ombre : une façade étroite coiffée d'une roue hérissée de tubes, plus la
 | Usure | Le poinçon « Propriété de la Fonderie » frappé à même la paume, et refrappé à la pose |
 | Défaillance | Câble rompu : elle ne sait plus écrire les trous et demande au client de les percer lui-même |
 
-La rumeur des chauffeurs dit qu'elle a laissé sa main sur le volant de l'artère IV sans tourner. Elle n'a jamais touché ce volant-là. Ce qui lui manque est le bras droit, enlevé à l'atelier.
+La rumeur des chauffeurs dit qu'elle a laissé sa main sur le volant de l'artère IV sans tourner. Le registre d'atelier parle d'une fente dans la fonte. Ce qui lui manque est le bras droit, démonté à la Reprise.
 
 ### SOC-PERSO-POST-04 Voix et canaux
 

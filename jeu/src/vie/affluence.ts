@@ -61,7 +61,7 @@ export function genererHabitants(q: Quartier, hasard: Hasard, distances: (noeud:
   const noms = hasard.melanger((q.population.noms ?? table.noms).slice());
   const libres = [alcoves.map(i => lieux[i].places ?? 4), alcoves.map(i => lieux[i].places ?? 4)];
   const employes = ateliers.map(() => [0, 0]);
-  const matricules = new Set<string>(['0417', '0009', '0908']);
+  const matricules = new Set<string>(['0417', '0009', '0908', '0046', '0010']); // 0417, les fiches, l'Huissier et le Vannier
   const scenes = new Set<string>(); // « atelier:équipe:initiale » déjà prises (R-A09)
   const habitants: Habitant[] = [];
 
