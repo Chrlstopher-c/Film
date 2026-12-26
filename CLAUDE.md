@@ -1,0 +1,21 @@
+# Film : règles du projet
+
+Film d'animation 3D ultra réaliste, dystopie steampunk. Titre provisoire : **0417**.
+Toute création (image, modèle, texte, son) obéit au canon : `docs/00-canon/`. Lire `02-regles.md` et `03-constantes.md` avant de produire quoi que ce soit.
+
+## Règles de fond (détail : `docs/00-canon/02-regles.md`)
+1. **Aucun humain. Jamais.** Le monde est peuplé de machines vivantes, les Ouvrés. Aucune matière vivante non plus : ni cuir, ni bois, ni papier.
+2. **Une diversité folle.** Bras sans corps, colosses de chantier, tramways conscients, portes qui parlent, rats de laiton. Une créature nouvelle à chaque plan, dont le métier se devine à la silhouette.
+3. **Steampunk, partout, tout le temps.** Laiton et engrenages en signature, vapeur, charbon, fer.
+4. **Tout fonctionne vraiment.** Chaque machine répond à 5 questions : d'où vient l'énergie, comment elle est transformée, quel mouvement elle produit, où va la chaleur perdue, qui l'entretient. Aucun engrenage décoratif.
+5. **Le monde déborde.** Trois échelles de détail sur chaque objet, trois plans habités dans chaque cadre, du mouvement partout.
+6. **La dystopie est mécanique.** On naît endetté du prix de son propre corps. L'oppression découle de la physique et de la comptabilité.
+7. **Tout s'use.** Suie, huile, vert-de-gris, greffes, numéros de série. Rien n'est neuf sans raison.
+
+## Règles de travail
+- **Zéro service payant.** Ni Mitte, ni Amplifier, ni aucune API à crédits. Blender et assets CC0 uniquement.
+- **Doc avant 3D.** Un objet n'est modélisé que si sa fiche P3 ou P4 existe.
+- **Le canon gagne toujours.** Une fiche qui contredit `03-constantes.md` est fausse. Changer une constante = modifier ce fichier d'abord, puis les fiches qui la citent.
+- **Prévisualiser vite.** Rendu de contrôle sous la minute ; rendu final en tâche de fond.
+- *Assassin's Creed Syndicate* est une référence d'ambiance (Londres industrielle, brouillard, trains, densité de rue). Ne reprendre aucun nom, personnage, lieu ou asset du jeu.
+- Vérifier la doc avant de committer : `python3 docs/outils/verifier.py`.
