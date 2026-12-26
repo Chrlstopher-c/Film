@@ -18,4 +18,6 @@ r.append(proche("K-N02 charbon (t/h)", 1800/7.5, 240)); r.append(proche("K-N03 c
 r.append(proche("K-P04 puissance (kW)", 4*2.5*110/1000, 1.1)); r.append(proche("K-P05 charge (Wh)", 300/.65, 460)); d = 12/7; r.append(proche("K-P06 Ouvrés par poste", d*300/57, 9)); r.append(proche("K-P07 postes", 700000/(d*300/57), 77800))
 r.append(proche("K-P07 puissance (MW)", 77800*1.1/1000, 86)); r.append(proche("K-N09 injections (t/h)", 1.4e6*8/24/1000, 470)); r.append(proche("K-N09 dynamos (t/h, 10 kg/kWh)", 86*10, 860)); r.append(proche("K-N09 total (t/h)", 860+470+470, 1800))
 r.append(proche("K-A07 solde (th/j)", 14-8-4.6-3, -1.6))
+r.append(proche("K-G01 frontière (km)", 5*10/3, 16)); r.append(proche("K-X02 révolution (j)", 2*math.pi*math.sqrt(2.9e8**3/3.986e14)/86400, 18)); r.append(proche("K-X03 tube (m)", 1200**2/(2*150*9.81), 490))
+q = (math.exp(-2.7/(290*9.81/1000))-.1)/.9; r.append(proche("K-X05 charge utile (t)", 420*q**3, 13)); r.append(proche("K-X07 éjection (km/s)", 190*9.81/1000, 1.86)); r.append(proche("K-G05 population (M)", 9+3+12+6+4+1+2+4, 41))
 raise SystemExit(0 if all(r) else 1)

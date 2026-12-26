@@ -1,7 +1,7 @@
 """Contrôle la doc : liens internes, constantes et règles citées, codes en double, fiches incomplètes, vocabulaire interdit."""
 import re, sys, pathlib, collections
 D = pathlib.Path(__file__).resolve().parents[1]; canon = D/"00-canon"; err = collections.defaultdict(list)
-K = set(re.findall(r"^\| (K-[A-Z]\d\d)", (canon/"03-constantes.md").read_text(), re.M)); R = set(re.findall(r"\*\*(R-[A-Z]\d\d)", (canon/"02-regles.md").read_text()))
+K = set(re.findall(r"^\| (K-[A-Z]\d\d)", "\n".join(p.read_text() for p in canon.glob("*.md")), re.M)); R = set(re.findall(r"\*\*(R-[A-Z]\d\d)", (canon/"02-regles.md").read_text()))
 codes = {}; n = p4 = mots = 0
 INTERDIT = r"\b(plastique|transistor|ordinateur|hologramme|laser|wifi|bluetooth|microprocesseur|LED|torx|cruciforme|éther|humaine?s?|humanité|hommes?|femmes?|repris|cuirs?|liège|coton|papier|viande|pain|bois|plumes?|cheveux|moustachu|chirurgien)\b"
 for f in sorted(D.rglob("*.md")):
@@ -11,7 +11,7 @@ for f in sorted(D.rglob("*.md")):
     for k in set(re.findall(r"\bK-[A-Z]\d\d\b", t))-K: err[rel].append(f"constante inconnue : {k}")
     for k in set(re.findall(r"\bR-[A-Z]\d\d\b", t))-R: err[rel].append(f"règle inconnue : {k}")
     if canon in f.parents: continue
-    for c in re.findall(r"^#{3,4} ((?:AUT|ENE|VIL|SOC|ART|PRO)-[A-Z0-9-]+-\d+)", t, re.M):
+    for c in re.findall(r"^#{3,4} ([A-Z]{3}-[A-Z0-9-]+-\d+)", t, re.M):
         p4 += 1
         if c in codes: err[rel].append(f"code en double : {c} (déjà dans {codes[c]})")
         codes[c] = rel

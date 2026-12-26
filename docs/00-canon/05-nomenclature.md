@@ -13,7 +13,7 @@ P4 est le plancher : la vis, la dent, le joint, l'affiche, la goupille.
 
 ## Codes
 `<DOMAINE>-<SOUS-SYSTÈME>-<ASSEMBLAGE>-<PIÈCE>`, par exemple `AUT-BRAS-COUDE-03`.
-Domaines : `AUT` le 0417, `BES` bestiaire, `ENE` énergie de la cité, `VIL` ville, `SOC` société, `ART` image et son, `PRO` production.
+Domaines : `AUT` le 0417, `BES` bestiaire, `ENE` énergie de la cité, `VIL` ville, `SOC` société, `ART` image et son, `PRO` production. Les domaines du grand monde ont un code de trois lettres donné dans leur page P1.
 
 ## Fiche P2 (README du sous-système), dans cet ordre
 1. Titre et code. 2. Rôle en trois phrases. 3. Schéma de fonctionnement (diagramme Mermaid). 4. Interfaces : ce qui entre, ce qui sort, vers quel autre sous-système (lien). 5. Tableau des assemblages P3 (lien). 6. Ce que l'on voit et entend à l'image. 7. Règles et constantes appliquées.

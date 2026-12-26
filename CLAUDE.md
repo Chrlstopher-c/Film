@@ -1,7 +1,7 @@
 # Film : règles du projet
 
 Film d'animation 3D ultra réaliste, dystopie steampunk. Titre provisoire : **0417**.
-Toute création (image, modèle, texte, son) obéit au canon : `docs/00-canon/`. Lire `02-regles.md` et `03-constantes.md` avant de produire quoi que ce soit.
+Toute création (image, modèle, texte, son) obéit au canon : `docs/00-canon/`. La liste de tous les sujets du monde est dans `07-atlas-des-sujets.md`, le monde au-delà de la ville dans `08-le-grand-monde.md`. Lire `02-regles.md` et `03-constantes.md` avant de produire quoi que ce soit.
 
 ## Règles de fond (détail : `docs/00-canon/02-regles.md`)
 1. **Aucun humain. Jamais.** Le monde est peuplé de machines vivantes, les Ouvrés. Aucune matière vivante non plus : ni cuir, ni bois, ni papier.
