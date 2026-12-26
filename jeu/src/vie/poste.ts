@@ -34,7 +34,6 @@ const ETAPES_INJECTION: Etape[] = [
 export interface Client {
   id: number; corps: Corps; livret: Livret;
   seuilCaisse?: number;    // part de batterie sous laquelle il veut une caisse (0,3 par défaut)
-  vapeurOfferte?: boolean; // injection payée par la Fonderie (BES-GAB-VEIL)
 }
 
 export interface Poste {
@@ -146,7 +145,7 @@ export function avancerArret(p: Poste, client: Client, g: Gabarit, dt: number, j
     }
     if (nom === 'poincon' && p.avecInjection) {
       const part = g.capaciteVapeur / CAPACITE_VAPEUR; // 1 th par charge standard
-      if (!client.vapeurOfferte) inscrire(client.livret, jour, sJour, 'injection', Math.round(INJECTION * part));
+      inscrire(client.livret, jour, sJour, 'injection', Math.round(INJECTION * part));
       p.kgFactures += part; p.injections++; p.tampon -= 1;
       publier({ type: 'injection', t, poste: p.id, habitant: client.id });
     }

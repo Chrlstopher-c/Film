@@ -10,12 +10,12 @@ La Nef II brûle 34 t de houille à l'heure. Une chaussée lourde de 16 m la rel
 | Voie | Emprise | Largeur | Usage |
 |---|---|---|---|
 | Rue des Chandeliers de Fer | z de −4,8 à 4,8 ; x de −72 à 72 | 9,6 | tramway à deux voies (axes z = ±1,3), trottoirs de 1,9 |
-| Chaussée de la Gueuse | x de −8 à 8 ; z de −50 à 48 | 16 | convois, colosses, porteurs |
+| Chaussée de la Gueuse | x de −8 à 8 ; z de −52,8 à 52,8 | 16 | convois, colosses, porteurs |
 | Rue des Rivets | z de −30,6 à −24,6 | 6 | ateliers, livraisons |
 | Rue des Cornues | z de 24,6 à 30,6 | 6 | logis, arrière des entrepôts |
 | Rue du Gel, rue du Puisard | x de −72 à −66 et de 66 à 72 | 6 | ferment les boucles à l'ouest et à l'est |
 | Venelles | x de −34,4 à −32 et de 32 à 34,4 | 2,4 | gabarits en file |
-| Quai de la Grise | z de 48 à 55 | 7 | déchargement ; canal de 55 à 70, eau à y = −1,6 |
+| Quai de la Grise | z de 48 à 59,8 | 11,8 | déchargement ; canal de 59,8 à 75, eau à y = −1,6 |
 
 Les deux bouts de la rue des Chandeliers passent sous le viaduc du rail aérien (x = ±75), qui ferme la vue.
 
@@ -42,7 +42,7 @@ Chaque bâtiment a son origine au milieu de sa façade, au sol. « Regarde » do
 | `coulerie` | 20 ; −30,6 | 24 × 19,4 × 21,6 | sud |
 | `immeuble_a` (2) | 39,3 ; −30,6 | 14,6 utile | sud |
 | `entrepot_quai` | −22,4 et 22,4, −51,2 et 51,2 ; 48 | 28,8 × 17,4 × 18 | sud |
-| `nef_coque` | 0 ; −50 | 32 × 48 × 45 | sud |
+| `nef_coque` | 0 ; −52,8 | 32 × 48 × 45 | sud |
 | `chaudiere` | le long de la nef, x = ±7 | 6,2 × 9 × 14 | vers l'allée |
 
 ## Niveau des Presses (y = 25,2)

@@ -64,6 +64,7 @@ export class Vie {
   private situation: Situation = { heure: 0, jourService: 0, metresVersPoste: 0, sVersPoste: 0, sVersTravail: 0, posteUtile: true, menace: false };
   private distLieu = new Map<number, Float32Array>();
   private pris = new Uint8Array(0); // places occupées d'un lieu, réutilisé
+  private vapeurEnVente = true;     // faux quand plus aucun poste du quartier n'a de vapeur
 
   constructor(graine: number, quartier: Quartier, options: OptionsVie = {}) {
     this.graine = graine;
@@ -104,7 +105,7 @@ export class Vie {
     h.espece = espece; h.nom = nom; h.raisonNom = raison; h.metier = ESPECES[espece].metiers[0];
     h.matricule = espece === 'huissier' ? '0046' : '0010';
     h.logement = lieu; h.travail = -1; h.serie = 'V'; h.anneeCoulee = 68;
-    h.vapeurOfferte = true; h.seuilCaisse = 0.4;
+    h.seuilCaisse = 0.4;
     h.corps = creerCorps(ESPECES[espece].gabarit, 1, 1);
     h.livret = creerLivret(0);
     this.habitants.push(h);
@@ -216,8 +217,10 @@ export class Vie {
 
   private avancerPostes(dtJ: number): void {
     const t = this.horloge.t, jour = this.horloge.jour, s = t % JOUR;
+    this.vapeurEnVente = false;
     for (let i = 0; i < this.postes.length; i++) {
       const p = this.postes[i];
+      if (livraisonVapeur(p) > 0) this.vapeurEnVente = true;
       const rue = this.reseau.rues[p.rue];
       avancerPoste(p, dtJ, rue, this.publier, t);
       if (p.client >= 0) {
@@ -341,8 +344,9 @@ export class Vie {
     const enTournee = e.tournee && h.but === 'travail';
     const metres = enTournee ? 0 : h.metres;
     const dureeMarche = metres / e.vitesse;
-    const route = metres > 0 && (h.activite === 'trajet' || h.activite === 'flane' || h.activite === 'secours');
-    const surPlace = dt;
+    // Exception : quand plus rien ne se vend, la marche ne protège de rien et le froid court à l'horloge (K-E09).
+    const route = this.vapeurEnVente && metres > 0 && (h.activite === 'trajet' || h.activite === 'flane' || h.activite === 'secours');
+    const surPlace = route ? 0 : Math.max(0, dt - (this.vapeurEnVente ? dureeMarche * this.horloge.echelle : 0));
     consommer(h.corps, g, surPlace, enTournee ? TRAVAIL : this.effortDe(h), temp, couvert, metres, dureeMarche, temperatureDehors(t));
     if (enTournee) remonter(h.corps, (h.metres * 120) / 2700); // la marche remonte le ressort (K-E14)
     h.metres = 0;
@@ -498,7 +502,6 @@ export class Vie {
       case 'travail': lieu = ESPECES[h.espece].tournee ? this.lieuAuHasard() : h.travail; break;
       case 'recharge':
         h.poste = poste; if (poste < 0) return;
-        h.vapeurOfferte = h.espece === 'huissier' || h.espece === 'vannier' || (h.espece === 'veilleur' && phaseService(h, this.horloge.heure) < 12);
         h.lieuPlace = -1;
         break;
       case 'social': lieu = this.lieuProche('estaminet', h.noeud); break;

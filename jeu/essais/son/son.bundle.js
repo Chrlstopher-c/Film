@@ -48,7 +48,7 @@ function dosage(e) {
     const foule = e.densite * Math.min(1, act) * (0.35 + 0.65 * calme);
     const pont = (volume, reglages = {}) => ({ volume, reglages });
     return {
-        grondement: pont((0.15 + 0.85 * p) * (0.35 + 0.65 * calme) * (1 - 0.45 * dedans) * (sous ? 1.15 : 1), { intensite: 0.35 + 0.65 * p }),
+        grondement: pont((0.15 + 0.85 * p) * (0.2 + 0.8 * calme) * (1 - 0.45 * dedans) * (sous ? 1.15 : 1), { intensite: 0.35 + 0.65 * p }),
         vent: pont((1 - 0.9 * dedans) * (sous ? 0.06 : 0.45 + 0.55 * rampe(0, 90, h) - 0.45 * rampe(110, 160, h)) * (1 + 0.25 * nuit), { intensite: 0.25 + 0.45 * rampe(0, 100, h) + 0.2 * nuit - 0.3 * rampe(110, 160, h) }),
         foule: pont(e.densite > 0.02 ? (0.35 + 0.65 * foule) * (0.4 + 0.6 * calme) : 0, { cadence: 16 * foule * (0.4 + 0.6 * p), intensite: 0.5 + 0.5 * foule }),
         conduites: pont(p * p * (0.3 + 0.7 * calme) * (1 - 0.3 * dedans), { intensite: p }),
@@ -134,6 +134,9 @@ class Ambiance {
         for (const c of this.couches.values()) {
             c.fondu.gain.setTargetAtTime(0, t, 0.05);
             c.nappe.arreter(t + 0.3);
+            // débrancher après le fondu, sinon les nœuds restent accrochés à la sortie
+            if (typeof setTimeout === 'function')
+                setTimeout(() => { c.fondu.disconnect(); c.envoi.disconnect(); }, 600);
         }
         this.couches.clear();
     }
@@ -1457,6 +1460,9 @@ const reverbe_1 = require("./reverbe");
 const spatial_1 = require("./spatial");
 const voix_1 = require("./voix");
 exports.VOIX_MAX = 48;
+/** Niveau de l'ambiance sous les bruitages, et ce qu'il en reste quand un Ouvré parle tout près. */
+const AMBIANCE = 0.75;
+const SOUS_LA_VOIX = 0.42;
 exports.INERTE = {
     nom: '', actif: false, audible: false, arreter() { }, position() { }, volume() { }, occlusion() { }, regler() { },
 };
@@ -1476,6 +1482,8 @@ class MoteurSon {
     melange;
     busEffets;
     busAmbiance;
+    retrait;
+    finParole = 0;
     reverbe;
     amb;
     voies = [];
@@ -1514,7 +1522,10 @@ class MoteurSon {
         this.busEffets = ctx.createGain();
         this.busEffets.connect(this.melange);
         this.busAmbiance = ctx.createGain();
-        this.busAmbiance.connect(this.melange);
+        this.retrait = ctx.createGain();
+        this.retrait.gain.value = AMBIANCE;
+        this.busAmbiance.connect(this.retrait);
+        this.retrait.connect(this.melange);
         this.reverbe = new reverbe_1.Reverbe(ctx, this.melange);
         this.reverbe.changer('rue', 0);
         this.amb = new ambiance_1.Ambiance(ctx, this.banque, this.busAmbiance, this.reverbe.entree);
@@ -1748,8 +1759,19 @@ class MoteurSon {
         const v = this.voie('parole', { ...o, ...(position && { position }) }, { portee: timbre.portee, envoi: 0.25, priorite: 8, niveau: timbre.niveau });
         const vitesse = o.hauteur ?? 1;
         const p = this.lancer(v, tampon, vitesse) ? this.poignee(v) : exports.INERTE;
+        // une réplique qu'on doit comprendre : la rue s'efface le temps qu'elle dure
+        if (p !== exports.INERTE && (0, spatial_1.audibilite)(v, this.ecoute) > 0.3)
+            this.effacerLaRue(v.debut, v.fin);
         const syllabes = r.syllabes.map((s) => ({ ...s, debut: s.debut / vitesse, duree: s.duree / vitesse }));
         return Object.defineProperties({ duree: tampon.duration / vitesse, syllabes }, Object.getOwnPropertyDescriptors(p));
+    }
+    effacerLaRue(debut, fin) {
+        const g = this.retrait.gain;
+        const t = this.ctx.currentTime;
+        this.finParole = Math.max(this.finParole, fin);
+        g.cancelScheduledValues(t);
+        g.setTargetAtTime(AMBIANCE * SOUS_LA_VOIX, Math.max(t, debut - 0.1), 0.08);
+        g.setTargetAtTime(AMBIANCE, this.finParole, 0.4);
     }
     replique(texte, timbre, ton, graine = 0) {
         const clef = [...Object.values(timbre), ton ?? '', graine, texte].join('|');

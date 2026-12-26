@@ -102,8 +102,17 @@ const controles = await page.evaluate(async () => {
   const p = Son.boucle('foyer');
   p.position([3, 0, -4]);
   verifie('position donnée après coup', p.actif);
+  // la rue s'efface sous une réplique proche, puis revient
+  const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+  Son.ambiance({ hauteur: 8, pression: 1, heure: 12, densite: 0.7 });
+  const retrait = Son.moteur.retrait.gain;
+  const replique = Son.parler('Deux thermes. Pas un de moins !', 'postier', [0, 0, -2]);
+  await attendre(500);
+  verifie('rue effacée pendant la réplique', retrait.value < 0.45, retrait.value.toFixed(2));
+  await attendre(replique.duree * 1000 + 1500);
+  verifie('rue revenue après la réplique', retrait.value > 0.68, retrait.value.toFixed(2));
   Son.arreter();
-  await new Promise((r) => setTimeout(r, 400));
+  await attendre(400);
   verifie('contexte prêté resté ouvert', prete.state !== 'closed', prete.state);
   await prete.close();
   // une variante ne sort jamais deux fois de suite

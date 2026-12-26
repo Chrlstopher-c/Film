@@ -31,6 +31,7 @@ test('privé de tout poste, un Ouvré au travail ralentit puis s’arrête avant
   const h = residents(v).find(x => x.activite === 'travail' && x.espece === 'commun')!;
   h.corps.vapeur = ESPECES.commun.gabarit.capaciteVapeur;
   v.reglerPression(0);
+  for (const r of v.reseau.rues) r.veine = 0; // conduites purgées : aucun tampon ne se recharge
   for (const p of v.postes) p.tampon = -7;
   const t0 = v.horloge.t;
   let arret = 0, ralenti = 0;
@@ -49,18 +50,6 @@ test('chaque service complet a sa pause d’eau, vers la huitième heure', () =>
   const fixes = residents(v).filter(h => h.travail >= 0 && !ESPECES[h.espece].tournee);
   const part = fixes.filter(h => vus.has(h.id)).length / fixes.length;
   assert.ok(part > 0.85, `${(100 * part).toFixed(0)} %`);
-});
-
-test('la Fonderie paie la vapeur des veilleurs en ronde (BES-GAB-VEIL)', () => {
-  const v = neuve(1, 300);
-  avancerHeures(v, 13.75); // 18 h 15
-  const veilleurs = residents(v).filter(h => h.espece === 'veilleur');
-  const avant = veilleurs.map(h => h.livret.totaux.injection);
-  let injections = 0;
-  v.abonner(e => { if (e.type === 'injection' && veilleurs.some(h => h.id === e.habitant)) injections++; });
-  avancerHeures(v, 10);
-  assert.ok(injections > veilleurs.length, `${injections} injections`);
-  veilleurs.forEach((h, i) => assert.equal(h.livret.totaux.injection, avant[i]));
 });
 
 test('coupure : le joueur touche le volant, le plan affiché se termine quand même', () => {

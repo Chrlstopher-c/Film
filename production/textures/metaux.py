@@ -86,21 +86,21 @@ def base_metal(graine, teinte, ternie, profonde, *, couv_ternie, couv_profonde, 
     ray = flou(np.clip(fines * 0.6 + moyennes * 0.9 + longues + scan * 0.9, 0, 1), 0.45)
     clair = np.clip(teinte * 1.14 + 0.02, 0, 0.95)
     c = melange(c, clair, ray * (0.20 + 0.55 * t))
-    r = r + 0.022 * grain + ray * (0.16 - 0.34 * t)
+    r = r + 0.026 * grain + ray * (0.22 - 0.40 * t)
     h -= ray * 0.000045 - grain * 0.000002
 
     # traces de pinces huileuses et aureoles grasses
     o = pinces(graine + 20, int(11 * huile), taille)
     c = melange(c, c * np.array([0.74, 0.66, 0.50], F32), o * 0.9)
     r = melange(r, 0.11, o * 0.9)
-    gras = lisse(0.5, 1.4, bruit(graine + 21, 2.6, 4, 60, etire=(1, 2.5))) * min(huile, 1.5)
-    c = melange(c, c * np.array([0.82, 0.74, 0.60], F32), gras * 0.5)
-    r = r - 0.11 * gras
+    gras = lisse(0.7, 1.7, bruit(graine + 21, 2.6, 6, 60, etire=(1, 2.5)) + 0.25 * n2) * min(huile, 1.5)
+    c = melange(c, c * np.array([0.86, 0.78, 0.62], F32), gras * 0.4)
+    r = r - 0.07 * gras
 
     # suie : voile par nappes, plus dense par endroits, et quelques mouchetures
     s = seuil(bruit(graine + 22, 2.8, 6, 90), suie_couv, 1.1) * np.clip(0.85 + 0.08 * n3, 0, 1)
     c = melange(c, CAMBOUIS, s * 0.45)
-    r = melange(r, 0.92, s * 0.45)
+    r = melange(r, 0.80, s * 0.45)
     mouchetis = flou(lisse(2.9, 3.6, bruit(graine + 23, 0.6, 90, 260)) * lisse(-0.2, 1.2, nuage), 0.6)
     c, r = suie(c, r, mouchetis, 0.7)
     h += s * 0.000015

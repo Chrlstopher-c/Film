@@ -1,19 +1,19 @@
 {
  "reel": {
   "avant_demarrage_duree_s": 1.25,
-  "demarrage_ms": 1355,
+  "demarrage_ms": 1785,
   "horloge_audio_pc": 100,
-  "programmation_pc_fil_principal": 2,
-  "programmation_pire_ms": 5.7,
+  "programmation_pc_fil_principal": 1.8,
+  "programmation_pire_ms": 6,
   "voix": 41,
   "endormies": 35,
   "couches": 7,
-  "crete_avant_limiteur": 0.96,
+  "crete_avant_limiteur": 0.87,
   "apres_arret": {
    "voix": 4,
    "endormies": 0,
    "couches": 5,
-   "calculBanque": 939
+   "calculBanque": 1250
   },
   "actifs_apres_arret": 0
  },
