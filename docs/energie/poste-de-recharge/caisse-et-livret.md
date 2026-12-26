@@ -10,7 +10,7 @@ Cinq questions (R-M01). Source : moteur 24 V du bras de guichet. Transformation 
 
 ## Principe et calcul
 
-**Des trous.** Une écriture s'efface, un trou non. La feuille de cuivre de 0,3 mm est percée selon un code : un rond pour une injection (1 th, K-A04), un carré pour une caisse (2 th, K-A05), une fente pour les intérêts du jour (3 th, K-A06), percée au premier arrêt. La journée de travail, 14 th (K-A03), est frappée ailleurs, chez l'employeur (local). Le livret ne contient donc qu'une suite de percements que chacun sait lire.
+**Des trous.** Une écriture s'efface, un trou non. La feuille de cuivre de 0,3 mm est percée selon un code : un rond pour une injection (1 th, K-A04), un carré pour une caisse (2 th, K-A05), une fente pour les intérêts du jour (3 th, K-A06), percée au premier arrêt. La journée de travail, 14 th (K-A03), est frappée par l'employeur sur deux feuilles à part, sous la couverture arrière ([livret et dette](../../societe/economie/livret-et-calcul-de-la-dette.md)). Les vingt feuilles du guichet ne portent donc que des percements que chacun sait lire.
 
 **L'effort.** Découper demande F = résistance au cisaillement × périmètre × épaisseur, soit 160 MPa (cuivre recuit, local).
 
@@ -38,7 +38,7 @@ Un second compteur suit les coups du [surpresseur](alimentation-du-poste.md). Co
 |---|---|
 | Fonction | Recevoir le livret du client et le tenir sous les poinçons |
 | Matière | Plateau de laiton, pince à ressort, butées d'acier |
-| Cotes (mm) | Logement 80 × 120 × 8 ; sortie 140 à 1 050 du sol |
+| Cotes (mm) | Logement 80 × 120 × 8 ; sortie 140 à 1 500 du sol, hauteur d'épaule d'un série VII |
 | Liaison | Coulisse dans le bâti, à gauche, à portée d'une main passée par-dessus l'épaule |
 | Mouvement | Sort pour prendre, rentre ; avance pas à pas de 3 mm en deux axes |
 | Usure visible | Laiton blanchi aux doigts, rayures parallèles des reliures |
@@ -65,7 +65,7 @@ La bavure sort toujours du même côté. Un trou rebouché à la brasure se voit
 | Champ | Valeur |
 |---|---|
 | Fonction | Porter la dette et l'identité |
-| Matière | Vingt feuilles de cuivre, couvertures de laiton, deux anneaux d'acier |
+| Matière | Vingt feuilles de cuivre à percer, deux feuilles de frappe, couvertures de laiton, deux anneaux d'acier |
 | Cotes (mm) | 80 × 120 ; feuille 0,3 ; épaisseur totale 8 |
 | Liaison | Chaînette au flanc de son porteur |
 | Mouvement | Se feuillette |

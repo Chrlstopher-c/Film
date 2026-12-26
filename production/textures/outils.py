@@ -3,12 +3,27 @@
 Tout est calcule sur un tore : ce qui sort par un bord rentre par l'autre.
 Convention d'image : ligne 0 en haut (v = 1 en jeu).
 """
+import json
+import os
+
 import numpy as np
 from scipy import ndimage
 from PIL import Image, ImageDraw
 
 N = 1024
 F32 = np.float32
+
+# Le jeu lit la taille de repetition dans la table de l'atelier : on construit aux memes cotes.
+_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "atelier", "matieres.json")
+try:
+    with open(_TABLE, encoding="utf-8") as _f:
+        TAILLES = {m["nom"]: float(m["taille_m"]) for m in json.load(_f) if m.get("texture")}
+except OSError:
+    TAILLES = {}
+
+
+def taille_de(nom, defaut):
+    return TAILLES.get(nom, defaut)
 
 
 def alea(graine):
@@ -210,17 +225,17 @@ def pinces(graine, nombre, taille_m):
         cx, cy = rng.random(2) * N
         a = rng.random() * np.pi
         for j in range(int(rng.integers(2, 4))):
-            ox = cx + np.cos(a + 1.57) * j * 0.021 * px + rng.standard_normal() * 3
-            oy = cy + np.sin(a + 1.57) * j * 0.021 * px + rng.standard_normal() * 3
+            ox = cx + np.cos(a + 1.57) * j * 0.027 * px + rng.standard_normal() * 3
+            oy = cy + np.sin(a + 1.57) * j * 0.027 * px + rng.standard_normal() * 3
             dx = (x - ox + N / 2) % N - N / 2
             dy = (y - oy + N / 2) % N - N / 2
             u = dx * np.cos(a) + dy * np.sin(a)
             v = -dx * np.sin(a) + dy * np.cos(a)
-            lu, lv = 0.016 * px, 0.007 * px
+            lu, lv = 0.024 * px, 0.0095 * px
             d = np.sqrt((u / lu) ** 2 + (v / lv) ** 2)
             stries = 0.65 + 0.35 * np.sin(v / px * 2 * np.pi / 0.0022)
             bord = 0.55 + 0.45 * lisse(0.45, 0.95, d)
-            masque = np.maximum(masque, (1 - lisse(0.8, 1.05, d)) * stries * bord * (0.5 + 0.5 * rng.random()))
+            masque = np.maximum(masque, (1 - lisse(0.8, 1.05, d)) * stries * bord * (0.65 + 0.35 * rng.random()))
     return flou(masque * np.clip(0.8 + 0.35 * bruit(graine + 7, 1.6, 20, 300), 0, 1), 0.8)
 
 

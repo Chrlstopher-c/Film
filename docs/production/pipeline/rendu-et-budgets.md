@@ -11,7 +11,7 @@ Fixer ce que chaque image, chaque pièce et chaque cycle ont le droit de coûter
 | Image | Échantillons | Charge 5,5 | Charge 6 à 9 |
 |---|---|---|---|
 | 360 × 540 | 1 | 3 s | 7 s |
-| 360 × 540 | 16 | 12 à 14 s | 30 s |
+| 360 × 540 | 16 | 12 à 14 s | 24 à 30 s |
 | 720 × 1080 | 16 | 31 s | 63 s |
 
 Mémoire de pointe : 1,66 Go.
@@ -45,8 +45,8 @@ Mémoire de pointe : 1,66 Go.
 
 | Champ | Valeur |
 |---|---|
-| Réglages | 1280 × 536, 32 échantillons : 80 à 180 s par image |
-| Plan de 5 s | 120 images, 3 à 6 heures |
+| Réglages | 1280 × 536, 32 échantillons : 50 à 180 s par image |
+| Plan de 5 s | 120 images, de 1 h 40 à 6 h |
 | Règle | caméra fixe : fond calculé une fois, parties mobiles en bordure par-dessus |
 | Reprise | une image par fichier PNG ; un arrêt ne perd que l'image en cours |
 | Défaillance | graine fixe : le grain reste collé à l'écran ; graine liée à l'image |
@@ -56,7 +56,7 @@ Mémoire de pointe : 1,66 Go.
 | Champ | Valeur |
 |---|---|
 | Recette | `metal()` : occultation (6 échantillons) pour la crasse des creux, arête adoucie (4 échantillons) pour l'usure (R-V03) |
-| Coût | retirer ces deux noeuds fait gagner 15 à 40 % du calcul (mesuré, dispersion due à la charge) |
+| Coût | retirer ces deux noeuds fait gagner 10 à 40 % du temps total (mesuré, dispersion due à la charge) |
 | Règle | les garder en image fixe ; en aperçu et en animation, remplacer par les valeurs déjà calculées par sommet, comme `export.py` le fait pour le jeu |
 | Textures | photos CC0 projetées en boîte, sans dépliage |
 
@@ -80,9 +80,9 @@ Mémoire de pointe : 1,66 Go.
 | Menuaille, `objet` | 6 000 | 6 500, 9 000 | 0,1 Mo |
 | Véhicule | | 90 000 | |
 | Bâtiment | 120 000 | 130 000 | 1,5 Mo |
-| Structure, colosse | 200 000 (colosse) | 110 000, 210 000 | 2 Mo |
+| Grande structure, colosse | 200 000 | `structure` 110 000, `colosse` 210 000 | 2 Mo |
 
-On modèle pour la cible ; la marge de l'export sert aux retouches. Repères mesurés en jeu : roue de 44 dents 2 940, vérin 2 000, 60 cm de chaîne 3 264, 1 000 rivets 36 000. Les rivets sont le premier poste à surveiller.
+On modèle pour la cible ; la marge de l'export sert aux retouches. L'export refuse une `structure` dès 110 000 : une grande structure se déclare `colosse`. Repères mesurés en jeu : roue de 44 dents 2 940, vérin 2 000, 60 cm de chaîne 3 264, 1 000 rivets 36 000. Les rivets sont le premier poste à surveiller.
 
 ### PRO-PIPE-RENDU-07 Budget d'une rue
 
@@ -107,8 +107,8 @@ La marge est de 28 500 triangles : les niveaux 15 000 et 2 500 sont obligatoires
 
 | Champ | Valeur |
 |---|---|
-| Mesure | environ 0,4 Go par million de triangles rendu en film, socle compris déduit (local) |
-| Plafond | 8 Go de pointe pour un rendu, soit 18 millions de triangles distincts ; les instances ne comptent presque pas |
+| Mesure | 1,66 Go pour 3,56 millions de triangles, soit environ 0,4 Go par million une fois ôté un socle supposé de 0,3 Go (local) |
+| Plafond | 8 Go de pointe pour un rendu, soit 19 millions de triangles distincts ; les instances ne comptent presque pas |
 | Textures du jeu | 16 Mo au total |
 | Défaillance | mémoire pleine sans espace d'échange : le processus est tué sans message ; un rendu à la fois |
 

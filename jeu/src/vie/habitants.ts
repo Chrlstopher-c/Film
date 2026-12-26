@@ -18,6 +18,8 @@ export interface Espece {
   gabarit: Gabarit;
 }
 
+// Les tirages au travail (« local ») sont réglés pour que la semaine d'essai retombe sur K-A04, K-A05 et K-A07 :
+// environ 8 injections et 2,3 caisses par jour, avec un poste à quelques pas de l'atelier.
 const marche = (masse: number, coef: number): number => masse * 9.81 * coef * RAPPORT_CUVE_TRAVAIL;
 const gab = (tirageTravail: number, coutMetre: number, moteursTravail: number, p: Partial<Gabarit> = {}): Gabarit => ({
   capaciteVapeur: CAPACITE_VAPEUR, capaciteBatterie: 300, pertes: PERTES_DEHORS, tirageTravail, coutMetre, coutMetreElec: 0, moteursTravail, ...p,
@@ -26,18 +28,18 @@ const gab = (tirageTravail: number, coutMetre: number, moteursTravail: number, p
 export const ESPECES: Record<EspeceId, Espece> = {
   commun: { id: 'commun', nom: 'gabarit commun', vitesse: 0.9, hauteur: 1.8, tournee: false,
     metiers: ['émailleur', 'trieur', 'soudeur-riveur', 'mouleur au sable', 'ébarbeur', 'emboutisseur', 'tourneur de vis', 'releveur de compteurs'],
-    gabarit: gab(105, marche(145, 0.012), 0.82) },
-  chauffeur: { id: 'chauffeur', nom: 'chauffeur', vitesse: 0.65, hauteur: 1.85, tournee: false, metiers: ['chauffeur'], gabarit: gab(135, marche(165, 0.012), 0.7) },
-  soutier: { id: 'soutier', nom: 'soutier', vitesse: 0.4, hauteur: 1.35, tournee: false, metiers: ['soutier'], gabarit: gab(200, marche(190, 0.012), 0.9) },
+    gabarit: gab(62, marche(145, 0.012), 0.62) },
+  chauffeur: { id: 'chauffeur', nom: 'chauffeur', vitesse: 0.65, hauteur: 1.85, tournee: false, metiers: ['chauffeur'], gabarit: gab(100, marche(165, 0.012), 0.6) },
+  soutier: { id: 'soutier', nom: 'soutier', vitesse: 0.4, hauteur: 1.35, tournee: false, metiers: ['soutier'], gabarit: gab(145, marche(190, 0.012), 0.75) },
   porteur: { id: 'porteur', nom: 'porteur', vitesse: 0.7, hauteur: 1.45, tournee: true, metiers: ['porteur'],
     gabarit: gab(110, marche(365, 0.015), 0.75, { capaciteVapeur: 2 * CAPACITE_VAPEUR, pertes: 2 * PERTES_DEHORS }) },
-  ajusteur: { id: 'ajusteur', nom: 'ajusteur', vitesse: 0.5, hauteur: 1.75, tournee: false, metiers: ['ajusteur', 'mécanicien de dispensaire', 'graveur de cames'], gabarit: gab(80, marche(175, 0.012), 1) },
+  ajusteur: { id: 'ajusteur', nom: 'ajusteur', vitesse: 0.5, hauteur: 1.75, tournee: false, metiers: ['ajusteur', 'mécanicien de dispensaire', 'graveur de cames'], gabarit: gab(55, marche(175, 0.012), 0.85) },
   coursier: { id: 'coursier', nom: 'coursier', vitesse: 4, hauteur: 2.05, tournee: true, metiers: ['coursier'],
     gabarit: gab(400, 408, 0.6, { capaciteVapeur: 762_000, capaciteBatterie: 150, pertes: 139 }) },
   veilleur: { id: 'veilleur', nom: 'veilleur de nuit', vitesse: 0.6, hauteur: 2.35, tournee: true, metiers: ['veilleur de nuit'],
     gabarit: gab(175, marche(290, 0.012), 0.85, { capaciteVapeur: 2 * CAPACITE_VAPEUR, pertes: 2 * PERTES_DEHORS }) },
-  grand_corps: { id: 'grand_corps', nom: 'grand-corps', vitesse: 0.7, hauteur: 1.9, tournee: false, metiers: ['portefaix', 'apprenti'], gabarit: gab(110, marche(170, 0.012), 0.75) },
-  grosse_tete: { id: 'grosse_tete', nom: 'grosse-tête', vitesse: 0.6, hauteur: 1.2, tournee: false, metiers: ['compteur de gaine', 'aide de guichet'], gabarit: gab(110, marche(70, 0.012), 0.85) },
+  grand_corps: { id: 'grand_corps', nom: 'grand-corps', vitesse: 0.7, hauteur: 1.9, tournee: false, metiers: ['portefaix', 'apprenti'], gabarit: gab(75, marche(170, 0.012), 0.65) },
+  grosse_tete: { id: 'grosse_tete', nom: 'grosse-tête', vitesse: 0.6, hauteur: 1.2, tournee: false, metiers: ['compteur de gaine', 'aide de guichet'], gabarit: gab(75, marche(70, 0.012), 0.7) },
   huissier: { id: 'huissier', nom: 'huissier de chaleur', vitesse: 1.1, hauteur: 2.05, tournee: false, metiers: ['huissier de chaleur'],
     gabarit: gab(0, 0, 0, { capaciteVapeur: 0, capaciteBatterie: 600, pertes: 0, coutMetreElec: 165 * 9.81 * 0.18 }) },
   vannier: { id: 'vannier', nom: 'vannier', vitesse: 0.7, hauteur: 1.9, tournee: false, metiers: ['vannier'],

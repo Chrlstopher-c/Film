@@ -3,7 +3,7 @@ import numpy as np
 
 from outils import (N, F32, alea, appareil, bord_arrondi, bruit, cellules, coulures, couleur_rouille,
                     creux, echantillon, flou, grille, lisse, melange, par_cellule, plein, rayures,
-                    seuil, suie, tordre)
+                    seuil, suie, taille_de, tordre)
 from metaux import piqures, rayures_scan
 from sources import gris
 
@@ -29,18 +29,19 @@ def fiche(c, h, r, p, k, taille):
 def brique():
     """Appareil anglais : une assise de panneresses, une de boutisses."""
     g = 3000
-    taille = 2.0
+    taille = taille_de("brique", 2.0)
     mm = N / (taille * 1000.0)
-    nrang = 26
+    nrang = 2 * int(round(taille / 0.154))
+    nl = int(round(taille / 0.222))
     hauts = np.diff(np.round(np.linspace(0, N, nrang + 1))).astype(int)
-    pann = list(np.diff(np.round(np.linspace(0, N, 10))).astype(int))
-    bout = list(np.diff(np.round(np.linspace(0, N, 19))).astype(int))
-    assises = [(h_, 0, pann) if i % 2 == 0 else (h_, N / 36, bout) for i, h_ in enumerate(hauts)]
+    pann = list(np.diff(np.round(np.linspace(0, N, nl + 1))).astype(int))
+    bout = list(np.diff(np.round(np.linspace(0, N, 2 * nl + 1))).astype(int))
+    assises = [(h_, 0, pann) if i % 2 == 0 else (h_, N / (4 * nl), bout) for i, h_ in enumerate(hauts)]
     x, y = grille()
     xw = x + 1.1 * bruit(g, 2.4, 6, 90)
     yw = y + 1.1 * bruit(g + 1, 2.4, 6, 90)
     num, du, dv, larg, haut = appareil(assises, xw, yw)
-    nb = 13 * 9 + 13 * 18
+    nb = nrang // 2 * 3 * nl
     # joint montant 7 mm, joint d'assise 12 mm
     du2 = du - 4.5 * mm
     dv2 = dv - 6.0 * mm
@@ -108,20 +109,22 @@ def brique():
 
 def pierre():
     g = 3100
-    taille = 2.0
+    taille = taille_de("pierre", 2.4)
     mm = N / (taille * 1000.0)
     rng = alea(g)
     assises = []
-    hauts_cm = [36, 30, 40, 27, 35, 32]
-    ys = np.round(np.cumsum([0] + hauts_cm) * N / 200.0).astype(int)
+    total = taille * 100.0
+    assise_n = max(2, int(round(total / 34.0)))
+    hauts_cm = np.resize([36, 30, 40, 27, 35, 32, 40], assise_n).astype(float)
+    ys = np.round(np.concatenate([[0], np.cumsum(hauts_cm)]) * N / hauts_cm.sum()).astype(int)
     nb = 0
-    for i in range(6):
+    for i in range(assise_n):
         larg = []
-        while sum(larg) < 200:
+        while sum(larg) < total:
             larg.append(int(rng.integers(44, 82)))
-        exces = sum(larg) - 200
+        exces = sum(larg) - total
         larg = [v - exces / len(larg) for v in larg]
-        xs = np.round(np.cumsum([0] + larg) * N / 200.0).astype(int)
+        xs = np.round(np.cumsum([0] + larg) * N / total).astype(int)
         assises.append((ys[i + 1] - ys[i], rng.random() * N, list(np.diff(xs))))
         nb += len(larg)
     x, y = grille()
@@ -186,10 +189,10 @@ def pierre():
 def pave():
     """Paves de laitier moule 10 x 20 cm, bombes, joints creux et noirs."""
     g = 3200
-    taille = 2.0
+    taille = taille_de("pave", 2.0)
     mm = N / (taille * 1000.0)
     rng = alea(g)
-    rangs, cols = 20, 10
+    rangs, cols = int(round(taille / 0.1)), int(round(taille / 0.2))
     hauts = np.diff(np.round(np.linspace(0, N, rangs + 1))).astype(int)
     assises = []
     dec = 0.0
@@ -285,7 +288,7 @@ def machefer(graine, nx, part, xy):
 
 def beton():
     g = 3300
-    taille = 1.5
+    taille = taille_de("beton", 2.0)
     sc = grain_scan("ambientcg", "Concrete034", "Color", g)
     sd = grain_scan("ambientcg", "Concrete034", "Displacement", g + 1)
     nuage = bruit(g + 2, 2.8, 3, 60)
@@ -312,8 +315,8 @@ def beton():
 
     # reprises de coulee tous les 50 cm, legerement en saillie
     x, y = grille()
-    yy = (y + 3.0 * bruit(g + 42, 2.4, 3, 30, etire=(4, 1))) % (N / 3)
-    d = yy - N / 6
+    yy = (y + 3.0 * bruit(g + 42, 2.4, 3, 30, etire=(4, 1))) % (N / int(round(taille / 0.5)))
+    d = yy - N / int(round(taille / 0.5)) / 2
     lit = np.exp(-(d / 2.6) ** 2)
     c = melange(c, c * 0.5, lit * 0.8)
     h = h + lisse(-3, 3, d) * (1 - lisse(3, 40, d)) * 0.0016 - lit * 0.0012
@@ -342,16 +345,17 @@ def beton():
 def refractaire():
     """Briques de four 22 x 6,5 cm en panneresses, coulis mince."""
     g = 3400
-    taille = 1.35
+    taille = taille_de("refractaire", 1.2)
     mm = N / (taille * 1000.0)
-    hauts = np.diff(np.round(np.linspace(0, N, 19))).astype(int)
-    largs = list(np.diff(np.round(np.linspace(0, N, 7))).astype(int))
+    rangs, cols = int(round(taille / 0.075)), int(round(taille / 0.23))
+    hauts = np.diff(np.round(np.linspace(0, N, rangs + 1))).astype(int)
+    largs = list(np.diff(np.round(np.linspace(0, N, cols + 1))).astype(int))
     rng = alea(g)
-    assises = [(h_, (i % 2) * N / 12 + rng.standard_normal() * 5, largs) for i, h_ in enumerate(hauts)]
+    assises = [(h_, (i % 2) * N / (2 * cols) + rng.standard_normal() * 5, largs) for i, h_ in enumerate(hauts)]
     x, y = grille()
     num, du, dv, larg, haut = appareil(assises, x + 1.0 * bruit(g + 1, 2.4, 6, 90),
                                        y + 1.0 * bruit(g + 2, 2.4, 6, 90))
-    nb = 108
+    nb = rangs * cols
     d = bord_arrondi(du, dv, larg, haut, 5 * mm) - 2.6 * mm + 1.0 * bruit(g + 3, 1.7, 24, 300)
     face = lisse(-0.8, 0.8, d)
     sc = grain_scan("ambientcg", "Concrete034", "Color", g + 4)
@@ -405,7 +409,7 @@ def refractaire():
 def carreau_ciment():
     """Carreaux 20 x 20 cm a motif, poses en rosaces de quatre."""
     g = 3500
-    taille = 1.6
+    taille = taille_de("carreau_ciment", 1.6)
     mm = N / (taille * 1000.0)
     cote = N / 8
     x, y = grille()
@@ -551,7 +555,7 @@ def morceaux(graine, nx, base, rayon, pente, faces=5, presence=1.0, xy=None):
 
 def charbon():
     g = 3600
-    taille = 0.8
+    taille = taille_de("charbon", 1.0)
     xy = tordre(g, 2.2, 14, 160)
     H = np.full((N, N), 0.0, F32)
     face = np.zeros((N, N), np.int32)
@@ -561,7 +565,7 @@ def charbon():
     for i, (nx, base, ray, pente, pres) in enumerate((
             (28, 0.05, 0.9, 1.15, 1.0), (15, 0.22, 0.9, 1.0, 0.9), (9, 0.30, 0.85, 0.85, 0.7),
             (60, 0.08, 0.8, 1.2, 0.5))):
-        h, n, f = morceaux(g + 10 + i, nx, base, ray, pente, 6, pres, xy)
+        h, n, f = morceaux(g + 10 + i, int(round(nx * taille / 0.8)), base, ray, pente, 6, pres, xy)
         dessus = h > H
         H = np.where(dessus, h, H)
         face = np.where(dessus, f, face)
@@ -598,7 +602,7 @@ def charbon():
 def cendre():
     """Sol de scorie et de cendre tassee."""
     g = 3700
-    taille = 1.5
+    taille = taille_de("cendre", 2.0)
     grav = grain_scan("ambientcg", "Gravel022", "Displacement", g)
     nuage = bruit(g + 1, 2.6, 3, 80)
     poudre = flou(bruit(g + 2, 0.9, 60, 340), 0.6)
@@ -609,7 +613,7 @@ def cendre():
     xy = tordre(g + 5, 6.0, 20, 200)
     vus = np.zeros((N, N), F32)
     for i, (nx, pres) in enumerate(((20, 0.24), (44, 0.38), (90, 0.4))):
-        H, num, face = morceaux(g + 10 + i, nx, 0.0, 0.62, 0.9, 6, pres, xy)
+        H, num, face = morceaux(g + 10 + i, int(round(nx * taille / 1.5)), 0.0, 0.62, 0.9, 6, pres, xy)
         m = lisse(0.0, 0.05, H)
         hm = np.where(H > 0, H, 0) * (taille / 10.0) * 0.30
         v = par_cellule(g + 20 + i, num, 20011)
@@ -639,7 +643,7 @@ def cendre():
 
 def bitume():
     g = 3800
-    taille = 2.0
+    taille = taille_de("bitume", 1.5)
     ag = grain_scan("ambientcg", "Asphalt031", "Color", g)
     ad = grain_scan("ambientcg", "Asphalt031", "Displacement", g + 1)
     nuage = bruit(g + 2, 2.8, 3, 60)

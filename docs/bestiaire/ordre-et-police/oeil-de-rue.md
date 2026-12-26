@@ -72,7 +72,7 @@ Le redoux et le gel chauffent les deux lames de même : seul le rayonnement du m
 | Son | Échappement net, puis un glissement |
 | Défaillance | Une came grippée : il balaie un cycle court que les voisins apprennent en un soir |
 
-La suite des positions ne revient qu'au bout de 37 × 41 = 1 517 crans, soit 2 h 32. Les [petites coulées](../gabarits/petites-coulees.md) le savent par cœur et le vendent contre une burette.
+La suite des positions ne revient qu'au bout de 37 × 41 = 1 517 crans, soit 2 h 32. Les [petites coulées](../gabarits/petites-coulees.md) la récitent sans faute et la vendent contre une burette.
 
 ### BES-ORD-OEIL-04 Col pivotant
 

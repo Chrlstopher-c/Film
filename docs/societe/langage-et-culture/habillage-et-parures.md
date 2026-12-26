@@ -8,7 +8,7 @@ Un Ouvré s'habille pour garder sa chaleur, protéger ses joints et dire à qui 
 Cinq questions (R-M01). Source de chaleur à retenir : l'accumulateur (K-E08). Transformation : toile, laine, air immobile. Mouvement : pans qui suivent le pas. Rejet : buée par les fentes. Entretien : bitume au pinceau à chaque fournée, maille reprise au fil.
 
 ## Principe
-L'isolation d'une cuve perd 140 W (K-E08). Une cape en retient environ 25 W (local), soit 2,16 MJ par jour et 1,1 kg de vapeur, un peu plus d'une injection à 1 th (SPE-MOD). Le tissu est de l'amiante enduite de bitume, le doublage de la laine de laitier. Aucune fibre vivante (R-B02). La toile perd sa souplesse sous −25 °C et casse aux plis : d'où les coupes courtes du Grand Froid.
+L'isolation d'une cuve perd 140 W (K-E08). Une cape en retient environ 25 W (local), soit 2,16 MJ par jour et 1,1 kg de vapeur, un peu plus d'une injection à 1 th (SPE-MOD). Le tissu est de l'amiante enduite de bitume, le doublage de la laine de laitier. Aucune fibre vivante (R-B02). Sous −10 °C le bitume devient cassant et la toile fend aux plis ([toiles goudronnées](../../image-et-son/materiaux/toiles-goudronnees-et-mailles.md)) : d'où les coupes courtes du Grand Froid.
 
 La peinture du monde est minérale : pigments broyés dans du verre soluble. Oxyde de fer pour le rouge, oxyde de chrome pour le vert, blanc de zinc, noir de suie. Elle cuit sur un capot tiède et s'écaille au choc : chaque écaille montre la couche d'avant.
 

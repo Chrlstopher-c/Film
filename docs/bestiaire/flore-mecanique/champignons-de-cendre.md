@@ -80,7 +80,7 @@ La colonne de Ø 80 sous ce chapeau travaille à 17 kPa ; la cendre prise tient 
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Chauffer, sans flamme, pendant des mois |
+| Fonction | Chauffer, sans flamme, pendant des fournées entières |
 | Matière | Poches de charbon imbrûlé |
 | Cotes (mm) | 100 à 800 de diamètre |
 | Liaison | Noyé dans la masse ; respire par les fentes |
@@ -110,7 +110,7 @@ La colonne de Ø 80 sous ce chapeau travaille à 17 kPa ; la cendre prise tient 
 | Matière | Sulfates issus du soufre et de la chaux, qui gonflent en cristallisant |
 | Cotes (mm) | Soulèvement de 10 à 150 sur une aire de 2 m |
 | Liaison | Sous les dalles et les rails de galerie |
-| Mouvement | Quelques millimètres par mois |
+| Mouvement | Quelques millimètres par fournée |
 | Usure visible | Rails désalignés, joints ouverts en étoile |
 | Son | Craquement de pierre, la nuit |
 | Défaillance | Wagon déraillé, conduite cisaillée |
@@ -121,7 +121,7 @@ Canaux : le fil de fumée, la couleur du sommet, le craquement, la chaleur au do
 
 ## 7. Comportement, langage, vie sociale
 
-Une « tiède » vaut pour les Galeries ce que vaut l'alcôve chauffée des Presses, sans 2 th la nuit. Les insolvables s'y relaient, et se disent l'une à l'autre par un nombre de craquements dans un tuyau. La compagnie a raison sur un point : ces braises brûlent sans contrôle et ont déjà fait éclater des conduites. Les insolvables se trompent en croyant que la chaleur ne coûte rien : celui qui cuit sa tête oublie des noms, puis des gestes. Les [métiers de la suie](../../energie/charbon-eau-cendres/metiers-de-la-suie.md) cassent les chapeaux pour vendre le mâchefer comme lest.
+Une « tiède » vaut pour les Galeries ce que vaut l'alcôve chauffée des Presses, sans 2 th la nuit. Les insolvables s'y relaient et s'annoncent leur tour par un nombre de coups frappés dans un tuyau. La compagnie a raison sur un point : ces braises brûlent sans contrôle et ont déjà fait éclater des conduites. Les insolvables se trompent en croyant que la chaleur ne coûte rien : celui qui cuit sa tête oublie des noms, puis des gestes. Les [métiers de la suie](../../energie/charbon-eau-cendres/metiers-de-la-suie.md) cassent les chapeaux pour vendre le mâchefer comme lest.
 
 ## 8. Trois individus
 

@@ -104,9 +104,9 @@ Un clapet à bille en amont empêche la vapeur du client de retourner dans la Ve
 | Matière | Robinet de laiton, soupape à ressort, manomètre à cadran émaillé, gobelet de cuivre |
 | Cotes (mm) | Purge Ø 4 ; soupape tarée à 17 bar ; cadran Ø 80 ; gobelet 0,5 L |
 | Liaison | Au poignet ; le tube de purge descend au gobelet |
-| Mouvement | Ouverture de 6 s avant, 4 s après |
+| Mouvement | Ouverture de 2 s avant, 2 s après ([rituel](rituel-des-quatre-minutes.md)) |
 | Usure visible | Vert-de-gris sous la purge, stalactite chaque matin |
-| Son | Toux sèche, puis souffle net |
+| Son | Crachement sec, puis souffle net |
 | Défaillance | Purge bouchée : un coup d'eau frappe la bouche du client, qui le sent jusqu'au cou |
 
 Les 30 g de purge sont de l'eau distillée : le postier les verse dans les éléments de ses caisses.

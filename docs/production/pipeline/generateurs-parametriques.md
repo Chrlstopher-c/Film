@@ -137,4 +137,4 @@ Silhouette à 10 m par `tour`, `plaque` et `tole` ; assemblages à 1 m par `tour
 
 ## Un détail qui raconte
 
-Les roues du hublot de la V1 tournaient sans se toucher, et cela passait à l'image. La première chose que `controle.py` refuse est justement une roue sans partenaire.
+Dans le hublot de la V1, deux paires de roues posées dans le même plan se traversent de 1,6 et 2,2 mm, et personne ne le voit sur l'image rendue. `controle.py` refuserait aujourd'hui les quatre roues : modules différents, entraxes faux.

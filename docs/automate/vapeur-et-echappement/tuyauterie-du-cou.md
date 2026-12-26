@@ -4,7 +4,7 @@ Sous-système : [circuit vapeur](README.md). Règles : R-M01, R-M05, R-M06, R-M0
 
 ## Fonction
 
-Neuf conduites relient le tronc à la tête. Aucune ne porte de vapeur vive (R-M05). La matière dit la fonction : cuivre pour l'eau, fer annelé pour l'électricité, laiton pour l'huile, acier pour les câbles Bowden, bronze pour le retour d'eau. Un ajusteur dépose la tête en lisant les couleurs, sans plan.
+Dix conduites relient le tronc à la tête. Aucune ne porte de vapeur vive (R-M05). La matière dit la fonction : cuivre pour l'eau, fer annelé pour l'électricité, laiton pour l'huile, acier pour les câbles Bowden, bronze pour le retour d'eau. Un ajusteur dépose la tête en lisant les couleurs, sans plan.
 
 Cinq questions (R-M01). Source : condensats, huile du circuit des membres, batterie 24 V (K-E10), moteurs et cames. Transformation : aucune, ce sont des liaisons. Mouvement : lacet de ±75° et tangage de ±30° (local). Rejet : gouttes, suintements. Entretien : graisse des câbles chaque semaine, recuit des spires chaque saison.
 
@@ -21,10 +21,15 @@ Cinq questions (R-M01). Source : condensats, huile du circuit des membres, batte
 | 7 | fer annelé | sens du corps | sans objet |
 | 8 | acier | tangage | traction |
 | 9 | acier | commande de marche | traction |
+| 10 | acier | mâchoire | traction |
+
+Le flexible de marche Ø 4 du [barillet](../regulateur/barillet-et-remontage.md), qui tourne sans rien transporter, passe à part, derrière la bague.
 
 **Le collier de spires.** Un tube droit qui tourne de ±75° à chaque regard finirait cassé. Les deux cuivres s'enroulent en double filet : 8 spires chacun, rayon 35, pas 16, hauteur 128. La torsion se partage sur 1,76 m de tube ; l'allongement de la fibre extrême vaut environ ε = (d/2) × φ / (2π n R), soit 3 × 1,31 / (2π × 8 × 35) = 0,22 %. Le cuivre recuit l'encaisse longtemps, mais s'écrouit : on le repasse à la lampe chaque saison.
 
 **Électricité.** Pointe de la tête : lampe 8 W (K-C04) et moteurs, 40 W au total (local), soit 1,7 A sous 24 V. Fil de cuivre de 1,5 mm², 1,1 m aller-retour : R = 1,72 × 10⁻⁸ × 1,1 / 1,5 × 10⁻⁶ = 12,6 mΩ, chute de 21 mV, 0,1 %.
+
+**Mâchoire.** Le treuil est au tronc ([mâchoire](../tete/machoire.md)) : le câble porte 28 N à la chape et 38 N au treuil, sur 13,1 mm de course.
 
 **Tangage.** Tête de 9 kg (K-C02), centre de masse 30 mm devant le pivot (local) : couple 2,7 N·m. Sur une poulie de rayon 35, le câble tire 76 N. Avec un coude de 90° et μ = 0,10, facteur e^(μθ) = e^0,157 = 1,17 : le moteur fournit 89 N, dont 15 % se perdent dans la gaine. Course : ±30° × 35 = 37 mm.
 
@@ -54,7 +59,7 @@ Cinq questions (R-M01). Source : condensats, huile du circuit des membres, batte
 | Fonction | L'Ouvré ne voit pas l'intérieur de sa tête : la colonne d'eau agit sur une capsule à la poitrine |
 | Matière | Cuivre ; capsule de laiton ondulé, cadran émaillé |
 | Cotes (mm) | Ø 4 × 0,5 ; cadran Ø 30 ; plage 0 à 6 kPa |
-| Liaison | Spire jumelle du n° 1 ; jauge sous le manomètre |
+| Liaison | Spire jumelle du n° 1 ; jauge sous la plaque des trois cadrans |
 | Mouvement | L'aiguille bouge de 90 mm de niveau, soit 0,9 kPa |
 | Usure visible | Repère « vide » gratté, verre embué |
 | Son | Aucun |
@@ -103,7 +108,7 @@ Cinq questions (R-M01). Source : condensats, huile du circuit des membres, batte
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Alimente lampe, mâchoire et lacet (R-M06) ; le fer porte et protège |
+| Fonction | Alimente lampe, soufflet et lacet (R-M06) ; le fer porte et protège |
 | Matière | Gaine de fer annelé ; deux fils de cuivre enfilés de perles de porcelaine |
 | Cotes (mm) | Gaine Ø 14 ; perles Ø 5 ; rayon minimal 40 |
 | Liaison | Cosses à vis, coupe-circuit à lame au tronc |
@@ -151,25 +156,38 @@ Cinq questions (R-M01). Source : condensats, huile du circuit des membres, batte
 | Son | Frottement qui précède d'un instant chaque effort |
 | Défaillance | Rupture : le robinet se ferme, esprit éveillé, corps sans force |
 
-### AUT-VAP-COU-10 Bague de passage à neuf lumières
+### AUT-VAP-COU-10 Bague de passage à dix lumières
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Range et cale les neuf conduites entre tronc et crâne |
+| Fonction | Range et cale les dix conduites entre tronc et crâne ; la dixième, celle de la mâchoire, est un Bowden de Ø 5 |
 | Matière | Deux disques de laiton, passe-tubes en porcelaine |
-| Cotes (mm) | Ø 110 ; neuf lumières chiffrées ; épaisseur 4 |
+| Cotes (mm) | Ø 110 ; dix lumières chiffrées ; épaisseur 4 |
 | Liaison | Haute sur le crâne, basse sur la [cage](../ossature/cage-et-berceau-dorsal.md) |
 | Mouvement | La haute tourne avec la tête, la basse reste |
 | Usure visible | Chiffres polis, porcelaine ébréchée |
 | Son | Aucun |
 | Défaillance | Passe-tube perdu : le tube s'use sur le bord et perce |
 
+### AUT-VAP-COU-11 Mâchoire, Bowden d'acier
+
+| Champ | Valeur |
+|---|---|
+| Fonction | Fermer le clapet depuis le treuil du tronc (R-M06), contre la pesanteur et le ressort d'ouverture |
+| Matière | Comme le n° 8 |
+| Cotes (mm) | Gaine Ø 5 ; course 13,1 |
+| Liaison | Treuil au tronc, chape du [clapet](../tete/machoire.md) ; lumière n° 10 |
+| Mouvement | Trois syllabes par seconde en parole courante |
+| Usure visible | Graisse au graphite en perle à l'entrée de gaine |
+| Son | Frottement bref sous chaque syllabe |
+| Défaillance | Rupture : le ressort laisse le clapet grand ouvert, la couronne ne souffle plus |
+
 ## Montage dans l'ordre
 
 1. Fixer la bague basse, visser le joint tournant et le bronze sur l'axe.
 2. Enfiler les deux spires de cuivre sur un mandrin, les poser, raccorder.
 3. Passer les gaines électriques, vis par vis, numéro par numéro.
-4. Passer les deux Bowden, graisser, tendre sans traction au repos.
+4. Passer les trois Bowden, graisser, tendre sans traction au repos.
 5. Poser les deux laitons, purger l'air au voyant.
 6. Coiffer la bague haute, tourner la tête à la main d'une butée à l'autre avant d'ouvrir les vannes.
 

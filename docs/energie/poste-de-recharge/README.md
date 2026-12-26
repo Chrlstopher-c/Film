@@ -35,7 +35,7 @@ flowchart LR
 | Échange | Caisse de 12 kg, 300 Wh (K-E10) | [Batterie nickel-fer](../../automate/energie-embarquee/batterie-nickel-fer.md) |
 | Sortie | Échappement à 4 bar, chaleur de trottoir | [Veines et capillaires](../reseau-vapeur/veines-et-capillaires.md) |
 | Sortie | Kilos facturés, trous au livret | [Comptage](../reseau-vapeur/comptage.md), [livret et dette](../../societe/economie/livret-et-calcul-de-la-dette.md) |
-| Lien | Le postier comme personnage | [Le postier](../../societe/personnages/le-postier.md) |
+| Lien | Une postière nommée, à l'Étage de Cendre | [Mathurine, le postier](../../societe/personnages/le-postier.md) |
 
 ## Assemblages (P3)
 

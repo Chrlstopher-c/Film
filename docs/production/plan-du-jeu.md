@@ -19,7 +19,7 @@ flowchart LR
 ## Choix technique
 | Sujet | Choix | Raison |
 |---|---|---|
-| Moteur | WebGL2 avec three.js, TypeScript | S'ouvre par un lien sur ordinateur et téléphone, sans installation ; entièrement testable en usine |
+| Moteur | WebGL2 avec three.js, TypeScript | S'ouvre par un lien sur un portable comme sur un téléphone, sans installation ; entièrement testable en usine |
 | Pièces | générées par scripts Blender, exportées dans un format compact | Le script reste la source : la même pièce part vers le jeu, le film, ou un autre moteur plus tard |
 | Lumière | volumes précalculés (ciel, lampes, forge) lus par les surfaces, les habitants et le brouillard | Réalisme sans carte graphique de course, et le quartier s'éteint pour de vrai quand on ferme une vanne |
 | Mouvement | corps rigides articulés, rotors calculés | Une machine n'a pas de peau : chaque pièce tourne autour de son vrai axe |

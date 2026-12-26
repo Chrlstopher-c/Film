@@ -110,7 +110,7 @@ Elles penchent vers le point fixe à froid, vers la lyre à chaud, et sont droit
 | Cotes (mm) | 100 d'épaisseur ; colliers tous les 550 ; λ = 0,06 W/m·K (local) |
 | Liaison | Enroulé par la Scolopendre, serré par les colliers où elle prend pied |
 | Mouvement | Suit le tube, la tôle glisse à recouvrement |
-| Usure visible | Tôle enfoncée par les bottes à clous des raccourcis, plaques de neige absente |
+| Usure visible | Tôle enfoncée par les crampons des sabots qui coupent au plus court, plaques de neige absente |
 | Son | Froissement métallique |
 | Défaillance | Laine mouillée : elle conduit dix fois plus, fume à la moindre averse et ronge la tôle |
 

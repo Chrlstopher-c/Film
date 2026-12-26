@@ -127,7 +127,7 @@ Le parterre ne veut rien et ne parle à personne ; il se loue 9 th par jour (loc
 
 - **La Dépense** appartient à un salon qui chauffe son sable à 34 °C pour que ses lames restent ouvertes plus longtemps que chez le voisin. La compagnie lui compte 4 th de vapeur en plus chaque jour, et sa montre retarde d'un quart d'heure (local) sur le froid.
 - **Le Quatrième Jour** est resté fermé depuis 91, sa spirale faussée par le gel. Son propriétaire refuse qu'on le redresse et facture la visite à ses invités.
-- **La Borgne** a une rosace sans contrepoids, qui reste toujours ouverte. Un serviteur l'a signalée trois fois ; la lame manque dans les comptes du verrier depuis six ans (local).
+- **La Borgne** a une rosace sans contrepoids, qui reste toujours ouverte. Un serviteur l'a signalée trois fois ; son plomb manque aux comptes du verrier depuis six ans (local).
 
 ## 9. Pannes et mort
 

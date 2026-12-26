@@ -19,7 +19,7 @@ Le tartre est un isolant qui pousse dans les tubes : derrière la croûte le mé
 
 **La purge ne sort pas du bilan.** Elle se détend d'abord : 12 t/h repartent en vapeur vers le chauffage, et leur condensat revient. Les 54 t/h de saumure restante passent dans quatre chaudrons en cascade, où la vapeur de l'un chauffe le suivant ; ils coûtent 13,5 t/h de vapeur. L'eau distillée retourne à la bâche, qui reçoit donc 1 866 t/h pour en donner 1 800 (K-N01) : K-N04 tient.
 
-**La boucle du sel.** Les chaudrons déposent 4,75 t de sels par jour, dont 3,8 t bonnes à régénérer (local). Il manque 360 kg. Ils viennent des murs : les locataires grattent la croûte de leurs fuites et la vendent 0,2 th le seau ([mousses de condensation](../../bestiaire/flore-mecanique/mousses-de-condensation.md)). À 15 kg le seau (local), la compagnie en achète 24 par jour, pour 4,8 th.
+**La boucle du sel.** Les chaudrons déposent 4,75 t de sels par jour, dont 3,84 t bonnes à régénérer (local). Il manque 360 kg. Ils viennent des murs : les locataires grattent la croûte de leurs fuites et la vendent 0,2 th le seau ([mousses de condensation](../../bestiaire/flore-mecanique/mousses-de-condensation.md)). À 15 kg le seau (local), la compagnie en achète 24 par jour, pour 4,8 th.
 
 **Réserve.** Huit citernes de tôle de 14 m de diamètre et 10 m de fond, 12 300 m³ : douze heures d'appoint. Si la Grise se ferme ou si les Cantons retiennent leurs réservoirs, la ville a une nuit.
 
@@ -47,13 +47,13 @@ Sans la vapeur d'échappement du serpentin, l'eau à peine au-dessus de zéro g�
 | Fonction | Verser la chaux en proportion de l'eau qui passe, sans surveillant |
 | Matière | Roue à palettes de fer, noria de douze godets d'étain, engrenage de bronze |
 | Cotes (mm) | Roue Ø 2 400 ; z 22 vers z 36, module 4, entraxe 116 (K-M02) ; godets de 0,5 L |
-| Liaison | Roue dans le canal d'entrée, noria trempant dans le bac à lait de chaux |
+| Liaison | Roue dans le canal d'entrée, noria trempant dans le bac à bouillie de chaux |
 | Mouvement | 10 tours/min à la roue, 6,1 à la noria, en sens contraires |
 | Usure visible | Croûte blanche épaisse sur les godets, cassée au marteau chaque quart |
 | Son | Clapotis et petite cascade toutes les secondes |
 | Défaillance | Godet entartré qui garde sa dose : l'eau passe dure sans que rien s'arrête |
 
-À pleine arrivée, la noria verse 2,2 m³/h d'un lait à 50 g/L, soit les 110 kg/h voulus. Moins d'eau, moins de tours.
+À pleine arrivée, la noria verse 2,2 m³/h d'une bouillie à 50 g/L, soit les 110 kg/h voulus. Moins d'eau, moins de tours.
 
 ### ENE-FLUX-EAU-03 Le décanteur à cône
 
@@ -66,7 +66,7 @@ Sans la vapeur d'échappement du serpentin, l'eau à peine au-dessus de zéro g�
 | Mouvement | Eau qui monte à 1 m/h ; une racle tourne au fond en deux heures |
 | Usure visible | Bavures blanches sous chaque couture, fond rouillé sous la boue |
 | Son | Gargouillis, choc du clapet de vidange |
-| Défaillance | Racle calée : la boue monte et déborde en lait dans les filtres |
+| Défaillance | Racle calée : la boue monte et déborde en eau blanche dans les filtres |
 
 Les quatre cuves font 1 018 m², assez pour que 990 m³/h montent moins vite que les grains ne tombent. Les boues vont aux briqueteries avec la cendre.
 

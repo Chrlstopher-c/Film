@@ -16,9 +16,9 @@ La dalle descend de 6 mm sous la charge. Un gabarit de 145 kg (K-C02 pour le 041
 
 La position obtenue est juste à ± 15 mm (local). Le reste est rattrapé par le bras-lance, qui cherche la bouche au toucher.
 
-Les gauges du client sont sur sa poitrine, face à la rue : le postier, derrière lui, ne les verrait jamais. D'où le miroir sur col de cygne, à 1,2 m devant la borne. Le client y voit aussi son postier. C'est la seule façon qu'ils ont de se regarder.
+Les cadrans du client sont sur sa poitrine, face à la rue : le postier, derrière lui, ne les verrait jamais. D'où le miroir sur col de cygne, à 1,2 m devant la borne. Le client y voit aussi son postier. C'est la seule façon qu'ils ont de se regarder.
 
-La place occupée est faible : 1,6 m de façade, 0,7 m de profondeur, 1,1 m de trottoir pris par la dalle. À 77 800 postes (K-P07), la ville en a un à chaque coin de rue.
+La place occupée est faible : 1,6 m de façade, 0,7 m de profondeur, 0,7 m de trottoir pris par la dalle. À 77 800 postes (K-P07), la ville en a un à chaque coin de rue.
 
 ## Pièces
 

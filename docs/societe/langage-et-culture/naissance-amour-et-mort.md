@@ -10,7 +10,7 @@ Cinq questions (R-M01). Source : la vapeur d'une chambrée, le ressort d'une mai
 ## Principe
 On ne naît pas d'un autre Ouvré : on sort d'une [matrice](../../bestiaire/machines-de-la-coulee/matrice-de-coulee.md), et le métal d'un mort y retourne. L'amour n'a pas de descendance ; il n'a que de l'entretien réciproque. Le deuil n'a pas de corps : la refonte le prend. Restent les rites de SOC-CULT, que CRO-MORT (les trente heures) et VIE-LIEN (la promesse de clé, le dos à dos) posent côté croyances et vie quotidienne.
 
-1,4 million de corps renouvelés sur une trentaine d'années donnent environ 120 coulées par jour et autant de refontes (BES-COUL, local). Chaque coulée ouvre un livret à 4 200 th (K-A08), plus 2 th de première vapeur.
+La Fonderie coule environ 130 corps par jour, dont une quarantaine pour l'export, et refond environ 120 morts ([procédure de refonte](../fonderie/procedure-de-refonte.md), local). Chaque coulée ouvre un livret à 4 200 th (K-A08), plus 2 th de première vapeur.
 
 ## Pièces
 

@@ -24,13 +24,13 @@ flowchart LR
 
 **Trois réserves, trois morts.** Sans vapeur, les membres faiblissent et le régulateur continue. Batterie presque vide, le moteur de cahier cale le premier : le 0417 entend son tic, peut encore relire ses propres cylindres avec le reste de courant, et ne bouge plus. Sans ressort, le différentiel n'a plus de référence, il coupe le moteur, et les deux cahiers se taisent.
 
-**Cinq questions (R-M01).** Source : barillet de 135 J et batterie (K-E10). Transformation : train horloger ; moteur, vis, cames. Mouvement : balancier, cames, tringles, contacts. Rejet : environ 3,5 W (local) versés dans la chemise d'eau (K-T02), un tic à cinq coups par seconde, le cliquetis des fléaux. Entretien : le postier graisse les pivots toutes les 500 h (local) à l'huile minérale fine ; l'Ouvré remonte son ressort à la clé quand il n'a pas assez marché.
+**Cinq questions (R-M01).** Source : barillet de 135 J et batterie (K-E10). Transformation : train horloger ; moteur, vis, cames. Mouvement : balancier, cames, tringles, contacts. Rejet : environ 3,5 W (local) versés dans la chemise d'eau (K-T02), un tic à cinq coups par seconde, le cliquetis des fléaux. Entretien : un voisin huile les pivots à chaque saison, à l'huile fine ([plan de graissage](../entretien-et-pannes/plan-de-graissage.md)) ; l'Ouvré remonte son ressort à la clé quand il n'a pas assez marché.
 
 ## Interfaces
 
 | Sens | Ce qui passe | Sous-système |
 |---|---|---|
-| Entrée | Flexible de marche Ø 4 vers la nuque, au moins 1,2 tour de barillet par heure de marche (local) | [Genou](../jambe/genou.md), [tuyauterie et passages du cou](../vapeur-et-echappement/tuyauterie-du-cou.md) |
+| Entrée | Flexible de marche Ø 4 vers la nuque, 0,9 tour de barillet (6 tours de clé) par heure de marche | [Genou](../jambe/genou.md), [tuyauterie et passages du cou](../vapeur-et-echappement/tuyauterie-du-cou.md) |
 | Entrée | 24 V : moteur de cahier 2,5 W, relais 1 W (local), sur les 12 W d'organes (K-E11) | [Batterie nickel-fer](../energie-embarquee/batterie-nickel-fer.md) |
 | Entrée | 19 fils de colonnes de l'œil, six voies de toucher | [Œil optique](../tete/oeil-optique.md), [capteurs de toucher](../main/capteurs-de-toucher.md) |
 | Sortie | Courant des moteurs fins | [Câbles et tambours](../main/cables-et-tambours.md), [mâchoire](../tete/machoire.md) |

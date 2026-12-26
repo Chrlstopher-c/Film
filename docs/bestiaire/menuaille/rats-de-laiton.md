@@ -50,7 +50,7 @@ Une navette basse, plus haute à l'arrière qu'à l'avant, terminée par un nez 
 - **Liaison** : menés par un pignon de 12 sur le galet.
 - **Mouvement** : la brosse jette tout vers l'arrière ; le fer colle au tambour et tombe de côté, le laiton, que l'aimant ignore, va dans la trémie.
 - **Son** : grésillement de grains.
-- **Usure** : moustaches de fil écartées, limaille noire collée au barreau.
+- **Usure** : brins de fil écartés, limaille noire collée au barreau.
 - **Défaillance** : barreau affaibli : récolte mêlée de fer, le nid la refuse.
 
 ### BES-MEN-RAT-04 Trémie ventrale
@@ -86,11 +86,11 @@ Aucun langage. Ils se suivent : un flanc poli renvoie la lueur ambre et une came
 
 ## 8. Trois individus
 - **Borgne-de-Nez**, atelier de tréfilage des Presses. Son carré fendu ne prend l'arbre qu'un essai sur trois ; les Bras lui ont soudé un entonnoir au palier, et il n'accepte plus aucun autre arbre.
-- **La Douze**, gaine de la troisième cheminée. Elle porte douze anneaux de queue tous différents, un par passage au nid, et les nicheurs la relâchent sans la démonter parce qu'un nid où elle rentre ne brûle jamais, disent-ils.
+- **La Douze**, gaine de la troisième cheminée. Douze de ses vingt anneaux de queue sont tous différents, un par passage au nid, et les nicheurs la relâchent sans la démonter parce qu'un nid où elle rentre ne brûle jamais, disent-ils.
 - **Sans-Frein**, quai aux cendres. Ailettes arrachées, il traverse les foules comme une balle et arrive toujours vide ; des petites coulées parient des boulons sur la distance.
 
 ## 9. Pannes et mort
-Mort ordinaire : arrêt loin de tout arbre. Immobile, il n'est pas détruit : il attend, parfois des mois, qu'on le remonte ou qu'on le démonte. La rouille du pivot d'échappement, l'écrasement sous une roue, la [Pince-nez](./chaine-alimentaire.md) qui lui ôte son remontage finissent le travail. Réparation de fortune : un Ouvré lui tourne le nez avec une pointe carrée limée dans un clou de fonderie. Durée moyenne : 300 jours (local).
+Mort ordinaire : arrêt loin de tout arbre. Immobile, il n'est pas détruit : il attend, parfois des fournées entières, qu'on le remonte ou qu'on le démonte. La rouille du pivot d'échappement, l'écrasement sous une roue, la [Pince-nez](./chaine-alimentaire.md) qui lui ôte son remontage finissent le travail. Réparation de fortune : un Ouvré lui tourne le nez avec une pointe carrée limée dans un clou de fonderie. Durée moyenne : 300 jours (local).
 
 ## 10. Pour la 3D
 Générateurs : engrenages modules 0,5, rivets Ø 3 (K-M06), queue annelée paramétrique, spirale de barillet déformable. Variantes (R-B07) : 3 nez, 4 capots, patine, pièces d'un autre métal. Cycles : roulage avec ailettes floues, grimpe en diagonale, remontage avec queue qui s'enroule, arrêt à vide. Plan idéal : au ras du sol, un arbre tourne au premier plan, un nez s'y emboîte, et la queue se roule en crosse pendant que derrière trois autres attendent.

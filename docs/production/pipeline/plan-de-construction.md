@@ -35,7 +35,7 @@ Travaux, dans l'ordre :
 1. Porter les formes de `meca.py` (V2) vers l'atelier et `demarrer('0417', 'creature')`, export avec `heros=True`.
 2. Réduire. Les plus lourds : doublure de tête 469 000, viroles de tête 277 000, doublure de torse 227 000, rivets 200 000, viroles gauches 183 000, ressorts 166 000, conduites 125 000, gaines 116 000, 508 rondelles 81 000 : 1,84 million à eux neuf. En mode `jeu`, `surface()` divise chaque direction par 2,4, donc les coques par près de 6 ; les doublures invisibles sont supprimées.
 3. Renommer les matières (table de l'[organisation](organisation-des-fichiers.md)) et purger la bibliothèque héritée.
-4. Refaire la brosse de ramonage : ses 2 600 brins sont des courbes de fibres que l'export ignore. 200 fils d'acier à 3 côtés et 3 segments : 3 600 triangles.
+4. Refaire la brosse de ramonage : ses 2 600 brins sont des courbes de fibres que l'export ignore, et la [fiche](../../automate/tete/demi-visage-gauche.md) n'en demande qu'environ 600. 200 fils d'acier à 3 côtés et 3 segments : 3 600 triangles.
 5. Changer les 18 pilotes en `rotor` et `piston`.
 6. Cycles : `repos`, `marche` (table de 40 images), `travail` (pelletée), `recharge`, `peur`, `froid`.
 
@@ -60,7 +60,7 @@ Cycles : `travail` (frappe en 1,5 s, chute en 0,15 s, soit moins de 4 images), `
 | Source | [Rats de laiton](../../bestiaire/menuaille/rats-de-laiton.md) |
 | Cotes | 26 cm queue comprise, corps 17 cm, haut de 45 mm, 420 g |
 | Générateur nouveau | créature depuis fiche : six organes, six titres `BES-MEN-RAT` |
-| Budget | 6 000 : capot 1 500, pattes 1 000, galets 400, queue 1 280, brosse 600, nez 200, ailettes 100, trémie 200, train vu par l'ouïe 700 (local), total 5 980 |
+| Budget | 6 000 : capot 1 500, pattes 1 000, galets 400, queue 1 280, brosse 600, nez 200, ailettes 100, trémie 200, train visible capot ouvert 700 (local), total 5 980 |
 
 Train à module 0,5 (K-M01), 60 sur 12 puis 64 sur 12, entraxes 18 et 19 mm ; galets et ailettes en disques lissés. La queue : 20 anneaux sur 20 pivots, enroulés par une seule valeur de charge. Cycles : roulage, grimpe en diagonale, remontage 12 s, arrêt à vide. Trois individus par la graine : Borgne-de-Nez (carré fendu), La Douze (anneaux dépareillés), Sans-Frein (ailettes arrachées).
 
@@ -73,9 +73,9 @@ Preuve : douze rats dans le cadre, aucun jumeau (R-A22).
 | Sources | [façade et borne](../../energie/poste-de-recharge/facade-et-borne.md), [bras d'injection](../../energie/poste-de-recharge/bras-d-injection.md), [râtelier](../../energie/poste-de-recharge/ratelier-a-batteries.md), [postier](../../energie/poste-de-recharge/le-postier-vivant.md), [rituel](../../energie/poste-de-recharge/rituel-des-quatre-minutes.md) |
 | Cotes | bâti 1 600 × 2 600 × 700 mm ; miroir 300 × 200 à 2,1 m |
 | Budget | 62 000 : façade 30 000, noria 14 000, lance 10 000, postier 8 000 (local) |
-| Pivots | 12 caisses, 2 arbres de noria, 3 bras, miroir, volets |
+| Découpe | deux pièces : le râtelier (12 caisses, 2 arbres) et la borne (3 bras, miroir, volets, 12 pivots au plus) |
 
-L'arrêt dure 4 minutes (K-P02). Échantillonné d'un bloc avec 30 os, il pèserait 240 × 24 × 31 × 48 = 8,6 Mo. On le découpe en transitions de 3 s (accrochage, noria d'un cran, lance, verrou, purge, retrait) ; entre elles, le jeu tient la pose et lance les émetteurs. Huit transitions sur 12 os : 360 Ko.
+L'arrêt dure 4 minutes (K-P02). Échantillonné d'un bloc avec 30 os, il pèserait 240 × 24 × 31 × 48 = 8,6 Mo. Le râtelier ne reçoit qu'un cycle de 3 s, un cran de noria : 72 images × 15 matrices × 48 octets = 52 Ko. La borne reçoit huit transitions de 3 s (accrochage, miroir, pousse-caisse, lance, verrou, purge, retrait, départ) : 576 × 13 × 48 = 360 Ko. Entre elles, le jeu tient la pose et lance les émetteurs.
 
 Preuve : un 0417 à reculons, sabots dans les rainures, lance dans sa bouche de 24 mm sans interpénétration.
 
@@ -85,7 +85,7 @@ Preuve : un 0417 à reculons, sabots dans les rainures, lance dans sa bouche de 
 |---|---|
 | Sources | [rues](../../ville/transports/rues-et-regles-de-circulation.md), [façades modulaires](../../ville/architecture/facades-modulaires.md), [grille de densité](../../image-et-son/mise-en-scene/grille-de-densite.md) |
 | Tracé | rue à tramway de 9 m, trottoirs de 1,9 m, tronçon de 30 m (local), Étage de Cendre |
-| Kit | modules sur trame de 30 cm, travées de 2,4 m ; caniveau à menuaille 200 × 350 mm ; bornes Ø 250 |
+| Kit | modules sur trame de 30 cm, larges de 0,6 à 4,8 m ; caniveau à menuaille 200 × 350 mm ; bornes Ø 250 |
 | Habitants | 115, au moins 5 familles (R-B04), tableau de [rendu](rendu-et-budgets.md) |
 
 Ordre : sol et caniveau, gabarit des façades, conduites et vannes (chaque capillaire a les deux bouts), deux postes, mobilier, habitants, brume. Les façades viennent du kit, les différences de la graine : usure, panne, enseigne, fuite.

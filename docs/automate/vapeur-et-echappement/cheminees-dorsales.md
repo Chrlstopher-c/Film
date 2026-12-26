@@ -12,9 +12,9 @@ Cinq questions (R-M01). Source : vapeur des pistons, de la soupape et du condens
 
 **Le pot avant la cheminée.** La distribution travaille sans détente : la vapeur sort des pistons vers 9 bar, en bouffées. Elle se détend d'abord dans un pot à 1,3 bar absolu (local), qui alimente aussi la turbine de la [dynamo d'échappement](../energie-embarquee/dynamo-d-echappement.md) (K-E15) et le [condenseur](condenseur-et-retour-d-eau.md), puis part dans le fer.
 
-**Alésage du fer.** Débit moyen à l'effort : ṁ = 0,76 / 160 = 4,75 g/s (K-E03, K-E06). Volume massique à 1,3 bar : v = 1,325 m³/kg (table, local). Section S = π × 10² = 314 mm² pour Ø 20 : vitesse moyenne u = ṁ v / S = 20 m/s. Chaque coup, environ un par seconde, représente 6,3 L. S'il passe en 0,15 s (local), la vitesse monte à 134 m/s : c'est ce qui fait aboyer la cheminée au lieu de la faire souffler.
+**Alésage du fer.** Débit moyen à l'effort : ṁ = 0,76 / 160 = 4,75 g/s (K-E03, K-E06). Volume massique à 1,3 bar : v = 1,325 m³/kg (table, local). Section S = π × 10² = 314 mm² pour Ø 20 : vitesse moyenne u = ṁ v / S = 20 m/s. Chaque coup, trois par seconde, représente 2,1 L. S'il passe en 0,1 s (local), la vitesse monte à 67 m/s : c'est ce qui fait aboyer la cheminée au lieu de la faire souffler.
 
-**Le clapet de chapeau.** Poussée du jet : F = ρ u² S, avec ρ = 1 / v = 0,755 kg/m³, soit environ 4 N. Un disque de fer de 5 g pèse 0,05 N : il claque grand ouvert à chaque coup et retombe entre deux. Le fer bat donc la cadence à l'image, et la neige n'entre pas.
+**Le clapet de chapeau.** Poussée du jet : F = ρ u² S, avec ρ = 1 / v = 0,755 kg/m³, soit environ 1 N. Un disque de fer de 5 g pèse 0,05 N : il claque grand ouvert à chaque coup et retombe entre deux. Le fer bat donc la cadence à l'image, et la neige n'entre pas.
 
 **Décharge du cuivre.** À la tare de 17 bar, le siège de la soupape passe 10 g/s (voir [soupapes](soupapes-et-purges.md)). Le conduit de Ø 8 (50 mm²) se termine par un sifflet à tube fermé : fréquence f = c / (4 L), avec c = 480 m/s dans la vapeur (local) et L = 40 mm, soit 3 000 Hz. Ce son perce tous les bruits graves de la chaufferie.
 
@@ -31,7 +31,7 @@ Cinq questions (R-M01). Source : vapeur des pistons, de la soupape et du condens
 | Fonction | Amortit les bouffées et distribue la vapeur usée à la turbine, au condenseur et au fer |
 | Matière | Fer noirci, viroles rivetées, rivets Ø 3 au pas de 9 (K-M06) |
 | Cotes (mm) | Ø 90 × 240 (1,5 L) ; trois piquages Ø 20, Ø 14, Ø 20 ; purge Ø 4 |
-| Liaison | Sous la [platine des cheminées](../ossature/cage-et-berceau-dorsal.md), deux colliers ; arrivée par tube annelé court depuis la boîte à vapeur |
+| Liaison | Sous la [platine des cheminées](../ossature/cage-et-berceau-dorsal.md), deux colliers ; arrivée par tube annelé depuis la boîte à vapeur, à travers le haut de la cage |
 | Mouvement | Fixe, tremble à chaque coup |
 | Usure visible | Tôle recuite bleu-brun à l'arrivée, coulures de rouille sous la purge |
 | Son | Coup sourd de grosse caisse sous le claquement du tiroir |
@@ -116,7 +116,7 @@ Un fer percé se bande d'une toile d'amiante goudronnée liée au fil de fer rec
 
 ## Pour la 3D
 
-[Générateurs paramétriques](../../production/pipeline/generateurs-parametriques.md) de tubes, brides et rivets (R-P04). Trois profils de hauteur nettement distincts, lisibles en ombre chinoise à 10 m ; rivets et goupille à 10 cm. Animation : chapeau 0 à 75° en 0,1 s, retombée en 0,25 s avec un rebond ; tête du fer vibrant de 1 mm. Vapeur : fer en bouffées rondes d'environ 6 L qui se dissolvent à 1,5 m dehors (local), cuivre en jet mince et droit, laiton en fil paresseux qui redescend. Aucun panache sans coup, sans soupape ou sans trop-plein (R-V04).
+[Générateurs paramétriques](../../production/pipeline/generateurs-parametriques.md) de tubes, brides et rivets (R-P04). Trois profils de hauteur nettement distincts, lisibles en ombre chinoise à 10 m ; rivets et goupille à 10 cm. Animation : à pleine charge, un coup tous les tiers de seconde ; chapeau 0 à 75° en 0,08 s, retombée en 0,2 s avec un rebond ; tête du fer vibrant de 1 mm. Vapeur : fer en bouffées rondes d'environ 2 L qui se dissolvent à 1,5 m dehors (local), cuivre en jet mince et droit, laiton en fil paresseux qui redescend. Aucun panache sans coup, sans soupape ou sans trop-plein (R-V04).
 
 ## Un détail qui raconte
 

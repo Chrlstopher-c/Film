@@ -8,7 +8,7 @@ Le cuivre conduit : la vapeur, l'eau, le courant, et la dette, poinçonnée sur 
 
 ## 2. Principe et calculs
 
-**Un tuyau chaud n'est jamais nu.** Capillaire à 4 bar, 144 °C (K-N06, K-E02), dehors à −9 °C (K-V04), tube Ø 35, échange de 12 W/m²·K (local) : Q = 12 × π × 0,035 × 153 = **202 W par mètre**, soit 8,2 kg de vapeur condensée par jour et par mètre, plus de 8 th (K-A01). Avec 25 mm de laine de laitier (k = 0,05), Q tombe à 49 W, 2 kg par jour. On calorifuge donc tout : le cuivre ne se voit qu'aux brides, aux robinets, aux supports, et là où la laine a été volée. Une longue conduite nue et brillante est une faute de décor.
+**Un tuyau chaud n'est jamais nu.** Capillaire à 4 bar, 144 °C (K-N06, K-E02), dehors à −9 °C (K-V04), tube Ø 40, échange de 12 W/m²·K (local) : Q = 12 × π × 0,040 × 153 = **231 W par mètre**, soit 9,3 kg de vapeur condensée par jour et par mètre, plus de 9 th (K-A01). Avec 25 mm de laine de laitier (k = 0,05), Q tombe à 53 W, 2,2 kg par jour. On calorifuge donc tout : le cuivre ne se voit qu'aux brides, aux robinets, aux supports, et là où la laine a été volée. Une longue conduite nue et brillante est une faute de décor.
 
 **Il bouge.** Posé à froid, le même tube de 12 m s'allonge de 17 × 10⁻⁶ × 12 000 × 153 = **31 mm**. Il faut une lyre, et des supports sur lesquels il glisse. Chaque selle porte une trace claire de 31 mm, ni plus, ni moins, sur le dessous du tube.
 
@@ -92,21 +92,21 @@ Recette : anneau modelé par le générateur de brides, bruit d'échelle 3 sur s
 | Couleur linéaire | Fond (0,55 ; 0,28 ; 0,18) terni, bords frottés (0,90 ; 0,56 ; 0,45) |
 | Métallique | 1 |
 | Rugosité | 0,25 au coin feuilleté, 0,55 au centre |
-| Cotes (mm) | 90 × 60 × 0,3 (local) ; poinçons de 2 de haut |
-| Carte d'usure | Les anciennes lignes brunies, la dernière claire : l'âge se lit ligne à ligne |
+| Cotes (mm) | 80 × 120 × 0,3 ; percements : rond Ø 2, carré 2 × 2, fente 1 × 4 ([guichet](../../energie/poste-de-recharge/caisse-et-livret.md)) |
+| Carte d'usure | Les anciens percements brunis, les derniers clairs : l'âge se lit rang par rang |
 | Échelle des rayures | 0,02 mm, en diagonale depuis le coin qu'on tourne |
 | Son au choc | Cliquetis de feuilles minces |
-| Défaillance | Coin plié vingt fois, qui casse et emporte un total |
+| Défaillance | Coin plié vingt fois, qui casse et emporte une rangée de percements |
 
-Recette : attribut « rang de ligne » qui fixe la ternissure de chaque poinçon ; hauteur des chiffres en Bump négatif, rebord levé au revers de la feuille.
+Recette : attribut « rang du percement » qui fixe la ternissure de chaque trou ; trous ronds, carrés et fentes en géométrie ou en alpha, bavure levée au revers de la feuille. Seule la feuille de naissance porte des chiffres frappés, de 8 ([livret](../../societe/economie/livret-et-calcul-de-la-dette.md)).
 
-À éviter : des chiffres imprimés à plat ; un total qui descend d'une ligne à l'autre (R-S03).
+À éviter : des chiffres ou un total écrits sur les feuilles courantes, qui ne portent que des trous (R-S03).
 
 ### ART-MAT-CUIV-06 Fil et gaine
 
 | Champ | Valeur |
 |---|---|
-| Emploi | Courant continu à 110 V (K-N07), câbles de tête et de doigts |
+| Emploi | Courant continu : réseau de rue à 110 V (K-N07) ; câbles de tête et de doigts à 24 V (K-E10) |
 | Couleur linéaire | Âme de 01 ; tresse d'amiante bitumée (0,05 ; 0,036 ; 0,026) ; perles de porcelaine près des parois chaudes |
 | Métallique | Âme 1, gaine 0 |
 | Rugosité | Âme 0,3 ; tresse 0,7 à 0,9 ; perle 0,1 |
@@ -135,4 +135,4 @@ Tuyaux, lyres, selles et brides par les générateurs (R-P04). Animer la lyre et
 
 ## 7. Un détail qui raconte
 
-Sur une selle d'une ruelle des Presses, la trace claire ne fait plus que 18 mm. La conduite chauffe moins qu'avant : en amont, quelqu'un tire de la vapeur qu'aucun compteur ne voit.
+Sur une selle d'une ruelle des Presses, la trace claire ne fait plus que 26 mm au lieu de 31. La conduite est tombée de 4 à 2 bar, 120 °C au lieu de 144 : en amont, quelqu'un tire de la vapeur qu'aucun compteur ne voit.

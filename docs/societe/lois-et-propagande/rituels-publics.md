@@ -121,7 +121,7 @@ L'[article 262](code-de-la-chaleur.md) fait payer l'alcôve la plus proche ; son
 
 ## Montage dans l'ordre
 
-Une journée de tête de fournée enchaîne : réglettes posées dans la nuit, liste revissée, criée à la relève de 8 h (local), puis contrôle au poste le 3, coups et calfeutrage si le plan le prévoit.
+Une journée de tête de fournée enchaîne : réglettes posées dans la nuit, liste revissée, criée à la relève de 6 h, puis contrôle au poste le 3, coups et calfeutrage si le plan le prévoit.
 
 ## Pannes et réparation de fortune
 

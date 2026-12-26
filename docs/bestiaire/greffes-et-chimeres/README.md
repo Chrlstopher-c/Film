@@ -1,6 +1,6 @@
 # BES-CHI : Greffes, chimères et parias
 
-Sous-système du [Bestiaire](../../00-canon/04-lexique.md). Code `BES-CHI`.
+Sous-système du [Bestiaire](../README.md). Code `BES-CHI`.
 
 ## Rôle
 Ce sous-système rassemble les Ouvrés dont le corps n'est plus celui que la Fonderie a coulé : pièces ajoutées, retirées ou partagées sans tampon. Chacun vient d'une ligne de compte : une saisie pour arriéré, quarante jours sans injection, un effacement de cames qui n'a pas eu lieu. Les [Souffleurs](../../societe/factions/souffleurs.md) les montent, les alimentent et les cachent, et chaque montage doit marcher avec ce qu'on a trouvé.
@@ -63,7 +63,7 @@ Les procédés viennent de la [couture du 0417](../../automate/couture-des-deux-
 | BES-CHI-CHOEUR | Chœur des têtes | vingt-quatre têtes en nacelles sur une grande roue | têtes sorties de la refonte | [le-choeur-des-tetes.md](le-choeur-des-tetes.md) |
 
 ## Ce que l'on voit et entend
-- **Silhouettes** : une démarche de biais au bord d'une rue, un porteur dont le bât tourne la tête, un tronc à hauteur de guichet, une façade qui était une grue, une roue lente de visages tous penchés du même angle.
+- **Silhouettes** : une démarche de biais au bord d'une rue, un porteur dont le bât tourne la tête, un tronc à hauteur de guichet, une façade qui était une grue, une roue lente de têtes toutes penchées du même angle.
 - **Matières** : tôles émaillées recoupées, où restent des morceaux de tarifs ; laiton clair neuf sur fer noir ; plombs refaits au grain trop lisse.
 - **Sons** : le raclement d'un ciseau dans la glace, le cliquet d'une clé qu'on donne à un voisin, quatre coups longs et deux brefs sur une conduite (le rythme de Noële des Galeries, local), l'échappement d'une roue au fond d'une galerie.
 - **Cadrage** : à hauteur de leurs yeux. Un Caniveau se filme depuis le trottoir, un Posé depuis le guichet, une tête depuis la manivelle. Personne n'est montré d'en haut comme une curiosité de foire ; on voit d'abord ce qu'il fait, puis comment il est monté.

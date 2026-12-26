@@ -25,13 +25,18 @@ test('dans le quartier, la dette des gabarits communs monte d’environ 1,6 th p
   const v = neuve(5, 300);
   avancerHeures(v, 19.5 + 24);
   const groupe = residents(v).filter(h => h.espece === 'commun' && h.travail >= 0);
-  const avant = groupe.map(h => ({ ...h.livret.totaux }));
+  const avant = groupe.map(h => ({ totaux: { ...h.livret.totaux }, nombres: { ...h.livret.nombres } }));
   avancerHeures(v, 96);
-  let solde = 0;
+  let solde = 0, injections = 0, echanges = 0;
   groupe.forEach((h, i) => {
-    const t = h.livret.totaux, a = avant[i];
+    const t = h.livret.totaux, a = avant[i].totaux;
     solde += (t.journee - a.journee) - (t.injection - a.injection) - (t.echange - a.echange) - (t.interets - a.interets) - (t.secours - a.secours);
+    injections += h.livret.nombres.injection - avant[i].nombres.injection;
+    echanges += h.livret.nombres.echange - avant[i].nombres.echange;
   });
-  const parJour = solde / groupe.length / 4 / 1000;
-  assert.ok(parJour < -0.8 && parJour > -2.4, `${parJour.toFixed(2)} th par jour`);
+  const n = groupe.length * 4;
+  const parJour = solde / n / 1000;
+  assert.ok(parJour < -1.2 && parJour > -2.1, `${parJour.toFixed(2)} th par jour`);
+  assert.ok(Math.abs(injections / n - 8) < 0.7, `${(injections / n).toFixed(1)} injections par jour (K-A04)`);
+  assert.ok(Math.abs(echanges / n - 2.3) < 0.35, `${(echanges / n).toFixed(1)} caisses par jour (K-A05)`);
 });

@@ -2,7 +2,7 @@
 
 ## Rôle
 
-Ce circuit prend la vapeur de l'accumulateur et la fait travailler dans le tronc, sur le piston du multiplicateur, seul endroit du 0417 où elle pousse (R-M05). Il rejette ce qui est usé par trois cheminées qui disent l'effort, le danger et le repos (K-C06). Il distille enfin une partie de cette vapeur pour refroidir la tête, de sorte que l'esprit dépend du travail du corps.
+Ce circuit prend la vapeur de l'accumulateur et la fait travailler dans le tronc, sur les deux pistons du multiplicateur, seul endroit du 0417 où elle pousse (R-M05). Il rejette ce qui est usé par trois cheminées qui disent l'effort, le danger et le repos (K-C06). Il distille enfin une partie de cette vapeur pour refroidir la tête, de sorte que l'esprit dépend du travail du corps.
 
 ## Schéma de fonctionnement
 
@@ -11,7 +11,7 @@ flowchart TB
     P["Poste : injection à 16 bar"] --> A["Accumulateur : 6,5 kg d'eau"]
     A -->|"détendeur, 8 bar effectifs"| R["Robinet de marche"]
     R --> D["Tiroir et navette"]
-    D --> M["Piston du multiplicateur"]
+    D --> M["Deux pistons du multiplicateur"]
     M -->|"huile à 80 bar"| H["Membres"]
     D -->|"bouffées"| E["Pot de détente, 1,3 bar"]
     E --> T["Turbine de la dynamo"]
@@ -26,7 +26,7 @@ flowchart TB
     Q -->|"évaporation"| V["Couronne du crâne"]
 ```
 
-La logique tient sans aucune pièce qui tourne en continu : la charge d'huile commande le piston, le piston commande son tiroir, chaque coup pousse l'eau vers la tête. À l'arrêt, tout s'arrête, sauf les pertes.
+La logique tient sans aucune pièce qui tourne en continu : la charge d'huile commande les pistons, leur balancier commande le tiroir, chaque coup pousse l'eau vers la tête. À l'arrêt, tout s'arrête, sauf les pertes.
 
 ## Interfaces
 
@@ -49,13 +49,13 @@ La logique tient sans aucune pièce qui tourne en continu : la charge d'huile co
 | AUT-VAP-CHEMIN | [Cheminées dorsales](cheminees-dorsales.md) | Trois voix : clapet qui bat, sifflet, goutte |
 | AUT-VAP-COND | [Condenseur et retour d'eau](condenseur-et-retour-d-eau.md) | La tête est remplie par les coups du piston |
 | AUT-VAP-SOUP | [Soupapes et purges](soupapes-et-purges.md) | Tare à 17 bar, fusible, épreuve aux robinets |
-| AUT-VAP-COU | [Tuyauterie du cou](tuyauterie-du-cou.md) | Neuf conduites sans vapeur vive |
+| AUT-VAP-COU | [Tuyauterie du cou](tuyauterie-du-cou.md) | Dix conduites sans vapeur vive |
 
 ## Ce que l'on voit et entend à l'image
 
-À 10 m : trois tuyaux de hauteurs inégales dans le dos, le plus haut, en fer, coiffé d'un clapet qui bat en bouffées rondes. La cadence dit l'effort : silence à l'arrêt, un « clac » par seconde sous charge, et un boitement « clac, clac-clac » propre au 0417.
+À 10 m : trois tuyaux de hauteurs inégales dans le dos, le plus haut, en fer, coiffé d'un clapet qui bat en bouffées rondes. La cadence dit l'effort : silence à l'arrêt, trois « clac » par seconde à pleine charge, et un boitement « clac, clac-clac » propre au 0417.
 
-À 1 m : le peigne d'ailettes sur le côté gauche, noir et mouillé près de la prise, givré plus loin ; le collier de spires de cuivre autour du cou ; deux cadrans à la poitrine, la pression et l'eau de tête.
+À 1 m : le peigne d'ailettes sur le côté gauche, noir et mouillé près de la prise, givré plus loin ; le collier de spires de cuivre autour du cou ; à la poitrine, la plaque des trois cadrans et, sous elle, la jauge d'eau de tête.
 
 À 10 cm : plombs de la Fonderie, chiffres de la bague de passage, traits gravés sous le collier du cuivre, un par cri de soupape.
 
@@ -75,7 +75,7 @@ Sons, du grave au aigu : coup sourd du pot, claquement du tiroir, clapet du fer,
 ### Les chiffres qui tiennent ensemble
 
 - Une charge : 0,76 kg de vapeur, 26,6 Wh, 160 s à 600 W (K-E03 à K-E06).
-- Cadence à pleine force : environ un coup par seconde, 75 mL d'huile par seconde (local).
+- Cadence à pleine force : trois coups de 25 mL par seconde, soit 75 mL d'huile par seconde (local).
 - Recharge : 0,753 kg condensés dans la cuve pour revenir de 4 à 16 bar (K-E01, K-E02).
 - Eau de tête : 0,5 L pour 8 h (K-T04), journée de 12 h (K-A02), donc 240 g à distiller en route.
 - Sûreté : soupape à 17 bar, fusible vers 23,5 bar (local), rouge dès 16 (K-C07).

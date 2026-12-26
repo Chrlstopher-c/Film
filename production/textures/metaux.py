@@ -4,9 +4,9 @@ Regle suivie partout : la rugosite varie plus fort que la couleur.
 """
 import numpy as np
 
-from outils import (N, F32, ROUILLE, ROUILLE_SOMBRE, ROUILLE_CLAIRE, alea, bruit, cellules,
+from outils import (N, F32, ROUILLE, ROUILLE_SOMBRE, alea, bruit, cellules,
                     couleur_rouille, creux, echantillon, flou, grille, lisse, luminance,
-                    melange, par_cellule, pinces, plein, rayures, seuil, suie, tordre)
+                    melange, par_cellule, pinces, plein, rayures, seuil, suie, taille_de, tordre)
 from sources import gris, lire, voile
 
 LAITON = (0.85, 0.66, 0.36)
@@ -109,32 +109,35 @@ def base_metal(graine, teinte, ternie, profonde, *, couv_ternie, couv_profonde, 
     return c, h.astype(F32), np.clip(r, 0.07, 0.97), p
 
 
-def _fiche(c, h, r, p, taille, source="calcul", k=None):
-    return dict(c=c, h=h, r=r, p=p, k=creux(h) if k is None else k, taille=taille, source=source)
+def _fiche(c, h, r, p, taille, k=None):
+    return dict(c=c, h=h, r=r, p=p, k=creux(h) if k is None else k, taille=taille)
 
 
 def laiton():
+    taille = taille_de("laiton", 0.9)
     c, h, r, p = base_metal(100, LAITON, (0.42, 0.24, 0.065), (0.11, 0.055, 0.016),
                             couv_ternie=0.36, couv_profonde=0.06, rug=0.27, rug_ternie=0.45,
-                            suie_couv=0.07, taille=0.8)
-    return _fiche(c, h, r, p, 0.8, "calcul + rayures ambientCG Scratches003")
+                            suie_couv=0.07, taille=taille)
+    return _fiche(c, h, r, p, taille)
 
 
 def laiton_mat():
+    taille = taille_de("laiton_mat", 0.8)
     c, h, r, p = base_metal(200, (0.66, 0.50, 0.26), (0.30, 0.185, 0.066), (0.085, 0.055, 0.026),
                             couv_ternie=0.58, couv_profonde=0.17, rug=0.43, rug_ternie=0.58,
-                            rayer=0.6, huile=0.7, suie_couv=0.24, taille=0.8, trous=0.4)
+                            rayer=0.6, huile=0.7, suie_couv=0.24, taille=taille, trous=0.4)
     # reste de vert-de-gris brun-olive dans les taches les plus vieilles
     v = seuil(bruit(201, 2.0, 8, 260) + 0.7 * bruit(202, 1.0, 60, 400), 0.035, 0.3)
     c = melange(c, (0.10, 0.14, 0.075), v * 0.75)
     r = melange(r, 0.72, v)
-    return _fiche(c, h, r, np.maximum(p, v), 0.8, "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h, r, np.maximum(p, v), taille)
 
 
 def cuivre():
+    taille = taille_de("cuivre", 0.8)
     c, h, r, p = base_metal(300, CUIVRE, (0.40, 0.17, 0.095), (0.125, 0.048, 0.028),
                             couv_ternie=0.55, couv_profonde=0.14, rug=0.29, rug_ternie=0.49,
-                            angle=1.5708, rayer=0.8, suie_couv=0.14, taille=0.8)
+                            angle=1.5708, rayer=0.8, suie_couv=0.14, taille=taille)
     # vert-de-gris : plaques a bord croute et coulures, la ou l'eau a sejourne
     nappe = bruit(301, 2.4, 3, 80) + 0.5 * bruit(302, 1.7, 30, 340)
     coul = bruit(303, 2.2, 4, 110, etire=(1, 6))
@@ -147,14 +150,14 @@ def cuivre():
     c = melange(c, vert, v)
     r = melange(melange(r, 0.62, halo * 0.6), 0.82, v)
     h = h + v * (0.00018 + 0.00009 * bruit(306, 1.2, 60, 400))
-    return _fiche(c, h.astype(F32), r, np.maximum(p, np.maximum(v, halo * 0.6)), 0.8,
-                  "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h.astype(F32), r, np.maximum(p * 0.6, np.maximum(v, halo * 0.5)), taille)
 
 
 def bronze():
+    taille = taille_de("bronze", 0.6)
     c, h, r, p = base_metal(400, BRONZE, (0.27, 0.165, 0.075), (0.065, 0.052, 0.030),
                             couv_ternie=0.50, couv_profonde=0.13, rug=0.36, rug_ternie=0.50,
-                            rayer=0.5, huile=1.8, suie_couv=0.2, taille=0.6, trous=0.5)
+                            rayer=0.5, huile=1.8, suie_couv=0.2, taille=taille, trous=0.5)
     # passes de tour regulieres : stries serrees d'usinage
     _, y = grille()
     stries = np.sin((y + 1.2 * bruit(401, 2.0, 3, 30, etire=(6, 1))) * 2 * np.pi * 150 / N)
@@ -162,7 +165,7 @@ def bronze():
     h = h + stries * fort * 0.000028
     r = r + stries * fort * 0.035
     c = c * (1 + 0.035 * stries * fort)[..., None]
-    return _fiche(c, h.astype(F32), np.clip(r, 0.08, 0.95), p, 0.6, "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h.astype(F32), np.clip(r, 0.08, 0.95), p, taille)
 
 
 def martelage(graine, nx, profondeur):
@@ -177,9 +180,10 @@ def martelage(graine, nx, profondeur):
 
 
 def fer_noir():
+    taille = taille_de("fer_noir", 0.8)
     c, h, r, p = base_metal(500, (0.052, 0.048, 0.045), (0.030, 0.026, 0.023), (0.050, 0.022, 0.011),
                             couv_ternie=0.40, couv_profonde=0.07, rug=0.46, rug_ternie=0.60,
-                            rayer=0.35, huile=1.0, suie_couv=0.18, taille=0.8, trous=0.5)
+                            rayer=0.35, huile=1.0, suie_couv=0.18, taille=taille, trous=0.5)
     hm, arete = martelage(510, 11, 0.0014)
     h = h + hm
     # les aretes du martelage sont polies : le fer nu reapparait
@@ -190,14 +194,15 @@ def fer_noir():
     calamine = lisse(0.1, 1.4, bruit(513, 2.0, 10, 280))
     c = melange(c, (0.060, 0.062, 0.070), calamine * 0.5)
     p = np.clip(p * 0.8 - u * 0.6, 0, 1)
-    return _fiche(c, h.astype(F32), np.clip(r, 0.1, 0.95), p, 0.8, "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h.astype(F32), np.clip(r, 0.1, 0.95), p, taille)
 
 
 def fonte():
+    taille = taille_de("fonte", 1.0)
     g = 600
     c, h, r, p = base_metal(g, (0.165, 0.155, 0.145), (0.095, 0.075, 0.060), (0.095, 0.036, 0.015),
                             couv_ternie=0.42, couv_profonde=0.075, rug=0.50, rug_ternie=0.62,
-                            rayer=0.25, huile=1.4, suie_couv=0.28, taille=0.6, trous=0.25)
+                            rayer=0.25, huile=1.4, suie_couv=0.28, taille=taille, trous=0.25)
     # peau de moulage : grain de sable arrondi, soufflures
     peau = flou(bruit(g + 40, 0.3, 60, 260), 1.0)
     moyen = bruit(g + 41, 2.0, 20, 120)
@@ -208,37 +213,40 @@ def fonte():
     sommet = lisse(0.7, 2.0, peau + 0.4 * moyen)
     c = melange(c, (0.26, 0.245, 0.23), sommet * 0.55)
     r = melange(r, 0.36, sommet * 0.6)
-    return _fiche(c, h.astype(F32), np.clip(r + 0.03 * peau, 0.15, 0.95), np.maximum(p, soufflure), 0.6)
+    return _fiche(c, h.astype(F32), np.clip(r + 0.03 * peau, 0.15, 0.95), np.maximum(p, soufflure), taille)
 
 
 def acier():
+    taille = taille_de("acier", 0.7)
     c, h, r, p = base_metal(700, (0.56, 0.545, 0.52), (0.25, 0.20, 0.145), (0.13, 0.062, 0.028),
                             couv_ternie=0.16, couv_profonde=0.035, rug=0.34, rug_ternie=0.50,
-                            rayer=0.9, huile=1.2, suie_couv=0.15, taille=0.6, trous=0.2)
+                            rayer=0.9, huile=1.2, suie_couv=0.15, taille=taille, trous=0.2)
     # stries d'usinage : passes d'outil fines et irregulieres
     fil = 0.55 * bruit(701, 0.6, 30, 420, etire=(60, 1))
     passes = 0.45 * bruit(702, 1.2, 12, 120, etire=(200, 1))
     h = h + fil * 0.000010 + passes * 0.000018
     r = r + 0.05 * fil + 0.035 * passes
     c = c * (1 + 0.028 * fil + 0.035 * passes)[..., None]
-    return _fiche(c, h.astype(F32), np.clip(r, 0.1, 0.95), p, 0.6, "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h.astype(F32), np.clip(r, 0.1, 0.95), p, taille)
 
 
 def acier_poli():
+    taille = taille_de("acier_poli", 0.7)
     c, h, r, p = base_metal(800, (0.60, 0.585, 0.565), (0.36, 0.30, 0.22), (0.13, 0.08, 0.045),
                             couv_ternie=0.09, couv_profonde=0.012, rug=0.14, rug_ternie=0.30,
-                            rayer=0.4, huile=1.6, suie_couv=0.07, taille=0.6, trous=0.07, bosse=0.00004)
+                            rayer=0.4, huile=1.6, suie_couv=0.07, taille=taille, trous=0.07, bosse=0.00004)
     fil = bruit(801, 0.5, 40, 450, etire=(120, 1))
     r = r + 0.022 * fil
     c = c * (1 + 0.012 * fil)[..., None]
-    return _fiche(c, h.astype(F32), np.clip(r - 0.015, 0.07, 0.9), p, 0.6, "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h.astype(F32), np.clip(r - 0.015, 0.07, 0.9), p, taille)
 
 
 def tole():
+    taille = taille_de("tole", 1.0)
     g = 900
     c, h, r, p = base_metal(g, (0.31, 0.305, 0.295), (0.155, 0.14, 0.125), (0.085, 0.055, 0.035),
                             couv_ternie=0.45, couv_profonde=0.10, rug=0.46, rug_ternie=0.60,
-                            rayer=0.6, huile=0.8, suie_couv=0.27, taille=1.0, bosse=0.0007)
+                            rayer=0.6, huile=0.8, suie_couv=0.27, taille=taille, bosse=0.0007)
     # calamine bleutee du laminage
     cal = lisse(0.2, 1.3, bruit(g + 40, 2.3, 3, 140, etire=(2, 1)))
     c = melange(c, (0.135, 0.145, 0.165), cal * 0.55)
@@ -252,17 +260,17 @@ def tole():
     r = melange(r, 0.8, rr)
     coul = lisse(0.9, 2.2, bruit(g + 45, 1.8, 8, 200, etire=(1, 14)))
     c, r = suie(c, r, coul, 0.45)
-    return _fiche(c, h.astype(F32), r, np.maximum(p, np.maximum(rr, bord * 0.6)), 1.0,
-                  "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h.astype(F32), r, np.maximum(p, np.maximum(rr, bord * 0.6)), taille)
 
 
 def tole_rouillee():
+    taille = taille_de("tole_rouillee", 1.0)
     g = 1000
     sc = lire("polyhaven", "rusty_metal_04", "diff")
     s4 = lire("ambientcg", "Rust004", "Color")
     c, h, r, _ = base_metal(g, (0.29, 0.28, 0.265), (0.14, 0.11, 0.085), (0.09, 0.045, 0.022),
                             couv_ternie=0.5, couv_profonde=0.15, rug=0.50, rug_ternie=0.62,
-                            rayer=0.4, huile=0.3, suie_couv=0.1, taille=1.0, bosse=0.0009)
+                            rayer=0.4, huile=0.3, suie_couv=0.1, taille=taille, bosse=0.0009)
     rouge = couleur_rouille(g + 1)
     grain = gris("ambientcg", "Rust004", "Displacement", bruit(g + 2, 1.4, 20, 360))
     if s4 is not None:
@@ -289,15 +297,15 @@ def tole_rouillee():
     s = seuil(bruit(g + 8, 2.1, 3, 200), 0.18, 0.7)
     c, r = suie(c, r, s, 0.7)
     p = np.clip(m + 0.7 * halo + 0.6 * s, 0, 1)
-    return _fiche(c, h.astype(F32), np.clip(r, 0.2, 0.97), p, 1.0,
-                  "calcul + Poly Haven rusty_metal_04 + ambientCG Rust004")
+    return _fiche(c, h.astype(F32), np.clip(r, 0.2, 0.97), p, taille)
 
 
 def zinc():
+    taille = taille_de("zinc", 1.5)
     g = 1100
     c, h, r, p = base_metal(g, (0.36, 0.385, 0.40), (0.22, 0.235, 0.245), (0.10, 0.10, 0.095),
                             couv_ternie=0.5, couv_profonde=0.08, rug=0.47, rug_ternie=0.62,
-                            rayer=0.35, huile=0.0, suie_couv=0.22, taille=1.0, bosse=0.0008)
+                            rayer=0.35, huile=0.0, suie_couv=0.22, taille=taille, bosse=0.0008)
     # fleurage du zinc : grands cristaux a peine visibles
     xy = tordre(g + 1, 9, 8, 90)
     _, f21, num, _, _ = cellules(g + 2, 26, 26, 1.0, xy)
@@ -313,8 +321,11 @@ def zinc():
     c, r = suie(c, r, noir, 0.55)
     # joints debout tous les 50 cm, legerement ondules, sens de la pente
     x, y = grille()
-    xx = (x + 1.5 * bruit(g + 8, 2.5, 2, 12, etire=(1, 3)) + 64) % (N / 2)
-    d = np.abs(xx - N / 4)
+    joints = max(1, int(round(taille / 0.5)))
+    pas = N / joints
+    mm = N / (taille * 1000.0)
+    xx = (x + 1.5 * bruit(g + 8, 2.5, 2, 12, etire=(1, 3)) + 0.25 * pas) % pas
+    d = np.abs(xx - pas / 2) / mm
     joint = 1 - lisse(6, 12, d)
     h = h + joint * 0.009 * np.sqrt(np.clip(1 - (d / 13) ** 2, 0, 1))
     pied = np.exp(-((d - 16) / 8.0) ** 2)
@@ -322,14 +333,15 @@ def zinc():
     c = melange(c, (0.46, 0.48, 0.49), joint * (1 - lisse(2, 6, d)) * 0.5)
     r = melange(r, 0.36, joint * 0.5)
     k = np.maximum(creux(h, ((4, 0.001), (14, 0.006))), pied * 0.7)
-    return _fiche(c, h.astype(F32), np.clip(r, 0.2, 0.95), np.maximum(p, blanc), 1.0, k=k)
+    return _fiche(c, h.astype(F32), np.clip(r, 0.2, 0.95), np.maximum(p, blanc), taille, k=k)
 
 
 def fer_blanc():
+    taille = taille_de("fer_blanc", 0.9)
     g = 1200
     c, h, r, p = base_metal(g, (0.60, 0.59, 0.555), (0.34, 0.29, 0.20), (0.15, 0.085, 0.040),
                             couv_ternie=0.30, couv_profonde=0.045, rug=0.26, rug_ternie=0.46,
-                            rayer=0.8, huile=1.0, suie_couv=0.19, taille=0.8, trous=0.2, bosse=0.0009)
+                            rayer=0.8, huile=1.0, suie_couv=0.19, taille=taille, trous=0.2, bosse=0.0009)
     xy = tordre(g + 1, 16, 10, 120)
     _, _, num, _, _ = cellules(g + 2, 40, 40, 1.0, xy)
     v = par_cellule(g + 3, num, 1600) - 0.5
@@ -345,15 +357,15 @@ def fer_blanc():
     c = melange(c, couleur_rouille(g + 7), perce)
     r = melange(melange(r, 0.6, aur), 0.82, perce)
     h = h + perce * 0.00008
-    return _fiche(c, h.astype(F32), np.clip(r, 0.1, 0.95), np.maximum(p, np.maximum(perce, aur * 0.7)), 0.8,
-                  "calcul + rayures ambientCG Scratches003")
+    return _fiche(c, h.astype(F32), np.clip(r, 0.1, 0.95), np.maximum(p, np.maximum(perce, aur * 0.7)), taille)
 
 
 def plaque_sol():
+    taille = taille_de("plaque_sol", 1.0)
     """Tole larmee : larmes en quinconce alternee, pas de 5 cm."""
     g = 1300
-    taille = 0.8
-    pas = N / 16.0
+    cases = 2 * int(round(taille / 0.1))
+    pas = N / cases
     c, h, r, p = base_metal(g, (0.20, 0.19, 0.18), (0.085, 0.066, 0.050), (0.11, 0.045, 0.018),
                             couv_ternie=0.55, couv_profonde=0.14, rug=0.52, rug_ternie=0.66,
                             rayer=0.7, huile=0.7, suie_couv=0.30, taille=taille, bosse=0.0004)
@@ -368,8 +380,8 @@ def plaque_sol():
     la, lb = 0.40 * pas, 0.105 * pas
     d = np.sqrt((a / la) ** 2 + (b / (lb * np.sqrt(np.clip(1 - (a / (la * 1.15)) ** 2, 0.05, 1)))) ** 2)
     larme = 1 - lisse(0.72, 1.12, d)
-    num = ((j % 16) * 16 + (i % 16)).astype(np.int32)
-    use = par_cellule(g + 1, num, 256)
+    num = ((j % cases) * cases + (i % cases)).astype(np.int32)
+    use = par_cellule(g + 1, num, cases * cases)
     passage = lisse(-1.0, 1.2, bruit(g + 2, 2.2, 3, 40))
     poli = (1 - lisse(0.45, 1.0, d)) * np.clip(0.35 + 0.8 * passage + 0.4 * (use - 0.5), 0, 1)
     poli = poli * np.clip(0.75 + 0.3 * bruit(g + 3, 1.0, 60, 420), 0, 1)
@@ -384,8 +396,7 @@ def plaque_sol():
     h = h + larme * 0.0022 * (1 - 0.18 * poli)
     k = np.maximum(pied, creux(h))
     p = np.clip(p + rouille + boue - 1.2 * poli, 0, 1)
-    return _fiche(c, h.astype(F32), np.clip(r, 0.15, 0.95), p, taille,
-                  "calcul + rayures ambientCG Scratches003", k=k)
+    return _fiche(c, h.astype(F32), np.clip(r, 0.15, 0.95), p, taille, k=k)
 
 
 METAUX = dict(laiton=laiton, laiton_mat=laiton_mat, cuivre=cuivre, bronze=bronze, fer_noir=fer_noir,

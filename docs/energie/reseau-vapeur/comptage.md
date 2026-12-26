@@ -42,7 +42,7 @@ Les pots gardent de l'eau condensée au-dessus du mercure : il ne touche jamais 
 | Fonction | Changer l'écart de pression en position de roulette |
 | Matière | Tube d'acier en U, flotteur de fer, crémaillère, came de laiton |
 | Cotes (mm) | Branches Ø 50 ; course 200 ; came Ø 160, rayon en racine de la levée ; crémaillère module 1 (K-M01) |
-| Liaison | Flotteur, crémaillère, pignon de 24 dents sur l'axe de came |
+| Liaison | Flotteur, crémaillère, pignon de 72 dents sur l'axe de came, qui fait moins d'un tour sur la course |
 | Mouvement | Lent, avec un tremblement aux pointes |
 | Usure visible | Came à profil bruni là où la ville consomme le plus souvent |
 | Son | Léger grincement de crémaillère aux relèves |

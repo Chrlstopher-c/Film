@@ -56,11 +56,11 @@ La compagnie pèse 576 t à la grille et facture 576 t aux [briqueteries](../../
 |---|---|
 | Fonction | Ramener les blocs vitrifiés à la taille d'un boulon |
 | Matière | Cylindres d'acier à dents rapportées, roues de synchronisation sous carter |
-| Cotes (mm) | Cylindres Ø 600 à axes écartés de 600 ; deux roues z 75, module 8 (K-M02) |
+| Cotes (mm) | Cylindres Ø 560 à axes écartés de 600, jour de 40 ; deux roues z 75, module 8 (K-M02) |
 | Liaison | En tête de rampe ; un palier coulisse contre un ressort |
 | Mouvement | 20 tours/min, en sens contraires (R-M03), 0,6 m/s à la prise |
 | Usure visible | Dents en dôme, une rangée plus neuve |
-| Son | Craquements de vaisselle, gong quand un fer passe |
+| Son | Craquements de porcelaine brisée, gong quand un fer passe |
 | Défaillance | Boulon avalé : le ressort cède, le bloc tombe entier, puis le palier revient |
 
 ### ENE-FLUX-CENDRE-04 La goulotte de retour

@@ -16,7 +16,7 @@ Le genou droit plie, freine, se verrouille à l'huile et remonte le barillet (K-
 |---|---|---|---|---|
 | 1, 2, 3 identiques | 12 / 96 | 0,5 | 27 mm | 8 |
 
-Rapport 512. Par foulée : 1,43 / 512 = 0,0028 tour. À 2 160 foulées par heure : 6,1 tours de clé. Le régulateur consomme 40 tours en 30 h, soit 1,33 (K-E13, K-E14) : la marche couvre 4,6 fois le besoin, et 6 h 30 de marche remontent un barillet vide. Au couple d'embrayage de 0,25 N·m (local), l'arbre reçoit 0,0044 J par foulée ; avec 0,96³ (K-M04) et 0,9 de cliquet (local), la crémaillère fournit 0,0056 J, soit 0,1 N. Le remontage pèse 12 J à l'heure : l'huile le paie sans que l'accumulateur le sente, mais elle le paie (R-M04).
+Rapport 512. La sortie entraîne le flexible Ø 4 qui monte à la [prise de marche](../regulateur/barillet-et-remontage.md), à la nuque, sur l'arbre du pignon de clé : un tour de flexible vaut un tour de clé. Par foulée : 1,43 / 512 = 0,0028 tour. À 2 160 foulées par heure : 6,1 tours de clé, soit 0,9 tour de barillet. Le régulateur consomme 40 tours en 30 h, soit 1,33 à l'heure (K-E13, K-E14) : une heure de marche rend 4,6 h de ressort, et 6 h 30 de marche remontent un barillet vide. Ressort à mi-course, le flexible demande 0,56 N·m, soit 0,0099 J par foulée ; avec 0,96³ (K-M04) et 0,9 de cliquet (local), la crémaillère fournit 0,012 J, soit 0,23 N. Le remontage pèse 27 J à l'heure : l'huile le paie sans que l'accumulateur le sente, mais elle le paie (R-M04).
 
 **Bielle gauche.** Un ressort à boudin logé dans la cuisse pousse une bielle sur une manivelle de 40 mm (local) solidaire de la jambe. Tendu, l'axe de la bielle passe 3 mm derrière celui du genou : la précharge de 300 N presse la butée avec 0,9 N·m, et le poids du corps en ajoute. Ressort : fil Ø 5, enroulement Ø 32, 12 spires, k = G d⁴ / (8 D³ n) = 15,8 N/mm. À 32° il est comprimé de 21 mm, force 634 N, contrainte 510 MPa, énergie 9,9 J, rendue pour retendre la jambe.
 
@@ -78,13 +78,13 @@ Rapport 512. Par foulée : 1,43 / 512 = 0,0028 tour. À 2 160 foulées par heure
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Diviser par 512, ne pas forcer un barillet plein |
+| Fonction | Diviser par 512, couper l'effort si le flexible coince |
 | Matière | Platines et roues laiton, pignons acier |
-| Cotes (mm) | 3 étages 12 / 96, m 0,5, entraxe 27 ; boîte 130 × 70 × 30 ; embrayage à friction 0,25 N·m |
-| Liaison | Seconde roue libre à l'entrée, sortie sur l'arbre de clé du [barillet](../regulateur/barillet-et-remontage.md) |
+| Cotes (mm) | 3 étages 12 / 96, m 0,5, entraxe 27 ; boîte 130 × 70 × 30 ; embrayage à friction 0,8 N·m, au-dessus des 0,74 que demande le ressort plein |
+| Liaison | Seconde roue libre à l'entrée ; en sortie, carré de 4 du flexible qui remonte le dos jusqu'à la [prise de marche](../regulateur/barillet-et-remontage.md) |
 | Mouvement | Trois engrènements extérieurs : sortie de sens contraire à l'entrée (R-M03), renvois montés en conséquence |
 | Usure | Poussière de friction autour du disque |
-| Son | Grésillement de l'embrayage quand le ressort est plein |
+| Son | Grésillement de l'embrayage quand le flexible coince |
 | Défaillance | Friction grippée : l'arbre casse sa goupille |
 
 Sans la seconde roue libre, le balancement de hanche pousserait contre le cliquet du barillet et tordrait l'arbre.

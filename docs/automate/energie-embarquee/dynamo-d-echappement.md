@@ -27,13 +27,13 @@ Le [multiplicateur](multiplicateur-hydraulique.md) travaille sans détente : cha
 | Champ | Valeur |
 |---|---|
 | Fonction | Recevoir les coups d'échappement et les changer en souffle régulier |
-| Matière | Cuivre chaudronné, brasures apparentes, clapet de sûreté de laiton |
-| Cotes (mm) | Ø 100 × 190, 1,5 L ; tôle 1,2 (local) ; clapet à 2 bar |
-| Liaison | Sous le tiroir des pompes par un tube Ø 22, bride démontable |
+| Matière | Fer noirci riveté, le pot de détente des [cheminées dorsales](../vapeur-et-echappement/cheminees-dorsales.md) ; clapet de sûreté de laiton |
+| Cotes (mm) | Ø 90 × 240, 1,5 L ; clapet à 2 bar (local) |
+| Liaison | Sous la platine des cheminées ; arrivée du tiroir par un tube Ø 22, bride démontable |
 | Mouvement | Les flancs martelés vibrent à chaque coup |
-| Usure visible | Cuivre irisé à l'entrée, vert-de-gris sous la purge (R-V03) |
+| Usure visible | Tôle recuite bleu-brun à l'arrivée, coulures de rouille sous la purge |
 | Son | Basse creuse à 3 coups par seconde |
-| Défaillance | Brasure ouverte : jet latéral, turbine muette |
+| Défaillance | Virole percée : jet latéral, turbine muette |
 
 ### AUT-NRJ-DYN-02 Tuyère
 

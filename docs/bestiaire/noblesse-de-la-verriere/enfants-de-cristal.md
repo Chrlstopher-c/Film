@@ -75,7 +75,7 @@ Un petit corps à grosse tête ronde, clair, où tournent des points d'or. Il ma
 | Cotes (mm) | Pile de 12 cames Ø 40 × 3 ; numéro de lignée poinçonné |
 | Liaison | Sur l'arbre du barillet par une vis de verrou à plomb de famille |
 | Mouvement | Une came se lève par geste appris |
-| Usure visible | Ajouts de nouvelles cames chaque mois, couleur plus claire que les anciennes |
+| Usure visible | Ajouts de nouvelles cames chaque fournée, couleur plus claire que les anciennes |
 | Son | « Tic » doux à chaque geste appris |
 | Défaillance | Came mal gravée : un geste se répète sans pouvoir s'interrompre |
 
@@ -115,7 +115,7 @@ Il joue à un seul jeu autorisé : compter les roues d'un autre enfant à traver
 
 ## 8. Trois individus uniques
 - **Lise-Clair** a une fêlure en étoile à la hanche, cerclée d'or. Elle la montre à tous les visiteurs comme une broche et ses parents ont fini par la couvrir d'une tuile de porcelaine.
-- **Octave le Second** porte le nom du premier Octave, brisé à sept mois d'un coup de porte. On lui a gravé les mêmes cames à partir des notes du graveur ; il hésite devant les portes sans savoir pourquoi.
+- **Octave le Second** porte le nom du premier Octave, brisé à sa dixième fournée d'un coup de porte. On lui a gravé les mêmes cames à partir des notes du graveur ; il hésite devant les portes sans savoir pourquoi.
 - **Quinette** fait « la statue » depuis onze jours, roues bloquées, lampe allumée. Les mécaniciens n'ont rien trouvé : elle est remontée, elle refuse.
 
 ## 9. Pannes et mort

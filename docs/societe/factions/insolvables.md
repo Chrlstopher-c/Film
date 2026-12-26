@@ -70,11 +70,11 @@ Le porter, c'est dire qu'on n'a plus de vapeur à montrer. Les contremaîtres de
 | Champ | Valeur |
 |---|---|
 | Fonction | Faire payer une injection par un autre, sans trace au livret |
-| Matière | Disque de laiton percé, frappé au poinçon d'un affranchi |
-| Cotes (mm) | Ø 30 × 2 |
-| Liaison | Glissé dans la tirette du poste |
+| Matière | Jeton de laiton de 1 th frappé à la cheminée ([jetons](../economie/therme-et-prix.md)), donné par un affranchi |
+| Cotes (mm) | Ø 28 × 2,5 ; 13 g : un autre format ne passe pas la fente du guichet |
+| Liaison | Glissé dans la fente du guichet |
 | Mouvement | Le poste rend la vapeur et enregistre un jeton, pas un matricule |
-| Usure visible | Tranche limée, traces de doigts d'huile |
+| Usure visible | Listel poli, traces de doigts d'huile |
 | Son | Tintement, puis le tiroir |
 | Défaillance | Rien n'est inscrit : le livret reste blanc et le jour 40 arrive quand même |
 

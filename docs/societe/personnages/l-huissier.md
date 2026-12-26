@@ -10,7 +10,7 @@ Il n'est pas le méchant : il est la main qui exécute un barème. Il couvre la 
 
 **La marche se facture.** 165 kg à 1,1 m/s, coût de transport 0,18 (local) : 320 W, plus 12 W d'organes, soit **332 W**. Deux caisses (K-E10), 600 Wh. Une journée de 5 km de tournée (1 h 15) et 10 h de guet : 415 + 120 = 535 Wh. Il rentre avec **65 Wh**. Le débiteur paie 6 th de saisie (local) et 2 th de caisse (K-A05) : à −1,6 th par jour (K-A07), cinq journées de dérive pour une visite.
 
-**Le guet.** Debout sur béquille, 12 W. Une heure devant une alcôve coûte 12 Wh, moins que 40 secondes de marche. Il attend donc au lieu de revenir.
+**Le guet.** Debout sur béquille, 12 W. Une heure devant une alcôve coûte 12 Wh, autant qu'un peu plus de deux minutes de marche à 332 W. Il attend donc au lieu de revenir.
 
 ## 4. Unités P4
 

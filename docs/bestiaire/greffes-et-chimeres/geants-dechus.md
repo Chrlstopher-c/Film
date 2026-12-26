@@ -104,7 +104,7 @@ Il lui faut quelqu'un à toute heure, par relèves, toute l'année. Huit dormeur
 ## 6. Expression (R-B05)
 Canaux : les coups dans la coque, les volets, la trappe, le panache.
 - **Peur** : tous les volets clos, plus un coup, la trappe fermée malgré la chaleur.
-- **Joie** : au retour d'un locataire attendu, il frappe quatre longs et deux brefs, le rythme des Souffleurs.
+- **Joie** : au retour d'un locataire attendu, il ouvre tous ses volets d'un coup et les laisse battre.
 - **Fatigue** : ressort bas, les coups s'espacent, un volet s'arrête à mi-course et y reste.
 
 ## 7. Comportement, langage, vie sociale

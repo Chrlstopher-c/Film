@@ -3,7 +3,7 @@
 Sous-système : [Chaudière-mère](README.md). Constantes : K-V02 à K-V05, K-N02, K-N03. Règles : R-M01, R-M09, R-D06, R-V04.
 
 ## Fonction
-Aspirer à travers 56 foyers 850 kg d'air par seconde sans ventilateur, et jeter les fumées au-dessus de la Verrière.
+Aspirer à travers 56 foyers 1 000 kg d'air par seconde sans ventilateur, et jeter les fumées au-dessus de la Verrière.
 
 ## Principe et calculs
 Une colonne de gaz chaud pèse moins qu'une colonne d'air froid de même hauteur. La différence pousse l'air sous la grille. Aucune machine n'est nécessaire : tant que la brique est chaude, la ville respire la première.
@@ -26,11 +26,11 @@ Sept fûts de brique, à 150 m du centre, un par nef. Elles dépassent la Verri�
 | Grandeur | Valeur (local) |
 |---|---|
 | Diamètre au pied / en tête | 18 m / 6,5 m extérieur, 5,2 m de passage |
-| Épaisseur de paroi | 2,5 m au pied, 0,5 m en tête |
+| Épaisseur de paroi | 2,5 m au pied, 0,65 m en tête |
 | Briques, mortier compris | environ 6,4 millions, 12 150 m³, 23 000 t |
 | Pression au pied | 226 MN sur 122 m² : 1,9 MPa |
-| Vent de 30 m/s | 1,24 MN, moment de 143 MN.m à mi-hauteur |
-| Moment résistant du seul poids | 776 MN.m : marge de 5,4 |
+| Vent de 30 m/s | 1,24 MN appliqués à mi-hauteur, moment de 149 MN.m au pied |
+| Moment résistant du seul poids | 776 MN.m : marge de 5,2 |
 
 Elle tient par son poids, sans aucun hauban. En tempête, la tête se déplace de près de 20 cm, et un corps qui la monte le sent dans ses niveaux à bulle.
 
@@ -116,7 +116,7 @@ Sur les 576 t de cendre du jour (K-N03), un cinquième (local) s'envole. Les cha
 | Son | Vent dans la cage, note aiguë |
 | Défaillance | Échelon descellé, barre volée pour son cuivre |
 
-Monter les 240 m à un gabarit de 145 kg coûte 145 × 9,81 × 240 = 340 kJ, soit un peu plus de 3,5 charges d'accumulateur à 95,8 kJ (K-E04). On le fait en emportant un seau de braise et deux batteries, et peu montent.
+Monter les 240 m à un gabarit de 145 kg coûte 145 × 9,81 × 240 = 340 kJ, soit un peu plus de 3,5 charges d'accumulateur à 95,8 kJ (K-E04). On le fait en emportant un seau de braise, posé sous la cuve à chaque repos pour refaire la pression, et peu montent.
 
 ## Montage dans l'ordre
 Massif de fondation, socle, fût par anneaux depuis un échafaudage intérieur qui grimpe avec la maçonnerie (la brique monte par un treuil central), ceintures posées à mesure, paratonnerre en dernier. Une cheminée neuve sèche une année avant qu'on lui donne du gaz chaud.

@@ -54,13 +54,13 @@ Perte du tampon sous 150 mm de laine de laitier : environ 350 W, soit 110 g de v
 | Fonction | Lisser l'effort et entraîner le rochet du barillet et le compteur de coups |
 | Matière | Manivelle d'acier forgé, roue de fonte, pignon d'acier, volant à jante lourde |
 | Cotes (mm) | Manivelle 75 ; roues 480 et 120 primitifs, 120 et 30 dents, m 4 ; volant Ø 500 |
-| Liaison | Paliers de bronze graissés à la mèche ; volant claveté sur l'arbre du pignon |
+| Liaison | Paliers de bronze graissés à la mèche d'amiante ; volant claveté sur l'arbre du pignon |
 | Mouvement | 60 et 240 tr/min, en sens inverses (R-M03) |
 | Usure visible | Jante polie à un seul endroit |
 | Son | Ronron grave qui survit dix secondes à l'arrêt des pistons |
 | Défaillance | Arrêt au point mort : le postier relance le volant d'une chiquenaude de son petit bras |
 
-Le rochet donne une dent d'une roue de 60 par cycle. Environ 280 cycles par heure de service font près de 5 tours de barillet quand 1,3 suffit (K-E14 : 40 tours pour 30 h) ; une bride glissante absorbe le reste.
+Le rochet, sur le carré du barillet, donne une dent d'une roue de 60 par cycle. Environ 280 cycles par heure de service font près de 5 tours de carré quand 1,3 suffit (K-E14 : 40 tours pour 30 h) ; une bride glissante absorbe le reste.
 
 ### ENE-POSTE-ALIM-03 Tampon
 
@@ -102,7 +102,7 @@ Cette dernière panne ne se voit pas au guichet. Certains postiers la connaissen
 | Liaison | Câble sous gaine de plomb depuis le [tableau de rue](../reseau-electrique/cables-et-tableaux.md) |
 | Mouvement | L'aimant lâche le couteau dès que la tension tombe sous 95 V |
 | Usure visible | Ardoise blanchie, traces d'arcs |
-| Son | Claquement de fouet, puis quatre aiguilles à zéro |
+| Son | Claquement sec, puis quatre aiguilles à zéro |
 | Défaillance | Couteau collé : les caisses alimentent le lampadaire voisin toute la nuit |
 
 ### ENE-POSTE-ALIM-06 Départ du Capillaire
@@ -131,7 +131,7 @@ Cette dernière panne ne se voit pas au guichet. Certains postiers la connaissen
 - **Veine coupée.** Le [vannier](../reseau-vapeur/vannes.md) ferme un quartier : 7 charges complètes, puis des demi-charges. Le postier choisit qui passe.
 - **Barillet sans remontage.** Surpresseur muet, le postier a 30 h (K-E13). Les clients le remontent à la clé de 9 mm, chacun quelques tours.
 - **Ligne coupée.** Il donne les caisses les plus avancées : à mi-charge en moyenne, le stock assure quelques heures.
-- **Gel du câble de purge.** Une braise dans la fosse.
+- **Gel du tube de purge.** Une braise dans la fosse.
 
 ## Pour la 3D
 

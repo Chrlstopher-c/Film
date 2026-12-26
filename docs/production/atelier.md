@@ -17,7 +17,7 @@ La sortie de contrôle liste `ERREUR` (à corriger, toujours) et `à voir` (à j
 | Unité, repère | centimètre ; Z en haut ; l'avant regarde **−Y** ; X vers la droite de l'image de face |
 | Origine | créature : au sol, sous le centre de masse. Bâtiment : milieu de la façade, au niveau de la rue ; la façade est le plan y = 0, le bâtiment s'étend vers +Y. Objet : au sol, au centre |
 | Nom | `demarrer('<nom>', '<genre>')` avec le nom du dossier, minuscules, `_`, sans accent |
-| Genres et triangles au plus près | creature 62 000 (`heros=True` : 250 000), vehicule 90 000, objet 6 500, menuaille 6 500, batiment 125 000, structure 110 000, colosse 200 000 |
+| Genres et triangles au plus près | creature 62 000 (`heros=True` : 260 000), vehicule 90 000, objet 9 000, menuaille 6 500, batiment 130 000, structure 110 000, colosse 210 000 |
 | Matières | uniquement les 45 noms de `matieres.json`. Usure, suie, huile, vert-de-gris sont ajoutés par l'export et le jeu |
 | Texte de rue | `panneau(id, p, n, largeur)` avec un id de `jeu/donnees/panneaux.json`. Matricules et plaques de fabricant : `plaque_id` ou `texte` |
 
@@ -45,7 +45,7 @@ exporter(dict(titre='Porteur', resume='une phrase', fiche='docs/bestiaire/gabari
 | Rien de neuf | greffes, plaques rapportées, vis dépareillées, couleurs refaites. Chaque usure vient d'un geste (R-M09) |
 | Couleur | deux ou trois matières dominantes et un accent. Laiton, fer noir, une peinture ; pas un nuancier |
 | Densité hiérarchisée | des zones chargées contre des zones calmes. Un détail partout égal ne se lit plus |
-| Aucune matière vivante | ni cuir, ni bois, ni papier, ni tissu végétal, ni poil |
+| Aucune matière vivante (R-B02) | métal, verre, émail, porcelaine, brique, laine de laitier, toile d'amiante, mailles, bitume |
 
 **Écrire court et paramétré** : boucles, fonctions locales, `for s in (1, -1)` pour la symétrie. Varier volontairement un côté de l'autre. Utiliser `rivets_ligne`, `couronne_vis`, `tole`, `balayage`, `conduite(coude=...)` plutôt que des primitives nues. En mode jeu les fonctions allègent d'elles-mêmes les petits rayons.
 

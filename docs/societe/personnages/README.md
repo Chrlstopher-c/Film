@@ -8,7 +8,7 @@ Fiche P2 du sous-système. Elle relie les huit figures du film ; leurs cotes, le
 
 ## 2. Rôle
 
-Huit corps portent l'histoire : un chauffeur à deux moitiés, la petite qu'il tient en vie, et six Ouvrés qui le voient, le pèsent, le greffent, le facturent ou lui coupent la vapeur. Chacun vient d'une famille différente du [bestiaire](../../bestiaire/gabarits/petites-coulees.md), avec une silhouette et une manière de s'exprimer qu'aucun autre ne partage. Aucun ne sait toute l'histoire : chacun en tient un morceau qu'il ne peut pas transmettre.
+Huit corps portent l'histoire : un chauffeur à deux moitiés, la petite qu'il tient en vie, et six Ouvrés qui le voient, le pèsent, le greffent, le facturent ou lui coupent la vapeur. Chacun a une silhouette et une manière de s'exprimer qu'aucun autre ne partage. Aucun ne sait toute l'histoire : chacun en tient un morceau qu'il ne peut pas transmettre.
 
 ## 3. Relations
 

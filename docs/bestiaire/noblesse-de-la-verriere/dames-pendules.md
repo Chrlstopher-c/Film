@@ -85,7 +85,7 @@ Les dilatations s'opposent : les tiges de laiton, plus dilatables, remontent le 
 
 **Train de glisse.** Barillet, puis roue z 96 sur pignon z 12 (module 1, entraxe 54) et roue z 84 sur pignon z 12 (module 0,5, entraxe 24) : rapport 56. Le couple du ressort tombant de 48 à 23 N·m, une fusée à chaîne ([horlogerie](../../techniques/horlogerie-et-ressorts.md)) l'égalise. Les 10 tours du ressort donnent 560 tours de galet, soit 140 m, l'équivalent de 12 minutes. Effort disponible à la jante : 14 N contre 11,4 demandés.
 
-### BES-NOB-DAME-05 Visage-cadran
+### BES-NOB-DAME-05 Tête-cadran
 | Champ | Valeur |
 |---|---|
 | Fonction | Afficher l'heure et l'état de la dame |

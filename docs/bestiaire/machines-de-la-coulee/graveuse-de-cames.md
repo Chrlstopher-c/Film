@@ -52,11 +52,11 @@ De là vient que les Ouvrés d'un même lot bougent à l'identique le premier jo
 - **Usure** : profils des gestes courants rechargés à la brasure et relimés à la main ; un défaut de reprise passe à toute une génération.
 - **Défaillance** : maîtresse tombée, bosse au bord : le mur entier est recompté.
 
-Le mur porte un crochet par geste connu d'un métier. Il est la seule copie complète des vingt-quatre gestes : qui le détient peut refaire un peuple.
+Le mur porte un crochet par geste connu d'un métier. Il est la seule copie complète des gestes de tous les métiers : qui le détient peut refaire un peuple.
 
 ### BES-COUL-GRAV-03 Fraise et poupée à huit broches
 - **Matière, attache** : fraises d'acier au creuset sur un arbre commun sous la barre ; poupée d'ébauches sur coulisse.
-- **Cotes** : fraises Ø 3 à 6 000 tr/min, 57 m/min ; huit broches au pas de 45 mm.
+- **Cotes** : fraises Ø 6 à 3 000 tr/min, 57 m/min ; huit broches au pas de 45 mm.
 - **Mouvement** : les huit outils montent et descendent ensemble.
 - **Son** : huit sifflements qui n'en font qu'un.
 - **Usure** : fraise émoussée reconnaissable à son ton plus sourd ; bavure sur le huitième disque, le plus loin du pivot.

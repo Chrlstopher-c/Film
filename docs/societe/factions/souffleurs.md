@@ -77,7 +77,7 @@ Un [cahier de cames](../../automate/regulateur/cahier-de-cames.md) n'entre pas d
 | Liaison | Une canne d'écoute volée à un Vannier, pendue à l'épaule |
 | Mouvement | Frappe toujours avec un demi-temps de retard |
 | Usure visible | Index aplati, poinçon de cité gratté au burin |
-| Son | Soufflet de voix asthmatique, deux coups avant chaque phrase |
+| Son | Soufflet de voix percé qui siffle, deux coups avant chaque phrase |
 | Défaillance | Surdité progressive du côté du collier |
 
 Il doit son nom à la nuit où la compagnie fit frapper le rythme de Noële par ses propres coursiers pour le noyer : il ajouta un coup bref, et les Galeries le suivirent. Il n'est pas chef : les Souffleurs n'en ont pas, et personne ne lui a rien voté. Mais qui tient l'horaire décide qui est chaud.

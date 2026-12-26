@@ -16,7 +16,7 @@ La lame pourrait donner près de 12 tours. L'**arrêtage** à croix n'en laisse 
 
 **Clé.** Pignon de 12, roue de 80, module 0,5, entraxe 23,0 mm. Rapport 6,67 : 6 tours × 6,67 = **40 tours de clé** (K-E14). Couple à la main : 4,75 / (6,67 × 0,96) = **0,74 N·m**, 40 secondes à un tour par seconde.
 
-**Marche.** La réserve se vide de 4,8 tours par jour. Avec 4 h de marche par jour (local), il faut 1,2 tour par heure marchée, soit 1,2 × 2π × 3,57 = **27 J/h**, 7,5 mW. La jambe en fournit largement plus ; l'excédent ne doit pas casser la lame. L'accroche extérieure n'est donc pas un crochet mais une **bride glissante** : au-delà de 4,75 N·m, elle patine contre la paroi (R-M04 : le surplus part en chaleur).
+**Marche.** La réserve se vide de 4,8 tours par jour. Le [genou droit](../jambe/genou.md) rend 6,1 tours de clé par heure marchée, soit 6,1 / 6,67 = 0,9 tour de barillet et 0,9 × 2π × 3,57 = **20 J/h**, 5,7 mW. Quatre heures de marche (local) en rendent 3,7 sur 4,8 : le reste se donne à la clé. Les jours de longue marche, l'excédent ne doit pas casser la lame. L'accroche extérieure n'est donc pas un crochet mais une **bride glissante** : au-delà de 4,75 N·m, elle patine contre la paroi (R-M04 : le surplus part en chaleur).
 
 Un chauffeur posté 12 h à sa grille piétine et marche peu : il finit ses journées à la clé, ou dépense son lendemain.
 
@@ -75,9 +75,9 @@ Un chauffeur posté 12 h à sa grille piétine et marche peu : il finit ses jour
 |---|---|
 | Fonction | Recevoir le flexible venant de la [jambe](../jambe/genou.md) |
 | Matière | Corde d'acier torsadée sous gaine de laiton annelée ; roue libre à galets |
-| Cotes (mm) | Flexible Ø 4 ; carré femelle de 4 ; vis sans fin à 1 filet sur sa propre roue de 40 dents m 0,5 |
-| Liaison | Écrou moleté à la nuque, démontable sans outil (R-M08) |
-| Mouvement | Par à-coups, au rythme des pas ; la vis (45 %, K-M04) ne se laisse pas entraîner à l'envers |
+| Cotes (mm) | Flexible Ø 4 ; carré femelle de 4 |
+| Liaison | Roue libre sur l'arbre du pignon de clé ; écrou moleté à la nuque, démontable sans outil (R-M08) |
+| Mouvement | Par à-coups, au rythme des pas ; un tour de flexible vaut un tour de clé, et la roue libre empêche le ressort de revenir |
 | Usure visible | Gaine redressée et recourbée, bagues de réparation en cuivre |
 | Son | Vrille brève à chaque pas, audible cou tourné |
 | Défaillance | Corde rompue : on ne s'en aperçoit qu'à l'amplitude du balancier, des heures plus tard |
@@ -98,7 +98,7 @@ Un chauffeur posté 12 h à sa grille piétine et marche peu : il finit ses jour
 1. Lover la lame à l'estrapade, jamais à la pince ; la glisser dans le tambour graissé.
 2. Accrocher l'œil au noyau, poser la joue et la croix sur la position « vide ».
 3. Visser la roue de 96, présenter le barillet entre cage et pont de nuque.
-4. Monter roue de 80, cliquets, pignon de clé, puis la roue de 40 de la prise de marche et son cliquet.
+4. Monter roue de 80, cliquets, pignon de clé, puis la roue libre de la prise de marche.
 5. Remonter 40 tours : la croix doit buter. Laisser filer 2 tours d'essai.
 
 ## Pannes et réparation de fortune

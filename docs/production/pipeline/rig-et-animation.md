@@ -12,7 +12,7 @@ Faire bouger une machine comme elle bougerait : chaque pièce tourne autour d'un
 
 **Limite stroboscopique.** Une denture avance d'une dent toutes les `1/(n z)` seconde. Au-delà d'une demi-dent par image, la roue semble reculer. La limite est donc `n_max = i_s / (2 z)`, `i_s` images par seconde : à 24, soit 12 dents par seconde. Une roue de 12 dents est lisible jusqu'à 1 tr/s, une roue de 44 jusqu'à 0,27 tr/s, une roue de 144 jusqu'à 0,083 tr/s.
 
-**Échappement.** 18 000 alternances par heure (K-C05) font 2,5 Hz et 5 chocs par seconde, soit un choc toutes les 4,8 images. La grille donne des intervalles de 5, 5, 5, 5 puis 4 images : on garde cette irrégularité d'une image plutôt que d'arrondir la cadence.
+**Échappement.** 18 000 alternances par heure (K-C05) font 2,5 Hz et 5 chocs par seconde, soit un choc toutes les 4,8 images. On arrondit chaque date à l'image la plus proche, jamais chaque durée : chocs en 0, 5, 10, 14, 19 puis 24, soit des intervalles de 5, 5, 4, 5, 5 images ([rythme](../../image-et-son/son-et-mouvement/rythme-et-dynamisme.md)). L'irrégularité d'une image reste et la cadence aussi.
 
 ## Pièces
 
@@ -34,7 +34,7 @@ Faire bouger une machine comme elle bougerait : chaque pièce tourne autour d'un
 | Unités | tours par seconde, centimètres, coups par seconde, radians |
 | Limite | un mouvement perpétuel ne peut pas être enfant d'un autre : l'export refuse |
 | Charge | la vitesse est donnée à pleine cadence ; le jeu la ralentit quand l'habitant manque de vapeur |
-| Exemple | plongeur du multiplicateur de la V2 : amplitude 11 mm à 0,83 Hz |
+| Exemple | plongeur du multiplicateur de la V2 : amplitude 11 mm à 0,83 Hz. C'est l'état du code ; la [fiche](../../automate/energie-embarquee/multiplicateur-hydraulique.md) (course 50 mm, 3 coups par seconde) fait foi |
 
 ### PRO-PIPE-RIG-03 Train à horloge maîtresse (mode film)
 
@@ -61,7 +61,7 @@ Ancrage sur l'humérus à 265 mm, maneton à 55 mm, `ψ = flexion + 5,5°`, `L =
 
 | Champ | Valeur |
 |---|---|
-| Roue | 15 dents, 12° par choc : `floor(frame/24*5)*0.20943951` |
+| Roue | 15 dents, 12° par choc : `floor((frame+0.5)/24*5)*0.20943951` |
 | Balancier | `oscillant`, ±250° à 2,5 Hz ([fiche](../../automate/regulateur/echappement-et-balancier.md)) |
 | Ancre | bascule entre deux butées au même instant que le saut de roue |
 | Arbres en amont | suivent la roue divisée par les rapports : le barillet fait un tour en 5 h et ne bouge pas à l'échelle d'un plan |
@@ -87,7 +87,7 @@ Pour les autres marcheurs, `patte()` reçoit `foulee = avance × appui`, et l'av
 | Cas | Parade |
 |---|---|
 | Sous la limite | denture réelle |
-| Jusqu'à 3 fois la limite | flou de bougé en film ; en jeu, roue à bras dissymétriques et une dent marquée plus sombre |
+| Jusqu'à 3 fois la limite (local) | flou de bougé en film ; en jeu, roue à bras dissymétriques et une dent marquée plus sombre |
 | Au-delà | disque lissé de même diamètre, teinte moyenne |
 | Exemple | essieu du [rat](../../bestiaire/menuaille/rats-de-laiton.md) à 0,6 m/s sur galets de 24 mm : 8 tr/s, pignon de 12 : 95 dents par seconde. Disque |
 
@@ -118,4 +118,4 @@ La panne se rigge comme le reste (R-M09) : une clé `peur` fige les volets, `fro
 
 ## Un détail qui raconte
 
-La jambe gauche du 0417 ne pourrait pas sortir d'un générateur de marche : il égaliserait les deux côtés. La boiterie est saisie image par image, parce qu'elle a été réparée image par image.
+La jambe gauche du 0417 ne pourrait pas sortir d'un générateur de marche : il égaliserait les deux côtés. La boiterie est saisie angle par angle, parce que la piste de came gauche a été retouchée à la lime.

@@ -17,7 +17,7 @@ La suspension reçoit les talons, arrête le genou droit avant qu'il ne cogne, e
 | Lames droites | 15,5 | 13,2 |
 | Boudin gauche | 14,1 | 8,5 |
 | Boîte à ressort du genou gauche | 9,9 | au plus 9,9, vers la même jambe |
-| Remontage | 0,0056 | 0,0044 au barillet |
+| Remontage | 0,012 | 0,0094 au barillet |
 | Talons et orifice | environ 30 | 0, tout en chaleur |
 
 Aucune ligne ne rend plus qu'elle ne reçoit (R-M04). Les deux chevilles épargnent 22 J par foulée ; sans elles il faudrait ajouter près d'un quart aux 92 J d'huile.

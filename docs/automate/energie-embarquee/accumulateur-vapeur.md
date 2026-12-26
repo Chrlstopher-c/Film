@@ -4,7 +4,7 @@ Sous-système : [énergie embarquée](README.md). Constantes : K-E01 à K-E09, K
 
 ## 2. Fonction
 
-Une cuve verticale dans le dos garde 6,5 kg d'eau à 201 °C sous 16 bar (K-E01). Elle ne contient ni foyer ni combustible : on lui vend de la chaleur au poste, elle la rend en vapeur quand la pression baisse. Source : l'injection. Conversion : détente spontanée de l'eau. Produit : de la vapeur pour le [multiplicateur](multiplicateur-hydraulique.md). Rejet : 140 W de chaleur (K-E08) et le souffle de la soupape. Entretien : le poste, et l'Ouvré lui-même pour la vidange (R-M01).
+Une cuve verticale dans le dos, à droite de la couture, garde 6,5 kg d'eau à 201 °C sous 16 bar (K-E01). Elle ne contient ni foyer ni combustible : on lui vend de la chaleur au poste, elle la rend en vapeur quand la pression baisse. Source : l'injection. Conversion : détente spontanée de l'eau. Produit : de la vapeur pour le [multiplicateur](multiplicateur-hydraulique.md). Rejet : 140 W de chaleur (K-E08) et le souffle de la soupape. Entretien : le poste, et l'Ouvré lui-même pour la vidange (R-M01).
 
 ## 3. Principe et calcul
 
@@ -33,8 +33,8 @@ Refroidissement : 140 W (K-E08) sur 1 650 kJ donnent 3 h 20 (K-E09) avant de pas
 | Fonction | Contenir l'eau surchauffée |
 | Matière | Acier doux, tôle de 3 mm, fonds emboutis bombés |
 | Cotes (mm) | Ø intérieur 160 × 440 (K-E07) ; flèche des fonds 30 (local) ; Ø hors isolant 216 |
-| Liaison | Deux colliers à vis carrées sur le berceau de la [cage dorsale](../ossature/cage-et-berceau-dorsal.md) |
-| Mouvement | Fixe ; dilatation de 1 mm en longueur, le collier bas est glissant (local) |
+| Liaison | Six plots, un sabot fixe en bas et une sangle haute sur lame ressort, sur le berceau de la [cage dorsale](../ossature/cage-et-berceau-dorsal.md) |
+| Mouvement | Fixe ; dilatation de 1 mm en longueur, la sangle haute est glissante |
 | Usure visible | Coulures blanches de calcaire sous les rivets, dôme bruni par les cuissons |
 | Son | Ressac sourd quand le 0417 se penche, craquements de tôle en refroidissant |
 | Défaillance | Couture qui pleure : filet blanc sifflant, flaque qui fume |
@@ -100,9 +100,9 @@ Debout ou à plat ventre, la bouche reste dans le ciel de vapeur. Sur le dos, no
 | Champ | Valeur |
 |---|---|
 | Fonction | Évacuer avant la rupture quand le 0417 travaille trop près d'un foyer (R-M10) |
-| Matière | Siège de bronze phosphoreux, clapet de laiton, ressort d'acier au creuset |
-| Cotes (mm) | Siège Ø 8, levée 1,5 ; ouverture à 17 bar absolus (local) ; ressort 80 N |
-| Liaison | Vissée sur le fond haut, débouche dans la cheminée de cuivre (K-C06), capuchon plombé |
+| Matière | Corps et clapet de bronze, ressort d'acier au creuset ([soupapes et purges](../vapeur-et-echappement/soupapes-et-purges.md)) |
+| Cotes (mm) | Siège Ø 3, collerette Ø 5, levée 0,75 ; ouverture à 17 bar absolus, ressort taré à 11,3 N (local) |
+| Liaison | Vissée sur le fond haut, débouche dans la cheminée de cuivre (K-C06), capot plombé |
 | Mouvement | Clapet qui frémit avant de lever |
 | Usure visible | Vert-de-gris au pied de la cheminée, plomb poinçonné |
 | Son | Chuchotement, puis cri franc |
@@ -113,11 +113,11 @@ Debout ou à plat ventre, la bouche reste dans le ciel de vapeur. Sur le dos, no
 | Champ | Valeur |
 |---|---|
 | Fonction | Chasser les boues ; vider la cuve avant le gel |
-| Matière | Laiton, pointeau d'acier, clé à béquille en fer |
-| Cotes (mm) | Passage Ø 6 ; béquille 60 (local) |
-| Liaison | Au point bas, tube ramené le long de la hanche droite |
-| Mouvement | Trois tours de la fermeture à la pleine ouverture |
-| Usure visible | Béquille brillante, traînée brune sur la jambe droite |
+| Matière | Robinet à boisseau de bronze, la purge de fond des [soupapes et purges](../vapeur-et-echappement/soupapes-et-purges.md) |
+| Cotes (mm) | Passage Ø 4 ; clé carrée de 9 (K-E14) |
+| Liaison | Au point bas, bec coudé dirigé derrière le talon droit |
+| Mouvement | Quart de tour |
+| Usure visible | Bec blanchi, traînée brune au talon droit |
 | Son | Détonation brève puis rugissement |
 | Défaillance | Grippé par le tartre : on ne peut plus sauver un corps du gel |
 
@@ -132,14 +132,14 @@ Debout ou à plat ventre, la bouche reste dans le ciel de vapeur. Sur le dos, no
 | Mouvement | Soufflet, course 2 mm ; vis de tarage déplacée par le levier d'économie |
 | Usure visible | Vis plombée dont le plomb porte des traces de lime |
 | Son | Feulement continu sous charge |
-| Défaillance | Soufflet fendu : la cuve arrive entière sur les pompes, l'huile monte à 150 bar et la soupape d'huile hurle |
+| Défaillance | Soufflet fendu : la cuve arrive entière sur les pompes, l'huile voudrait monter à 150 bar et la soupape d'huile, tarée à 95, hurle |
 
 ## 5. Montage dans l'ordre
 
 1. Riveter et mater la virole, poser la crépine avant de fermer le fond haut.
 2. Éprouver à l'eau froide, 25 bar, avec un manomètre témoin.
 3. Visser soupape, col de prise, robinet de vidange ; plomber la soupape.
-4. Suspendre aux colliers, raccorder le détendeur et la prise du manomètre avec sa vanne.
+4. Poser sur les plots, sangler, raccorder le détendeur et la prise du manomètre avec sa vanne.
 5. Garnir de laine, fermer les coquilles.
 6. Première chauffe lente : injecter par à-coups en purgeant l'air au pointeau du détendeur.
 

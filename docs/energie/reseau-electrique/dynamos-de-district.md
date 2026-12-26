@@ -59,7 +59,7 @@ Cinq questions (R-M01). Source : Veine à 10 bar (K-N06). Transformation : déte
 
 Les balais chutent 2 V sous 2 170 A : 4,3 kW chauffent le collecteur en permanence. Entre deux lames voisines il n'y a que 5,8 V, et pourtant tout outil posé en travers de deux rangées fond. La plaque de la passerelle dit : « Une main dans le dos. »
 
-Le balayeur de collecteur applique la consigne à la lettre. C'est un gabarit à deux bras qui en dépose un au râtelier de l'entrée avant de monter. Il ne garde que l'avant-bras gauche, gainé de porcelaine, et se tient sur un tabouret à pieds d'isolateur. Celui de la salle 44 s'appelle Sillon : un arc lui a creusé l'émail du poignet au coude. Ses canaux (R-B05) : volets d'évent, cadence du tabouret qu'il traîne, position du bras unique.
+Le balayeur de collecteur applique la consigne à la lettre. C'est un gabarit à deux bras qui en dépose un au râtelier de l'entrée avant de monter. Il ne garde que le gauche, l'avant-bras gainé de porcelaine, et se tient sur un tabouret à pieds d'isolateur. Celui de la salle 44 s'appelle Sillon : un arc lui a creusé l'émail du poignet au coude. Ses canaux (R-B05) : volets d'évent, cadence du tabouret qu'il traîne, position du bras unique.
 
 ### ENE-ELEC-DYN-04 Inducteurs et rhéostat de champ
 

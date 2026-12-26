@@ -25,7 +25,7 @@ Une poire renversée, basse, avec un ventre qui luit un peu et une nuque courbé
 
 **Le prix d'une remontée.** 2 kJ de ressort demandent environ 36 kJ de cuve, soit 0,017 kg de vapeur, moins de 0,02 th (K-A01). La noblesse ne coûte presque rien en vapeur. Elle coûte une journée de 14 th, jamais versée (K-A03), à 9 000 corps.
 
-**Les cinq questions (R-M01).** Source : poste (vapeur et batterie), marche pour le barillet (K-E14). Transformation : multiplicateur, huile à 80 bar (K-H01), moteurs fins. Mouvement : marche, clés, poussée. Rejet : chaleur vers l'eau du ventre, puis le salon. Entretien : détartrage du serpentin chaque mois, joints de ventre graissés au graphite, semelles changées.
+**Les cinq questions (R-M01).** Source : poste (vapeur et batterie), marche pour le barillet (K-E14). Transformation : multiplicateur, huile à 80 bar (K-H01), moteurs fins. Mouvement : marche, clés, poussée. Rejet : chaleur vers l'eau du ventre, puis le salon. Entretien : détartrage du serpentin chaque fournée, joints de ventre graissés au graphite, semelles changées.
 
 ## 5. Anatomie
 
@@ -53,7 +53,7 @@ Une poire renversée, basse, avec un ventre qui luit un peu et une nuque courbé
 | Son | Zonzon bref du moteur, clic mou du limiteur |
 | Défaillance | Limiteur grippé : la lame du noble casse, et c'est un meurtre aux yeux de la Fonderie |
 
-### BES-NOB-SERV-03 Semelles à mailles et roulette
+### BES-NOB-SERV-03 Semelles à mailles
 | Champ | Valeur |
 |---|---|
 | Fonction | Ne rien faire entendre, ne rien rayer |

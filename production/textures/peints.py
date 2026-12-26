@@ -3,12 +3,13 @@ import numpy as np
 
 from outils import (N, F32, ROUILLE, ROUILLE_CLAIRE, ROUILLE_SOMBRE, alea, appareil, bord_arrondi,
                     bruit, cellules, coulures, couleur_rouille, creux, flou, grille, lisse, melange,
-                    par_cellule, pinces, plein, rayures, seuil, suie, tordre)
+                    par_cellule, pinces, plein, rayures, seuil, suie, taille_de, tordre)
 from metaux import piqures, rayures_scan
 from sources import voile
 
 
 def peinture(graine, couleur, ecaille=0.075, rug=0.40, taille=1.0):
+    taille = taille_de("peinture_noire", taille)
     """Couche de peinture sur fer : coups de brosse, ecailles, rouille qui bave, suie."""
     g = graine
     couleur = np.asarray(couleur, F32)
@@ -120,6 +121,7 @@ def eclats(graine, nombre, rmin, rmax):
 
 
 def email(graine, couleur, nombre):
+    taille = taille_de("email_blanc", 1.0)
     """Email vitrifie sur tole : lisse et brillant, eclats ronds rouilles."""
     g = graine
     couleur = np.asarray(couleur, F32)
@@ -163,13 +165,13 @@ def email(graine, couleur, nombre):
     c, r = suie(c, r, voile_s, 0.22)
     mouche = flou(lisse(2.6, 3.3, bruit(g + 15, 0.6, 90, 280)), 0.6)
     c, r = suie(c, r, mouche, 0.75)
-    o = pinces(g + 16, 7, 0.8)
+    o = pinces(g + 16, 7, taille)
     r = melange(r, 0.30, o * 0.6)
     c = melange(c, c * 0.62, o * 0.5 * (1 - fer))
 
     p = np.clip(noyau + 0.6 * bave + petits + 0.5 * fil + 0.2 * voile_s, 0, 1)
     h = h.astype(F32)
-    return dict(c=c, h=h, r=np.clip(r, 0.07, 0.95), p=p, k=creux(h, ((2, 0.0004), (10, 0.0015))), taille=0.8)
+    return dict(c=c, h=h, r=np.clip(r, 0.07, 0.95), p=p, k=creux(h, ((2, 0.0004), (10, 0.0015))), taille=taille)
 
 
 def email_blanc():
@@ -208,15 +210,15 @@ def porcelaine():
     r = r + ray * 0.16
     p = np.clip(0.6 * fil + 0.4 * voile_s + mouche, 0, 1)
     h = h.astype(F32)
-    return dict(c=c, h=h, r=np.clip(r, 0.06, 0.9), p=p, k=np.clip(fil * 0.5, 0, 1), taille=0.8)
+    return dict(c=c, h=h, r=np.clip(r, 0.06, 0.9), p=p, k=np.clip(fil * 0.5, 0, 1), taille=taille_de("porcelaine", 1.0))
 
 
 def brique_vernissee():
-    """Carreaux 15 x 7,5 cm a joints noirs, en quinconce, 10 x 20 carreaux."""
+    """Carreaux 15 x 7,5 cm a joints noirs, en quinconce."""
     g = 2800
-    taille = 1.5
+    taille = taille_de("brique_vernissee", 1.2)
     mm = N / (taille * 1000.0)
-    cols, rangs = 10, 20
+    cols, rangs = int(round(taille / 0.15)), int(round(taille / 0.075))
     hauts = np.diff(np.round(np.linspace(0, N, rangs + 1))).astype(int)
     largs = np.diff(np.round(np.linspace(0, N, cols + 1))).astype(int)
     assises = [(h_, (i % 2) * N / cols / 2, list(largs)) for i, h_ in enumerate(hauts)]

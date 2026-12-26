@@ -50,7 +50,7 @@ Un faisceau de tubes fins qui longe une façade, se croise, se rejoint en nœuds
 | Son | Grincement de la mèche, puis le « tchac » de la vapeur qui entre |
 | Défaillance | Joint trop sec : filet qui siffle et creuse la conduite |
 
-Avec 3 bar effectifs sur un trou de 34 mm, la poussée vaut 272 N : les vis tiennent largement, le joint vieillit avant elles.
+Avec 3 bar effectifs sur le passage de 34 mm du tube, la poussée vaut 272 N : les vis tiennent largement, le joint vieillit avant elles.
 
 ### BES-FLO-LIER-02 Contournement
 
@@ -134,7 +134,7 @@ Le lierre n'a qu'un langage, celui de ses tubes : les rampants y frappent leurs 
 ## 8. Trois individus
 
 - **La Rallonge** est née d'un mètre ajouté pour un Ouvré qui voulait chauffer son alcôve deux mètres plus loin. Elle en compte aujourd'hui 41, et lui a toujours froid.
-- **Marche-Seule** a descendu 1,4 m en un an, un cran par nuit, sur une façade des Presses. Ses voisins ont tracé un trait de craie chaque dimanche.
+- **Marche-Seule** a descendu 1,4 m en un an, un cran par nuit, sur une façade des Presses. Ses voisins ont tracé un trait de craie chaque septième jour.
 - **Les Neuf Coudes** contournent neuf trous d'une même veine que la compagnie n'a jamais changée. Le plus ancien coude porte le poinçon d'un atelier fermé depuis l'an 60 (local).
 
 ## 9. Pannes et mort

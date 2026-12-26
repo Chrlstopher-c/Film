@@ -35,16 +35,16 @@ Chaque fiche donne ce qu'on **voit**, ce qu'on **entend**, la **cause**, la **fo
 - **Officiel** soufflet neuf : **12,5 th**.
 
 ### AUT-ENT-PANNE-04 Tresse de plongeur usée
-- **Voit** traînée brune du dos au talon. **Entend** crachotement à chaque coup.
+- **Voit** traînée brune de la poitrine aux sabots. **Entend** crachotement à chaque coup.
 - **Cause** amiante graphitée tassée au [multiplicateur](../energie-embarquee/multiplicateur-hydraulique.md).
 - **Fortune** un quart de tour aux deux écrous, alternés.
 - **Officiel** quatre tours neufs : **3,5 th**.
 
 ### AUT-ENT-PANNE-05 Ressort de déclic cassé
-- **Voit** les deux bras s'affaissent. **Entend** bouffée continue, plus de détente sèche.
-- **Cause** tiroir arrêté à mi-course.
-- **Fortune** un voisin pousse le tiroir à la tringle à chaque coup.
-- **Officiel** ressort et culbuteur : **7,5 th**.
+- **Voit** la pompe cale en plein geste, puis les bras s'affaissent lentement. **Entend** plus de détente sèche.
+- **Cause** lame de bascule rompue, [tiroir pilote](../vapeur-et-echappement/distribution-et-tiroirs.md) à mi-course.
+- **Fortune** un voisin pousse le pilote par la trappe à chaque coup.
+- **Officiel** lame et culbuteur : **7,5 th**.
 
 ### AUT-ENT-PANNE-06 Air dans l'huile
 - **Voit** doigts et coude qui rebondissent. **Entend** claquement spongieux.

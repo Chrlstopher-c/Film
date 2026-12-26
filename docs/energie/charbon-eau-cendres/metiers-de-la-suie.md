@@ -49,7 +49,7 @@ On purge donc la lance hors du foyer avant de l'entrer (R-M10). Aux visites, les
 | Liaison | Cerclé sous la trappe de suie par deux crochets |
 | Mouvement | Se gonfle par à-coups au rythme des anneaux qui montent |
 | Usure visible | Coutures repiquées au fil de fer, noir luisant aux poignées |
-| Son | Chute sourde, comme un édredon de fonte qu'on pose |
+| Son | Chute sourde, puis le cerclage qui tinte sur ses crochets |
 | Défaillance | Sac troué : la suie fine gagne la pièce, et l'habitant réclame un décrassage à 0,2 th (local) |
 
 Un sac mouillé pèse plus et ne vaut rien : le peseur en frotte une pincée sur sa plaque chaude.
@@ -65,7 +65,7 @@ Un sac mouillé pèse plus et ne vaut rien : le peseur en frotte une pincée sur
 | Mouvement | Le curseur glisse jusqu'au niveau ; un cran par kilo |
 | Usure visible | Crans les plus usés entre 28 et 34, poids d'un conduit ordinaire |
 | Son | Glissement, petit choc du fléau |
-| Défaillance | Curseur limé, donc allégé : chaque sac perd deux kilos pour son porteur |
+| Défaillance | Curseur alourdi d'une coulée de plomb : un sac de 31 kg en marque 29, au détriment du porteur |
 
 Avec 80 mm d'un côté, le curseur de 5 kg équilibre 31 kg à 496 mm de l'autre, fléau équilibré à vide. La Fonderie plombe les curseurs une fois l'an ; le plomb se refond sur un réchaud.
 

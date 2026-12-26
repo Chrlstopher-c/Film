@@ -4,7 +4,7 @@ Sous-système : [énergie embarquée](README.md). Constantes : K-E03, K-E04, K-H
 
 ## 2. Fonction
 
-Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vapeur quitte le tronc (R-M05). La forme est celle d'une petite pompe de puits doublée : deux cylindres debout côte à côte, vapeur par le haut, chacun poussant vers le bas un plongeur mince dans un fourreau d'huile. Entre les deux étages, à l'air libre, un balancier les lie : quand l'un travaille, il relève l'autre. Un seul tiroir sert les deux. Ni volant, ni bielle, ni engrenage, ni régulateur de vitesse.
+Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vapeur quitte le tronc (R-M05). La forme est celle d'une petite pompe de puits doublée, couchée en travers de la poitrine : deux cylindres l'un au-dessus de l'autre, axes en travers du corps, vapeur par le côté droit, chacun poussant vers la gauche un plongeur mince dans un fourreau d'huile. Entre les deux étages, à l'air libre, un balancier les lie : quand l'un travaille, il relève l'autre. Un seul tiroir sert les deux. Ni volant, ni bielle, ni engrenage, ni régulateur de vitesse.
 
 ## 3. Principe et calcul
 
@@ -20,9 +20,9 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 
 **Autorégulation.** Aucun organe ne règle la cadence. Membres au repos, la pression d'huile équilibre la vapeur et la pompe cale, en plein coup s'il le faut : elle ne consomme plus. Membres en mouvement, l'huile part, le piston descend. Tenir 100 kg immobile (K-H05) ne coûte pas de vapeur, seulement les fuites et la chaleur de la cuve.
 
-**Balancier.** Bras de 65 mm, débattement ± 22,6°. Il ne transmet pas l'effort de pompage, qui passe droit du piston au plongeur : il ne porte que la remontée, environ 150 N de contre-pression à 1,3 bar plus les frottements. D'où sa finesse.
+**Balancier.** Bras de 65 mm, débattement ± 22,6°. Il ne transmet pas l'effort de pompage, qui passe droit du piston au plongeur : il ne porte que le retour, environ 150 N de contre-pression à 1,3 bar plus les frottements. D'où sa finesse.
 
-**Masse.** 1,4 L d'huile (K-H09) pèsent 1,2 kg, la mécanique 4,8 kg (local) : 6 kg (K-C02). Encombrement 230 × 280 × 110 mm (local), entre les omoplates, adossé en arrière à la moitié haute de la cuve.
+**Masse.** 1,4 L d'huile (K-H09) pèsent 1,2 kg, la mécanique 4,8 kg (local) : 6 kg (K-C02). Encombrement 230 × 280 × 110 mm (local), les 280 mm suivant l'axe du [porte-multiplicateur](../ossature/cage-et-berceau-dorsal.md) (Ø 240 × 420), en travers de la poitrine, devant le haut de la colonne.
 
 ## 4. Pièces
 
@@ -33,11 +33,11 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 | Fonction | Recevoir la vapeur, guider les pistons |
 | Matière | Acier alésé, culasses de laiton, chemises de laine de laitier sous lattes de laiton |
 | Cotes (mm) | Alésage 80 ; hauteur 100 ; paroi 3 ; entraxe 130 |
-| Liaison | Culasses boulonnées à six vis ; bâti commun vissé au berceau |
+| Liaison | Culasses boulonnées à six vis ; bâti commun serré dans le porte-multiplicateur |
 | Mouvement | Fixes ; vibrent à la cadence |
 | Usure visible | Laiton bruni en haut, gouttes d'eau à la base, une latte remplacée en fer |
 | Son | Choc mat à chaque admission |
-| Défaillance | Joint de culasse soufflé : panache entre les omoplates |
+| Défaillance | Joint de culasse soufflé : panache à travers le filet de la poitrine |
 
 ### AUT-NRJ-MULT-02 Pistons vapeur
 
@@ -49,7 +49,7 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 | Liaison | Plongeur vissé au centre et goupillé ; face basse ouverte à l'air |
 | Mouvement | Translation alternée, en opposition |
 | Usure visible | Alésage en miroir, visible par le dessous ouvert, liseré d'eau grasse |
-| Son | Chuintement gras à la remontée |
+| Son | Chuintement gras au retour |
 | Défaillance | Segment usé : buée continue sous le piston, réserve qui fond en tenant une charge |
 
 ### AUT-NRJ-MULT-03 Plongeurs et presse-tresses
@@ -62,8 +62,8 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 | Liaison | Fouloir serré par deux écrous à créneaux, goupillés |
 | Mouvement | Course 50 |
 | Usure visible | Anneau d'huile brune laissé à chaque course, gouttière de tôle dessous |
-| Son | Succion brève à la remontée |
-| Défaillance | Tresse usée : suintement puis jet fin, traînée brune jusqu'au talon |
+| Son | Succion brève au retour |
+| Défaillance | Tresse usée : suintement puis jet fin, traînée brune jusqu'aux sabots |
 
 ### AUT-NRJ-MULT-04 Balancier de couplage
 
@@ -83,13 +83,13 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 | Champ | Valeur |
 |---|---|
 | Fonction | Admettre d'un côté pendant que l'autre s'échappe |
-| Matière | Tiroir de bronze en coquille sur glace de laiton ; ressort et culbuteur d'acier |
-| Cotes (mm) | Glace 70 × 40 ; trois lumières de 6 × 28 ; course 14 |
-| Liaison | Entre les deux culasses ; culbuteur armé par le balancier |
-| Mouvement | Le ressort se tend pendant la course puis jette le tiroir en bout : jamais de point mort |
-| Usure visible | Culbuteur poli sur deux faces, couvercle à quatre écrous souvent tournés |
+| Matière | Coquille de bronze sur glace, navette et pilote, culbuteur à lame d'acier ([distribution et tiroirs](../vapeur-et-echappement/distribution-et-tiroirs.md)) |
+| Cotes (mm) | Tiroir 40 × 30, course 14 ; deux lumières 20 × 4, échappement 20 × 8 |
+| Liaison | Entre les deux culasses ; culbuteur armé par la biellette du balancier |
+| Mouvement | La lame passe le point haut en bout de course, bascule le pilote, la navette jette le grand tiroir : jamais de point mort |
+| Usure visible | Culbuteur poli sur deux faces, couvercle souvent rouvert |
 | Son | Détente sèche suivie de la bouffée |
-| Défaillance | Ressort cassé : le tiroir reste à mi-chemin, les deux bras s'affaissent d'un coup |
+| Défaillance | Lame cassée : le pilote reste à mi-course, la pompe cale en plein geste |
 
 ### AUT-NRJ-MULT-06 Clapets à bille
 
@@ -135,13 +135,13 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 | Champ | Valeur |
 |---|---|
 | Fonction | Chasser l'eau condensée au démarrage à froid |
-| Matière | Laiton, bille d'acier |
+| Matière | Robinets à boisseau de bronze |
 | Cotes (mm) | Passage Ø 3, un par culasse et un sur la glace |
-| Liaison | Tube commun vers les [soupapes et purges](../vapeur-et-echappement/soupapes-et-purges.md) |
-| Mouvement | Bille ouverte tant qu'il coule de l'eau, chassée sur son siège par la vapeur |
+| Liaison | Tringle commune et tube vers les [soupapes et purges](../vapeur-et-echappement/soupapes-et-purges.md) |
+| Mouvement | Ouverts à la main aux premiers coups, fermés dès que la vapeur sort sèche |
 | Usure visible | Deux traînées de tartre sur le capot inférieur |
 | Son | Crachats puis claquement |
-| Défaillance | Bouché : coup d'eau, culasse fendue |
+| Défaillance | Bouché ou oublié fermé : coup d'eau, culasse fendue |
 
 ## 5. Montage dans l'ordre
 
@@ -156,7 +156,7 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 
 - **Un côté mort.** Fermer son clapet de refoulement : une seule pompe, gestes deux fois plus lents, par saccades.
 - **Tresse qui fuit.** Un quart de tour aux écrous, alternés.
-- **Déclic cassé.** Un voisin pousse le tiroir à la tringle à chaque coup ; on rentre ainsi, sans rien porter.
+- **Déclic cassé.** Un voisin pousse le pilote par la trappe à chaque coup ; on rentre ainsi, lentement, sans rien porter.
 - **Huile blanche.** Eau dans la bâche : vidanger et refaire la tresse.
 
 ## 7. Pour la 3D

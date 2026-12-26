@@ -75,7 +75,7 @@ Le « tsec » du saut, le « zii » de la lime, la poussière d'or dans le hublo
 - **Joie** : un hôte au travail lourd, lime continue, godet qui se remplit.
 - **Fatigue** : un hôte couché ; elle se cale au creux d'un moyeu et ne se distingue plus d'une bavure.
 
-**Chez l'hôte** : un geste qui s'arrête trop tôt, une main qui salue deux fois, un mot qui manque. La perte d'une came peut emporter un souvenir : un chemin, un visage de voisin, un nom. Ce n'est pas une maladie de l'esprit, c'est une pièce amincie.
+**Chez l'hôte** : un geste qui s'arrête trop tôt, une main qui salue deux fois, un mot qui manque. La perte d'une came peut emporter un souvenir : un chemin, la silhouette d'un voisin, un nom. Ce n'est pas une maladie de l'esprit, c'est une pièce amincie.
 
 ## 7. Comportement, langage, vie sociale
 Elles passent d'une tête à l'autre quand deux Ouvrés dorment front contre front ou se prêtent un peigne. Les ateliers serrés des Presses en sont pleins. Traitement : tenir la tête fraîche ne suffit pas ; on présente devant le hublot ouvert un **leurre**, une boîte à balancier qui bat à 2,5 Hz tiédie à 45 °C (local), où elles sautent. Prix d'une séance chez un gratteur : 3 th, une journée d'intérêts (K-A06). Le cahier limé se refait à la graveuse : came neuve, geste appris, mémoire non rendue. Certains Ouvrés cherchent les puces exprès, pour perdre un témoignage avant que l'huissier de chaleur ne les lise.

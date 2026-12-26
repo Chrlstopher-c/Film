@@ -10,7 +10,7 @@ Cinq questions (R-M01). Source : treizième caisse 24 V pour les bras et l'œil,
 
 ## Principe et calcul
 
-**Sa propre charge.** La treizième caisse est identique aux douze autres (K-E10), dans une loge à sa hauteur. Sa consommation : 12 W pour l'œil, la régulation et les aimants ; 130 W de moteurs pendant les quelque 3 minutes actives de chaque arrêt, soit 39 W en moyenne pour 6 arrêts. Total 51 W : 300 / 51 = 5,9 h sans réseau. En temps normal la ligne la maintient pleine. Au passage de relève, il échange sa caisse avec lui-même, au moyen de sa propre fourche : 20 s d'aveuglement, pendant lesquelles un inscrit tient le miroir.
+**Sa propre charge.** La treizième caisse est identique aux douze autres (K-E10), dans une loge à sa hauteur. Sa consommation : 12 W pour l'œil, la régulation et les aimants ; 130 W de moteurs pendant les quelque 3 minutes actives de chaque arrêt, soit 39 W en moyenne pour 6 arrêts. Total 51 W : 300 / 51 = 5,9 h sans réseau. En temps normal la ligne la maintient pleine. Au passage de relève, on l'échange pour la faire éprouver avec les autres. Ses bras, privés de courant, ne peuvent pas le faire : un inscrit tire la caisse et pousse la neuve à la main, et le postier reste 20 s aveugle.
 
 **Son esprit.** Même balancier à 2,5 Hz qu'un gabarit (K-C05), mais barillet remonté par le [surpresseur](alimentation-du-poste.md). Autonomie 30 h (K-E13). Le régulateur est logé au coin nord, loin du tampon, pour rester sous 60 °C (K-T01) ; l'hiver, un volet se ferme pour le garder tiède.
 
@@ -52,7 +52,7 @@ Quand il est content, il fait avancer la noria d'une case pour rien.
 | Champ | Valeur |
 |---|---|
 | Fonction | Parler |
-| Matière | Pavillon de laiton repoussé, douze anches de laiton, sommier de bronze, tiroirs à cames |
+| Matière | Pavillon de laiton repoussé, seize anches de laiton (la gamme que lisent les [peignes d'écoute](../../automate/tete/oreille-et-hublot.md)), sommier de bronze, tiroirs à cames |
 | Cotes (mm) | Pavillon Ø 220 ; anches 20 à 90 ; prise Ø 8 sur le Capillaire |
 | Liaison | Au-dessus du guichet ; soufflet de secours en toile goudronnée |
 | Mouvement | Tiroirs ouvrant une ou deux anches, volet de timbre au col |

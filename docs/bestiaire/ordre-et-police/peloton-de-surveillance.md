@@ -152,7 +152,7 @@ Ils ne parlent que par coups sur les volets : un pour halte, deux pour fermer l'
 
 ## 9. Pannes et mort
 
-Gel des soufflets de cardan, goupille cassée, volet arraché par le vent. Privé de vapeur loin d'un poste, le peloton reste en ligne, debout, pendant que les cuves tiédissent en 3 h 20 (K-E09). Un membre mort n'est pas détaché : les cinq autres le portent par l'arbre jusqu'à l'atelier, ses jambes traînant à la cadence.
+Gel des soufflets de cardan, goupille cassée, volet arraché par le vent. Privé de vapeur loin d'un poste, le peloton reste en ligne, debout, pendant que les cuves tiédissent, plus lentement que les 3 h 20 (K-E09) d'une cuve de 6,5 kg. Un membre mort n'est pas détaché : les cinq autres le portent par l'arbre jusqu'à l'atelier, ses jambes traînant à la cadence.
 
 ## 10. Pour la 3D
 

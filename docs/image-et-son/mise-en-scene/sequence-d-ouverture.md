@@ -20,7 +20,7 @@ An 94, fournée 8, jour 13, de 5 h 15 à 5 h 40, saison des Purges, −14 °C (l
 - **Cadre** : 24 mm, large, porté par la Laveuse en manœuvre, 0,8 m/s.
 - **Plans** : vitrage et araignée sur une bride qui fuit ; Laveuse de 60 m ; sept cheminées de 240 m dans une mer de suie.
 - **Familles** : volants, menuaille, noblesse, rampants, fixes.
-- **Mouvement (12)** : brosses, hélices, eau de lavage, panaches, pigeon, araignée, serviteur derrière la vitre, balancier d'une dame-pendule, [réparateur de fuites](../../bestiaire/rampants/reparateur-de-fuites.md) sur un Capillaire, cabine d'ascenseur, vasistas qu'une porte ouvre, fanion de mât.
+- **Mouvement (12)** : brosses, hélices, eau de lavage, panaches, pigeon, araignée, serviteur derrière la vitre, balancier d'une dame-pendule, [réparateur de fuites](../../bestiaire/rampants/reparateur-de-fuites.md) sur une Veine, cabine d'ascenseur, vasistas qu'une porte ouvre, fanion de mât.
 - **Son** : battement grave des hélices.
 
 ### ART-CAM-OUV-03 La Vieille, 6 s
@@ -47,7 +47,7 @@ An 94, fournée 8, jour 13, de 5 h 15 à 5 h 40, saison des Purges, −14 °C (l
 ### ART-CAM-OUV-06 Le tramway prend le câble, 6 s
 - **Cadre** : 35 mm, moyen, au bord de la voie.
 - **Plans** : rainure du câble ; [tramway](../../bestiaire/rouleurs/tramways.md) à soufflet ; rampe vers les Arcades.
-- **Mouvement (7)** : pince, câble, cheminée qui se couche, soufflet, passagers qui tanguent, buée, lampes de la rue qui pâlissent à la prise (K-N07).
+- **Mouvement (7)** : pince, câble, cheminée qui se couche, soufflet, passagers qui tanguent, buée, lampes de la rue qui pâlissent à la prise, car cette rampe courte a un moteur à 110 V (K-N07).
 - **Son** : choc de mâchoires, chute de tension entendue au filament.
 
 ### ART-CAM-OUV-07 Sous la fente, 4 s
@@ -72,9 +72,9 @@ An 94, fournée 8, jour 13, de 5 h 15 à 5 h 40, saison des Purges, −14 °C (l
 
 ### ART-CAM-OUV-10 L'anneau à charbon, 6 s
 - **Cadre** : 35 mm, moyen, trépied.
-- **Plans** : grille de trémie ; rame qui culbute sur l'[anneau de rails](../../energie/charbon-eau-cendres/arrivee-du-charbon.md) ; brique de la nef.
-- **Mouvement (6)** : roues, anneau culbuteur, houille, soutier à la perche, registre, soupape.
-- **Son** : avalanche sèche ; trois équipes de coups de perche.
+- **Plans** : grille de trémie ; houille d'une goulotte sur l'[anneau de rails](../../energie/charbon-eau-cendres/arrivee-du-charbon.md), qui remplit la trémie ; brique de la nef.
+- **Mouvement (6)** : roues sur l'anneau, houille, guillotine de trémie, soutier à la perche, registre, soupape.
+- **Son** : avalanche sèche ; trois coups de perche sur la tôle.
 
 ### ART-CAM-OUV-11 La nef II, 8 s
 - **Cadre** : 24 mm, large, voûte à 45 m.
@@ -99,7 +99,7 @@ An 94, fournée 8, jour 13, de 5 h 15 à 5 h 40, saison des Purges, −14 °C (l
 
 ### ART-CAM-OUV-14 Le manomètre, 6 s
 - **Cadre** : 85 mm, gros, profil droit, laiton.
-- **Plans** : manche de pelle ; poitrine et [manomètre](../../automate/energie-embarquee/accumulateur-vapeur.md), aiguille qui descend ; coquille gauche polie à 90 cm du sol.
+- **Plans** : manche de pelle ; poitrine et [manomètre](../../automate/energie-embarquee/accumulateur-vapeur.md), aiguille qui descend ; braise reflétée sur le laiton bombé.
 - **Mouvement (4)** : aiguille, pelle, piston du multiplicateur, cheminée de fer.
 - **Son** : « clac, clac-clac » de la butée gauche, pour la première fois.
 
@@ -113,7 +113,7 @@ An 94, fournée 8, jour 13, de 5 h 15 à 5 h 40, saison des Purges, −14 °C (l
 - **Cadre** : 85 mm, gros, de face un quart à gauche : la couture au milieu.
 - **Plans** : bord de pelle ; plaque « 0417 » et, en 3 mm, « PROPRIÉTÉ DE LA FONDERIE » ; porte qui se lève.
 - **Mouvement (5)** : diaphragme droit, volet gauche, couronne à cinq jets, porte, bras gauche qui commence à monter au lieu de charger.
-- **Son** : le tic reste à 2,5 Hz, le soufflet s'emballe autour. Noir avant que le bras s'arrête : la [séquence 1](scenes-cles.md) reprend là.
+- **Son** : le tic reste à cinq par seconde, le soufflet s'emballe autour. Noir avant que le bras s'arrête : la [séquence 1](scenes-cles.md) reprend là.
 
 ## Montage dans l'ordre
 1. Maquette grise des 16 plans au son témoin. 2. Plans 11 à 16, décor unique. 3. Plans 5, 8 et 2, les plus peuplés. 4. Le reste. 5. Son posé à sa distance. 6. [Grille](grille-de-densite.md) sur chaque plan.

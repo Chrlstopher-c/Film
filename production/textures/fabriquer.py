@@ -2,8 +2,10 @@
 """Fabrique la bibliotheque de textures du jeu (contrats, sections 2 et 3).
 
 Usage : python fabriquer.py [noms...] [--sortie DOSSIER] [--mosaique DOSSIER] [--planche]
-Sans nom : toutes les matieres. Les scans CC0 sont mis en cache hors du depot
+Sans nom : toutes les matieres. Les tailles de repetition viennent de
+production/atelier/matieres.json. Les scans CC0 sont mis en cache hors du depot
 (variable TEXTURES_CACHE) ; sans reseau, le grain est calcule.
+Dependances : numpy, scipy, Pillow.
 """
 import argparse
 import io
@@ -33,14 +35,10 @@ PLAFOND = {"c": 160_000, "n": 170_000, "r": 122_000}
 
 def registre():
     from metaux import METAUX
-    tout = dict(METAUX)
-    for module, table in (("peints", "PEINTS"), ("mineraux", "MINERAUX"), ("textiles", "TEXTILES")):
-        try:
-            tout.update(getattr(__import__(module), table))
-        except ModuleNotFoundError as e:
-            if e.name != module:
-                raise
-    return tout
+    from mineraux import MINERAUX
+    from peints import PEINTS
+    from textiles import TEXTILES
+    return {**METAUX, **PEINTS, **MINERAUX, **TEXTILES}
 
 
 ORDRE = ["laiton", "laiton_mat", "cuivre", "bronze", "fer_noir", "fonte", "acier", "acier_poli", "tole",
@@ -94,7 +92,7 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.sortie, exist_ok=True)
     reg = registre()
-    noms = args.noms or ([] if args.planche and not args.mosaique else [n for n in ORDRE if n in reg])
+    noms = args.noms or ([] if args.planche and not args.mosaique else ORDRE)
     chemin_json = os.path.join(args.sortie, "textures.json")
     table = {}
     if os.path.exists(chemin_json):

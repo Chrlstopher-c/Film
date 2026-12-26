@@ -103,7 +103,7 @@ La V1 reste une étude de matière. Une partie de sa chaîne contredit R-B01 et 
 | Élément | Sort |
 |---|---|
 | `prep.py`, `prep1.py`, `cloth.py`, `run.sh` | bannis : maillages et simulation d'origine organique, téléchargement associé |
-| Matières organiques de `mats.py` (surface de tête, globe, fibres, peaux tannées, étoffe végétale) | à purger aussi de la V2, qui les garde en bibliothèque sans les poser |
+| Matières `skin`, `eyeball`, `tear`, `hair`, `beard`, `brow`, `leather`, `strap`, `cloth` de `mats.py` | à purger aussi de la V2, qui les garde en bibliothèque sans les poser |
 | `lib.py` | gardé pour lecture ; rien ne l'importe depuis `production/` |
 | `metal()` de `mats.py` | gardé pour le film : usure par occultation et arêtes |
 | Lunette, couronne d'échappements, manomètre | refaits avec l'atelier |

@@ -21,11 +21,12 @@ export function quartierEssai(nombre = 300, colonnes = 7, lignes = 4, pas = 30):
   lier(g[0][0], p0, 'escalier', 2); lier(p0, p1, 'passerelle', 2.4); lier(p1, g[0][colonnes - 1], 'escalier', 2);
 
   /** Un lieu au bout d'une courte impasse, à l'écart du flot. */
-  const lieu = (j: number, i: number, dx: number, dz: number, l: Omit<Lieu, 'noeud' | 'rue'>): void => {
+  const lieu = (j: number, i: number, dx: number, dz: number, l: Omit<Lieu, 'noeud' | 'rue'>): number => {
     j %= lignes; i %= colonnes;
     const n = noeud(i * pas + dx, 0, j * pas + dz);
     lier(g[j][i], n, 'trottoir', 2);
     lieux.push({ ...l, noeud: n, rue: j });
+    return n;
   };
   const niches = Math.ceil((nombre / 2 / (lignes * colonnes)) * 1.25);
   for (let j = 0; j < lignes; j++) {
@@ -33,12 +34,13 @@ export function quartierEssai(nombre = 300, colonnes = 7, lignes = 4, pas = 30):
     lieu(j, 0, -6, 0, { type: 'vannes', nom: `chambre de vannes, ${rues[j]}` });
   }
   const nAteliers = lignes * 3;
-  for (let k = 0; k < nAteliers; k++) lieu(k % lignes, (k * 3 + 1) % colonnes, -7, -5, { type: 'atelier', places: Math.ceil(nombre / nAteliers / 2) });
+  const ateliers: number[] = [];
+  for (let k = 0; k < nAteliers; k++) ateliers.push(lieu(k % lignes, (k * 3 + 1) % colonnes, -7, -5, { type: 'atelier', places: Math.ceil(nombre / nAteliers / 2) }));
   const nPostes = Math.ceil(nombre / 18); // K-P06 : 18 inscrits par poste
-  // d'abord un poste au coin de chaque atelier, le reste réparti
+  // d'abord « le poste de l'atelier », à quelques pas de sa porte (VIE-JOUR), le reste réparti aux coins
   for (let k = 0; k < nPostes; k++) {
-    const i = k < nAteliers ? (k * 3 + 1) % colonnes : (k * 2 + Math.floor(k / lignes)) % colonnes;
-    lieu(k % lignes, i, k < nAteliers ? -8 : 8, 3, { type: 'poste' });
+    if (k < nAteliers) lier(ateliers[k], lieu(k % lignes, (k * 3 + 1) % colonnes, -3, -5, { type: 'poste' }), 'trottoir', 2);
+    else lieu(k % lignes, (k * 2 + Math.floor(k / lignes)) % colonnes, 8, 3, { type: 'poste' });
   }
   lieu(1, 2, 8, -6, { type: 'estaminet', nom: 'La Burette' });
   lieu(2 % lignes, 5 % colonnes, -8, 6, { type: 'estaminet', nom: 'Au Seau' });

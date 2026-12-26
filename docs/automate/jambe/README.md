@@ -14,7 +14,7 @@ flowchart LR
     DIST -->|"robinet d'appui"| GD["Genou droit à vérin"]
     HG --> GG["Genou gauche à bielle et ressort"]
     GD -->|"crémaillère et arbre dans la cuisse"| RED["Réducteur 512 pour 1 au bassin"]
-    RED -->|"0,25 N·m au plus"| BAR["Barillet"]
+    RED -->|"flexible Ø 4 vers la nuque"| BAR["Barillet"]
     GD --> PD["Sabot droit à lame"]
     GG --> PG["Sabot gauche à boudin"]
     PD -->|"CLAC"| CAME
@@ -53,7 +53,7 @@ Axe de hanche à 945 mm du sol, cuisse 430 mm, jambe 420 mm, axe de cheville à 
 | Entrée | huile à 80 bar (K-H01), multiplicateur 10:1 (K-H02) | [multiplicateur](../energie-embarquee/multiplicateur-hydraulique.md) |
 | Entrée | tirages de la came de marche | [cahier de cames](../regulateur/cahier-de-cames.md), [relais et commande](../regulateur/relais-et-commande.md) |
 | Appui | tourillons de hanche dans le bassin | [bassin et colonne](../ossature/bassin-et-colonne.md), [paliers](../ossature/roulements-et-paliers.md) |
-| Sortie | arbre de remontage, environ 6 tours de clé par heure de marche | [barillet](../regulateur/barillet-et-remontage.md) |
+| Sortie | flexible Ø 4 vers la nuque, environ 6 tours de clé par heure de marche | [barillet](../regulateur/barillet-et-remontage.md) |
 | Sortie | raccords dépareillés entre les deux séries | [adaptateurs](../couture-des-deux-moities/adaptateurs-d-energie.md), [désaccords](../couture-des-deux-moities/desaccords-mecaniques.md) |
 | Sortie | rythme des deux talons | [signature sonore](../../image-et-son/son-et-mouvement/signature-sonore-du-0417.md) |
 

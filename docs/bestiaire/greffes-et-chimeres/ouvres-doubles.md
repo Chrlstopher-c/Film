@@ -103,7 +103,7 @@ L'eau de tête du passager (60 g/h, K-T02 ; 0,5 L pour 8 h, K-T04) se verse par 
 Canaux : le volet du passager, les coups qu'il frappe sur l'épaulière, la cadence de l'hôte, le panache unique.
 - **Peur** : le passager ferme son volet, l'hôte allonge le pas sans tourner la tête.
 - **Joie** : le passager chante bas dans le tube ; l'hôte marche à contretemps pour le faire dérailler.
-- **Fatigue** : l'hôte penche à 8°, la tête du passager roule contre la sienne et ils se taisent des deux.
+- **Fatigue** : l'hôte penche à 8°, la tête du passager roule contre la sienne et ils se taisent tous les deux.
 
 ## 7. Comportement, langage, vie sociale
 Ils se disputent comme des voisins qui n'ont pas de porte. La règle des Souffleurs leur interdit de toucher au cahier l'un de l'autre. Ils se disent « devant » et « derrière » plutôt que « moi » et « toi ». Leur porte d'alcôve les trahirait : un [seuil à romaine](../fixes/portes-et-concierges.md) lit 185 kg pour un matricule de 130. Ils logent aux [Galeries](../../ville/strates/galeries.md), ou chez une Porte qui choisit de se taire.

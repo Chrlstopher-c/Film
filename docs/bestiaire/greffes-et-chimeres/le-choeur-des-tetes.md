@@ -120,4 +120,4 @@ Palier grippé, poids au sol, soufflet percé, gel dans les anches. Une roue arr
 ## 10. Pour la 3D
 - **Générateurs** : roue à rayons, nacelles instanciées, engrenages module 1, poids et chaîne ([générateurs](../../production/pipeline/generateurs-parametriques.md)). Vingt-quatre têtes toutes différentes : séries, teintes, réparations (R-A22).
 - **Cycles** ([rig](../../production/pipeline/rig-et-animation.md)) : roue à 0,6° par seconde avec arrêts d'échappement ; nacelles contraintes à l'angle constant ; mâchoires sur la piste de voix.
-- **Plan idéal** : gros plan d'un visage penché, qu'on croit immobile. Il glisse vers le bord du cadre en pleine phrase, et le suivant arrive en la terminant.
+- **Plan idéal** : gros plan d'une tête penchée, qu'on croit immobile. Elle glisse vers le bord du cadre en pleine phrase, et la suivante arrive en la terminant.

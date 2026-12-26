@@ -68,7 +68,7 @@ Les outils se rangent par ordre d'urgence, de l'avant vers l'arrière : clé car
 | Fonction | Déposer une goutte ou injecter 10 mL |
 | Matière | Fer-blanc, bec de cuivre coudé, fond souple en laiton ondulé |
 | Cotes (mm) | Ø 50 × 70, bec 120, contenance 100 mL |
-| Liaison | Poche haute, bec vers le ciel |
+| Liaison | Poche haute, bec vers le ciel ; remplie à la burette de 0,25 L des fontaines |
 | Mouvement | Le fond cède de 2 mm sous le mors, une goutte sort |
 | Usure visible | Fond bosselé, dépôt brun au bec |
 | Son | « Ploc » de tôle |
@@ -87,7 +87,7 @@ Les outils se rangent par ordre d'urgence, de l'avant vers l'arrière : clé car
 | Son | Trois clics au déploiement |
 | Défaillance | Rotule desserrée : le bout retombe et frappe la cuve |
 
-Elle porte la burette jusqu'au culbuteur (point 31) et la vaseline aux contacts (point 34). Elle ne visse aucun chapeau : pour les axes de colonne, il faut quelqu'un.
+Elle porte la vaseline aux contacts (point 34) et le miroir derrière l'épaule. Elle ne visse aucun chapeau : pour les axes de colonne, il faut quelqu'un.
 
 ### AUT-ENT-TROUS-06 Baguette d'écoute
 

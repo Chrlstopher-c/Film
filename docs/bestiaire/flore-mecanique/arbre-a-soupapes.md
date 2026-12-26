@@ -29,9 +29,9 @@ Un tronc droit de fonte et d'acier, cerclé de rivets, qui porte des bras en cou
 
 **Calcul (R-B08).** Siège Ø 20 : 314 mm². Pour la vapeur saturée, débit (formule de Napier) : 0,525 × 314 × 4,5 bar × 0,7 = **520 kg/h**. Une levée de 30 s rejette 4,3 kg, soit 4 th (K-A01). Vingt levées par nuit (local) font 87 th, répartis entre les alcôves desservies.
 
-**Levier.** Poussée sur le clapet, 3,5 bar effectifs : 110 N. À 30 mm de l'axe, 3,3 N·m. Le levier (0,4 kg à 200 mm) en apporte 0,8 ; le contrepoids, à 300 mm, doit peser **0,85 kg**. Ajouter 0,5 kg porte l'ouverture à 6,1 bar : le collier de prise éclate avant la soupape.
+**Levier.** Poussée sur le clapet, 3,5 bar effectifs : 110 N. À 30 mm de l'axe, 3,3 N·m. Le levier (0,4 kg à 200 mm) en apporte 0,8 ; le contrepoids, à 300 mm, doit peser **0,85 kg**. Ajouter 0,5 kg porte l'ouverture à 6,1 bar : un joint fatigué du réseau lâche avant que la soupape ne se lève.
 
-**Cinq questions (R-M01).** Source : vapeur en excès. Transformation : pression en levée, détente en jet. Mouvement : levier qui bascule, compteur. Rejet : vapeur, bruit, condensat. Entretien : contrôleur de la compagnie, huile, sceau, une fois par mois.
+**Cinq questions (R-M01).** Source : vapeur en excès. Transformation : pression en levée, détente en jet. Mouvement : levier qui bascule, compteur. Rejet : vapeur, bruit, condensat. Entretien : contrôleur de la compagnie, huile, sceau, une fois par fournée.
 
 ## 5. Anatomie
 
@@ -150,4 +150,4 @@ Clapet collé, siège fendu, boulon rongé, poids ajouté. Réparation de fortun
 
 - Générateurs : branches instanciées avec hauteur, angle et âge de brides propres, leviers et contrepoids, cadran à aiguilles ([paramétriques](../../production/pipeline/generateurs-parametriques.md)).
 - Animation : levier en 5 images à 24 i/s, panache calé sur la levée, rebond du contrepoids, clic du compteur une image après.
-- Plan idéal : contre-plongée à la relève, des [Arcades](../../ville/strates/arcades.md) vers les [Presses](../../ville/strates/presses.md), six panaches qui s'allument l'un après l'autre et la file qui lève ses optiques.
+- Plan idéal : contre-plongée à la relève, depuis les [Presses](../../ville/strates/presses.md) vers les [Arcades](../../ville/strates/arcades.md), six panaches qui s'allument l'un après l'autre et la file qui lève ses optiques.

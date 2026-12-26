@@ -41,7 +41,7 @@ Une coupelle de laiton bombée, fendue en deux élytres, posé sur six courtes p
 ### BES-MEN-SCAR-02 Marteau et came escargot
 - **Matière et cotes** : panne d'acier trempé Ø 4, tige de 18 ; came d'acier Ø 11 ; ressort hélicoïdal de fil Ø 1.
 - **Liaison** : came sur l'arbre du pignon de 12, avec un petit volant de 3 g.
-- **Mouvement** : armement en un demi-tour, chute en quelques millisecondes.
+- **Mouvement** : armement en presque un tour, chute en quelques millisecondes.
 - **Son** : « tic-tac » de l'armement, puis « CLAC ».
 - **Usure** : panne matée en champignon.
 - **Défaillance** : marche de la came émoussée : le marteau redescend doucement, il mime le travail sans frapper.

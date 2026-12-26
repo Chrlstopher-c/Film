@@ -150,7 +150,7 @@ Il suit le plan de coupure à la minute. Il prévient les [veilleurs de nuit](..
 
 ## 9. Pannes et mort
 
-Jambe froide en chambre : il se raccorde au suçon couché sur le flanc. Tambour grippé par le givre : il dégèle l'axe au jet de sa propre cuve, au prix d'un tiers du plein. Un Vannier mort est retrouvé la main crispée sur un volant ; on coupe la clé avant de bouger le bras. Ses soixante-quatre clés sont comptées, pesées et remises au suivant avant que la [refonte](../../societe/fonderie/procedure-de-refonte.md) ne prenne le corps (K-E09 : on attend qu'il soit froid).
+Jambe froide en chambre : il se raccorde au suçon couché sur le flanc. Tambour grippé par le givre : il dégèle l'axe au jet de sa propre cuve, au prix d'un tiers du plein. Un Vannier mort est retrouvé la main crispée sur un volant ; on retire la clé avant de bouger le bras. Ses soixante-quatre clés sont comptées, pesées et remises au suivant avant que la [refonte](../../societe/fonderie/procedure-de-refonte.md) ne prenne le corps (K-E09 : on attend qu'il soit froid).
 
 ## 10. Pour la 3D
 

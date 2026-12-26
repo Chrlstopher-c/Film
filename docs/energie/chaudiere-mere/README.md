@@ -1,7 +1,7 @@
 # ENE-CHAU : La Chaudière-mère
 
 ## Rôle
-La Chaudière-mère brûle 240 t de houille à l'heure (K-N02) et en tire 1 800 t de vapeur à 16 bar (K-N01), soit la chaleur, la lumière et les injections de 1,4 million de corps (K-V01). Elle n'est pas une chaudière mais 63 chaudières multitubulaires, rangées en 7 nefs rayonnantes autour du Premier Ballon de l'an 0, chaque nef ayant sa cheminée de 240 m (K-V03). C'est le lieu de travail du [0417](../../societe/personnages/anselme-0417.md), chauffeur de la nef II, et le seul endroit de Hautfourneau où un gabarit a trop chaud.
+La Chaudière-mère brûle 240 t de houille à l'heure (K-N02) et en tire 1 800 t de vapeur à 16 bar (K-N01), soit la chaleur, la lumière et les injections de 1,4 million de corps (K-V01). Elle n'est pas une chaudière mais 63 chaudières multitubulaires, rangées en 7 nefs rayonnantes autour du Premier Ballon de l'an 0, chaque nef ayant sa cheminée de 240 m (K-V03). C'est le lieu de travail du [0417](../../societe/personnages/anselme-0417.md), chauffeur de la nef II, et l'un des rares endroits de Hautfourneau où un gabarit a trop chaud.
 
 ## Schéma de fonctionnement
 ```mermaid

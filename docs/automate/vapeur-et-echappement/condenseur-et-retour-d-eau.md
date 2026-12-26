@@ -14,13 +14,13 @@ Cinq questions (R-M01). Source : vapeur du [pot de détente](cheminees-dorsales.
 
 **Puissance.** Condenser 60 g/h à 1,3 bar (chaleur latente 2 244 kJ/kg) demande 60 / 3 600 × 2 244 = 37 W. Le peigne offre 24 ailettes de 60 × 35 mm, deux faces : A = 0,10 m². Avec h = 20 W/m²·K et un rendement d'ailette de 0,8 (local), Q = h A η ΔT. Dehors à -9 °C (K-V04), ΔT = 116 K : 187 W, soit 300 g/h. Devant les foyers à 40 °C (local), ΔT = 67 K : 108 W, 173 g/h. La marge couvre la suie et l'eau d'appoint.
 
-**La tête remplie par les coups.** La colonne d'eau entre la bâche et le crâne fait 0,45 m, soit 4,4 kPa (local). Le pot de détente monte à 0,3 bar effectif à chaque coup, soit sept fois plus. Une prise de vapeur pousse sur la bâche, un clapet de pied retient la colonne : chaque coup de piston envoie un peu d'eau vers la tête, sans pompe. Pour 0,72 L en 12 h et environ 1 280 coups (8 charges de 160 s, K-A04, K-E06), il en faut 0,6 g par coup.
+**La tête remplie par les coups.** La colonne d'eau entre la bâche et le crâne fait 0,45 m, soit 4,4 kPa (local). Le pot de détente monte à 0,3 bar effectif à chaque coup, soit sept fois plus. Une prise de vapeur pousse sur la bâche, un clapet de pied retient la colonne : chaque coup de piston envoie un peu d'eau vers la tête, sans pompe. Pour 0,72 L en 12 h et environ 2 060 coups (4,3 charges de travail de 160 s à trois coups par seconde, K-E06), il en faut 0,35 g par coup.
 
 **L'esprit sert d'abord.** Le tube de la tête plonge au fond de la bâche ; l'aspiration vers l'accumulateur commence 30 mm plus haut (local). Aucune came, aucun réglage : la hauteur de deux tubes donne la priorité.
 
 **Bilan de l'accumulateur.** Réchauffer 5,74 kg d'eau de 4 à 16 bar demande une injection m = 5,74 × (858,5 − 604,7) / 1 934 = 0,753 kg (table, local), qui reste dans la cuve. Il en est sorti 0,763 kg : le circuit se referme presque. Restent 10 g par charge, soit 80 g par jour, plus la purge quotidienne (200 g, local) : 280 g à remettre.
 
-**Pompe d'appoint.** Plongeur Ø 10, course 8 mm : 628 mm³ par aller-retour, soit 640 aller-retour et 0,40 L par jour au plus. Contre 15 bar effectifs, l'effort est de 118 N et le travail de 0,9 J, pris sur la contre-tige du [multiplicateur](../energie-embarquee/multiplicateur-hydraulique.md), qui en fournit près de 600. Aucune énergie n'est créée (R-M04). Quand le robinet d'épreuve haut crache de l'eau, le chauffeur ferme le refoulement ; une décharge à 18 bar (local) renvoie alors l'eau à la bâche.
+**Pompe d'appoint.** Plongeur Ø 10, course 8 mm : 628 mm³ par aller-retour du balancier, soit environ 1 030 allers-retours et 0,65 L par jour au plus. Contre 15 bar effectifs, l'effort est de 118 N et le travail de 0,9 J, pris sur le balancier du [multiplicateur](../energie-embarquee/multiplicateur-hydraulique.md), dont un aller-retour refoule 400 J d'huile. Aucune énergie n'est créée (R-M04). Quand le robinet d'épreuve haut crache de l'eau, le chauffeur ferme le refoulement ; une décharge à 18 bar (local) renvoie alors l'eau à la bâche.
 
 ## Pièces
 
@@ -73,14 +73,14 @@ L'orifice de 1 mm laisse sortir l'air sans vider la pression d'une bouffée.
 |---|---|
 | Fonction | Remet l'eau perdue dans l'accumulateur |
 | Matière | Corps de bronze phosphoreux, plongeur d'acier au creuset, garniture de tresse graphitée |
-| Cotes (mm) | Plongeur Ø 10, course 8 ; billes Ø 6 ; levier qui réduit la course de 23 de la contre-tige (local) |
-| Liaison | Deux vis sur la boîte à vapeur ; refoulement cuivre Ø 4 |
-| Mouvement | Un refoulement à chaque aller-retour du piston |
+| Cotes (mm) | Plongeur Ø 10, course 8 ; billes Ø 6 ; levier qui ramène à 8 la course de 50 d'un plongeur du multiplicateur (local) |
+| Liaison | Deux vis sur le bâti du multiplicateur ; refoulement cuivre Ø 4 |
+| Mouvement | Un refoulement à chaque aller-retour du balancier |
 | Usure visible | Plongeur poli, perle d'eau sur la garniture |
-| Son | « Tic » mouillé décalé d'une demi-seconde du tiroir |
+| Son | « Tic » mouillé, un coup de tiroir sur deux |
 | Défaillance | Garniture sèche : la pompe aspire l'air et claque à vide |
 
-Le levier réduit les 23 mm de la contre-tige à 8 mm. Un robinet à clé coupe le refoulement pour le démontage (R-M08).
+Un robinet à clé coupe le refoulement pour le démontage (R-M08).
 
 ### AUT-VAP-COND-05 Double retenue et décharge
 
@@ -124,7 +124,7 @@ Une ailette percée s'écrase à la pince et se sertit : on perd un vingt-quatri
 
 ## Pour la 3D
 
-[Générateurs paramétriques](../../production/pipeline/generateurs-parametriques.md) pour le réseau d'ailettes et la boulonnerie (R-P04). Matériau du peigne piloté par un paramètre unique « front de givre » de 0 à 1. Animation : « ploc » d'eau dans la glace de niveau, bille du clapet 2 mm, levier de pompe 23 mm en entrée et 8 en sortie. Gouttes sous la bâche seulement après un effort.
+[Générateurs paramétriques](../../production/pipeline/generateurs-parametriques.md) pour le réseau d'ailettes et la boulonnerie (R-P04). Matériau du peigne piloté par un paramètre unique « front de givre » de 0 à 1. Animation : « ploc » d'eau dans la glace de niveau, bille du clapet 2 mm, levier de pompe 50 mm en entrée et 8 en sortie. Gouttes sous la bâche seulement après un effort.
 
 ## Un détail qui raconte
 

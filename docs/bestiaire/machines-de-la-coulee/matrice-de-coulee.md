@@ -104,7 +104,7 @@ Elle reconnaît au timbre les Ouvrés de son Moule qui traversent la halle et la
 - **La Rivetée** porte une réparation rivée en travers de sa joue mobile. Tous ses nouveau-nés ont une cicatrice en relief au même endroit du carter de bassin.
 
 ## 9. Pannes et mort
-Retassure (vide de retrait sous la masselotte), coulure froide (deux fronts qui ne se soudent pas), porosité. Réparation : réchauffer la coquille, déboucher les évents à la tige, rapporter une pièce rivée sur une fente. Des coquilles fendues de part en part, vers 20 000 coulées, se remplacent : quinze mois environ de service. La Matrice, elle, meurt quand un tourillon ou le berceau casse. Son cahier est effacé et le Moule est clos, même si le numéro passe à la suivante.
+Retassure (vide de retrait sous la masselotte), coulure froide (deux fronts qui ne se soudent pas), porosité. Réparation : réchauffer la coquille, déboucher les évents à la tige, rapporter une pièce rivée sur une fente. Des coquilles fendues de part en part, vers 20 000 coulées, se remplacent : environ 670 jours de service à 30 coulées par jour en moyenne, toilette comprise. La Matrice, elle, meurt quand un tourillon ou le berceau casse. Son cahier est effacé et le Moule est clos, même si le numéro passe à la suivante.
 
 ## 10. Pour la 3D
 [Générateurs](../../production/pipeline/generateurs-parametriques.md) de rivets, vis et roue à vis (R-P04). Carte de faïençage commune à la coquille et aux pièces coulées. [Cycle](../../production/pipeline/rig-et-animation.md) : fermeture 24 images, basculement 192 images avec accélération très douce, ouverture et panache 48. **Plan idéal** : plan fixe de profil, braise au premier plan, mouleur au plan médian, autres fosses au fond (R-D02).

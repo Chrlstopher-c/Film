@@ -33,7 +33,7 @@ Le [verrou de batterie](batterie-nickel-fer.md) remet l'aiguille sur « plein »
 
 ### Aiguille du ressort
 
-L'arbre et le tambour du barillet tournent l'un au remontage, l'autre à la marche : seul leur écart mesure la réserve. Une vis portée par l'arbre et un écrou entraîné par le tambour le traduisent en translation. Écart retenu 8 tours pour 30 h (K-E13, local), pas de vis 1 mm, course 8 mm. Une crémaillère sur pignon de 12 dents, module 0,5, tourne de 153° ; un couple 24/12 porte à 306°, entraxe 0,5 × 36 / 2 = 9 mm. La clé de 9 mm (K-E14) fait remonter l'aiguille à vue.
+L'arbre du barillet tourne au remontage, le tambour à la détente : seul leur écart mesure la réserve. Le [différentiel de réserve](../regulateur/barillet-et-remontage.md) fait cette soustraction : 6 tours d'écart pour 30 h (K-E13) donnent 3 tours de porte-satellites, et un pignon de 12 sur une roue de 48 (module 0,3, entraxe 0,3 × 60 / 2 = 9 mm) les ramène à 270° d'aiguille. La clé de 9 mm (K-E14) fait remonter l'aiguille à vue.
 
 ### Délestage
 
@@ -93,13 +93,13 @@ Seuils locaux, gravés sur le tambour par la Fonderie.
 | Champ | Valeur |
 |---|---|
 | Fonction | Montrer les heures de ressort, 0 à 30 |
-| Matière | Vis d'acier, écrou de bronze, crémaillère, pignons de laiton, aiguille bleuie |
-| Cotes (mm) | Module 0,5 ; dents 12, 24, 12 ; cadran Ø 36 |
-| Liaison | Arbre fin depuis le [barillet](../regulateur/barillet-et-remontage.md) |
+| Matière | Arbre d'acier, palier de bronze, aiguille bleuie |
+| Cotes (mm) | Course 270° ; cadran Ø 36 |
+| Liaison | Arbre fin depuis la roue de 48 du différentiel du [barillet](../regulateur/barillet-et-remontage.md) |
 | Mouvement | Descend lentement, remonte par petits bonds avec la marche (K-E14) |
 | Usure visible | Secteur sous 5 h peint en noir |
-| Son | Cliquet discret au remontage |
-| Défaillance | Écrou en butée grippé : l'aiguille ment et le ressort s'arrête par surprise |
+| Son | Muette ; la crécelle de la clé l'accompagne |
+| Défaillance | Goupille du différentiel perdue : l'aiguille reste sur « plein » et le ressort s'arrête par surprise |
 
 Son zéro est la mort.
 
@@ -159,7 +159,7 @@ Son zéro est la mort.
 
 1. Éprouver le manomètre contre un témoin, puis le visser à la plaque.
 2. Remplir le compteur de mercure, poser le couvercle, monter la tige du verrou.
-3. Armer la vis de remontage à ressort détendu, aiguille sur zéro.
+3. Raccorder l'arbre du différentiel à ressort détendu, aiguille calée sur zéro.
 4. Poser volet, levier, clapet et tambour ; vérifier les bascules à la pompe d'épreuve.
 5. Fermer la plaque et plomber.
 
@@ -172,7 +172,7 @@ Son zéro est la mort.
 
 ## 7. Pour la 3D
 
-- Générateurs : engrenages modules 0,3 et 0,5, vis, cadrans à graduations paramétriques (R-P04).
+- Générateurs : engrenages module 0,3, vis, cadrans à graduations paramétriques (R-P04).
 - Niveau de détail : graduations et plombs lisibles à 10 cm ; volet lisible à 10 m comme point ambre ou bleu-gris.
 - Animation : quatre paramètres (pression, ampères-heures, tours, mode) pilotent aiguilles, volet, tambour et état des moteurs. Aiguille de vapeur 270°, tremblement 2° à la cadence des pompes.
 

@@ -60,7 +60,7 @@ Il annonce les masses sur le rail en coups : un coup long par dizaine, un court 
 | Liaison | Hors de la vue des galets, sous la semelle |
 | Mouvement | Un trait frappé à chaque flanc de reprise monté |
 | Usure | Les plus anciens rouillés, les derniers brillants |
-| Défaillance | Rail remplacé : trente ans de traits partent au creuset |
+| Défaillance | Rail remplacé : treize ans de traits partent au creuset |
 
 Il y en a **31** depuis 81 (local). Aucun registre de la halle n'en mentionne un seul : l'atelier porte des « pièces montées », pas des flancs d'origine. Personne ne lit un rail.
 

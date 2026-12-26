@@ -36,7 +36,7 @@ La hanche porte le tronc, lance la jambe et empêche le bassin de tomber de côt
 | Cotes (mm) | Alésage 32, tige 16, course 121 |
 | Liaison | Tourillon Ø 12 au bassin, axe Ø 12 sur la cuisse |
 | Mouvement | Double effet ; en dérivation pendant la marche |
-| Usure | Tige miroir sur les 20 mm de la marche, terne au-delà |
+| Usure | Tige miroir sur les 55 mm de la marche, terne au-delà |
 | Son | Chuintement long quand il travaille, rien quand il balance |
 | Défaillance | Garniture cuite : huile brune le long de la cuisse, hanche qui s'affaisse |
 

@@ -156,4 +156,4 @@ Tirer la poignée hors d'un danger reconnu coûte le prix d'un arrêt complet.
 
 ## Un détail qui raconte
 
-De la seconde 14 à la seconde 84, le client ne voit plus rien de ce qu'on lui fait. Les postiers honnêtes parlent quand même, à voix basse, pour dire ce qu'ils font : « je tire », « je brosse », « je pousse ». Le 0417 ne l'a appris que le jour où son œil est resté allumé sur la vieille moitié de série III.
+De la seconde 14 à la seconde 84, le client ne voit plus rien de ce qu'on lui fait. Les postiers honnêtes parlent quand même, à voix basse, pour dire ce qu'ils font : « je tire », « je brosse », « je pousse ». Celui qui n'entend rien pendant ces soixante-dix secondes sait à quel genre de poste il a tourné le dos.

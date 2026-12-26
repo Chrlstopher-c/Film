@@ -116,7 +116,7 @@ L'épreuve tire 4,8 A pendant 5 s : sous 23 V, la caisse retourne en charge (loc
 ## Pannes et réparation de fortune
 
 - **Ligne morte.** Charger neuf caisses au lieu de douze.
-- **Moteur de noria grillé.** La vis porte un carré de 9 mm : un client tourne la manivelle pendant qu'on le recharge.
+- **Moteur de noria grillé.** La vis porte un carré de 9 mm : un inscrit de la file tourne la manivelle pendant que le client de la borne se fait recharger.
 - **Caisse douteuse.** La croix rayée sous sa poignée ([batterie](../../automate/energie-embarquee/batterie-nickel-fer.md)) suffit à la faire éprouver deux fois.
 - **Coupure de ligne.** Un disjoncteur ouvre pour que les caisses ne se vident pas dans le réseau ([alimentation](alimentation-du-poste.md)).
 

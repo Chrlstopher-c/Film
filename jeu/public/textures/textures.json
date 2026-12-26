@@ -1,6 +1,6 @@
 {
  "laiton": {
-  "taille_m": 0.8,
+  "taille_m": 0.9,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
   "relief_m": 0.002
@@ -30,19 +30,19 @@
   "relief_m": 0.00212
  },
  "fonte": {
-  "taille_m": 0.6,
+  "taille_m": 1.0,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
   "relief_m": 0.002
  },
  "acier": {
-  "taille_m": 0.6,
+  "taille_m": 0.7,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
   "relief_m": 0.002
  },
  "acier_poli": {
-  "taille_m": 0.6,
+  "taille_m": 0.7,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
   "relief_m": 0.002
@@ -60,13 +60,13 @@
   "relief_m": 0.00547
  },
  "zinc": {
-  "taille_m": 1.0,
+  "taille_m": 1.5,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
-  "relief_m": 0.0121
+  "relief_m": 0.01219
  },
  "fer_blanc": {
-  "taille_m": 0.8,
+  "taille_m": 0.9,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
   "relief_m": 0.00489
@@ -108,16 +108,16 @@
   "relief_m": 0.01291
  },
  "brique_vernissee": {
-  "taille_m": 1.5,
+  "taille_m": 1.2,
   "source": "calcul",
   "licence": "CC0-1.0",
   "relief_m": 0.00372
  },
  "pierre": {
-  "taille_m": 2.0,
+  "taille_m": 2.4,
   "source": "calcul + ambientcg:Concrete034, ambientcg:Rock030",
   "licence": "CC0-1.0",
-  "relief_m": 0.01872
+  "relief_m": 0.01922
  },
  "pave": {
   "taille_m": 2.0,
@@ -126,43 +126,43 @@
   "relief_m": 0.03139
  },
  "beton": {
-  "taille_m": 1.5,
+  "taille_m": 2.0,
   "source": "calcul + ambientcg:Concrete034",
   "licence": "CC0-1.0",
-  "relief_m": 0.00579
+  "relief_m": 0.00572
  },
  "email_blanc": {
-  "taille_m": 0.8,
+  "taille_m": 1.0,
   "source": "calcul",
   "licence": "CC0-1.0",
   "relief_m": 0.00247
  },
  "email_bleu": {
-  "taille_m": 0.8,
+  "taille_m": 1.0,
   "source": "calcul",
   "licence": "CC0-1.0",
   "relief_m": 0.00235
  },
  "porcelaine": {
-  "taille_m": 0.8,
+  "taille_m": 1.0,
   "source": "calcul",
   "licence": "CC0-1.0",
   "relief_m": 0.002
  },
  "charbon": {
-  "taille_m": 0.8,
+  "taille_m": 1.0,
   "source": "calcul + ambientcg:Rock030",
   "licence": "CC0-1.0",
-  "relief_m": 0.10538
+  "relief_m": 0.11687
  },
  "cendre": {
-  "taille_m": 1.5,
+  "taille_m": 2.0,
   "source": "calcul + ambientcg:Gravel022",
   "licence": "CC0-1.0",
-  "relief_m": 0.05097
+  "relief_m": 0.04804
  },
  "bitume": {
-  "taille_m": 2.0,
+  "taille_m": 1.5,
   "source": "calcul + ambientcg:Asphalt031",
   "licence": "CC0-1.0",
   "relief_m": 0.01694
@@ -174,10 +174,10 @@
   "relief_m": 0.01248
  },
  "mailles": {
-  "taille_m": 0.36,
+  "taille_m": 0.25,
   "source": "calcul",
   "licence": "CC0-1.0",
-  "relief_m": 0.01156
+  "relief_m": 0.01166
  },
  "laine_laitier": {
   "taille_m": 0.6,
@@ -186,16 +186,16 @@
   "relief_m": 0.02054
  },
  "refractaire": {
-  "taille_m": 1.35,
+  "taille_m": 1.2,
   "source": "calcul + ambientcg:Concrete034, ambientcg:Rock030",
   "licence": "CC0-1.0",
-  "relief_m": 0.00802
+  "relief_m": 0.00832
  },
  "plaque_sol": {
-  "taille_m": 0.8,
+  "taille_m": 1.0,
   "source": "calcul + ambientcg:Scratches003",
   "licence": "CC0-1.0",
-  "relief_m": 0.00401
+  "relief_m": 0.00408
  },
  "carreau_ciment": {
   "taille_m": 1.6,

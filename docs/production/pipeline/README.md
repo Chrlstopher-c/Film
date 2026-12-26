@@ -44,7 +44,7 @@ flowchart LR
 
 ## Ce que l'on voit et entend
 
-Des roues qui se touchent sur leur cercle primitif et tournent en sens inverse, des tiges qui sortent de leur fût sans le traverser, des pieds qui restent où ils se sont posés. Le son n'est pas produit ici : la chaîne livre au jeu les images clés des chocs (talon, butée, frappe) et les points d'émission de vapeur.
+Des roues qui se touchent sur leur cercle primitif et tournent en sens inverse, des tiges qui sortent de leur fût sans le traverser, des pieds qui restent où ils se sont posés. Le son n'est pas produit ici : les cycles fixent l'image de chaque choc (talon, butée, frappe), sur laquelle le son doit tomber, et les modèles portent leurs points d'émission de vapeur.
 
 ## État constaté à la rédaction
 

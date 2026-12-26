@@ -20,12 +20,12 @@ Un long coffre bas et arrondi sur six roues ferrées, une cheminée courte à l'
 |---|---|
 | Taille | 6,4 m × 2,1 m × 2,6 m |
 | Masse | 9 t à vide, 12,2 t avec huit grands gabarits (K-B04) |
-| Puissance | 3 kW sur le plat, 12,5 kW en côte à 8 % |
+| Puissance | chargé : 4 kW sur le plat, 17 kW en côte à 8 % |
 | Vitesse | 1,5 m/s, 1,2 en côte |
 | Énergie | foyer à charbon, 120 kg de soute, 600 L d'eau |
 | Autonomie | environ 10 h, limitée par l'eau |
 
-**Calcul (R-B08).** Roulement : F = 9 000 × 9,81 × 0,02 = 1,77 kN ; à 1,5 m/s et 0,85 de transmission, 3,1 kW. En côte à 8 % : 8,8 kN, 12,5 kW. À 14 kg de vapeur par kWh (local) : 44 à 175 kg/h, soit 6 à 23 kg de charbon par heure (7,5 kg de vapeur par kg, comme K-N02). Les 600 L durent 10 h à 60 kg/h en moyenne.
+**Calcul (R-B08).** Chargé, à 12 200 kg. Roulement : F = 12 200 × 9,81 × 0,02 = 2,39 kN ; à 1,5 m/s et 0,85 de transmission, 4,2 kW. En côte à 8 % : 12 kN à 1,2 m/s, 16,9 kW. À 14 kg de vapeur par kWh (local) : 59 à 237 kg/h, soit 8 à 32 kg de charbon par heure (7,5 kg de vapeur par kg, comme K-N02). Les 600 L durent 10 h à 60 kg/h en moyenne.
 
 **La chaleur perdue.** Flancs à 40 °C, 14 m², 10 W/m²K (local), air à −9 °C (K-V04) : 6,9 kW, autant que 49 gabarits au repos (140 W chacun). La nuit, des insolvables sans alcôve se collent contre lui. Il attend qu'ils s'endorment ou qu'ils partent. Aucune règle ne lui dit lequel des deux attendre.
 
@@ -152,7 +152,7 @@ Il ne force jamais : il attend que la vanne soit fermée et la batterie retirée
 
 ## 9. Pannes et mort
 
-Roue prise dans un rail de tramway, foyer éteint par la cendre, porte soudée par le gel. Quand il meurt chargé, les corps refroidissent avec lui en 3 h 20 (K-E09) et un autre Fourgon vient le prendre lui-même sur son tablier, berceaux compris, à force égale : les deux roulent pliés l'un sur l'autre.
+Roue prise dans un rail de tramway, foyer éteint par la cendre, porte soudée par le gel. Quand il meurt chargé, les corps refroidissent avec lui en 3 h 20 (K-E09) et un autre Fourgon vide d'abord ses berceaux un à un, puis prend en remorque la carcasse de 9 t, que son tablier de 400 kg ne porterait pas.
 
 ## 10. Pour la 3D
 

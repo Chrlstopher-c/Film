@@ -10,7 +10,7 @@ Cinq questions (R-M01). Source : le défaut lui-même, alimenté par la salle. T
 
 ## Principe et calcul
 
-**Le charbon jusqu'à la batterie.** Un kWh électrique demande 10 kg de vapeur (K-N09). Avec une chaudière à 80 % (local), 14 % de chaleur convertie en courant, 98 % qui survivent aux barres et 59 % que la caisse rend (300 Wh pour 510 livrés au poste, K-P05), une batterie restitue 6 à 7 centièmes de la chaleur du charbon.
+**Le charbon jusqu'à la batterie.** Un kWh électrique demande 10 kg de vapeur (K-N09). Avec une chaudière à 83 % ([bilan](../chaudiere-mere/README.md)), 14 % de chaleur convertie en courant, 98 % qui survivent aux barres et 59 % que la caisse rend (300 Wh pour 510 livrés au poste, K-P05), une batterie restitue 6 à 7 centièmes de la chaleur du charbon.
 
 **Électrolyse.** Faraday : m = I × t × M / (z × F). Un ampère qui quitte un tuyau de fer pendant une année de 400 jours (K-G02) emporte 1 × 34 560 000 × 55,85 / (2 × 96 485) = 10 kg de fer. Une fuite de 5 A, invisible au tableau sur 4 350 A, dissout 50 kg par an, concentrés là où le courant ressort.
 

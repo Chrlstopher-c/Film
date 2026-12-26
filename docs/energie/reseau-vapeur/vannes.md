@@ -10,7 +10,7 @@ Cinq questions (R-M01). Source : les bras qui tournent. Transformation : un coup
 
 ## Principe et calcul
 
-**Vanne d'Artère.** Fermée contre 15 bar effectifs, un opercule de 600 reçoit π × 0,3² × 15 × 10⁵ = 424 kN. Avec 0,25 de frottement au siège (local), la tige doit tirer 106 kN. Vis de 80 à filet 55° (K-M05), pas 12, rayon moyen 37 mm, frottement 0,15 et collerette comprise : couple à l'écrou 924 N·m.
+**Vanne d'Artère.** Fermée contre 15 bar effectifs, un opercule de 600 reçoit π × 0,3² × 15 × 10⁵ = 424 kN. Avec 0,25 de frottement au siège (local), la tige doit tirer 106 kN. Vis de 80 à filet 55° (K-M05), pas 12, rayon moyen 37 mm, frottement 0,15, collerette portée sur galets et comprise (local) : couple à l'écrou 924 N·m.
 
 Une roue de 72 dents, module 8, est solidaire de l'écrou. Un pignon de 12 (K-M03) porte le volant : a = 8 × (12 + 72) / 2 = 336 mm (K-M02). Les deux tournent en sens inverses (R-M03). Rendement 0,96 (K-M04) : couple au volant 160 N·m, soit 320 N à la jante d'un Ø 1 000. Course 620 mm, donc 52 tours d'écrou et 312 tours de volant. À un demi-tour par seconde, cadence imposée au [Vannier](../../bestiaire/ordre-et-police/vannier.md), il faut plus de dix minutes.
 

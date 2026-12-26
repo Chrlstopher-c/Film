@@ -2,14 +2,14 @@
 import numpy as np
 
 from outils import (N, F32, Toile, alea, bruit, cellules, couleur_rouille, creux, flou, grille, lisse,
-                    melange, par_cellule, plein, seuil, suie, tordre)
+                    melange, par_cellule, plein, seuil, suie, taille_de, tordre)
 
 
 def toile():
     """Armure toile a gros fils, noyee de goudron par plaques, avec plis."""
     g = 4000
-    taille = 0.6
-    nf = 128                                   # un fil tous les 4,7 mm
+    taille = taille_de("toile", 0.6)
+    nf = 2 * int(round(taille / 0.0094))       # un fil tous les 4,7 mm
     pas = N / nf
     x, y = grille()
     xw = x + 2.6 * bruit(g, 2.6, 4, 60) + 0.5 * bruit(g + 1, 1.5, 40, 200)
@@ -71,8 +71,9 @@ def toile():
 def mailles():
     """Cotte de mailles 4 en 1 : anneaux de 14 mm, fil de 2,4 mm, rangs alternes."""
     g = 4100
-    taille = 0.36
-    cols, rangs = 30, 58
+    taille = taille_de("mailles", 0.25)
+    cols = int(round(taille / 0.012))
+    rangs = 2 * int(round(taille / 0.0124))
     px, py = N / cols, N / rangs
     mm = N / (taille * 1000.0)
     R = 5.9 * mm            # rayon moyen de l'anneau
@@ -144,7 +145,7 @@ def mailles():
 def laine_laitier():
     """Matelas de fibres minerales feutrees, jaune-gris, charge de suie."""
     g = 4200
-    taille = 0.6
+    taille = taille_de("laine_laitier", 0.6)
     rng = alea(g)
     fond = bruit(g + 1, 2.4, 6, 120)
     h01 = lisse(-2.5, 2.5, fond) * 0.35

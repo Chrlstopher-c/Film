@@ -27,7 +27,7 @@ flowchart LR
 
 ## Ce que tous les Fixes ont en commun
 
-**Le scellement.** Un Fixe est coulé à la Fonderie, puis amené en pièces et scellé : tiges à queue de carpe noyées dans la brique, mortier, rivets (K-M06). Sa plaque porte série, matricule, date de scellement et « Propriété de la Fonderie » (R-S02). Il compte son âge à partir de ce jour.
+**Le scellement.** Un Fixe est coulé à la Fonderie, puis amené en pièces et scellé : tiges à bout fendu noyées dans la brique, mortier, rivets (K-M06). Sa plaque porte série, matricule, date de scellement et « Propriété de la Fonderie » (R-S02). Il compte son âge à partir de ce jour.
 
 **La prise.** Force et chaleur viennent des réseaux (K-N06, K-N07). L'esprit reste horloger : balancier, [cahier de cames](../../automate/regulateur/cahier-de-cames.md), barillet de 30 h (K-E13). Quand le quartier est coupé, les moteurs se taisent mais l'esprit veille encore 30 h, puis il faut qu'un voisin le remonte à la clé carrée de 9 mm, 40 tours (K-E14, R-M08). Remonter la porte d'en face pendant une coupure est un devoir que personne n'a écrit.
 

@@ -4,7 +4,7 @@ Sous-système : [énergie embarquée](README.md). Constantes : K-E10 à K-E12, K
 
 ## 2. Fonction
 
-La batterie alimente les moteurs fins (R-M06), l'œil et les organes : 45 W et 12 W en moyenne (K-E11). C'est une caisse de 12 kg qui glisse dans une loge au bas du dos, sous la cuve, et que le postier remplace en 90 s (K-P02). On se présente au poste de dos. Source : la charge au râtelier, un peu la [dynamo](dynamo-d-echappement.md). Rejet : de l'hydrogène et une buée de potasse. Entretien : le postier pour l'eau, l'Ouvré pour les lames (R-M01).
+La batterie alimente les moteurs fins (R-M06), l'œil et les organes : 45 W et 12 W en moyenne (K-E11). C'est une caisse de 12 kg qui glisse dans un coffre à gauche du dos, de l'autre côté de la couture par rapport à la cuve, et que le postier remplace en 90 s (K-P02). On se présente au poste de dos. Source : la charge au râtelier, un peu la [dynamo](dynamo-d-echappement.md). Rejet : de l'hydrogène et une buée de potasse. Entretien : le postier pour l'eau, l'Ouvré pour les lames (R-M01).
 
 ## 3. Principe et calcul
 
@@ -17,7 +17,7 @@ Le couple fer et nickel dans la potasse est choisi parce qu'il survit à tout : 
 - Gaz : les 1,4 Ah excédentaires décomposent l'eau, environ 0,5 g par élément, 9,7 g et 12 L d'hydrogène par batterie et par charge (local, loi de Faraday). Douze batteries au râtelier dégagent près de 150 L : le poste est ouvert à tous les vents pour cette raison.
 - Eau : 25 mL de réserve au-dessus des plaques (local) donnent une cinquantaine de charges avant de découvrir les plaques.
 
-La cuve voisine laisse fuir 140 W : une feuille de mica percée en laisse passer assez pour garder la potasse au-dessus de 0 °C. C'est la raison de l'empilement, cuve en haut, caisse dessous.
+La cuve, à 40 mm de l'autre côté de la rainure, laisse fuir 140 W : une feuille de mica percée, au flanc de la loge, en laisse passer assez pour garder la potasse au-dessus de 0 °C. C'est la raison du voisinage, cuve à droite, caisse à gauche.
 
 Le courant ne doit jamais s'établir sur les lames pendant qu'elles glissent : un arc près d'évents qui soufflent de l'hydrogène ferait sauter la loge. D'où un interrupteur que seul le verrou ferme, après que les lames sont en place.
 
@@ -41,7 +41,7 @@ Le courant ne doit jamais s'établir sur les lames pendant qu'elles glissent : u
 | Champ | Valeur |
 |---|---|
 | Fonction | Porter les éléments et encaisser l'échange deux à trois fois par jour |
-| Matière | Tôle d'acier de 1,5 mm, cornières, patins de bronze |
+| Matière | Tôle d'acier de 0,5 mm nervurée, cornières, patins de bronze |
 | Cotes (mm) | 330 × 140 × 230 (local) ; rivets Ø 3, pas 9 (K-M06) |
 | Liaison | Coulisse sur les rails de loge ; poignée en U sur la face arrière |
 | Mouvement | Translation de 330 mm |
@@ -54,9 +54,9 @@ Le courant ne doit jamais s'établir sur les lames pendant qu'elles glissent : u
 | Champ | Valeur |
 |---|---|
 | Fonction | Guider la caisse et la détromper |
-| Matière | Fer noirci, rails d'acier frotté, écran de mica percé sous la cuve |
+| Matière | Fer noirci, rails d'acier frotté, écran de mica percé du côté de la cuve |
 | Cotes (mm) | Rails 340 ; jeu 0,8 ; entrée évasée à 15° ; mica 1 mm (local) |
-| Liaison | Quatre vis fendues (K-M05) au berceau dorsal |
+| Liaison | Quatre vis fendues (K-M05) au [berceau dorsal](../ossature/cage-et-berceau-dorsal.md) |
 | Mouvement | Fixe ; un volet à ressort se rabat derrière la caisse absente |
 | Usure visible | Deux traits d'acier brillant dans un trou noir |
 | Son | Claquement du volet à vide |

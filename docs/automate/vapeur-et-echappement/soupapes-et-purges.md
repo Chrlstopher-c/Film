@@ -60,8 +60,8 @@ Après la fonte, le 0417 est froid jusqu'au poste.
 |---|---|
 | Fonction | Affiche 0 à 20 bar, rouge au-delà de 16 (K-C07) |
 | Matière | Boîtier de laiton (R-V01), cadran émaillé, aiguille d'acier bleui, tube de Bourdon |
-| Cotes (mm) | Cadran Ø 52 ; boucle de cuivre Ø 4 en une spire de Ø 40 ; capillaire 450 |
-| Liaison | Vissé à la poitrine sur bride ; robinet à clé à la prise |
+| Cotes (mm) | Cadran Ø 70 ; boucle de cuivre Ø 4 en une spire de Ø 40 ; capillaire 450 |
+| Liaison | Sur la [plaque des trois cadrans](../energie-embarquee/trois-cadrans-et-modes-degrades.md) ; robinet à clé à la prise |
 | Mouvement | Aiguille sur 270° |
 | Usure visible | Verre étoilé, rouge écaillé, graduation 4 marquée d'un coup de pointeau (K-E02) |
 | Son | Grattement de l'aiguille au démarrage |
@@ -91,11 +91,11 @@ Cuve pleine, l'eau monte à 375 mm ; vidée de sa charge, à 310. Le robinet bas
 | Fonction | Chasse les boues de la cuve et l'eau des cylindres au réveil |
 | Matière | Robinets à boisseau de bronze, tringle commune en acier pour les cylindres |
 | Cotes (mm) | Purge Ø 4 ; purgeurs Ø 3 ; clé carrée de 9 (K-E14) |
-| Liaison | Point bas de la cuve et deux extrémités du cylindre ; becs dirigés derrière les talons |
+| Liaison | Point bas de la cuve, deux culasses et glace du multiplicateur ; becs dirigés derrière les talons |
 | Mouvement | Purge 1 s par matin ; purgeurs ouverts les premiers coups |
 | Usure visible | Bitume brûlé sur le sol de l'alcôve, becs blanchis |
 | Son | Souffle rageur, gouttes qui crépitent |
-| Défaillance | Purgeurs oubliés fermés : l'eau incompressible bloque le piston et fend un fond |
+| Défaillance | Purgeurs oubliés fermés : l'eau incompressible bloque un piston et fend une culasse |
 
 Un cylindre froid de 3 kg porté de -9 à 150 °C (local) condense environ 110 g de vapeur, un septième de charge. Se réveiller froid coûte.
 

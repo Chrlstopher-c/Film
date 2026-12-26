@@ -74,8 +74,8 @@ Double appui : images 23 à 25 et 1 à 4, sept en tout. Foulée 1,02 m, vitesse 
 | Champ | Valeur |
 |---|---|
 | Fonction | Porter en six pistes les gestes d'une foulée |
-| Matière | Disques d'acier sur un même arbre |
-| Cotes (mm) | Pistes Ø 40 (local), levée 4, galets de bronze |
+| Matière | Disques de laiton 70/30 à profils rivés, sur un même manchon (came 14) |
+| Cotes (mm) | Rayon de base 14, levée 6, soit Ø 40 au plus ; galets de bronze |
 | Liaison | Dans le [cahier de cames](../regulateur/cahier-de-cames.md), entraînée par friction |
 | Mouvement | Un tour en 1,6 s puis arrêt |
 | Usure | Pistes gauches d'un acier plus sombre, plus creusées |
@@ -114,7 +114,7 @@ Double appui : images 23 à 25 et 1 à 4, sept en tout. Foulée 1,02 m, vitesse 
 |---|---|
 | Fonction | Ouvrir la poussée gauche à l'image 39 |
 | Matière | Secteur d'acier rapporté, deux rivets Ø 3 |
-| Cotes (mm) | Secteur de 50°, levée 4 |
+| Cotes (mm) | Secteur de 50°, levée 6 |
 | Liaison | Sur le disque d'origine de la came |
 | Mouvement | Celui de la came |
 | Usure | Arête du raccord qui accroche le galet |

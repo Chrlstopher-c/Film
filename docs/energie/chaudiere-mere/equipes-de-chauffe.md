@@ -107,7 +107,7 @@ La Chambrée des Chauffes se reconnaît à l'ordre dans lequel les clés sont po
 | Son | « Clic » de poinçon, qu'on apprend à craindre |
 | Défaillance | Couronnes qui fument ensemble : la buée l'aveugle |
 
-Un cri de soupape retiré de la prime de nef, une couronne notée en panique, une façade ouverte trop longtemps : la plaque monte au soir. Les équipes le voient venir à son odeur de métal froid.
+Un cri de soupape retiré de la prime de nef, une couronne notée en panique, une façade ouverte trop longtemps : la plaque monte au soir. Les équipes devinent son contenu au nombre de clics entendus dans la journée.
 
 ### ENE-CHAU-EQUI-07 Tisonne 1130, première chauffeuse
 | Champ | Valeur |
@@ -128,11 +128,11 @@ Un nouveau entre par les cendres, six mois (local) au mâchefer. Puis une saison
 
 ## Pannes et réparation de fortune
 - **Chauffeur à l'arrêt** : on le porte sur le banc des clés ; si sa batterie est morte, deux soutiers l'échangent au poste de nef en 4 minutes (K-P02).
-- **Couronne en fumée** : masque rabattu, recul, un seau d'eau dans le réservoir de tête ; au-delà de 60 °C (K-T01) il mélange les gestes et lance à côté.
+- **Couronne en fumée** : masque rabattu, recul, plein d'eau du réservoir de tête (0,5 L, K-T04) ; au-delà de 60 °C (K-T01) il mélange les gestes et lance à côté.
 - **Équipe incomplète** : la compagnie ne remplace pas avant 48 h. La tâche se répartit ; la plaque note le temps de baisse de pression, pas l'effort.
 
 ## Ce que l'on voit et entend
-Seize silhouettes qu'on distingue par métier avant de voir un matricule (R-B03) : quatre coins penchés (chauffeurs), quatre cloches à trois pattes (soutiers), le bâti large de Deux-Clés, le corps mince du Pointeur. Une équipe est la seule uniformité permise dans un plan (R-B04), et elle se brise à la première greffe de tôle.
+Seize silhouettes qu'on distingue par métier avant de voir un matricule (R-B03) : quatre coins penchés (chauffeurs), quatre cloches à trois pattes (soutiers), le bâti large de Deux-Clés, le corps mince du Pointeur. Une équipe est l'une des rares uniformités permises dans un plan (R-B04), et elle se brise à la première greffe de tôle.
 
 ## Un détail qui raconte
 La quatrième équipe a offert au 0417, sans le dire, une lame de ressort prise sur une vieille grille de foyer et posée sous ses trois lames gauches, à l'épaule. Le poinçon est celui de l'équipe. Sans tampon, c'est une greffe illégale : quiconque la verrait saurait où chercher les quinze autres.

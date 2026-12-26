@@ -34,7 +34,7 @@ Sans injection pendant 40 jours, elle serait morte au livret. Elle se recharge d
 |---|---|
 | Matière | Tronc série V, laiton bruni, quatre bras dépareillés |
 | Cotes (mm) | Tronc 1 050 ; trois bras de 900 ; chariot à galets Ø 60 au bout du quatrième |
-| Liaison | Coude du quatrième bloqué par une broche : la charge passe par les os, pas par l'huile (K-H01) |
+| Liaison | Coude du quatrième bloqué par une broche : la charge passe par l'ossature, pas par l'huile (K-H01) |
 | Mouvement | Elle se tire avec une main libre le long du rail, ou pousse sur le patient du bout d'une pince |
 | Usure | Galets facettés, épaule droite renforcée d'une équerre rivetée ; rail poli sur un quart de tour |
 | Son | Roulement de galets, puis la broche qui tinte |

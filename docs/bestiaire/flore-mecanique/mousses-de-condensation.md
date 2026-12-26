@@ -4,7 +4,7 @@ Sous-système : [flore mécanique](README.md). Constantes : K-A01, K-A08, K-N04,
 
 ## 1. Nom, famille, code
 
-Mousse de condensation, flore mécanique, code BES-FLO-MOUS. Le relevé de la compagnie écrit « dépôt de fuite ». La rue dit « la moisson du collier », d'après la forme en anneau qu'elle prend sous un raccord. Ce n'est pas une créature : une croûte minérale, poreuse, qui augmente tant que l'eau arrive.
+Mousse de condensation, flore mécanique, code BES-FLO-MOUS. Le relevé de la compagnie écrit « dépôt de fuite ». La rue dit « la couronne du collier », d'après la forme en anneau qu'elle prend sous un raccord. Ce n'est pas une créature : une croûte minérale, poreuse, qui augmente tant que l'eau arrive.
 
 ## 2. Métier, et pourquoi cette forme
 
@@ -27,7 +27,7 @@ Un coussin bas, irrégulier, accroché sous un raccord, qui s'élargit vers le b
 | Énergie | La fuite elle-même |
 | Autonomie | S'arrête une heure après la fuite |
 
-**Calcul (R-B08).** Eau de fuite à 1 g/L de matières dissoutes (local) : 24 L par jour donnent 24 g de sel, 11 cm³ pleins. Croûte à 75 % de vides : 44 cm³ sur 0,1 m², soit **0,44 mm par jour**, 13 mm par mois. La fuite a coûté 24 kg d'eau par jour, soit environ 54 th par millimètre d'eau perdue (K-A01, l'eau comptée au prix de la vapeur).
+**Calcul (R-B08).** Eau de fuite à 1 g/L de matières dissoutes (local) : 24 L par jour donnent 24 g de sel, 11 cm³ pleins. Croûte à 75 % de vides : 44 cm³ sur 0,1 m², soit **0,44 mm par jour**, 8,8 mm par fournée. La fuite a coûté 24 kg d'eau par jour, soit environ 54 th d'eau perdue par millimètre de croûte (K-A01, l'eau comptée au prix de la vapeur).
 
 **Givre.** Dehors à −9 °C (K-V04), une purge qui crache 100 g/h de vapeur, dont un dixième se fixe sur 0,5 m², ajoute 50 cm³ d'aiguilles par heure, à 200 kg/m³ (local) : **2,4 mm par jour**.
 

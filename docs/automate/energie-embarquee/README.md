@@ -43,14 +43,14 @@ flowchart LR
 |---|---|---|---|
 | AUT-NRJ-ACCU | Accumulateur à vapeur | Une bouteille d'eau bouillante dans le dos, qui interdit de se coucher dessus | [accumulateur-vapeur.md](accumulateur-vapeur.md) |
 | AUT-NRJ-BATT | Batterie nickel-fer | Un tiroir qui coupe le courant avant de sortir | [batterie-nickel-fer.md](batterie-nickel-fer.md) |
-| AUT-NRJ-MULT | Multiplicateur vapeur/huile | Une petite bascule de puits entre les omoplates | [multiplicateur-hydraulique.md](multiplicateur-hydraulique.md) |
+| AUT-NRJ-MULT | Multiplicateur vapeur/huile | Une petite bascule de puits en travers de la poitrine | [multiplicateur-hydraulique.md](multiplicateur-hydraulique.md) |
 | AUT-NRJ-DYN | Dynamo d'échappement | Un moulin placé sur l'échappement de la pompe | [dynamo-d-echappement.md](dynamo-d-echappement.md) |
 | AUT-NRJ-CADR | Trois cadrans et modes | Un tableau de bord que seuls les autres peuvent lire | [trois-cadrans-et-modes-degrades.md](trois-cadrans-et-modes-degrades.md) |
 
 ## 5. Ce que l'on voit et entend
 
-- Entre les omoplates, derrière une grille, un balancier de 130 mm bat à 1,5 Hz en plein effort et s'arrête net dès que la charge est tenue. C'est la cadence sonore du 0417 : deux coups inégaux, gauche et droit.
-- Chaque inversion lâche une bouffée dans un pot de cuivre ; derrière, la turbine monte en sifflement et redescend en plainte.
+- En travers de la poitrine, derrière le filet des portes, un balancier de 130 mm bat à 1,5 Hz en plein effort et s'arrête net dès que la charge est tenue. C'est la cadence sonore du 0417 : deux coups inégaux, gauche et droit.
+- Chaque inversion lâche une bouffée dans un pot de fer ; derrière, la turbine monte en sifflement et redescend en plainte.
 - À l'injection, la cuve cogne comme un marteau sous l'eau, de plus en plus sourdement à mesure qu'elle chauffe.
 - Par -9 °C (K-V04) la neige fond sur son dos. Les Ouvrés à l'arrêt se mettent dos à dos.
 - Pendant l'échange, l'œil s'éteint et les doigts se figent : 90 s où seul le ressort veille.

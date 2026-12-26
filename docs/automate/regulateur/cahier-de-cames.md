@@ -10,7 +10,7 @@ Le cahier contient ce que le 0417 sait faire. Une came est un mot : un geste él
 
 **Vitesse.** Arbre à cames : 60 tr/min, un geste par seconde, comme une flexion à pleine puissance (K-H06). Roue de vis de 60 dents, un filet : 60 / 60 = 1 tr/min.
 
-**Marche.** La came 14 est sur un manchon mené par renvoi : 16/18 puis 17/17, m 0,3, les deux entraxes valant 5,1 mm (16 + 18 = 17 + 17). Vitesse 60 × 8/9 = 53,3 tr/min : un tour en **1,125 s**, la cadence du [cycle de marche](../jambe/cycle-de-marche.md).
+**Marche.** La came 14 est sur un manchon mené par renvoi : 12/24 puis 20/16, m 0,3, les deux entraxes valant 5,4 mm (12 + 24 = 20 + 16). Vitesse 60 × 12/24 × 20/16 = 37,5 tr/min : un tour en **1,6 s**, puis arrêt jusqu'au talon droit, comme le veut le [cycle de marche](../jambe/cycle-de-marche.md).
 
 **Charge.** Quatre cames embrayées demandent 0,04 N·m (local), soit 0,25 W à 60 tr/min ; avec un moteur à 60 % et la vis à 45 % (K-M04), 0,93 W. Le moteur de 2,5 W garde la marge pour le cahier III.
 
@@ -126,7 +126,7 @@ Le cahier contient ce que le 0417 sait faire. Une came est un mot : un geste él
 
 ## Pour la 3D
 - Cames : profil paramétrique (base, levée, quatre angles) ; 24 instances VII, 18 III avec variantes d'usure.
-- Animation : arbre à 60 tr/min, soit 15° par image à 24 images/s ; chaque came active fait un tour en 24 images ; doigt du différentiel à 2 Hz.
+- Animation : arbre à 60 tr/min, soit 15° par image à 24 images/s ; chaque came active fait un tour en 24 images (la 14 en 38) ; doigt du différentiel à 2 Hz.
 - Détail à 10 cm : numéros frappés, rivets, goupilles de rechange liées par un fil de laiton.
 
 ## Un détail qui raconte

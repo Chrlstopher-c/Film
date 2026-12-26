@@ -117,7 +117,7 @@ Canaux : volet de lanterne, coups du crochet sur la conduite, purge, inclinaison
 - **Fatigue** : le sabot long ne se soulève plus et trace dans la glace un sillon continu.
 
 ## 7. Comportement, langage, vie sociale
-Quatre coups longs, deux brefs, appellent les autres. Une rigole finie reçoit à la craie de soufre trois points en triangle, que la Fonderie efface à la meule. Sur la chaussée, leur boiterie les désigne. Chacun garde donc dans son seau une **galoche de 120**, à sangles de maille, pour la courte jambe. Quand un [Huissier](../ordre-et-police/huissier-de-chaleur.md) tourne le coin, il lui faut 40 secondes pour la chausser ; ensuite il marche droit et ne peut plus descendre dans la rigole.
+Quatre coups longs, deux brefs, annoncent qu'un des leurs part à la refonte ([signaux](../../langues/signaux-de-vapeur-et-de-lumiere.md)), et les autres accourent. Une rigole finie reçoit à la craie de soufre trois points en triangle, que la Fonderie efface à la meule. Sur la chaussée, leur boiterie les désigne. Chacun garde donc dans son seau une **galoche de 120**, à sangles de maille, pour la courte jambe. Quand un [Huissier](../ordre-et-police/huissier-de-chaleur.md) tourne le coin, il lui faut 40 secondes pour la chausser ; ensuite il marche droit et ne peut plus descendre dans la rigole.
 
 ## 8. Trois individus
 - **La Réclame** porte au flanc gauche un tarif entier, « INJECTION 1 TH », et des passants froids lui demandent la vapeur à ce prix. Déclarée morte en 92, elle a été refusée par sa propre [porte](../fixes/portes-et-concierges.md), qui la pesait 6 kg de moins ; elle déglace encore ce seuil-là en premier.

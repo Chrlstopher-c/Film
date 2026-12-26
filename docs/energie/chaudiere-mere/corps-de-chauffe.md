@@ -108,7 +108,7 @@ L'explosion de la grille de l'an 11, 212 morts, vient d'un niveau faux. Depuis, 
 |---|---|
 | Fonction | Isoler la chaudière et interdire à la nef de la remplir en retour |
 | Matière | Corps de fonte d'acier, clapet de bronze, volant à rayons |
-| Cotes (mm) | Ø 250 vers le collecteur de nef ; vitesse 27 m/s |
+| Cotes (mm) | Ø 250 vers le collecteur de nef ; vitesse 22 m/s |
 | Liaison | Entre ballon et collecteur, à 12 m de haut, desservie par passerelle |
 | Mouvement | Le clapet se ferme seul si un tube crève |
 | Usure visible | Volant entouré d'une chaîne à plaque pendant les visites |

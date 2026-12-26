@@ -47,7 +47,7 @@ Le Crieur : une tige, trois cornets en couronne, un ventre rond à hauteur de ga
 | Cotes (mm) | 3 pavillons Ø 450 × 700, à 120° |
 | Liaison | Au sommet du mât, pivot traversé par le tube de voix |
 | Mouvement | Un tiers de tour entre deux phrases, moteur et roue à chevilles |
-| Usure visible | Lèvres cabossées par les gueuses jetées d'en bas |
+| Usure visible | Lèvres cabossées par les morceaux de mâchefer jetés d'en bas |
 | Son | Grincement de galets qui prévient : il va parler |
 | Défaillance | Couronne gelée : il n'annonce qu'à une rue, les deux autres ignorent la coupure |
 

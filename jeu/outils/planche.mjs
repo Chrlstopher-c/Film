@@ -2,7 +2,8 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module'; import { execSync } from 'node:child_process'
 const ICI = path.dirname(fileURLToPath(import.meta.url)), JEU = path.join(ICI, '..'), TMP = process.env.ATELIER_TMP ?? '/tmp/atelier', B = path.join(TMP, 'vis.js'); fs.mkdirSync(TMP, { recursive: true })
 const { chromium } = createRequire(execSync('npm root -g').toString().trim() + '/x.js')('playwright'), esb = await import('rolldown').catch(() => null)
-const srcs = ['src/visionneuse.ts', ...fs.readdirSync(path.join(JEU, 'src/rendu')).map(f => 'src/rendu/' + f)].map(f => fs.statSync(path.join(JEU, f)).mtimeMs), vieux = !fs.existsSync(B) || fs.statSync(B).mtimeMs < Math.max(...srcs)
+// visionneuse figée : un moteur en chantier ne casse pas les planches des modeleurs. Reconstruire : REFAIRE=1 node outils/planche.mjs <piece.bin> <sortie.png>
+const vieux = !fs.existsSync(B) || process.env.REFAIRE === '1'
 if (vieux) { const { build } = await import('vite'); const d = path.join(TMP, 'vis' + process.pid); await build({ root: JEU, configFile: false, logLevel: 'error', build: { outDir: d, lib: { entry: path.join(JEU, 'src/visionneuse.ts'), formats: ['es'], fileName: () => 'vis.js' }, minify: false } }); fs.renameSync(path.join(d, 'vis.js'), B); fs.rmSync(d, { recursive: true, force: true }) }
 const CT = path.join(TMP, 'textures512'), PY = process.env.ATELIER_PYTHON ?? '/tmp/claude-0/s/438679989165/scratchpad/v/bin/python'; execSync(`${PY} ${path.join(ICI, 'textures_apercu.py')} ${path.join(JEU, 'public/textures')} ${CT} 512`)
 const [, , fichier, sortie, ...args] = process.argv, mime = { '.js': 'text/javascript', '.webp': 'image/webp', '.html': 'text/html' }

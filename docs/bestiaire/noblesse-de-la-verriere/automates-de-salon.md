@@ -37,7 +37,7 @@ Un buste de porcelaine posé sur un coffre de laiton à pieds courts. Les deux b
 | Fonction | Contenir les quinze airs ou gestes |
 | Matière | Laiton goupillé d'acier ; titre gravé sur la joue |
 | Cotes (mm) | Ø 120 × 420 ; goupilles Ø 0,8 ; 24 suiveurs au pas de 17, 15 pistes décalées de 1,1 |
-| Liaison | Entre deux paliers de bronze dans le coffre, roue z 36 clavetée |
+| Liaison | Entre deux paliers de bronze dans le coffre, pignon z 24 claveté |
 | Mouvement | Un tour en 30 s |
 | Usure visible | Goupilles couchées des airs les plus demandés |
 | Son | Grattement continu sous la mélodie |
@@ -116,7 +116,7 @@ Entre deux numéros, les mains sont à lui : il peut dire une phrase, générale
 ## 8. Trois individus uniques
 - **Cinq-Sur-Quinze** joue depuis onze ans un quinzième air qui n'était pas sur la commande : une berceuse de la Coulée que le graveur y a glissée. Les actionnaires ne l'écoutent jamais jusqu'au bout.
 - **Le Jongleur Barnabé** lance trois billes d'acier sur des tiges cachées, sans jamais les toucher. Il a demandé qu'on lui laisse un jour une bille libre, et le serviteur en a posé une de plus au fond de son coffre.
-- **Sidonie-aux-Timbres**, ancienne trieuse de la Main-d'œuvre, a gardé sa vieille patine sur l'avant-bras gauche. Quand le patron parle de tarifs, elle tient un accord faux qu'on ne peut pas lui reprocher : c'est dans son cylindre.
+- **Sidonie-aux-Timbres**, ancien Bras trieur de la Main-d'œuvre remonté en buste, a gardé sa vieille patine sur l'avant-bras gauche. Quand le patron parle de tarifs, elle tient un accord faux qu'on ne peut pas lui reprocher : c'est dans son cylindre.
 
 ## 9. Pannes et mort
 Goupilles couchées, chaîne rompue, batterie oubliée, moulinet voilé. Une panne pendant une réception se punit : on laisse l'automate muet dans un couloir jusqu'à réparation, parfois des semaines. Il meurt quand le barillet casse sans que la Fonderie juge le remplacement rentable ; son cylindre est alors effacé à la lime et vendu comme laiton, le buste refondu. Quand l'actionnaire change de goût, l'automate change d'air, c'est-à-dire de cames : c'est la refonte à petite échelle, et il perd ce qu'il savait faire la veille.
