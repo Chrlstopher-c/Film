@@ -220,7 +220,7 @@ const definition: Definition = {
       if (e === 'entree') { if (m.ligne === 'tramway') for (const el of corps.get(m)!) remplir(el) }
       else if (e === 'sonne') son('cloche_tram', devant(m, 2), 1)
       else if (e === 'cloche') son('cloche_tram', devant(m, 2.4), .6)
-      else if (e === 'gong' && z) { const p = z.nom === 'carrefour' ? new THREE.Vector3(8.9, 4, -5.6) : new THREE.Vector3((z.x0 + z.x1) / 2, 4, (z.z0 + z.z1) / 2); for (const dans of [0, .6, 1.2]) gongs.push({ dans, p }) }
+      else if (e === 'gong' && z) { const p = z.nom === 'carrefour' ? new THREE.Vector3(11.6, 4, -4.6) : new THREE.Vector3((z.x0 + z.x1) / 2, 4, (z.z0 + z.z1) / 2); for (const dans of [0, .6, 1.2]) gongs.push({ dans, p }) }
       else if (e === 'depart' && A_VAPEUR.has(m.ligne)) { souffler(m, 1.6); son('jet_vapeur_bref', devant(m, .8), .8) }
       else if (e === 'arret' && m.ici?.nom === 'appel') { souffler(m, 2); son('soupape', devant(m, 1), .8); if (PLAQUES[m.ligne]) jeu.bus.dire('avis', { texte: PLAQUES[m.ligne], genre: 'info' }) }
       else if (e === 'arret' && (m.ligne === 'tramway' || m.ligne === 'convoi')) son('soupape', devant(m, 1), .6)
