@@ -72,7 +72,7 @@ def patte(cuisse, tibia, pied, H, K, A, t, foulee, leve, appui=.62, pli=(0,-1,0)
 lisse_ = lambda x: x*x*(3-2*x)
 
 # ---------------- points d'accroche lus par le jeu
-def ancre(sorte, p, n=(0,-1,0), haut=UZ, parent=None, **info):
+def ancre(sorte, /, p, n=(0,-1,0), haut=UZ, parent=None, **info):
     """repère nommé pour le jeu. sorte : panneau, poignee, assise, file, main, regard, porte, prise_vapeur, prise_courant, interaction, chemin… info : données libres (texte, largeur, id…)"""
     e = bpy.data.objects.new('ANCRE_'+sorte, None); bpy.context.scene.collection.objects.link(e); e.matrix_world = base3(p, V3(haut).cross(V3(n)), n) if V3(haut).cross(V3(n)).length > 1e-3 else repere(p, n); e['ancre'] = sorte; e['info'] = json.dumps(info, ensure_ascii=False)
     if parent is not None: attacher(e, parent)
