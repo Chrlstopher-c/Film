@@ -6,7 +6,8 @@ sous les membrures et les gouttières de la travée, tout ce qui s'écarte du ra
 Chaleur perdue : échappement dans la bâche (condensats), trop-plein en panache blanc, huile qui goutte des galets.
 Entretien : trappes, graisseurs, levier de régulateur, soupapes plombées, sablière et frein à main à la queue.
 Les voitures chauffent leurs bancs par la même eau ; elles pendent à des bogies porteurs par des axes d'équilibre.
-À bord : des Ouvrés assis ou tenus aux poignées devant la cloison de lampes ; sur la claire-voie, une jante de volant brute de coulée."""
+La réserve de chauffe pend en ventre sous la première voiture. La plate-forme de fret est ouverte : poutre faîtière et tirants en A.
+À bord : des Ouvrés assis ou tenus aux poignées devant la cloison de lampes ; sur la plate-forme, une jante de volant brute de coulée."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from archi import Lot; from export import exporter
 demarrer('rame_aerienne', 'vehicule', tol=.45)
@@ -54,11 +55,11 @@ def galet(L, c):
     """galet de roulement r 18, bandage d'acier poli, voile à trous"""
     s = math.copysign(1, c[0])
     A = repere((c[0]-s*3, c[1], c[2]), (s, 0, 0))
-    tour('Galet', [(4, 0), (15.5, 0), (18, .8), (18, 5.2), (15.5, 6), (4, 6)], A, 'acier', 12)
+    tour('Galet', [(4, 0), (15.5, 0), (18, .8), (18, 5.2), (15.5, 6), (4, 6)], A, 'acier', 10)
     tour('Moyeu', [(0, -1.5), (5.5, -1.5), (5.5, 8), (0, 8.5)], A, BR, 6)
     B = Lot('Voile', A)
-    for i in range(4):
-        a = 2*pi*i/4+.4; B.barreau((4*math.cos(a), 4*math.sin(a), 6.2), (15*math.cos(a), 15*math.sin(a), 6.2), 3, 1.2, G, haut=UZ)
+    for i in range(3):
+        a = 2*pi*i/3+.4; B.barreau((4*math.cos(a), 4*math.sin(a), 6.2), (15*math.cos(a), 15*math.sin(a), 6.2), 3, 1.2, G, haut=UZ)
     B.fin()
 
 
@@ -129,12 +130,12 @@ def fenetre_habillee(L, Lv, s, a, b, z0, z1, cont, k):
         Lv.boite(xv-.6, xv+.6, a, b, z0, z1-6, 'tole_rouillee')
         for q in ((a+6, z0+6), (b-6, z0+6), (a+6, z1-20), (b-6, z1-20)): L.boulon((x-s*1.2, q[0], q[1]), (s, 0, 0), 2, 'acier')
     elif k % 5 == 2:
-        Lv.boite(xv-.4, xv+.4, a, m-1, z0, z1-6, 'vitre_sale'); Lv.boite(xv-.4, xv+.4, m+1, b, z0+30, z1-6, 'verre_ambre')  # guichet ouvert
+        Lv.boite(xv-.4, xv+.4, a, m-1, z0, z1-6, 'verre')  # un vantail ouvert
     else:
-        Lv.boite(xv-.4, xv+.4, a, b, z0+(z1-z0)*.62, z1-6, 'vitre_sale')
+        Lv.boite(xv-.4, xv+.4, a, b, z0+(z1-z0)*.62, z1-6, 'verre')
         if k % 3 == 1: Lv.boite(xv-.4, xv+.4, a, m, z0, z0+(z1-z0)*.62, 'verre')
     if k % 4 == 0:        # store à lames à moitié baissé
-        for j in range(3): Lv.boite(s*130.3-.8, s*130.3+.8, a-2, b+2, z1-12-9*j, z1-6-9*j, 'peinture_creme' if j % 2 else 'fer_blanc')
+        Lv.boite(s*130.3-.8, s*130.3+.8, a-2, b+2, z1-14, z1-6, 'fer_blanc')
 
 
 def flanc(nom, s, y0, y1, fens, porte, coul):
@@ -240,7 +241,7 @@ def champignon(p, r=11, mat=BR):
 def affiche(p, n, lignes, w, h):
     F = base3(p, UZ.cross(V3(n)), n); plaque('Plaque_id', [rectangle(w, h, 4)], 1.2, F, 'peinture_noire', .3)
     k = len(lignes)
-    for i, (t, sz) in enumerate(lignes): texte(t, F@Matrix.Translation((0, h*(.5-(i+.5)/k)*.9, .8)), sz, 'email_blanc')
+    for i, (t, sz) in enumerate(lignes): texte(t, F@Matrix.Translation((0, h*(.5-(i+.5)/k)*.9, .58)), sz, 'email_blanc').data.extrude = .12
     for sx in (-1, 1): vis(F@V3((sx*(w/2-4), 0, .7)), n, 1.6, BR)
 
 
@@ -290,11 +291,11 @@ def interieur(y0, y1, parent):
 
 def usager(L, x, y, assis, k, voir):
     """un Ouvré transporté : buste en trapèze, palier d'épaules, cou mince, tête selon le métier, yeux allumés vers la vitre"""
-    corps = ('fer_noir', 'tole_rouillee', 'bronze', 'peinture_rouge', 'tole', 'cuivre')[k % 6]
+    corps = ('fer_noir', 'peinture_noire', 'tole_rouillee', 'fer_noir', 'peinture_rouge', 'bronze')[k % 6]
     zb = -148. if assis else -146.
-    h = 30+5*(k % 3); zs = zb+h
-    larg = 23+3*(k % 3)
-    coque(L, [(x-9, zb), (x+9, zb), (x+12, zs), (x-12, zs)], y-larg*.6, y+larg*.6, corps)
+    h = 34+6*(k % 3); zs = zb+h
+    larg = 26+3*(k % 3)
+    coque(L, [(x-11, zb), (x+11, zb), (x+15, zs), (x-15, zs)], y-larg*.75, y+larg*.75, corps)
     L.boite(x-8, x+8, y-larg, y+larg, zs-7, zs+1, BR if k % 3 == 0 else G)
     L.cyl((x, y, zs), (x, y, zs+9), 3.5, 'acier_poli', 5)
     zt = zs+8
@@ -320,7 +321,7 @@ def voyageurs(y0, y1, parent, graine, trous=()):
             if not any(a-24 < y < b+24 for a, b in trous.get(s, ()) if trous):
                 assis = R_.random() < .12
                 usager(L, s*(26 if assis else float(R_.integers(96, 112))), y, assis, k, s)
-            y += float(R_.integers(70, 110))
+            y += float(R_.integers(60, 92))
         # cloison de lampes au-dessus du dossier : les silhouettes se découpent dessus
         y = y0+44
         while y < y1-70:

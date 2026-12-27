@@ -1,6 +1,7 @@
 """Rail aérien suspendu, travée répétable de 12 m (axe X) : poutre treillis à gousset, rail en I pendu dessous, pile en portique à x = 0.
 Effort : galets -> aile basse du rail -> membrure basse -> poutre treillis et tirants -> traverse de tête -> deux montants treillis -> massifs de brique et de pierre.
 Signal : la roue écrase la lame-pédale -> tringle sous la membrure -> montant sud -> armoire à engrenages -> le poids tombe, le bras du sémaphore bascule ; la rame suivante le relève.
+Rappel : câble du levier -> poulie du chapiteau -> roue de laiton de 150 cm (couple de frein module 20) -> gueuses guidées sur la face sud.
 Huile : bidon de laiton en tête du montant nord (rempli par l'échelle) -> mèche sur le rail ; les égouttures vont à la gouttière des locataires, puis à la burette du pied.
 Vapeur : la Capillaire longe la membrure nord (lyre de dilatation), descend le montant nord, purge au pied. Courant : câble sur porcelaine au sud, fusibles, deux lampes.
 Assise : sous z = 0, châssis et consoles lient les six pieds ; au-dessus du puits, le montant sud porte en console sur le nord.
@@ -24,8 +25,8 @@ rail(-600, -300.3, 5); rail(-299.7, 600, 15)
 L = Lot('Eclisses')
 for s in (-1, 1):
     L.boite(-336, -264, s*4.6-2.2, s*4.6+2.2, 914, 950, R_)
-    for x in (-322, -308, -292, -278): L.boulon((x, s*6.6, 932), (0, s, 0), 2.4, 'acier' if x == -292 else G)
-    for x in range(-525, 600, 150):                                   # tirefonds du rail sous la membrure
+    for x in (-322, -278): L.boulon((x, s*6.6, 932), (0, s, 0), 2.4, 'acier' if x == -292 else G)
+    for x in range(-525, 600, 300):                                   # tirefonds du rail sous la membrure
         L.boulon((x, s*6, 962), (0, 0, -1), 2.2)
 L.fin()
 L = Lot('Pedale'); L.boite(392, 456, 10, 14, 947, 949.4, 'acier_poli'); L.boite(392, 398, 2, 14, 948, 962.4, G); L.boite(448, 456, 9.6, 14.4, 946, 949.8, 'laiton_mat')
@@ -43,17 +44,17 @@ for s in (-1, 1):
     for i, x in enumerate(XS):
         u0, u1 = (x, x+5) if i == 0 else (x-5, x) if i == 8 else (x-4, x+4)
         L.boite(u0, u1, y-3, y+3, ZB+4, ZT(x)-2, G, '-z+z')
-        for z, sz in ((ZB+14, 1), (ZT(x)-9, -1)):
+        for z, sz in ((ZB+14, 1), (ZT(x)-9, -1))[:2 if i % 2 == 0 else 1]:
             g0, g1 = (x, x+15) if i == 0 else (x-15, x) if i == 8 else (x-15, x+15)
             L.boite(g0, g1, y+s*4.2-.7, y+s*4.2+.7, z-8, z+8, V if (i == 6 and s < 0) else G)
-            L.rivets([(u, y+s*4.9, z+w) for u, w in ((g0+4, -4), (g1-4, -4), ((g0+g1)/2, 4.5))], (0, s, 0), 1.5, 'acier' if i == 2 else G, True)
+            if sz > 0 and i % 2 == 0: L.rivets([(u, y+s*4.9, z+w) for u, w in ((g0+4, -4), (g1-4, -4), ((g0+g1)/2, 4.5))], (0, s, 0), 1.5, 'acier' if i == 2 else G, True)
     L.fin()
 L = Lot('Entretoises')
 for i, x in enumerate(XS[1:-1], 1):
     L.boite(x-3, x+3, -YT, YT, ZT(x)-8, ZT(x)-3, G, '-y+y'); L.barreau((x, -YT, ZT(x)-5), (XS[i+1], YT, ZT(XS[i+1])-5), 4, 1.4, G, bouts=False)
 L.fin()
 # réparation : plat boulonné sur une diagonale fendue
-L = Lot('Rustine'); p, q = V3((-450, -YT-5.5, ZT(-450)-7)), V3((-300, -YT-5.5, ZB+10)); a, b = p.lerp(q, .3), p.lerp(q, .66)
+L = Lot('Rustine'); p, q = V3((-450, -YT-4.2, ZT(-450)-7)), V3((-300, -YT-4.2, ZB+10)); a, b = p.lerp(q, .3), p.lerp(q, .66)
 L.barreau(a, b, 13, 1.6, R_, haut=UY)
 for t in (.08, .24, .76, .92): L.boulon(a.lerp(b, t)+V3((0, -.8, 0)), (0, -1, 0), 2.2, 'acier')
 L.fin()
@@ -63,7 +64,7 @@ def montant(s):
     y0 = s*YL; L = Lot('Montant_'+('n' if s > 0 else 's'))
     for u in (-1, 1):
         for v in (-1, 1): L.boite(u*A-3.2, u*A+3.2, y0+v*A-3.2, y0+v*A+3.2, 44, 1127, V, '-z'); L.barreau((u*25, y0+v*21, 48), (u*(A+1), y0+v*(A+1), 360), 6, 6, V, bouts=False)
-    H = np.linspace(52, 1110, 13)
+    H = np.linspace(52, 1110, 11)
     for i, (a, b) in enumerate(zip(H, H[1:])):
         for k, (p, q) in enumerate((((-A, -A), (A, -A)), ((A, -A), (A, A)), ((A, A), (-A, A)), ((-A, A), (-A, -A)))):
             f = (i+k) % 2; P0, P1 = (p, q) if f else (q, p); d = V3((p[0]+q[0], p[1]+q[1], 0)).normalized()*1.6
@@ -83,7 +84,7 @@ montant(1); montant(-1)
 def jambe(s, x, z):
     L = Lot('Jambe_de_force'); y = s*YL; u = math.copysign(1, x)
     for v in (-8, 8): L.barreau((x, y+v, 40), (u*A, y+v, z), 9.5, 5, G, haut=UY)
-    for t in np.linspace(.12, .88, 5):
+    for t in (.2, .5, .8):
         p = V3((x, y, 40)).lerp(V3((u*A, y, z)), t); L.boite(p.x-3.5, p.x+3.5, y-10, y+10, p.z-2.5, p.z+2.5, G)
     L.boite(min(u*(A-1), u*(A+9)), max(u*(A-1), u*(A+9)), y-13, y+13, z-26, z+12, G); L.rivets([(u*(A+4.5), y-13, z+q) for q in (-16, -4, 6)], (0, -1, 0), 1.6, G, True)
     L.boite(x-18, x+18, y-19, y+19, 0, 30, ('brique', .75), '-z'); L.boite(x-21, x+21, y-21, y+21, 29.8, 41, 'pierre'); L.boulon((x-u*10, y, 41), UZ, 3.6, 'tole_rouillee'); L.col(x-21, x+21, y-21, y+21, 0, 41)
@@ -97,15 +98,14 @@ depot(12, 29, -YL-22, -YL+22, 44, 4, 'cendre', 3); depot(-29, -12, YL-22, YL+22,
 
 # traverse de tête : arc en plein treillis posé sur les montants, la poutre y pend
 L = Lot('Traverse')
-Y = np.linspace(-YL+A, YL-A, 13); bas = lambda y: 1090-70*(abs(y)/(YL-A))**6
+Y = np.linspace(-YL+A, YL-A, 11); bas = lambda y: 1090-70*(abs(y)/(YL-A))**6
 for u in (-10, 10):
     L.boite(u-3.5, u+3.5, -YL-A-4, YL+A+4, 1118, 1128, G)
     for a, b in zip(Y, Y[1:]):
         L.barreau((u, a, bas(a)+4), (u, b, bas(b)+4), 7, 8, V, bouts=False)
     for i, a in enumerate(Y):
         L.barreau((u, a, bas(a)+4), (u, a, 1120), 4, 3, G, haut=UY, bouts=False)
-        if i < 12: L.barreau((u, a, bas(a)+6 if i >= 6 else 1119), (u, Y[i+1], 1119 if i >= 6 else bas(Y[i+1])+6), 3, 1.4, G, haut=UX, bouts=False)
-    L.rivets([(u+math.copysign(3.6, u), a, 1123) for a in np.linspace(-90, 90, 7)], (math.copysign(1, u), 0, 0), 1.3, G, True)
+        if i < 10: L.barreau((u, a, bas(a)+6 if i >= 5 else 1119), (u, Y[i+1], 1119 if i >= 5 else bas(Y[i+1])+6), 3, 1.4, G, haut=UX, bouts=False)
 for y in (-26, 0, 26): L.boite(-13, 13, y-3, y+3, 1086 if y else 1089, 1096, G)
 # contre-fiches latérales, au-dessus de l'aile du rail
 for s in (-1, 1):
@@ -137,13 +137,19 @@ anime(B.fin(), Matrix(), (4, y, 1159), (0, 1, 0), 'bat', .045, .16, nom='bras_se
 
 # roue de rappel du bras (face sud) : câble -> poulie du chapiteau -> levier ; l'autre brin porte les gueuses
 y0 = -YL-A-16; ZR = 560.; RR = 72.
-MR = repere((0, y0, ZR), (0, -1, 0))
-roue('Roue_rappel', 3.0, 48, 7, MR, 'laiton', tours=.03, bras=6, trou=6, moyeu=14, jante=9)
-MP, ph = engrener(MR, 3.0, 48, 14, math.radians(-42))
-roue('Pignon_rappel', 3.0, 14, 9, MP @ Matrix.Rotation(ph, 4, 'Z'), 'acier', tours=-.03*48/14, trou=4)
+# jante de laiton à six bras (diamètre 150) ; sur le même arbre, le couple module 20 (K-M01) du frein de chute
+W_ = Lot('Roue_rappel'); W_.rev([(63, -5), (75, -5), (78, 0), (75, 5), (63, 5), (63, -5)], (0, y0, ZR), -UY, 'laiton', 18, False)
+for k in range(6):
+    t = k*pi/3; W_.barreau((10*math.cos(t), y0, ZR+10*math.sin(t)), (65*math.cos(t), y0, ZR+65*math.sin(t)), 9, 5, 'fonte', haut=UY, bouts=False)
+W_.rev([(15, -8), (15, 8)], (0, y0, ZR), UY, 'fonte', 12)
+anime(W_.fin(), Matrix(), (0, y0, ZR), (0, 1, 0), 'tourne', .03, nom='roue_rappel')
+MR = repere((0, y0-12, ZR), (0, -1, 0))
+roue('Roue_frein', 2.0, 26, 6, MR, 'laiton', tours=.03, trou=5)
+MP, ph = engrener(MR, 2.0, 26, 12, math.radians(-42))
+roue('Pignon_frein', 2.0, 12, 8, MP @ Matrix.Rotation(ph, 4, 'Z'), 'acier', tours=-.03*26/12, trou=3)
 pp = MP.translation
-L = Lot('Paliers_roue'); L.cyl((0, y0-9, ZR), (0, -YL-A+1, ZR), 5.6, 'acier', 10); L.rev([(10, 0), (8, 4), (3, 7)], (0, y0-4, ZR), -UY, 'bronze', 10)
-L.cyl((pp.x, y0-8, pp.z), (pp.x, y0+10, pp.z), 3.6, 'acier', 8)
+L = Lot('Paliers_roue'); L.cyl((0, y0-18, ZR), (0, -YL-A+1, ZR), 5.6, 'acier', 10); L.rev([(10, 0), (8, 4), (3, 7)], (0, y0-14, ZR), -UY, 'bronze', 10)
+L.cyl((pp.x, y0-18, pp.z), (pp.x, y0+10, pp.z), 3, 'acier', 8)
 L.barreau((pp.x, y0+9, pp.z), (A, -YL-A+1, pp.z+30), 7, 5, G, haut=UY); L.barreau((pp.x, y0+9, pp.z), (A, -YL-A+1, pp.z-40), 7, 5, G, haut=UY)
 L.boite(-A-2, A+2, -YL-A-2, -YL-A+1, ZR-16, ZR+16, 'fonte')
 L.cyl((RR, y0, ZR), (36, y0, 1094), 1.2, 'acier', 5, False); L.cyl((24, y0, 1106), (4, y, 1150), 1.2, 'acier', 5, False)
@@ -167,7 +173,7 @@ S = pan((0, -YL-A-1, 0), (0, -1, 0))
 train_mural(S, 0, 138, dents=(30, 36, 14), angles=(12., -48.), tours=.12, m=.8, marge=9, detail=1)
 affiche_ = plaque_id((0, -YL-A-5.05, 205), (0, -1, 0), [('VOIE HAUTE', 6.5), ('GRAISSEZ OU PAYEZ LA VOIE', 2.6), ('PROPRIÉTÉ DE LA FONDERIE', 2.3)], 50, 24)
 L = Lot('Support_plaque'); L.boite(-26, 26, -YL-A-5, -YL-A+1, 193, 217, 'tole'); L.fin()
-L = Lot('Platines_lampes'); L.boite(-A-2, A+2, -YL-A-1.6, -YL-A+1, 254, 282, 'tole'); L.boite(-A-4, -A+1, YL-A-2, YL+A+2, 272, 300, 'tole')
+L = Lot('Platines_lampes'); L.boite(-A-2, A+2, -YL-A-1.6, -YL-A+1, 254, 282, 'tole'); 
 for x in (-A+1, A-1): L.boulon((x, -YL-A-1.6, 260), (0, -1, 0), 2); L.boulon((x, -YL-A-1.6, 276), (0, -1, 0), 2)
 L.fin()
 applique(S, 0, 268, 'abat', 75, 9, 30, 2)
@@ -206,7 +212,7 @@ L.fin(); vapeur((-32, YL-A-5, 138), (0, 0, -1), .12, .02, .6, 'goutte', .4); anc
 L = Lot('Capillaire'); yc, zc = 36., 1008.
 L.tube(coudes([(-600, yc, zc), (-372, yc, zc), (-372, yc, zc+52), (-318, yc, zc+52), (-318, yc, zc), (-262, yc, zc)], 14), 7.5, 'laine_laitier', 9)
 L.tube([(-262, yc, zc), (600, yc, zc)], 7.5, 'laine_laitier', 9)
-for x in (-560, -430, -215, -90, 110, 250, 380, 520): L.rev([(8.4, -2.5), (8.4, 2.5)], (x, yc, zc), UX, G, 9, False)
+for x in (-430, -90, 250, 520): L.rev([(8.4, -2.5), (8.4, 2.5)], (x, yc, zc), UX, G, 9, False)
 for x in (-525, -225, 75, 375): L.boite(x-2, x+2, YT, yc+2, zc-11, zc-7, G)
 L.tube(coudes([(24, yc, zc), (24, yc+16, zc), (24, YL-A-11, zc), (24, YL-A-11, zc-60), (24, YL-A-11, 130)], 10), 4.2, 'cuivre', 7)
 for z in (860, 640, 420, 215): L.boite(A-1, 29, YL-A-13, YL-A-9, z-3, z+3, G)
@@ -216,7 +222,7 @@ L.boite(A, 19, YL-A-18, YL-A-4, 96, 122, G)
 # té vers la gare : la Capillaire de station se prend ici (tape pleine sur les piles sans gare)
 L.cyl((24, YL-A-11, 190), (24, YL-24, 190), 4.4, 'cuivre', 7); L.rev([(7, -1.5), (7, 1.5)], (24, YL-25, 190), UY, 'laiton_mat', 9); L.fin()
 robinet((24, YL-A-11, 165), UZ, (1, 0, 0), 4.2)
-cadran(repere((24, YL-A-20.6, 214), (0, -1, 0)), 7.5, 10, 8, 3.2, animer=(.05, .7))
+cadran(repere((24, YL-A-20.6, 214), (0, -1, 0)), 7.5, 10, 8, 3.2, divisions=10, animer=(.05, .7))
 L = Lot('Piquage_mano'); L.cyl((24, YL-A-11, 214), (24, YL-A-20.4, 214), 1.6, 'laiton', 6); L.cyl((24, YL-A-20, 214), (24, YL-A-21, 214), 8.2, 'laiton', 10); L.fin()
 vapeur((45, YL-A-11, 51), (1, 0, -.5), .35, .08, 1.2, rythme=.09)
 affiche(pan((0, YL-A-4, 0), (0, -1, 0)), 0, 232, 'coup_capillaire', 40, graine=3)
@@ -229,12 +235,11 @@ L.col(25, 79, y-22, y+22, 0, 44); L.fin(); ancre('assise', (52, -YL-4, 44), (0, 
 
 # colonne de détente de la Capillaire (montant nord, face -X) : reçoit les à-coups avant la descente
 xc = -A-36
-L = Lot('Colonne_detente'); L.rev([(.3, -22), (12, -18), (22, -8), (24, 0), (24, 170), (22, 178), (12, 188), (.3, 192)], (xc, YL, 440), UZ, 'cuivre', 14)
-for z in (448, 525, 602): L.rev([(25.2, -4), (25.2, 4)], (xc, YL, z), UZ, 'laiton', 14, False)
+L = Lot('Colonne_detente'); L.rev([(.3, -22), (12, -18), (22, -8), (24, 0), (24, 170), (22, 178), (12, 188), (.3, 192)], (xc, YL, 440), UZ, 'cuivre', 10)
+for z in (448, 525, 602): L.rev([(23, -4), (25, -4), (25, 4), (23, 4)], (xc, YL, z), UZ, 'laiton', 10, False)
 for z in (470, 580): L.boite(xc+22, -A+1, YL-5, YL+5, z-4, z+4, G); L.barreau((-A, YL, z-44), (xc+23, YL, z), 4, 3, G, haut=UY)
 L.tube(coudes([(xc, YL, 628), (xc, YL, 668), (xc, YL-29, 668), (24, YL-29, 668), (24, YL-A-11, 668)], 8), 3.6, 'cuivre', 7)
 L.cyl((xc, YL, 420), (xc, YL, 390), 2.6, 'bronze', 8); L.fin()
-robinet((xc, YL, 398), UZ, (-1, 0, 0), 2.8)
 
 # ============ 9. ASSISE : châssis riveté sous le plancher ; la pile y porte même au-dessus du puits de la chaussée
 L = Lot('Sommier')
@@ -245,19 +250,17 @@ for u in (-A, A):
     L.barreau((u, -YL-30, -4), (u, -YL-30, -40), 12, 9, G, haut=UY)
 for y in (-YL, YL):
     L.boite(-142, 142, y-22, y+22, -5, .3, 'fonte'); L.boite(-142, 142, y-4, y+4, -30, -4.8, G)
-    L.rivets([(x, y-4.2, -17) for x in np.linspace(-130, 130, 9)], (0, -1, 0), 2.2, G, True)
 L.barreau((-A, YL-6, -186), (A, YL-6, -186), 8, 7, G); L.barreau((-A, -12, -110), (A, -12, -110), 6, 5, G)
 L.fin()
 
 # ============ 8. COURANT : câble sur porcelaine au sud, descente, fusibles, lampe du montant nord
 L = Lot('Cable'); yc = -31.
 L.tube([(-600, yc, 1028), (600, yc, 1028)], 1.2, G, 5)
-for x in range(-525, 600, 150): L.boite(x-1.5, x+1.5, yc, -YT-2, 1022, 1026, G); L.rev([(2, 0), (3.2, 2), (2, 4), (2.6, 6)], (x, yc, 1022), UZ, 'porcelaine', 7)
+for x in range(-525, 600, 300): L.boite(x-1.5, x+1.5, yc, -YT-2, 1022, 1026, G); L.rev([(2, 0), (3.2, 2), (2, 4), (2.6, 6)], (x, yc, 1022), UZ, 'porcelaine', 5)
 L.tube(coudes([(-24, yc, 1028), (-24, yc-14, 1050), (-A, -YL+A, 1100), (-A-2, -YL, 1122), (-A-2, -YL, 1132), (-A-2, YL, 1132), (-A-5, YL, 1100), (-A-5, YL, 190)], 5), 1.3, G, 5)
 L.fin()
 W = pan((-A-3.5, YL, 0), (-1, 0, 0))
-fusibles(W, 0, 150, (2, 2), 6)
-applique(W, 0, 286, 'abat', 60, 8, 26, 5)
+fusibles(W, 0, 150, (2, 1), 6)
 chaine_ = None
 L = Lot('Brides_cable')
 for z in (900, 620, 340, 240): L.boite(-A-7, -A+1, YL-2.5, YL+2.5, z-2, z+2, 'laiton_mat')

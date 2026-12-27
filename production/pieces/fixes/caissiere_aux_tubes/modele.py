@@ -283,7 +283,7 @@ H = [548, 512, 532, 470, 556, 494, 540, 520]      # sommet de chaque col de cygn
 ouv = {}
 CONDAMNE = 1     # corner 67,5 : départ aveuglé
 def trajet(a, h):
-    q = [(68, 192), (82, 192), (100, 195), (114, 206), (122, 226), (123, 262), (123, 310), (123, 362), (120, 398), (121, h-86), (134, h-44), (156, h-14), (182, h-3), (206, h-10), (222, h-28)]
+    q = [(68, 192), (84, 192), (104, 195), (121, 205), (131, 226), (132, 262), (132, 310), (132, 362), (129, 398), (129, h-86), (141, h-44), (161, h-14), (185, h-3), (207, h-10), (222, h-28)]
     return [P(a, r, z) for r, z in q]
 for k, a in enumerate(COINS):
     h = H[k]; cond = k == CONDAMNE; pts = trajet(a, h)
@@ -317,7 +317,7 @@ for k, a in enumerate(COINS):
         q = min((p for p in path if (p.z > 250)), key=lambda p: abs(p.z-z)); i = path.index(q); return q, (path[min(i+1, 79)]-path[max(i-1, 0)]).normalized()
     for z, mat in ((252, LA), (372, FO)):
         q, dv = at(z); tour('Bride_tube', arrondir([(3, -1.8), (5.2, -1.8), (5.2, 1.8), (3, 1.8)], .4), repere(q, dv), mat, 16); couronne_vis(repere(q, dv), 4.2, 4, .55, 1.8)
-    tour('Passe_toit', arrondir([(3.0, -3), (7.6, -3), (6, 1), (4.2, 4), (3.0, 5)], .4), repere(P(a, 123, 356), UZ), 'zinc', 16)
+    tour('Passe_toit', arrondir([(3.0, -3), (7.6, -3), (6, 1), (4.2, 4), (3.0, 5)], .4), repere(P(a, 132, 356), UZ), 'zinc', 16)
     if not cond:
         e, dv = pts[-1], (pts[-1]-pts[-2]).normalized()
         tour('Pavillon', [(3.0, -5), (4.3, -4), (4.6, 1), (6.4, 3), (6.0, 4.4), (4.4, 3.8), (3.0, 3.4), (2.6, 0)], repere(e, dv), LA, 18)
@@ -382,32 +382,34 @@ with pris(T):
     for z in (235.5, 237.5, 239.5): torique('Soufflet_cou', (0, 0, z), 4.9, .9, FN, UZ, 18, 5)
     Ft = base3((0, 0, TZ), UX, -UY)   # local y = Z, z = avant
     tour('Caisse_tete', arrondir([(0, -8), (7, -8), (10.6, -6.5), (13, -4), (13, 4), (13.6, 5), (13.6, 7), (12, 8), (11.2, 6.4), (10.8, 5.2)], .7), Ft, LA, 40)
-    tour('Email_cadran', [(10.9, 5.4), (0, 5.4)], Ft, 'email_blanc', 40)
+    tour('Face', [(10.9, 5.4), (0, 5.4)], Ft, LM, 40)
     couronne_vis(Ft, 12.3, 8, .55, 7.6, AC, a0=.3)
-    for i in range(31):
-        an = RAD(150-i*4); r0 = 7.2 if i % 5 == 0 else 8.2; c, s = math.cos(an), math.sin(an)
-        maillage('Gradu', [(r0*c-.12*s, r0*s+.12*c, 5.3), (r0*c+.12*s, r0*s-.12*c, 5.3), (9.8*c+.12*s, 9.8*s-.12*c, 5.55), (9.8*c-.12*s, 9.8*s+.12*c, 5.55)], [(0, 1, 2, 3)], 'encre_rouge' if i > 24 else 'encre').matrix_world = Ft@Matrix.Translation((0, -1.6, 0))
-    texte('THERMES', Ft@Matrix.Translation((0, -6.6, 5.42)), 1.5)
+    # petit cadran des thermes, en guise de bouche
+    plaque('Email_cadran', [[(7.0*math.cos(t), -5.6+7.0*math.sin(t)) for t in np.linspace(RAD(4), RAD(176), 20)]+[(-7.0, -7.4), (7.0, -7.4)]], .3, Ft@Matrix.Translation((0, 0, 5.5)), 'email_blanc', 0)
+    for i in range(17):
+        an = RAD(154-i*8); r0 = 4.4 if i % 4 == 0 else 5.2; c, s = math.cos(an), math.sin(an)
+        maillage('Gradu', [(r0*c-.16*s, -5.6+r0*s+.16*c, 5.5), (r0*c+.16*s, -5.6+r0*s-.16*c, 5.5), (6.4*c+.16*s, -5.6+6.4*s-.16*c, 5.8), (6.4*c-.16*s, -5.6+6.4*s+.16*c, 5.8)], [(0, 1, 2, 3)], 'encre_rouge' if i > 13 else 'encre').matrix_world = Ft
+    texte('THERMES', Ft@Matrix.Translation((0, -9.3, 5.652)), 1.5)
     for x in (-8, 8): boite('Ouie_tete', (12.8*np.sign(x), 0, TZ), (1.8, 7, 8), FN, .3)
-    # grande lentille verte à gauche, petite à droite : bonnettes à vis
-    def optique(x, z, r, L, verte):
-        Fo = repere((x, -2, z), (0, -1, 0))
-        tour('Tube_optique', arrondir([(0, -5), (r*.9, -5), (r*1.05, -3), (r*1.05, L*.5), (r*1.3, L*.55), (r*1.3, L*.72), (r*1.12, L*.78), (r*1.12, L), (r*1.34, L+.3), (r*1.34, L+1.6), (r, L+1.8), (r*.95, L+.6)], .25), Fo, LM if verte else LA, 28)
-        tour('Fond_optique', [(r*1.02, L+.7), (0, L+.7)], Fo, 'peinture_verte' if verte else 'trou', 24)
-        tour('Iris', [(r*.55, L+.7), (r*.2, L+.9)], Fo, FN, 24)
-        tour('Prunelle', [(r*.2, L+.6), (r*.2, L+1.0), (0, L+1.1)], Fo, 'lampe', 12)
-        tour('Lentille', [(r*.98, L+1.0), (r*.7, L+1.9), (r*.35, L+2.35), (0, L+2.5)], Fo, 'verre', 28)
-        couronne_vis(Fo, r*1.18, 6, r*.11, L+1.7, AC)
-    optique(-6.2, TZ+13.5, 3.6, 10, True); optique(8.4, TZ+10.5, 2.1, 9, False)
-    boite('Pont_optiques', (0, -1, TZ+11.6), (18, 7, 3), LM, .8); boite('Col_optiques', (-4, -1, TZ+9.6), (8, 6, 4), LM, .8)
-    cyl('Cable_opt', (-6, 3.5, TZ+14), (-6, 6.5, TZ+4), .6, FN, 6)
-    tour('Timbre', [(0, 5.4), (1.4, 5.2), (3.4, 3.8), (4.2, 1.6), (4.4, 0), (3.8, 0)], repere((0, 2, TZ+14.4), UZ), 'bronze', 24)
-    cyl('Tige_timbre', (0, 2, TZ+12), (0, 2, TZ+20), .5, AC, 6)
-ancre('regard', (0, -15, TZ+12), (0, -1, 0), parent=T)
-Ag = pivot('aiguille', (0, -6.0, TZ-1.6), T, None)
+    # grande lentille verte à gauche, petite à droite : bonnettes à vis, visière rivée
+    def optique(x, z, r, L, verte, pente):
+        Fo = repere((x, -3, z), (0, -1, 0))
+        tour('Tube_optique', arrondir([(0, -3), (r*1.12, -3), (r*1.12, L*.45), (r*1.34, L*.5), (r*1.34, L*.7), (r*1.14, L*.76), (r*1.14, L), (r*1.3, L+.3), (r*1.3, L+1.4), (r, L+1.6), (r*.95, L+.6)], .25), Fo, LA, 28)
+        tour('Fond_optique', [(r*1.02, L+.7), (0, L+.7)], Fo, 'peinture_verte' if verte else 'peinture_noire', 24)
+        tour('Iris', [(r*.68, L+.6), (r*.62, L+1.15), (r*.42, L+1.0)], Fo, FN, 24)
+        tour('Prunelle', [(r*.44, L+.6), (r*.4, L+1.2), (0, L+1.55)], Fo, 'lampe', 16)
+        couronne_vis(Fo, r*1.17, 6, r*.11, L+1.5, AC)
+        arc = [V3((x+r*1.55*math.cos(t+pente), -3-L-.6, z+r*1.55*math.sin(t+pente))) for t in np.linspace(RAD(28), RAD(152), 11)]
+        tuyau('Visiere', arc, r*.22, FN, lisse=False, n=6)
+        for q in (arc[0], arc[-1]): cyl('Patte_visiere', q, V3((q.x, -5, q.z)), r*.16, FN, 6)
+    optique(-5.0, TZ+4.2, 4.5, 6.5, True, RAD(9)); optique(6.3, TZ+3.4, 2.8, 6.0, False, RAD(-15))
+    tour('Timbre', [(0, 5.4), (1.4, 5.2), (3.4, 3.8), (4.2, 1.6), (4.4, 0), (3.8, 0)], repere((0, 1, TZ+14.4), UZ), 'bronze', 24)
+    cyl('Tige_timbre', (0, 1, TZ+11), (0, 1, TZ+20), .5, AC, 6)
+ancre('regard', (0, -13, TZ+4), (0, -1, 0), parent=T)
+Ag = pivot('aiguille', (0, -6.2, TZ-5.6), T, None)
 with pris(Ag):
-    maillage('Aiguille_compte', [(-.7, -6.25, TZ-4.6), (.7, -6.25, TZ-4.6), (.18, -6.25, TZ+7.6), (-.18, -6.25, TZ+7.6)], [(0, 1, 2, 3)], 'encre')
-    tour('Pivot_aiguille', [(1.5, 5.4), (1.5, 6.8), (.8, 7.4), (0, 7.5)], repere((0, 0, TZ-1.6), (0, -1, 0)), LA, 14)
+    maillage('Aiguille_compte', [(-.55, -6.25, TZ-7.0), (.55, -6.25, TZ-7.0), (.16, -6.25, TZ+.4), (-.16, -6.25, TZ+.4)], [(0, 1, 2, 3)], 'encre')
+    tour('Pivot_aiguille', [(1.1, 5.4), (1.1, 6.6), (.6, 7.1), (0, 7.2)], repere((0, 0, TZ-5.6), (0, -1, 0)), LA, 14)
 # fente de parole : quatre lames qui battent
 VL = []
 for i in range(4):
@@ -437,7 +439,7 @@ for i in range(10):
     with pris(grp if grp else B):
         for j, x in enumerate(xs):
             o = tour('Bille', prof_b, Fb@Matrix.Translation((x, y, 0))@Matrix.Rotation(pi/2, 4, 'Y'), AP if (i+j) % 17 else LM, 8)
-ancre('interaction', (0, -40, 178), (0, -1, 0), action='lire_le_compte')
+ancre('interaction', (0, -50, 188), (0, -1, 0), action='lire_le_compte')
 
 # ================================================================ quatre bras fins
 def doigts(W, dv, lat, ferme=.0):
@@ -476,8 +478,8 @@ def bras(nom, S, W, pli, l1=30., l2=30., main=True, episse=False):
         if main: doigts(W, dv, ax)
     BRAS[nom] = dict(S=S, E=E, W=W, U=U, C=C, Po=Po, l1=l1, l2=l2, pli=V3(pli), dv=dv)
     return Po
-bras('recoit_g', (-18.5, 0, 220), (-40, -28, 222), (-1, .2, -.2))
-bras('recoit_d', (18.5, 0, 220), (36, -34, 236), (1, .3, .2), episse=True)
+bras('recoit_g', (-18.5, 0, 220), (-30, -34, 241), (-1, .3, -.3))
+bras('recoit_d', (18.5, 0, 220), (38, -30, 201), (1, .3, -.1), episse=True)
 bras('compte', (16, 0, 199), (13, -36, 195), (1, 0, -.1), 28., 28.)
 bras('renvoie', (-16, 0, 199), (-29, -30, 184), (-1, .1, -.3), 28., 28.)
 main_d = BRAS['renvoie']['W']+BRAS['renvoie']['dv']*9
@@ -492,12 +494,12 @@ def cartouche(p, d, bour=True):
         tour('Calotte', arrondir([(0, -1.6), (2.75, -1.6), (2.8, .2), (2.2, 1.2), (.9, 1.6), (0, 1.6)], .25), G, LA, 16)
         tour('Bourrelet', [(2.5, -2.6), (2.8, -2.2), (2.8, -1.7), (2.5, -1.4)], G, 'toile', 16)
     tour('Bouton', [(.8, 9.8), (.8, 10.6), (0, 10.8)], F, FN, 8)
-Cz = pivot('cartouche', main_d, None, None)
+Cz_ = Cz = pivot('cartouche', main_d, None, None)
 with pris(Cz): cartouche(main_d, BRAS['renvoie']['dv'])
 pc = P(-67.5, 101, 139.6); zp = 141
 for z, r in ((1, 17), (12, 19), (24, 20.5)): torique('Cercle_panier', pc+UZ*z, r, .9 if z == 24 else .6, LM if z == 24 else FN, UZ, 32, 5)
-for k in range(16):
-    t = k*pi/8; cyl('Brin', pc+V3((17*math.cos(t), 17*math.sin(t), 1)), pc+V3((20.5*math.cos(t+.5), 20.5*math.sin(t+.5), 24)), .28, AC, 4); cyl('Brin2', pc+V3((17*math.cos(t), 17*math.sin(t), 1)), pc+V3((20.5*math.cos(t-.5), 20.5*math.sin(t-.5), 24)), .28, AC, 4)
+for k in range(12):
+    t = k*pi/6; cyl('Brin', pc+V3((17*math.cos(t), 17*math.sin(t), 1)), pc+V3((20.5*math.cos(t+.5), 20.5*math.sin(t+.5), 24)), .28, AC, 4); cyl('Brin2', pc+V3((17*math.cos(t), 17*math.sin(t), 1)), pc+V3((20.5*math.cos(t-.5), 20.5*math.sin(t-.5), 24)), .28, AC, 4)
 tour('Fond_panier', [(0, 0), (17, 0), (17, 1.4), (0, 1.4)], repere(pc-UZ*.5, UZ), 'mailles', 32)
 for p, d in (((-4, 2, 3.0), (1, .3, 0)), ((3, -5, 3.0), (.7, -.6, 0)), ((-2, 4, 7.8), (.4, 1, .05))): cartouche(pc+V3(p), d)
 
@@ -538,12 +540,12 @@ for i, d in enumerate((200, 275, 350)): ancre('file', M@V3((0, -d*.6-30, 0)), (0
 def meneaux(a, guichet=False):
     M = Fa(a)
     for x in (-52, 52): bx('Montant_vitre', M, x, -1, 229, 4.4, 5.6, 178, FO, .7)
-    zt = 290 if guichet else 270      # le guichet client monte plus haut : la tête doit se voir depuis l'étal
+    zt = 310 if guichet else 270      # le guichet client monte plus haut : la tête doit se voir depuis l'étal
     bx('Traverse_haute', M, 0, -1.2, zt, 106, 5.6, 4, FO, .7); bx('Jonc_traverse', M, 0, -4, zt, 104, 1.6, 1.6, LA, .4)
     bx('Vitre_imposte', M, 0, .3, (zt+320)/2, 101, .5, 317-zt, 'verre', 0)
     for x in (-25, 0, 25): bx('Fer_imposte', M, x, -.6, (zt+320)/2, 1.6, 2.2, 318-zt, LM, .25)
     # imposte en plein cintre rayonnant
-    tuyau('Cintre_imposte', [M@V3((48*math.cos(t), -1, zt+2+(40 if not guichet else 24)*math.sin(t))) for t in np.linspace(0, pi, 13)], 1.3, LM, lisse=False, n=6)
+    tuyau('Cintre_imposte', [M@V3((48*math.cos(t), -1, zt+2+(40 if not guichet else 7)*math.sin(t))) for t in np.linspace(0, pi, 13)], 1.3, LM, lisse=False, n=6)
     for x in (-52, 52):
         for z in (146, 196, 246, zt, 312): vism(M, x, -4, z, .9, AC)
     if not guichet:
@@ -579,6 +581,25 @@ cyl('Cle_tige', M@V3((8, -11, kz)), M@V3((32, -11, kz)), 2.1, AP, 10); cyl('Cle_
 bx('Cle_carre', M, 7, -11, kz, 6, 4.8, 4.8, AC, .5); bx('Cle_trou', M, 3.9, -11, kz, .3, 1.8, 1.8, 'trou', 0)
 for y in (-18.4, -3.6): tour('Pomme_cle', [(0, -2.6), (3.0, -1.2), (3.0, 1.2), (0, 2.6)], repere(M@V3((32, y, kz)), M.to_3x3()@UY), LA, 12)
 ancre('interaction', M@V3((20, -24, 178)), DIR(45), action='remonter_au_carre_9')
+# totalisateur des envois, contre la porte : fond noir qui détache le buste, train de laiton (module 1,2)
+Ftot = base3((0, 125, 250), UX, -UY)          # local x = X, y = Z - 250, z = vers le guichet
+plaque('Platine_total', [[(-40, -48), (40, -48), (46, -40), (46, 30), (30, 46), (-30, 46), (-46, 30), (-46, -40)]], 1.6, Ftot, 'fonte', .4)
+for x, y in ((-42, -42), (42, -42), (-42, 28), (42, 28), (-27, 43), (27, 43)):
+    cyl('Entretoise_total', Ftot@V3((x, y, 0)), Ftot@V3((x, y, -13)), 1.5, FO, 8); vis(Ftot@V3((x, y, .8)), -UY, 1.3, LM)
+for x in (-42, 42): boite('Lisse_total', (x, 137.5, 250), (6, 3, 86), FO, .6)
+MT = 2.0
+A1 = Ftot@Matrix.Translation((-19, -18, 4)); roue('Total_22', MT, 22, 2.4, A1, LA, .03, trou=3.0, bras=5)
+a1 = RAD(55); A2, p2 = engrener(A1, MT, 22, 12, a1, 0.); roue('Total_12', MT, 12, 3.0, A2@Matrix.Rotation(p2, 4, 'Z'), AC, -.03*22/12, trou=2.4)
+A3, p3 = engrener(A2, MT, 12, 16, RAD(0), p2); roue('Total_16', MT, 16, 2.4, A3@Matrix.Rotation(p3, 4, 'Z'), LM, .03*22/16, trou=2.6)
+for A_ in (A1, A2, A3):
+    cyl('Axe_total', A_@V3((0, 0, -4)), A_@V3((0, 0, 3.0)), 2.0, AP, 10)
+    tour('Ecrou_total', [(0, 1.4), (3.2, 1.4), (3.2, 2.6), (0, 3.6)], A_, FO, 8)
+for i in range(5):
+    x = -40+i*6.8; tour('Chiffre_total', arrondir([(0, -3.4), (5.2, -3.4), (5.2, 3.4), (0, 3.4)], .3), repere(Ftot@V3((x, 28, 3.4)), UX), 'email_blanc', 16)
+    texte('30817'[i], base3(Ftot@V3((x, 28, 8.56)), UX, -UY), 4.6)
+cyl('Axe_chiffres', Ftot@V3((-44.5, 28, 3.4)), Ftot@V3((-8.5, 28, 3.4)), 1.0, AP, 8)
+for x in (-44.2, -8.6): boite('Palier_chiffres', (Ftot@V3((x, 28, 2.2))), (2.4, 4.4, 5), LM, .4)
+
 # pan arrière : porte de scellement
 M = meneaux(180)
 bx('Porte_scellee', M, 0, -.8, 214, 98, 2.4, 108, VE, .6)
@@ -594,11 +615,11 @@ plaque_id(M@V3((0, -2.05, 196)), DIR(180), [('CAISSE VI-0273', 4.0), ('PROPRIETE
 # guichet du client : arc de laiton ajouré, barreaux hauts, lambrequin
 M = meneaux(0, guichet=True)
 for x in (-48, 48):
-    bx('Jambage', M, x, -3, 212, 6, 7, 140, LA, 1.2)
-    for z in np.arange(150, 280, 18): vism(M, x, -6.4, z, 1.0, 'bronze')
-tuyau('Arc_guichet', [M@V3((48*math.cos(t), -4, 268+18*math.sin(t))) for t in np.linspace(0, pi, 31)], 2.4, LA, lisse=False, n=8)
+    bx('Jambage', M, x, -3, 222, 6, 7, 160, LA, 1.2)
+    for z in np.arange(150, 300, 18): vism(M, x, -6.4, z, 1.0, 'bronze')
+tuyau('Arc_guichet', [M@V3((48*math.cos(t), -4, 289+16*math.sin(t))) for t in np.linspace(0, pi, 31)], 2.4, LA, lisse=False, n=8)
 for x in np.linspace(-40, 40, 11):
-    top = 289; bas = 268+18*math.sqrt(max(1-(x/48)**2, 0))
+    top = 309; bas = 289+16*math.sqrt(max(1-(x/48)**2, 0))
     cyl('Barreau_guichet', M@V3((x, -3.4, bas)), M@V3((x, -3.4, top)), .8, AC, 6)
     tour('Pointe', [(0, -2.6), (1.3, -1), (.8, 0)], repere(M@V3((x, -3.4, bas+.5)), UZ), LA, 8)
 # panneau du tarif et lampe de guichet au col de cygne
@@ -644,11 +665,11 @@ vapeur((0, -74, 392), (0, -1, .6), .7, .5, .6, 'chaleur'); vapeur((74, 0, 394), 
 # mât, couronne de haubans qui tient les huit tubes
 cyl('Mat', (0, 0, 432), (0, 0, 492), 3.0, FO, 12)
 tour('Boule', arrondir([(0, 0), (5, 2), (7, 7), (5, 12), (2, 14), (3, 17), (1, 19), (.6, 34), (0, 36)], .8), repere((0, 0, 488), UZ), LA, 24)
-torique('Couronne_haubans', (0, 0, 436), 121, 1.4, FO, UZ, 64, 6)
+torique('Couronne_haubans', (0, 0, 436), 129, 1.4, FO, UZ, 64, 6)
 for a in COINS:
-    cyl('Hauban', (0, 0, 470), P(a, 120, 436), .7, AC, 6)
-    q = P(a, 121, 436); tour('Attache_tube', [(3, -2.6), (5.0, -2.2), (5.0, 2.2), (3, 2.6)], repere(q, UZ), LA, 16); tour('Ridoir', [(0, -4), (1.6, -3), (1.6, 3), (0, 4)], repere(V3((0, 0, 470)).lerp(q, .72), q-V3((0, 0, 470))), LM, 8)
-for k in range(4): a = 45+90*k; cyl('Jambe_couronne', P(a, 121, 436), P(a, 60, 421), 1.3, FO, 8)
+    cyl('Hauban', (0, 0, 470), P(a, 128, 436), .7, AC, 6)
+    q = P(a, 129, 436); tour('Attache_tube', [(3, -2.6), (5.0, -2.2), (5.0, 2.2), (3, 2.6)], repere(q, UZ), LA, 16); tour('Ridoir', [(0, -4), (1.6, -3), (1.6, 3), (0, 4)], repere(V3((0, 0, 470)).lerp(q, .72), q-V3((0, 0, 470))), LM, 8)
+for k in range(4): a = 45+90*k; cyl('Jambe_couronne', P(a, 129, 436), P(a, 60, 421), 1.3, FO, 8)
 tour('Moyeu_mat', arrondir([(3, -5), (7, -4), (7, 4), (3, 5)], .6), repere((0, 0, 470), UZ), FO, 20)
 # plafond et lampe de la loge
 anneau('Plafond', 30, 140, 317, 320, 'tole', .4); octo('Trappe', [(0, 318), (32, 318), (32, 320), (0, 320)], FO)
@@ -656,24 +677,38 @@ for a in COINS: cyl('Nervure_plafond', P(a, 30, 317), P(a, 146, 317), 1.6, FO, 6
 cyl('Tige_lampe', (26, 24, 318), (26, 24, 303), .8, LA, 6)
 tour('Abat_loge', [(2, 7), (6, 5), (14, -1), (15, -2.4), (13.4, -2.4), (4, 4), (0, 5)], repere((26, 24, 297), UZ), VE, 28)
 lampe_ampoule((26, 24, 303), (0, 0, -1), 2.6, puissance=110., portee=6.)
-ancre('lampe', (0, -62, 262), (0, 0, -1), UY, puissance=45, couleur=[1.0, .66, .3], portee=3.0, angle=360, ombre=False, groupe='rue')
+ancre('lampe', (0, -74, 292), (0, 0, -1), UY, puissance=45, couleur=[1.0, .66, .3], portee=3.0, angle=360, ombre=False, groupe='rue')
 # chemin de câbles d'un poteau : 110 V sur porcelaine
 for z in (60, 110, 170, 230, 290):
     tour('Isolateur', [(0, 0), (2.4, 0), (2.4, 1.4), (1.4, 2), (2.4, 2.8), (2.0, 4.6), (0, 5)], repere(P(202.5, 152, z), DIR(202.5)), 'porcelaine', 12)
 tuyau('Cable_110', [P(202.5, 156, z) for z in (30, 60, 110, 170, 230, 290, 316)], 1.0, 'peinture_noire', lisse=False, n=6)
 flexible([P(202.5, 156, 30), P(196, 152, 22), Fa(180)@V3((8, -6, 24))], 1.0)
 
-# tête agrandie de 22 % autour du cou : elle doit se lire depuis l'étal
+# buste entier agrandi de 26 % au-dessus du grain de pivot : il doit se lire depuis l'étal (couronne et came inchangées)
 bpy.context.view_layer.update()
-_c = Matrix.Translation((0, 0, 236)); _S = _c@Matrix.Scale(1.22, 4)@_c.inverted()
-_sous = [o for o in bpy.data.objects if o.parent in (T, Ag)]
+K = 1.26; PIV = V3((0, 0, 141))
+def SP(v): return PIV+(V3(v)-PIV)*K
+def IP(v): return PIV+(V3(v)-PIV)/K          # cible voulue dans le kiosque -> consigne du bras
+SK = Matrix.Translation(PIV)@Matrix.Scale(K, 4)@Matrix.Translation(-PIV)
+def _descend(o):
+    for c in o.children: yield c; yield from _descend(c)
+_sous = [o for o in _descend(B) if not o.name.startswith(('Couronne_buste', 'Moyeu_couronne', 'Came_clapets', 'Moyeu_came'))]+[Cz_] 
 _W = {o: o.matrix_world.copy() for o in _sous}
-def _pose(o, W):
-    o.matrix_world = W; bpy.context.view_layer.update()
+for o in _sous:                               # parents avant enfants
+    W = _W[o]
+    if o.type == 'FONT': Wn = SK@W
+    else:
+        Wn = Matrix.Translation(SP(W.translation))@W.to_quaternion().to_matrix().to_4x4()
+        if o.type in ('MESH', 'CURVE'):
+            if o.data.users > 1: o.data = o.data.copy()
+            o.data.transform(Wn.inverted()@SK@W)
+    o.matrix_world = Wn; bpy.context.view_layer.update()
     if 'repos' in o: o['repos'] = [list(r) for r in o.matrix_local]
-_pose(Ag, Matrix.Translation((_S@_W[Ag].translation)-_W[Ag].translation)@_W[Ag])
-for o in _sous:
-    if o is not Ag: _pose(o, _S@_W[o])
+REST = {n: b['W'].copy() for n, b in BRAS.items()}
+for b in BRAS.values():
+    for c in 'SEW': b[c] = SP(b[c])
+    b['l1'] *= K; b['l2'] *= K
+main_d = SP(main_d)
 
 # ================================================================ cycles
 def R_(a): return Matrix.Rotation(RAD(a), 4, 'Z')
@@ -693,14 +728,13 @@ def cles(t, K):
         if t <= t1:
             u = (t-t0)/(t1-t0); u = u*u*(3-2*u); return np.array(v0, float)*(1-u)+np.array(v1, float)*u
     return np.array(K[-1][1], float)
-REST = {n: b['W'] for n, b in BRAS.items()}
 def etat(a, poses={}, tete=(0, 0, 0), aig=0.):
     tourner(B, z=a); tourner(Pn, z=-a*4.0); bpy.context.view_layer.update()
-    for n in BRAS: pose_bras(n, V3(poses.get(n, REST[n])), a); tourner(BRAS[n]['Po'])
+    for n in BRAS: pose_bras(n, SP(poses.get(n, REST[n])), a); tourner(BRAS[n]['Po'])
     tourner(T, x=tete[0], y=tete[1], z=tete[2]); tourner(Ag, y=aig); bpy.context.view_layer.update()
 def repos(t):
     etat(5*onde(t), {'recoit_g': REST['recoit_g']+V3((0, 0, 2.2*onde(t, 1, .2))), 'recoit_d': REST['recoit_d']+V3((0, 0, 1.8*onde(t, 1, .6))), 'compte': REST['compte']+V3((0, 0, 1.2*max(0, onde(t, 2))))},
-         tete=(2*onde(t, 2), 0, 9*onde(t, 1, .25)), aig=-28+3*onde(t, 3))
+         tete=(4+2*onde(t, 2), -7+2*onde(t), 11+9*onde(t, 1, .25)), aig=-28+3*onde(t, 3))
     tourner(E, z=150*onde(t, 5)); tourner(anc, z=9*math.copysign(min(1, abs(onde(t, 5, .25))*2), onde(t, 5, .25)))
     tourner(Fl, y=2*onde(t, 2))
     for V_ in VL: tourner(V_)
@@ -717,10 +751,9 @@ def main_monde(a):
 AD = -112.5   # départ servi (az du coin 6), le buste se tourne de ce côté
 def travail(t):
     a = float(cles(t, [(0, 0), (.14, 0), (.26, 67.5*0-22.5), (.34, -22.5), (.56, -22.5), (.68, AD), (.80, AD), (.95, 0), (1, 0)]))
-    face = V3((-2, -57, 192))
-    rv = V3(cles(t, [(0, REST['renvoie']), (.45, REST['renvoie']), (.58, (-34, -28, 196)), (.70, (-12, -50, 194)), (.76, (-5, -57, 193)), (.82, (-24, -36, 190)), (1, REST['renvoie'])]))
-    rg = V3(cles(t, [(0, REST['recoit_g']), (.12, REST['recoit_g']), (.28, (-9, -55, 196)), (.36, (-9, -55, 196)), (.46, (-34, -34, 204)), (1, REST['recoit_g'])]))
-    rd = V3(cles(t, [(0, REST['recoit_d']), (.08, (30, -44, 208)), (.16, (32, -40, 200)), (.3, (9, -55, 197)), (.36, (10, -53, 196)), (.5, REST['recoit_d']), (1, REST['recoit_d'])]))
+    rv = V3(cles(t, [(0, REST['renvoie']), (.45, REST['renvoie']), (.58, (-34, -28, 196)), (.70, IP((-14, -52, 190))), (.76, IP((-5, -50, 192))), (.82, (-24, -36, 190)), (1, REST['renvoie'])]))
+    rg = V3(cles(t, [(0, REST['recoit_g']), (.12, REST['recoit_g']), (.28, IP((-9, -57, 196))), (.36, IP((-9, -57, 196))), (.46, (-34, -34, 204)), (1, REST['recoit_g'])]))
+    rd = V3(cles(t, [(0, REST['recoit_d']), (.08, (30, -44, 208)), (.16, (32, -40, 200)), (.3, IP((9, -57, 198))), (.36, IP((10, -55, 196))), (.5, REST['recoit_d']), (1, REST['recoit_d'])]))
     cp = V3(cles(t, [(0, REST['compte']), (.40, REST['compte']), (.44, (16, -40, 189)), (.47, (5, -41, 189)), (.50, (14, -39, 193)), (.53, (3, -40, 193)), (.56, (12, -38, 197)), (.60, REST['compte']), (1, REST['compte'])]))
     etat(a, {'renvoie': rv, 'recoit_g': rg, 'recoit_d': rd, 'compte': cp},
          tete=(float(cles(t, [(0, 0), (.3, 9), (.42, 16), (.56, 16), (.66, 0), (.76, 8), (1, 0)])), 0, float(cles(t, [(0, 0), (.1, 12), (.3, -6), (.5, 8), (.65, -14), (.8, 0), (1, 0)]))),
@@ -737,7 +770,7 @@ def travail(t):
             ouv[k].matrix_local = Matrix.Translation(c)@Matrix.Rotation(RAD(-68*o), 4, ax)@Matrix.Translation(-c)@W0
     for i, g in enumerate(BIL):
         dx = float(cles(t, [(0, 0), (.43+i*.04, 0), (.455+i*.04, 1), (.92, 1), (.98, 0), (1, 0)]))
-        v = Fb.to_3x3()@V3((2.6*dx*(1 if i % 2 else -1), 0, 0)); placer_b(g, a, v)
+        v = Fb.to_3x3()@V3((2.6*K*dx*(1 if i % 2 else -1), 0, 0)); placer_b(g, a, v)
     for i, V_ in enumerate(VL): tourner(V_)
     u = float(cles(t, [(0, 0), (.68, 0), (.96, 1), (1, 1)])); tourner(Wr, z=-1440*u)
     # la cartouche : en main, puis poussée dans la bouche, avalée par le tube ; la suivante sort du panier hors champ

@@ -3,12 +3,17 @@ Corps : tour de détente (ouest), nef à trois sheds inégaux, annexe basse à �
 Vapeur : piquage sur la Veine (pied de la tour) -> détendeur -> cylindre -> volant -> échappement en colonne sur la tour -> toit ; purge au caniveau.
 Effort : volant 3,2 m, 60 tr/min -> pignon 14 / roue 70, module 20 (entraxe 840) -> excentrique -> coulisseau de cisaille, 12 coups/min.
 Pluie : sheds -> noues -> gouttières -> descentes à dauphin. Fumée : cheminée de 5 m sur la tour.
+Volumes : tête de tour en encorbellement (19,5 m), nef à sheds verts, annexe arrêtée à 9 m sous une citerne sur pylône.
 Emplacements tenus : Bras de forge à (±330, 560, 0), Ernestine à (0, 560, 390) sous son sommier, pince du syndicat à (-560, 0, 640)."""
 import sys, os, math; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from archi import *; from machines import *; from export import exporter
 from archi import _alea_
 from machines import _jante, _rayons, _palier, _roue_dentee
 demarrer('loge_des_bras', 'batiment')
+import meca; _vis = meca.vis
+meca.vis = lambda p, n, r=.3, mat='acier', tete='carree', rondelle=True: _vis(p, n, r, mat, tete, False)      # sans rondelle : invisible à 1 m, quatre mille triangles
+_conduite = conduite
+def conduite(*a, **k): k.setdefault('ecrous', False); return _conduite(*a, **k)      # joints par brides posées à la main, là où on les touche
 F = pan((0, 0, 0)); BR = ('brique', .72); BR2 = ('brique', .5); FY = -UY
 def pd(x, y, d, z=0.): return pan((x, y, z), d)
 DR = lambda y, z=0., x=830.: pan((x, y, z), (1, 0, 0))     # façade est : x local = +Y
@@ -42,7 +47,7 @@ L = Lot('Jambage')
 for x0, x1 in ((-500, -450), (450, 500)): bx(L, x0, x1, -4, 44, 0, 540, BR, True); bx(L, x0-3, x1+3, -10, 46, 0, 62, 'pierre'); bx(L, x0-2, x1+2, -9, 45, 500, 540, 'pierre')
 for z in (70, 150, 230, 310): bx(L, -452, -447, -6, 8, z, z+26, 'fonte'); bx(L, 447, 452, -6, 8, z+20, z+46, 'fonte')   # fers d'angle contre les chocs
 L.fin()
-for x, z in ((-432, 540), (-14, 540), (436, 540)): colonne((x, 16, 0), 540, 11, 'fonte', 2, 62, n=12)
+for x, z in ((-432, 540), (-14, 540), (436, 540)): colonne((x, 16, 0), 540, 11, 'fonte', 2, 62, n=8)
 
 # pignon en dents de scie : trois sheds inégaux, verrières à l'ouest, rampants de zinc à l'est
 TOOTH = ((-470, -215, 270.), (-215, 245, 465.), (245, 470, 215.))
@@ -54,14 +59,14 @@ for k, (x0, x1, h) in enumerate(TOOTH):
     balayage('Chaperon', [V3((x0, 13, EG+h+2)), V3((x1+4, 13, EG+2))], [(-24, -3), (24, -3), (24, 6), (-24, 6)], 'zinc', haut=UZ)
     n = V3((h, 0, x1-x0)).normalized()
     # couverture : joints debout
-    L = Lot('Rampant'); V = [(x0, 30, EG+h), (x1, 30, EG+2), (x1, 1170, EG+2), (x0, 1170, EG+h)]; L.add('zinc', V, [(0, 1, 2, 3)])
-    for y in np.arange(100, 1170, 118): L.barreau((x0, y, EG+h+2), (x1, y, EG+4), 4, 6, 'fer_noir', n)
+    L = Lot('Rampant'); V = [(x0, 30, EG+h), (x1, 30, EG+2), (x1, 1170, EG+2), (x0, 1170, EG+h)]; L.add('peinture_verte', V, [(0, 1, 2, 3)])
+    for y in np.arange(100, 1170, 118): L.barreau((x0, y, EG+h+2), (x1, y, EG+4), 4, 6, 'zinc', n)
     nb = int(math.hypot(x1-x0, h)//95)
     for j in range(1, nb+1):
-        t = j/(nb+1); xq, zq = x0+(x1-x0)*t, EG+h*(1-t)+2; L.barreau((xq, 36, zq), (xq, 1164, zq), 9, 1.6, 'zinc', n); L.couture((xq, 44, zq+1.6), (xq, 560, zq+1.6), 40, 1.6, 'acier', n, True)
+        t = j/(nb+1); xq, zq = x0+(x1-x0)*t, EG+h*(1-t)+2; L.barreau((xq, 36, zq), (xq, 1164, zq), 3, 1.2, 'fer_noir', n); pass
     g_ = np.random.default_rng(11+k)
     for j in range(5):
-        t = g_.uniform(.12, .8); y = g_.uniform(60, 900); du = V3((x1-x0, 0, -h)).normalized(); q = V3((x0+(x1-x0)*t, y, EG+h*(1-t)+2))+n*1.2; L.add(('tole_rouillee', 'tole', 'peinture_verte')[j % 3], [q, q+du*70, q+du*70+UY*g_.uniform(70, 150), q+UY*110], [(0, 1, 2, 3)])
+        t = g_.uniform(.12, .8); y = g_.uniform(60, 900); du = V3((x1-x0, 0, -h)).normalized(); q = V3((x0+(x1-x0)*t, y, EG+h*(1-t)+2))+n*1.2; L.add(('tole_rouillee', 'zinc', 'tole')[j % 3], [q, q+du*70, q+du*70+UY*g_.uniform(70, 150), q+UY*110], [(0, 1, 2, 3)])
     L.barreau((x0, 0, EG+h+5), (x0, 1200, EG+h+5), 16, 8, 'fer_noir', UZ); L.fin()
     # verrière verticale regardant l'ouest
     T = pan((x0, 600, EG), (-1, 0, 0)); Lm = Lot('Montant_shed', T)
@@ -119,7 +124,7 @@ L.fin()
 # jambe de force et tirant qui tiennent la saillie, ancrés sur la façade
 barre('Tirant_poutre', (XP, -205, 662), (XP, -2, 884), 2.6, 'fer_noir', n=8)
 L = Lot('Ancrage'); bx(L, XP-13, XP+13, -5, 3, 866, 900, 'fer_noir'); bx(L, XP-5, XP+5, -212, -198, 660, 668, 'fer_noir'); [L.boulon((XP+a*9, -5, 883+b*12), FY, 2) for a in (-1, 1) for b in (-1, 1)]; L.fin()
-colonne((XP, 300, 0), 600, 13, 'fonte', 4, 55, n=14); colonne((XP, 880, 0), 600, 13, 'fonte', 0, 40, n=12)
+colonne((XP, 300, 0), 600, 13, 'fonte', 4, 55, n=8); colonne((XP, 880, 0), 600, 13, 'fonte', 0, 40, n=8)
 L = Lot('Sellette'); [bx(L, XP-23, XP+23, y-18, y+18, 594, 601, 'fonte') for y in (300, 880)]; L.fin()
 
 # =============================================================== 3. TOUR DE DÉTENTE (x -830..-470, y 0..560, h 1840)
@@ -151,9 +156,9 @@ L = Lot('Col_tour'); L.col(-830, -500, 0, 40, 0, TH); L.col(-830, -500, 40, 560,
 descente(G1, 150, 0, 1765, r=7, graine=21); gaine(G1, -170, 0, 700, 30, 16, graine=6); rapiecage(G1, -40, 540, 110, 80, 'tole_rouillee', graine=15)
 # arrière bas de la tour (y 560..1200)
 G2 = pan((-830, 880, 0), (-1, 0, 0)); b2 = [baie(-150, 120, 100, 210, 'arc'), baie(120, 420, 90, 140, 'arc'), baie(-80, 720, 70, 110, 'arc')]
-mur(G2, 640, 1150, b2, BR, chants='', col=True)
+mur(G2, 640, 1150, b2, BR, chants='', col=True, arcs=None, detail=0)
 for i, b in enumerate(b2): fenetre(G2, b, (2, 3), allumee=.15, graine=60+i, detail=0)
-for u in (-270, 0, 270): pilastre(G2, u, 0, 1120, l=44, sail=12)
+for u in (-270, 270): pilastre(G2, u, 0, 1120, l=44, sail=12, orne='brique', table=False)
 terrasse(-830, -470, 560, 1200, 1140, acrotere=50, col=False, sauf='av')
 mur(pan((-470, 880, 0), (1, 0, 0)), 640, 320, [], BR, z=1120, col=False, chants='')
 
@@ -170,7 +175,7 @@ bandeau(FA, AL, 362, 'pierre', 'larmier'); corniche(FA, AL, 838, sail=26, h=62, 
 terrasse(470, 830, 0, 700, 890, acrotere=46, col=False, sauf='g')
 L = Lot('Col_annexe'); L.col(500, 830, 0, 700, 0, 890); L.fin()
 # pas d'étage : l'annexe s'arrête à 9 m, sous une citerne portée par son pylône ; la nef et la tour la dominent
-garde_corps([(486, 14, 892), (816, 14, 892), (816, 690, 892)], 100, genre='croix', col=False)
+garde_corps([(486, 14, 892), (816, 14, 892), (816, 690, 892)], 100, pas=190, genre='croix', col=False)
 for y0, y1, h, z in ((0, 700, 900, 0),):
     E = pan((830, (y0+y1)/2, z), (1, 0, 0)); w = y1-y0; bb = [baie(-w*.22, 130, 80, 130, 'arc'), baie(w*.24, 130 if h < 600 else 110, 70, 120, 'arc')]+([baie(-w*.1, 470, 90, 150, 'cintre'), baie(w*.28, 500, 60, 90, 'arc')] if h > 600 else [])
     mur(E, w, h, bb, BR, chants='', col=False)
@@ -190,7 +195,7 @@ for i, b in enumerate(bc[1:]): fenetre(CE, b, (2, 3), allumee=(.9, 0, .5, 0)[i],
 for u in (-240, 240): pilastre(CE, u, 0, 850, l=36, sail=12)
 monte_charge(CE, 120, 0, 700, l=120, prof=90, periode=52, charge='caisses', niveaux=(380,), detail=0)
 L = Lot('Cour_charbon'); g_ = np.random.default_rng(21)
-for i in range(70):
+for i in range(40):
     x = 500+abs(g_.normal(0, 90)); y = 1150-abs(g_.normal(0, 90)); h_ = max(4, 90-math.hypot(x-500, y-1150)*.4); a = g_.uniform(8, 20); L.boite(x-a, x+a, y-a, y+a, 0, h_*g_.uniform(.6, 1), 'charbon', '-z', T=None)
 L.col(470, 640, 1040, 1200, 0, 70); L.fin()
 garde_corps([(826, 704, 0), (826, 1196, 0)], 130, genre='barreaux', col=True)
@@ -200,30 +205,29 @@ gaine_saillie(F, -416, 616, 1360, l=68, sail=56, souffle=False, graine=4, detail
 
 # =============================================================== 5. AILE ARRIÈRE (y 1200..1900, h 980) en appentis
 BW = pan((0, 1900, 0), (0, 1, 0)); bw = [baie(x, z, l, h, g) for x, z, l, h, g in ((-640, 150, 110, 190, 'arc'), (-420, 320, 90, 130, 'arc'), (-170, 0, 200, 320, 'cintre'), (90, 200, 100, 170, 'arc'), (330, 200, 100, 170, 'arc'), (600, 90, 130, 240, 'arc'), (-640, 560, 90, 150, 'arc'), (-300, 600, 200, 220, 'cintre'), (60, 620, 90, 130, 'arc'), (380, 560, 110, 180, 'arc'), (640, 620, 80, 120, 'arc'))]
-mur(BW, 1660, 980, bw, BR, chants='gd', col=True)
+mur(BW, 1660, 980, bw, BR, chants='gd', col=True, arcs=None, detail=0)
 for i, b in enumerate(bw):
     if i == 2:
         L = Lot('Porte_fond', BW); bx(L, b['x']-96, b['x']+96, 14, 22, 0, 316, 'tole_rouillee'); [bx(L, b['x']+u-3, b['x']+u+3, 10, 15, 0, 300, 'fer_noir') for u in (-88, -44, 0, 44, 88)]; [bx(L, b['x']-94, b['x']+94, 9, 15, z, z+8, 'fer_noir') for z in (30, 150, 270)]; L.fin()
-    else: fenetre(BW, b, (2 + (b['l'] > 150), 3), allumee=.2, graine=80+i, detail=0)
-for x in (-800, -530, -300, -40, 210, 460, 720, 800): pilastre(BW, x, 0, 940, l=44, sail=16)
+    else: fenetre(BW, b, (1, 2), allumee=.2, graine=80+i, detail=0)
+for x in (-800, -430, -40, 380, 800): pilastre(BW, x, 0, 940, l=44, sail=16, orne='brique', table=False)
 corniche(BW, 1660, 920, sail=34, h=66, genre='brique', onglets='gd', pas=140, detail=0)
 for s, y in ((-1, 1550), (1, 1550)):
     E = pan((s*830, y, 0), (s, 0, 0)); bb = [baie(-200, 200, 90, 160, 'arc'), baie(120, 200, 90, 160, 'arc'), baie(-40, 560, 100, 170, 'arc'), baie(230, 620, 70, 100, 'arc')]
-    mur(E, 700, 980, bb, BR, chants='', col=True)
-    for i, b in enumerate(bb): fenetre(E, b, (2, 3), allumee=.15, graine=90+i+s, detail=0)
-    for u in (-330, 0, 330): pilastre(E, u, 0, 940, l=44, sail=14)
+    mur(E, 700, 980, bb, BR, chants='', col=True, arcs=None, detail=0)
+    for i, b in enumerate(bb): fenetre(E, b, (2, 2), allumee=.15, graine=90+i+s, detail=0)
+    for u in (-330, 330): pilastre(E, u, 0, 940, l=44, sail=14, orne='brique', table=False)
     corniche(E, 700, 920, sail=26, h=66, genre='brique', pas=160, detail=0)
 pan_zinc(pan((0, 1900, 980), (0, 1, 0)), 1660, 700, pente=18, graine=4, usure=.14, debord=20, col=False)
 for s in (-1, 1): L = Lot('Joue_appentis'); V = [(s*830, 1200, 980), (s*830, 1900, 980), (s*830, 1200, 1208), (s*804, 1200, 980), (s*804, 1900, 980), (s*804, 1200, 1208)]; L.add(BR, V, [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (2, 1, 4, 5)]); L.fin()
 mur(pan((0, 1200, 0), (0, 1, 0)), 940, 440, [], BR, z=940, col=False, chants='')
-for x, zz in ((-830, 920), (820, 920)): descente(pan((x*.985, 1900, 0), (0, 1, 0)), 0, 0, zz, r=7, graine=int(x))
 
 # =============================================================== 6. INTÉRIEUR (x -500..500, y 36..900, plafond 690)
 L = Lot('Sol_atelier'); bx(L, -500, 500, 0, 900, -6, .4, 'plaque_sol', True)
-for x in range(-375, 500, 125): bx(L, x-.8, x+.8, 46, 898, .2, .9, 'fer_noir')
-for y in (250, 470, 690): bx(L, -498, 498, y-.8, y+.8, .2, .9, 'fer_noir')
+for x in range(-375, 500, 125): bx(L, x-.8, x+.8, 46, 898, .2, .7, 'tole_rouillee')
+for y in (250, 470, 690): bx(L, -498, 498, y-.8, y+.8, .2, .7, 'tole_rouillee')
 # caniveau devant le seuil, grille de fonte
-bx(L, -448, 448, 4, 28, .2, 1, 'trou'); [bx(L, x, x+3, 4, 28, .6, 2.2, 'fonte') for x in np.arange(-446, 446, 9)]; bx(L, -450, 450, 0, 5, .2, 2.4, 'fonte'); bx(L, -450, 450, 27, 32, .2, 2.4, 'fonte')
+bx(L, -448, 448, 4, 28, .2, 1, 'trou'); [bx(L, x, x+3, 4, 28, .6, 2.2, 'fonte') for x in np.arange(-446, 446, 14)]; bx(L, -450, 450, 0, 5, .2, 2.4, 'fonte'); bx(L, -450, 450, 27, 32, .2, 2.4, 'fonte')
 # copeaux bleus et calamine au pied de la cisaille
 rg = np.random.default_rng(3)
 for i in range(90):
@@ -242,7 +246,7 @@ bandeau(FD, 1000, 130, 'pierre', 'plat')
 voutains(-500, 500, 36, 900, 690, pas=166, fleche=16, poutre='fer_noir', h=20)
 # colonnes tous les 4 m et sommiers
 for x in (-470, 470):
-    for y in (460, 850): colonne((x, y, 0), 680, 11, 'fonte', 2, 55, n=10)
+    for y in (460, 850): colonne((x, y, 0), 680, 11, 'fonte', 2, 55, n=8)
 poutre_i((-500, 850, 672), (500, 850, 672), 22, 14, 'fer_noir', 20); poutre_i((-500, 460, 672), (500, 460, 672), 22, 14, 'fer_noir', 20)
 # sommier d'Ernestine : contre-platine à z 398 sur deux fers, pendue à quatre tirants
 L = Lot('Sommier_Ernestine')
@@ -255,7 +259,7 @@ for x in (-44, 44):
     for y in (516, 604): L.boulon((x, y, 397), -UZ, 3.6)
 L.fin()
 # Veine d'Ernestine et flexible de liaison, le long du sommier
-conduite([(-500, 640, 470), (-130, 640, 470), (-55, 612, 440), (-36, 590, 410)], 4, 'cuivre', coude=18); [bride((x, 640, 470), UX, 4) for x in (-420, -260)]
+conduite([(-500, 640, 470), (-130, 640, 470), (-55, 612, 440), (-36, 590, 410)], 4, 'cuivre', coude=18); [bride((x, 640, 470), UX, 4, n=4) for x in (-420, -260)]
 # tringles des boîtes d'esprit : descendent du plafond au-dessus des postes, renvois d'équerre
 L = Lot('Tringles')
 for x, y in ((-330, 700), (330, 700), (0, 650)):
@@ -336,7 +340,7 @@ L = Lot('Frein'); P = [V3((AXX+162*math.cos(t), 72, AXZ+162*math.sin(t))) for t 
 conduite([(-482, 190, 0), (-482, 190, 262), (-418, 190, 262), (-418, yb, 262), (-418, yb, AXZ+50)], 4, 'cuivre', coude=12)
 robinet((-482, 190, 112), UZ, (1, -.3, 0), 4.5); robinet((-450, 190, 262), UX, -UZ, 4.5, 'bronze')
 L = Lot('Detendeur'); L.rev([(4.5, -14), (8, -12), (8, -8), (13, -4), (13, 5), (8, 9), (8, 15), (4.5, 16)], (-482, 190, 190), UZ, 'laiton', 16); L.rev([(8, 0), (8, 14), (4, 17), (2, 24)], (-471, 190, 190), UX, 'laiton', 10); L.fin()
-for z in (40, 236): bride((-482, 190, z), UZ, 4)
+for z in (40, 236): bride((-482, 190, z), UZ, 4, n=4)
 barre('Raccord_det', (-482, 190, 196), (-464, 158, 196), 2.4, 'cuivre', n=8)
 cadran(repere((-466, 158, 196), (1, 0, 0)), 9, 12, 10, 7.4, animer=(.05, 1.7)); conduite([(-482, 190, 214), (-476, 172, 206), (-470, 162, 196)], .9, 'cuivre')
 plaque_id((-499, 250, 176), UX, [('DÉTENDEUR', 4), ('10 bar > 6 bar', 3), ('FERMER AVANT LA COUPE', 2.6)], 52, 22)
@@ -387,17 +391,18 @@ ancre('poste', (-330, 560, 0), (0, -1, 0), metier='bras_de_forge'); ancre('poste
 ancre('interaction', (XP, 270, 120), (0, -1, 0), action='frapper_poutre')
 L = Lot('Frappe_colonne'); L.rev([(11, -16), (15, -13), (15, 13), (11, 16)], (XP, 300, 122), UZ, 'acier_poli', 14, False); L.rev([(11, -22), (17, -19), (11, -16)], (XP, 300, 122), UZ, 'laiton_mat', 14, False); L.cyl((XP+7, 296, 146), (XP+24, 284, 146), 1.6, 'fer_noir', 6); L.cyl((XP+24, 284, 148), (XP+24, 284, 108), 2.2, 'acier', 8); L.rev([(3, -5), (5, 0), (3, 5)], (XP+24, 284, 105), UZ, 'fonte', 8); L.fin()
 ancre('porte', (220, 0, 0), (0, -1, 0), classe='P4', largeur=390, vers='interieur')
-for i, (x, y, l) in enumerate(((220, -60, 'b'), (240, 120, 'a,c'), (130, 420, 'b,d'), (100, 760, 'c'))): ancre('chemin', (x, y, 0), id='abcd'[i], liens=l)
+for i, (x, y, l) in enumerate(((220, -60, 'b'), (260, 150, 'a,c'), (250, 430, 'b,d'), (100, 760, 'c'))): ancre('chemin', (x, y, 0), id='abcd'[i], liens=l)
 
 # chariot à brides sur galets, bac de trempe et palan chargé, à droite du passage
 L = Lot('Chariot_brides')
 bx(L, 318, 424, 40, 180, 34, 44, 'fer_noir')
 for x in (322, 420):
-    for y in (58, 162): L.rev([(4, -5), (17, -5), (19, -2), (19, 5), (4, 5)], (x, y, 19), UX, 'fonte', 14)
+    for y in (58, 162): L.rev([(4, -5), (17, -5), (19, -2), (19, 5), (4, 5)], (x, y, 18.4), UX, 'fonte', 14)
 for y in (58, 162): L.cyl((316, y, 19), (426, y, 19), 3, 'acier', 8)
+[bx(L, x-4, x+4, y-6, y+6, 17, 35, 'fonte') for x in (332, 410) for y in (58, 162)]
 for y in (44, 176): L.barreau((320, y, 42), (320, y, 104), 5, 5, 'fer_noir', UX); L.barreau((422, y, 42), (422, y, 104), 5, 5, 'fer_noir', UX); L.cyl((320, y, 102), (422, y, 102), 2.6, 'laiton_mat', 8)
-for x, y, n in ((346, 76, 9), (394, 84, 7), (350, 132, 6), (392, 140, 11)):
-    for i in range(n): L.rev([(9, 0), (22, 0), (22, 6), (9, 6), (9, 0)], (x+(i % 3)*1.6, y-(i % 2)*2, 44+i*6.2), UZ, 'tole_rouillee' if (i+n) % 4 == 0 else 'acier', 12, False)
+for x, y, n in ((346, 76, 6), (394, 84, 4), (350, 132, 3), (392, 140, 8)):
+    for i in range(n): L.rev([(9, 0), (22, 0), (22, 6), (9, 6), (9, 0)], (x+(i % 3)*1.6, y-(i % 2)*2, 44+i*6.2), UZ, 'tole_rouillee' if (i+n) % 4 == 0 else 'acier', 9, False)
 L.fin()
 L = Lot('Bac_trempe'); x, y = 340, 268
 for a, b, c, d in ((-40, -34, -34, 34), (34, 40, -34, 34), (-34, 34, -34, -28), (-34, 34, 28, 34)): bx(L, x+a, x+b, y+c, y+d, 0, 74, 'fonte')
@@ -411,10 +416,25 @@ bx(L, 250, 455, 104, 116, 676, 692, 'fer_noir'); bx(L, 350, 380, 98, 122, 650, 6
 L.tube([(365, 110, 652), (365, 110, 330)], 1.6, 'acier', 6); L.rev([(12, -5), (8, 0), (12, 5)], (365, 110, 470), UY, 'fonte', 12)
 L.rev([(3, 0), (6, -8), (3, -16)], (365, 110, 330), UZ, 'laiton', 8)
 for a in (-1, 1): L.cyl((365, 110, 316), (365+a*20, 110, 270), 1.3, 'acier', 6)
-for i in range(6): L.rev([(12, 0), (30, 0), (30, 7), (12, 7), (12, 0)], (365, 110, 228+i*7.4), UZ, 'tole_rouillee' if i % 3 == 1 else 'acier', 16, False)
+for i in range(6): L.rev([(12, 0), (30, 0), (30, 7.6), (12, 7.6), (12, 0)], (365, 110, 228+i*7.4), UZ, 'tole_rouillee' if i % 3 == 1 else 'acier', 16, False)
 L.cyl((365, 110, 228), (365, 110, 272), 3, 'fer_noir', 8)
+L.rev([(1, -4), (26, -4), (26, 1), (1, 1)], (365, 110, 228), UZ, 'fer_noir', 12, False)
 L.fin()
 boite_col((372, 110, 55), (116, 156, 110)); boite_col((340, 268, 40), (84, 72, 80))
+
+# gabarits de brides accrochés par diamètre : au fond et au mur des clés
+def gabarits(L, o, u, d, places):
+    for du, z, r in places:
+        c = V3(o)+V3(u)*du+UZ*z
+        L.rev([(r*.62, 0), (r, 0), (r, 4), (r*.62, 4), (r*.62, 0)], c, d, 'tole_rouillee' if int(r) % 3 == 0 else 'acier', 8, False)
+        L.cyl(c+UZ*(r*.8+5), c+UZ*(r*.8+5)+V3(d)*(-3)+UZ*0, 1.6, 'fer_noir', 5); L.cyl(c+UZ*(r*.6)+V3(d)*2, c+UZ*(r*.8+5)+V3(d)*2, 1.2, 'fer_noir', 5)
+L = Lot('Gabarits')
+for z0, n in ((400, 3), (322, 3)):
+    bx(L, 100, 256, 894, 901, z0+38, z0+44, 'fer_noir')
+    gabarits(L, (0, 894, 0), UX, -UY, [(122+i*55, z0, 17+((i*2+z0) % 4)*2.6) for i in range(n)])
+bx(L, 494, 501, 292, 640, 296, 303, 'fer_noir')
+gabarits(L, (494, 0, 0), UY, -UX, [(318+i*59, 262, 16+(i*5 % 4)*3.4) for i in range(6)])
+L.fin()
 
 # =============================================================== 9. FAÇADE : coursive, pince, tuyaux, plaques, lumière
 coursive(F, 700, 960, sail=90, x=-40, pas=170, gc='tube', bouts='gd')
@@ -425,7 +445,7 @@ L = Lot('Tasseau_bride'); bx(L, -17, 33, -1, 3, 1036, 1060, 'fer_noir'); L.fin()
 plaque_id((8, -1.05, 1048), -UY, [('BRIDE 0732', 4), ('NE PAS JETER', 4.4)], 46, 16)
 echelle(pan((330, -2, 960)), 0, 0, 420, crinoline=False) if False else None
 # faisceau de la Veine et gaine de condensat le long de la façade haute
-porte_conduites(F, 930, z=904, lyres=(-190,), vannes=(-380, 300), purges=(410,), gaz=False, graine=3)
+porte_conduites(F, 930, z=904, lyres=(-190,), vannes=(300,), purges=(410,), gaz=False, graine=3)
 # accroche de la pince du syndicat : platine saine à (-560, 0, 640), renfort scellé derrière elle
 L = Lot('Platine_pince'); bx(L, -590, -530, -3, 2, 724, 800, 'fer_noir'); [L.boulon((x, -3, z), FY, 2.6) for x in (-584, -536) for z in (730, 794)]; L.fin()
 ancre('accroche', (-560, -2, 640), (0, -1, 0), sorte='pince')
@@ -469,7 +489,8 @@ for i, (x, y) in enumerate(((-188, 12), (-72, 12), (50, 12), (168, 12))):
     for a in (-19, 19):
         for b in (8, 27): L.boulon((x+a, y-15, zb+b), FY, 1.4, 'acier')
     L.cyl((x+10, y, zb+44), (x+10, y, zb+66), 3.4, 'cuivre', 8); L.rev([(7, 0), (.5, 5)], (x+10, y, zb+66), UZ, 'cuivre', 8)
-    bx(L, x+6, x+19, y-17, y-15, zb+9, zb+29, 'email_blanc'); for a in (-1, 1):
+    bx(L, x+6, x+19, y-17, y-15, zb+9, zb+29, 'email_blanc')
+    for a in (-1, 1):
         for k in range(5): bx(L, x+a*(27+k*5.5)-1, x+a*(27+k*5.5)+1, y-17, y+17, zb+2, zb+42, 'cuivre')
         L.cyl((x+a*22, y, zb+20), (x+a*49, y, zb+20), 2.2, 'cuivre', 6)
     L.fin()
@@ -493,7 +514,7 @@ L = Lot('Tete_tour')
 x0, x1, y0, y1, z0, z1 = -830, -448, -76, 420, 1806, 1952
 bx(L, x0, x1, y0, y1, z0, z1, 'tole')
 for z in (z0, z1-10): bx(L, x0-2, x1+6, y0-6, y1+4, z, z+12, 'fer_noir')
-for x in np.linspace(x0+5, x1-5, 5): bx(L, x-5, x+5, y0-4, y0+2, z0, z1, 'fer_noir'); L.couture((x, y0-4.5, z0+18), (x, y0-4.5, z1-18), 16, 1.8, 'acier', FY, True)
+for x in np.linspace(x0+5, x1-5, 5): bx(L, x-5, x+5, y0-4, y0+2, z0, z1, 'fer_noir'); L.couture((x, y0-3.6, z0+18), (x, y0-3.6, z1-18), 40, 1.8, 'acier', FY, True)
 for x in np.linspace(x0+52, x1-52, 4):
     for k in range(6): bx(L, x-30, x+30, y0-5, y0+1, z0+30+k*16, z0+38+k*16, 'trou' if k % 2 else 'cuivre')
 for x in (-818, -720, -590, -482):
@@ -510,11 +531,11 @@ for z in (40, 440):
     for s in (-1, 1): L.barreau((DX_+s*42, -2, 640+z-80), (DX_+s*42, DY_+14, 640+z-8), 9, 9, 'fer_noir', UX); bx(L, DX_+s*42-7, DX_+s*42+7, DY_, 1, 640+z-8, 640+z+8, 'fer_noir')
 L.cyl(o+UZ*546, o+UZ*584, 8, 'laiton', 10); L.rev([(8, 0), (17, 8), (17, 26), (7, 34), (3, 46)], o+UZ*580, UZ, 'laiton', 14); L.barreau(o+UZ*622, o+V3((48, -6, 612)), 3, 2, 'fer_noir', UZ); L.rev([(3, -7), (9, 0), (3, 7)], o+V3((50, -6, 610)), UZ, 'fonte', 10)
 L.fin()
-for z, r_, v in ((960, 24, 1.7), (805, 15, 2.3)): cadran(repere((DX_, DY_-57, z), -UY), r_, 16, 12, 10, animer=(.04, v))
+for z, r_, v in ((960, 24, 1.7), (805, 15, 2.3)): cadran(repere((DX_, DY_-54.5, z), -UY), r_, 16, 12, 10, animer=(.04, v))
 vapeur((DX_, DY_, 1275), (.1, -.3, 1), .8, .18, 1.0, 'vapeur', .25)
 conduite([(TX+20, -16, 200), (TX+20, -16, 380), (DX_, DY_, 450), (DX_, DY_, 596)], 9, 'cuivre', coude=22)
 conduite([(DX_+50, DY_, 900), (-640, DY_, 900), (-640, -20, 904), (-466, -20, 904)], 9, 'cuivre', coude=18)
-for q in ((DX_, DY_, 560), (-600, -20, 904)): bride(q, UZ if q[2] < 700 else UX, 9)
+for q in ((DX_, DY_, 560), (-600, -20, 904)): bride(q, UZ if q[2] < 700 else UX, 9, n=6)
 
 # cheminée de 5 m sur la tour, haubanée
 haute_cheminee((-734, 390, TH-8), h=398, r0=52, r1=38, socle=110, n=14, echelle_=True, graine=3, detail=0)
@@ -557,6 +578,5 @@ bouquet_cheminees((600, 1150, 1150), (300, 390, 250), 17, graine=4, fumee=1)
 L = Lot('Socle_bouquet'); bx(L, 470, 720, 1090, 1210, 940, 1152, BR); bx(L, 462, 728, 1082, 1218, 1148, 1162, 'pierre'); L.fin()
 souche((-650, 900, 1135), 130, 64, 150, 3, graine=2, fumee=1)
 reservoir((-260, 1500, 1075), 280, 70, 190, lacet=0, graine=6, detail=0)
-lucarne(pan((300, 1900, 0), (0, 1, 0)), 0, 976, 120, 130, 170, graine=2, allumee=.6)
 depot(-470, -230, 0, 24, EG+2, 4, 'neige', 3) if False else None
 exporter(dict(titre='La Loge des Bras', resume='Atelier de brides de la Fonderie, où le syndicat des Bras se réunit sous sa poutre', fiche='docs/ville/interieurs/loge-des-bras.md'), taille=(1660, 0, 2340), tolerer=('Graduation',))   # graduations : peintes sur l'émail du cadran

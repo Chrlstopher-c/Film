@@ -385,11 +385,11 @@ for y in (307, 314): L.cyl((-556, y, 0), (-556, y, 110), 1.4, 'fer_noir', 6)
 L.boite(-558, -554, 303, 317, 108, 112, 'laiton_mat'); L.col(-560, -552, 303, 316, 0, 112); L.fin()
 boite_col((-448, 56, 50), (204, 46, 100))
 L = Lot('Pupitre')                                     # le siège du prêteur et son pupitre à reçus de fer-blanc
-L.rev([(17, 0), (15, 3), (3.4, 6), (3, 46), (17, 48), (17, 52), (14, 53)], (-420, 140, 1), UZ, 'fonte', 14)
+L.rev([(17, 0), (15, 3), (3.4, 6), (3, 46), (17, 48), (17, 52), (14, 53)], (-420, 170, 1), UZ, 'fonte', 14)
 L.boite(-330, -262, 110, 160, 92, 96, 'tole'); L.boite(-300, -292, 130, 140, 1, 92, 'fonte'); L.boite(-316, -276, 118, 152, 0, 4, 'fonte')
 for i in range(9): L.boite(-322+rg.uniform(-2, 2), -286+rg.uniform(-2, 2), 118+rg.uniform(-2, 2), 148+rg.uniform(-2, 2), 96+i*.9, 96.8+i*.9, 'fer_blanc')
-L.cyl((-272, 150, 96), (-272, 150, 108), 1, 'acier', 5); L.col(-437, -403, 123, 157, 0, 53); L.col(-332, -262, 110, 160, 0, 96); L.fin()
-ancre('poste', (-420, 118, 0), (0, -1, 0), metier='preteur'); ancre('assise', (-420, 140, 53), (0, -1, 0))
+L.cyl((-272, 150, 96), (-272, 150, 108), 1, 'acier', 5); L.col(-437, -403, 153, 187, 0, 53); L.col(-332, -262, 110, 160, 0, 96); L.fin()
+ancre('poste', (-420, 118, 0), (0, -1, 0), metier='preteur'); ancre('assise', (-420, 170, 53), (0, -1, 0))
 # réserve du jour : tringle à gages derrière le prêteur, casiers
 L = Lot('Tringle'); L.cyl((-530, 384, 236), (-214, 384, 236), 2.4, 'acier', 8); [L.boite(x-2, x+2, 382, 408, 232, 240, 'fer_noir') for x in (-528, -372, -216)]
 for i, x in enumerate((-495, -370)):

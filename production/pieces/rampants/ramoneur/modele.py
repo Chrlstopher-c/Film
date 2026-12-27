@@ -403,7 +403,7 @@ def _pose(haut, pitch, yaw, off, dz, rq, seau, vol, gr, leve, paup):
     Cn, Dn = chaine_pose(pitch, yaw, off, dz, leve)
     for k in (3, 2, 1, 0, 4, 5): orienter(A[k], C[k], C[k]+D[k], Cn[k], Cn[k]+Dn[k])
     bpy.context.view_layer.update()
-    q = Q+(Cn[5]-Dn[5]*DEMI)-ar(5); q = q+V3((0,0,haut)); orienter(pQ, Q, Q+UZ, q, q+V3((math.sin(rad(rq))*.6, math.sin(rad(rq)), math.cos(rad(rq)))))
+    q = Q+(Cn[5]-Dn[5]*DEMI)-ar(5); q = q+V3((0,0,haut-leve[5])); orienter(pQ, Q, Q+UZ, q, q+V3((math.sin(rad(rq))*.6, math.sin(rad(rq)), math.cos(rad(rq)))))
     tourner(pS, x=seau); tourner(pP, z=paup)
     for v, a in zip(VOLETS, vol): tourner(v, y=0, z=0, x=0) if not a else tourner(v, z=-a)
     for i, (k, g) in enumerate(GRIFFES):
@@ -419,7 +419,7 @@ def saut(t, t0, d):
 def marche(t):
     off = []; leve = []
     for k in R6:
-        u = min(1., max(0., t*6-k)); off.append(3.5*(lisse_(u)-t)); leve.append(5.5*math.sin(math.pi*u)**2)
+        u = min(1., max(0., t*6-k)); off.append(3.5*(lisse_(u)-t)); d_ = (t*6-k-.5+3) % 6-3; leve.append(7.5*(1, 1, 1, 1, .8, .3)[k]*math.cos(math.pi*d_/6)**2)   # une bosse large qui descend le corps, sans ouvrir les soufflets
     def gr(k, j):
         u = (t-k/6.) % 1.                                              # la came tire le câble avant la translation, le lâche après
         if u < 1/6.+.06: return 50.
