@@ -9,7 +9,7 @@ export interface Cond {
   repeter?: { lieu: string; nom: string; n: number; delai?: number }
   rythme?: { lieux: string[]; n: number; periode: number; ouvert: number; nom: string }
   porter?: { de: string; vers: string; n: number; prendre: string; poser: string; allure: number }
-  immobile?: { lieu: string; duree: number; rayon?: number }
+  immobile?: { lieu: string; duree: number; rayon?: number; /** l'acteur que le corps abrite de son flanc gauche tant qu'il ne bouge pas */ abriter?: string }
   temps?: number; heure?: number; fini?: boolean
   drapeau?: string; vaut?: Val; non?: Cond; entre?: number[]
 }

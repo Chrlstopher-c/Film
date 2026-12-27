@@ -25,6 +25,8 @@ export class Recit {
 
   get etape() { return this.etat.etape }
   get drapeaux() { return this.etat.drapeaux }
+  /** qui le corps abrite en ce moment, s'il est dans une étape qui le demande */
+  get abri() { return this.demarre && this.phase === 'jeu' ? this.courant()[1].fin.immobile?.abriter ?? null : null }
   get chapitres() { return this.sc.chapitres.map(c => ({ id: c.id, titre: c.titre })) }
   /** 1 bien chaud, 0 figé ; ne bouge que pendant la coupure */
   get chaleur() { return this.etat.chaleur }

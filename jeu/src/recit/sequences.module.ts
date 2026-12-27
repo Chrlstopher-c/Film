@@ -9,6 +9,7 @@ import type { Exemplaire } from '../rendu/lots'
 import type { Source } from '../rendu/moteur'
 import { creerPrise, main, type Cote } from '../monde/pieces-outils'
 import { PELLE_AU_BRAS } from '../monde/pieces-citees'
+import { creerCharge } from '../monde/pieces-outils'
 import { Fabrique } from '../rendu/fabrique'
 import { FOYERS, point } from '../monde/plan'
 import { plan as quartier } from '../monde/chargeur'
@@ -26,6 +27,7 @@ const DEF = brut as unknown as Donnees
 
 interface Figurant {
   id: string; def: ActeurDef; piece: Piece; ex: Exemplaire; foule: Acteur | null; pos: THREE.Vector3; cap: number; echelle: THREE.Vector3; vise: THREE.Vector3 | null; vitesse: number; cycle: string; cadence: number; parle: number
+  /** la pelletée sur le fer, quand l'acteur est une pelle */ houille?: Exemplaire
   /** déplacement d'objet à durée fixe */ de: THREE.Vector3; a: THREE.Vector3; tm: number; dm: number
   /** changement d'échelle */ e0: THREE.Vector3; e1: THREE.Vector3; te: number; de_: number
   plis: { os: string; deg: number; d0: number; d1: number; axe: 'x' | 'y' | 'z' }[]; tp: number; dp: number; tourne: number; axe: 'x' | 'y' | 'z'; angle: number
@@ -82,6 +84,7 @@ class Lecteur {
     this.jeu.monde.pieces.set(nom, p); return p
   }
   private async preparer(id: string, s: SequenceDef) {
+    if (Object.values(s.acteurs ?? {}).some(d => d.piece === 'pelle_charbon')) { const p = await this.piece('tas_charbon'); this.tas = this.absente('tas_charbon') ? null : p }
     const m = new Map<string, { piece: Piece; echelle: number }>()
     for (const [n, d] of Object.entries(s.acteurs ?? {})) {
       for (const x of [d.si_absent, (d.pos as any)?.p]) if (x) await this.piece(x)
@@ -176,7 +179,7 @@ class Lecteur {
   }
   private congedier() {
     const F = this.jeu.services.foule
-    for (const f of this.acteurs.values()) { if (f.emprunte) f.foule?.relacher(); else if (f.foule) F?.retirer(f.foule); else f.ex.lot.retirer(f.ex) }
+    for (const f of this.acteurs.values()) { if (f.emprunte) f.foule?.relacher(); else if (f.foule) F?.retirer(f.foule); else f.ex.lot.retirer(f.ex); f.houille?.lot.retirer(f.houille) }
     this.acteurs.clear()
   }
 
@@ -211,8 +214,9 @@ class Lecteur {
     if (!c.some(x => x.nom === nom)) nom = c.some(x => x.nom === 'repos') ? 'repos' : c[0]?.nom ?? nom
     f.cycle = nom; f.ex.jouer(nom, net ? 0 : .3); f.foule?.jouer(nom)
     // départ décalé d'un acteur à l'autre, toujours le même
-    const d = f.ex.lot.piece.clips.find(x => x.nom === nom)?.duree ?? 1
-    f.ta = f.def.fige !== undefined && nom === (f.def.cycle ?? 'repos') ? f.def.fige : (this.acteurs.size * .618 % 1) * d
+    const k = f.ex.lot.piece.clips.find(x => x.nom === nom), d = k?.duree ?? 1
+    // un geste joué une fois part de son début
+    f.ta = f.def.fige !== undefined && nom === (f.def.cycle ?? 'repos') ? f.def.fige : k && !k.boucle ? 0 : f.def.depart ?? (this.acteurs.size * .618 % 1) * d
     f.ex.ta = f.ta % d
   }
   private placer(f: Figurant) {
@@ -223,7 +227,7 @@ class Lecteur {
       if (f.def.piece && f.piece.nom === f.def.piece) {
         if (f.def.piece === 'pelle_charbon' && h.piece.os.some(o => PELLE_AU_BRAS.includes(o.nom))) { f.ex.visible = false; return }
         const cote: Cote | null = /main_-1|poignet_D/.test(f.def.tenu[1]) ? 'droite' : /main_1|poignet_G/.test(f.def.tenu[1]) ? 'gauche' : null
-        if (cote && main(h.piece, cote)) { this.matriceDe(h, M); this.prendre(f.ex, h.ex, M, cote, f.def.piece === 'pelle_charbon'); f.pos.set(f.ex.cx, f.ex.cy, f.ex.cz); return }
+        if (cote && main(h.piece, cote)) { this.matriceDe(h, M); this.prendre(f.ex, h.ex, M, cote, f.def.piece === 'pelle_charbon'); if (f.def.piece === 'pelle_charbon') this.garnir(f, h); f.pos.set(f.ex.cx, f.ex.cy, f.ex.cz); return }
       }
       const p = h.piece, b = p.os.findIndex(o => new RegExp(`^(${f.def.tenu![1]})$`).test(o.nom)), c = h.ex.a
       this.matriceDe(h, M)
@@ -235,6 +239,11 @@ class Lecteur {
     f.ex.matrice(M)
   }
   private prendre = creerPrise()
+  private tas: Piece | null = null; private charger = creerCharge()
+  private garnir(f: Figurant, h: Figurant) {
+    if (!f.houille && this.tas) { f.houille = this.jeu.magasin.lot(this.tas).ajouter(); f.houille.fixe = false }
+    if (f.houille) this.charger(f.houille, f.ex, h.ex)
+  }
   private mat = new THREE.Matrix4(); private mat2 = new THREE.Matrix4(); private q = new THREE.Quaternion()
   private matriceDe(f: Figurant, M: THREE.Matrix4) { return M.compose(f.pos, this.q.setFromAxisAngle(HAUT, f.cap), f.echelle) }
 

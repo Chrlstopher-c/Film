@@ -61,12 +61,26 @@ export function creerPrise() {
     if (prise && seconde && autre) {
       Q.fromArray(autre.pos).applyMatrix4(M.multiplyMatrices(H, matriceOs(porteur, autre.os, O)))
       de.fromArray(seconde.pos).sub(tmp.fromArray(prise.pos)).normalize(); vers.subVectors(Q, P).normalize()
-      // le lacet d'abord, pour que le fer reste à plat ; puis l'axe du manche vers l'autre main
-      q.setFromUnitVectors(tmp.copy(de).applyQuaternion(monde), vers).multiply(monde)
+      // le fer reste à plat quel que soit le poignet : le lacet et la pente viennent de la ligne des deux mains
+      q.setFromAxisAngle(tmp.set(0, 1, 0), Math.atan2(vers.x, vers.z) - Math.atan2(de.x, de.z)).multiply(monde.setFromAxisAngle(tmp.set(1, 0, 0), Math.atan2(de.y, de.z) - Math.asin(vers.y)))
     } else q.copy(monde)
     M.compose(P, q, S)
     if (prise) M.multiply(T.makeTranslation(-prise.pos[0], -prise.pos[1], -prise.pos[2]))
     else { const [a, b] = [objet.lot.piece.min, objet.lot.piece.max]; M.multiply(T.makeTranslation(-(a[0] + b[0]) / 2, -(a[1] + b[1]) / 2, -(a[2] + b[2]) / 2)) }
     objet.matrice(M); return true
+  }
+}
+
+/** la houille sur le fer de la pelle : présente entre la plongée et le versement du cycle « travail » du porteur.
+ *  charge : un exemplaire de tas_charbon, réduit à la taille d'une pelletée. */
+export function creerCharge() {
+  const M = new THREE.Matrix4(), T = new THREE.Matrix4()
+  const lisse = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k) }
+  return (charge: Exemplaire, pelle: Exemplaire, porteur: Exemplaire): void => {
+    const c = porteur.a, k = c && c.nom === 'travail' ? porteur.ta / c.duree : 0, plein = lisse(.29, .37, k) * (1 - lisse(.75, .81, k))
+    charge.visible = pelle.visible && plein > .02; if (!charge.visible) return
+    const m = pelle.m; M.set(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], 0, 0, 0, 1)
+    // au fond du fer, devant le dosseret ; au versement le tas glisse vers le tranchant
+    M.multiply(T.makeTranslation(0, -.44, .92 + .16 * lisse(.73, .81, k))).multiply(T.makeScale(.135 * plein, .27 * plein, .21 * plein)); charge.matrice(M)
   }
 }

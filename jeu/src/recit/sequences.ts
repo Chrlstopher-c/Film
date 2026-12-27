@@ -15,7 +15,7 @@ export type Pli = [string, number, ('x' | 'y' | 'z')?]
 export interface ActeurDef {
   piece?: string; /** pièce de remplacement tant que la vraie n'existe pas */ repli?: string; echelle?: number; echelle_repli?: number
   boites?: Boite[]; /** texte frappé en relief */ texte?: string; corps?: number; mat?: number; relief?: number
-  pos: Point; cap?: number; vers?: Point; cycle?: string; fige?: number; cadence?: number; cache?: boolean; pose?: Pli[]
+  pos: Point; cap?: number; vers?: Point; cycle?: string; fige?: number; /** instant du cycle à l'entrée en scène, en secondes, pour caler un geste sur un son */ depart?: number; cadence?: number; cache?: boolean; pose?: Pli[]
   /** suit un os : [acteur, os] */ tenu?: [string, string]
   /** prend un habitant de cette pièce s'il en passe un */ emprunte?: boolean
   /** n'existe que si la pièce manque encore */ si_absent?: string; /** n'existe que si le service manque */ sans_service?: string

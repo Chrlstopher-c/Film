@@ -599,6 +599,11 @@ class Corps:
         G, u = V3(G), V3(u).normalized(); S1 = c.pt(ep.parent, S0); l1, l2 = (E0-S0).length, (W0-E0).length; v = (G-S1); h1 = (v-u*v.dot(u)).normalized(); h1 = (h1+V3((0,-.25,-.35))).normalized(); h1 = (h1-u*h1.dot(u)).normalized(); W1 = G-h1*por; d = W1-S1; L = min(d.length, (l1+l2)*.985); W1 = S1+d.normalized()*L; E1 = cinematique2(S1, W1, l1, l2, V3((s*(.55+bas),.55,-.75))); n = -nrm(S1, E1, W1); g1 = u if u.x > 0 else -u
         c.pose(ep, base3(S1, E1-S1, n)@base3(S0, E0-S0, ax).inverted()@MON[ep.name]); c.pose(co, base3(E1, W1-E1, n)@base3(E0, W0-E0, ax).inverted()@MON[co.name]); c.pose(po, base3(W1, g1, h1)@base3(W0, g0, h0).inverted()@MON[po.name])
         if s < 0: a = (c.monde(clD).to_3x3().inverted()@(E1-S1)); b = E0-S0; c.met(pigE, LOC[pigE.name]@Matrix.Rotation((math.atan2(a.y, -a.z)-math.atan2(b.y, -b.z))*60/14, 4, 'Z'))
+    def enlace(c, s, W, pole, h, g):
+        """poignet de côté s en W, coude vers pole, main tournée selon h, axe de prise g"""
+        S0, E0, W0, ax, ep, co, po, h0, g0 = (SD, ED, WD, axD, epD, coD, poD, hD, gD) if s < 0 else (SG, EG, WG, axG, epG, coG, poG, hG, gG)
+        S1 = c.pt(ep.parent, S0); l1, l2 = (E0-S0).length, (W0-E0).length; d = V3(W)-S1; W1 = S1+d.normalized()*min(d.length, (l1+l2)*.985); E1 = cinematique2(S1, W1, l1, l2, V3(pole)); n = -nrm(S1, E1, W1)
+        c.pose(ep, base3(S1, E1-S1, n)@base3(S0, E0-S0, ax).inverted()@MON[ep.name]); c.pose(co, base3(E1, W1-E1, n)@base3(E0, W0-E0, ax).inverted()@MON[co.name]); c.pose(po, base3(W1, V3(g), V3(h))@base3(W0, g0, h0).inverted()@MON[po.name])
     def doigts(c, k, pouce_=None):
         for i, dg in enumerate(doigtsD):
             for q, a in zip(dg, (52,58,34)): c.met(q, LOC[q.name]@Matrix.Rotation(math.radians(a*(k[i] if isinstance(k, (tuple, list)) else k)), 4, 'Z'))
@@ -661,14 +666,49 @@ def marche(t, M_=MAR, B_=BM, k=1.):
     c.bras(-1, 21*k*math.cos(2*math.pi*(t-.03))-3, 3, 0, 20-12*k*math.cos(2*math.pi*(t-.10)), -4, 0, 4); c.doigts(.5, .4); c.bras(1, -9*k*math.cos(2*math.pi*(t-.09))-5, -2, 0, 26-5*k*math.cos(2*math.pi*(t-.16))); c.pince(-.2)
     a = c.jambe(-1, *pas_(M_['D'], M_['V'], t)); b = c.jambe(1, *pas_(M_['G'], M_['V'], t), rz=4*bosse_(t, .05, .55)); c.visage(.2 if k == 1 else .75, .75*bosse_(t, .56, .62) if k == 1 else .8+.2*onde(t), 0, 1.+max(0, ch)*1.2 if k == 1 else 5+2*onde(t)); c.pend(a, b, 5*k*onde(t, 1, .1)+ch*2, 3*k*onde(t, 1, .3))
 
-# pelletage : la droite part, la gauche suit ; manche tenu en deux points distants de 42 cm
-PEL_P = ((0,(-13,-44,90)), (.12,(-17,-38,87)), (.30,(-7,-70,54)), (.38,(-7,-73,56)), (.52,(-14,-62,85)), (.62,(-29,-50,97)), (.73,(1,-71,109)), (.80,(2,-70,108)), (.92,(-10,-52,95)))
-PEL_U = ((0,(-.86,-.32,-.40)), (.12,(-.85,-.30,-.42)), (.30,(-.62,-.60,-.50)), (.38,(-.62,-.66,-.42)), (.52,(-.78,-.60,-.16)), (.62,(-.88,-.46,.04)), (.73,(-.60,-.78,.16)), (.80,(-.58,-.80,.12)), (.92,(-.80,-.48,-.28)))
+# pelletage (travail) : charger à gauche, pivoter, verser au gueulard, revenir. Repère du torse tourné : R la main droite (poignée),
+# u l'axe du manche vers le fer ; la main gauche est ECART plus loin, le fer à 105 cm de la droite. Le gueulard est à 135 cm devant.
+ECART = 42.7
+PEL_R = ((0,(-17,-17,95)), (.14,(-18,-4,91)), (.27,(-16,-13,79)), (.36,(-17,-18,73)), (.44,(-17,-11,73)), (.55,(-19,-8,93)), (.64,(-21,-2,103)), (.73,(-4,-25,111)), (.80,(-3,-25,125)), (.90,(-14,-18,106)))
+PEL_U = ((0,(.18,-.93,-.32)), (.14,(.28,-.80,-.52)), (.27,(.25,-.74,-.62)), (.36,(.25,-.85,-.46)), (.44,(.24,-.95,-.18)), (.55,(.20,-.97,-.10)), (.64,(.14,-.99,.02)), (.73,(.04,-1.,.05)), (.80,(.02,-.95,-.28)), (.90,(.20,-.92,-.32)))
 def travail(t):
-    c = Corps(); f = cle(t, ((0,8), (.12,6), (.31,33), (.38,32), (.52,12), (.62,4), (.73,15), (.80,14), (.92,8))); z = cle(t, ((0,-4), (.12,-3.5), (.31,-16), (.38,-15), (.52,-5), (.62,-4), (.74,-6), (.92,-4))); tw = cle(t, ((0,4), (.12,8), (.31,-4), (.40,-3), (.62,24), (.73,-16), (.81,-18), (.94,4))); av = cle(t, ((0,2), (.12,5), (.31,-5), (.5,2), (.62,6), (.74,-7), (.82,-6), (.95,2)))
-    b_ = (cle(t, ((0,0), (.31,1.5), (.62,-4), (.74,3), (.95,0))), av, z, f*.3, 0, tw*.25); ps = ((-1, (-3,-15,0,0)), (1, (4,12,0,0))); c.tourne(rac, f*.3, 0, tw*.25, (b_[0], b_[1], assise(c, b_, ps))); c.tourne(lom, f*.25, 0, tw*.2); c.tourne(tr_, f*.45, 0, tw*.55); c.tourne(clD, d=(0,-1.2*bosse_(t, .2, .45),.8*bosse_(t, .45, .8))); c.tourne(clG, d=(0,0,-.8+1.*bosse_(t, .5, .85)))
-    P, u = cour(t, PEL_P), cour(t, PEL_U).normalized(); u2 = cour((t-.022) % 1, PEL_U).normalized(); c.tient(-1, P, u); c.tient(1, P-u2*42, u2, .1); c.doigts(1.02, 1.); c.pince(-.95)
-    c.tourne(cou, -f*.35, 0, -tw*.2); c.tourne(tete, -f*.35+cle(t, ((0,8), (.31,14), (.52,16), (.73,4), (.92,8))), 0, -tw*.35); a = c.jambe(-1, -3, -15, rz=-4); b = c.jambe(1, 4, 12, rz=10); fe = bosse_(t, .68, .86); c.visage(.9*fe+.15, .95*fe, 0, .3+2.2*bosse_(t, .72, .8)); c.pend(a, b, 4*onde(t, 1, .1), 3*onde(t, 1, .4))
+    c = Corps()
+    tw = cle(t, ((0,8), (.14,40), (.27,52), (.36,54), (.44,50), (.55,26), (.64,-6), (.73,-6), (.80,-6), (.90,-2)))        # pivot du buste et du bassin
+    f = cle(t, ((0,8), (.14,22), (.27,40), (.36,43), (.44,34), (.55,15), (.64,4), (.73,24), (.80,26), (.90,12)))          # le dos se plie
+    bz = cle(t, ((0,-4), (.14,-9), (.27,-17), (.36,-19), (.44,-16), (.55,-7), (.64,-9), (.73,-11), (.80,-10), (.90,-5)))    # les genoux
+    bx = cle(t, ((0,0), (.14,6), (.27,10), (.36,11), (.44,9), (.55,3), (.64,-5), (.73,-2), (.90,0)))                        # poids d'une jambe à l'autre
+    by = cle(t, ((0,0), (.27,-2), (.36,-4), (.55,1), (.64,6), (.73,-10), (.80,-10), (.90,-3)))                              # recul d'élan puis fente
+    b_ = (bx, by, bz, f*.25, bx*.25, tw*.4); ps = ((-1, (-5,9,0,0)), (1, (9,-13,0,0,26)))
+    c.tourne(rac, f*.25, bx*.25, tw*.4, (bx, by, assise(c, b_, ps))); c.tourne(lom, f*.3, 0, tw*.22); c.tourne(tr_, f*.45, -bx*.2, tw*.38)
+    c.tourne(clD, d=(0,-1.6*bosse_(t, .64, .86),1.2*bosse_(t, .42, .66))); c.tourne(clG, d=(0,-1.2*bosse_(t, .2, .42),-.8+1.6*bosse_(t, .4, .66)))
+    Q = rot(tw, UZ); R, u = Q@cour(t, PEL_R), (Q@cour(t, PEL_U)).normalized(); c.tient(-1, R, u); c.tient(1, R+u*ECART, u, .1); c.doigts(1.02, 1.); c.pince(-.95)
+    c.tourne(cou, -f*.3, 0, tw*.1); c.tourne(tete, -f*.3+cle(t, ((0,8), (.27,16), (.44,18), (.64,3), (.73,6), (.85,10))), 0, cle(t, ((0,0), (.14,10), (.44,8), (.60,-4), (.90,0))))
+    a = c.jambe(-1, -5, 9, rx=16*bosse_(t, .16, .52), rz=cle(t, ((0,6), (.3,20), (.6,0), (.85,0)))); b = c.jambe(1, 9, -13, rz=26)
+    fe = bosse_(t, .72, .90); c.visage(.9*fe+.15, .95*fe, 0, .3+2.2*bosse_(t, .34, .5)+1.5*bosse_(t, .70, .8)); c.pend(a, b, 4*onde(t, 1, .1)+tw*.06, 3*onde(t, 1, .4))
+
+# se pencher et abriter : il se tasse, pivote l'épaule gauche derrière la petite (à sa gauche, +x) et passe le bras de fer dans son dos
+def abri(c, k, a, so=0., tr=0.):
+    """k : le corps descend (0 à 1) ; a : le bras gauche contourne (0 à 1) ; so : souffle ; tr : frisson"""
+    b_ = (5*k, 4*k, -2-27*k, 7*k, 3*k, 14*k); ps = ((-1, (-3,-17*k,0,0)), (1, (-1,9*k,0,0,14*k)))
+    c.tourne(rac, 7*k, 3*k, 14*k, (b_[0], b_[1], assise(c, b_, ps))); c.tourne(lom, 6*k+.4*so, 2*k, 11*k); c.tourne(tr_, 2+10*k+so+tr, 3*k, 17*k)
+    c.tourne(clD, d=(0,0,.3*so)); c.tourne(clG, d=(0,1.5*a,-.5+1.5*a+.2*so))
+    c.tourne(cou, 7*k, 0, 8*k); c.tourne(tete, 3+14*k+.5*so, 9*k, 24*k)
+    q = lisse_(min(1, a*1.6)); G = V3((-30,-24,62)); c.tient(-1, c.pt(poD, PRD).lerp(G, q), (c.pt(poD, PRD+gD)-c.pt(poD, PRD)).lerp(V3((1,0,.2)), q), .1); c.doigts(.45+.2*q, .45)
+    W = (WG*(1-a)**2+V3((68,32,112))*2*a*(1-a)+V3((68,13,70))*a*a)+V3((0, -.6*so, .5*so)); c.enlace(1, W, (EG-(SG+WG)/2).normalized().lerp(V3((.35,1,.15)), q), hG.lerp(V3((-.45,-.9,-.12)), q), gG); c.pince(.9*bosse_(a, .05, .75)+.25*a)
+    j = c.jambe(-1, -3, -17*k); l = c.jambe(1, -1, 9*k, rx=14*k); c.visage(.55*k, .35*k, 0, .6*k); c.pend(j, l, 1.2*so, 1.*so)
+def abriter(t): abri(Corps(), lisse_(min(1, t/.82)), lisse_(min(1, max(0, (t-.06)/.9))))
+def abrite(t): abri(Corps(), 1., 1., onde(t)*bosse_(t, 0., 1.)+.5*onde(t, 2), .5*tremble(t, 31)*bosse_(t, .2, .5))
+
+# la burette de la relève : la main droite la décroche de la ceinture et la porte à la bouche ; il n'y en a qu'une
+def boire(t):
+    c = Corps(); p = lisse_(min(1, t/.3)); m = lisse_(min(1, max(0, (t-.34)/.5))); v = lisse_(min(1, max(0, (t-.8)/.2))); c.tourne(rac, 1.5, 0, 0, (-1, 1, assise(c, (-1, 1, -1.4, 1.5, 0, 0), ((-1, (0,0,0,0)), (1, (0,0,0,0)))))); c.tourne(lom, 1-v); c.tourne(tr_, 2+3*p*(1-m)-2*v, 0, -4*p*(1-m))
+    c.tourne(cou, 2-5*m-3*v); c.tourne(tete, 3+9*p*(1-m)-6*m-7*v, 0, -12*p*(1-m))
+    bec, anse = V3((-26.4,-13.6,97.)), V3((-19.8,-9.8,95.)); R = rot(-30*v, (-.1,1,0))@rot(-153*m, UZ)
+    but = bec.lerp(c.pt(tete, CT+V3((-1.5,-12.5,-8.))), m)+V3((-16,-9,0))*math.sin(math.pi*m); W = tra(but)@R@tra(-bec)
+    G = W@anse; h = V3((.35,-.2,-.9)).lerp(V3((.95,-.2,.2)), m).normalized(); S1 = c.pt(clD, SD); G0 = c.pt(poD, PRD); G = G0.lerp(G, p); h = hD.lerp(h, p).normalized()
+    c.enlace(-1, G-h*15., (ED-(SD+WD)/2).normalized().lerp(V3((-1,.35,-.45)), p), h, gD.lerp(R@UZ, p)); c.doigts(.3+.6*p, .4+.5*p)
+    c.bras(1, -7, -1.5, 0, 24); a = c.jambe(-1); b = c.jambe(1); c.visage(.2+.5*v, .8*v, 0, 1+9*lisse_(min(1, max(0, (t-.6)/.3)))); c.pend(a, b)
+    if t > .3: c.pose(bur, W@MON[bur.name])                               # après pend, qui la fait pendre à la ceinture
 
 SYL = ((.02,14), (.055,3), (.09,20), (.14,5), (.17,17), (.215,2), (.25,2), (.40,2), (.43,22), (.475,6), (.51,15), (.55,3), (.585,19), (.63,8), (.66,24), (.72,2), (.98,2))
 def parle(t):
@@ -696,6 +736,7 @@ def salue(t):
     c = Corps(); e = cle(t, ((0,0), (.16,.62), (.22,.55), (.34,1.), (.38,.97), (.62,1.), (.84,.0))); c.tourne(rac, 1.5, 0, 0, (-1.2*e, 1, assise(c, (-1.2*e, 1, -1.3, 1.5, 0, 0), ((-1, (0,0,0,0)), (1, (0,0,0,0)))))); c.tourne(lom, 1-1.5*e); c.tourne(tr_, 2-3*e, -2*e, 5*e); c.tourne(cou, 2-2*e); c.tourne(tete, 3+5*bosse_(t, .36, .6), -4*e, 14*e*(1-bosse_(t, .4, .9)*.5)); c.tourne(clG, d=(0,0,3.*e)); c.bras(1, -7-58*e, -30*e, 22*e, 24+90*e, 0, 0, 0); c.pince(.8*e); c.bras(-1, -4, 2, 0, 16, -4); c.doigts(.45, .4); a = c.jambe(-1); b = c.jambe(1); c.visage(-.6*bosse_(t, .2, .7), -.9*e, .6*bosse_(t, .25, .6), 1); c.pend(a, b, 1.2*onde(t), onde(t, 1, .2))
 
 cycle('repos', 6., repos); cycle('marche', 40/24, marche, avance=1.02); cycle('travail', 3.25, travail); cycle('parle', 5., parle); cycle('recharge', 6., recharge); cycle('peur', 3.5, peur); cycle('froid', 5., froid); cycle('boite', 2.5, lambda t: marche(t, FAI, BF, .55), avance=.54); cycle('salue', 4., salue)
+cycle('abriter', 2.8, abriter, boucle=False); cycle('abrite', 5., abrite); cycle('boire', 2.2, boire, boucle=False)
 # <<FIN>>
 sortir()
 for o in list(bpy.context.scene.collection.objects):                      # allègement général : engrenages sans biseau, gros tours simplifiés

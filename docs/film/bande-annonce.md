@@ -59,8 +59,7 @@ Images et sons : dossier `FILM` (variable d'environnement), hors du dépôt. Un 
 ## Avant le tournage complet
 - Livrer les pièces 3D attendues, refaire la planche et revoir chaque cadre.
 - Plans 07 et 09 : la foule simulée est écartée de la façade 3 (`ecarte`) pour qu'on voie le héros.
-- Plan 14 : l'avis posé dans le quartier annonce la coupure de la « rue Basse » ; prévoir l'avis du quartier des Trois-Marteaux.
-- Plan 16 : le contact avec la petite se lit peu ; il faut un cycle « se pencher et abriter » pour le corps du 0417.
-- Plan 07 : le corps n'a pas de cycle de pelletage complet ; les braises et le son portent le geste.
-- Plan 01 : le bas du cadre est une brume nue ; à reprendre quand la Verrière et les silhouettes lointaines seront livrées.
+- Plan 07 : le cycle `travail` du 0417 charge au tas sur sa gauche, pivote et verse au gueulard ; `depart` le cale sur les deux sons de pelle.
+- Plan 16 : cycles `abriter` (une fois) puis `abrite` (tenu), les mêmes qu'au jeu à l'étape `5.tenir`.
+- Plan 01 : la caméra est descendue à 78 m pour garder les toits et les fumées des Arcades au premier plan.
 - Pas de flou de bougé : il doublerait au moins le temps de calcul.

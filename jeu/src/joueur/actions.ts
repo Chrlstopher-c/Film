@@ -104,7 +104,8 @@ export function boire(G: Gestes, s: Sujet): Action | null {
   const coule = (G.jeu.jour.courant > 0.5 ? 5 : 120) / G.jeu.allure
   const boit = (n: number, prix: number, motif: string) => {
     if (prix && !c.peutPayer(prix)) { G.avis(`${nf(prix)} th. Ni jeton ni crédit.`, 'danger'); return null }
-    G.geste('boire'); G.son('goutte', s.pos)
+    // l'huile se boit à la burette ; la louche d'eau va à la couronne, la burette reste à la ceinture
+    G.geste(n === 0 ? 'louche' : 'boire'); G.son('goutte', s.pos)
     return durer(G, 'boire', coule + 2.2, n === 0 ? 'La couronne se remplit' : 'La burette coule', () => {
       if (prix) c.payer(prix, motif)
       if (n === 0) c.remplirEau(); else c.boire(n)
@@ -124,7 +125,7 @@ export function boire(G: Gestes, s: Sujet): Action | null {
 export function bassin(G: Gestes, s: Sujet): Action | null {
   const c = G.corps
   if (c.eau > 0.97) { G.avis('Couronne pleine : 0,5 L.', 'danger'); return null }
-  G.geste('boire'); G.son('goutte', s.pos)
+  G.geste('louche'); G.son('goutte', s.pos)
   return durer(G, 'boire', 2.5, 'Couronne sous le bassin', () => { c.remplirEau(); G.avis('Couronne pleine : 0,5 L.') })
 }
 
@@ -173,7 +174,14 @@ export function pelleter(G: Gestes, s: Sujet): Action | null {
   // le récit peut imposer le rythme de sa porte en écoutant « agir »
   const pelle = new Pelle(s.info.periode, s.info.ouvert), porte: THREE.Vector3 = s.info.porte ?? s.pos, cap: number = s.info.cap ?? vers(s.pos, porte)
   G.tenir(true); G.placer(s.pos, cap); G.geste('pelleter', 'travail')
-  let ouverte = false, doigt = false, barre = ''
+  let ouverte = false, doigt = false, barre = '', geste = 0
+  // le cycle « travail » suit la main du joueur : plonger et charger tant qu'on tient, pivoter et verser au lâcher
+  const animer = (dt: number, lance: boolean) => {
+    const e = G.jeu.joueur.ex; if (e.a?.nom !== 'travail') return
+    if (lance) geste = Math.max(geste, .56)
+    if (geste >= .56) { geste += dt * G.allure / e.a.duree * 1.25; if (geste >= 1) geste = 0 } else geste = pelle.charge * .5
+    e.ta = geste * e.a.duree
+  }
   const bouche = porte.clone().setY(s.pos.y + 0.9)
   const fin = () => { G.lacher(); G.animer(s.pose, 'repos'); if (pelle.compte) G.avis(`${pelle.compte} pelletées, ${pelle.bonnes} en nappe.`) }
   return {
@@ -185,6 +193,7 @@ export function pelleter(G: Gestes, s: Sujet): Action | null {
       if (presse && !tenu) doigt = !doigt; else if (tenu) doigt = false
       const jet = pelle.avancer(dt, tenu || doigt, G.allure)
       if (pelle.porte !== ouverte) { ouverte = pelle.porte; G.son(ouverte ? 'porte_fonte' : 'porte_fonte_claque', porte, ouverte ? 0.8 : 0.6); if (ouverte) { G.animer(s.pose, 'ouvre', 'travail'); G.bouffee(bouche, 'braises', 1) } }
+      animer(dt, !!jet)
       if (jet) {
         G.son('pelletage', porte); if (jet.qualite > 0.3) G.bouffee(bouche, 'etincelles', jet.qualite * 2)
         G.avis(jet.motif, jet.qualite >= 0.5 ? 'info' : 'danger')

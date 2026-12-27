@@ -22,7 +22,7 @@ export const CITEES: Record<string, Citation> = {
   cuve_petite: {},
   seau_charbon: {},
   caisse_fer: {},
-  anselme: { clips: ['repos', 'marche', 'travail', 'recharge'], ancres: ['main:droite', 'main:gauche'] },
+  anselme: { clips: ['repos', 'marche', 'travail', 'recharge', 'abriter', 'abrite', 'boire'], ancres: ['main:droite', 'main:gauche'] },
   soixante_deux: { ancres: ['main:gauche'] },
   ajusteur: { ancres: ['main:gauche'] },
   chauffeur: { os: ['pelle'] },

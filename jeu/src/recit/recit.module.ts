@@ -127,6 +127,22 @@ export default {
     // une séquence a ses propres figurants : les nôtres sortent du champ
     jeu.bus.sur('sequence', s => { if (s.debut) for (const id of [...acteurs.keys()]) congedier(id); else aPlacer = true })
 
+    /** une étape « abriter » : sans pousser pour marcher, le corps se met à côté de l'autre, se penche et passe le bras derrière ; marcher le relève */
+    let abri = -1
+    const abriter = (dt: number) => {
+      const j = jeu.joueur, qui = moteur.abri, v = qui ? voulus.get(qui) : undefined, e = jeu.entrees
+      let tient = false
+      if (v && Math.abs(e.avance) + Math.abs(e.cote) <= .3 && j.ex.lot.piece.clips.some(c => c.nom === 'abriter')) {
+        // l'autre est à 46 cm sur sa gauche, 14 cm en avant, tous deux tournés du même côté
+        const cap = v.cap * Math.PI / 180, x = v.pos[0] - .46 * Math.cos(cap) - .14 * Math.sin(cap), z = v.pos[2] + .46 * Math.sin(cap) - .14 * Math.cos(cap)
+        if (Math.hypot(x - j.pos.x, z - j.pos.z) < (abri < 0 ? 1.2 : 1.5)) {
+          const k = Math.min(1, dt * 4); j.pos.x += (x - j.pos.x) * k; j.pos.z += (z - j.pos.z) * k; j.cap += Math.atan2(Math.sin(cap - j.cap), Math.cos(cap - j.cap)) * k
+          abri = Math.max(0, abri) + dt; j.geste = abri < 2.8 ? 'abriter' : 'abrite'; tient = true
+        }
+      }
+      if (!tient && abri >= 0) { abri = -1; if (j.geste === 'abriter' || j.geste === 'abrite') j.geste = null }
+    }
+
     /** sans module d'interactions : la cible la plus proche, et la touche E */
     const viser = () => {
       let m: CibleRecit | null = null, d = 1e9; const p = jeu.joueur.pos
@@ -149,6 +165,7 @@ export default {
         if (gesteT > 0 && (gesteT -= dt) <= 0) { jeu.joueur.geste = null; (jeu.services as { outilsMain?: OutilsMain }).outilsMain?.tenir('') }
         if (finTexte > 0 && (finTexte -= dt) <= 0) montrer('parole', '')
         moteur.avancer(dt)
+        abriter(dt)
         if (!jeu.services.interactions) viser()
       }
     }
