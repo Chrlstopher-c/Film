@@ -470,8 +470,8 @@ L.rev([(110, 0), (112, 16), (100, 20), (100, 240), (104, 246), (96, 268), (60, 2
 for z in (48, 118, 188, 236): L.rev([(101.5, -4), (101.5, 4)], (CX, CY, z), UZ, 'fer_noir', 20, False); L.rivets([(CX+102*math.cos(t), CY+102*math.sin(t), z+12) for t in np.linspace(-pi, pi, 26)[:-1]], (0, -1, 0), 1.8, 'fer_noir', True)
 L.bosse(CX-42, CX+42, 34, 110, 6, 'fonte', 2, CY-100); L.boite(CX-30, CX+30, CY-107.5, CY-106, 46, 92, 'braise'); [L.boite(x-2, x+2, CY-110, CY-108, 44, 94, 'fer_noir') for x in np.linspace(CX-28, CX+28, 6)]
 L.boite(CX-56, CX+56, CY-138, CY-100, 0, 8, 'fonte'); L.col(CX-108, CX+108, CY-108, CY+108, 0, 300); L.fin()
-L = Lot('Piquage'); L.cyl((CX+50, CY-99, 165), (CX+50, CY-80, 165), 4, 'laiton', 8); L.fin()
-cadran(base3((CX+50, CY-99, 165), UX, -UY), 15, 16, 12, 9.5, animer=(.05, .7))
+L = Lot('Piquage'); L.cyl((CX+50, CY-106, 165), (CX+50, CY-80, 165), 4, 'laiton', 8); L.fin()
+cadran(base3((CX+50, CY-97.5, 165), UX, -UY), 15, 16, 12, 9.5, animer=(.05, .7))
 volant((CX-58, CY-112, 165), (0, -1, 0), 13, tige=40)
 lampe((CX, CY-150, 70), 220, (1., .42, .12), 6., groupe='atelier'); vapeur((CX, CY-112, 70), (0, -1, .4), .15, .08, .4, 'braises', 0.)
 depot(CX+130, CX+300, 1760, 1915, 1.5, 55, 'cendre', 3)
@@ -480,7 +480,7 @@ rayonnage(pan((-330, MY1-40, 0)), 0, 200, 210, 4, 40, graine=8)
 poutre_i((MX0-2, 1500, 340), (MX1+2, 1500, 340), 14, 10)
 suspension((-480, 1500, 341), 90, 130, 8, 'atelier')
 ancre('poste', (CX, CY-175, 2), (0, 1, 0), metier='chauffeur')
-ancre('chemin', (-930, MY0-60, 0), id='porte_maison', liens='maison,sol', charge=600); ancre('chemin', (-930, 1420, 2), id='maison', liens='porte_maison', charge=600)
+ancre('chemin', (-930, MY0-60, 0), id='porte_maison', liens='maison,seuil', charge=600); ancre('chemin', (-930, 1420, 2), id='maison', liens='porte_maison', charge=600)
 # conduite de vapeur : chaudière -> mur est -> dos de la gaine -> cabane
 pts = [(CX, CY, 305), (CX, CY, 410), (CX, 1840, 410), (-200, 1840, 410), (380, 1840, 410), (380, 1390, 410), (380, 1390, HF-90), (380, 1205, HF-90), (380, 1205, PZ-30)]
 conduite(pts, 9, 'laine_laitier', ecrous=False, coude=28)
@@ -551,7 +551,7 @@ for k, (a, b, c, d) in enumerate(((-1190, -1100, 700, 800), (990, 1180, 1140, 12
 
 # pied du pylône : le peseur des Deux sur son cadran d'émail, la file et le bidon du liftier
 L = Lot('Peseur'); L.boite(GXm-13, GXm+13, GY0-18, GY0-7, 150, 182, 'fonte'); L.boite(GXm-4, GXm+4, GY0-12, GY0-6, 182, 200, 'fer_noir'); L.fin()
-cadran(base3((GXm, GY0-19, 168), UX, -UY), 13, 1200, 870, 410, animer=(.02, 1.1))
+cadran(base3((GXm, GY0-16.5, 168), UX, -UY), 13, 1200, 870, 410, animer=(.02, 1.1))
 for x in (555, 825): plancher(x-80, x+80, GY0-62, GY0-12, 1.6, pas=(80, 50), solives=False, col=False, graine=int(x))
 gc([(465, 1010, 0), (465, 940, 0)], h=100, pas=70); gc([(925, 1010, 0), (925, 940, 0)], h=100, pas=70)
 for k in range(3): ancre('file', (690, 1000-k*95, 0), (0, 1, 0), rang=k)
@@ -624,7 +624,7 @@ for x in (-412, -125, 162):
         L.rev([(14, 0), (14, 18), (8, 30), (7, 280), (13, 296), (13, 312)], (x, y, H), UZ, 'fonte', 8, False); L.col(x-9, x+9, y-9, y+9, H, H+300)
         L.barreau((x, y, H+230), (x+(60 if x < 0 else -60), y, H+296), 6, 6, 'fonte', UY)
 L.boite(-420, 170, 1072, 1086, H+292, H+312, 'fer_noir'); L.boite(-420, 170, 818, 832, H+292, H+312, 'fer_noir'); L.fin()
-L = Lot('Guichet_haut'); L.boite(-60, 90, 1000, 1070, H-3, H+105, 'peinture_verte'); L.boite(-66, 96, 992, 1000, H+105, H+112, 'laiton_mat'); L.boite(-60, 90, 1040, 1070, H+105, H+230, 'tole'); L.boite(-40, 70, 1036, 1040, H+125, H+185, ('lueur', .6)); L.boite(-70, 100, 992, 1074, H+230, H+242, 'zinc'); L.col(-60, 90, 1000, 1070, H, H+240); L.fin()
+L = Lot('Guichet_haut'); L.boite(-60, 90, 1000, 1070, H-9, H+105, 'peinture_verte'); L.boite(-66, 96, 992, 1004, H+102, H+112, 'laiton_mat'); L.boite(-60, 90, 1040, 1070, H+100, H+233, 'tole'); L.boite(-40, 70, 1036, 1040, H+125, H+185, ('lueur', .6)); L.boite(-70, 100, 992, 1074, H+230, H+242, 'zinc'); L.col(-60, 90, 1000, 1070, H, H+240); L.fin()
 CUX, CUY = -250., 420.
 L = Lot('Cuve_haute')
 for u in (-82, 82):
@@ -634,7 +634,7 @@ for a, b in (((-1, -1), (1, -1)), ((1, -1), (1, 1)), ((1, 1), (-1, 1)), ((-1, 1)
     L.barreau((CUX+a[0]*78, CUY+a[1]*78, H+236), (CUX+b[0]*70, CUY+b[1]*70, H+322), 4, 4, 'fer_noir', bouts=False)
 L.rev([(1, 322), (112, 330), (112, 560), (122, 566), (10, 650), (1, 652)], (CUX, CUY, H), UZ, 'tole', 18, False)
 for z in (356, 420, 500, 550): L.rev([(113, z-5), (116, z), (113, z+5)], (CUX, CUY, H), UZ, 'fer_noir', 18, False)
-L.rev([(115, 560), (123, 566), (120, 569)], (CUX, CUY, H), UZ, 'laiton_mat', 18, False); L.cyl((CUX, CUY, H+650), (CUX, CUY, H+720), 3, 'laiton', 6)
+L.rev([(110, 561), (124, 566), (105, 572)], (CUX, CUY, H), UZ, 'laiton_mat', 18, False); L.cyl((CUX, CUY, H+650), (CUX, CUY, H+720), 3, 'laiton', 6)
 L.boite(CUX-28, CUX+28, CUY-117, CUY-110, H+420, H+492, 'peinture_rouge'); L.cyl((CUX+60, CUY-97, H+340), (CUX+60, CUY-97, H+540), 2.5, 'laiton', 6)
 L.cyl((CUX, CUY, H), (CUX, CUY, H+326), 8, 'zinc', 9, False); L.fin()
 
@@ -649,7 +649,6 @@ for (a, za), (b, zb) in zip(arc, arc[1:]):
     L.add('peinture_noire', [(a, 1086, 345), (b, 1086, 345), (b, 1086, zb), (a, 1086, za)], [(0, 1, 2, 3), (3, 2, 1, 0)])
 L.barreau((390, 1080, 348), (990, 1080, 348), 14, 16, 'laiton_mat', UY)
 L.rivets([(x, 1074.3, z) for x, z in arc[1:-1]], (0, -1, 0), 3.4, 'laiton', True); L.fin()
-plaque_id((690, 1080, 416), (0, -1, 0), [('LES DEUX', 26)], 230, 60)
 fanal((380, 1062, 424), 80., False); fanal((989, 1062, 424), 80., False)
 
 # ====================================================== le porche des volées : on entre dans la Montée par un arc de brique
@@ -662,16 +661,22 @@ for (a, za), (b, zb) in zip(arc, arc[1:]):
     L.barreau((a, 272, za), (b, 272, zb), 34, 24, 'brique', UY)
     L.add('peinture_noire', [(a, 268, 280), (b, 268, 280), (b, 268, zb), (a, 268, za)], [(0, 1, 2, 3), (3, 2, 1, 0)])
 L.barreau((-1180, 266, 278), (-896, 266, 278), 10, 12, 'fer_noir', UY); L.boite(-1052, -1024, 252, 290, 362, 396, 'pierre'); L.fin()
-grille_huit('1→14', base3((-1090, 263.4, 320), UX, UZ), pas=9., r=1.5, mat='laiton_mat', plaque=None)
+L = Lot('Fond_plaques'); L.boite(-1102, -974, 263, 269, 296, 344, 'email_blanc'); L.boite(584, 796, 1081, 1087, 392, 440, 'email_blanc'); L.fin()
+texte('1 → 14', base3((-1038, 262.75, 320), UX, -UY), 34, 'encre', .3); texte('LES DEUX', base3((690, 1080.75, 416), UX, -UY), 36, 'encre', .3)
 fanal((-1167, 236, 226), 60., False); fanal((-909, 236, 226), 60., False)
+L = Lot('Susp_porches')
+for x in (-1167, -909): L.barreau((x, 236, 244), (x, 250, 244), 3, 3, 'fer_noir')
+for x in (380, 989): L.cyl((x, 1062, 370), (x, 1062, 412), 2.5, 'fer_noir', 6)
+L.fin()
 
 # ====================================================== chemins : ancres de circulation
-ancre('chemin', (-1080, 140, 0), id='sol_av', liens='sol,m0', charge=600); ancre('chemin', (250, 140, 0), id='sol', liens='sol_av,cage_bas,porte_maison', charge=600)
-ancre('chemin', (-1080, YA, 0), id='m0', liens='sol_av,m1', charge=600); ancre('chemin', (555, 1040, 0), id='cage_bas', liens='sol', charge=600)
+ancre('chemin', (-1080, 20, 0), id='sol_av', liens='sol,m0', charge=600); ancre('chemin', (420, 20, 0), id='sol', liens='sol_av,sol_fond,seuil_a', charge=600)
+ancre('chemin', (540, 300, 0), id='sol_fond', liens='sol,cage_bas', charge=600); ancre('chemin', (-380, 660, 0), id='seuil_a', liens='sol,seuil', charge=600); ancre('chemin', (-580, 860, 0), id='seuil', liens='seuil_a,porte_maison', charge=600)
+ancre('chemin', (-1080, YA, 0), id='m0', liens='sol_av,m1', charge=600); ancre('chemin', (560, 1040, 0), id='cage_bas', liens='sol_fond', charge=600)
 for n, a, b, y0, y1, z, genre, s in PAL:
     ancre('chemin', ((a+b)/2, (y0+y1)/2 if genre == 'droit' else 550, z), id='m%d' % n, liens='m%d,%s' % (n-1, 'm%d' % (n+1) if n < N else 'haut_e,haut_est'), charge=600)
-ancre('chemin', (-1080, 950, H), id='haut_est', liens='m14,haut_e', charge=600); ancre('chemin', (-300, 950, H), id='haut_e', liens='haut_est,haut_place', charge=600)
-ancre('chemin', (400, 700, H), id='haut_place', liens='haut_e,haut_cage,haut_w', charge=600); ancre('chemin', (690, 1010, H), id='haut_cage', liens='haut_place', charge=600)
+ancre('chemin', (-1080, 950, H), id='haut_est', liens='m14,haut_e', charge=600); ancre('chemin', (-300, 950, H), id='haut_e', liens='haut_est,haut_g', charge=600); ancre('chemin', (240, 950, H), id='haut_g', liens='haut_e,haut_place', charge=600)
+ancre('chemin', (400, 700, H), id='haut_place', liens='haut_g,haut_cage,haut_w', charge=600); ancre('chemin', (690, 1010, H), id='haut_cage', liens='haut_place', charge=600)
 ancre('chemin', (1124, 1000, H), id='haut_w', liens='haut_place,haut_pont', charge=600); ancre('chemin', (1140, 1520, H), id='haut_pont', liens='haut_w', charge=600)
 
 exporter(dict(titre='La Montée', resume='Charpente ouverte de sept niveaux, des pavés aux Presses : quatorze volées, paliers à bancs tièdes, les Deux ascenseurs et leur grande poulie', fiche='docs/ville/transports/ascenseurs-et-funiculaires.md', hauteur_tablier=2520), taille=(2400, 1980, 0), tolerer=('Fusibles_tole', 'Graduation'))

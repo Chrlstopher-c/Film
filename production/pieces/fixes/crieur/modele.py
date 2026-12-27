@@ -13,8 +13,8 @@ TAU = 2*np.pi
 import meca as M_
 def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=False):
     a, b_, c = r*.95, -r*.9, r*.95
-    if r < .75:   # petite visserie : une pointe de quatre faces suffit
-        o = maillage('Vis', [(-a,-a,0),(a,-a,0),(a,a,0),(-a,a,0),(0,0,c)], [(0,1,4),(1,2,4),(2,3,4),(3,0,4)], mat, lisse=30.)
+    if r < 1.2:   # petite visserie : une pointe de quatre faces suffit
+        o = maillage('Vis', [(-a,-a,b_),(a,-a,b_),(a,a,b_),(-a,a,b_),(0,0,c*1.4)], [(0,1,4),(1,2,4),(2,3,4),(3,0,4)], mat, lisse=30.)
         o.matrix_world = repere(p, n, (p[0]*7+p[2]*13) % 3.1); return
     o = maillage('Vis', [(-a,-a,b_),(a,-a,b_),(a,a,b_),(-a,a,b_),(-a*.8,-a*.8,c),(a*.8,-a*.8,c),(a*.8,a*.8,c),(-a*.8,a*.8,c)], [(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)], mat, lisse=30.)
     o.matrix_world = repere(p, n, (p[0]*7+p[2]*13) % 3.1)
@@ -96,7 +96,7 @@ ang = np.arctan2(P[:,1], P[:,0]); f = np.minimum(P[:,2]-ZB0, ZB1-P[:,2])+.6
 for az, z, a, b in FEN:
     d = (ang-math.radians(az)+np.pi) % TAU-np.pi; x = d*np.interp(z, PROF_Z, PROF_R)
     f = np.minimum(f, (np.sqrt((x/a)**2+((P[:,2]-z)/b)**2)-1)*min(a,b))
-tole('Ventre', P, N, T, f, VERT, base=.0, ep=1.0, r=1.2, riv=(1.7,30.,1.05), graine=5, bosse=.35, rmat=BZ)
+tole('Ventre', P, N, T, f, VERT, base=.0, ep=1.0, r=1.2, riv=(1.7,38.,1.05), graine=5, bosse=.35, rmat=BZ)
 # greffe : tôle rapportée rouillée à l'arrière gauche, vis dépareillées
 d = (ang-math.radians(152)+np.pi) % TAU-np.pi
 fp = np.minimum(19-np.abs(d*52), 20-np.abs(P[:,2]-231+d*9))
@@ -108,7 +108,7 @@ for a0, a1 in ((-62,-28),(28,79),(131,240)):
     z = 206; balayage('Ceinture_basse', [pv(math.radians(a), z, .6) for a in np.linspace(a0,a1,18)], [(-1,-2.4),(1.6,-1.8),(1.6,1.8),(-1,2.4)], LA)
 tour('Cul', arrondir([(0,180),(24,180),(27,184),(24.5,190),(0,190)],.5), repere((0,0,0),UZ), LA, 40)
 couronne_vis(repere((0,0,184),UZ), 27, 0, .5)
-tour('Calotte', arrondir([(0,300),(17,300),(17,303),(13,308),(9,309),(9,314),(0,314)],.6), repere((0,0,0),UZ), LA, 20)
+tour('Calotte', arrondir([(0,300),(17,300),(17,303),(13,308),(9,309),(9,314),(0,314)],.6), repere((0,0,0),UZ), LA, 14)
 for i in range(10): a = TAU*i/10; vis(rot(a)*15+V3((0,0,304.5)), UZ, .8)
 # cadres des fenêtres (encadrement boulonné suivant la coque)
 def cadre_fen(az, z, a, b, mat=LA, sec=1.6, n=22, rv=10):
@@ -176,7 +176,7 @@ ancre('regard', (0,-60,285), -UY)
 
 # ======================================================== 5. MOTEUR ET TRAIN (fenêtre droite)
 boite('Platine_train', (33,0,233), (2,50,54), LM, .5)
-A0 = repere((43,-13,222), UX); axes, w = train('Regulation', A0, [(.4,14,36,1.25),(.4,12,30,-.35),(.4,12,26,-1.9)], .35, ep=2.2, pas_z=2.8)
+A0 = repere((43,-13,222), UX); axes, w = train('Regulation', A0, [(.4,14,36,1.25),(.4,12,30,-.35)], .35, ep=2.2, pas_z=2.8)
 for a in axes:
     p = a.translation; barre('Douille', (34,p.y,p.z), (42,p.y,p.z), 1.6, BZ)
 pf = [axes[0].translation, axes[-1].translation]
@@ -211,7 +211,7 @@ plaque_id(pv(math.radians(120), 268, .9), nv(math.radians(120), 268), [('ENTRETI
 # ======================================================== 7. MÂT, tube de voix, crampons, câble
 tour('Mat', [(9,312),(8,320),(7,418),(9,422),(0,422)], repere((0,0,0),UZ), FN, 24)
 for z in (330,372,408):
-    tour('Frette_mat', arrondir([(7,z-2.5),(10,z-2),(10,z+2),(7,z+2.5)],.4), repere((0,0,0),UZ), LA, 16)
+    tour('Frette_mat', arrondir([(7,z-2.5),(10,z-2),(10,z+2),(7,z+2.5)],.4), repere((0,0,0),UZ), LA, 12)
     for i in range(4): a = TAU*i/4+.5; vis(rot(a)*10.2+V3((0,0,z)), rot(a), .7)
 # tube de voix : cuivre, du ventre au pivot de la couronne, brides
 tube = [V3((-14,8,296)), V3((-15,9,318)), V3((-12.5,6,345)), V3((-13,5,390)), V3((-10,4,414)), V3((-4,2,424))]
@@ -221,7 +221,7 @@ for z in (346,392): barre('Patte_tube', (-6,3,z), (-13,6,z), 1.2, FN); collier(V
 # crampons de la Fonderie
 for i in range(6):
     z = 320+i*17; s = 1 if i % 2 else -1
-    tuyau('Crampon', coudes([V3((s*5,4,z)), V3((s*19,6,z)), V3((s*19,13,z)), V3((s*5,11,z))], 2), .95, AC, lisse=False, n=6)
+    tuyau('Crampon', coudes([V3((s*5,4,z)), V3((s*19,6,z)), V3((s*19,13,z)), V3((s*5,11,z))], 2), .95, AC, lisse=False, n=4)
 # câble 110 V sur isolateurs de porcelaine, du sol au mât, puis la couronne
 for z in (335,398):
     barre('Ferrure', (5,-3,z), (15,-9,z), 1.1, FN)
@@ -250,8 +250,8 @@ tour('Crapaudine', [(0,-3),(4,-3),(4,3),(0,3)], repere((p.x*.5,22,184),UZ), BZ, 
 CZ = 432.
 tour('Sellette', arrondir([(8,416),(14,418),(22,420),(22,424),(8,424)],.5), repere((0,0,0),UZ), FO, 24)
 couronne_vis(repere((0,0,424),UZ), 19, 8, .7)
-for i in range(6):   # galets de la couronne
-    a = TAU*i/6+.35; p = rot(a)*17.5+V3((0,0,426.3))
+for i in range(4):   # galets de la couronne
+    a = TAU*i/4+.35; p = rot(a)*17.5+V3((0,0,426.3))
     tour('Galet', arrondir([(0,-2),(2.6,-2),(2.6,2),(0,2)],.4), repere(p, rot(a)), AC, 8); barre('Axe_galet', p-rot(a)*3, p+rot(a)*3, .7, BZ)
 couronne = pivot('couronne', (0,0,CZ))
 m_ = .8; Mg = repere((0,0,431), UZ)
@@ -284,7 +284,7 @@ with pris(couronne):
             R['tol'] = .12
             tour('Pavillon', prof, F, LA, 20, mod=mod)
             tour('Gorge_pav', [(0,14),(5.6,14),(5.6,15),(0,15)], F, 'trou', 16)
-            for z, r in ((24,6.9),(50,10.6),(67,18.4)): tour('Jonc', [(r-.4,z-1.2),(r+.7,z-.7),(r+.7,z+.7),(r-.4,z+1.2)], F, LM, 16)
+            for z, r in ((24,6.9),(50,10.6),(67,18.4)): tour('Jonc', [(r-.4,z-1.2),(r+.7,z-.7),(r+.7,z+.7),(r-.4,z+1.2)], F, LM, 12)
             for i in range(8): t = TAU*i/8; vis(F@V3((10.7*math.cos(t),10.7*math.sin(t),50)), F.to_3x3()@V3((math.cos(t),math.sin(t),0)), .65)
             # hauban de maintien
             barre('Hauban', V3((0,0,474))+rot(a)*9, base_+d*49+V3((0,0,10.2)), .65, AC)
@@ -325,11 +325,10 @@ for i in range(NPL):
     z = H0+HP*i+HP/2; pl = pivot(f'pli{i}', (BX,BY,z)); plis.append(pl)
     with pris(pl):
         sec = lambda s, dz: [V3((BX+x, BY+y, z+dz)) for x, y in rectangle(46*s, 56*s, 8)]
-        V = sec(.62,-HP*.68)+sec(1.12,0)+sec(.62,HP*.68); n_ = len(V)//3
+        V = sec(.56,-HP*.62)+sec(1.14,0)+sec(.56,HP*.62); n_ = len(V)//3
         Fq = [(j+n_*k, (j+1)%n_+n_*k, (j+1)%n_+n_*(k+1), j+n_*(k+1)) for k in range(2) for j in range(n_)]
         maillage('Pli', np.array(V), Fq, 'toile', lisse=30.)
-        tuyau('Arete_pli', sec(1.13,0)+[sec(1.13,0)[0]], 1.3, LM, lisse=False, n=4)
-        for x, y in ((-1,-1),(1,-1),(1,1),(-1,1)): boite('Coin', (BX+x*24.4, BY+y*29.8, z), (4.4,4.4,3.6), FN, .5)
+        tuyau('Arete_pli', sec(1.15,0)+[sec(1.15,0)[0]], .9, BZ, lisse=False, n=4)
 # une pièce rapiécée à la tôle mince sur un pli
 with pris(plis[2]):
     boite('Rustine', (0,0,0), (18,1.6,7), 'tole', .2, repere((BX-6,BY-31.3,H0+HP*2.5),UZ))
@@ -372,7 +371,7 @@ barre('Raccord_mano',(38,45,159),(38,37,157),1.8,BZ)
 boite('Sommier_tuyaux', (-88,0,207), (58,20,12), FN, 1.5)
 for x in (-112,-100,-88,-76,-64): 
     for z in (203,211): vis((x,-10,z), -UY, .9)
-balayage('Listel', [(-116,-10.6,213),(-60,-10.6,213)], [(-.8,-1),(.8,-1),(.8,1),(-.8,1)], LA)
+balayage('Listel', [(-116,-10.3,213),(-60,-10.3,213)], [(-.8,-1),(.8,-1),(.8,1),(-.8,1)], LA)
 for y in (-6,6):
     barre('Bras_sommier', (-44,y,204), (-66,y,204), 2.4, FO); barre('Jambe_sommier', (-15,y*.6,134), (-74,y,201), 2.0, FN)
 tour('Bride_sommier', arrondir([(14,128),(18,129),(18,141),(14,142)],.5), repere((0,0,0),UZ), FO, 24)
@@ -449,7 +448,7 @@ for g in range(4):
         for j in range(5):
             x = xs-2.4+j*1.2; tuyau('Palpeur', [(x,CY-11.8,104.4),(x,CY-8,102),(x,CY-5,103.2),(x,CY-4.3,105)], .28, AC, lisse=False, n=4)
 # fil de commande des palpeurs vers les anches
-for x in (-13,13): tuyau('Vergette', [(x,CY-13,106),(x*.9,-46,140),(x*.8,-44,170),(x*.7,-40,194),(x*.6,-37,212)], .45, AC, n=5)
+for x in (-13,13): tuyau('Vergette', [(x,CY-13,106),(x*.9,-46,140),(x*.8,-44,170),(x*.7,-40,194),(x*.6,-37,212)], .45, AC, n=4)
 # lampe du lecteur
 tuyau('Col_lampe', [(-15,-38,162),(-24,-46,176),(-20,-54,166),(-14,-55,155)], 1.1, LM)
 tour('Abat_jour', [(1.6,0),(2.4,0),(7.5,-6),(7,-6.4),(2,-1)], repere((-14,-55,156),(.0,.35,1)), VERT, 24)
