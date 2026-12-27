@@ -549,7 +549,7 @@ def repos(t):
     lever = seg_(t, (0, 0), (.5, 0), (.6, 1), (.8, 1), (.9, 0), (1, 0))
     tourner(cou, x=14*(1-lever)-3*lever, z=seg_(t, (0, -3), (.45, 4), (.62, 24), (.8, -18), (.92, -3), (1, -3)))
     iris(seg_(t, (0, .1), (.55, .1), (.66, .75), (.84, .75), (1, .1))); tourner(tab, x=-1.2*(1+onde(t, 2)))
-    tourner(mach, x=0); tourner(bl, z=4*onde(t, 2)); paupiere(1-lever, -6*(1-lever))
+    tourner(mach, x=0); tourner(bl, z=4*onde(t, 2)); paupiere(.4*(1-lever), -6*(1-lever))
 def marche(t):
     neutre()
     b = (1.3*onde(t, 1, 0.), 0, -3.2+1.5*onde(t, 2, .17)); placer(rac, *b); 
@@ -560,7 +560,7 @@ def marche(t):
     tourner(epD, x=20*onde(t, 1, .25)-4, y=4); tourner(coD, x=52+9*onde(t, 1, .15), z=-12); tourner(poD, x=10*onde(t, 1, .05))
     tourner(epG, x=-3+3*onde(t, 2, .1), y=0); tourner(coG, x=4*onde(t, 2, .2))
     tourner(tab, x=-6-24*abs(onde(t, 1, -.08))**1.6)
-    iris(.25); paupiere(.45); tourner(bl, z=32*onde(t, 2, .1))
+    iris(.25); paupiere(.2); tourner(bl, z=32*onde(t, 2, .1))
 def bras(ep_, co_, S, E, W, but, pli):
     """place le poignet sur une cible du monde, coude plié vers pli"""
     bpy.context.view_layer.update(); S1 = tr_.matrix_world@(tr_.matrix_world.inverted()@ep_.matrix_world).translation
@@ -574,7 +574,7 @@ def travail(t):
     bras(epD, coD, SD, ED, WD, (-17-1.2*pouss, -45, 62-1.5*pouss), (-1, .5, .2))
     bras(epG, coG, SG, EG, WG, (37, -23, 84), (1, .6, .2)); tourner(poG, z=72)
     tourner(poD, y=5*pouss)
-    tourner(tab, x=-37-4*pouss); iris(.45+.1*onde(t, 2)); paupiere(.35, 9); tourner(bl, z=8*onde(t, 8))
+    tourner(tab, x=-37-4*pouss); iris(.45+.1*onde(t, 2)); paupiere(.2, 9); tourner(bl, z=8*onde(t, 8))
 def parle(t):
     neutre(); jambes(-1-.4*onde(t, 2))
     tourner(tr_, x=2+1.5*onde(t, 2), z=3*onde(t))
@@ -610,7 +610,7 @@ neutre()
 for o in list(bpy.context.scene.objects):
     n_ = o.name.split('.')[0]
     if o.type != 'MESH': continue
-    k = {'Chape': .65, 'Accumulateur': .75, 'Calotte': .75, 'Coquille': .72, 'Jonc': .8, 'Collier': .35, 'Flexible': .7, 'Conduite': .7, 'Ressort': .72, 'Phalange': .8, 'Rotule': .8, 'Ourlet': .7, 'Crochet': .7, 'Point': .6, 'Boucle_goupille': .6, 'Boucle_sac': .7}.get(n_)
+    k = {'Chape': .65, 'Calotte': .75, 'Jonc': .8, 'Collier': .35, 'Flexible': .7, 'Conduite': .7, 'Ressort': .72, 'Phalange': .8, 'Rotule': .8, 'Ourlet': .7, 'Crochet': .7, 'Point': .6, 'Boucle_goupille': .6}.get(n_)
     if n_.startswith(('Plastron', 'Flanc', 'Ventriere', 'Cadre_dos', 'Jonction', 'Culotte', 'Ceinture', 'Canon_bras', 'Spalliere', 'Greve', 'Cuisse', 'Brassard', 'Rebord', 'Manchette')): k = .35
     if k: md = o.modifiers.new('Allege', 'DECIMATE'); md.ratio = k; md.use_collapse_triangulate = True
 exporter(dict(titre='Lucien Trente-Neuf', espece='Porteur déclassé, série VI', metier='tient les dates de la tour tiède', resume='porteur sans bât qui compte sur une règle à goupilles les jours de trente corps', fiche='docs/societe/factions/insolvables.md'), taille=(0, 0, 168), tolerer=('Graduation', 'Texte'))

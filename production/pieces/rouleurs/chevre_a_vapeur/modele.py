@@ -32,7 +32,7 @@ def tige(a, b, r, mat='fer_noir', nom='Tige', n=8): a, b = V(a), V(b); l = (b-a)
 def fer(pts, w, h, mat='fer_noir', nom='Fer', haut=UZ): return balayage(nom, [V(p) for p in pts], [(-w/2,-h/2), (w/2,-h/2), (w/2,h/2), (-w/2,h/2)], mat, haut=haut)
 def tetes(pts, n, r=.9, mat='fer_noir'): return rivets([V(p) for p in pts], [V(n)]*len(pts), r, mat)
 def ligne(a, b, n, pas=8., r=.9, mat='fer_noir'):
-    a, b = V(a), V(b); k = max(1, int((b-a).length/(pas*2.2))); return tetes([a.lerp(b, i/k) for i in range(k+1)], n, r, mat)
+    a, b = V(a), V(b); k = max(1, int((b-a).length/(pas*2.3))); return tetes([a.lerp(b, i/k) for i in range(k+1)], n, r, mat)
 def tube(pts, r, mat='cuivre', c=6., n=8, nom='Tube'):
     return tuyau(nom, coudes([V(p) for p in pts], c), r, mat, lisse=False, n=n)
 
@@ -50,7 +50,8 @@ TOUR = pivot('tourelle', AXE_T, CAISSE)
 # ================================================ six roues pleines
 def roue_route(y, s, neuve=False):
     c = V((s*70, y, RR)); F = repere(c, V((s, 0, 0)))
-    j = tour('Bandage', [(34,-6.5), (38.4,-7), (RR,-5.4), (RR,5.4), (38.4,7), (34,6.5), (34,-6.5)], F, 'acier', 28)
+    base.R['tol'] = .35                      # 24 pans : un sommet exactement au sol
+    j = tour('Bandage', [(34,-6.5), (38.4,-7), (RR,-5.4), (RR,5.4), (38.4,7), (34,6.5), (34,-6.5)], F, 'acier', 24); base.R['tol'] = .66
     r = rotor(j, W*s)          # l'axe local pointe vers l'extérieur : le signe suit le côté
     with pris(r):
         tour('Voile', [(0,-4), (9,-4), (13,-2.2), (34.5,-2.6), (34.5,3), (31,4.6), (29,2.6), (15,3.4), (10,6.5), (0,6.5)], F, 'tole_rouillee' if neuve else 'peinture_noire', 24)
@@ -168,8 +169,8 @@ with pris(CAISSE):
     tige((6, -188, 120), (50, -188, 180), 1.6); tige((50, -188, 120), (6, -188, 180), 1.6)
     plaque_id((28, -191.5, 208), (0,-1,0), [('3 t À 4 m', 4.6), ('4 CALES', 4)], 34, 14, 'email_blanc')
     fer([(6, -188, 208), (50, -188, 208)], 4, 5, 'fer_noir', 'Entretoise')
-    tour('Col', [(9,0), (9,4), (5.5,6), (5.5,14), (0,14)], repere((28, -200, 122), UZ), 'fonte', 14)
-    fer([(8, -188, 116), (28, -202, 122), (48, -188, 116)], 7, 6, 'fer_noir', 'Console_tete')
+    tour('Col', [(9,0), (9,4), (5.5,6), (5.5,14), (0,14)], repere((28, -200, 104), UZ), 'fonte', 14)
+    fer([(8, -188, 98), (28, -202, 104), (48, -188, 98)], 7, 6, 'fer_noir', 'Console_tete')
 TETE = pivot('tete', (28, -202, 140), CAISSE)
 with pris(TETE):
     tour('Tourillon_tete', [(0,0), (8,0), (8,4), (4,4), (4,11), (0,11)], repere((28,-202,134), UZ), 'laiton', 14)
@@ -177,7 +178,7 @@ with pris(TETE):
     masque = [(-52,-18), (-40,-26), (22,-26), (40,-12), (40,10), (30,19), (-4,12), (-15,30), (-41,30), (-52,17)]
     Mt = base3((28, -206, 162), UX, V((0,-1,0)))
     plaque('Boitier_tete', [masque], 13, Mt, 'fonte', 2.2)
-    plaque('Facade_tete', [[(x*.93, y*.92) for x, y in masque], cercle(-27, 4, 15, 20), cercle(27, -5, 10, 16)], 2.4, base3((28, -213.4, 162), UX, V((0,-1,0))), 'laiton', .7)
+    plaque('Facade_tete', [[(x*.93, y*.92) for x, y in masque], cercle(-27, 4, 15, 20), cercle(27, -5, 10, 16)], 2.4, base3((28, -213.4, 162), UX, V((0,-1,0))), 'laiton_mat', .7)
     for x, y in ((-44,-14), (-44,13), (-9,8), (0,9), (10,10), (35,8), (34,-14), (8,-21), (-6,-21)): vis((28+x, -215, 162+y), (0,-1,0), 1.3, 'acier')
     def optique(c, r, ambre):
         c = V(c); F = repere(c, V((0,-1,0)))
@@ -221,6 +222,7 @@ with pris(VOLET):
 with pris(TETE):
     for x in (-14, 16): boite('Palier_volet', (x, -213, 189), (4, 6, 5), 'fonte', .8)
 
+M_ = TETE.matrix_local.copy(); M_.translation.z -= 18.; TETE.matrix_local = M_; TETE['repos'] = [list(l) for l in M_]; bpy.context.view_layer.update()
 # ================================================ quatre bras d'appui, vis et patins
 BRAS = []; PATINS = []
 def bras(s, yh, sens, tampon=False):
@@ -243,7 +245,7 @@ def bras(s, yh, sens, tampon=False):
     P = pivot('patin%d' % len(PATINS), E, B); PATINS.append(P)
     with pris(P):
         tige(V((E.x, E.y, 52)), V((E.x, E.y, 108)), 3.0, 'acier', 'Vis_carree', 8)
-        tuyau('Filet', [V((E.x+3.2*math.cos(t), E.y+3.2*math.sin(t), 56+t*1.12)) for t in np.linspace(0, 7*math.pi, 36)], .8, 'acier_poli', lisse=False, n=4)
+        tuyau('Filet', [V((E.x+3.2*math.cos(t), E.y+3.2*math.sin(t), 56+t*1.12)) for t in np.linspace(0, 7*math.pi, 28)], .8, 'acier_poli', lisse=False, n=4)
         tige(V((E.x-9, E.y, 108)), V((E.x+9, E.y, 108)), 1.3, 'fer_noir', 'Barre_manoeuvre')
         for dx in (-9, 9): disque('Boule', (E.x+dx, E.y, 108), UX, 2.3, 3, 'laiton', .8, 8)
         if tampon:     # patin refait dans un tampon de wagon
@@ -279,7 +281,7 @@ def cale(s, y, yp, dy_boucle):
         with pris(p):
             for j, (t0, nn) in enumerate(((.25, n1), (.75, n2))):
                 c = a+u*(L*t0)
-                tuyau('Maillon', [c+u*(L*.36*math.cos(q))+nn*(3.3*math.sin(q)) for q in np.linspace(0, 2*math.pi, 6)], 1.15, 'acier' if (k+j) % 7 else 'tole_rouillee', lisse=False, n=4, bouts=False)
+                tuyau('Maillon', [c+u*(L*.36*math.cos(q))+nn*(3.3*math.sin(q)) for q in np.linspace(0, 2*math.pi, 5)], 1.2, 'acier' if (k+j) % 7 else 'tole_rouillee', lisse=False, n=4, bouts=False)
             tige(a, b, .8, 'fer_noir', 'Ame_chaine', 4)
     C = pivot('cale', C0, CAISSE)
     with pris(C):
@@ -297,11 +299,12 @@ for s in (1,-1): cale(s, 240, 228, 12)
 # ================================================ tourelle : tablier, pignon de couronne, galets
 with pris(TOUR):
     secteur = lambda a0, a1: [(q*math.cos(math.radians(a)), 70+q*math.sin(math.radians(a))) for q, A in ((55, np.linspace(a0, a1, 6)), (40, np.linspace(a1, a0, 5))) for a in A]
-    plaque('Tablier_tourelle', [[(-24,-18), (72,-18), (80,4), (80,158), (68,170), (-74,170), (-80,150), (-80,80), (-64,36), (-24,8)], cercle(0, 70, 6, 12), secteur(-40, -5), secteur(192, 236)], 8, repere((0,0,100), UZ), 'plaque_sol', 1.6)
-    for q0, q1 in ((-40,-5), (192,236)):
-        tube([(q*math.cos(math.radians(a)), 70+q*math.sin(math.radians(a)), 104.6) for q, a in ((57.5, q0), (57.5, (q0+q1)/2), (57.5, q1))], 1.3, 'laiton', 8, 6, 'Jonc_lumiere')
-    ligne((74, 12, 104), (74, 148, 104), (0,0,1), 9, 1.1)
-    ligne((-20,-14,104), (68,-14,104), (0,0,1), 9, 1.1)
+    plaque('Tablier_tourelle', [[(-24,8), (64,8), (80,28), (80,158), (68,170), (-74,170), (-80,150), (-80,80), (-64,36)], cercle(0, 70, 6, 12), secteur(-40, -5), secteur(192, 236)], 8, repere((0,0,100), UZ), 'plaque_sol', 1.6)
+    # bord de giration peint en bandes, et main courante de laiton : le tablier deborde en tournant
+    for y in np.arange(36, 150, 18): boite('Bande_giration', (75.5, y, 104.2), (8, 9, 1), 'peinture_creme', .3)
+    for y in (34, 92, 150): tige((77, y, 103), (77, y, 120), 1.0, 'fer_noir', 'Potelet', 6)
+    tube([(77, 34, 120), (77, 150, 120)], 1.3, 'laiton', 3, 6, 'Main_courante')
+    ligne((-20,12,103.8), (62,12,103.8), (0,0,1), 9, 1.1)
     for i in range(6):
         a = i*math.pi/3+.3; c = V((39.5*math.cos(a), 70+39.5*math.sin(a), 94.6))
         d = V((math.cos(a), math.sin(a), 0)); tige(c-d*3, c+d*3, 2.8, 'bronze', 'Galet', 10); boite('Chape_galet', c+V((0,0,2)), (3, 3, 4), 'fonte', .5)
@@ -344,7 +347,7 @@ with pris(TAMB):
     anneau('Frette_z84', (XG+3.2, YT, ZC), UX, 26.5, 30, 1.4, 'laiton', .4, 36)
     tige((-6, YT, ZC), (84, YT, ZC), 3.8, 'acier_poli', 'Arbre_tambour', 12)
     tour('Tambour', [(3.4,0), (27,0), (27,4), (20,5), (20,35), (27,36), (27,40), (3.4,40)], repere((3, YT, ZC), UX), 'fonte', 26)
-    tuyau('Cable_enroule', [V((9+t/(2*math.pi)*1.55, YT+21*math.cos(t), ZC+21*math.sin(t))) for t in np.linspace(0, 2*math.pi*18, 18*8)], .75, 'acier', lisse=False, n=4)
+    tuyau('Cable_enroule', [V((9+t/(2*math.pi)*1.55, YT+21*math.cos(t), ZC+21*math.sin(t))) for t in np.linspace(0, 2*math.pi*18, 18*10)], .75, 'acier', lisse=False, n=4)
     # tambour de frein Ø 600, à bras, à l'extérieur
     tour('Jante_frein', [(25,-4.5), (30,-4.5), (30,4.5), (25,4.5), (25,-4.5)], repere((70, YT, ZC), UX), 'acier', 32)
     for i in range(5):
@@ -615,7 +618,7 @@ with pris(TOUR):
     # tas de houille visible : il baisse vers la vis
     rng = np.random.default_rng(7)
     boite('Tas_houille', (4, 210, 142), (136, 78, 52), 'charbon', 8)
-    for i in range(55):
+    for i in range(30):
         x = rng.uniform(-64, 66); y = rng.uniform(ys0+8, ys1-9); h = 168+14*math.exp(-((x-18)**2+(y-214)**2)/1800)-18*math.exp(-((x+52)**2+(y-192)**2)/700)+rng.uniform(-3,3)
         r = rng.uniform(5.5, 9.5); h = max(166.5, min(h, 167+r*.15))
         tour('Houille', [(0,-r*.8), (r, -r*.15), (r*.55, r*.6), (0, r*.8)], repere((x, y, h-r*.2), V((rng.uniform(-.6,.6), rng.uniform(-.6,.6), 1))), 'charbon', 5)
@@ -667,6 +670,8 @@ for x, y in ((148,-128), (-148,-128), (148,228), (-148,228)):
     ancre('interaction', (x, y, 8), (1 if x > 0 else -1, 0, 0), action='caler')
 ancre('poste', (-76, -19, 37), (1,0,0), metier='elingueur')
 
+for o in bpy.data.objects:
+    if o.type == 'CURVE' and o.name.startswith(('Roue_z84', 'Reducteur', 'Couronne_optique', 'Pignon')): o.data.extrude += o.data.bevel_depth; o.data.bevel_depth = 0.
 # ================================================ cycles
 def lisse_(a, b, t):
     u = min(1., max(0., (t-a)/(b-a))); return u*u*(3-2*u)

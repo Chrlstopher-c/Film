@@ -67,7 +67,7 @@ for k in range(16):
 # coutures rivetées (Ø 3 mm au pas de 9) sur les deux bords et une couture longitudinale
 P = []; N = []
 for x in (-25.7, 25.7):
-    for a in np.linspace(0, 2*np.pi, 156, endpoint=False):
+    for a in np.linspace(0, 2*np.pi, 138, endpoint=False):
         P.append(pol(x, a, 42.5)); N.append(V((0, math.cos(a), math.sin(a))))
 a = 2*math.pi*.5/16+.06
 for x in np.linspace(-23.5, 23.5, 30):
@@ -334,7 +334,7 @@ with pris(AXE):
     tour('Poulie', [(0,-.4), (1.1,-.4), (.8,0), (1.1,.4), (0,.4)], repere((TX+5.6,-2.4,Z0-1.2), UY), 'bronze', 10)
     tube([(TX+6.6,-2.4,Z0-1.2), (TX+6.9,-4.9,Z0+1.0), (TX+5.0,-6.1,Z0+3.3)], .2, 'acier', 0, 5)
     # courant : pile sèche de sélénium -> câble gainé vers le fût
-    hors_tete.append(flexible([agr((TX-1.2, 2.4, Z0-2.0)), (36.0, 7.0, Z0-5), (31.5, 3.0, Z0-2)], .55, 'fer_noir'))
+    hors_tete.append(flexible([(40.8, -.6, 27.4), (36.0, 7.0, Z0-5), (31.5, 3.0, Z0-2)], .55, 'fer_noir', colliers=False))
     plaque_id((TX, -.2, Z0-4.75), (0,0,-1), [('FILT 0231', 1.2), ('À LA FONDERIE', .7)], 7.6, 3.2, haut=UY)
 
 # volet : paupière de tôle, ouverte relevée vers l'extérieur
@@ -347,7 +347,7 @@ with pris(VOLET):
     c0 = V((TX, -6.95, Z0)); d = c0-V((PV.x, c0.y, PV.z)); th = math.radians(108)
     cv = V((PV.x, c0.y, PV.z))+V((d.x*math.cos(th)+d.z*math.sin(th), 0, -d.x*math.sin(th)+d.z*math.cos(th)))
     Fv = base3(cv, UX, -UY)
-    plaque('Volet', [cercle(0, 0, 3.6, 24)], .4, Fv, 'laiton_mat', .12)
+    plaque('Volet', [cercle(0, 0, 4.5, 24)], .4, Fv, 'laiton_mat', .12)
     tuyau('Volet_nerf', [Fv@V((2.6*math.cos(a), 2.6*math.sin(a), .25)) for a in np.linspace(.3, 2.84, 10)], .22, 'laiton', lisse=False, n=5)
     barre('Volet_bras', cv, V((PV.x, cv.y, PV.z)), .45, 'acier', n=6)
     for a in (-.5, .9, 2.4, 4.2): rivets([Fv@V((1.6*math.cos(a), 1.6*math.sin(a), .2))], [-UY], .3, 'acier')
