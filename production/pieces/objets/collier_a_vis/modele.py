@@ -27,6 +27,11 @@ def fondre(piece, decors):
         for f in me.polygons: f.material_index = mats.index(m)
         bm.from_mesh(me); bpy.data.meshes.remove(me); bpy.data.objects.remove(t)
     bm.to_mesh(piece.data); bm.free()
+def vers(o, sens):
+    """tourne les faces d'une nappe vers le dehors (+1) ou le dedans (-1) du calorifuge, sinon elle s'éclaire à l'envers"""
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.normal_update()
+    bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if sens*(f.normal.y*f.calc_center_median().y+f.normal.z*f.calc_center_median().z) < 0])
+    bm.to_mesh(o.data); bm.free(); return o
 def huile(o, h, s=None):
     o['huile'] = h
     if s is not None: o['suie'] = s
@@ -47,8 +52,8 @@ def coquille(x0, x1, th0=-THS, th1=THS, r0=30.0, r1=32.0, nom='Coquille', mat='f
 coquille(-15, -.14); coquille(.14, 15)
 for s in (-1, 1):                                                     # nervure du joint et nervure de sangle
     coquille(s*.14 if s > 0 else -1.25, 1.25 if s > 0 else -.14, -44, 44, 31.6, 33.6, 'Nervure_joint', nt=8)
-    coquille(s*11-2.1, s*11+2.1, -THS, THS, 31.6, 32.75, 'Nervure_sangle')
-for k, t in enumerate((-38, -23, 30)):
+    coquille(s*11-2.1, s*11+2.1, -THS, THS, 31.6, 32.75, 'Nervure_sangle', nt=7)
+for k, t in enumerate((-33, 30)):
     for s in (-1, 1):
         if (s, t) == (1, 30): continue
         vis(P(33.0, t, s*1.2), V3((s, 0, 0)), .55, 'laiton_mat' if (s, t) == (-1, 30) else 'acier', rondelle=False)
@@ -57,7 +62,7 @@ tour('Bossage', [(4.6,30.8), (4.6,33.2), (5.4,33.5), (5.4,34.3), (0,34.3)], repe
 for k in range(4): a = math.pi/4+k*math.pi/2; vis((4.35*math.cos(a), 4.35*math.sin(a), -34.25), -UZ, .5, 'acier', rondelle=False)
 # joint tressé graphité qui déborde de la selle : bourrelet à torons, brins qui pendent
 def tresse(pts, r=.62):
-    L = [V3(p) for p in pts]; d = sum((b-a).length for a, b in zip(L, L[1:])); k = int(d/2.7)
+    L = [V3(p) for p in pts]; d = sum((b-a).length for a, b in zip(L, L[1:])); k = int(d/3.2)
     Q = lissage(L, k); ra = [1.18 if i % 2 else .78 for i in range(k)]
     return huile(tuyau('Joint_tresse', Q, r, 'toile', lisse=False, rayons=ra, n=4), .7)
 for x in (-15.25, 15.25): tresse([P(30.45+(.35 if 8 < t < 30 and x > 0 else 0), t, x+(.7 if 8 < t < 30 and x > 0 else 0)*1.0) for t in np.linspace(-THS, THS, 11)])
@@ -68,7 +73,9 @@ for t, x, l in ((14, 16.0, 4.2), (23, 15.8, 3.0), (-41, -15.4, 2.6)):
 # ---------------- sangles d'acier 30 x 3, serrées par quatre écrous carrés
 for i, x in enumerate((-11.0, 11.0)):
     pts = [P(30.15, t, x) for t in np.linspace(60, 300, 19)]
-    huile(balayage('Sangle', pts, [(-.17,-1.5), (.17,-1.5), (.17,1.5), (-.17,1.5)], 'acier', haut=UX), .25, .55)
+    huile(balayage('Sangle', pts, [(-.17,-1.5), (.17,-1.5), (.17,1.5), (-.17,1.5)], 'acier', haut=UX), .55, .9)
+    for dt, mat in ((-3.2, 'bronze'), (3.2, 'acier')): vis(P(30.3, 180+(14 if i else -9)+dt, x), NR(180+(14 if i else -9)+dt), .6, mat, rondelle=False)
+    huile(balayage('Recouvrement', [P(30.42, 180+(14 if i else -9)+t, x) for t in (-6, -2, 2, 6)], [(-.14,-1.62), (.14,-1.62), (.14,1.62), (-.14,1.62)], 'tole_rouillee', haut=UX), .4, .7)
     for s in (1, -1):                                                 # chape repliée, tige filetée, oreille de selle, écrou
         t = 60*s
         pave('Chape', (3.2, 4.6, 1.7), 'acier', base3(P(32.4, 61*s, x), UX, TG(61*s)))
@@ -123,14 +130,14 @@ PV = pivot('vis', (0, 0, -47.0), axe=UZ, x=UX)
 ZM = -49.4
 with pris(PV):
     pr = [(0, 41.0)]; z = 43.8
-    while z < 48.6: pr += [(.82, z), (1.05, z+.45), (.82, z+.85)]; z += .9
+    while z < 48.0: pr += [(.82, z), (1.05, z+.45), (.82, z+.85)]; z += .9
     pr += [(1.2, z+.05), (1.2, 49.6), (0, 49.6)]; pr[0:1] = [(0, 41.0), (.82, 41.0)]
-    huile(tour('Vis_de_rappel', pr, repere((0,0,0), (0,0,-1)), 'acier', 10), .75)
+    huile(tour('Vis_de_rappel', pr, repere((0,0,0), (0,0,-1)), 'acier', 8), .75)
     huile(cyl('Foret', (0,0,-33.4), (0,0,-41.0), .7, 'acier_poli', n=8), .6)
     tour('Pointe', [(.7,0), (.2,.5), (.15,1.3), (0,1.5)], repere((0,0,-33.8), UZ), 'acier_poli', 7)
-    CA = math.radians(-28)
+    CA = math.radians(205)
     u = V3((math.cos(CA), math.sin(CA), 0)); v = V3((-u.y, u.x, 0))
-    boite('Bras_manivelle', (4.4, 0, ZM), (9.6, 1.7, .9), 'fer_noir', .3, Mx=Matrix.Rotation(CA, 4, 'Z'))
+    boite('Bras_manivelle', (4.4, 0, ZM), (9.6, 1.9, 1.0), 'laiton', .3, Mx=Matrix.Rotation(CA, 4, 'Z'))
     tour('Moyeu', [(0,0), (1.8,0), (1.8,1.5), (1.2,1.9), (0,1.9)], repere((0,0,ZM+.9), (0,0,-1)), 'fer_noir', 10)
     vis((0, 0, ZM-1.0), -UZ, .7, 'acier', rondelle=False)
     q = u*9.0+V3((0,0,ZM))
@@ -146,7 +153,7 @@ a, b = P(34.6, FT, -13.6), P(34.6, FT, -3.2)
 cyl('Foret_rechange', a, b, .7, 'acier', n=8)
 tour('Pointe_rechange', [(.7,0), (.25,.7), (.15,1.9), (0,2.2)], repere(b-V3((.05,0,0)), UX), 'acier_poli', 8)
 tour('Queue_carree', [(0,-1.8), (.85,-1.8), (.85,0)], repere(a+V3((.3,0,0)), UX), 'acier', 4)
-tuyau('Goujure', [b+V3((-5.5+5.5*t, .74*math.cos(t*4*math.pi), .74*math.sin(t*4*math.pi))) for t in np.linspace(0, 1, 25)], .14, 'fer_noir', lisse=False, n=3)
+tuyau('Goujure', [b+V3((-5.5+5.5*t, .74*math.cos(t*4*math.pi), .74*math.sin(t*4*math.pi))) for t in np.linspace(0, 1, 17)], .14, 'fer_noir', lisse=False, n=3)
 
 # ---------------- marques : poinçon limé, quarante traits et un quarante et unième plus court
 F = base3(P(32.2, 24, 7.0), UX, NR(24))
@@ -169,7 +176,7 @@ def coulure(th0, th1, x, w):
     for i, th in enumerate(ths):
         t = i/n; t = t if th0 < th1 else 1-t; c = 10*math.floor((th+50)/10)-45
         r = 32*math.cos(math.radians(5))/math.cos(math.radians(th-c))+.05-(.25 if i in (0, n) else 0)     # les bouts meurent dans la fonte
-        l = w*(.35+.65*math.sin(math.pi*(.12+.8*t)))*(1+.35*float(rg.uniform(-1, 1))); cx = x+.45*math.sin(t*5+x)
+        l = 1.3*w*(.35+.65*math.sin(math.pi*(.12+.8*t)))*(1+.35*float(rg.uniform(-1, 1))); cx = x+.45*math.sin(t*5+x)
         V += [P(r, th, cx-l), P(r+.4, th, cx), P(r, th, cx+l)]
     maillage('Coulure', V, [(3*i+j, 3*i+j+1, 3*i+j+4, 3*i+j+3) for i in range(n) for j in range(2)], 'porcelaine', lisse=40.)['suie'] = .0
 for th0, th1, x, w in ((47, 3, -3.6, 1.7), (40, 2, 3.5, 1.1), (-46, -3, -7.0, 1.4), (49, 30, 13.6, .8), (34, 6, -8.4, .6), (-30, -4, 5.6, .7)): coulure(th0, th1, x, w)
@@ -209,52 +216,65 @@ def nappe(nom, d, mat, xs, us, bosse=0.0, inv=False, graine=3):
 US = list(range(8))
 with pris(PT):
     TD = nappe('Trappe_dehors', .25, 'tole', XS, US, .03); DEC = []
-    nappe('Trappe_dedans', -.25, 'tole_rouillee', XS, US, 0, True)
+    vers(TD, 1); vers(nappe('Trappe_dedans', -.25, 'tole_rouillee', XS, US), -1)
     for x in (-39, 39):                                               # chants repliés
         V = [surf(u, x, d) for u in US for d in (.55, -.55)]
         maillage('Chant', V, [((2*i, 2*i+1, 2*i+3, 2*i+2) if x > 0 else (2*i+2, 2*i+3, 2*i+1, 2*i)) for i in range(7)], 'tole', lisse=30.)
         balayage('Ourlet', [surf(u, x, 0) for u in US], [(-.55,-.45), (.55,-.45), (.55,.45), (-.55,.45)], 'tole', haut=UX)
     for u in (0, 7): balayage('Ourlet_bout', [surf(u, -39), surf(u, 39)], [(-.55,-.5), (.55,-.5), (.55,.5), (-.55,.5)], 'tole', haut=UZ)
-    for x in (-22.0, 1, 24): tour('Noeud_charniere', [(.55,-1.8), (1.25,-1.8), (1.25,1.8), (.55,1.8)], repere((x, HY, HZ), UX), 'tole', 8); pave('Lame_charniere', (3.6, .5, 3.8), 'tole', Matrix.Translation((x, HY-.75, HZ-2.0)))
+    for x in (-22.0, 1, 24): tour('Noeud_charniere', [(.55,-1.8), (1.25,-1.8), (1.25,1.8), (.55,1.8)], repere((x, HY, HZ), UX), 'tole', 6); pave('Lame_charniere', (3.6, .5, 3.8), 'tole', Matrix.Translation((x, HY-.75, HZ-2.0)))
     # couvre-joint et vraie pièce rapportée
     for x in (-12.3, 26.7): balayage('Couvre_joint', [surf(u, x, .42) for u in US], [(-.22,-1.1), (.22,-1.1), (.22,1.1), (-.22,1.1)], 'tole', haut=UX)
-    nappe('Vraie_rouille', .28, 'tole_rouillee', [15, 19, 24.6], [1.15, 2.0, 2.6], .08, graine=9)
+    vers(huile(nappe('Vraie_rouille', .28, 'tole_rouillee', [15, 19, 24.6], [1.15, 2.0, 2.6], .08, graine=9), .7, .95), 1)
     for u, x in ((1.3, 15.8), (1.3, 23.8), (2.45, 15.8), (2.45, 23.8)): vis(surf(u, x, .3), nrm(int(u)), .45, 'bronze', 'fendue', rondelle=False)
     # fausse rouille peinte : orange, trop régulière, coulures au cordeau sous chaque faux rivet
-    def tache(u0, x0, ru, rx, n=14, d=.28):
+    def pos(u, x, d): return surf(min(6.95, max(.05, u)), min(38.6, max(-38.6, x)), d)
+    def peint(pts, col, d=.28, ou=None):
+        o = maillage('Peinture', [pos(u, x, d) for u, x in pts], [tuple(range(len(pts)))], col, lisse=60.); (DEC if ou is None else ou).append(o)
+    def tache(u0, x0, ru, rx, n=19):
+        """bord rongé au pinceau sec, coeur plus sombre, éclaboussures, pleurs qui descendent"""
         f1, f2 = float(rg.uniform(0, 6)), float(rg.uniform(0, 6))
-        for k_, col, dd in ((1.0, 'refractaire', d), (.5, 'tole_rouillee', d+.04)):
-            V = [surf(u0, x0, dd)]
-            for k in range(n):
-                a = 2*math.pi*k/n; q = k_*(1+.24*math.sin(3*a+f1)+.14*math.sin(5*a+f2))
-                V.append(surf(min(6.95, max(.05, u0+ru*q*math.sin(a))), min(38.6, max(-38.6, x0+rx*q*math.cos(a)+(1-k_)*1.1)), dd))
+        Q = [.9+.2*math.sin(6*math.pi*k/n+f1)+.12*math.sin(10*math.pi*k/n+f2)+float(rg.uniform(-.13, .13)) for k in range(n)]
+        for k_, col, d in ((1.0, 'refractaire', .28), (.46, 'tole_rouillee', .33)):
+            V = [pos(u0, x0, d)]+[pos(u0+ru*k_*Q[k]*math.sin(2*math.pi*k/n), x0+rx*k_*Q[k]*math.cos(2*math.pi*k/n)+(1-k_)*1.2, d) for k in range(n)]
             DEC.append(maillage('Fausse_rouille', V, [(0, 1+k, 1+(k+1) % n) for k in range(n)], col, lisse=60.))
-    for u0, x0, ru, rx in ((1.5,-29,.75,5.2), (3.6,-32,.5,3.4), (4.4,3,.65,6.0), (2.0,33,.6,3.2), (5.4,-20,.45,4.2), (.9,8,.3,3.4), (5.0,32,.55,3.8)): tache(u0, x0, ru, rx)
-    def faux_rivet(u, x):
-        for dd, col, ox, ou, r in ((.28, 'encre', .26, .1, .75), (.31, 'refractaire' if rg.uniform() < .3 else 'peinture_creme' if rg.uniform() < .15 else 'zinc', 0, 0, .62)):
-            u1 = u+ou; t = V3((0, *PROF[min(int(u1)+1, 7)]))-V3((0, *PROF[min(int(u1), 6)])); du = 1/t.length
-            DEC.append(maillage('Rivet_peint', [surf(max(0.02, u1+r*du*math.sin(a)), x+ox+r*math.cos(a), dd) for a in np.arange(6)*math.pi/3], [tuple(range(6))], col, lisse=10.))
+        for k in range(4):
+            u, x, r_ = u0+float(rg.uniform(-1.6, 1.6))*ru, x0+float(rg.uniform(-1.5, 1.5))*rx, float(rg.uniform(.25, .7))
+            peint([(u, x-r_), (u-r_/9, x), (u, x+r_*.7), (u+r_/8, x)], 'refractaire', .31)
+        for k in range(2):
+            x, L, w = x0+(k*2-1)*rx*float(rg.uniform(.2, .6)), float(rg.uniform(.7, 1.5)), float(rg.uniform(.3, .55))
+            peint([(u0+ru*.4, x-w), (u0+ru*.4, x+w), (u0+ru*.4+L*.55, x+w*.4), (u0+ru*.4+L, x+.08), (u0+ru*.4+L*.55, x-w*.15)], 'refractaire', .30)
+    for u0, x0, ru, rx in ((1.5,-29,.75,5.0), (3.7,-32,.5,3.4), (4.4,3,.6,5.6), (2.0,33,.6,3.2), (5.4,-20,.45,4.0), (.95,8,.3,3.2), (5.0,32,.55,3.6)): tache(u0, x0, ru, rx)
+    def faux_rivet(u, x, r=.85):
+        """ombre portée peinte en bas, tête, point de lumière en haut : trompe-l'oeil"""
+        t = V3((0, *PROF[min(int(u)+1, 7)]))-V3((0, *PROF[min(int(u), 6)])); du = 1/t.length
+        for col, ou, ox, k, n, d in (('encre', .34, .22, 1.05, 6, .30), ('tole', 0, 0, .85, 8, .36), ('zinc', -.3, -.22, .32, 4, .42)):
+            peint([(u+du*r*(ou+k*math.sin(a)), x+r*(ox+k*math.cos(a))) for a in np.arange(n)*2*math.pi/n], col, d)
     for x in np.linspace(-36, 36, 10): faux_rivet(.35, float(x))
     for x in np.linspace(-36, 36, 8): faux_rivet(6.55, float(x))
-    for u in (1.5, 2.9, 4.3, 5.5):
+    for u in (1.7, 3.3, 4.9):
         for x in (-36.6, -10.4, 36.6): faux_rivet(u, x)
-    for x, u0 in ((-29.0, 1.6), (-28.0, 1.8), (33.5, 2.2), (-36.6, 2.6), (36.6, 3.7), (3.5, 4.6)):
-        DEC.append(maillage('Coulure_peinte', [surf(u0, x-.45, .28), surf(u0, x+.45, .28), surf(min(6.9, u0+1.0), x+.12, .28), surf(min(6.9, u0+1.6), x, .28)], [(0,1,2,3)], 'refractaire', lisse=30.))
-    # trois points de craie de soufre en triangle (Triple Point)
-    for u0, x0 in ((2.25, -20.0), (3.45, -23.6), (3.45, -16.4)):
-        for k in range(4):                                            # le bâton repasse : bords déchiquetés
-            ang = k*math.pi/4+float(rg.uniform(-.25, .25)); c, sn = math.cos(ang), math.sin(ang); L = 1.6+float(rg.uniform(-.25, .25)); w = .5
-            V = [surf(u0+(a_*sn+b_*c)/8.5, x0+a_*c-b_*sn, .29+.012*k) for a_, b_ in ((-L, -w*.6), (L*.8, -w), (L, w*.5), (-L*.7, w))]
-            DEC.append(maillage('Craie', V, [(0,1,2,3)], 'peinture_creme', lisse=10.))
     fondre(TD, DEC)
+    # trois points de craie de soufre en triangle (Triple Point) : le bâton jaune, sans suie, posé après le dernier passage
+    CR = []
+    for u0, x0 in ((1.15, -20.0), (2.55, -24.0), (2.55, -16.0)):
+        for k in range(7):                                            # le bâton repasse en hachures : bords déchiquetés, grain qui manque
+            dv, L, w = -1.75+k*.58+float(rg.uniform(-.12, .12)), (2.2, 1.5)[k in (0, 6)]+float(rg.uniform(-.3, .3)), .27
+            peint([(u0+(a_*.45+dv+b_)/8.5, x0+a_*.9-dv*.4) for a_, b_ in ((-L, -w*.5), (L*.8, -w), (L, w*.5), (-L*.7, w))], 'laiton', .27+.006*k, CR)
+    fondre(TD, CR)
     # loquet à ergot, poli par le pouce
     boite('Loquet', tuple(surf(6.6, 16, .65)), (5.0, 1.8, .9), 'acier_poli', .3, Mx=None)
     cyl('Bouton_loquet', surf(6.6, 16, .5), surf(6.6, 16, 2.2), .8, 'acier_poli', n=8)
-    # doublure de laine de laitier cousue au fil, qui étouffe le sifflement
-    nappe('Laine', -1.5, 'laine_laitier', [-31, -24, -17, -10, -3, 4, 11, 18, 25, 31], [.9, 1.5, 2.3, 3.0, 3.7, 4.5, 5.2, 5.9], .45, True, graine=11)
-    for u in (.9, 5.9):
-        for x in (-31, -10, 11, 31): cyl('Attache', surf(u, x, -.2), surf(u, x, -1.8), .35, 'fer_blanc', 3)
-    for u in (2.3, 4.5): tuyau('Fil_laine', [surf(u, x, -1.7) for x in (-31, -20, -9, 2, 13, 24, 31)], .18, 'fer_blanc', lisse=False, n=3)
+    # doublure de laine de laitier capitonnée au fil, qui étouffe le sifflement : coussins gonflés, points serrés
+    XL, UL = np.linspace(-34, 34, 13), np.linspace(.45, 6.55, 9)
+    V = [surf(float(u), float(x), -.15 if (i in (0, 8) or j in (0, 12)) else -2.6 if (i % 2 and j % 2) else (-.7 if not (i % 2 or j % 2) else -1.35)) for i, u in enumerate(UL) for j, x in enumerate(XL)]
+    huile(vers(maillage('Laine', V, [(i*13+j, i*13+j+1, (i+1)*13+j+1, (i+1)*13+j) for i in range(8) for j in range(12)], 'laine_laitier', lisse=55.), -1), .05, .08)
+    def couture(ij, w):
+        """ganse de fer-blanc dans le creux entre les coussins, posée sur la laine : elle dessine le capiton même à l'ombre"""
+        n = len(ij); V = [surf(float(UL[i])+s_*w[1], float(XL[j])+s_*w[0], (-.15 if (i in (0, 8) or j in (0, 12)) else -.7 if not (i % 2 or j % 2) else -1.35)-.2) for s_ in (1, -1) for i, j in ij]
+        vers(maillage('Couture', V, [(k, k+1, n+k+1, n+k) for k in range(n-1)], 'fer_blanc', lisse=40.), -1)
+    for i in (2, 4, 6): couture([(i, j) for j in range(13)], (0, .035))
+    for j in (2, 4, 6, 8, 10): couture([(i, j) for i in range(9)], (.28, 0))
 
 # ---------------- cycles
 OUV = -162.0

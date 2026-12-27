@@ -81,7 +81,7 @@ tour('Pointe_arriere', [(rayon(YB-70)+2, 0), (30, 80), (0, 135)], repere((0, YB-
 # ---- côtes : cerces de laiton, lisses de fer, noeuds de bronze
 def cerce(y, r, mat, n=48, off=2.):
     pts = [S(y, TH(i*360/n), off, False) for i in range(n+1)]
-    tuyau('Cote', pts, r, mat, lisse=False, n=5, bouts=False)
+    tuyau('Cote', pts, r, mat, lisse=False, n=4, bouts=False)
 for k, y in enumerate(RY):
     cerce(y, 10., 'laiton' if k % 2 == 0 else 'laiton_mat')
     for i in range(32):
@@ -92,12 +92,12 @@ for i in range(16):
     seg_ = []
     for y in yy:
         if ouvert(y, i*22.5 % 360):
-            if len(seg_) > 1: tuyau('Lisse', seg_, 5., 'fer_noir', lisse=False, n=5)
+            if len(seg_) > 1: tuyau('Lisse', seg_, 5., 'fer_noir', lisse=False, n=4)
             seg_ = []; continue
         seg_.append(S(y, th, 1.5, False))
-    if len(seg_) > 1: tuyau('Lisse', seg_, 5., 'fer_noir', lisse=False, n=5)
+    if len(seg_) > 1: tuyau('Lisse', seg_, 5., 'fer_noir', lisse=False, n=4)
     for y in RY:
-        if not ouvert(y+1, i*22.5) and i % 2 == 0: tour('Noeud', [(13, -3), (13, 6), (8, 12), (0, 13)], repere(S(y, th, 6, False), Nn(y, th)), 'bronze', 5)
+        if not ouvert(y+1, i*22.5) and i % 2 == 0: tour('Noeud', [(13, -3), (13, 6), (8, 12), (0, 13)], repere(S(y, th, 6, False), Nn(y, th)), 'bronze', 4)
 
 # ---- la baie ouverte : ballonnet d'étain à côtes, treillis, soupape, manomètre, purge
 y0, y1 = RY[8], RY[10]
@@ -113,10 +113,10 @@ for k in range(2):
     # filet de retenue : cordes en losange devant le ballonnet
     for d0 in (60, 76, 92, 108):
         for sens in (1, -1):
-            tuyau('Filet', [S(ya+(yb-ya)*i/8, TH(d0+sens*(i/8-.5)*44), -62, False) for i in range(9)], 3.2, 'mailles', lisse=False, n=3, bouts=False)
+            tuyau('Filet', [S(RY[8+k]+(RY[9+k]-RY[8+k])*i/8, TH(d0+sens*(i/8-.5)*30), -14-84*min(1., 2.6*math.sin(math.pi*i/8)), False) for i in range(9)], 3.2, 'mailles', lisse=False, n=3, bouts=False)
 for y in (RY[8]+40, RY[9]-40, RY[9]+40, RY[10]-40):
     for d in (45, 135, 225, 315):
-        p_ = S(y, TH(d), 0, False); L.fer(V3((0, y, CZ)).lerp(p_, (rayon(y)-125)/rayon(y)), p_.lerp(V3((0, y, CZ)), .0), 4., 'acier')
+        p_ = S(y, TH(d), 0, False); L.fer(V3((0, y, CZ)).lerp(p_, (rayon(y)-175)/rayon(y)), p_.lerp(V3((0, y, CZ)), .0), 4., 'acier')
 def arc_(y, d0, d1, r, mat='acier', off=-14.):
     tuyau('Arceau', [S(y, TH(d), off, False) for d in np.linspace(d0, d1, 9)], r, mat, lisse=False, n=6)
 for y in (RY[8], RY[9], RY[10]): arc_(y, 0, 360 if False else 180, 6.)
@@ -138,7 +138,7 @@ robinet(S(RY[9]+30, TH(110), 8, False), V3((-1, 0, -1)).normalized(), UX, 6)
 for k in range(12):
     y = (RY[k]+RY[k+1])/2; th = TH(4 if k % 2 else -4); p = S(y, th, -4, False); n = Nn(y, th)
     g = 1.9 if k == 5 else 1.
-    F = repere(p, n); tour('Soupape', arrondir([(34*g, 0), (34*g, 10*g), (18*g, 16*g), (16*g, 36*g), (27*g, 40*g), (27*g, 52*g), (8*g, 58*g), (0, 58*g)], 2), F, 'laiton' if k != 9 else 'cuivre', 8)
+    F = repere(p, n); tour('Soupape', arrondir([(34*g, 0), (34*g, 10*g), (18*g, 16*g), (16*g, 36*g), (27*g, 40*g), (27*g, 52*g), (8*g, 58*g), (0, 58*g)], 1), F, 'laiton' if k != 9 else 'cuivre', 6)
     for a_ in range(6): L.riv(F@V3((27*g*math.cos(a_), 27*g*math.sin(a_), 10*g)), n, 4., 'acier')
     a = F@V3((0, 0, 58*g)); L.fer(a, a+V3((0, 0, 22*g)), 3, 'acier'); L.fer(a+V3((-6, -30*g, 24*g)), a+V3((-6, 40*g, 17*g)), 4, 'fer_noir'); tour('Contrepoids', [(0, -9*g), (11*g, -6*g), (11*g, 6*g), (0, 9*g)], repere(a+V3((-6, 40*g, 17*g)), UY), 'fonte', 10)
     if k in (2, 5, 9): vapeur(a+V3((0, 0, 20)), n, debit=.3, taille=.35, vitesse=.8, rythme=.13+k*.01)
@@ -262,7 +262,7 @@ for i, y in enumerate(stations):
     if i < len(stations)-1: L.fer((-KX, y, KZ0), (KX, stations[i+1], KZ0), 3.5)
 # pattes de cordage : suspentes et contreventements jusqu'aux côtes de la toile
 def attache(y, d):
-    p = S(y, TH(d), 0, False); tour('Cosse', [(16, -4), (16, 8), (7, 14), (0, 14)], repere(p, Nn(y, TH(d))), 'bronze', 8); return p
+    p = S(y, TH(d), 0, False); tour('Cosse', [(16, -4), (16, 8), (7, 14), (0, 14)], repere(p, Nn(y, TH(d))), 'bronze', 6); return p
 for k, y in enumerate(RY[1:11]):
     for sx in (-1, 1):
         a = attache(y, sx*(132 if k % 3 else 141)); ky = min(KY1, max(KY0, y+rg.uniform(-60, 60)))
@@ -404,7 +404,7 @@ for sx, nom in ((1, 'N 1'), (-1, 'N 2')):
 # bouteilles de gaz comprimé, l'équilibre de la nef
 for k, y in enumerate((-1850, -1560, -1270)):
     for sx in (-1, 1):
-        o = tour('Bouteille', arrondir([(0, 0), (30, 6), (38, 30), (38, 225), (26, 252), (9, 262), (9, 280), (0, 280)], 3), repere((sx*145, y, 800), UY), 'peinture_rouge' if (k+sx) % 3 == 0 else 'fonte', 10)
+        o = tour('Bouteille', arrondir([(0, 0), (30, 6), (38, 30), (38, 225), (26, 252), (9, 262), (9, 280), (0, 280)], 1), repere((sx*145, y, 800), UY), 'peinture_rouge' if (k+sx) % 3 == 0 else 'fonte', 10)
         for z in (70, 190):
             tour('Sangle_b', [(38, z-7), (42, z-7), (42, z+7), (38, z+7)], repere((sx*145, y, 800), UY), 'laiton_mat', 14); L.fer((sx*145, y+z, 836), (sx*KX, y+z, KZ0), 5)
         tour('Pointeau', [(9, 0), (9, 10), (4, 12), (4, 28), (0, 28)], repere((sx*145, y+270, 806), UZ), 'bronze', 8); tour('Molette_b', [(10, 20), (12, 23), (10, 26), (0, 26)], repere((sx*145, y+270, 806), UZ), 'peinture_rouge', 8)
@@ -453,7 +453,7 @@ for k, (y, bx) in enumerate(stat):
         for c in (-1, 1): L.fer(H+UX*c*14, Q+UX*c*10, 8., 'fer_noir', 6)
         barre('Broche_cp', Q-UX*34, Q+UX*34, 6, 'acier', n=8)
         for c in (-1, 1):
-            for j in range(2): tour('Pain_cp', arrondir([(5, 0), (40-j*7, 0), (40-j*7, 12), (5, 12)], 2), repere(Q+UX*c*(12+j*13), UX*c), 'fonte', 9)
+            for j in range(2): tour('Pain_cp', [(5, 0), (37-j*7, 0), (40-j*7, 3), (40-j*7, 9), (37-j*7, 12), (5, 12)], repere(Q+UX*c*(12+j*13), UX*c), 'fonte', 6)
         # chape de câble
         Cb = H+d*.56+fw*26
         barre('Chape', H+d*.56, Cb, 6, 'bronze', n=8); tour('Oeil', [(0, -9), (10, -9), (10, 9), (0, 9)], repere(Cb, UX), 'acier', 10)
@@ -466,40 +466,41 @@ for k, (y, bx) in enumerate(stat):
     with pris(pb):
         barre('Rotule', B-UX*36, B+UX*36, 13, 'bronze', n=10)
         capot = 'cuivre' if k % 3 else 'peinture_verte'
-        balayage('Capot_brosse', [V3((B.x-66, B.y, 158)), V3((B.x+66, B.y, 158))], [(-34, -14), (34, -14), (30, 8), (16, 22), (0, 26), (-16, 22), (-30, 8)], capot)
-        boite('Semelle', (B.x, B.y, 140), (144, 64, 12), 'fer_noir', 2)
+        # étrier en V de la rotule aux bouts de la tête : la silhouette d'un balai au bout de son manche
+        for c in (-1, 1): L.fer(B+UX*c*30, V3((B.x+c*76, B.y, 122)), 8, 'fonte', 5)
+        balayage('Capot_brosse', [V3((B.x-92, B.y, 108)), V3((B.x+92, B.y, 108))], [(-32, -13), (32, -13), (28, 8), (15, 20), (0, 24), (-15, 20), (-28, 8)], capot)
+        boite('Semelle', (B.x, B.y, 92), (192, 62, 10), 'laiton_mat', 2)
         def fil(x, y_, t):
             # point d'un fil : t = 0 à la semelle, 1 au vitrage ; le balai s'évase vers le bas
-            return V3((B.x+x*(66+40*t**1.4), B.y+y_*(22+30*t)+22*t*t, 138*(1-t)))
-        for j in range(34):
+            return V3((B.x+x*(90+30*t**1.6), B.y+y_*(22+30*t)+20*t*t, 90*(1-t)))
+        for j in range(32):
             for i in range(4):
-                x = -1+j*2/33+rg.uniform(-.02, .02); yy = -1+i*2/3+rg.uniform(-.15, .15)
-                couche = 14 if (j+i*3+k*7) % 29 < 3 else 0
-                q = fil(x+rg.uniform(-.03, .03), yy, 1.); q += V3((0, couche*1.5, couche+rg.uniform(0, 7)))
-                L.fer(fil(x, yy, 0), q, 3.8, 'acier' if (j//6+k) % 3 else 'laiton_mat', 3, r2=1.6, bouts=False)
-        # ligatures : deux lisses de laiton serrent les fils, devant et derrière
-        for t, mat_ in ((.3, 'laiton'), (.52, 'fer_noir')):
-            for c in (-1, 1): L.fer(fil(-1.03, c*1.12, t), fil(1.03, c*1.12, t), 4.5, mat_, 4)
-            for x in (-1.03, 1.03): L.fer(fil(x, -1.12, t), fil(x, 1.12, t), 4.5, mat_, 4)
+                x = -1+j*2/31+rg.uniform(-.015, .015); yy = -1+i*2/3+rg.uniform(-.15, .15)
+                couche = 12 if (j+i*3+k*7) % 29 < 3 else 0
+                q = fil(x+rg.uniform(-.025, .025), yy, 1.); q += V3((0, couche*1.5, couche+rg.uniform(0, 14)))
+                L.fer(fil(x, yy, 0), q, 3.6, 'acier' if (j//4+k) % 3 == 0 else 'acier_poli', 3, r2=1.4, bouts=False)
+        # ligature : une lisse de fer serre les fils, devant et derrière
+        for c in (-1, 1): L.fer(fil(-1.02, c*1.14, .3), fil(1.02, c*1.14, .3), 4.5, 'fer_noir', 4)
+        for x in (-1.02, 1.02): L.fer(fil(x, -1.14, .3), fil(x, 1.14, .3), 4.5, 'fer_noir', 4)
         for c in (-1, 1):
             # étrier mince et patin de fonte graphitée, à fleur du verre
-            L.fer((B.x+c*66, B.y, 152), (B.x+c*118, B.y+8, 14), 4., 'fer_noir', 5)
-            balayage('Patin', [V3((B.x+c*120, B.y-42, 24)), V3((B.x+c*120, B.y-22, 6)), V3((B.x+c*120, B.y+40, 6)), V3((B.x+c*120, B.y+60, 24))], [(-6, -6), (6, -6), (6, 6), (-6, 6)], 'fonte')
-            a = V3((B.x+c*104, B.y+10, 46)); L.fer(a+V3((c*7, 0, 0)), a+V3((0, 5, -2)), 2, 'acier')
+            L.fer((B.x+c*90, B.y, 110), (B.x+c*128, B.y+8, 7), 4., 'fer_noir', 5)
+            balayage('Patin', [V3((B.x+c*128, B.y-42, 24)), V3((B.x+c*128, B.y-22, 6)), V3((B.x+c*128, B.y+40, 6)), V3((B.x+c*128, B.y+60, 24))], [(-6, -6), (6, -6), (6, 6), (-6, 6)], 'fonte')
+            a = V3((B.x+c*112, B.y+5, 56)); L.fer(a+V3((c*7, 0, 0)), a+V3((0, 5, -2)), 2, 'acier')
             tour('Clochette', [(0, 0), (6, -1), (9, -12), (14, -24), (11, -24)], Matrix.Translation(a+V3((0, 5, 0))), 'laiton', 6)
-        for x in np.linspace(-52, 52, 5): L.riv((B.x+x, B.y-28, 170), (0, -.6, .8), 5, 'laiton')
-        for j in range(k+1): L.riv((B.x-30+j*12, B.y-35, 154), -UY, 5, 'email_blanc')
+        for x in np.linspace(-70, 70, 5): L.riv((B.x+x, B.y-20, 124), (0, -.6, .8), 5, 'laiton')
+        for j in range(k+1): L.riv((B.x-30+j*12, B.y-31, 106), -UY, 5, 'email_blanc')
         L.fin('Brosse%d' % (k+1), suie=.3)
     brosses.append(pb)
-    # treuil : pignon de 12 et roue de 36, module 20 mm, tambour sur l'axe de la roue
+    # treuil : pignon de 12 et roue de 60 (1,2 m, à l'air libre sur le flanc de quille), module 20 mm, tambour sur l'axe de la roue
     wx = sx*(KX+30)
     A = repere((wx, y-215, 885), UX*sx)
-    axes, _ = train('Treuil%d' % (k+1), A, [(4., 12, 36, 0 if sx > 0 else 180)], .16 if k % 2 else -.16)
+    axes, _ = train('Treuil%d' % (k+1), A, [(2., 12, 60, 0 if sx > 0 else 180)], .16 if k % 2 else -.16)
     c0, c1 = axes[0].translation, axes[1].translation
     for c_, r_ in ((c0, 14), (c1, 22)):
         barre('Axe_treuil', c_-UX*sx*(40), c_+UX*sx*16, r_*.55, 'acier', n=10); tour('Chapeau', [(0, -1), (r_, 0), (r_, 7), (0, 10)], repere(c_+UX*sx*15, UX*sx), 'bronze', 10)
         L.fer(c_-UX*sx*28, V3((sx*KX, c_.y, KZ0)), 6.); L.fer(c_-UX*sx*28, V3((sx*KX, c_.y, KZ1)), 6.)
-    tour('Tambour', [(0, -40), (38, -40), (56, -32), (30, -30), (30, -18), (56, -16), (56, -14), (0, -14)], repere(c1-UX*sx*2, UX*sx), 'fonte', 18)
+    tour('Tambour', [(0, -40), (38, -40), (46, -32), (30, -30), (30, -18), (46, -16), (46, -14), (0, -14)], repere(c1-UX*sx*2, UX*sx), 'fonte', 18)
     for j in range(5): tour('Spire', [(30, -2.2), (34, 0), (30, 2.2)], repere(c1-UX*sx*(18+j*4.), UX*sx), 'acier_poli', 14)
     tour('Moteur_treuil', arrondir([(0, 0), (20, 0), (20, 48), (12, 56), (0, 56)], 3), repere(c0-UX*sx*30, -UX*sx), 'fonte', 12)
     L.fer(c0-UX*sx*54, V3((sx*KX*.4, c0.y, KZ0)), 6.); L.fer((-KX, c0.y, KZ0), (KX, c0.y, KZ0), 4.)
@@ -813,11 +814,5 @@ cycle('travail', 10., pose_travail)
 cycle('parle', 3., pose_parle)
 cycle('peur', 4., pose_peur, boucle=False)
 
-import collections
-_c = collections.Counter()
-for o in bpy.data.objects:
-    if o.type == 'MESH':
-        o.data.calc_loop_triangles(); _c[o.name.split('.')[0]] += len(o.data.loop_triangles)
-print('POSTES', ' '.join('%s=%d' % x for x in _c.most_common(45)))
 exporter(dict(titre='Laveuse de Verrière « Sainte-Amarre »', resume="Aérostat vivant de 60 m : toile à côtes, nacelle vitrée, peigne de six flèches à balais, deux hélices orientables, l'oeil sous la proue.",
     fiche='docs/bestiaire/volants/aerostat-vivant.md', espece='BES-VOL-AEROSTAT', metier='laveuse de verrière'), taille=(0, 6100, 0), au_sol=False, tolerer=('Graduation',))

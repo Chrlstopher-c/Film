@@ -123,32 +123,30 @@ def pignon_leger(z, m, ep, Mx, mat, nom):
 
 def tete(i, nom_=None):
     forme = ORDRE[(i*5) % 12]; w, h, p = FORMES[forme]; w *= (1.0, 1.1, .9, 1.04, .95)[(i*3) % 5]; h *= (1.0, .94, 1.08, .97, 1.03, .9, 1.05)[(i*4) % 7]
-    mat = PALETTE[(i*7+3) % 16]; face = [EMA, CRE, LAI, TOL, EMA, CUI, NOI, VER, ROU, LAM, POR][(i*3+1) % 11]
-    if face == mat: face = LAM if mat != LAM else TOL
+    mat = PALETTE[(i*7+3) % 16]; face = [EMA, ROU, CRE, NOI, POR, VER, EMA, BLE, CUI, ZIN, CRE][(i*3+1) % 11]
+    if face == mat: face = EMA if mat != EMA else NOI
     yeux = ['deux', 'deux', 'un', 'inegaux', 'deux', 'tubes'][(i*5+2) % 6]; bouche = ['lames', 'machoire', 'pavillon', 'lames', 'peigne'][(i*3+1) % 5]
     if i == 0: forme, w, h, p, mat, face, yeux, bouche = 'carree', 18, 19, 5.5, LAI, CRE, 'deux', 'lames'    # la Somme
     if i == 1: forme, w, h, p, mat, face, yeux, bouche = 'haute', 14.5, 21.5, 3, VER, LAM, 'tubes', 'peigne'  # Jalon
     if i == 23: forme, w, h, p, mat, face, yeux, bouche = 'ronde', 18, 19, 2.2, ZIN, TOL, 'inegaux', 'machoire'  # Lacune
+    w *= 1.13; h *= 1.12
     a = ANG[i]; pa = axe_de(a); M = T(pa)@Matrix.Rotation(rad(17), 4, 'Y')
     nac = pivot(f'nacelle_{i:02d}', pa, ROUE); NAC.append(nac)
     P = lambda x, y, z: M@V3((x, y, z))
-    zc = -6.; zh = zc+h/2                                            # centre et sommet du crâne
-    nu = i in (0, 3, 6, 11, 18, 21)                                  # capot manquant : le train se voit
+    zc = -5.4; zh = zc+h/2                                            # centre et sommet du crâne
+    nu = i in (0, 12)                                  # capot manquant : le train se voit
     if nu:
       with pris(ROUE):                                               # pignon de 12, solidaire de la jante
         pignon_leger(12, .1, 1.0, repere(pa+V3((0, 1.6, 0)), UY), ACI, 'Pignon_12')
     with pris(nac):
         Mz = M@T((0, 0, -3.0))
         if nu: pignon_leger(48, .1, .55, Mz@repere((0, 1.6, 0), UY), LAI, 'Roue_48')
-        else:
-            tour('Capot_train', [(3.4, -.2), (3.4, 1.8), (2.4, 2.6), (0, 2.6)], Mz@repere((0, 0, 0), UY), LAM if i % 3 else TOL, 8)
-            vis(Mz@V3((0, 2.7, -1.8)), M.to_3x3()@UY, .5, ACI)
         bx('Carre_cle', (0, .9, -3), (.7, 3, .7), ACI, Mx=M)
         # étrier : platine ajourée, deux bras, berceau
-        prisme('Platine', [(-3, 2.6), (3, 2.6), (4, -2), (12.6, -17), (12.6, -20.5), (-12.6, -20.5), (-12.6, -17), (-4, -2)], .7, face_av(M, 0, -.2, 0), LAM, dessous=False)
+        prisme('Platine', [(-3, 2.6), (3, 2.6), (4, -2), (12.6, -17), (12.6, -20.5), (-12.6, -20.5), (-12.6, -17), (-4, -2)], .7, face_av(M, 0, -.2, 0), FER, dessous=False)
         for s in (-1, 1):
             tuyau('Bras_etrier', [P(s*2.6, -.6, .6), P(s*9, -1.6, -3.2), P(s*12, -4, -8), P(s*12, -8, -20.6)], .85, LAI, lisse=False, n=3)
-        bx('Berceau', (0, -11.5, -21.6), (26, 21, 1.6), LAM if i % 3 else FER, Mx=M)
+        bx('Berceau', (0, -11.5, -21.6), (26, 21, 1.6), FER, Mx=M)
         tour('Assise', [(8.6, -.8), (8.6, .8), (0, .8)], M@T((0, -12, -20.1)), POR, 8)
         for sx in (-1, 1):
             for sy in (-1,): bx('Plot', (sx*4.6, -12+sy*4.6, -18.6), (2.2, 2.2, 1.8), POR, Mx=M)
@@ -162,7 +160,7 @@ def tete(i, nom_=None):
         if i == 23:                                                  # Lacune : cylindre cabossé
             S[2] = [v if k not in (1, 2) else v.lerp(P(0, -13, zc), .26) for k, v in enumerate(S[2])]
         loft('Crane', S, mat, 48.)
-        maillage('Cercle_face', [tuple(v) for v in sec(-20.4, 1.08, 1.08)+sec(-21.0, .9, .9)], [(k, (k+1) % 12, 12+(k+1) % 12, 12+k) for k in range(12)], LAI if mat != LAI else FER, lisse=20.)
+        maillage('Cercle_face', [tuple(v) for v in sec(-20.4, 1.08, 1.08)+sec(-21.0, .9, .9)], [(k, (k+1) % 12, 12+(k+1) % 12, 12+k) for k in range(12)], (LAI if i % 3 == 0 else FER) if mat != LAI else FER, lisse=20.)
         prisme('Masque', ovale(w*.88, h*.88, max(p, 2.6)), .9, face_av(M, 0, -20.7, zc), face, dessous=False)
         yf = -21.15; av_ = M.to_3x3()@V3((0, -1, 0))
         # yeux : diaphragmes restés comme au dernier jour
@@ -176,18 +174,21 @@ def tete(i, nom_=None):
                 q.append((r*(.06+ouvert*.5)*math.cos(b+1.7), r*(.06+ouvert*.5)*math.sin(b+1.7)))
                 maillage('Lamelle', [P(x+u, y-.2-k*.02, z+v) for u, v in q], [(0, 1, 2)], ACI)
         ouv = (i*13 % 10)/10
-        ez = zc+h*.09
-        if yeux == 'deux': oeil(-w*.21, ez, 2.5, ouv); oeil(w*.21, ez, 2.5, ouv)
-        elif yeux == 'un': oeil(0, ez+.4, 4.0, ouv)
-        elif yeux == 'inegaux': s = 1 if i % 2 else -1; oeil(s*w*.2, ez+.5, 3.3, ouv); oeil(-s*w*.23, ez-.6, 1.7, ouv*.4)
-        else: oeil(-w*.2, ez, 2.2, ouv, 2.0); oeil(w*.2, ez, 2.2, ouv, 1.4 if i != 1 else 2.6)
+        ez = zc+h*.055
+        if yeux == 'deux': oeil(-w*.215, ez, 3.15, ouv); oeil(w*.215, ez, 3.15, ouv)
+        elif yeux == 'un': oeil(0, ez+.4, 5.0, ouv)
+        elif yeux == 'inegaux': s = 1 if i % 2 else -1; oeil(s*w*.2, ez+.5, 4.1, ouv); oeil(-s*w*.24, ez-.6, 2.0, ouv*.4)
+        else: oeil(-w*.21, ez, 2.8, ouv, 2.4); oeil(w*.21, ez, 2.8, ouv, 1.6 if i != 1 else 3.4)
+        # sourcil de tôle : triste, buté, étonné ou de travers
+        ta = {0: (0, 0), 1: (16, 16), 23: (20, -8)}.get(i, [(14, 14), (-15, -15), (0, 0), (18, -6), (-4, -4), (10, 10)][(i*5+1) % 6])
+        ys = ez+(5.3 if yeux == 'un' else 3.6)
+        for s, t_ in zip((-1, 1), ta):
+            bx('Sourcil', (0, 0, 0), (w*.29, .8, 1.25), FER if face not in (NOI, FER) else LAI, Mx=M@T((s*w*.215, yf-.3, ys))@Matrix.Rotation(rad(s*t_), 4, 'Y'))
         # bouche : anche et mâchoire
-        bz = zc-h*.24
-        mch = None
-        if i in CHANTEURS:
-            mch = pivot(f'machoire_{i:02d}', P(0, -19.6, bz+1.3), nac, axe=M.to_3x3()@UX); MACHOIRE[i] = mch
+        bz = zc-h*.235
+        mch = pivot(f'machoire_{i:02d}', P(0, -19.6, bz+1.3), nac, axe=M.to_3x3()@UX); MACHOIRE[i] = mch
         def lame_bouche(nom, pts, ep, y, m): prisme(nom, pts, ep, face_av(M, 0, y, bz), m, dessous=False)
-        bx('Fosse', (0, yf+.05, bz-.2), (w*.52, .5, 3.8), 'trou', Mx=M)
+        bx('Fosse', (0, yf+.05, bz-.2), (w*.56, .5, 4.6), 'trou', Mx=M)
         bx('Levre', (0, yf-.3, bz+1.9), (w*.6, 1.0, 1.1), LAI, Mx=M)
         av = set(bpy.data.objects)
         if bouche in ('lames', 'pavillon'):
@@ -203,7 +204,7 @@ def tete(i, nom_=None):
         if bouche == 'pavillon':
             tour('Pavillon', [(1.0, -.2), (1.1, 1.6), (1.8, 2.8), (3.1, 3.6), (2.7, 3.6), (1.4, 2.6), (.7, .6)], repere(P(w*.22, yf+.1, bz+.2), M.to_3x3()@V3((.45, -1, -.1))), LAI if mat != LAI else CUI, 9)
         # matricule au front
-        zf = zc+h*.34
+        zf = zc+h*.39
         bx('Plaque_front', (0, yf-.1, zf), (w*.5, .5, 2.9), LAI if face != LAI else LAM, Mx=M)
         for s in (-1, 1): rivets([P(s*w*.215, yf-.3, zf)], [av_], .38, ACI)
         chiffres(['4117', '0386', '2051', '7730', '1188', '0904', '5263', '3310', '1187', '6602', '0417', '8125'][i % 12] if i < 12 else str(1000+(i*373) % 8999), base3(P(0, yf-.35, zf), M.to_3x3()@UX, av_), 1.9)
@@ -236,7 +237,7 @@ def tete(i, nom_=None):
         zg = zh+.7; vh = h*.93; vm = ['tole', 'zinc', 'tole_rouillee', 'fer_blanc', 'peinture_noire', VER, 'tole', ROU][(i*5) % 8]
         for sx in (-1, 1): bx('Patte_gond', (sx*w*.27, -20.9, zg-.9), (1.6, 5.6, 1.6), ACI, Mx=M)
         axe_('Gond', P(-w*.36, -23.7, zg), P(w*.36, -23.7, zg), .6, ACI, 4)
-        vol = pivot(f'volet_{i:02d}', P(0, -23.7, zg), nac, axe=M.to_3x3()@UX); leve = 104+(i*11) % 22; VOLET.append((vol, leve))
+        vol = pivot(f'volet_{i:02d}', P(0, -23.7, zg), nac, axe=M.to_3x3()@UX); leve = 86+(i*11) % 10; VOLET.append((vol, leve))
         av = set(bpy.data.objects)
         Mv = M@T((0, -23.7, zg))@Matrix.Rotation(rad(-leve), 4, 'X')@T((0, 23.7, -zg))
         prisme('Volet', [(-w*.47, 0), (-w*.47, -vh+3), (-w*.3, -vh), (w*.3, -vh), (w*.47, -vh+3), (w*.47, 0)], .6, Mv@base3((0, -23.9, zg), UX, -UY), vm)
@@ -316,11 +317,14 @@ bx('Traverse_voute', (0, 44.5, 330), (12, 27, 7), FON, .6)
 rivets_ligne((6, 40.4, 330), (154, 40.4, 330), -UY, 10, .8, ACI)
 barre('Jambe_de_force', (68, 44.5, 326), (4, 44.5, 275), 1.8, FER, n=8)
 
-for y in (31., 58.): bx('Longrine', (0, y, 1.4), (190, 7, 2.8), FER, .4)
-for x in (-100., -50., 0., 62., 100.): bx('Traverse_sol', (x, 20, 1.1), (7, 82, 2.2), FER, .3)
-bx('Lisse_soufflet', (-124, 20, 1.2), (56, 7, 2.4), FER, .3); bx('Lisse_manivelle', (124, 34, 1.2), (60, 7, 2.4), FER, .3)
-bx('Lisse_seau', (18, -20, 1.0), (38, 6, 2.0), FER, .3); bx('Lisse_burette', (-18, -18, 1.0), (38, 6, 2.0), FER, .3)
-bx('Lisse_guides', (150, 49.5, 1.2), (48, 7, 2.4), FER, .3)
+for s_ in (-1, 1):
+    bx('Massif_brique', (s_*86, 44.5, 2.0), (50, 46, 4.0), 'brique')
+    bx('Semelle_massif', (s_*86, 44.5, 4.2), (44, 40, 1.0), FER)
+bx('Longrine', (0, 44.5, 1.6), (130, 6, 3.2), FER, .4)
+# tôle de service du gardien : seau, burette et tréteau posent dessus, une traverse la tient aux massifs
+bx('Tole_service', (1, -17, .6), (86, 24, 1.2), 'tole_rouillee'); bx('Traverse_service', (0, 18, 1.0), (7, 50, 2.0), FER)
+rivets([V3((x, y, 1.2)) for x in (-39, -20, 16, 41) for y in (-27, -7)], [UZ]*8, .7, ACI)
+bx('Lisse_manivelle', (140, 40, 1.2), (30, 9, 2.4), FER, .3); bx('Lisse_guides', (150, 49.5, 1.2), (48, 7, 2.4), FER, .3)
 
 # ================= train de remontage et échappement (entre les bâtis)
 def ang(Mx, d): v = Mx.to_3x3().inverted()@V3(d); return math.atan2(v.y, v.x)
@@ -433,10 +437,16 @@ SOU = pivot('soufflet', (BX, BY+23, 14), None, axe=(1, 0, 0))
 def pli(y_av, z_top, k, n=7):
     t = k/n; z = 10+(z_top-10)*t; s = 1.0 if k % 2 == 0 else .84
     return [V3((BX+x*17*s, BY+y*22*s, z if y < 0 else 10+(z_top-10)*t*.28)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-loft('Plis_amiante', [pli(0, 38, k) for k in range(8)], NOI, 15.)
-for k in (1, 5):
-    s = pli(0, 38, k+1)
-    for a, b in zip(s, s[1:]+s[:1]): axe_('Cerce', a, b, .55, CUI, 4)
+# chaque pli a sa charnière : il s'écrase avec le plateau au lieu d'être traversé
+PLIS = []
+for k in range(7):
+    pv = SOU if k == 6 else pivot(f'pli_{k}', (BX, BY+23, 14), None, axe=(1, 0, 0))
+    if k < 6: PLIS.append((pv, (k+1)/7))
+    with pris(pv):
+        bas, haut = pli(0, 38, k), pli(0, 38, k+1)
+        loft('Pli_amiante', [[v-V3((0, 0, .5)) for v in bas], haut], NOI if k % 2 else 'tole_rouillee', 15.)
+        if k in (1, 3, 5):
+            for a, b in zip(haut, haut[1:]+haut[:1]): axe_('Cerce', a, b, .7, LAI, 4)
 def plan_haut(y): return 10+28*(1-(y-(BY-22))/44*.72)
 av_s = set(bpy.data.objects)
 p_av, p_ar = V3((BX, BY-24, 39)), V3((BX, BY+24, 18.5)); d = p_ar-p_av
@@ -489,7 +499,7 @@ barre('Chainette', (-40, -26, 338), (-40, -26, 326), .45, ACI, n=5)
 tour('Reflecteur', [(1.4, 0), (4, -1.2), (11, -7), (11.8, -8), (10.4, -7.6), (3.6, -2.2), (1.2, -1.4)], repere((-40, -26, 327), UZ), VER, 18)
 disque('Douille', (-40, -26, 323.6), UZ, 1.9, 1.4, LAI, 6)
 lampe_ampoule((-40, -26, 326), (0, .25, -1), 2.6, False, puissance=140, portee=7)
-lampe((0, -18, 24), 45, (1.0, .42, .12), 2.5)
+lampe((0, -18, 24), 26, (1.0, .42, .12), 2.5)
 
 for o in bpy.data.objects:                                        # les traits des cadrans mordent l'émail
     if o.name.startswith('Graduation'):
@@ -521,19 +531,19 @@ def poser(t, delta, balance, volets, bouches, sway=None):
         tourner(nac, y=delta+sw)
     for i, (vol, leve) in enumerate(VOLET):
         tourner(vol, z=leve*volets(i))
-    for i, m in MACHOIRE.items(): tourner(m, z=-30*bouches(i))
+    for i, m in MACHOIRE.items(): tourner(m, z=-40*bouches(i))
 def syllabes(u, motif):
     return max([0.]+[amp*bosse(u, a, a+d) for a, d, amp in motif])
 CHANT = [(0.00, .055, 1.), (.07, .04, .55), (.12, .09, .9), (.25, .04, .5), (.30, .045, .7), (.37, .12, 1.), (.53, .03, .4)]
 RUMEUR = [(.10, .03, .35), (.15, .02, .2), (.19, .03, .3), (.64, .03, .3), (.69, .025, .25)]
 def p_repos(t):
     d, k = toc(t, 6)
-    poser(t, d, k, lambda i: .45*bosse(t, .3, .62) if i == 9 else .45*bosse(t, .38, .7) if i == 10 else 0., lambda i: syllabes(t, RUMEUR) if i == 1 else syllabes((t-.3) % 1, RUMEUR) if i == 22 else 0.)
+    poser(t, d, k, lambda i: .45*bosse(t, .3, .62) if i == 9 else .45*bosse(t, .38, .7) if i == 10 else 0., lambda i: syllabes(t, RUMEUR) if i == 1 else syllabes((t-.3) % 1, RUMEUR) if i == 22 else .8*syllabes((t-i*.137) % 1, RUMEUR) if i % 5 == 2 else 0.)
 def p_parle(t):
     d, k = toc(t, 12)
     voix = {1: 0., 0: 1/6, 23: 1/3}                                  # canon à trois voix, de gauche à droite
     b = lambda i: syllabes((t-voix[i]) % 1, CHANT) if i in voix else .3*syllabes((t-.55) % 1, RUMEUR) if i == 2 else 0.
-    poser(t, d, k, lambda i: 0., b, sway=lambda i: 2.6*b(i)*math.sin(2*math.pi*(t*9+i*.3)) if i in voix else 0.)
+    poser(t, d, k, lambda i: 0., b, sway=lambda i: 7*b(i)+2*b(i)*math.sin(2*math.pi*(t*9+i*.3)) if i in voix else 0.)
 def p_froid(t):
     d, k = toc(t, 8)
     poser(t, d*.4, k*.3, lambda i: .55+.06*onde(t, 1, i*.07), lambda i: .1*max(0, onde(t, 11, i*.31))*bosse((t+i*.13) % 1, .2, .7), sway=lambda i: .5*onde(t, 1, i/24))
@@ -560,7 +570,10 @@ def fige(f):
         tourner(Mman); f(t)
     return g
 def souffle(f, coups):
-    def g(t): f(t); tourner(SOU, z=5.5*(.5-.5*math.cos(2*math.pi*coups*t)))
+    def g(t):
+        f(t); a = 8*(.5-.5*math.cos(2*math.pi*coups*t))
+        tourner(SOU, z=a)
+        for pv, q in PLIS: tourner(pv, z=a*q)
     return g
 def p_parle_(t): souffle(p_parle, 4)(t)
 cycle('repos', 6, fige(souffle(p_repos, 1)))

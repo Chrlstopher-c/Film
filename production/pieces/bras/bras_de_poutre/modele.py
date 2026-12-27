@@ -265,7 +265,7 @@ with pris(AZ):
 TB = pivot('tambour', (DR.x, 0, DR.z), AZ)
 with pris(TB):
     tour('Tambour', arrondir([(0,-38), (27,-38), (27,-33), (17,-32), (17,32), (27,33), (27,38), (0,38)], 1), repere((DR.x, 0, DR.z), UY), 'fonte', 20)
-    for i in range(9): y = -27+i*6.7; tour('Spire', [(17,-2.9), (19.6,0), (17,2.9)], repere((DR.x, y, DR.z), UY), 'acier', 20)
+    for i in range(9): y = -27+i*6.7; tour('Spire', [(17,-2.9), (19.6,0), (17,2.9)], repere((DR.x, y, DR.z), UY), 'acier', 14)
     barre('Arbre_tambour', (DR.x, -60, DR.z), (DR.x, 50, DR.z), 5.5, 'acier_poli', .5, 10)
     MT = base3((DR.x, -53, DR.z), UX, -UY); roue('Roue_treuil_70', .8, 70, 5., MT, 'laiton', trou=5.5, bras=5)
     couronne_vis(MT, 10, 5, 1.1, 2.6)
@@ -491,7 +491,7 @@ with pris(C2):
     for s in (1, -1): barre('Cou_tube2', N1+V3((4*s, 0, 0)), H+V3((7*s, 0, 44)), 5.2, 'acier', .3, 8)
     flexible([tuple(N1+V3((0, 9, 0))), tuple((N1+H)/2+V3((-20, 12, 6))), tuple(H+V3((-10, 24, 16)))], 1.8)
 with pris(C1): flexible([(-30, -44, -170), (-92, -74, -186), tuple(N1+V3((8, 6, 6)))], 2.)
-dv = V3((.28, -.94, -.2)).normalized(); side = dv.cross(UZ).normalized(); up = side.cross(dv).normalized()
+dv = V3((.28, -.955, -.08)).normalized(); side = dv.cross(UZ).normalized(); up = side.cross(dv).normalized()
 def hq(a, b, c): return H+dv*a+side*b+up*c
 F = repere(H, dv)
 def secteur(nom, t, r0, a0, a1, ep, mat, corde=None, n=10):
@@ -504,11 +504,11 @@ with pris(TE):
     tour('Crane', arrondir([(0,-34), (17,-32), (27,-23), (32,-9), (32,11), (36,13), (36,20), (28,20)], 2.5), F, 'cuivre', 20)
     tour('Frette_crane', [(32.2,-8), (34,-6), (34,-2), (32.2,0)], F, 'laiton', 20)
     tour('Visage', [(34,17), (34,22), (0,22.5)], F, 'fer_noir', 20)
-    couronne_vis(F, 30, 16, 1.5, 22.3)
+    couronne_vis(F, 30, 12, 1.5, 22.3)
     # l'oeil : grande bague de laiton, fond noir, iris allumé
-    tour('Canon_oeil', arrondir([(22,20), (22,30), (26,31), (26,36), (21.5,38), (19,32), (19,23)], .8), F, 'laiton', 24)
+    tour('Canon_oeil', arrondir([(22,20), (22,30), (26,31), (26,34), (21.5,36), (19,32), (19,23)], .8), F, 'laiton', 20)
     tour('Fond_oeil', [(19.5,24), (0,24)], F, 'trou', 20)
-    for i in range(4): barre('Ouie', hq(23, -13+i*.6, -24-i*3.2), hq(23, 13-i*.6, -24-i*3.2), 1.1, 'laiton', .2, 5)
+    for i in range(3): barre('Ouie', hq(22.6, -12+i*.8, -24-i*3.2), hq(22.6, 12-i*.8, -24-i*3.2), 1.1, 'laiton', .2, 5)
     Fp = repere(hq(20, 25, -17), dv); tour('Petit_oeil', [(8,0), (8,10), (6,12), (5,9)], Fp, 'bronze', 12); tour('Lentille2', [(5.2,9), (3,10.5), (0,11)], Fp, 'lueur', 10)
     tour('Cheminette', arrondir([(4.6,0), (4.6,17), (7.5,19), (7.5,22), (3,22)], .4), repere(hq(-12, 14, 26), UZ), 'tole', 10)
     cadran(repere(hq(-6, 33, -2), side), 9, 10, 8, 4, divisions=10); tour('Fond_cadran_tete', [(0,0), (9.8,0), (9.8,2.5), (0,2.5)], repere(hq(-7.5, 31.5, -2), side), 'laiton', 14)
@@ -521,9 +521,9 @@ with pris(TE):
     rv(hq(-4, -32.6, -10), hq(12, -32.6, -10), 5, -side, 1.2, 'fer_noir')
 PUP = pivot('pupille', hq(26, 0, 0), TE)
 with pris(PUP):
-    tour('Iris', [(12.5,23.6), (12.5,25), (11,27), (0,27.5)], F, 'lueur', 20)
-    tour('Iris_bague', [(12.4,24), (14.4,26), (13,28), (12,26.8)], F, 'laiton_mat', 20)
-    tour('Pupille', [(4.6,27), (4,29), (0,29.6)], F, 'trou', 14)
+    tour('Iris', [(14,23.6), (14,30), (12,32), (0,32.5)], F, 'lueur', 20)
+    tour('Iris_bague', [(13.8,29), (16,31), (14.8,33), (13.4,31.8)], F, 'laiton_mat', 20)
+    tour('Pupille', [(5.4,32), (4.8,34), (0,34.6)], F, 'trou', 14)
 vapeur(tuple(hq(-12, 14, 50)), (0, 0, 1), .12, .05, .5, rythme=.5, parent=TE)
 lampe(tuple(hq(48, 0, 0)), 18, (1., .7, .3), 4., d=tuple(dv), angle=70, parent=TE)
 # paupières : deux secteurs de laiton qui se rejoignent devant l'oeil ; sourcil : une visière qui penche
@@ -536,8 +536,8 @@ with pris(VB):
     secteur('Volet_bas', 37.8, 26.5, 212, 328, 1.8, 'laiton_mat')
 SC = pivot('sourcil', hq(40, 0, 0), TE, axe=tuple(dv))
 with pris(SC):
-    secteur('Sourcil', 42, 39, 35, 145, 8., 'fer_noir', corde=30)
-    for a in (48, 90, 132): vis(hq(46.2, -34.5*math.cos(rad(a)), 34.5*math.sin(rad(a))), dv, 1.8, 'laiton')
+    secteur('Sourcil', 41, 38, 48, 132, 5., 'fer_noir', corde=31)
+    for a in (60, 90, 120): vis(hq(43.7, -34.5*math.cos(rad(a)), 34.5*math.sin(rad(a))), dv, 1.6, 'laiton')
 with pris(TE):
     for s in (1, -1):
         barre('Axe_paupiere', hq(20, 25*s, 11), hq(40, 25*s, 11), 2.2, 'acier', .2, 6)
@@ -559,7 +559,7 @@ def joint(p, z0, z1):
 def bras_tube(a, b, z, nom):
     a = V3((a.x, a.y, z)); b = V3((b.x, b.y, z)); d = (b-a).normalized()
     tuyau(nom, [a, b], 6.4, 'toile', lisse=False, n=12)
-    for k in (.25, .75): q = a.lerp(b, k); tour('Frette_tube', [(6.6,-1.6), (7.6,-1.2), (7.6,1.2), (6.6,1.6)], repere(q, d), 'laiton_mat', 12)
+    for k in (.5,): q = a.lerp(b, k); tour('Frette_tube', [(6.6,-1.6), (7.6,-1.2), (7.6,1.2), (6.6,1.6)], repere(q, d), 'laiton_mat', 12)
     for q, s in ((a, 1), (b, -1)): bride(tuple(q+d*s*15), tuple(d), 5.6, n=6)
     barre(nom+'_raidisseur', a-UZ*11, b-UZ*11, 1.8, 'fer_noir', .3, 6)
     for k in (.16, .84): q = a.lerp(b, k); barre('Lien', q-UZ*11.5, q-UZ*4, 1.4, 'fer_noir', .2, 6)

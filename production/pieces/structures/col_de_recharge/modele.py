@@ -9,12 +9,14 @@ demarrer('col_de_recharge', 'structure')
 cos, sin, pi, rad = math.cos, math.sin, math.pi, math.radians
 F = ('fer_noir', .4); G = ('fonte', .4); LA = ('laiton_mat', .2)
 XM = 'peinture_noire'
+Lot.boulon = lambda s, p, n, r=1.4, mat='fer_noir': s.rivets([p], n, r*1.3, mat)     # budget du brief : têtes de 10 triangles
 
 def carre(a, z): return [(-a, -a, z), (a, -a, z), (a, a, z), (-a, a, z)]
 def face(x=0., y=0., z=0., n=(1, 0, 0)):            # repère plan : X le long de la face, Y en haut, Z dehors
     n = V3(n); return base3((x, y, z), UZ.cross(n), n)
 
-def grave(t, M, h, m='encre', _=0): return texte(t, M, h, m, ep=.14)          # la gravure mord la tôle : rien ne flotte
+def grave(t, M, h, m='encre', _=0):
+    o = texte(t, M, h, m, ep=.14); o.data.resolution_u = 1; return o          # la gravure mord la tôle ; courbes au plus juste pour le budget
 
 # ================= 1. SOCLE : maçonnerie de scellement, fosse de purge, quatre montants, platine
 L = Lot('Socle')
@@ -43,6 +45,15 @@ L.rivets([(u, -55.2, 162) for u in np.arange(-42, 43, 14)], (0, -1, 0), 1.3, F, 
 for s in (-1, 1):                                                          # consoles ajourées sous la platine
     for t in (-1,):
         L.prisme([(0, 0), (13, 16), (13, 19), (0, 19)], 2.4, G, base3((s*33, t*50+1.2, 138), UX*s, -UY*s), True)
+def rect(a, y1, z): return [(-a, -a, z), (a, -a, z), (a, y1, z), (-a, y1, z)]
+prof = [(56.5, 33, 155), (57, 33, 160), (50, 31, 167), (39, 29, 172), (32, 28, 181), (29, 27.5, 193), (27, 27, 197)]
+for i, (p0, p1) in enumerate(zip(prof, prof[1:])):                        # toit galbé à quatre arêtiers : la caisse finit en cloche
+    pts = rect(*p0)+rect(*p1)
+    L.add(('fonte', .35) if i == 0 else ('cuivre', .8) if i in (2, 3) else ('zinc', .4), pts, [(j, (j+1) % 4, 4+(j+1) % 4, 4+j) for j in range(4)])
+for j in range(4):
+    L.tube([rect(*p)[j] for p in prof[1:]], 2.2, 'laiton_mat', 6, bouts=True)
+    L.rev([(3.4, -2), (4.4, 1), (1.6, 4), (2.6, 7), (.3, 11)], rect(*prof[1])[j], UZ, 'laiton', 8)
+for x in (-36, -18, 0, 18, 36): L.tube([(x, -a-.3, z) for a, y1, z in prof[1:] if a >= abs(x)], .9, F, 4)
 L.col(-55, 55, -55, 34, 0, 166); L.col(-55, 55, 34, 57, 0, 100)
 L.fin()
 
@@ -70,21 +81,44 @@ L.fin()
 grave('V-2290', face(-51.55, -15, 74, (-1, 0, 0)), 4.6, 'email_blanc', 0)
 grave('ONZE', face(-51.55, -20, 97, (-1, 0, 0)), 3.6, 'email_blanc', 0)
 
-# ---- grilles : la machine se voit de la chaussée et des Rivets
+YP_V, ZC_V = 18., 42.
+# ---- portails en arc : la machine se voit de la chaussée et des Rivets, sur un fond de tôle émaillée qui renvoie la lampe
+def arc_(L, n, plan, c, demi, z0=106, fleche=40, z1=155):
+    """tympan de fonte au-dessus d'un arc, archivolte de laiton rivée ; plan = abscisse de la face le long de n."""
+    P = lambda u, z, d=0.: V3((plan+d, u, z)) if n == 'x' else V3((u, -plan-d, z))
+    us = [c-demi*cos(pi*i/10) for i in range(11)]
+    zs = [z0+fleche*sin(pi*i/10)**.8 for i in range(11)]
+    for i in range(10):
+        pts = [P(us[i], zs[i]), P(us[i+1], zs[i+1]), P(us[i+1], z1), P(us[i], z1)]
+        pts += [V3(q)+(V3((2, 0, 0)) if n == 'x' else V3((0, -2, 0))) for q in pts]
+        L.add(('fonte', .3), [tuple(q) for q in pts], [(0,1,2,3), (7,6,5,4), (0,4,5,1), (1,5,6,2), (2,6,7,3), (3,7,4,0)])
+    L.tube([tuple(P(u, z, 2.4)) for u, z in zip(us, zs)], 2.3, 'laiton', 6, bouts=True)
+    L.rivets([P(us[i], zs[i]+5.5, 2) for i in range(1, 10, 2)], (1, 0, 0) if n == 'x' else (0, -1, 0), 1.5, 'fer_noir')
+    for u in (c-demi, c+demi): L.tube([tuple(P(u, 9, 2.4)), tuple(P(u, z0, 2.4))], 2.3, 'laiton', 7, bouts=True)
 L = Lot('Grilles')
-for y in (-41, -27, -13, 1, 15, 29, 42):
-    plie = 4 if y == 15 else 0
-    L.tube([(52.5, y, 11), (52.5+plie, y+plie, 62), (52.5, y, 154 if y < 28 else 154-(y-28)*2.6)], .9, F, 5)
-for z, y1 in ((14, 46.5), (63, 46.5), (98, 46.5), (152, 30)): L.boite(51, 54.6 if z == 63 else 53.8, -46.5, y1, z-1.5, z+1.5, F)
+arc_(L, 'x', 51.5, -8, 38); arc_(L, 'y', 52, 0, 43)
+for x in (-22, 0, 22): L.tube([(x, -52.5, 11), (x, -52.5, 143 if x else 147)], .8, F, 4)
+L.boite(-46.5, 46.5, -53.8, -51, 12.5, 15.5, F); L.boite(-46.5, 46.5, -53.8, -51, 84, 87, F)
+L.boite(51, 53.8, -46.5, 46.5, 12.5, 15.5, F)
+L.boite(51, 54.6, -46.5, 46.5, 61.5, 64.5, F)
 L.boite(53.8, 55.4, -46, 46, 59.5, 66.5, ('acier', .25))                    # lisse de choc polie par les garde-boue
-for x in (-41, -27.3, -13.6, 0, 13.6, 27.3, 41): L.tube([(x, -52.5, 11), (x, -52.5, 154)], .85, F, 5)
-for z in (14, 63, 112, 152): L.boite(-46.5, 46.5, -53.8, -51, z-1.5, z+1.5, F)
-for x in (-46, 46):
-    for z in (14, 63, 112, 152): L.boulon((x, -54, z), (0, -1, 0), 1.2)
-for z in (14, 63, 98): L.boulon((54 if z != 63 else 55.5, -46, z), (1, 0, 0), 1.2); L.boulon((54 if z != 63 else 55.5, 46, z), (1, 0, 0), 1.2)
+L.tube([(53, -28, 15), (53, -28, 140)], .9, F, 5)
+L.rev([(36.5, -1.2), (39.5, -1.2), (40, 0), (39.5, 1.6), (36.5, 1.6), (36.5, -1.2)], (53.4, YP_V, ZC_V), UX, 'laiton_mat', 20, False)  # oculus du volant
+for a in np.arange(10)*pi/5+.2: L.boulon((55.2, YP_V+38*cos(a), ZC_V+38*sin(a)), UX, 1.2)
+for z in (14, 63): L.boulon((54 if z != 63 else 55.5, -46, z), (1, 0, 0), 1.2); L.boulon((54 if z != 63 else 55.5, 46, z), (1, 0, 0), 1.2)
 for s in (-1, 1):                                                          # chocs de garde-boue à 60 : minium repris sur les montants d'angle
     L.boite(54.2, 55.3, s*50-4.4, s*50+4.4, 54, 72, ('peinture_rouge', .25 if s > 0 else .55))
     L.boite(55.2, 55.55, s*50-3, s*50+2, 59+s, 61+s, 'acier_poli')
+L.fin()
+L = Lot('Fond_clair')
+for k in range(3):                                                         # carreaux d'émail rivés, quelques remplacés au zinc
+    for h in range(4):
+        m = ('zinc', .3) if (k*3+h) % 7 == 4 else ('email_blanc', .6+.1*((k+h) % 3))
+        y0 = -45+k*25; z0 = 9+h*35.3
+        L.boite(-49.4, -48.2, y0+.5, y0+24.5, z0+.5, z0+34.8, m); L.rivets([(-48.2, y0+q, z0+w) for q in (3, 22) for w in (3.5, 31.5)], (1, 0, 0), .9, 'fer_noir', True)
+        if h < 3:
+            x0 = -46+k*30.6; z0 = 9+h*29
+            L.boite(x0+.5, x0+30.1, 47.8, 49.2, z0+.5, z0+28.5, m); L.rivets([(x0+q, 47.8, z0+w) for q in (3, 27) for w in (3.5, 25)], (0, -1, 0), .9, 'fer_noir', True)
 L.fin()
 
 # ================= 2. BÂTI ET PALIERS
@@ -112,10 +146,11 @@ L.fin()
 
 # ================= 3. CYLINDRES EN TANDEM, tiroir, soupape
 L = Lot('Cylindres'); o = (0, YR, 0)
-L.rev([(13, 92), (19.5, 93), (19.5, 97), (17, 98), (17, 121), (19.5, 122), (19.5, 126), (10, 128)], o, UZ, ('peinture_noire', .3), 20)
-for z in (103, 109, 115): L.rev([(17.2, z-1), (17.9, z), (17.2, z+1)], o, UZ, 'laiton_mat', 20, False)
+L.rev([(13, 92), (19.5, 93), (19.5, 97), (17, 98), (17, 121), (19.5, 122), (19.5, 126), (10, 128)], o, UZ, ('peinture_rouge', .3), 20)
+for z in (103, 109, 115): L.rev([(17.2, z-1), (17.9, z), (17.2, z+1)], o, UZ, 'laiton', 20, False)
 L.rev([(4, 87), (4.6, 89), (4.6, 93)], o, UZ, 'laiton', 8)                   # presse-étoupe
-L.rev([(8, 126), (8, 131), (14.5, 132), (14.5, 135), (12, 136), (12, 152), (14.5, 153), (14.5, 156), (8, 158), (5, 160.5)], o, UZ, ('fonte', .25), 18)
+L.rev([(8, 126), (8, 131), (14.5, 132), (14.5, 135), (12, 136), (12, 152), (14.5, 153), (14.5, 156), (8, 158), (5, 160.5)], o, UZ, ('cuivre', .3), 18)
+for z in (139, 148): L.rev([(12.2, z-1.2), (13, z), (12.2, z+1.2)], o, UZ, 'laiton', 18, False)
 for r, z in ((18.6, 97), (13.6, 135), (13.6, 153)):
     for a in np.arange(6)*pi/3+.2: L.boulon((r*cos(a)*.96, YR+r*sin(a)*.96, z), UZ, 1.)
 L.boite(-27, -15.5, YR-9, YR+9, 97, 120, ('fonte', .35)); L.boite(-28.4, -26.8, YR-7, YR+7, 99, 118, 'laiton_mat')
@@ -157,7 +192,7 @@ with pris(pp):
     L = Lot('Volant'); c = V3((42, YP, ZC))
     L.cyl((19, YP, ZC), (47.5, YP, ZC), 2.2, 'acier_poli', 10)
     for x0, r0, r1 in ((38, 29.5, 34.4),):
-        L.rev([(r0, x0), (r1, x0), (35, x0+1), (35, x0+7), (r1, x0+8), (r0, x0+8), (r0, x0)], (0, YP, ZC), UX, ('fonte', .15), 36, False)
+        L.rev([(r0, x0), (r1, x0), (35, x0+1), (35, x0+7), (r1, x0+8), (r0, x0+8), (r0, x0)], (0, YP, ZC), UX, ('peinture_creme', .45), 36, False)
     for x in (37.9, 46.1): L.rev([(32.2, -.3), (34.3, -.3), (34.3, .3), (32.2, .3), (32.2, -.3)], (x, YP, ZC), UX, 'acier_poli', 36, False)   # jante brillante
     for i in range(7):                                                     # sept rais : la pose stroboscopique reste lisible à 24 images
         T = base3(c, UY, UX)@Matrix.Rotation(i*2*pi/7, 4, 'Z')
@@ -188,34 +223,55 @@ L = Lot('Guide_tiroir'); L.boite(-26, -18.5, YR-3, YR+3, 76, 81, G); L.barreau((
 # ================= 5. FÛT CANNELÉ, tête, bras de la lanterne
 cann = lambda a, k: 1.25*np.cos(16*a)
 for a, b in ((172, 262), (268, 392), (398, 442)):
-    o = tour('Fut', [(22.2-(a-170)*.004, a), (22.2-(b-170)*.004, b)], Matrix(), 'fonte', 48, cann); o['lisse'] = 30.
+    o = tour('Fut', [(22.2-(a-170)*.004, a), (22.2-(b-170)*.004, b)], Matrix(), 'peinture_rouge' if a < 200 else 'fonte', 48, cann); o['lisse'] = 30.
 L = Lot('Brides_fut')
-L.rev([(29, 165), (31, 167), (31, 173), (26, 176), (23.5, 188), (23, 190)], (0, 0, 0), UZ, G, 24, False)
+L.rev([(29, 165), (31, 167), (31, 173), (26, 176), (23.5, 188), (23, 190)], (0, 0, 0), UZ, G, 18, False)
 for z in (265, 395):
-    L.rev([(21, -5), (25.4, -4), (26.4, -2), (26.4, 2), (25.4, 4), (21, 5)], (0, 0, z), UZ, G, 18, False)
+    L.rev([(21, -5), (25.4, -4), (26.4, -2), (26.4, 2), (25.4, 4), (21, 5)], (0, 0, z), UZ, G, 14, False)
     for a in np.arange(6)*pi/3+.15: L.boulon((24.6*cos(a), 24.6*sin(a), z+4), UZ, 1.1)
 for a in np.arange(8)*pi/4+.4: L.boulon((28*cos(a), 28*sin(a), 173), UZ, 1.5)
-L.rev([(21.5, 436), (26, 440), (23.5, 444), (27.5, 452), (27.5, 472), (31, 475), (31, 479), (24, 482), (10, 488), (4, 489), (3.2, 494)], (0, 0, 0), UZ, ('fonte', .5), 24)
+L.rev([(21.5, 436), (26, 440), (23.5, 444), (27.5, 452), (27.5, 472), (31, 475), (31, 479), (24, 482), (10, 488), (4, 489), (3.2, 494)], (0, 0, 0), UZ, ('fonte', .5), 18)
 for a in np.arange(8)*pi/4: L.boulon((29*cos(a), 29*sin(a), 479), UZ, 1.1)
 L.fin()
 L = Lot('Potence_lanterne'); u = V3((.82, -.57, 0))
 L.barreau(u*21+UZ*263, u*58+UZ*263, 3, 2.2, F, UZ); L.tube([u*22+UZ*230, u*30+UZ*238, u*38+UZ*253, u*48+UZ*262], .9, F, 5)
-L.rev([(25.6, -2), (25.6, 2)], (0, 0, 231), UZ, F, 20, False); L.fin()
-lanterne(u*54+UZ*262, chaine=8, puissance=75, portee=9)
+L.rev([(25.6, -2), (25.6, 2)], (0, 0, 231), UZ, F, 14, False); L.fin()
+L = Lot('Habit_fut')
+for z in (219, 243): L.rev([(23.4, -2), (24.4, 0), (23.4, 2)], (0, 0, z), UZ, 'laiton', 14, False)
+L.rev([(23.3, -7), (23.7, 0), (23.3, 7)], (0, 0, 231), UZ, ('email_blanc', .75), 16, False)
+for i in range(8):                                                          # échelons du graisseur, côté Rivets
+    z = 196+i*31+(6 if i > 4 else 0)
+    if 340 < z < 382 or 282 < z < 318: continue
+    L.tube([(-8, -19, z), (-8, -28, z), (4, -28, z), (4, -19, z)], 1., 'acier_poli', 4)
+L.fin()
+Md = face(-6, -30.5, 420, (0, -1, 0))
+L = Lot('Medaillon'); L.rev([(19, 0), (19, 2), (17, 3)], (-6, -28, 420), (0, -1, 0), ('email_blanc', .4), 18); L.rev([(18.4, 0), (21.4, 0), (21.4, 3.4), (18.4, 4)], (-6, -28, 420), (0, -1, 0), 'laiton', 18, False)
+L.boite(-12, 0, -28.5, -19, 414, 426, F)
+for a in np.arange(6)*pi/3+pi/6: L.boulon((-6+20*cos(a), -31.6, 420+20*sin(a)), (0, -1, 0), 1.1)
+L.fin()
+grave('4-07', face(-6, -31.1, 420, (0, -1, 0)), 12, 'encre', 0); lanterne(u*54+UZ*262, chaine=8, puissance=75, portee=9)
 
 # ================= 6. PIQUAGE SUR L'ARTÈRE, col de cygne, robinet d'isolement à tige longue
 L = Lot('Piquage')
-for r0, r1, w, m in ((40.2, 44.6, 7, ('fonte', .35)), (43.8, 47, 1.8, G)):
-    for y in ((18,) if w > 3 else (12.5, 23.5)):
-        L.rev([(r0, -w), (r1, -w), (r1, w), (r0, w), (r0, -w)], (0, y, 540), UY, m, 22, False)
+def secteur(L, r0, r1, y0, y1, a0, a1, m, n=10):
+    for i in range(n):
+        q = [(r*cos(a), y, 540+r*sin(a)) for y in (y0, y1) for r, a in ((r0, a0+(a1-a0)*i/n), (r1, a0+(a1-a0)*i/n), (r1, a0+(a1-a0)*(i+1)/n), (r0, a0+(a1-a0)*(i+1)/n))]
+        L.add(m, q, [(0,1,2,3), (7,6,5,4), (0,4,5,1), (2,6,7,3), (1,5,6,2), (0,3,7,4)])
+secteur(L, 40.2, 50, 8, 28, pi, 2*pi, ('fonte', .35))                     # berceau : c'est lui qui porte
+for y in (8, 28): secteur(L, 47, 55, y-2, y+2, pi, 2*pi, ('peinture_rouge', .45))
+secteur(L, 40.2, 43.4, 11, 25, 0, pi, ('tole_rouillee', .3))              # sangle
+for a in np.arange(1, 8)*pi/8: L.boulon((43.4*cos(a), 18, 540+43.4*sin(a)), (cos(a), 0, sin(a)), 1.6)
+for a in np.arange(1, 8)*pi/8+pi: L.boulon((52*cos(a), 5.9, 540+52*sin(a)), (0, -1, 0), 1.7)
 for s in (-1, 1):
-    L.boite(s*47-3, s*47+3, 11, 25, 530, 550, G); L.boulon((s*47, 14, 550), UZ, 1.8); L.boulon((s*47, 22, 550), UZ, 1.8)
-L.rev([(12, 582), (12, 586), (8, 588), (7.4, 592)], (0, 18, 0), UZ, ('bronze', .3), 14)
+    L.boite(s*49-8, s*49+8, 7, 29, 532, 540, G); L.boite(s*49-8, s*49+8, 7, 29, 541, 548, G)
+    for y in (12, 24): L.boulon((s*52, y, 548), UZ, 2.2); L.cyl((s*52, y, 524), (s*52, y, 553), 1.1, 'acier', 6)
+    L.barreau((s*19, 4, 481), (s*36, 15, 510), 6, 3.4, G, UY)             # goussets : la selle tient au fût
+L.rev([(12, 582), (12, 586), (8, 588), (7.4, 592)], (0, 18, 0), UZ, ('bronze', .3), 10)
 for a in np.arange(6)*pi/3: L.boulon((10*cos(a), 18+10*sin(a), 586), UZ, 1.1)
 trajet = [(0, 18, 590), (0, 18, 610), (-36, 14, 614), (-61, 4, 600), (-61, 0, 560), (-61, 0, 500), (-61, 0, 462), (-24, 0, 462)]
-L.tube(coudes(trajet, 13), 6.6, ('tole', .35), 10, bouts=True)
+L.tube(coudes(trajet, 13), 6.6, ('tole', .35), 8, bouts=True)
 for p, d in (((0, 18, 598), UZ), ((-61, 0, 548), UZ), ((-61, 0, 478), UZ), ((-31, 0, 462), UX)):
-    L.rev([(9, -1.8), (9, 1.8)], p, d, 'fer_noir', 12)
+    L.rev([(9, -1.8), (9, 1.8)], p, d, 'fer_noir', 10)
     for a in np.arange(3)*2*pi/3: q = repere(p, d)@V3((7.8*cos(a), 7.8*sin(a), 1.8)); L.boulon(q, d, .9)
 L.rev([(7, -11), (10, -6), (10.6, 0), (10, 6), (7, 11)], (-61, 0, 515), UZ, ('bronze', .25), 12)   # robinet d'isolement
 L.rev([(5, 0), (5, 9), (6.6, 10), (6.6, 13), (2, 15)], (-61, -8, 515), (0, -1, 0), 'laiton', 10)
@@ -236,9 +292,9 @@ L.boite(53, 57, -42, -30, 116, 122, G)
 # montant à 20 bar vers le joint tournant : suivre du doigt
 m_ = [(58, -36, 124), (58, -36, 160), (40, -30, 182), (27, -20, 200), (27, -20, 336), (23, -15, 346)]
 L.tube(coudes(m_, 8), 2.9, 'cuivre', 8, bouts=True)
-for z in (206, 248, 278, 322): L.rev([(4, -1.3), (4, 1.3)], (27, -20, z), UZ, 'laiton_mat', 8); L.barreau((27, -20, z), (17, -12, z), 2.4, 1.4, F, UZ)
+for z in (206, 248, 278, 322): L.rev([(4, -1.3), (4, 1.3)], (27, -20, z), UZ, 'laiton_mat', 6); L.barreau((27, -20, z), (17, -12, z), 2.4, 1.4, F, UZ)
 # verrou : une tringle monte de la broche à un doigt qui entre dans le disque du col
-L.tube(coudes([(61, -44, 127), (61, -44, 160), (43, -40, 184), (33, -16, 206), (33, -16, 341)], 6), .9, 'acier_poli', 5)
+L.tube(coudes([(61, -44, 127), (61, -44, 160), (43, -40, 184), (33, -16, 206), (33, -16, 341)], 6), .9, 'acier_poli', 4)
 L.boite(58, 63, -46, -36, 124, 130, F)
 for z in (232, 262): L.barreau((33, -16, z), (19, -9, z), 2, 1.2, F, UZ)
 L.boite(30, 36, -19, -13, 336, 346, G)
@@ -273,13 +329,13 @@ L.rev([(2.8, -4), (3.8, 0), (2.8, 4)], (-30, -61, 80), UZ, 'laiton', 10); L.cyl(
 for z in (60, 92): L.barreau((-30, -61, z), (-30, -53, z), 2.4, 1.2, F, UZ)
 for dx, z0, l, r in ((0, 40, 17, 2.3), (-2, 41, 9, 1.4), (2.2, 40.5, 6, 1.1)):
     L.rev([(.15, -l), (r*.45, -l*.55), (r, 0)], (-30+dx, -61, z0), UZ, 'verre', 6)
-for x, y, r, h in ((-30, -62, 13, 5.5), (-22, -59, 8, 2.8), (-39, -64, 7, 2)): L.rev([(r, 0), (r*.7, h*.45), (r*.2, h), (.2, h*1.05)], (x, y, 0), UZ, 'verre', 9)
+for x, y, r, h in ((-30, -62, 13, 5.5), (-22, -59, 8, 2.8), (-39, -64, 7, 2)): L.rev([(r, 0), (r*.7, h*.45), (r*.2, h), (.2, h*1.05)], (x, y, 0), UZ, 'verre', 7)
 L.fin()
 
 # plaques : tarif du plein, consigne du verrou, métrage, propriété
 plaque_id((-51.65, -29, 92), (-1, 0, 0), [('UN THERME', 3.8), ('ONZE COUPS', 3.8)], 30, 13, 'laiton_mat')
-L = Lot('Cons_verrou'); L.boite(53.5, 55.4, -17, 21, 128, 147, ('email_blanc', .35)); L.boite(52, 54, -15, -11, 112, 130, F); L.boite(52, 54, 15, 19, 112, 130, F); L.fin()
-grave('FERMEZ', face(55.42, 2, 142), 4.2, 'encre_rouge', 0); grave('PUIS TOURNEZ', face(55.42, 2, 133.5), 3.4, 'encre', 0)
+L = Lot('Cons_verrou'); L.boite(53.5, 55.4, -25, 13, 84, 103, ('email_blanc', .35)); L.boite(52, 54, -23, -19, 63, 86, F); L.boite(52, 54, 7, 11, 63, 86, F); L.fin()
+grave('FERMEZ', face(55.42, -6, 98), 5.4, 'encre_rouge', 0); grave('PUIS TOURNEZ', face(55.42, -6, 89.5), 4.3, 'encre', 0)
 plaque_id((0, -55.9, 162.5), (0, -1, 0), [('COL 4-07', 4.2)], 30, 6.6)
 
 # ================= 8. EAU : vanne enterrée à vis, montant galvanisé ; strapontin, gaffe, burette
@@ -310,6 +366,14 @@ L.rev([(3, -5), (6.4, -3), (6.4, 3), (3, 5)], (-9, -34, 208), UZ, G, 12); L.cyl(
 L.fin()
 
 # ================= 10. LES DEUX COLS : collier tournant, bras, haubans (repos vers +Y, travail vers +X)
+def treillis(L, p0, p1, haut, q0, q1, m, n=5):
+    """membrure haute cintrée sur mât, montants et diagonales jusqu'au tube : la flèche se lit de loin."""
+    p0, p1, q0, q1 = V3(p0), V3(p1), V3(q0), V3(q1)
+    hs = [p0.lerp(p1, i/n) for i in range(n+1)]; bs = [q0.lerp(q1, i/n) for i in range(n+1)]
+    L.tube([tuple(h) for h in hs], 2., m, 6, bouts=True)
+    for i in range(n):
+        L.tube([tuple(hs[i]), tuple(bs[i])], 1.3, F, 4); L.tube([tuple(hs[i]), tuple(bs[i+1])], 1.1, m, 4)
+        L.rivets([tuple(hs[i]+UX*2)], (1, 0, 0), 2.4, 'laiton')
 def collier_(L, z0, z1):
     L.rev([(23.5, z0), (29, z0), (30.5, z0+2), (30.5, z0+6), (28, z0+7), (28, z1-7), (30.5, z1-6), (30.5, z1-2), (29, z1), (23.5, z1)], (0, 0, 0), UZ, ('bronze', .3), 20, False)
     for a in np.arange(8)*pi/4: L.boulon((28.6*cos(a), 28.6*sin(a), z1), UZ, 1.1)
@@ -320,18 +384,22 @@ with pris(cv):
     L.rev([(10.5, 26), (12, 29), (12, 36), (9, 38)], (0, 0, 360), UY, ('bronze', .3), 16)            # presse-étoupe du joint tournant
     for y0, y1, m, r in ((37, 92, ('tole', .3), 8), (92, 128, ('tole_rouillee', .25), 8.4), (128, 186, ('tole', .45), 8), (186, 240, ('cuivre', .45), 7.6)):
         L.rev([(r*.92, 0), (r, 1.5), (r, y1-y0-1.5), (r*.92, y1-y0)], (0, y0, 360), UY, m, 14, False)
-    for y in (38, 92, 128, 186, 238): L.rev([(8.9, -1.2), (8.9, 1.2)], (0, y, 360), UY, F, 12); L.boite(-1.6, 1.6, y-1.2, y+1.2, 367.5, 371.5, F)
+    for y in (38, 92, 128, 186, 238): L.rev([(8.9, -1.2), (8.9, 1.2)], (0, y, 360), UY, F, 10); L.boite(-1.6, 1.6, y-1.2, y+1.2, 367.5, 371.5, F)
     for y, x, z in ((104, 7.2, 362), (112, 6, 366), (150, -7, 364), (168, 7, 358)):                      # coups de lance dans la tôle
         L.rev([(3.6, -1.5), (2.8, .6), (1, 1.2)], (x, y, z), (x, 0, z-360), ('tole', .7), 7)
     L.cyl((0, 238, 360), (0, 252, 360), 4, 'cuivre', 12); L.rev([(7, -3), (7, 3)], (0, 248, 360), UY, 'fer_noir', 12)
     L.tube(coudes([(0, 248, 360), (0, 261, 360), (0, 261, 347)], 8), 4.4, 'cuivre', 12, bouts=True)
-    L.rev([(4.6, 0), (6.6, -2), (6.6, -9), (5, -10), (3, -10)], (0, 261, 353), UZ, 'laiton', 16)          # bec à baïonnette
+    L.rev([(4.6, 0), (6.6, -2), (6.6, -9), (5, -10), (3, -10)], (0, 261, 353), UZ, 'laiton', 16)
+    L.rev([(8.5, -1.4), (10.5, 0), (8.5, 1.4)], (0, 261, 346), UZ, 'peinture_rouge', 16, False)          # bec à baïonnette
     for a in np.arange(3)*2*pi/3+.5: L.cyl((6*cos(a), 261+6*sin(a), 346), (10*cos(a), 261+10*sin(a), 346), 1.5, 'laiton', 8)
     L.rev([(4, 0), (.2, .2)], (0, 261, 343), UZ, 'trou', 12)
     # contrepoids et mât de hauban
-    L.boite(-3.5, 3.5, -46, -27, 356, 364, F); L.rev([(8, -9), (10.5, -6), (10.5, 6), (8, 9)], (0, -48, 359), UX, G, 12)
+    L.boite(-3.5, 3.5, -46, -27, 356, 364, F); L.rev([(10, -12), (15, -9), (15, 9), (10, 12)], (0, -48, 359), UX, G, 16)
+    for x in (-10, 10): L.rev([(15.6, -1.4), (15.6, 1.4)], (x, -48, 359), UX, ('peinture_rouge', .4), 16)
     L.cyl((0, 30, 376), (0, 30, 404), 2.6, F, 8); L.boite(-2.4, 2.4, 26.5, 33.5, 376, 379, F); L.rev([(3.6, -2), (3.6, 2)], (0, 30, 404), UX, 'bronze', 10)
-    L.tube([(0, 30, 404), (0, 186, 369)], 1., 'acier', 6); L.boite(-.8, .8, 182, 190, 367, 374, F); L.rev([(1.8, -2), (1.8, 2)], (0, 108, 386.5), (0, 156, -35), 'laiton', 8)
+    treillis(L, (0, 30, 414), (0, 224, 372), 0, (0, 40, 368), (0, 224, 367), ('peinture_rouge', .35), 4); L.tube([(0, -46, 372), (0, 30, 414)], 1.2, 'acier', 6); L.cyl((0, 30, 376), (0, 30, 414), 2.8, F, 8)
+    L.rev([(12, -1.4), (12, 1.4)], (0, 212, 388), UX, ('email_blanc', .4), 20); L.rev([(11.4, -1.9), (13.8, -1.9), (13.8, 1.9), (11.4, 1.9), (11.4, -1.9)], (0, 212, 388), UX, 'peinture_rouge', 20, False)
+    for s in (-1, 1): L.rev([(5.5, 0), (5.5, .8)], (s*1.4, 212, 388), (s, 0, 0), 'peinture_rouge', 14)
     L.fin(cv)
     vapeur((0, 32, 371), (0, .2, 1), .25, .05, .35, 'vapeur', .4, cv)
     ancre('prise_vapeur', (0, 261, 343), (0, 0, -1), (0, -1, 0), cv)
@@ -340,33 +408,33 @@ with pris(ce):
     L = Lot('Col_eau'); collier_(L, 288, 314)
     L.rev([(11.5, 26), (11.5, 34), (9.5, 36)], (0, 0, 300), UY, G, 16)
     L.rev([(7.5, 0), (7.5, 205)], (0, 36, 300), UY, ('zinc', .35), 14, False)
-    for y in (38, 90, 145, 196, 239): L.rev([(8.4, -1.5), (8.4, 1.5)], (0, y, 300), UY, F, 14)
+    for y in (38, 90, 145, 196, 239): L.rev([(8.4, -1.5), (8.4, 1.5)], (0, y, 300), UY, F, 10)
     L.boite(-7.8, 7.8, 116, 134, 292, 304, ('tole_rouillee', .3))                                       # manchon de fortune
     L.tube(coudes([(0, 240, 300), (0, 254, 300), (0, 254, 290)], 8), 7.4, ('zinc', .35), 12, bouts=True)
-    pts = [(9.2, 292), (8.2, 282), (8.8, 274), (7.6, 266), (8.2, 260), (6.6, 254)]                       # manche de mailles
+    pts = [(12.5, 292), (10.4, 282), (12, 274), (9.6, 266), (11, 260), (8.6, 254)]                       # manche de mailles
     L.rev([(r, z) for r, z in pts[::-1]], (0, 254, 0), UZ, 'mailles', 14, False)
-    for r, z in ((9.6, 291), (9.2, 274), (8.6, 261), (7, 254.5)):
+    for r, z in ((13, 291), (12.4, 274), (11.4, 261), (9.2, 254.5)):
         L.rev([(r-1.4, -1.3), (r, -1.3), (r+.5, 0), (r, 1.3), (r-1.4, 1.3)], (0, 254, z), UZ, 'bronze', 10, False)
     L.rev([(6, 0), (.2, .2)], (0, 254, 255), UZ, 'trou', 12)
     L.tube([(0, 254, 254)]+[(8.4, 254-84*q, 254+42*q+(-4)*4*q*(1-q)) for q in np.linspace(.08, 1, 12)], .7, 'acier_poli', 4)   # chaînette polie
     L.boite(-1.2, 9, 168, 172, 292, 297, F)
     for l, dy, dx in ((11, 6, 2), (7, 2, -5), (5, -5, 3)): L.rev([(.15, -l), (1.5, 0)], (dx, 254+dy, 254), UZ, 'verre', 6)
-    L.cyl((0, 28.5, 313), (0, 28.5, 334), 2.2, F, 8); L.tube([(0, 28.5, 334), (0, 170, 308)], .9, 'acier', 6); L.boite(-.8, .8, 166, 174, 305, 311, F)
+    L.cyl((0, 28.5, 313), (0, 28.5, 334), 2.2, F, 8); treillis(L, (0, 28.5, 336), (0, 216, 310), 0, (0, 40, 307), (0, 216, 307), ('zinc', .3), 4)
     L.fin(ce)
     vapeur((0, 254, 250), (0, 0, -1), .6, .03, .5, 'goutte', 1.4, ce)
 
 # cône de glace sous la manche au repos
 L = Lot('Glace')
 for x, y, r, h in ((0, 254, 24, 14), (9, 244, 13, 6), (-12, 268, 10, 4)):
-    L.rev([(r, 0), (r*.66, h*.3), (r*.34, h*.55), (r*.14, h), (.2, h*1.1)], (x, y, 0), UZ, 'verre', 10)
+    L.rev([(r, 0), (r*.66, h*.3), (r*.34, h*.55), (r*.14, h), (.2, h*1.1)], (x, y, 0), UZ, 'verre', 8)
 L.fin()
 
 # ================= 11. COLLISIONS, LUMIÈRE, VAPEUR, ANCRES
 L = Lot('Corps'); L.col(-26, 26, -26, 26, 166, 480); L.col(-68, -52, -34, 36, 0, 200); L.col(-30, 8, 52, 76, 0, 49); L.fin()
 L = Lot('Lueur'); L.boite(-6, 4, 40, 44, 118, 121, F); L.rev([(1.8, 0), (2.6, 3), (.4, 6)], (-1, 40, 112), UZ, 'lampe', 8); L.rev([(3, 0), (3, 2)], (-1, 40, 118), UZ, 'laiton', 8); L.barreau((-1, 42, 120), (-1, 50, 120), 2, 1, F); L.fin()
-lampe((-1, 34, 108), 45, (1., .42, .16), 3.5, groupe='atelier')
-lampe((36, -22, 88), 30, (1., .55, .24), 2.5, groupe='atelier')
-L = Lot('Veilleuse'); L.rev([(2, 0), (3, 3), (.5, 7)], (34, -26, 88), UZ, 'lampe', 8); L.rev([(3.4, -2), (3.4, 0)], (34, -26, 88), UZ, 'laiton', 8); L.barreau((34, -26, 87), (52, -27, 87), 1.6, 1., F); L.fin()
+lampe((-1, 34, 108), 75, (1., .62, .36), 3.5, groupe='atelier')
+lampe((36, -22, 88), 55, (1., .66, .38), 2.5, groupe='atelier')
+L = Lot('Veilleuse'); L.rev([(2, 0), (3, 3), (.5, 7)], (34, -26, 88), UZ, 'lampe', 8); L.rev([(3.4, -2), (3.4, 0)], (34, -26, 88), UZ, 'laiton', 8); L.barreau((34, -26, 87), (53, -28, 87), 1.6, 1., F); L.fin()
 vapeur((-30, -62, 40), (0, -.3, -1), .25, .03, .4, 'goutte', .7)
 vapeur((-30, -60, 88), (-.3, -.8, .3), .35, .05, .9, 'vapeur', .12)
 vapeur((-52, -47, 231), (-.2, -.15, 1), .5, .08, 1.6, 'vapeur', .07)

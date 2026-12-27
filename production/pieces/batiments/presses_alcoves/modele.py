@@ -24,9 +24,14 @@ def chiffres(L, t, x, z, y, w=6.4, h=11.6, mat='encre'):
     for i, ch in enumerate(t):
         u = x+(i-(len(t)-1)/2)*(w+2.2)
         for k in SEG[ch]: x0, x1, z0, z1 = S[k]; L.add(mat, [(u+x0, y-.2, z+z0), (u+x1, y-.2, z+z0), (u+x1, y+.45, z+z1), (u+x0, y+.45, z+z1)], [(0, 1, 2, 3)])
-def dormeur(L, x, z, g, loin):
+def dormeur(L, x, z, g, loin, av=0.):
+    """le corps, avancé de av vers la rue pour prendre la lumière et se détacher de la veilleuse"""
+    n0 = {m: len(k[0]) for m, k in L.d.items()}; dormeur_(L, x, z, g, loin)
+    for m, k in L.d.items():
+        for i in range(n0.get(m, 0), len(k[0])): k[0][i] = k[0][i]+np.array((0, av, 0))
+def dormeur_(L, x, z, g, loin):
     """Ouvré debout, endormi face à la rue : jambes, bassin, tronc, cuve dorsale contre le dosseret, tête, cheminée, un œil ambre et l'autre rouge sombre"""
-    mt = str(g.choice(['tole', 'laiton_mat', 'peinture_verte', 'peinture_rouge', 'fonte', 'tole_rouillee', 'peinture_bleue', 'zinc'])); w = float(g.uniform(20, 27)); h = float(g.uniform(-12, 8)); dx = float(g.uniform(-4, 4)); c = x+dx; n = 4 if loin else 7
+    mt = str(g.choice(['tole', 'laiton_mat', 'peinture_verte', 'fonte', 'tole_rouillee', 'fer_noir', 'fonte', 'zinc'])); w = float(g.uniform(20, 27)); h = float(g.uniform(-12, 8)); dx = float(g.uniform(-4, 4)); c = x+dx; n = 4 if loin else 7
     for s in (-1, 1):
         if loin: L.cyl((c+s*w*.55, 34, z+78+h), (c+s*w*.6, 30, z+2), 5.4, mt, 4, False); continue
         L.cyl((c+s*w*.55, 34, z+78+h), (c+s*w*.62, 26, z+42+h*.6), 6.2, mt, n, False); L.cyl((c+s*w*.62, 26, z+42+h*.6), (c+s*w*.6, 32, z+6), 4.2, 'acier', n, False)
@@ -40,13 +45,13 @@ def dormeur(L, x, z, g, loin):
     for s in (-1, 1):
         if loin: L.cyl((c+s*(w+3), 34, z+158+h), (c+s*(w+7), 26, z+92+h), 4, mt, 4, False); continue
         L.cyl((c+s*(w+4), 34, z+156+h), (c+s*(w+9), 30, z+120+h), 4.2, 'acier', 6, False); L.cyl((c+s*(w+9), 30, z+120+h), (c+s*(w+6), 20, z+88+h), 3.4, mt, 6, False); L.boite(c+s*(w+4)-4.5, c+s*(w+4)+4.5, 29, 39, z+151+h, z+161+h, 'bronze', '+y') if not loin else None
-    zt = z+166+h; inc = float(g.uniform(2, 7)); tete = int(g.integers(3))
+    zt = z+164+h; inc = float(g.uniform(9, 17)); tete = int(g.integers(3))
     if tete == 0: L.boite(c-11, c+11, 22-inc, 44-inc, zt, zt+19, mt); L.boite(c-13, c+13, 20-inc, 26-inc, zt+15, zt+19, 'fer_noir')
     elif tete == 1: L.rev([(9, 0), (12.5, 4), (12.5, 13), (9, 20), (2, 23)], (c, 33-inc, zt), UZ, mt, n)
     else: L.cyl((c, 46, zt+10), (c, 20-inc, zt+8), 11, mt, n)
     L.cyl((c+7, 40-inc, zt+17), (c+7, 42-inc, min(zt+34, z+NH-6)), 2.6, 'fer_noir', 6)
     yf = 19.4-inc
-    ne = 4 if loin else 6; lu = ('lueur', float(g.uniform(1.1, 2.2)))
+    ne = 4 if loin else 6; lu = ('lueur', float(g.uniform(.5, 1.1)))
     L.rev([(4.4, -2), (4.4, 1.8)], (c-5, yf+2, zt+10), -UY, 'laiton', ne); L.rev([(3.1, 1.3), (.1, 2.4)], (c-5, yf+2, zt+10), -UY, lu, ne, False)
     L.rev([(3.4, -2), (3.4, 1.7)], (c+5.5, yf+2, zt+10), -UY, 'fer_noir', ne); L.rev([(2.3, 1.2), (.1, 2.2)], (c+5.5, yf+2, zt+10), -UY, ('braise', .25), ne, False)
 
@@ -96,7 +101,8 @@ def niche(L, Mx, x, z, genre, num, g, loin):
     if loin: L.boite(q-3.6, q+3.6, -9.4, -7.8, z+183, z+191, 'email_blanc', '+y')
     else: L.rev([(5, -1), (5, 1.6), (4, 2.4)], (q, -9, z+187), -UY, 'laiton', 7, False); L.rev([(4.2, 2.3), (.1, 2.3)], (q, -9, z+187), -UY, 'email_blanc', 7, False)
     if genre in ('dort', 'mi'):
-        dosseret(L, x, z, loin); dormeur(L, x, z, g, loin)
+        None if loin else dosseret(L, x, z, loin)
+        dormeur(L, x, z, g, loin, -11.)
         if genre == 'mi': volet(L, x, z, float(g.uniform(96, 128)), g, loin)
         elif g.random() < .5: volet(L, x, z, 192, g, loin)
         if g.random() < .25: cartes(L, x, z, -38, -20, 70, g, loin)
@@ -113,17 +119,18 @@ def niche(L, Mx, x, z, genre, num, g, loin):
         elif u < .75: volet(L, x, z, 188, g, loin)
     else: plombee(L, Mx, x, z, num, g, loin)
 
-def mur_niches(Mx, l, cols, niveaux, nums, genres_fixes={}, z0=0., h=H, chants='h', nom='M'):
+gv = np.random.default_rng(1417)
+def fond_niche(L, x, z, genre):
+    """occupée : la veilleuse de quart éclaire le fond et le corps s'y découpe ; vide ou plombée : noir"""
+    m = ('lueur', float(gv.uniform(.22, .5))) if genre in ('dort', 'mi') else ('brique', .9)
+    L.add(m, [(x-40, NP-.5, z), (x+40, NP-.5, z), (x+40, NP-.5, z+NH), (x-40, NP-.5, z+NH)], [(0, 1, 2, 3)])
+def mur_niches(Mx, l, cols, niveaux, nums, genres_fixes={}, z0=0., h=H, chants='h', nom='M', mat='brique_vernissee', suie=.75):
     """cols : abscisses des niches ; niveaux : indices des rangs ; nums : numéro de la première niche de chaque rang"""
     B = []; cases = []
     for k in niveaux:
         for i, x in enumerate(cols):
             B.append(baie(x, NIV[k]+(.2 if k == 0 else 0), NW, NH, 'arc', fleche=14, passe=(genres_fixes.get((k, i)) == 'alc'), prof=NP)); cases.append((k, i, x, nums[k]+i))
-    mur(Mx, l, h, B, 'brique', NP, z=z0, arcs='refractaire', appui=None, linteau=None, relief=4, detail=0, chants=chants, pas=600)
-    fond = Lot('Fonds', Mx)
-    for k, i, x, num in cases:
-        z = NIV[k]; fond.add(('brique', .5), [(x-40, NP-.5, z), (x+40, NP-.5, z), (x+40, NP-.5, z+NH), (x-40, NP-.5, z+NH)], [(0, 1, 2, 3)])
-    fond.fin()
+    mur(Mx, l, h, B, mat, NP, z=z0, arcs='refractaire', appui=None, linteau=None, relief=6, detail=0, chants=chants, pas=600, suie=suie)
     for k in niveaux:
         L = Lot(f'Niches_{nom}{k}', Mx)
         for kk, i, x, num in cases:
@@ -132,6 +139,7 @@ def mur_niches(Mx, l, cols, niveaux, nums, genres_fixes={}, z0=0., h=H, chants='
             if gf == 'alc': continue
             z = NIV[k]                       # chaque niche à son rang
             u = rg.random(); genre = gf or ('dort' if u < .34 else 'mi' if u < .48 else 'clos' if u < .66 else 'vide' if u < .89 else 'plombee')
+            fond_niche(L, x, z, genre)
             niche(L, Mx, x, z, genre, num, rg, k >= 1)
         L.fin()
 
@@ -163,7 +171,7 @@ def reveil(Mx, x0, x1, z, cols, sens=1, seed=0):
     anime(A.fin(), Mx, (0, -15, zc), (1,0,0), 'tourne', .11*sens, nom='cames')
     S = Lot('Marteaux', Mx)
     for i, x in enumerate(cols):
-        S.boite(x+40, x+45, -17.5, 1, zc-4.5, zc+4.5, 'fonte', '+y'); S.barreau((x+21, -21, z+255), (x-2, -12, z+236), 2.6, 1.6, 'acier', UY, False); S.boite(x+19, x+23, -22, -4, z+254, z+258, 'fer_noir', '+y-y'); S.boite(x-7, x+2, -14, -6, z+232, z+239, 'fonte')
+        S.boite(x+40, x+45, -17.5, 1, zc-4.5, zc+4.5, 'fonte', '+y'); S.barreau((x+21, -21, z+255), (x-2, -12, z+236), 2.6, 1.6, 'acier', UY, False); S.boite(x-7, x+2, -14, -6, z+232, z+239, 'fonte')
     S.cyl((x0, -5, z+260), (x1, -5, z+260), 3.2, 'cuivre', 5)
     for x in np.arange(x0+60, x1-20, 230): S.boite(x-2.5, x+2.5, -9, 1, z+255, z+265, 'fer_noir', '+y')
     S.fin()
@@ -182,7 +190,7 @@ mur_niches(GA, LC, xg, range(5), {k: 20+8*k for k in range(5)}, fixes_g, chants=
 mur_niches(DR, LC, xd, range(3), {0: 11, 1: 60, 2: 68}, fixes_d, h=ZR, chants='', nom='E')
 DRh = dec(DR, x=-140)                                # étage reculé : y de 470 à 1250
 xdh = [xd[i]+140 for i in range(2, 7)]
-mur_niches(DRh, 780, xdh, (3,), {3: 76}, {(3, 1): 'dort', (3, 3): 'dort'}, z0=ZR, h=HR-ZR, chants='d', nom='Eh')
+mur_niches(DRh, 780, xdh, (3,), {3: 76}, {(3, 1): 'dort', (3, 3): 'dort'}, z0=ZR-2, h=HR-ZR+2, chants='hd', nom='Eh')
 for Mx, cols, s, ks in ((DR, xd, 1, range(3)), (GA, xg, -1, range(5))):
     piles = sorted([c+72.5 for c in cols]+[min(cols)-72.5])
     for k in ks:
@@ -198,13 +206,13 @@ for k in range(1, 4):
     for x in cols_f: B.append(baie(x, NIV[k], NW, NH, 'arc', fleche=14, prof=NP))
 bm = baie(0, 14, 340, 236, 'arc', fleche=56, verre='verre', prof=NP); B.append(bm)
 bh = baie(0, NIV[4]+40, 150, 150, 'rond', prof=NP); B.append(bh)
-mur(FD, 520, H, B, 'brique', NP, z=0, arcs='refractaire', appui=None, linteau=None, relief=5, detail=0, chants='h', pas=600)
+mur(FD, 520, H, B, 'brique_vernissee', NP, suie=.75, z=0, arcs='refractaire', appui=None, linteau=None, relief=5, detail=0, chants='h', pas=600)
 n = 96
 for k in range(1, 4):
     L = Lot(f'Niches_fond{k}', FD)
     for i, x in enumerate(cols_f):
-        L.add(('brique', .5), [(x-40, NP-.5, NIV[k]), (x+40, NP-.5, NIV[k]), (x+40, NP-.5, NIV[k]+NH), (x-40, NP-.5, NIV[k]+NH)], [(0, 1, 2, 3)])
-        u = rg.random(); niche(L, FD, x, NIV[k], 'dort' if (k, i) in ((1, 1), (2, 2), (3, 0), (1, 2)) else 'mi' if u < .3 else 'clos' if u < .55 else 'vide' if u < .8 else 'plombee', n, rg, k >= 1); n += 1
+        u = rg.random(); gr = 'dort' if (k, i) in ((1, 1), (2, 2), (3, 0), (1, 2)) else 'mi' if u < .3 else 'clos' if u < .55 else 'vide' if u < .8 else 'plombee'
+        fond_niche(L, x, NIV[k], gr); niche(L, FD, x, NIV[k], gr, n, rg, k >= 1); n += 1
     L.fin()
     coursive_n(FD, -260, 260, NIV[k], [-244, -122, 0, 122, 244], seed=60+k)
     reveil(FD, -158, 158, NIV[k], cols_f[1:3], 1 if k % 2 else -1, k)
@@ -230,13 +238,13 @@ B = []; cases = []; n = 40
 for k in range(3):
     for x in ((45, 175) if k == 0 else (-180, -50, 80, 200)): B.append(baie(x, NIV[k]+(.2 if k == 0 else 0), NW, NH, 'arc', fleche=14, prof=NP)); cases.append((k, x, n)); n += 1
 bg = baie(-158, 108, 110, 108, 'arc', fleche=24, verre='vitre_sale', prof=NP); B.append(bg)
-mur(AD, 580, ZR, B, 'brique', NP, arcs='refractaire', appui=None, linteau=None, relief=4, detail=0, chants='g', pas=600)
+mur(AD, 580, ZR, B, 'brique_vernissee', NP, suie=.75, arcs='refractaire', appui=None, linteau=None, relief=4, detail=0, chants='g', pas=600)
 for k in range(3):
     L = Lot(f'Niches_ad{k}', AD)
     for kk, x, num in cases:
         if kk != k: continue
-        L.add(('brique', .5), [(x-40, NP-.5, NIV[k]), (x+40, NP-.5, NIV[k]), (x+40, NP-.5, NIV[k]+NH), (x-40, NP-.5, NIV[k]+NH)], [(0, 1, 2, 3)])
-        u = rg.random(); niche(L, AD, x, NIV[k], 'dort' if (k, x) in ((0, 45), (1, -50), (1, 80), (2, -50)) else 'plombee' if (k, x) == (0, 175) else 'dort' if u < .3 else 'mi' if u < .45 else 'clos' if u < .65 else 'vide' if u < .88 else 'plombee', num, rg, k >= 1)
+        u = rg.random(); gr = 'dort' if (k, x) in ((0, 45), (1, -50), (1, 80), (2, -50)) else 'plombee' if (k, x) == (0, 175) else 'dort' if u < .3 else 'mi' if u < .45 else 'clos' if u < .65 else 'vide' if u < .88 else 'plombee'
+        fond_niche(L, x, NIV[k], gr); niche(L, AD, x, NIV[k], gr, num, rg, k >= 1)
     L.fin()
 # l'étage reculé : quatre niches par rang autour de rien, et son pignon bas
 mur_niches(ADh, 580, [-150, -30, 90], (3,), {3: 50}, {(3, 0): 'dort'}, z0=ZR, h=HR-ZR, chants='g', nom='ADh')
@@ -256,6 +264,7 @@ P.fin()
 plancher(262, 840, 22, YU+4, ZR, pas=(140, 130), graine=14, solives=False)
 rambarde(Matrix(), [(262, 26, ZR), (836, 26, ZR), (836, YU, ZR)])
 R = Lot('Retrait')
+R.boite(250, 300, 396, 480, ZR-6, ZR+6, 'pierre')                           # sommier sous le pignon reculé
 R.boite(262, 840, 20, 24, ZR-14, ZR+2, 'fer_noir')
 for x in (330, 500, 670, 820): R.barreau((x, 126, ZR-70), (x, 36, ZR-10), 5, 5, 'fonte', UX)
 for x in (330, 760): R.cyl((x, 250, ZR), (x, 250, ZR+190), 3, 'fer_noir', 6)
@@ -394,6 +403,21 @@ def dos(Mx, l, z1, conduits, graine, niveaux=range(5), tuyau_=True):
 dos(AR, 1600, H, [(-470, 110, 62, 190), (130, 80, 48, 260), (545, 96, 66, 120)], 41)
 dos(OG, 1480, H, [(330, 90, 56, 160)], 42)
 dos(pan((840, 1000, 0), (1, 0, 0)), 1200, HR, [(-120, 90, 58, 200)], 43, niveaux=(3,), tuyau_=False)
+def parement(Mx, l, z1, graine):
+    L = Lot('Parement', Mx)
+    for k in range(1, 5):
+        z = NIV[k]-4
+        if z+40 > z1: continue
+        L.boite(-l/2+20, l/2-20, -5, 1, z, z+22, 'pierre', '+y'); L.boite(-l/2+20, l/2-20, -2.5, 1, z-30, z-8, ('brique_vernissee', .8), '+y')
+    for x in np.arange(-l/2+200, l/2-150, 330):
+        for k in (1, 3):
+            z = NIV[k]+150
+            if z+80 > z1: continue
+            for q in (-1, 1): L.barreau((x-30, -2, z-q*30), (x+30, -2, z+q*30), 9, 6, 'fer_noir', UY)
+            L.boite(x-9, x+9, -9, 1, z-9, z+9, 'fonte', '+y')
+    L.fin()
+parement(AR, 1600, H, 1); parement(OD, 1480, ZR, 2); parement(OG, 1480, H, 3)
+affiche(AR, -235, 300, 'tarif_alcove', 270, y=-5); affiche(AR, 420, 560, 'rec_alcove_libre', 220, y=-5)
 rapiecage(AR, -180, 420, 110, 80, graine=2); rapiecage(AR, 330, 990, 90, 120, 'tole', 3)
 
 # =============================== aile ouest : haute halle à pignon
@@ -454,11 +478,11 @@ E = Lot('Arche_entree'); C = [(262*math.sin(t), 720+100*math.cos(t)) for t in np
 y = YF+14
 E.tube([(x, y, z) for x, z in C], 4.4, 'fer_noir', 7); E.cyl((-264, y, 722), (264, y, 722), 3.4, 'fer_noir', 7)
 for x, z in C[2:-2:2]: E.cyl((x, y, 722), (x, y, z), 1.8, 'fer_noir', 5, False); E.rivets([(x, y-4, z)], (0,-1,0), 3.4, 'laiton')
-for x in (-90, 90): E.cyl((x, y, 722), (x, y, 676), 1.2, 'fer_noir', 5, False)
-E.boite(-118, 118, y-2, y+2, 632, 680, 'fer_noir')
+for x in (-160, 160): E.cyl((x, y, 722), (x, y, 700), 1.2, 'fer_noir', 5, False)
+E.boite(-214, 214, y-2, y+2, 612, 704, 'fer_noir')
 E.fin()
-E = Lot('Plaque_entree'); E.boite(-113, 113, y-3.4, y-1.6, 635, 677, 'email_blanc'); E.rivets([(u, y-3.4, v) for u in (-107, 107) for v in (640, 672)], (0,-1,0), 2.6, 'fer_noir'); E.fin()
-texto(Matrix(), 'IMPASSE DU TIRANT', 0, 662, y-3.6, 17); texto(Matrix(), 'DEBOUT OU DEHORS. 2 TH.', 0, 645, y-3.6, 11)
+E = Lot('Plaque_entree'); E.boite(-208, 208, y-3.4, y-1.6, 618, 698, 'email_blanc'); E.rivets([(u, y-3.4, v) for u in (-200, 200) for v in (626, 690)], (0,-1,0), 2.6, 'fer_noir'); E.fin()
+texto(Matrix(), 'IMPASSE DU TIRANT', 0, 668, y-3.6, 34); texto(Matrix(), 'DEBOUT OU DEHORS. 2 TH.', 0, 630, y-3.6, 24, 'encre_rouge')
 lanterne((0, y, 822), 4, 120, 10, groupe='rue', pose=True)
 # tirants à ridoir entre les deux ailes
 def tirant(y, z, fl=0.):
@@ -567,6 +591,25 @@ def roue_reveil():
     boite_col((cx, 250, 130), (60, 100, 260))
     vapeur((cx+18, y-10, 196), (0, -1, .4), .15, .08, .5, 'vapeur', .2)
 roue_reveil()
+def dents(L, c, axe, r, n, ep, mat):
+    a = V3(axe).normalized(); u = a.orthogonal().normalized(); v = a.cross(u)
+    pts = [((r if i % 4 < 2 else r*.78)*math.cos(2*math.pi*i/(4*n)), (r if i % 4 < 2 else r*.78)*math.sin(2*math.pi*i/(4*n))) for i in range(4*n)]
+    L.prisme(pts, ep, mat, base3(V3(c)-a*ep/2, u, v), True)
+def renvoi_cames():
+    X, Y = 862., 105.
+    T = Lot('Transmission_cames')
+    T.cyl((846, 281, 452), (846, Y, 452), 5, 'acier', 7); T.cyl((846, Y, 452), (X, Y, 452), 5, 'acier', 7)
+    T.cyl((X, Y, 232), (X, Y, 800), 6, 'acier_poli', 8)
+    for k in range(3):
+        z = NIV[k]+243
+        T.cyl((796, Y, z), (X, Y, z), 3.6, 'acier', 6)
+        for q in (-44, 40): T.boite(838, X+9, Y-7, 122, z+q, z+q+11, 'fonte')
+    T.fin()
+    for k in range(3):
+        z = NIV[k]+243
+        for nom, c, axe, m in (('H', (X-19, Y, z), (1, 0, 0), 'laiton'), ('V', (X, Y, z-18), (0, 0, 1), 'laiton_mat')):
+            G = Lot('Couple_cames'); dents(G, c, axe, 26, 12, 9, m); anime(G.fin(), Matrix(), c, axe, 'tourne', .11 if nom == 'H' else -.11, nom=f'couple{nom}{k}')
+renvoi_cames()
 # conduites : la Veine arrive à l'ouest en pied, monte, et un piquage alimente chaque rang
 R = Lot('Montantes'); R.tube(coudes([(-1200, 602, 110), (-792, 602, 110), (-792, 100, 110), (-772, 100, 110), (-772, 100, 1340), (-738, 100, 1340)], 16), 8, 'cuivre', 9)
 for k in range(5): R.tube([(-772, 100, NIV[k]+260), (-745, 121, NIV[k]+260)], 3.2, 'cuivre', 7); R.rev([(6, -5), (6, 5)], (-760, 110, NIV[k]+260), (27, 21, 0), 'laiton', 8)
@@ -583,17 +626,16 @@ for y0 in range(20, 1240, 135):
     for x0, x1 in ((-260, -96), (-96, -16), (16, 118), (118, 260)):
         m = str(g.choice(['plaque_sol', 'plaque_sol', 'plaque_sol', 'fonte', 'tole_rouillee'], p=[.4, .2, .2, .12, .08]))
         S.boite(x0+.6, x1-.6, y0, y0+134, -2, .4+float(g.uniform(0, .4)), m, '-z')
-        for u in (x0+9,): S.rivets([(u, y0+v, 1.) for v in (10, 124)], (0, 0, 1), 1.8, 'fer_noir', True)
 S.boite(-260, 260, 20, 1246, -3, -1.6, 'bitume', '-z'); S.boite(-760, -260, 20, 122, -2, .3, 'plaque_sol', '-z'); S.boite(260, 840, 20, 122, -2, .3, 'plaque_sol', '-z')
 S.boite(-16, 16, 20, 1240, -2, -.6, 'trou', '-z')
-for y_ in np.arange(30, 1236, 17): S.boite(-16, 16, y_, y_+6, -1.4, 1.2, 'fonte', '-z')
+for y_ in np.arange(30, 1236, 21): S.boite(-16, 16, y_, y_+6, -1.4, 1.2, 'fonte', '-z')
 for s_ in (-1, 1): S.boite(s_*16-2, s_*16+2, 20, 1240, -2, 1.4, 'fer_noir', '-z')
 # tiroirs à limaille devant les niches, burettes, seaux, l'huile qui a coulé
 for x, y, w in ((-236, 330, 34), (-232, 700, 30), (-238, 1010, 36), (236, 380, 30), (232, 905, 34), (-236, 1150, 30), (236, 1160, 32)):
     S.boite(x-20, x+20, y-w, y+w, 0, 22, 'tole', '-z'); S.boite(x-22, x+22, y-w-2, y+w+2, 22, 25, 'fer_noir'); S.boite(x-(23 if x > 0 else -20), x-(20 if x > 0 else -23), y-10, y+10, 10, 14, 'laiton')
 for x, y in ((-214, 470), (214, 520), (-206, 880), (222, 1040)):
     S.rev([(11, 0), (13, 24), (13.6, 26), (12, 27)], (x, y, 0), UZ, str(g.choice(['fer_blanc', 'zinc', 'tole'])), 10, False); S.rev([(13.2, 22), (1, 27)], (x, y, 0), UZ, 'charbon', 8, False)
-for x, y, r_ in ((-190, 290, 26), (60, 820, 40), (196, 645, 30), (-120, 1180, 33)): S.rev([(r_, 1.), (.5, 1.3)], (x, y, 0), UZ, 'encre', 11, False)
+for x, y, r_ in ((-190, 290, 26), (60, 820, 40), (196, 645, 30), (-120, 1180, 33)): S.rev([(r_, 1.), (.5, 1.3)], (x, y, -.6), UZ, 'encre', 11, False)
 S.fin()
 # contre le mur ouest : tringle des jetons de rang, borne à huile commune, brasero
 J = Lot('Jetons')

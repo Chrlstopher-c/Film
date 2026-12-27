@@ -33,11 +33,11 @@ def ligne(nom, pts, r=2.6, mat='acier', coude=9, ecrous=()):
 
 # ===================== 1. SOL : platines, ancrages, taches, butoirs de rail =====================
 S = Lot('Platines')
-# tablier de tôle scellé sur le quai : plaques jointives, vis aux coins
-for i, (x0, x1) in enumerate(((-258, -170), (-171, -84), (-85, 16), (15, 100), (99, 180), (179, 260))):
-    for j, (y0, y1) in enumerate(((-179, -62), (-63, 70), (69, 172))):
-        S.boite(x0+.3, x1-.3, y0+.3, y1-.3, 0, 1.2+((i*2+j) % 3)*.25, 'tole_rouillee' if (i, j) in ((1, 1), (4, 2)) else 'plaque_sol', '-z')
-        S.rivets([(x, y, 1.6) for x in (x0+6, x1-6) for y in (y0+6, y1-6)], UZ, 2., 'acier', True)
+# plaques de tôle rapportées, seulement là où l'on marche et où ça goutte : le quai se voit entre elles
+for k, (x, y, lx, ly, a) in enumerate(((-72, -128, 96, 80, .05), (188, -117, 116, 118, 0.), (44, -152, 112, 46, -.07), (-226, -112, 66, 128, .03), (-180, -150, 74, 56, -.1), (-168, 10, 108, 128, .04), (206, 126, 92, 66, -.12))):
+    Tm = Matrix.Translation((x, y, 0))@Matrix.Rotation(a, 4, 'Z'); h_ = 1.3+(k % 3)*.25
+    S.prisme([(-lx/2+9, -ly/2), (lx/2, -ly/2), (lx/2, ly/2-14), (lx/2-12, ly/2), (-lx/2, ly/2), (-lx/2, -ly/2+9)], h_, 'tole_rouillee' if k in (2, 5) else 'plaque_sol', T=Tm)
+    S.rivets([Tm@V3((u*(lx/2-8), v*(ly/2-10), h_+.3)) for u in (-1, 1) for v in (-1, 1)], UZ, 2., 'acier', True)
 for x0, x1, y0, y1, m in ((-118, 96, -80, 80, 'fonte'), (-244, -96, 92, 104, 'fer_noir'), (-240, -182, -18, 50, 'fonte'), (22, 176, 92, 108, 'fer_noir'), (22, 176, 150, 166, 'fer_noir'), (-200, -62, 150, 166, 'fer_noir'), (-200, -62, 92, 108, 'fer_noir')):
     S.boite(x0, x1, y0, y1, 0, 6, m, '-z')
     for x in (x0+7, x1-7):
@@ -56,13 +56,13 @@ cont = [(-108, -48), (-82, -74), (84, -74), (92, -66), (92, 40), (60, 70), (-44,
 B.prisme(cont, 10, 'fonte', T=Matrix.Translation((0, 0, 4)))
 B.prisme([(x*.93, y*.93) for x, y in cont], 58, 'fonte', T=Matrix.Translation((0, 0, 14)))
 B.prisme(cont, ZF-72, 'fonte', T=Matrix.Translation((0, 0, 72)))
-for x in (-84, -40, 4, 48, 80): B.boite(x-4, x+4, -74, -66, 12, 74, 'fonte'); B.rivets([(x, -74, 22), (x, -74, 62)], (0, -1, 0), 2.4, 'acier')
+for x in (-92, -66, 48, 80): B.boite(x-4, x+4, -74, -66, 12, 74, 'fonte'); B.rivets([(x, -74, 22), (x, -74, 62)], (0, -1, 0), 2.4, 'acier')
 for y in (-30, 14, 52): B.boite(84, 92, y-4, y+4, 12, 74, 'fonte')
 for x in (-96, -50, 0, 50, 82): B.boulon((x, -68, ZF), (0, 0, 1), 3.4, 'acier')
 B.col(-108, 92, -74, 74, 0, ZF)
-# caisson de refoulement rapporté, plaque de saisie de travers
-B.boite(-66, -10, -72, -68.4, 24, 62, 'tole_rouillee', T=Matrix.Translation((-38, 0, 43))@Matrix.Rotation(.05, 4, 'Y')@Matrix.Translation((38, 0, -43)))
-B.rivets([(x, -72.3, z) for x in (-62, -48, -34, -20, -14) for z in (29, 57)], (0, -1, 0), 1.8, 'bronze')
+# caisson de refoulement rapporté, posé de travers
+B.boite(-60, 0, -76.4, -73, 26, 64, 'tole_rouillee', T=Matrix.Translation((-30, 0, 45))@Matrix.Rotation(.05, 4, 'Y')@Matrix.Translation((30, 0, -45)))
+B.rivets([(x, -76.6, z) for x in (-54, -38, -22, -6) for z in (31, 59)], (0, -1, 0), 2.2, 'bronze')
 B.fin()
 
 K = Lot('Colonnes')
@@ -122,7 +122,7 @@ plaque_id((0, -31.8, 540), (0, -1, 0), [('VÉRIN 4-17', 3.6), ('180 BAR', 4.6), 
 p3 = pivot('paroi3', (0, 0, 158))
 M3 = Lot('Plateau')
 M3.cyl((0, 0, 166), (0, 0, 330), 15, 'acier_poli', 18, False); M3.rev([(15, 0), (21, 2), (21, 9), (16, 11)], (0, 0, 166), UZ, 'fonte', 18)
-M3.boite(-15, 15, -15, 15, 150, 158, 'acier'); M3.boite(-18, 18, -18, 18, 158, 168, 'fonte')
+M3.boite(-15, 15, -15, 15, 150, 158, 'acier'); M3.boite(-18, 18, -18, 18, 158, 168, 'peinture_rouge')
 for x in (-14, 14):
     for y in (-14, 14): M3.boulon((x, y, 168), (0, 0, 1), 2.4, 'acier')
 M3.boite(-15.8, 15.8, -15.8, 15.8, 150, 152, 'laiton')       # joint racleur
@@ -133,40 +133,40 @@ X0, X1 = -105., 15.; Y0, Y1 = -15., 45.
 H = Lot('Chambre')
 H.boite(X0-2, X1+2, Y0-2, Y1+2, ZF-1, ZF+1.4, 'plaque_sol')
 for y in (0, 24): H.boite(X0, X1-2, y-2.5, y+2.5, ZF+1, ZF+2.4, 'bronze')            # rails de glissement
-# face avant fixe, lumières pour voir la paroi avancer
-Mf = base3((0, Y0-4, 0), (1, 0, 0), (0, -1, 0))
-def bande(x0, x1, z0, z1): return [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
-Mf = Matrix(((1, 0, 0, 0), (0, 0, -1, Y0-4), (0, 1, 0, 0), (0, 0, 0, 1)))
-plaque('Face_avant', [bande(X0-6, -17, ZF, ZC)]+[bande(x, x+17, 96, 130) for x in (-96, -73, -50)], 8, Mf, 'tole', .4)
-for x in (-100, -77, -54, -31, -19):
-    H.boite(x-3, x+3, Y0-12, Y0-8, ZF, ZC, 'fer_noir'); H.rivets([(x, Y0-12, z) for z in (86, 100, 114, 128, 141)], (0, -1, 0), 2.2, 'bronze')
-for x in (-96, -73, -50): H.boite(x-1, x+18, Y0-9.5, Y0-8, 93.5, 96, 'laiton_mat'); H.boite(x-1, x+18, Y0-9.5, Y0-8, 130, 132.5, 'fer_noir')
-for x in (-92, -84, -69, -61, -46, -38): H.cyl((x, Y0-10.5, 94), (x, Y0-10.5, 133), 1.3, 'fer_noir', 5, False)
+# face avant : une lèvre basse et deux montants ; tout le travail se voit par-dessus
+H.boite(X0-6, -17, Y0-8, Y0, ZF, 93, 'tole'); H.boite(X0-6, -17, Y0-10, Y0-6, 93, 97, 'acier_poli')
+for x in (-108, -19):
+    H.boite(x-3, x+3, Y0-12, Y0-6, ZF, ZC, 'fer_noir'); H.rivets([(x, Y0-12, z) for z in (86, 104, 124, 141)], (0, -1, 0), 2.2, 'bronze')
+H.rivets([(x, Y0-10, 87) for x in np.linspace(-96, -30, 6)], (0, -1, 0), 2.2, 'bronze')
 H.boite(X0-8, -16, Y0-12, Y0-1, ZC, ZC+9, 'fonte'); H.boite(X0-8, -16, Y1-2, Y1+10, ZC, ZC+9, 'fonte')
-# face arrière, bout droit
-H.boite(X0-6, -17, Y1, Y1+8, ZF, ZC, 'tole')
+for k in range(10): H.boite(-101+k*9.2, -99.4+k*9.2, Y0-12.6, Y0-12, ZC+1, ZC+(8 if k % 5 == 0 else 5), 'email_blanc')      # réglette de course
+# face arrière peinte en clair : le vrac sombre s'y découpe
+H.boite(X0-6, -17, Y1, Y1+8, ZF, ZC, 'tole'); H.boite(X0, -17, Y1-.5, Y1, ZF+2, ZC-2, 'peinture_creme')
 for x in (-98, -70, -42, -20): H.boite(x-3, x+3, Y1+8, Y1+13, ZF, ZC, 'fer_noir')
-H.boite(X1+.5, X1+10, Y0-10, Y1+4, ZF, ZC+6, 'tole')
+H.boite(X1+.5, X1+10, Y0-10, Y1+4, ZF, ZC+6, 'tole'); H.boite(X1-.2, X1+.5, Y0, Y1, ZF+2, ZC-2, 'peinture_creme')
 for y in (-18, 4, 28): H.boite(X1+10, X1+16, y-3, y+3, ZF, ZC+6, 'fer_noir'); H.rivets([(X1+16, y, z) for z in (88, 108, 128, 146)], (1, 0, 0), 2.2, 'bronze')
 H.rivets([(x, Y0-12, ZC+4.5) for x in np.linspace(-106, -24, 9)], (0, -1, 0), 2.6, 'acier')
 H.boite(-17.5, -14.5, Y0-13, Y0-3, ZF, 214, 'fonte'); H.boite(14.5, 17.5, Y0-13, Y0-3, ZF, 214, 'fonte'); H.boite(-17.5, 17.5, Y0-13, Y0-3, 208, 214, 'fonte')
 H.col(X0-12, X1+16, Y0-12, Y1+13, ZF, ZC+9)
 # sillons et éclats de laiton collés aux angles
 for k in range(14):
-    x = rg.uniform(X0, -22); z = rg.uniform(ZF+2, ZF+14)
+    x = rg.uniform(X0, -30); z = rg.uniform(ZF+1, ZF+10)
     H.boite(x, x+rg.uniform(3, 9), Y0-9, Y0-8, z, z+rg.uniform(.6, 1.6), 'laiton' if k % 2 else 'acier_poli')
-for x, y in ((X0-6, Y0-9), (-19, Y0-11)):
+for x, y in ((X0-6, Y0-9),):
     for k in range(7): H.boite(x+rg.uniform(-3, 5), x+rg.uniform(6, 10), y-1, y+1, ZF+k*9+rg.uniform(0, 4), ZF+k*9+6, 'laiton')
 H.fin()
 
 p1 = pivot('paroi1', (X0, 15, 112))
 W = Lot('Paroi_1')
-W.boite(X0-1, X0+4, Y0+.6, Y1-.6, ZF+2, ZC-1, 'acier'); W.boite(X0-9, X0-1, Y0+4, Y1-4, ZF+6, ZC-8, 'fonte')
+W.boite(X0-1, X0+4, Y0+.6, Y1-.6, ZF+2, ZC-1, 'peinture_rouge'); W.boite(X0-9, X0-1, Y0+4, Y1-4, ZF+6, ZC-8, 'fonte')
 for z in (ZF+18, ZC-20): W.boite(X0-16, X0-8, 1, 29, z-3, z+3, 'fonte')
 for z in (96, 112, 128):
-    for y in (-8, 36): W.boulon((X0+4, y, z), (1, 0, 0), 2.2, 'fer_noir')
-W.boite(X0+3.6, X0+4.6, Y0+1, Y1-1, ZC-5, ZC-2, 'laiton'); W.boite(X0+3.6, X0+4.6, Y0+1, Y1-1, ZF+3, ZF+6, 'laiton')
-W.cyl((X0-78, 15, 113), (X0-9, 15, 113), 7, 'acier_poli', 12, False); W.cyl((X0-20, 15, 113), (X0-12, 15, 113), 11, 'acier', 10)
+    for y in (-8, 36): W.boulon((X0+4, y, z), (1, 0, 0), 2.6, 'acier_poli')
+W.boite(X0-1.5, X0+4.6, Y0+1, Y1-1, ZC-3, ZC, 'acier_poli'); W.boite(X0+3.6, X0+4.6, Y0+1, Y1-1, ZF+3, ZF+6, 'acier_poli')
+# témoin de course : un guidon rouge qui sort par le haut et court devant la trémie
+W.barreau((X0+1, -14, ZC-4), (X0+1, -14, 166), 4, 3, 'fer_noir', haut=(1, 0, 0))
+W.boite(X0-11, X0+13, -15, -13, 164, 186, 'peinture_rouge'); W.boite(X0-7, X0+9, -15.6, -15, 172.5, 177.5, 'email_blanc')
+W.cyl((X0-112, 15, 113), (X0-9, 15, 113), 7, 'acier_poli', 12, False); W.cyl((X0-20, 15, 113), (X0-12, 15, 113), 11, 'acier', 10)
 W.fin(p1)
 # vérin couché de la paroi 1
 C1 = Lot('Verin_paroi1')
@@ -181,7 +181,7 @@ C1.col(-224, -114, -6, 40, 0, 132); C1.fin()
 
 p2 = pivot('paroi2', (0, Y1, 112))
 W = Lot('Paroi_2')
-W.boite(X0*0-14, 14, Y1-4, Y1+.6, ZF+2, ZC-2, 'acier'); W.boite(-10, 10, Y1, Y1+8, ZF+8, ZC-10, 'fonte')
+W.boite(-14, 14, Y1-4, Y1+.6, ZF+2, ZC-2, 'peinture_rouge'); W.boite(-10, 10, Y1, Y1+8, ZF+8, ZC-10, 'fonte')
 W.boite(-14, 14, Y1-4.8, Y1-3.6, ZF+3, ZF+6, 'laiton'); W.boite(-14, 14, Y1-4.8, Y1-3.6, ZC-7, ZC-4, 'laiton')
 W.cyl((0, Y1+6, 113), (0, Y1+46, 113), 5.5, 'acier_poli', 10, False); W.fin(p2)
 C2 = Lot('Verin_paroi2')
@@ -190,19 +190,22 @@ for y in (Y1+22, Y1+38): C2.rev([(11.5, -2), (13, -1.5), (13, 1.5), (11.5, 2)], 
 C2.boite(-9, 9, Y1+56, Y1+62, 80, 120, 'fonte'); C2.barreau((0, 104, 10), (0, 104, 86), 12, 8, 'fer_noir', haut=(0, 1, 0)); C2.barreau((-14, 74, 6), (-4, 104, 94), 8, 5, 'fer_noir', haut=(1, 0, 0))
 C2.boite(-22, 14, 68, 108, 0, 5, 'fonte'); C2.col(-14, 14, 54, 108, 0, 128); C2.fin()
 
+lampe_ampoule((-56, -22, 143), (0, .7, -1), 2.4, True, 'laiton', 45, (1., .72, .4), 3.)
+Lc = Lot('Patte_lampe'); Lc.tube([(-56, -22.1, 143.1), (-56, -24.5, 147), (-56, -21, 151)], 1.4, 'fer_noir', 5); Lc.fin()
 # porte à guillotine de sortie, son petit vérin et ses guides
 porte_p = pivot('porte_sortie', (0, Y0-8, 80))
 G = Lot('Porte')
-G.boite(-14, 14, Y0-9, Y0-6, ZF+1, 126, 'fonte')
-for z in (90, 106, 120): G.boite(-14, 14, Y0-10.4, Y0-9, z-2, z+2, 'peinture_rouge')
-G.rivets([(x, Y0-10.4, z) for x in (-10, 10) for z in (90, 120)], (0, -1, 0), 2, 'laiton')
+for x0, x1 in ((-14.8, -11), (11, 14.8)): G.boite(x0, x1, Y0-9, Y0-6, ZF+1, 126, 'peinture_rouge')
+for z0, z1 in ((ZF+1, 85), (119, 126)): G.boite(-11.2, 11.2, Y0-9, Y0-6, z0, z1, 'peinture_rouge')
+for x in (-5.5, 0, 5.5): G.cyl((x, Y0-7.5, 84), (x, Y0-7.5, 120), 1.1, 'acier_poli', 6, False)
+G.rivets([(x, Y0-9, z) for x in (-13, 13) for z in (84, 122)], (0, -1, 0), 1.8, 'laiton')
 G.cyl((0, Y0-8, 126), (0, Y0-8, 172), 2.6, 'acier_poli', 8); G.fin(porte_p)
 Gv = Lot('Verin_porte'); Gv.cyl((0, Y0-8, 164), (0, Y0-8, 210), 6, 'fer_noir', 12); Gv.cyl((0, Y0-8, 164), (0, Y0-8, 170), 7.5, 'laiton', 12); Gv.cyl((0, Y0-8, 208), (0, Y0-8, 216), 7.5, 'fonte', 12); Gv.fin()
 glace(Gl, (-4, Y0-14, 208), 14); glace(Gl, (9, Y0-13, 208), 9)
 
 # ===================== 5. TRÉMIE penchée à gauche =====================
 # quatre coins de la bouche (haute, inclinée vers -X) et de la goulotte
-HB = [V3((-242, -48, 286)), V3((-106, -48, 334)), V3((-106, 66, 334)), V3((-242, 66, 286))]
+HB = [V3((-244, -52, 286)), V3((-104, -52, 334)), V3((-104, 68, 334)), V3((-244, 68, 286))]
 BS = [V3((-90, -6, 162)), V3((-44, -6, 174)), V3((-44, 34, 174)), V3((-90, 34, 162))]
 MI = [V3((-206, -38, 234)), V3((-104, -38, 266)), V3((-104, 56, 266)), V3((-206, 56, 234))]
 def nappe(L, a, b, c, d, mat, ep=2.4):
@@ -227,23 +230,28 @@ for P, w, e, m in ((HB, 11, 9, 'fer_noir'), (MI, 8, 6, 'fer_noir'), (BS, 7, 5, '
 T.barreau(HB[0].lerp(HB[1], .1)+V3((0, 0, 7)), HB[0].lerp(HB[1], .72)+V3((0, 3, 4)), 9, 3, 'acier_poli')
 T.barreau(HB[0].lerp(HB[1], .72)+V3((0, 3, 4)), HB[0].lerp(HB[1], .9)+V3((0, 9, -1)), 8, 3, 'acier_poli')
 # pièces rapportées
-for (x, z, m) in ((-190, 262, 'tole_rouillee'), (-134, 298, 'peinture_verte')):
-    n = (HB[1]-HB[0]).cross(MI[0]-HB[0]).normalized(); y = -48+ (334-z)*.15
+for (x, z, m) in ((-204, 244, 'tole_rouillee'), (-134, 306, 'peinture_verte')):
+    n = (HB[1]-HB[0]).cross(MI[0]-HB[0]).normalized(); y = -52+(334-z)*.16
     T.boite(-19, 19, -1, 1, -15, 15, m, T=base3((x, y-4.5, z), (1, 0, .12), (0, 0, 1)))
     T.rivets([(x+u, y-6, z+w+u*.12) for u in (-14, 0, 14) for w in (-11, 11)], (0, -1, 0), 2.3, 'acier')
+# la consigne du poste, pendue à la face de la trémie, au-dessus des têtes
+T.boite(-224, -112, -58, -55, 250, 284, 'peinture_creme'); T.boite(-227, -109, -55, -53, 247, 287, 'fer_noir')
+for x in (-214, -124): T.barreau((x, -53, 280), (x, -40, 286), 4, 3, 'fer_noir', haut=(0, 0, 1)); T.barreau((x, -53, 254), (x, -34, 258), 4, 3, 'fer_noir', haut=(0, 0, 1))
+T.rivets([(x, -58, z) for x in (-220, -116) for z in (254, 280)], (0, -1, 0), 2.2, 'bronze')
+for i, (t_, h_) in enumerate((('MATRICULE TROUVÉ : REPRIS', 7.6), ('PAQUET NON PLOMBÉ : REFUSÉ', 7.))): texte(t_, base3((-168, -58.1, 275-i*15), (1, 0, 0), (0, -1, 0)), h_, 'encre_rouge' if i else 'encre', .5)
 T.fin()
 boite_col((-160, 9, 250), (160, 114, 160))
 # charge de ferraille dans la trémie
-def ferraille(L, c, R, n, mats=('tole_rouillee', 'laiton_mat', 'acier', 'fer_noir', 'cuivre', 'tole')):
+def ferraille(L, c, R, n, mats=('tole_rouillee', 'laiton_mat', 'acier', 'fer_noir', 'cuivre', 'tole'), e=1.):
     c = V3(c)
     for i in range(n):
         p = c+V3((rg.uniform(-R[0], R[0]), rg.uniform(-R[1], R[1]), rg.uniform(-R[2], R[2]))); d = V3(rg.uniform(-1, 1, 3)).normalized(); m = mats[rg.integers(len(mats))]; k = rg.integers(5)
-        if k == 0: L.cyl(p-d*13, p+d*13, rg.uniform(2, 5), m, 6)
-        elif k == 1: L.rev([(5, -2), (11, -2), (11, 2), (5, 2), (5, -2)], p, d, m, 10, False); [L.boite(10.4, 13.6, -1.6, 1.6, -2, 2, m, T=repere(p, d, a)) for a in np.arange(9)*.7]
-        elif k == 2: L.boite(-rg.uniform(8, 17), rg.uniform(8, 17), -rg.uniform(4, 10), rg.uniform(4, 10), -.8, .8, m, T=repere(p, d, rg.uniform(0, 6)))
-        elif k == 3: L.tube([p, p+d*14, p+d*14+V3(rg.uniform(-1, 1, 3))*12, p+V3(rg.uniform(-1, 1, 3))*20], 1.6, m, 4)
-        else: L.boite(-6, 6, -6, 6, -4, 4, m, T=repere(p, d, rg.uniform(0, 6)))
-F = Lot('Charge'); ferraille(F, (-170, 8, 276), (44, 36, 14), 60); ferraille(F, (-128, 8, 302), (14, 40, 8), 14); ferraille(F, (-80, 14, 196), (14, 12, 16), 10); F.fin()
+        if k == 0: L.cyl(p-d*13*e, p+d*13*e, rg.uniform(2, 5)*e, m, 6)
+        elif k == 1: L.rev([(5*e, -2), (11*e, -2), (11*e, 2), (5*e, 2), (5*e, -2)], p, d, m, 9, False); [L.boite(10.4*e, 13.6*e, -1.6, 1.6, -2, 2, m, T=repere(p, d, a)) for a in np.arange(7)*.9]
+        elif k == 2: L.boite(-rg.uniform(8, 17)*e, rg.uniform(8, 17)*e, -rg.uniform(4, 10)*e, rg.uniform(4, 10)*e, -.8, .8, m, T=repere(p, d, rg.uniform(0, 6)))
+        elif k == 3: L.tube([p, p+d*14*e, p+d*14*e+V3(rg.uniform(-1, 1, 3))*12*e, p+V3(rg.uniform(-1, 1, 3))*20*e], 1.6, m, 4)
+        else: L.boite(-6*e, 6*e, -6*e, 6*e, -4*e, 4*e, m, T=repere(p, d, rg.uniform(0, 6)))
+F = Lot('Charge'); ferraille(F, (-170, 8, 276), (44, 36, 14), 46); ferraille(F, (-128, 8, 302), (14, 40, 8), 14); ferraille(F, (-80, 14, 196), (14, 12, 16), 10); F.fin()
 # jambes de trémie en cornières, contreventées
 J = Lot('Jambes')
 for x, y, z, xs_ in ((-232, -46, 282, -238), (-232, 66, 282, -238), (-116, -46, 322, -112), (-126, 80, 318, -122)):
@@ -433,39 +441,48 @@ for p in (CH[2], CH[3], CH[4]):
     d2 = V3((1, -.2, 0)).normalized()
     for s in (-19, 19):
         q = cote(p, d2, s); Gs.barreau((q.x, q.y, 0), q+V3((0, 0, -2)), 5, 5, 'fer_noir', haut=(0, 1, 0)); Gs.boite(q.x-6, q.x+6, q.y-6, q.y+6, 0, 3, 'fonte', '-z')
-Gs.boite(143, 149, -138, -94, 22, 50, 'fonte'); Gs.boite(142, 143.4, -132, -100, 30, 46, 'peinture_rouge')     # butée
+Gs.boite(225, 231, -136, -96, 22, 40, 'fonte'); Gs.boite(224, 225.4, -131, -101, 27, 37, 'peinture_rouge')     # butée
 Gs.col(-24, 150, -136, -40, 20, 52); Gs.fin()
 
 def paquet(L, c, w, d, h, mat, rz=0., graine=0, plomb=True):
-    """paquet écrasé : faces bosselées toutes différentes, deux feuillards, un plomb"""
+    """paquet écrasé : facettes de métaux mêlés, arêtes défoncées, roues et tubes aplatis pris dans la masse, deux feuillards, un plomb"""
     r = np.random.default_rng(graine); T = Matrix.Translation(V3(c))@Matrix.Rotation(rz, 4, 'Z'); n = 5
-    def face(o, u, v, ax):
-        P = []
-        for j in range(n):
-            for i in range(n):
-                p = V3(o)+V3(u)*(i/(n-1))+V3(v)*(j/(n-1))
-                if 0 < i < n-1 and 0 < j < n-1: p += V3(ax)*r.uniform(-2.6, 1.6)*(min(1., h/9) if ax[2] == 0 else 1.)+V3(u)*r.uniform(-.06, .06)+V3(v)*r.uniform(-.08, .08)
-                elif r.random() < .35: p += V3(ax)*r.uniform(-.8, .4)
-                P.append(p)
-        L.add(mat, P, [(j*n+i, j*n+i+1, (j+1)*n+i+1, (j+1)*n+i) for j in range(n-1) for i in range(n-1)], T=T)
+    mel = dict(laiton_mat=('laiton_mat', 'laiton_mat', 'laiton', 'cuivre', 'bronze'), cuivre=('cuivre', 'cuivre', 'laiton_mat', 'bronze', 'peinture_verte'),
+               tole_rouillee=('tole_rouillee', 'tole_rouillee', 'fer_noir', 'tole', 'peinture_verte'), fer_noir=('fer_noir', 'tole', 'tole_rouillee', 'acier', 'peinture_noire'))[mat]
     w2, d2 = w/2, d/2
-    face((-w2, -d2, 0), (w, 0, 0), (0, 0, h), (0, -1, 0)); face((w2, d2, 0), (-w, 0, 0), (0, 0, h), (0, 1, 0)); face((w2, -d2, 0), (0, d, 0), (0, 0, h), (1, 0, 0)); face((-w2, d2, 0), (0, -d, 0), (0, 0, h), (-1, 0, 0)); face((-w2, -d2, h), (w, 0, 0), (0, d, 0), (0, 0, 1))
-    for u in (-w*.22, w*.24): L.boite(u-1.1, u+1.1, -d2-.9, d2+.9, -.2, h+1.6, 'fer_noir', T=T)
-    if plomb: L.rev([(2.6, 0), (2, 1.8)], T@V3((r.uniform(-4, 4), -d2-.5, h*.55)), T.to_3x3()@V3((0, -1, 0)), 'zinc', 8)
-    for k in range(7):                                   # éclats pliés qui dépassent des faces
-        m = ('laiton', 'acier', 'cuivre', 'tole', 'bronze', 'laiton_mat', 'fer_noir')[k]; q = (r.uniform(-w2, w2), -d2-.6, r.uniform(.8, h-.8)) if k < 4 else (r.uniform(-w2+4, w2-4), r.uniform(-d2+4, d2-4), h+.3)
-        L.boite(-r.uniform(2, 7), r.uniform(2, 7), -1.1, 1.1, -.5, .5, m, T=T@Matrix.Translation(q)@Matrix.Rotation(r.uniform(-.5, .5) if k < 4 else r.uniform(0, 3), 4, 'Y' if k < 4 else 'Z'))
-paq = pivot('paquet', (132, -116, 37))
-Pq = Lot('Paquet_sortant'); paquet(Pq, (127, -116, 36), 30, 30, 5.7, 'laiton_mat', -.1, 3); Pq.fin(paq)
+    G_ = {}                                              # une grille commune aux faces : le bloc reste fermé
+    def pt(i, j, k):
+        if (i, j, k) not in G_:
+            p = V3((-w2+w*i/(n-1), -d2+d*j/(n-1), h*k/2))
+            q = V3((r.uniform(-2.2, 2.2), r.uniform(-2.2, 2.2), r.uniform(-1.8, 1.8)*(min(1., h/8) if k else 0.)))
+            G_[i, j, k] = p+q
+        return G_[i, j, k]
+    faces = []
+    for i in range(n-1):
+        faces += [[pt(i, 0, k), pt(i+1, 0, k), pt(i+1, 0, k+1), pt(i, 0, k+1)] for k in range(2)]+[[pt(i+1, n-1, k), pt(i, n-1, k), pt(i, n-1, k+1), pt(i+1, n-1, k+1)] for k in range(2)]
+        faces += [[pt(n-1, i, k), pt(n-1, i+1, k), pt(n-1, i+1, k+1), pt(n-1, i, k+1)] for k in range(2)]+[[pt(0, i+1, k), pt(0, i, k), pt(0, i, k+1), pt(0, i+1, k+1)] for k in range(2)]
+        faces += [[pt(i, j, 2), pt(i+1, j, 2), pt(i+1, j+1, 2), pt(i, j+1, 2)] for j in range(n-1)]
+    for f in faces: L.add(mel[r.integers(5)], f, [(0, 1, 2, 3)], T=T)
+    for u in (-w*.22, w*.24): L.boite(u-1., u+1., -d2-1.6, d2+1.6, -.2, h+1.4, 'encre', T=T)
+    if plomb: L.rev([(3.2, 0), (2.4, 2)], T@V3((w*.24, -d2-1.5, h*.55)), T.to_3x3()@V3((0, -1, 0)), 'zinc', 8)
+    for k in range(3):                                   # moignons : tube aplati, roue dentée, tringle tordue
+        x = r.uniform(-w2+4, w2-4); m = mel[r.integers(5)]
+        if k == 0: L.cyl(T@V3((x, -d2+2, h*.5)), T@V3((x+r.uniform(-5, 5), -d2-5, h*r.uniform(.3, .9))), r.uniform(1.4, 2.6), 'acier', 6)
+        elif k == 1:
+            o = T@V3((x, r.uniform(-4, 4), h+.6)); L.rev([(2, -.9), (6, -.9), (6, .9), (2, .9)], o, UZ, m, 9, False)
+            for a in np.arange(7)*.9: L.boite(5.6, 8, -1.1, 1.1, -.9, .9, m, T=Matrix.Translation(o)@Matrix.Rotation(a, 4, 'Z'))
+        else: L.tube([T@V3((x, -d2+3, h*.8)), T@V3((x+6, -d2-3, h*.7)), T@V3((x+3, -d2-4, h*.15)), T@V3((x+11, -d2-2, h*.3))], .9, m, 4)
+paq = pivot('paquet', (184, -116, 26))
+Pq = Lot('Paquet_sortant'); paquet(Pq, (184, -116, 22.5), 28, 28, 6.5, 'laiton_mat', -.1, 3); Pq.fin(paq)
 
 St = Lot('Piles')
-# tas de laiton devant : paquets minces
-for i, (x, y, z, a) in enumerate(((48, -156, 0, .06), (82, -158, 0, -.1), (50, -155, 6.3, -.14), (83, -156, 6.3, .2), (47, -158, 12.6, .03), (80, -157, 12.6, -.04), (65, -155, 19, 1.62), (50, -157, 25.4, .1))):
-    paquet(St, (x, y, z), 30, 30, 5.7, 'laiton_mat' if i % 3 else 'cuivre', a, 10+i, plomb=i > 4)
+# tas de laiton devant : paquets posés à la volée, de travers
+for i, (x, y, z, a, h) in enumerate(((46, -155, 0, .12, 8), (81, -159, 0, -.2, 6), (49, -153, 8.5, -.3, 6.5), (83, -154, 6.5, .34, 9), (55, -159, 15.5, .2, 7.5), (78, -156, 16, -.12, 6), (64, -154, 23.5, 1.25, 8))):
+    paquet(St, (x, y, z), 29, 29, h, 'laiton_mat' if i % 3 != 1 else 'cuivre', a, 10+i, plomb=i > 3)
 St.col(30, 100, -174, -140, 0, 32)
 # tas de fer contre le pont : paquets épais, la dent de pignon qui dépasse
-for i, (x, y, z, a, h) in enumerate(((240, -10, 0, .05, 11), (240, 24, 0, -.08, 9), (241, -8, 11.5, -.12, 9), (239, 25, 9.5, .1, 12), (240, 8, 22, 1.55, 10), (240, 6, 32.5, .12, 11))):
-    paquet(St, (x, y, z), 31, 30, h, 'tole_rouillee' if i % 4 else 'fer_noir', a, 30+i)
+for i, (x, y, z, a, h) in enumerate(((240, -10, 0, .1, 13), (240, 25, 0, -.16, 10), (241, -7, 13.5, -.24, 10), (239, 24, 10.5, .2, 14), (240, 6, 25, 1.3, 12))):
+    paquet(St, (x, y, z), 30, 29, h, 'tole_rouillee' if i % 3 else 'fer_noir', a, 30+i)
 q = V3((223.5, -2, 27))
 St.prisme([(0, -6), (0, 6), (-7, 3.6), (-9, 1.2), (-9, -1.2), (-7, -3.6)], 6, 'acier', T=Matrix(((1, 0, 0, q.x), (0, 0, -1, q.y+3), (0, 1, 0, q.z), (0, 0, 0, 1))), dos=True)
 St.cyl((q.x-3, q.y-2.8, q.z), (q.x-3, q.y-4, q.z), 1.4, 'encre', 6)         # le poinçon de compagnie
@@ -473,22 +490,17 @@ St.col(222, 258, -26, 42, 0, 44); St.fin()
 
 # ===================== 11. LEVIERS DE SECOURS, plaques, service =====================
 Lv = Lot('Leviers')
-Lv.boite(-96, -30, -90, -74, 0, 8, 'fonte'); Lv.boite(-94, -32, -88, -76, 8, 44, 'fonte'); Lv.boite(-94, -32, -89, -87, 42, 46, 'laiton_mat')
-for i, (x, ang) in enumerate(((-82, .28), (-63, -.14), (-44, .2))):
-    top = V3((x, -82-46*sin(ang), 46+66*cos(ang))); Lv.barreau((x, -82, 30), top, 4.4, 3.2, 'acier', haut=(1, 0, 0)); Lv.cyl(top-(top-V3((x, -82, 30))).normalized()*1.5, top+(top-V3((x, -82, 30))).normalized()*12, 2.8, ('laiton', 'laiton', 'peinture_rouge')[i], 8)
-    Lv.cyl((x-5, -82, 30), (x+5, -82, 30), 3.6, 'bronze', 10)
-    Lv.tube([(x, -82, 46), (x+3, -76, 30), (x+8, -66, 24), (x+8, -40, 82)], .9, 'acier', 4)
-Lv.col(-96, -30, -96, -72, 0, 100); Lv.fin()
-for i, x in enumerate((-82, -63, -44)): texte(('I', 'II', 'III')[i], base3((x, -88.2, 22), (1, 0, 0), (0, -1, 0)), 7, 'laiton', 1.4)
+Lv.boite(-106, -64, -90, -74, 0, 6, 'fonte'); Lv.boite(-104, -66, -88, -76, 6, 24, 'fonte'); Lv.boite(-104, -66, -89, -87, 23, 26, 'laiton_mat')
+for i, (x, ang) in enumerate(((-97, .5), (-85, .2), (-73, .42))):
+    pied = V3((x, -82, 16)); top = pied+V3((0, -52*sin(ang), 52*cos(ang))); d = (top-pied).normalized()
+    Lv.barreau(pied, top, 4., 3., 'acier', haut=(1, 0, 0)); Lv.cyl(top-d*1.5, top+d*11, 2.8, ('laiton', 'laiton', 'peinture_rouge')[i], 8)
+    Lv.cyl((x-4, -82, 16), (x+4, -82, 16), 3.6, 'bronze', 10)
+Lv.col(-106, -64, -112, -72, 0, 74); Lv.fin()
+for i, x in enumerate((-97, -85, -73)): texte(('I', 'II', 'III')[i], base3((x, -89.2, 14), (1, 0, 0), (0, -1, 0)), 7, 'laiton', 1.4)
 # clé de serrage et burette posées sur le sommier
 Sv = Lot('Outils'); Sv.barreau((24, -70, ZF+2), (70, -64, ZF+2), 4, 2.4, 'acier'); Sv.rev([(8, 0), (8, 2.4)], (72, -64, ZF+.8), UZ, 'acier', 8); Sv.boite(72, 82, -66, -62, ZF+.8, ZF+3.4, 'trou')
 Sv.rev([(7, 0), (7.6, 12), (2.4, 18), (1.8, 21)], (-96, -44, ZF), UZ, 'cuivre', 12); Sv.cyl((-96, -44, ZF+20), (-86, -54, ZF+31), .9, 'laiton', 6); Sv.tube([(-101, -40, ZF+15), (-106, -36, ZF+11), (-101, -40, ZF+4)], 1, 'fer_noir', 4); Sv.fin()
 plaque_id((62, -74.3, 30), (0, -1, 0), [('PRESSE À PAQUETS', 3.4), ('CONCESSION 4-0417', 2.4), ('OUVRIR : 12 TH', 3.2)], 34, 26)
-# consigne du plateau, sur la face du bâti, au-dessus de la tête du presseur
-Pc = Lot('Consigne'); Pc.boite(-104, -24, -28.6, -27, 168, 190, 'peinture_creme'); Pc.boite(-106, -22, -27, -24, 166, 192, 'fonte')
-for x in (-98, -30): Pc.barreau((x, -24.5, 179), (x, -20, 140), 4, 3, 'fer_noir', haut=(1, 0, 0))
-Pc.rivets([(x, -28.6, z) for x in (-101, -27) for z in (171, 187)], (0, -1, 0), 1.6, 'laiton'); Pc.fin()
-for i, (t_, h_) in enumerate((('MATRICULE TROUVÉ : REPRIS', 4.6), ('PAQUET NON PLOMBÉ : REFUSÉ', 4.6))): texte(t_, base3((-64, -28.6, 184-i*10), (1, 0, 0), (0, -1, 0)), h_, 'encre_rouge' if i else 'encre', .5)
 graisseur((64, -71, 120), (0, -1, 0), 1.6); graisseur((-64, 44, 120), (0, -1, 0), 1.6)
 # corde de manœuvre : chaîne de la soupape jusqu'au presseur
 chaine([(-44, -4, 582), (-88, 40, 540), (-86, 40, 300), (-90, 34, 130)], pas=7, w=2.4, ferme=False, mat='acier')
@@ -514,12 +526,12 @@ for i, (x0, x1, y0, y1, m, mats) in enumerate(((-256, -206, -172, -122, 'peintur
     Ba.boite(x0, x1, y0, y1, 0, 3, m, '-z')
     for a, b, c, d in ((x0, x1, y0, y0+2.4), (x0, x1, y1-2.4, y1), (x0, x0+2.4, y0, y1), (x1-2.4, x1, y0, y1)): Ba.boite(a, b, c, d, 0, 46, m, '-z'); Ba.boite(a-1, b+1, c-1, d+1, 45, 48, 'fer_noir')
     Ba.rivets([(x, y0-.4, z) for x in (x0+5, x1-5) for z in (8, 38)], (0, -1, 0), 2, 'bronze')
-    ferraille(Ba, ((x0+x1)/2, (y0+y1)/2, 30), (10, 10, 6), 9, mats); Ba.boite(x0+3, x1-3, y0+3, y1-3, 4, 20, mats[0]); Ba.col(x0, x1, y0, y1, 0, 48)
+    ferraille(Ba, ((x0+x1)/2, (y0+y1)/2, 30), (10, 10, 6), 9, mats); Ba.boite(x0+2, x1-2, y0+2, y1-2, 2, 27, mats[0]); Ba.col(x0, x1, y0, y1, 0, 48)
 Ba.fin()
 for i, (t_, x, y) in enumerate((('LAITON', -231, -172), ('FER', -175, -176), ('MATRICULE', -234, -108))): texte(t_, base3((x, y-.04, 28), (1, 0, 0), (0, -1, 0)), 6.5 if i < 2 else 5.4, 'email_blanc', .5)
 # bras : épaule E, coude K, pince au repos au-dessus du bac des matricules
 E = V3((-134, -112, 172)); L1, L2 = 108., 104.
-B0 = V3((-206, -118, 92))
+B0 = V3((-232, -90, 100))
 coude0 = cinematique2(E, B0, L1, L2, pli=(.2, -.3, 1))
 Bs = Lot('Fut_bras'); Bs.rev([(19, 0), (20, 6), (12, 10), (9.5, 150), (13, 154), (13, 160)], (E.x, E.y, 0), UZ, 'fonte', 16); Bs.rivets([(E.x+16*cos(a), E.y+16*sin(a), 9) for a in np.arange(6)*pi/3], UZ, 3, 'acier'); Bs.col(E.x-14, E.x+14, E.y-14, E.y+14, 0, 176); Bs.fin()
 ep = pivot('bras_epaule', E); co = pivot('bras_coude', coude0, ep); pc_ = pivot('bras_pince', B0, co)
@@ -550,12 +562,23 @@ for p_, d_, q_ in (((-34, -30, 396), (-.15, .1, -1), 4.2), ((-148, 93, 118), (0,
     d_ = V3(d_).normalized(); Cl = Lot('Collerette'); Cl.cyl(V3(p_)+d_*q_*.7, V3(p_)+d_*q_*1.15, q_*.68, 'laiton_mat', 8); Cl.fin()
 # tas de ferraille en attente au pied de la trémie
 Rb = Lot('Rebut_au_sol'); ferraille(Rb, (-180, 8, 8), (30, 34, 5), 26); ferraille(Rb, (-176, -54, 5), (18, 14, 3), 6); Rb.fin()
-# charge dans la chambre
-vrac = pivot('vrac', (-34, 10, 96))
-Vr = Lot('Vrac'); ferraille(Vr, (-42, 12, 92), (30, 14, 8), 26); ferraille(Vr, (0, 4, 94), (8, 8, 8), 7); Vr.fin(vrac)
+for o in bpy.context.scene.objects:                   # le tas repose sur le quai : rien ne le traverse
+    if o.type == 'MESH' and o.name.startswith('Rebut_au_sol'):
+        for v in o.data.vertices: v.co.z = max(v.co.z, .4)
+# charge dans la chambre : dix poignées de ferraille, chacune poussée par les parois
+VRAC = []
+for i, (x, y, z) in enumerate(((-90, 2, 92), (-88, 26, 98), (-70, 12, 91), (-66, 30, 93), (-50, 0, 96), (-44, 22, 92), (-28, 8, 93), (-24, 30, 98), (-6, 2, 92), (-2, 24, 94))):
+    pv = pivot('vrac%d' % i, (x, y, z)); Vr = Lot('Vrac%d' % i)
+    ferraille(Vr, (x, y, z), (5, 5, 3), 4, e=.68); Vr.tube([(x, y, z+2), (x+4, y+1, z-3), (x+2, y+3, ZF+.5)], 1.3, 'acier', 4); Vr.fin(pv); VRAC.append((pv, V3((x, y, z))))
+# la pièce triée : une plaque de matricule arrachée à son pignon
+piece = pivot('piece_triee', (-232, -90, 70))
+Pt = Lot('Piece_triee'); Pt.boite(-243, -221, -91.6, -90, 62, 76, 'email_blanc'); Pt.rivets([(x, -91.6, z) for x in (-240, -224) for z in (65, 73)], (0, -1, 0), 1.4, 'laiton')
+Pt.rev([(3, -2), (9, -2), (9, 2), (3, 2)], (-232, -88, 62), UY, 'bronze', 10, False); Pt.fin(piece)
+texte('4-0417', base3((-232, -91.7, 69), (1, 0, 0), (0, -1, 0)), 5.6, 'encre', .4)
+attacher([o for o in bpy.context.scene.objects if o.type == 'FONT' and o.parent is None and (o.matrix_world.translation-V3((-232, -91.7, 69))).length < 9], piece)
 Gl.fin()
 # suie et calcaire : taches au sol sous les purges
-for x, y, r in ((232, 146, 16), (134, 162, 12), (-50, 112, 20), (-164, 130, 15), (20, -92, 22), (146, -160, 10)):
+for x, y, r in ((232, 146, 16), (134, 162, 12), (20, -92, 22), (146, -160, 10)):
     Ta = Lot('Tache'); n = 11; Ta.add('encre' if r > 14 else 'porcelaine', [(x, y, 1.9)]+[(x+r*rg.uniform(.5, 1.2)*cos(a), y+r*.7*rg.uniform(.5, 1.2)*sin(a), 1.2) for a in np.arange(n)*2*pi/n], [(0, i+1, (i+1) % n+1) for i in range(n)]); Ta.fin()
 
 # ===================== 13. ANCRES =====================
@@ -573,30 +596,44 @@ def bras(cible, pli=(.2, -.3, 1)):
     k = cinematique2(E, cible, L1, L2, pli=pli); orienter(ep, E, coude0, E, k); orienter(co, coude0, B0, k, cible)
     placer(pc_); bpy.context.view_layer.update()
     orienter(pc_, B0, B0+UX*10, cible, cible+UX*10)
-REPOS = V3((132, -116, 37))
+REPOS = V3((184, -116, 26))
+CACHE = V3((0, 0, 70))                                # sous le dessus du sommier : invisible
 def travail(t):
-    placer(p1, dx=90*creneau(t, .08, .24, .78, .90))
-    placer(p2, dy=-30*creneau(t, .26, .38, .66, .76))
-    placer(p3, dz=-63*creneau(t, .40, .55, .60, .68))
+    w1 = 90*creneau(t, .08, .24, .78, .90); w2 = 30*creneau(t, .26, .38, .66, .76); w3 = 63*creneau(t, .40, .55, .60, .68)
+    placer(p1, dx=w1); placer(p2, dy=-w2); placer(p3, dz=-w3)
     placer(porte_p, dz=42*creneau(t, .64, .70, .86, .93))
-    # le vrac s'affaisse sous le sommier, puis une nouvelle charge remonte
-    v = creneau(t, .10, .52, .92, 1.0); placer(vrac, dx=12*rampe(t, .1, .24)*(1-rampe(t, .5, .55)), dz=-52*v)
-    if t < .28: q = REPOS
-    elif t < .32: q = REPOS.lerp(V3((132, -116, -30)), rampe(t, .28, .32))
-    elif t < .50: q = V3((132, -116, -30)).lerp(V3((0, 0, 30)), rampe(t, .32, .50))
-    elif t < .57: q = V3((0, 0, 30)).lerp(V3((0, 0, 83)), rampe(t, .50, .57))
-    elif t < .72: q = V3((0, 0, 83))
-    else: q = chemin([V3((0, 0, 83))]+[p+V3((0, 0, 6)) for p in CH[:-1]]+[REPOS], rampe(t, .72, .88))
+    # le vrac est chassé, serré puis écrasé par les trois parois ; la charge suivante tombe de la goulotte
+    for i, (pv, c) in enumerate(VRAC):
+        if t < .55:
+            x = min(max(c.x, X0+11+w1), X1-10); y = min(c.y, Y1-12-w2); z = max(84., min(c.z, 150-w3-8))
+            if t > .24: x = max(x, -1+(c.x % 5))
+        elif t < .91: x, y, z = c.x, c.y, 55.
+        else:
+            u = rampe(t, .91+.004*i, .96+.004*i); x = -67+(c.x+67)*u; y = 14+(c.y-14)*u; z = 180+(c.z-180)*u*u
+        placer(pv, x-c.x, y-c.y, z-c.z)
+    # le paquet : pesé, enlevé, formé sous le plateau, poussé sur les rouleaux jusqu'à la bascule
+    if t < .30: q = REPOS
+    elif t < .52: q = CACHE
+    elif t < .56: q = CACHE.lerp(V3((0, 0, 82)), rampe(t, .52, .55))
+    elif t < .72: q = V3((0, 0, 82))
+    else: q = chemin([V3((0, 0, 82))]+[p+V3((0, 0, 6)) for p in CH[:-1]]+[V3((134, -116, 33)), REPOS], rampe(t, .72, .88))
     d = q-REPOS; placer(paq, d.x, d.y, d.z)
-    placer(p_pl, dz=-1.6*creneau(t, .02, .05, .26, .30))
+    placer(p_pl, dz=-1.6*(1-creneau(t, .28, .31, .86, .89)))
     tourner(sem, y=38*creneau(t, .05, .12, .84, .92))
-    haut_ = V3((-160, -52, 318)); mid = V3((-205, -108, 230))
+    haut_ = V3((-160, -52, 318)); mid = V3((-222, -100, 232))
     u = creneau(t, .08, .30, .52, .80)
-    bras(chemin([B0, mid, haut_], u))
+    but = chemin([B0, mid, haut_], u); bras(but)
+    # la plaque : prise dans la trémie, portée, lâchée dans le bac rouge
+    if .30 <= t < .80: q = but+V3((0, 0, -30))
+    elif .80 <= t < .86: q = (B0+V3((0, 0, -30))).lerp(V3((-232, -90, 8)), ((t-.80)/.06)**2)
+    else: q = V3((-232, -90, 8))
+    d = q-V3((-232, -90, 70)); placer(piece, d.x, d.y, d.z)
 def repos(t):
-    placer(p1); placer(p2); placer(p3); placer(porte_p); placer(vrac); placer(paq); placer(p_pl)
-    tourner(sem, y=1.5*sin(2*pi*t))
-    bras(B0+V3((10*sin(2*pi*t), 6*sin(4*pi*t), 9*(1-cos(2*pi*t)))))
+    placer(p1); placer(p2); placer(p3); placer(porte_p); placer(paq); placer(p_pl, dz=-1.6)
+    for pv, c in VRAC: placer(pv)
+    b = B0+V3((10*sin(2*pi*t), 6*sin(4*pi*t), 9*(1-cos(2*pi*t))))
+    tourner(sem, y=1.5*sin(2*pi*t)); bras(b)
+    d = b+V3((0, 0, -30))-V3((-232, -90, 70)); placer(piece, d.x, d.y, d.z)
 cycle('travail', 12., travail)
 cycle('repos', 6., repos)
 
