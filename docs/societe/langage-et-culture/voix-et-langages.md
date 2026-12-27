@@ -46,7 +46,7 @@ Chaque Ouvré a une note faible. Ses proches la connaissent et complètent le mo
 | Son | Note aiguë, portée d'un quai à l'autre |
 | Défaillance | Clapet qui ne se referme pas : la charge part en un long cri, et le manomètre tombe sous les yeux de tous |
 
-Un appel de 0,5 s prend 5 g sur les 0,76 kg d'une charge (K-E03), soit une seconde de pleine force sur 160 (K-E06). Cent appels par jour font 0,5 kg utile, soit 0,66 kg facturés (K-P08) : les deux tiers d'un therme. On reconnaît les riches à ce qu'ils sifflent long. Siffler quelqu'un sans rien avoir à lui dire est une grossièreté : il a levé la tête, et la vapeur est partie pour rien.
+Un appel de 0,5 s prend 5 g sur les 0,76 kg d'une charge (K-E03), soit une seconde de pleine force sur 77 (K-E06). Cent appels par jour font 0,5 kg utile, soit 0,66 kg facturés (K-P08) : les deux tiers d'un therme. On reconnaît les riches à ce qu'ils sifflent long. Siffler quelqu'un sans rien avoir à lui dire est une grossièreté : il a levé la tête, et la vapeur est partie pour rien.
 
 ### SOC-CULT-VOIX-03 Les coups de carter
 

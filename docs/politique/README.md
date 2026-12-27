@@ -41,7 +41,7 @@ flowchart TD
 
 ## Trois faits qui tiennent le domaine
 
-1. Un tarif fait loi : la vanne est unique et le corps coupé a 3 h 20 (K-E09).
+1. Un tarif fait loi : la vanne est unique et le corps coupé a 2 h 40 dehors (K-E09).
 2. La voix suit la propriété : le scrutin est réel pour 2 % des corps (K-A02) et corrigé à la trémie pour le reste.
 3. En 94, la Fonderie doit obtenir librement ce qu'elle ne peut pas prendre : 16 dents de la Commune, avant l'échéance du péage.
 

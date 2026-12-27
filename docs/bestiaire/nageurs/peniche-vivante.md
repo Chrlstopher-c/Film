@@ -27,7 +27,7 @@ Un long parallélépipède noir au ras de l'eau, un monticule de charbon à la c
 
 **Traction.** L'eau repart vers l'arrière le long de la coque : vitesse relative 1,2 / (1 − 0,23) = 1,56 m/s. Résistance R = ½ × 1 000 × 0,5 × 8,2 × 1,56² = 5 kN (coefficient 0,5, local). Puissance au barbotin : 5 × 1,2 / 0,7 = 8,6 kW. Au démarrage, 235 t à 0,05 m/s² ajoutent 11,8 kN, soit 16,8 kN à la chaîne.
 
-**Charbon.** 3,7 kg par kWh mécanique (rendement 40 %, K-E04, et 7 kg de vapeur par kilogramme de charbon, local) : 37 kg/h à 10 kW, 440 kg pour douze heures, soit 132 th au détail, en seaux de 5 kg à 1,5 th (K-A09). Cela pèse 0,24 % de sa cargaison. À ce tonnage, les 5 760 t quotidiennes de la Chaudière-mère (K-N02) demanderaient 32 péniches par jour ; les rails portent le reste.
+**Charbon.** 3,7 kg par kWh mécanique (rendement 40 %, K-E04, et 7 kg de vapeur par kilogramme de charbon, local) : 37 kg/h à 10 kW, 440 kg pour douze heures. Coque de compagnie, elle les paie au carreau, 200 th la tonne : 88 th. Cela pèse 0,24 % de sa cargaison. À ce tonnage, les 5 760 t quotidiennes de la Chaudière-mère (K-N02) demanderaient 32 péniches par jour ; les rails portent le reste.
 
 ## 5. Anatomie
 

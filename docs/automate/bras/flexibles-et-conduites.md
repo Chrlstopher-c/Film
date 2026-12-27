@@ -41,7 +41,7 @@ Quand un clapet ou une butée arrête net la colonne : Δp = ρ × c × Δv = 87
 | Tubes et flexibles, environ 3 m à 50 mL/m | 150 |
 | Total | environ 700 |
 
-Le bras droit loge la moitié des 1,4 L du corps (K-H09). Un flexible crevé vide aussi les jambes : avant de chercher la fuite, on ferme les vannes du bras. Une burette de 100 mL coûte 0,4 th (K-A09).
+Le bras droit loge la moitié des 1,4 L du corps (K-H09). L'autre moitié (local) : vérins et conduites des jambes 280 mL, [suspension](../jambe/suspension-et-recuperation.md) 150, colonne 150, fourreaux du multiplicateur 50, fond de la bâche de 0,5 L 70. Un flexible crevé vide aussi les jambes : avant de chercher la fuite, on ferme les vannes du bras. Une burette de 100 mL coûte 0,4 th (K-A09).
 
 ## Pièces
 

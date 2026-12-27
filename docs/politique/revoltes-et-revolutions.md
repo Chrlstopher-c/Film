@@ -3,7 +3,7 @@
 Domaine [Politique et institutions](README.md). À Hautfourneau, une révolte est d'abord un problème de chaleur : il faut désobéir et rester chaud.
 
 ## Principe et cause
-Un insurgé coupé a devant lui, dans la rue à −9 °C, 2 h 40 (K-E09), soit 160 minutes, s'il ne bouge pas, et, s'il se bat, 160 s de pleine force cumulées, 77 d'une traite (K-E06). Toute insurrection qui n'a pas pris une vanne, percé un collier ou stocké de l'eau chaude avant ce terme meurt sans un coup. D'autre part la ville est une seule masse thermique : ce qu'on ferme en haut finit par se payer en bas. Les révoltes réussissent contre un volant, presque jamais contre le réseau.
+Un insurgé coupé a devant lui, dans la rue à −9 °C, 2 h 40 (K-E09), soit 160 minutes, s'il ne bouge pas, et, s'il se bat, 77 s de pleine force, ou 160 s à mi-force (K-E06). Toute insurrection qui n'a pas pris une vanne, percé un collier ou stocké de l'eau chaude avant ce terme meurt sans un coup. D'autre part la ville est une seule masse thermique : ce qu'on ferme en haut finit par se payer en bas. Les révoltes réussissent contre un volant, presque jamais contre le réseau.
 
 ## Comment ça marche
 Quatre moyens existent. Refuser : ne plus présenter son livret, ne plus alimenter. Voler : piquer la vapeur au collier. Détourner : inverser une vanne. Se serrer : réduire les pertes. Aucun ne suffit seul, et la compagnie a une réponse à chacun.

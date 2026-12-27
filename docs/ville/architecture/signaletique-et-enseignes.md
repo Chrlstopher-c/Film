@@ -16,7 +16,7 @@ Cinq questions (R-M01). Source : la lumière des lampes et la chaleur des foyers
 
 **Le prix du mot.** Chaque lettre emboutie se paie (R-A04) : 0,05 th (local). Une affiche de 40 lettres coûte 2 th, une nuit d'alcôve. On écrit court.
 
-**Le temps de la vapeur.** Un gabarit marche à 5 km/h : 90 m prennent 65 s. Les bornes de distance comptent en mètres et en minutes, parce qu'un accumulateur à pleine force ne dure que 160 s cumulées, dont 77 d'une traite (K-E06), et qu'un client presque vide les lit comme une sentence.
+**Le temps de la vapeur.** Un gabarit marche à 5 km/h : 90 m prennent 65 s. Les bornes de distance comptent en mètres et en minutes, parce qu'un accumulateur à pleine force ne dure que 77 s (K-E06), et qu'un client presque vide les lit comme une sentence.
 
 ## Pièces
 

@@ -30,6 +30,9 @@ La rotonde est une horloge : la potence n'a qu'à tourner, aucun trajet de méta
 
 **Calcul d'air.** 40 kW de grappes (trois fosses à 13 kW) à évacuer avec 20 K d'échauffement : 1,7 m³/s, pris par des volets bas, rendus au lanterneau.
 
+## La fosse des grands corps
+Dix coulées par jour ne passent pas par les Matrices. Ces corps se coulent en châssis de sable, au sol de la halle voisine de la rotonde. Chacun refroidit trois jours dans sa fosse : trente fosses tournent, dont dix se vident chaque matin.
+
 ## Pièces
 
 ### VIL-INT-COUL-01 Colonne-cheminée à potence

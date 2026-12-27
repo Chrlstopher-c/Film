@@ -34,8 +34,8 @@ Un therme est gagé sur 1 kg de vapeur au poste (K-A01). L'injection livre 0,76 
 
 | Mot | Vaut | Usage |
 |---|---|---|
-| un coup | 160 s cumulées à pleine force (K-E06) | « porte-le en deux coups » |
-| une cuve | 16 km à pied, ou 3 h 20 immobile (K-G01, K-E09) | distance et froid |
+| un coup | 77 s à pleine force (K-E06) | « porte-le en deux coups » |
+| une cuve | 16 km à pied sous matelas, ou 2 h 40 immobile à −9 °C (K-G01, K-E09) | distance et froid |
 | une batterie | 5 h 15 (K-E12) | ce qu'on peut veiller |
 | un ressort | 30 h (K-E13) | jusqu'à l'arrêt de l'esprit |
 | un tour | un quart d'heure de service | dette entre voisins ([guildes](../travail/guildes.md)) |

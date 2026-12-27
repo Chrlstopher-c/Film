@@ -14,7 +14,7 @@ Changer de la vapeur à 8 bar en huile à 80 bar (K-H01, K-H02) sans que la vape
 
 **Débit.** Course 50 mm : 25,1 mL d'huile par coup, 251 mL de vapeur admise. Une flexion de coude demande 72 mL (K-H07), soit 2,9 coups ; en 1 s (K-H06), trois coups par seconde à pleine force, 1,5 aller-retour du balancier ; en travail courant, un coup par seconde. Puissance : 8 MPa × 75 mL/s = 600 W (K-E05).
 
-**Vapeur.** La force d'huile doit être constante sur toute la course : on admet à pleine pression jusqu'en bas, sans détente. Volume balayé par flexion : 0,72 L à 4,66 kg/m³, soit 3,35 g. Travail utile 576 J. La consommation réelle se déduit de K-E03 et K-E04 : 95,7 kJ pour 0,763 kg, donc 125 J/g, soit 4,6 g par flexion. L'écart de 27 % est mangé par les espaces morts, la condensation sur parois froides, les fuites et le frottement. Une charge donne environ 166 flexions à 80 bar, soit les 160 s cumulées de K-E06, dont 80 d'une traite.
+**Vapeur.** La force d'huile doit être constante sur toute la course : on admet à pleine pression jusqu'en bas, sans détente. Volume balayé par flexion : 0,72 L à 4,66 kg/m³, soit 3,35 g. Travail utile 576 J. La consommation réelle se déduit de K-E03 et K-E04 : 95,7 kJ pour 0,763 kg, donc 125 J/g, soit 4,6 g par flexion. L'écart de 27 % est mangé par les espaces morts, la condensation sur parois froides, les fuites et le frottement. Tenir 80 bar demande au moins 9 bar dans la cuve : une charge donne environ 80 flexions à pleine pression, les 77 s de K-E06.
 
 **Ce que l'absence de détente entraîne.** À chaque inversion, un cylindre encore à 9 bar s'ouvre d'un coup sur l'échappement. D'où la bouffée, et d'où la [dynamo](dynamo-d-echappement.md) posée sur son passage.
 

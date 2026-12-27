@@ -80,7 +80,7 @@ Intérieur Ø 2 800, hauteur 2 600, plancher de 6 m² en tôle larmée. Le corps
 | Son | Coup sec à l'ouverture, ronflement de cuve qui se remplit |
 | Défaillance | Joint soufflé : brouillard, les miroirs s'aveuglent |
 
-**Calcul.** La Veine est à 10 bar, le poste à 16. De 4 à 10 bar, l'eau de la cuve (K-E01) reprend 158 kJ/kg au lieu de 254 : **0,47 kg** de vapeur au lieu de 0,76 (K-E03). On repart d'ici avec 62 % de charge, environ 100 s de pleine force cumulées (K-E06). Les clients des Souffleurs se reconnaissent à ce qu'ils s'essoufflent tôt.
+**Calcul.** La Veine est à 10 bar, le poste à 16. De 4 à 10 bar, l'eau de la cuve (K-E01) reprend 158 kJ/kg au lieu de 254 : **0,47 kg** de vapeur au lieu de 0,76 (K-E03). On repart d'ici avec 62 % de charge, mais à 10 bar : il reste environ 13 s de pleine force avant les 9 bar (K-E06), le reste en gestes lents. Les clients des Souffleurs se reconnaissent à ce qu'ils s'essoufflent tôt.
 
 ### VIL-INT-ATEL-05 Bras à miroirs
 | Champ | Valeur |

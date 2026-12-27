@@ -143,7 +143,7 @@ Ici l'aiguille n'approche 16 que la nuit.
 - **Rivet qui suinte.** On le mate au burin sous pression. Au-delà d'un par mètre (local), on coupe.
 - **Joint soufflé.** Étrier à vis autour des deux couronnes, filasse d'amiante, mastic de fer. Il tient jusqu'à la Purge suivante.
 - **Collier de prise.** Le [Premier Collier](../../histoire/annees-81-a-94.md), posé en 86, serre toujours l'Artère VI sous sa fausse rouille. Le déposer sous 16 bar ferait un trou ; on le facture.
-- **Rupture.** Vanne fermée à la salle des vannes : le secteur entier a 3 h 20 devant lui (K-E09).
+- **Rupture.** Vanne fermée à la salle des vannes : le secteur entier a 2 h 40 devant lui dans la rue (K-E09).
 
 ## Pour la 3D
 

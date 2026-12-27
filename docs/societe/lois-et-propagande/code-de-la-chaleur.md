@@ -8,7 +8,7 @@ Le titre officiel est « Conditions de Fourniture » ([gouverner Hautfourneau](.
 
 ## Principe et calcul
 
-Une infraction se mesure en jours. Un endetté perd 1,6 th par jour (K-A07) : 0,2 th valent 3 heures de dérive sur 24, 5 th en valent 3 jours, 40 th en valent 25, 260 th en valent 162. La suspension est plus courte à calculer : le corps arrêté a 3 h 20 (K-E09).
+Une infraction se mesure en jours. Un endetté perd 1,6 th par jour (K-A07) : 0,2 th valent 3 heures de dérive sur 24, 5 th en valent 3 jours, 40 th en valent 25, 260 th en valent 162. La suspension est plus courte à calculer : le corps arrêté dehors a 2 h 40 (K-E09).
 
 Le texte tient sur une seule tôle. À 4 mm de haut, un signe avance de 2,8 mm ; 412 articles de 140 signes font 57 680 signes, soit trois colonnes de 147 lignes de 370 mm, au pas de 6 : 880 mm de haut. Lire les quelque 10 000 mots à 150 par minute prend 67 minutes, presque dix-sept arrêts au poste (K-P02).
 

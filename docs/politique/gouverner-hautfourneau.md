@@ -3,7 +3,7 @@
 Domaine [Politique et institutions](README.md). La Fonderie ne porte aucun titre public. Elle n'est ni gouvernement, ni conseil, ni tribunal : sur chaque plaque, elle se dit « fournisseur ».
 
 ## Principe et cause
-La vapeur ne voyage pas : au-delà de quelques kilomètres de conduite, elle condense. Un quartier n'a qu'un raccordement, donc un seul vendeur, et un gabarit coupé, immobile, est froid en 3 h 20 (K-E09). Qui rédige les conditions de vente rédige la loi. La seconde cause est la propriété : 98 % des corps appartiennent à la compagnie (K-A02, R-S02), soit 1 372 000 sur 1,4 million (K-V01). Elle n'a pas besoin de commander des sujets : elle entretient son matériel.
+La vapeur ne voyage pas : au-delà de quelques kilomètres de conduite, elle condense. Un quartier n'a qu'un raccordement, donc un seul vendeur, et un gabarit coupé, immobile, est froid en 2 h 40 dans la rue (K-E09). Qui rédige les conditions de vente rédige la loi. La seconde cause est la propriété : 98 % des corps appartiennent à la compagnie (K-A02, R-S02), soit 1 372 000 sur 1,4 million (K-V01). Elle n'a pas besoin de commander des sujets : elle entretient son matériel.
 
 ## Comment ça marche
 Cinq étages se superposent. Aucun n'avoue ce qu'il est.

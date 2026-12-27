@@ -4,13 +4,13 @@ Canon de tout ce qui dépasse Hautfourneau. Mêmes lois : aucun humain (R-B01), 
 
 ## Trois idées qui tiennent le monde
 1. **Une énergie, un peuple.** Chaque nation vit d'une source d'énergie différente. Elle détermine les corps, les villes, l'argent, la politique et la guerre.
-2. **La frontière est thermique.** Un gabarit commun marche 16 km avant d'être froid (K-G01). Un pays s'arrête là où s'arrêtent ses postes. Entre deux pays s'étend une bande que presque personne ne traverse vivant.
+2. **La frontière est thermique.** Un gabarit commun matelassé marche 16 km avant d'être froid (K-G01). Un pays s'arrête là où s'arrêtent ses postes. Entre deux pays s'étend une bande que presque personne ne traverse vivant.
 3. **Le vide est plus doux que le vent.** Un Ouvré ne respire pas. Dans le vide il ne perd sa chaleur que par rayonnement, moins vite que dans la bise à −9 °C. Mais rien n'y brûle : on part chargé, ou on emporte de quoi brûler.
 
 ## G : géographie
 | ID | Grandeur | Valeur |
 |---|---|---|
-| K-G01 | Largeur d'une frontière thermique | 16 km : 3 h 20 (K-E09) à 5 km/h depuis le dernier poste |
+| K-G01 | Largeur d'une frontière thermique | 16 km : 3 h 20 à 5 km/h depuis le dernier poste, sous un matelas de passage ; 13 km pour un corps nu (2 h 40 à −9 °C, K-E09) |
 | K-G02 | La planète, **Enclume** | rayon 6 400 km, pesanteur 9,81 m/s², jour de 24 h, année de 400 jours |
 | K-G03 | L'étoile, **le Foyer** | rouge orangé, déclinante : elle donne un peu moins chaque siècle. Personne n'ose l'enseigner |
 | K-G04 | Surface | 4 continents (le Bassin, la Fonte, l'Ambre, le Blanc), 2 océans (la Trempe, l'Huileuse) ; un tiers de la planète sous la glace |

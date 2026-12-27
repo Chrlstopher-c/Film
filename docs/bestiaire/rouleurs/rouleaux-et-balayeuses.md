@@ -24,7 +24,7 @@ Lui : un énorme cylindre à la proue, une chaudière debout comme une tour à l
 | Autonomie, attelés | 2 h d'eau, 3 h 20 de charbon | 1 h 14 |
 | Entretien | eau aux bouches, soute à midi | vapeur prêtée par le Dameur |
 
-**Dameur.** Sur cendre fraîche, roulement 0,1 (local) : 9 000 × 9,81 × 0,1 = 8,8 kN ; à 1 m/s, 8,8 kW. Moyenne 10 kW avec les accessoires, rendement global 6 % (local) : 167 kW de feu, donc 25 kg de houille à l'heure (24 MJ/kg), 300 kg en 12 heures. Au détail, 60 seaux de 5 kg à 1,5 th (K-A09), 90 th par jour. La chaudière évapore environ 170 kg d'eau à l'heure pour lui seul.
+**Dameur.** Sur cendre fraîche, roulement 0,1 (local) : 9 000 × 9,81 × 0,1 = 8,8 kN ; à 1 m/s, 8,8 kW. Moyenne 10 kW avec les accessoires, rendement global 6 % (local) : 167 kW de feu, donc 25 kg de houille à l'heure (24 MJ/kg), 300 kg en 12 heures. L'attelage est de compagnie : au carreau, 200 th la tonne, 60 th par jour. La chaudière évapore environ 170 kg d'eau à l'heure pour lui seul.
 
 **Cylindre.** 4,5 t sur 1,7 m : 26 kN par mètre de génératrice, assez pour serrer la cendre.
 

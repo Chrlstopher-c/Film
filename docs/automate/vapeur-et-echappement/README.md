@@ -74,7 +74,7 @@ Sons, du grave au aigu : coup sourd du pot, claquement du tiroir, clapet du fer,
 
 ### Les chiffres qui tiennent ensemble
 
-- Une charge : 0,76 kg de vapeur, 26,6 Wh, 160 s cumulées à 600 W (K-E03 à K-E06).
+- Une charge : 0,76 kg de vapeur, 26,6 Wh, 77 s à 600 W ou 160 s à mi-force (K-E03 à K-E06).
 - Cadence à pleine force : trois coups de 25 mL par seconde, soit 75 mL d'huile par seconde (local).
 - Recharge : 0,76 kg par arrêt (K-P08). Huit arrêts apportent 6,1 kg pour 3,3 kg tirés au travail : 2,8 kg à purger par jour.
 - Eau de tête : 0,5 L pour 8 h (K-T04), journée de 12 h (K-A02), donc 240 g à distiller en route.

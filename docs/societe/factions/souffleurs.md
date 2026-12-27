@@ -6,7 +6,7 @@ Réseau clandestin qui pique la vapeur, greffe et cache les insolvables. Son but
 Effectif : environ 1 200 Souffleurs actifs (local), en équipes de 6 à 12 qui ne connaissent que leur voisine de conduite.
 
 ## Principe
-Ils existent parce qu'un corps sans livret n'a droit à aucune injection et perd sa chaleur en 3 h 20 à l'arrêt (K-E09). Ils viennent des Refusants de 38 et de Noële des Galeries ; leur premier collier date de 86.
+Ils existent parce qu'un corps sans livret n'a droit à aucune injection et perd sa chaleur en 2 h 40 à l'arrêt dans la rue (K-E09). Ils viennent des Refusants de 38 et de Noële des Galeries ; leur premier collier date de 86.
 
 **Ce que donne un trou.** Un orifice de 3 mm sur une Artère à 16 bar absolus, laisse passer en débit critique ṁ = C × A × p × F, avec C = 0,7 (local), A = 7,07 mm², p = 16 bar et F = 0,00136 s/m pour la vapeur saturée : environ 39 kg/h. Quarante insolvables à 8 injections de 0,76 kg (K-A04, K-E03) demandent 243 kg, soit 6 h 20 de collier ouvert. C'est le « quarante corps par nuit » que la ville répète.
 

@@ -57,7 +57,7 @@ Les deux plus graves sont le 4 et le 8. Le premier dit qu'on vous laissera mouri
 |---|---|---|
 | 25 | Il a trois heures vingt | Il reste un peu de temps : le refroidissement complet (K-E09) |
 | 26 | Un dos seul brûle cent quarante | Ne reste pas seul : 140 W perdus (K-E08), 105 à deux (local) |
-| 27 | Chercher au dix-septième | Réclamer l'impossible : à pied, on est froid après 16 km sans poste (K-G01) |
+| 27 | Chercher au dix-septième | Réclamer l'impossible : à pied, même matelassé, on est froid après 16 km sans poste (K-G01) |
 | 28 | Front givré, file perdue | Néglige une chose et tu perds tout : le poste lit le matricule |
 | 29 | La cuve a parlé | Trop tard : la glace ouvre ses coutures quand la veille a trop duré |
 | 30 | Je te dois deux tours | Merci : deux tours de clé, soit une heure et demie de vie |

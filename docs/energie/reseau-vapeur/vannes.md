@@ -4,7 +4,7 @@ Sous-système : [réseau de vapeur](README.md). Constantes : K-N05, K-N06, K-M01
 
 ## Fonction
 
-Couper, rouvrir, détendre, et décider qui a la main sur le volant. Une ville qui perd sa chaleur en 3 h 20 (K-E09) se gouverne par ses robinets. Aux Presses, deux volants d'Artère portent les noms que les équipes leur ont donnés, la Corbel et la Fourneuf ([figures](../../histoire/figures-historiques.md)).
+Couper, rouvrir, détendre, et décider qui a la main sur le volant. Une ville où l'on perd sa chaleur en 2 h 40 dehors (K-E09) se gouverne par ses robinets. Aux Presses, deux volants d'Artère portent les noms que les équipes leur ont donnés, la Corbel et la Fourneuf ([figures](../../histoire/figures-historiques.md)).
 
 Cinq questions (R-M01). Source : les bras qui tournent. Transformation : un couple au volant devient une poussée sur la tige. Mouvement : opercules et clapets. Rejet : suintement au presse-étoupe, sifflement du siège. Entretien : graissage des vis à chaque cinquaine, rodage des sièges à la Purge.
 

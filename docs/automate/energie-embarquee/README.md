@@ -72,22 +72,22 @@ Règles : R-M01, R-M02, R-M03, R-M04, R-M05, R-M06, R-M07, R-M08, R-M09, R-M10, 
 | Perdu à chaud | 140 W (K-E08) × 43 200 s | 6 048 kJ, soit 46 % |
 | Restant pour le travail | 13 198 − 6 048 | 7 150 kJ, soit 4,3 charges |
 | Travail mécanique | 4,3 × 26,6 Wh (K-E04) | 115 Wh |
-| Temps de pleine puissance, avec repos | 4,3 × 160 s (K-E06) | 11 min 33 s |
+| Temps de pleine puissance | 4,3 × 77 s (K-E06), ou 160 s à mi-force | 5 min 34 s, ou 11 min 33 s |
 
 Près d'une injection sur deux ne sert qu'à empêcher la cuve de refroidir. Sur les 8 th de vapeur (K-A04), 3,7 th chauffent l'air. Sans cette perte, le solde de −1,6 th (K-A07) deviendrait +2,1 th : c'est la perte de cuve qui maintient la dette.
 
-Ce compte prend les 140 W de l'atelier à +25 °C (K-E08), ceux d'une chaufferie. Douze heures dehors à −9 °C, à 173 W, coûteraient 7 474 kJ, soit 57 % de la vapeur achetée, et laisseraient 9 min 15 s de pleine force ; à −25 °C la perte atteint 188 W.
+Ce compte prend les 140 W de l'atelier à +25 °C (K-E08), ceux d'une chaufferie. Douze heures dehors à −9 °C, à 173 W, coûteraient 7 474 kJ, soit 57 % de la vapeur achetée, et laisseraient 4 min 27 s de pleine force, ou 9 min 15 s à mi-force ; à −25 °C la perte atteint 188 W.
 
 ### Électricité
 
 | Poste | Calcul | Résultat |
 |---|---|---|
 | Consommation | 57 W (K-E11) × 12 h | 684 Wh |
-| Rendu par la dynamo | 30 W (K-E15) × 11 min 33 s | 5,8 Wh, soit 0,8 % |
+| Rendu par la dynamo | 5 % de 115 Wh (K-E15) | 5,8 Wh, soit 0,8 % |
 | Échanges | 684 / 300 Wh (K-E10) | 2,3 (K-A05) |
 | Absorbé par les batteries échangées | 2,3 × 460 Wh (K-P05) | 1 058 Wh |
 | Prix | 2,3 × 2 th | 4,6 th |
 
 ### D'une traite ou en à-coups
 
-Tirée d'une traite, la pleine force (K-H05) dure 77 s : la cuve est alors à 9 bar absolus et le 0417 faiblit. S'il pose sa charge, l'eau chaude rebout et la pression revient ; en à-coups, une charge donne 160 s (K-E06). La fiche [trois cadrans](trois-cadrans-et-modes-degrades.md) en tire ses modes.
+Tirée d'une traite, la pleine force (K-H05) dure 77 s : la cuve est alors à 9 bar absolus et le 0417 faiblit. Poser la charge ne rend rien : sans chaleur ajoutée, la pression ne remonte pas. À mi-force, la même réserve dure 160 s (K-E06). La fiche [trois cadrans](trois-cadrans-et-modes-degrades.md) en tire ses modes.

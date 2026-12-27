@@ -3,7 +3,7 @@
 Domaine : [Travail et guildes](README.md).
 
 ## Principe et cause
-Chaque corps au travail porte ses propres dangers : de l'eau à 201 °C (K-E01), de l'huile à 80 bar (K-H01), un régulateur qui se dérègle à 60 °C (K-T01) et une chaleur qui s'en va en 3 h 20 (K-E09). La cadence pousse à travailler sur des pièces tièdes, sous pression, sans vanne fermée. Et le livret met la réparation à la charge du blessé : on cache donc ce qui fuit.
+Chaque corps au travail porte ses propres dangers : de l'eau à 201 °C (K-E01), de l'huile à 80 bar (K-H01), un régulateur qui se dérègle à 60 °C (K-T01) et une chaleur qui s'en va en 3 h 20 à l'atelier, 2 h 40 dehors (K-E09). La cadence pousse à travailler sur des pièces tièdes, sous pression, sans vanne fermée. Et le livret met la réparation à la charge du blessé : on cache donc ce qui fuit.
 
 ## Comment ça marche
 Un accident n'existe que s'il est **constaté** : une fiche de cuivre frappée par un veilleur, un contremaître ou un mécanicien avant que le corps soit froid. Le Constat dit la pièce, le geste, la faute. La faute est presque toujours « écart au geste gravé », car un geste gravé ne peut pas avoir tort.
@@ -25,7 +25,7 @@ Réservoir d'eau sec, masque encrassé, porte de foyer ouverte : le régulateur 
 Un coude de gabarit pousse 6 430 N (K-H03). Pris entre un bras et un bâti, un poignet voisin s'écrase sans que son propriétaire s'en aperçoive, faute de retour d'effort. Aux Presses, on crie « vanne » et tout le monde ferme son robinet d'isolement (R-M08) avant de regarder.
 
 ### TRA-ACC-05 Le froid au poste
-Un corps coincé sous une charge, hors de vue, a 3 h 20. Après une chute, il frappe la structure : deux coups longs, répétés (local). Les quarts se terminent par un comptage des outils pendus : un crochet vide signale un absent.
+Un corps coincé sous une charge, hors de vue, a 3 h 20 sous un toit chauffé, 2 h 40 dehors. Après une chute, il frappe la structure : deux coups longs, répétés (local). Les quarts se terminent par un comptage des outils pendus : un crochet vide signale un absent.
 
 ### TRA-ACC-06 Le Barème des Pièces
 Affiche de fer-blanc dans chaque atelier (R-D06). Prix locaux : doigt 6 th, optique 40 th, avant-bras 90 th, accumulateur 260 th, chemise de tête 140 th. Au rythme de 1,6 th par jour, un avant-bras ajoute 56 jours de dette, sans compter l'arrêt.

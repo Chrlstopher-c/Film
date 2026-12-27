@@ -8,7 +8,7 @@ La houille ne vient pas au foyer toute seule, et un mineur n'a que 16 km de marc
 ## Comment ça marche
 Les Hauts-Carreaux, à 600 km de Hautfourneau, −11 °C de moyenne, comptent environ 320 000 Ouvrés dans une trentaine de villes (local), dont 90 000 attachés aux puits. À 52 000 t extraites par jour, cela fait 580 kg par tête de mineur, rouleurs de fond et menuaille non comptés. On n'y trouve ni Arcades ni Verrière : tout y a le niveau de vie de l'Étage de Cendre. La compagnie paie 14 th la journée (K-A03), qu'elle inscrit sans les verser, et déduit la vapeur, la batterie et la lampe.
 
-La journée commence au tableau. Le mineur accroche sa plaque de fer numérotée, reçoit une lampe et arme à sa ceinture un compteur à ressort réglé sur son autonomie. Il rend la plaque à la remontée. Une plaque qui reste au clou quand le compteur est échu déclenche la ronde. Au fond, la roche est plus tiède que la surface, vers 7 °C à 600 m (local) : un corps coupé de tout y tient 3 h 39 au lieu de 3 h 18. Ces 21 minutes ont fait entrer dans le métier l'habitude d'attendre les secours sans bouger, lampe éteinte.
+La journée commence au tableau. Le mineur accroche sa plaque de fer numérotée, reçoit une lampe et arme à sa ceinture un compteur à ressort réglé sur son autonomie. Il rend la plaque à la remontée. Une plaque qui reste au clou quand le compteur est échu déclenche la ronde. Au fond, la roche est plus tiède que la surface, vers 7 °C à 600 m (local) : un corps coupé de tout y tient 2 h 55 au lieu de 2 h 40 en surface (K-E09). Ces 15 minutes ont fait entrer dans le métier l'habitude d'attendre les secours sans bouger, lampe éteinte.
 
 ## Éléments nommés
 

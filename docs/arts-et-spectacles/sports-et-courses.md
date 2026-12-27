@@ -3,7 +3,7 @@
 Domaine : [Arts, jeux et spectacles](README.md).
 
 ## Principe et cause
-Courir coûte une injection, et l'injection est inscrite au livret. Un sport de Hautfourneau se mesure donc en charges : une charge donne 0,76 kg de vapeur (K-E03), 26,6 Wh de travail (K-E04) et 160 secondes cumulées à pleine force, 77 d'une traite (K-E06). On ne demande pas qui est le plus fort, puisque la puissance est bornée à 600 W (K-E05). On demande qui gaspille le moins, ou qui supporte le mieux d'être presque vide.
+Courir coûte une injection, et l'injection est inscrite au livret. Un sport de Hautfourneau se mesure donc en charges : une charge donne 0,76 kg de vapeur (K-E03), 26,6 Wh de travail (K-E04) et 77 secondes à pleine force ou 160 à mi-force (K-E06). On ne demande pas qui est le plus fort, puisque la puissance est bornée à 600 W (K-E05). On demande qui gaspille le moins, ou qui supporte le mieux d'être presque vide.
 
 ## Comment ça marche
 Toute épreuve commence à la borne, devant témoins. L'accumulateur est rempli à 16 bar (K-E01), la prise de chaque concurrent reçoit un fil et un plomb, et son manomètre de poitrine reste découvert. L'épreuve finit à 4 bar (K-E02) ou à la ligne. Un coureur qui se remplit en route est exclu, un coureur dont la purge fuit aussi : il courait avec moins, mais la règle ne rend rien. Les juges sont des Postiers, qui savent lire une aiguille et une soudure. La foule paie au tronc ; la Fonderie prélève 1 th par ligne de pari (local, voir [assurances et paris](../economie-mondiale/assurances-et-paris.md)).

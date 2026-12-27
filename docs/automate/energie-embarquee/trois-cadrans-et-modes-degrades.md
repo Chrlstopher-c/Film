@@ -19,7 +19,7 @@ Force au coude : pression d'huile × section du vérin de 32 mm (K-H03) ; charge
 | Économie, au choix | 16 à 5 | 40 bar tenus | 50 kg | 253, puis 41 en tiède | 83 kJ au total |
 | Froid | sous 4 (K-E02) | nulle | rien | 0 | chaleur seule |
 
-Le tableau vaut pour une charge tirée d'une traite. S'il pose sa charge quand le volet quitte l'ambre, l'eau chaude rebout, la pression remonte et le volet y revient : en à-coups, il cumule 160 s de pleine force (K-E06).
+Le tableau vaut pour une charge tirée d'une traite. Poser la charge quand le volet quitte l'ambre ne le ramène pas : sans chaleur ajoutée, la pression ne remonte pas. Pour durer, il travaille à mi-force dès le début, 160 s au lieu de 77 (K-E06).
 
 Plein et tiède totalisent 91 kJ, soit 25 Wh : à 5 % de K-E04, ce qui contrôle le calcul. L'économie ne crée rien et perd même 8 kJ en étranglant la vapeur, mais chaque flexion coûte moins : 294 gestes au lieu de 206, à demi-force. Un pelleteur choisit l'économie ; un porteur ne peut pas.
 

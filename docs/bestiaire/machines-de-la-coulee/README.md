@@ -45,6 +45,8 @@ flowchart LR
 
 **Débit (local).** 1,4 million d'Ouvrés (K-V01) renouvelés sur une trentaine d'années de 400 jours (K-G02) font environ 120 corps par jour pour la ville. La Fonderie en coule 130 : 120 à la salle de coulée, 10 grands corps à la fosse. 10 partent à l'export, 120 restent et 120 corps passent à la refonte : la ville ne grandit pas.
 
+**Grands corps.** Leurs dix coulées quotidiennes se font en châssis de sable, au sol de la halle voisine de la rotonde, sans Matrice. Chacun refroidit trois jours : trente fosses tournent.
+
 ## Assemblages P3
 
 | Code | Machine | Nombre en service (local) | Fiche |

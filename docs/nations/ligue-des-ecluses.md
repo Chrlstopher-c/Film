@@ -57,7 +57,7 @@ Un flot vaut 100 L sous 50 bar, soit 500 kJ ou 139 Wh, l'équivalent mécanique 
 
 ### NAT-ECL-07 La lance à glacer
 
-L'armée ne tire presque pas. Elle arrose. Un jet à 100 bar par −9 °C noie les capotages, prend les articulations en quelques minutes et vide la chaleur d'un corps à vapeur bien avant ses 3 h 20 (K-E09). Les monitors portent quatre lances et un réchauffeur ; l'été, ils sont presque désarmés.
+L'armée ne tire presque pas. Elle arrose. Un jet à 100 bar par −9 °C noie les capotages, prend les articulations en quelques minutes et vide la chaleur d'un corps à vapeur bien avant ses 2 h 40 (K-E09). Les monitors portent quatre lances et un réchauffeur ; l'été, ils sont presque désarmés.
 
 ## Architecture, son
 

@@ -8,7 +8,7 @@ Le [multiplicateur](multiplicateur-hydraulique.md) travaille sans détente : cha
 
 ## 3. Principe et calcul
 
-**Vapeur disponible.** À pleine puissance, 0,763 kg en 160 s : 4,8 g/s. Les bouffées se lissent dans un pot à environ 1,3 bar, puis se détendent jusqu'à l'air. Chute isentropique de 1,3 à 1,013 bar avec un titre initial de 0,896 : 38 kJ/kg (tables, local). Puissance théorique : 4,8 g/s × 38 = 182 W.
+**Vapeur disponible.** À pleine puissance, 4,75 g/s (K-E06). Les bouffées se lissent dans un pot à environ 1,3 bar, puis se détendent jusqu'à l'air. Chute isentropique de 1,3 à 1,013 bar avec un titre initial de 0,896 : 38 kJ/kg (tables, local). Puissance théorique : 4,8 g/s × 38 = 182 W.
 
 **Turbine.** Jet à √(2 × 38 000) = 276 m/s. Une roue lente n'en tirerait rien : il faut de la vitesse périphérique. Ø 100 mm à 12 000 tr/min donne 63 m/s, soit 0,23 fois le jet, rendement retenu 30 % (local) : 55 W à l'arbre.
 
@@ -18,7 +18,7 @@ Le [multiplicateur](multiplicateur-hydraulique.md) travaille sans détente : cha
 
 **Tension.** En charge au râtelier, un élément monte bien au-delà de 1,2 V : une génératrice de 26 V (local) ne peut pas charger la batterie. Elle fournit environ 1,15 A, moins que les 2,4 A moyens consommés : elle prend une part de la dépense et la batterie donne le reste. Sous sa tension, un conjoncteur la débranche, sinon la batterie la ferait tourner en moteur.
 
-**Bilan.** Sur 12 h, les 4,3 charges consacrées au travail (voir [le bilan](README.md)) donnent 11 min 33 s de pleine puissance, soit 5,8 Wh. Six minutes d'autonomie gagnées par jour. En économie, débit et pression plus bas, environ 18 W (local).
+**Bilan.** Sur 12 h, les 4,3 charges consacrées au travail (voir [le bilan](README.md)) donnent 115 Wh de travail (K-E04), dont la dynamo rend 5 % (K-E15), soit 5,8 Wh. Six minutes d'autonomie gagnées par jour. En économie, débit et pression plus bas, environ 18 W (local).
 
 ## 4. Pièces
 

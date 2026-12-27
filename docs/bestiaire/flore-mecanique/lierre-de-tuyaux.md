@@ -134,7 +134,7 @@ Le lierre n'a qu'un langage, celui de ses tubes : les rampants y frappent leurs 
 ## 8. Trois individus
 
 - **La Rallonge** est née d'un mètre ajouté pour un Ouvré qui voulait chauffer son alcôve deux mètres plus loin. Elle en compte aujourd'hui 41, et lui a toujours froid.
-- **Marche-Seule** a descendu 1,4 m en un an, un cran par nuit, sur une façade des Presses. Ses voisins ont tracé un trait de craie chaque septième jour.
+- **Marche-Seule** a descendu 1,4 m en un an, un cran par nuit, sur une façade des Presses. Ses voisins ont tracé un trait de craie à chaque cinquaine.
 - **Les Neuf Coudes** contournent neuf trous d'une même veine que la compagnie n'a jamais changée. Le plus ancien coude porte le poinçon d'un atelier fermé depuis l'an 60 (local).
 
 ## 9. Pannes et mort

@@ -3,7 +3,7 @@
 `FRO` · P1. Ce domaine fixe où finit un pays, comment on le quitte, et comment huit puissances qui ne peuvent pas s'envahir se tiennent par des robinets.
 
 ## Rôle du domaine
-La règle maîtresse est K-G01 : un gabarit commun est froid après 16 km, soit 3 h 20 (K-E09) depuis le dernier poste. Un pays s'arrête là où s'arrêtent ses postes. Il en découle tout le domaine : la douane est au dernier robinet, la contrebande vend des heures, l'exilé arrive incompatible, l'ambassade apporte son énergie, l'espion se trahit par sa soif et la bande vide garde ses morts.
+La règle maîtresse est K-G01 : un gabarit commun sous matelas de passage est froid après 16 km, soit 3 h 20 depuis le dernier poste ; nu, après 13 km (K-E09). Un pays s'arrête là où s'arrêtent ses postes. Il en découle tout le domaine : la douane est au dernier robinet, la contrebande vend des heures, l'exilé arrive incompatible, l'ambassade apporte son énergie, l'espion se trahit par sa soif et la bande vide garde ses morts.
 
 ## Vue d'ensemble
 

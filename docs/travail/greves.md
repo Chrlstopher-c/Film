@@ -3,7 +3,7 @@
 Domaine : [Travail et guildes](README.md). Dates : [les années 81 à 94](../histoire/annees-81-a-94.md).
 
 ## Principe et cause
-Un Ouvré ne peut pas croiser les bras et attendre. Immobile, il perd sa chaleur en 3 h 20 (K-E09) ; au-delà de 30 h sans marche ni clé, son ressort s'arrête (K-E13). Une ville qui cesse de chauffer tue d'abord ceux qui ont cessé. La grève de Hautfourneau n'est donc jamais un arrêt : c'est un travail fait **autrement**, qui garde les grévistes chauds et déplace le froid, le retard ou la casse vers un autre.
+Un Ouvré ne peut pas croiser les bras et attendre. Immobile, il perd sa chaleur en 2 h 40 dehors, 3 h 20 à l'atelier (K-E09) ; au-delà de 30 h sans marche ni clé, son ressort s'arrête (K-E13). Une ville qui cesse de chauffer tue d'abord ceux qui ont cessé. La grève de Hautfourneau n'est donc jamais un arrêt : c'est un travail fait **autrement**, qui garde les grévistes chauds et déplace le froid, le retard ou la casse vers un autre.
 
 ## Comment ça marche
 Trois conditions. Tenir la chaleur : une source que la Fonderie ne peut fermer sans se couper elle-même. Tenir le secret : aucun écrit, des rythmes sur les conduites. Tenir les corps : des [tours de clé](guildes.md) pour ceux qu'on privera d'injection.

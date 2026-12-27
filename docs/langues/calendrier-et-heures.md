@@ -35,7 +35,7 @@ Les jours de fournée vont de 1 à 20. Au jour 20, on solde : intérêts, plombs
 
 ## Les heures
 
-Le jour d'Enclume fait 24 heures (K-G02) et la vapeur ne dort pas : la ville tient deux quarts, l'Allume de 6 h à 18 h et la Couve de 18 h à 6 h ([cadences](../travail/cadences-et-horaires.md)). Six voix de sifflet, à 15 minutes d'écart, découpent la relève. Entre les sifflets, on estime : une cuve pleine immobile tient 3 h 20 (K-E09), un ressort 30 h (K-E13).
+Le jour d'Enclume fait 24 heures (K-G02) et la vapeur ne dort pas : la ville tient deux quarts, l'Allume de 6 h à 18 h et la Couve de 18 h à 6 h ([cadences](../travail/cadences-et-horaires.md)). Six voix de sifflet, à 15 minutes d'écart, découpent la relève. Entre les sifflets, on estime : une cuve pleine immobile tient 3 h 20 au chaud, 2 h 40 dehors (K-E09), un ressort 30 h (K-E13).
 
 ## Éléments
 

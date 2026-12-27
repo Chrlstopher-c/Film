@@ -35,6 +35,7 @@ flowchart TD
 | [Bras](bras/README.md) | [épaule](bras/epaule.md), [coude](bras/coude.md), [poignet](bras/poignet.md), [pistons](bras/pistons-et-tiges.md), [flexibles](bras/flexibles-et-conduites.md), [bras gauche de série III](bras/bras-gauche-serie-iii.md) |
 | [Main](main/README.md) | [doigts](main/doigts-et-phalanges.md), [câbles et tambours](main/cables-et-tambours.md), [paume](main/paume-et-chassis.md), [capteurs de toucher](main/capteurs-de-toucher.md) |
 | [Jambe](jambe/README.md) | [hanche](jambe/hanche.md), [genou](jambe/genou.md), [cheville et pied](jambe/cheville-et-pied.md), [suspension](jambe/suspension-et-recuperation.md), [cycle de marche](jambe/cycle-de-marche.md) |
+| [Capotage](capotage/README.md) | tôles démontables, aucune fiche P3 pour l'instant |
 | [Tête](tete/README.md) | [œil](tete/oeil-optique.md), [mâchoire](tete/machoire.md), [couronne et chemise d'eau](tete/couronne-et-chemise-d-eau.md), [oreille et hublot](tete/oreille-et-hublot.md), [calotte](tete/calotte-et-plaques.md), [demi-visage gauche](tete/demi-visage-gauche.md) |
 | [Régulateur](regulateur/README.md) | [échappement et balancier](regulateur/echappement-et-balancier.md), [train de rouage](regulateur/train-de-rouage.md), [barillet](regulateur/barillet-et-remontage.md), [cames](regulateur/cahier-de-cames.md), [relais](regulateur/relais-et-commande.md), [mémoire](regulateur/memoire-et-double-esprit.md) |
 | [Couture des deux moitiés](couture-des-deux-moities/README.md) | [flasques et boulonnerie](couture-des-deux-moities/flasques-et-boulonnerie.md), [adaptateurs](couture-des-deux-moities/adaptateurs-d-energie.md), [désaccords](couture-des-deux-moities/desaccords-mecaniques.md), [cicatrices](couture-des-deux-moities/cicatrices-et-reprises.md) |
@@ -44,7 +45,7 @@ L'audit de la première version 3D est à part : [écarts de la V1](ecarts-v1.md
 
 ## Cinq choses à retenir
 
-1. **La force est brève.** La pleine puissance dure 77 s d'une traite, de 16 à 9 bar, et 160 s en tout si le 0417 souffle entre deux efforts (K-E06). Sous 4 bar ses membres s'arrêtent (K-E02).
+1. **La force est brève.** La pleine puissance dure 77 s, de 16 à 9 bar ; à mi-force, 160 s (K-E06). Se reposer ne rend pas la pression. Sous 4 bar ses membres s'arrêtent (K-E02).
 2. **L'esprit boit ce que le corps condense.** La réserve de tête tient 8 h (K-T04) pour une journée de 12 h. Sans travail, pas d'eau nouvelle, et la tête chauffe vers 60 °C (K-T01).
 3. **Trois réserves, trois manques.** Sans vapeur, les membres lâchent et l'esprit continue. Sans batterie, les gestes cessent et le balancier bat encore. Sans ressort, il meurt.
 4. **La couture se voit et s'entend.** Vingt-deux vis joignent deux normes de perçage qui ne tombent face à face que tous les 90 mm. Le bras ancien n'a aucune huile : un moteur à dents lui envoie un arbre tournant.

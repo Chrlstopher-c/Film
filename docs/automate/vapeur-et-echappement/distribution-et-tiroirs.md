@@ -16,7 +16,7 @@ Cinq questions (R-M01). Source : vapeur détendue de l'accumulateur à 8 bar eff
 
 **Contrôle avec le canon.** Travail sans détente entre 9 et 1,3 bar absolus : W = Δp × v = 7,7 × 10⁵ × 0,215 = 165 kJ/kg (v : table, local). Le canon donne 26,6 Wh pour 0,76 kg (K-E04, K-E03), soit 126 kJ/kg. Le rapport, 76 %, couvre espaces morts, condensation et frottements.
 
-**Cadence.** À 600 W (K-E05), le débit d'huile vaut Q = P / p = 600 / 8 × 10⁶ = 75 mL/s. Un coup, la descente de 50 mm d'un piston, refoule 25 mL. À pleine force, le tronc frappe donc trois coups par seconde (un en travail courant), soit une flexion de coude (72 mL, K-H07) par seconde. La consommation est de 0,76 / 160 = 4,75 g/s, soit 1,0 L/s de vapeur à 9 bar.
+**Cadence.** À 600 W (K-E05), le débit d'huile vaut Q = P / p = 600 / 8 × 10⁶ = 75 mL/s. Un coup, la descente de 50 mm d'un piston, refoule 25 mL. À pleine force, le tronc frappe donc trois coups par seconde (un en travail courant), soit une flexion de coude (72 mL, K-H07) par seconde. La consommation est de 4,75 g/s (K-E06), soit 1,0 L/s de vapeur à 9 bar.
 
 **Le point mort.** Un tiroir lié au balancier s'arrêterait au milieu, les deux lumières fermées, et la machine resterait bloquée. La solution est à deux étages : en bout de course, le balancier bascule un petit tiroir pilote ; la vapeur pilote lance une navette ; la navette emporte le grand tiroir d'un bord à l'autre. Le grand tiroir n'est jamais au milieu à l'arrêt.
 
@@ -119,7 +119,7 @@ Cinq questions (R-M01). Source : vapeur détendue de l'accumulateur à 8 bar eff
 | Son | Cliquet minuscule sous le claquement |
 | Défaillance | Cliquet usé : des coups non comptés, que l'huissier facture au forfait |
 
-Les 4,3 charges consacrées au travail chaque jour ([bilan](../energie-embarquee/README.md)), à trois coups par seconde pendant 160 s (K-E06), font environ 2 060 coups : la grande aiguille fait un tour en 4,8 jours.
+Les 4,3 charges consacrées au travail chaque jour ([bilan](../energie-embarquee/README.md)), à 480 coups la charge (0,76 kg, K-E03, à 1,6 g le coup), font environ 2 060 coups : la grande aiguille fait un tour en 4,8 jours.
 
 ## Montage dans l'ordre
 

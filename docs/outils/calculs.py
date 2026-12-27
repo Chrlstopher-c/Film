@@ -7,7 +7,8 @@ r = []
 m, dh, hfg = 6.5, 858.5-604.7, (1934.4+2133.4)/2
 vap = m*(1-math.exp(-dh/hfg)); r.append(proche("K-E03 vapeur par charge (kg)", vap, .76))
 x = (6.660-1.387)/(7.271-1.387); w = 2768-(449.1+x*2237.8)          # détente isentropique 8 -> 1,3 bar
-r.append(proche("K-E04 travail (Wh)", vap*w*.4/3.6, 26.6)); r.append(proche("K-E06 durée à 600 W (s)", vap*w*400/600, 160))
+r.append(proche("K-E04 travail (Wh)", vap*w*.4/3.6, 26.6)); h9, hfg9 = 742.7, (1934.4+2029.5)/2; v9 = m*(1-math.exp(-(858.5-h9)/hfg9))   # vapeur libérée avant 9 bar
+r.append(proche("K-E06 pleine force (s)", v9/4.75e-3, 77)); r.append(proche("K-E06 mi-force (s)", v9/2.3e-3, 160))
 A = math.pi*.21*.50+2*math.pi*.105**2; q = .06*A*(170-25)/.025       # température moyenne 170 °C
 r.append(proche("K-E08 perte (W)", q, 140)); r.append(proche("K-E09 refroidissement (h)", m*dh*1000/q/3600, 3.33))
 r.append(proche("K-E07 volume (L)", math.pi*.8**2*4.4, 8.8)); r.append(proche("K-E12 autonomie (h)", 300/57, 5.25)); r.append(proche("K-E15 récupération", 30/600, .05))

@@ -4,7 +4,7 @@ Domaine [Croyances](README.md). Voir [peines](../crime-et-justice/peines.md), [d
 
 ## Principe et cause
 
-La mort est l'arrêt du ressort. La vapeur manque d'abord : un gabarit immobile refroidit en 3 h 20 (K-E09). La batterie de 300 Wh (K-E10), qui ne nourrit plus que les organes à 12 W (K-E11), dure environ 25 h. Le barillet tient 30 h (K-E13). Pendant près d'une journée, le mourant voit, entend et peut parler. Les cinq dernières heures, il ne reste que le tic et les volets.
+La mort est l'arrêt du ressort. La vapeur manque d'abord : un gabarit immobile refroidit en 3 h 20 à l'atelier, 2 h 40 dehors (K-E09). La batterie de 300 Wh (K-E10), qui ne nourrit plus que les organes à 12 W (K-E11), dure environ 25 h. Le barillet tient 30 h (K-E13). Pendant près d'une journée, le mourant voit, entend et peut parler. Les cinq dernières heures, il ne reste que le tic et les volets.
 
 Le corps n'est pas à lui : la Fonderie le possède (R-S02). Il n'y a donc ni fosse ni tombe, et les rites se font sans garder le corps : avec du son, de l'eau, une clé, une feuille d'étain. La refonte suit et le solde impayé de la dette passe au compte du quartier (local).
 

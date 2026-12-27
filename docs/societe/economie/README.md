@@ -39,7 +39,7 @@ flowchart LR
 |---|---|---|---|
 | SOC-ECO-THE | Therme et prix | Quarante-six prix, chacun traduit en jours de dette | [therme-et-prix.md](therme-et-prix.md) |
 | SOC-ECO-LIV | Livret et calcul | Trois peignes à aiguilles additionnent sans compter | [livret-et-calcul-de-la-dette.md](livret-et-calcul-de-la-dette.md) |
-| SOC-ECO-JOUR | Journée type | Onze minutes de pleine force pour douze heures | [journee-type-en-chiffres.md](journee-type-en-chiffres.md) |
+| SOC-ECO-JOUR | Journée type | Cinq minutes et demie de pleine force pour douze heures | [journee-type-en-chiffres.md](journee-type-en-chiffres.md) |
 | SOC-ECO-NOIR | Marché noir | Une injection sans trace par jour, jamais deux | [marche-noir.md](marche-noir.md) |
 
 ## Faits à respecter

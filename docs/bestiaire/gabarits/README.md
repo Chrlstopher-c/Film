@@ -1,6 +1,6 @@
 # BES-GAB Gabarits communs : les travailleurs à jambes
 
-Sous-système du [Bestiaire](../../00-canon/04-lexique.md), famille K-B02 : 1,2 à 2,4 m, 60 à 400 kg, 0,2 à 1,5 kW.
+Sous-système du [Bestiaire](../README.md), famille K-B02 : 1,2 à 2,4 m, 60 à 400 kg, 0,2 à 1,5 kW.
 
 ## 1. Rôle
 Ce sont les silhouettes de la rue : ceux qui montent, portent, servent le feu, réparent, courent et gardent la nuit. Ils partagent la même architecture (accumulateur, batterie, barillet) mais chaque métier la déforme : le nombre de bras, de jambes et d'yeux suit la tâche (R-B03). À l'écran, ils donnent l'échelle entre la [menuaille](../menuaille/rats-de-laiton.md) et les [colosses](../colosses-de-chantier/grue-marcheuse.md).

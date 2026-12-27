@@ -32,12 +32,12 @@ Trois jours sur dix, une troisième caisse tombe et le jour finit à −3. La mo
 | Chaleur reçue | 8 × 1 650 kJ | 13,2 MJ |
 | Perdue par la cuve | 140 W × 43 200 s (K-E08) | 6,05 MJ, soit 46 % |
 | Travail de force | 4,3 charges × 26,6 Wh (K-E04) | 115 Wh |
-| Pleine puissance | 4,3 × 160 s (K-E06) | 11 min 33 s |
+| Effort au-dessus de 9 bar | 4,3 × 77 s à pleine force, ou 160 s à mi-force (K-E06) | 5 min 34 s, ou 11 min 33 s |
 | Électricité | 57 W × 12 h (K-E11) | 684 Wh, 2,3 caisses |
 | Eau de tête | 60 g/h × 12 h (K-T02) | 720 g |
 | Huile, grésil | relevé VIE-REPAS | 10 mL, 100 g |
 
-Onze minutes de pleine force : le reste du quart se fait à petite pression, et une ébarbeuse place ses coups de burin quand l'aiguille est haute.
+Cinq minutes et demie de pleine force : le reste du quart se fait à petite pression, et une ébarbeuse place ses coups de burin quand l'aiguille est haute.
 
 **Le bilan des minutes.** Cinq injections tombent dans le quart (5 × 4 min, K-P02), la pause d'eau prend 6 min et le tour mort 15. Il reste 11 h 19 de travail pour 12 h dues.
 

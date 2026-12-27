@@ -7,7 +7,7 @@ Un régime se lit à un chiffre : le temps qu'un désobéissant peut durer si on
 
 | Puissance | Titre affiché | Robinet réel | Délai du désobéissant |
 |---|---|---|---|
-| Bassin | compagnie privée | vanne de quartier | 3 h 20 (K-E09) |
+| Bassin | compagnie privée | vanne de quartier | 2 h 40 dehors (K-E09) |
 | Cantons | Syndique élue | frein des câbles et des puits | 14 m hors du filoir |
 | Fonte | empereur | la marche | 16 km (K-G01) |
 | Écluses | Prévôt élu | bornes à 100 bar | 50 minutes de cloche |
