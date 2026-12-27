@@ -129,7 +129,7 @@
   "nom": "maison_de_la_grille",
   "lot": "batiment",
   "genre": "batiment",
-  "priorite": 2,
+  "priorite": 1,
   "dims": [
    1060,
    1500,

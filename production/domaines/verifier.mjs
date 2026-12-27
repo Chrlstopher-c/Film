@@ -1,4 +1,4 @@
-// Essai d'accord des domaines. Usage : node production/domaines/verifier.mjs [--tout]
+// Essai d'accord des domaines. Usage : node production/domaines/verifier.mjs [--tout] [--rouler]
 // Contrôle : noms, fiches, longueur des briefs, puis emprises orientées, voies, files, passages de 1,2 m, accès aux postes et aux portes.
 // Bloquant : tout conflit où entre une pièce des domaines. Les conflits déjà présents dans quartier.json sont comptés à part (--tout les liste).
 import fs from 'node:fs'
@@ -20,6 +20,9 @@ for (const d of DOMAINES) for (const p of lire(`${D}${d}/pieces.json`)) {
   if (![1, 2, 3].includes(p.priorite)) dire(`priorité absente : ${p.nom}`)
   if (!/triangles/.test(p.brief)) dire(`budget absent : ${p.nom}`)
 }
+
+// la liste de fabrication du README cite chaque pièce une fois, et rien d'autre
+if (fs.existsSync(D + 'README.md')) { const L = [...fs.readFileSync(D + 'README.md', 'utf8').matchAll(/^\| \d+ \| `(\w+)`/gm)].map(m => m[1]); for (const n of neuves.keys()) if (L.filter(x => x === n).length !== 1) dire(`README : ${n} citée ${L.filter(x => x === n).length} fois`); for (const n of L) if (!neuves.has(n)) dire(`README : pièce inconnue ${n}`) }
 
 // ---------- emprises au repos, en mètres, repère local à l = 0 : façade vers +z, x à droite. [x0, x1, z0, z1, y0, y1]
 const C = (l, p, h, y = 0) => [[-l / 2, l / 2, -p / 2, p / 2, y, y + h]]            // posé, centré
@@ -82,7 +85,7 @@ const paire = (A, K) => {
   if ([A, K].some(b => b.o.p === 'nef_coque') && [A, K].some(b => /chaudiere|champignons/.test(b.o.p))) return 0
   return touche(A, K)
 }
-for (let i = 0; i < N.length; i++) { for (let j = i + 1; j < N.length; j++) { const k = paire(N[i], N[j]); if (k > TOL) dire(`${ici(N[i].o)} et ${ici(N[j].o)} se chevauchent de ${k.toFixed(2)} m`) } for (const v of V) { const k = paire(N[i], v); if (k > TOL && dejaPris(v)) herites.push(`${ici(v.o)} dans ${ici(N[i].o)} : ${k.toFixed(2)} m`); else if (k > TOL) dire(`${ici(N[i].o)} chevauche l'existant ${ici(v.o)} de ${k.toFixed(2)} m`) } }
+for (let i = 0; i < N.length; i++) { for (let j = i + 1; j < N.length; j++) { const k = paire(N[i], N[j]); if (k > TOL) dire(`${ici(N[i].o)} et ${ici(N[j].o)} se chevauchent de ${k.toFixed(2)} m`) } for (const v of V) { const k = paire(N[i], v); if (k > TOL && dejaPris(v)) herites.push(`À DÉPLACER À LA POSE : ${ici(v.o)} dans ${ici(N[i].o)} : ${k.toFixed(2)} m`); else if (k > TOL) dire(`${ici(N[i].o)} chevauche l'existant ${ici(v.o)} de ${k.toFixed(2)} m`) } }
 for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) if (V[i].o.p !== 'caisse_fer' || V[j].o.p !== 'caisse_fer') { const k = paire(V[i], V[j]); if (k > .25 && !/cadre/.test(V[i].o.p + V[j].o.p) && !(/artere/.test(V[i].o.p) && /artere/.test(V[j].o.p))) herites.push(`${ici(V[i].o)} et ${ici(V[j].o)} : ${k.toFixed(2)} m`) }
 
 // ---------- voies : axes retenus dans README.md (« Accord des voies »)
@@ -105,6 +108,38 @@ const PORTES = { loge_des_bras: [-4.5, 4.5], modelerie_premier_moule: [-.8, .8],
 for (const o of nouveaux) if (PORTES[o.p]) { const w = devant(o, ...PORTES[o.p], 1.2); for (const b of [...N, ...V]) if (b.o !== o && !loge(b) && b.o.p !== LOGEES[o.p] && touche(b, w) > .02) dire(`${ici(b.o)} ferme la façade de ${o.p}`) }
 // la Haie sort de ses stalles, le porte-corps et la remise de leur porte : devant eux, rien
 for (const o of nouveaux.filter(o => o.p === 'poste_de_la_haie')) for (const b of [...N, ...V]) if (b.o !== o && touche(b, devant(o, -1.8, 3.5, 2.4)) > .02 && b.o.p !== 'haie_membre') dire(`${ici(b.o)} gêne la sortie de la Haie`)
+
+// ---------- --rouler : une journée de 48 minutes dans jeu/src/monde/trafic.ts, avec les files, les horaires et les gabarits proposés
+if (process.argv.includes('--rouler')) {
+  const T = await import(R + 'jeu/src/monde/trafic.ts'), Q2 = T.quartier(), G = T.GABARITS, HEURE = 120
+  const ci = T.circuit(...FILES.interieure.slice(0, 2), 1), ce = T.circuit(...FILES.exterieure.slice(0, 2), -1)
+  const voie = n => Q2.mobiles.find(m => m.nom === n).chemin, est = voie('tramway_est'), ouest = voie('tramway_ouest'), sejour = new Map()
+  // les fiacres et les porteurs du jeu passent sur les axes proposés
+  const R2 = new T.Reseau(); for (const m of Q2.mobiles) { if (m.chemin.y > 2 || m.ligne === 'peniche') continue; const c = m.ligne === 'fiacre' ? ci : m.ligne === 'porteur' ? ce : m.chemin; const n = R2.ajouter({ ...m, chemin: c, s: c.tour ? m.s % c.tour : m.s, arrets: m.arrets.map(a => ({ ...a, s: c.tour ? a.s % c.tour : a.s })) }); n.attente = m.attente; if (m.servi) n.servi = n.arrets.find(a => a.nom === m.servi.nom) }
+  const abscisse = (c, x, z) => { let s = 0, d = 1e9; const o = {}; for (let k = 0; k < c.tour; k += .1) { c.point(k, o); const e = Math.hypot(o.x - x, o.z - z); if (e < d) { d = e; s = k } } return s }
+  const poste = (c, max) => { const L = []; for (const o of vieux) if (/^poste_/.test(o.p) && o.y < 1) { const s = abscisse(c, o.x, o.z), p = c.point(s, {}); if (Math.hypot(p.x - o.x, p.z - o.z) < max) L.push({ s, duree: 8, nom: o.p }) } return L }
+  const HEURES = { porteuse_de_vapeur: [5.5, 17.5], triporteur: [5, 9, 13, 17, 21], citerne: [9, 15], roue_de_pli: [6, 9, 12, 15, 18], chevre_a_vapeur: [9], colmateuse: [3, 11, 19], dameur: [22.2, 1.5], porte_corps: [5.17], draisine: [2, 3], berline: [10.67], berline_retour: [16.5] }
+  const mb = [], ajoute = (m, nom, c, s, arrets, plus = {}) => { const g = ROULEURS[m.p], n = R2.ajouter({ nom, ligne: m.p, chemin: c, s, vmax: m.trajet.vitesse, acc: m.p === 'berline' ? .086 : .6, frein: m.p === 'berline' ? .075 : 1, avant: g[0] / 2, arriere: g[0] / 2, demi: g[1] / 2, arrets, actif: false, delai: 1e9, ...plus }); n.depart = s; mb.push(n) }
+  for (const m of mobiles) {
+    if (m.p === 'berline') { ajoute(m, 'berline', est, -92, [{ s: -20, duree: 40, nom: 'Guichet' }], { bord: 92, intervalle: 1e9 }); ajoute(m, 'berline_retour', ouest, 92, [{ s: -20, duree: 40, nom: 'Guichet' }], { bord: 92, intervalle: 1e9, dir: -1 }) }
+    else if (m.p === 'draisine') ajoute(m, m.p, est, -92, [{ s: 10, duree: 5, nom: 'galet' }], { bord: 92, intervalle: 1e9 })
+    else { const c = /int/.test(m.trajet.voie) ? ci : ce, a = m.p === 'triporteur' ? poste(c, 4) : m.p === 'chevre_a_vapeur' ? [{ s: abscisse(c, 56.5, 27), duree: 120, nom: 'levée' }] : m.p === 'porteuse_de_vapeur' ? [{ s: abscisse(c, 6.6, -27), duree: 11, nom: 'col' }] : m.p === 'porte_corps' ? [{ s: abscisse(c, -17.6, -28.7), duree: 20, nom: 'école' }] : []; ajoute(m, m.p, c, abscisse(c, m.x, m.z), a) }
+  }
+  const four = R2.mobiles.find(m => m.ligne === 'fourgon'), immobile = new Map(), pire = new Map(), dates = [], tours = new Map(), cours = new Map()
+  const attendu = mb.reduce((n, m) => n + HEURES[m.nom].length, 0); let partis2 = 0, finis = 0; const file = []
+  for (let t = 0, h0 = 0; t < 24 * HEURE + 600; t += .1) {
+    const h = t / HEURE; for (const m of mb) for (const x of HEURES[m.nom]) if (h0 < x && h >= x) file.push(m); if (h0 < 16.7 && h >= 16.7) four.delai = 0
+    for (let i = file.length - 1; i >= 0; i--) { const m = file[i]; if (m.actif) continue; if (m.bord) { m.delai = 0; file.splice(i, 1); partis2++; cours.set(m, 0); dates.push([m, t]); continue } const libre = R2.mobiles.every(o => o === m || !o.actif || o.chemin !== m.chemin || Math.min(...[-1, 0, 1].map(k => Math.abs(o.s - m.depart + k * m.chemin.tour))) > o.avant + o.arriere + m.avant + m.arriere + 4); if (libre) { m.s = m.depart; m.v = 0; m.servi = null; m.actif = true; file.splice(i, 1); partis2++; cours.set(m, 0); dates.push([m, t]) } }
+    h0 = h; const av = new Map(R2.mobiles.map(m => [m, m.s])); R2.avancer(.1)
+    for (const m of R2.mobiles) {
+      if (cours.has(m)) { let ds = Math.abs(m.s - av.get(m)); if (m.chemin.tour) ds = Math.min(ds, m.chemin.tour - ds); if (ds < 5) cours.set(m, cours.get(m) + ds); if (m.chemin.tour ? cours.get(m) > m.chemin.tour - 3 : !m.actif && cours.get(m) > 100) { finis++; const d = dates.findLast(x => x[0] === m); const L = tours.get(m.nom) ?? []; L.push((t - d[1]) | 0); tours.set(m.nom, L); if (m.chemin.tour) { for (const p of [...m.tenues]) { m.tenues.delete(p); p.z.tenants.delete(m) } m.actif = false } cours.delete(m) } }
+      const k = m.actif && m.v < .02 && m.attente <= 0 ? (immobile.get(m) ?? 0) + .1 : 0; immobile.set(m, k); if (k > (pire.get(m.nom)?.[0] ?? 0)) pire.set(m.nom, [k, m.cause, h.toFixed(1)])
+    }
+  }
+  console.log(`\nUne journée de trafic : ${partis2} départs sur ${attendu}, ${finis} trajets finis`); for (const [n, L] of tours) console.log(`   ${n.padEnd(20)} ${L.map(x => x + ' s').join(', ')}`)
+  console.log('   plus longue attente forcée :'); for (const [n, [s, c, h]] of [...pire].sort((a, b) => b[1][0] - a[1][0]).slice(0, 10)) console.log(`   ${n.padEnd(20)} ${s.toFixed(0)} s (${c}) vers ${h} h`)
+  if (finis < partis2 || partis2 < attendu) dire(`trafic : ${attendu - finis} trajets n'aboutissent pas`)
+}
 
 console.log(`${neuves.size} pièces, ${nouveaux.length} placements fixes, ${mobiles.length} départs mobiles, ${pris.size} remplacements`)
 if (TOUT) { console.log(`\nConflits déjà présents dans quartier.json (${new Set(herites).size}) :`); for (const h of new Set(herites)) console.log('   ' + h) } else console.log(`${new Set(herites).size} conflits hérités de quartier.json (--tout pour la liste)`)

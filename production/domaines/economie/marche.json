@@ -28,6 +28,6 @@
   "accapareur": {"achat_sous": 0.95, "vente_sur": 1.5, "seaux_sans_gage": 4, "seaux_avec_gage": 16}
  },
  "gages": {"doigt": 2, "caisse": 4, "optique": 13, "avant_bras": 30, "jours": 10, "interet_par_tranche_de_5": 0.1},
- "livret_par_jour": {"quart_fait": -2.8, "quart_manque": -9.0},
+ "livret_par_jour": {"quart_fait": -2.7, "quart_manque": -9.0},
  "huissier": {"poche_visible": 5, "distance_m": 14, "visite": 6, "chance_par_jour": 0.15}
 }

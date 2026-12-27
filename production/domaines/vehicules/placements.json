@@ -20,7 +20,7 @@
   "z": -24.2,
   "l": 180,
   "e": 1,
-  "raison": "Sous l'Artère (x = 6,6), au coin nord-est du carrefour lourd. Portée des cols 2,6 m : ils couvrent la moitié de la file intérieure des Rivets. Il reste 1,4 m entre le socle et la file, 0,85 m jusqu'au passage des piétons."
+  "raison": "Sous l'Artère (x = 6,6), au coin nord-est du carrefour lourd. Portée des cols 2,6 m : le bec arrive au flanc de la cuve arrêtée dans la file intérieure des Rivets. Il reste 1,4 m entre le socle et la file, 0,85 m jusqu'au passage des piétons."
  },
  {
   "p": "carcasse_rouleur",
@@ -29,7 +29,7 @@
   "z": 53.2,
   "l": 8,
   "e": 1,
-  "raison": "Quai, entre la grue est et le brasero, hors de l'allée des portefaix (z de 48 à 52). 5 m libres au nord, 5,7 m jusqu'à l'eau."
+  "raison": "Quai, entre la grue est et le brasero, hors de l'allée des portefaix (z de 48 à 52). 4,3 m libres au nord, 5,7 m jusqu'à l'eau."
  },
  {
   "p": "reverbere",
