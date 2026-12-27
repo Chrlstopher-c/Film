@@ -85,7 +85,7 @@ vec3 eclairer(Surf s,float g,bool miroir){
   const vec3 Y=vec3(.3,.6,.1); float ba=dot(uAmbre,Y),bf=dot(uFeu,Y),bake=el*ba+ef*bf,part=clamp(sommeD/PI/max(bake,1e-5),0.,1.),noir=sommeD>1e-6?sommeO/sommeD:0.,om=1.-noir*part*.93; el*=om; ef*=om;
   float vu=flu>1e-6?clamp((L.r*ba+K.r*bf)*4.*PI/(flu*.55),0.,1.):1.; spec*=mix(1.,vu,.9);
   vec3 dif=(es*uCiel*s.occ+(el*uAmbre+ef*uFeu)*mix(s.occ,1.,.35)+dyn)*s.alb;
-  vec3 am=rs*uCiel+rl*uAmbre+rk*uFeu; vec3 rf=am*env(R,s.r); if(gCiel>0.) rf=max(rf,mix(uHorizon,uZenith,pow(clamp(R.y,0.,1.),.55))*gCiel*.7); if(miroir) rf=refletEcran(s.P,R,s.r,g,rf);
+  vec3 am=rs*uCiel+rl*uAmbre+rk*uFeu; vec3 rf=am*env(R,s.r); if(gCiel!=0.) rf=max(rf,mix(uHorizon,uZenith,pow(clamp(R.y,0.,1.),.55))*(gCiel>0.?gCiel:-gCiel*rs)*.7); if(miroir) rf=refletEcran(s.P,R,s.r,g,rf);
   vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425,1.04,-.04),q=s.r*c0+c1; float a4=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y; vec2 ab=vec2(-1.04,1.04)*a4+q.zw; float so=clamp(pow(nv+s.occ,exp2(-16.*s.r-1.))-1.+s.occ,0.,1.);
   return dif+rf*(s.F0*ab.x+ab.y)*so+spec*mix(1.,s.occ,.6);
 }`
@@ -138,7 +138,7 @@ void sol(inout vec3 alb,inout float met,inout float r,inout vec3 N,inout float e
   alb*=1.-.42*li*(1.-met*.6); r=mix(r,.20+.12*F,li*.85); N=normalize(mix(N,Ng,li*.4));
   float fond=smoothstep(0.,.07,e); alb*=1.-fl*mix(.45,.72,fond); met*=1.-fl; r=mix(r,.03,fl);
   if(fl>0.){ vec2 o=uRiche>.5?rides(w)*.07+(vec2(F,bruit2((w+uTemps*.05)*1.7+9.))-.5)*.012:vec2(0.); N=normalize(mix(N,vec3(o.x,1.,o.y),fl)); }
-  eau=max(fl,li*.3); miroir=vec2(fl,irradiance(S,vec3(0.,1.,0.)));
+  eau=max(fl,li*.3); miroir=vec2(fl,uRiche>.5?irradiance(S,vec3(0.,1.,0.)):-1.);   // -1 : qualité légère, la part de ciel vient de eclairer
 }
 #endif
 void main(){
