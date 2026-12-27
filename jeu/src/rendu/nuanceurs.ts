@@ -131,8 +131,8 @@ export const BRUME_F = COMMUN + /* glsl */`
 in vec2 vU; uniform sampler2D tZ; uniform mat4 uInv; uniform int uPas; uniform float uLoin; layout(location=0) out vec4 o0;
 uniform vec4 uLp[${NB_LAMPES}],uLc[${NB_LAMPES}],uLd[${NB_LAMPES}]; uniform int uNbL; uniform float uFumeeAlb;
 void main(){ float z=texture(tZ,vU).r; vec4 h=uInv*vec4(vU*2.-1.,z*2.-1.,1.); vec3 P=h.xyz/h.w,D=P-uCam; float L=length(D); D/=L; bool fond=z>=1.; L=fond?uLoin:min(L,uLoin); float g=grain(gl_FragCoord.xy); vec3 S=vec3(0.); float T=1.,t0=0.; float n=float(uPas);
-  for(int i=0;i<uPas;i++){ float u=(float(i)+1.)/n,t1=L*u*u*(.35+.65*u)/(1.)*1.; t1=L*mix(u*u,u,.25); float dt=t1-t0,t=t0+dt*g; vec3 p=uCam+D*t; float ro=densite(p.y); ro*=mix(1.,.45+1.1*bruit(p*vec3(.11,.17,.11)+vec3(uTemps*.09,-uTemps*.05,uTemps*.04)),uBrume.w); vec3 l=lueurBrume(p,D);
-    for(int k=0;k<uNbL;k++){ vec3 e=uLp[k].xyz-p; float d2=dot(e,e),dl=sqrt(d2),po=uLp[k].w; if(dl<po){ float w=uLc[k].a<0.?1.:.8*smoothstep(8.,1.,dl); if(uLd[k].w>-.99) w*=smoothstep(uLd[k].w-.06,mix(uLd[k].w,1.,.4),dot(-e,uLd[k].xyz)/dl); l+=uLc[k].rgb/max(d2,.12)*.0796*(1.-dl/po)*w; } }
+  for(int i=0;i<uPas;i++){ float u=(float(i)+1.)/n,t1=L*u*u*(.35+.65*u)/(1.)*1.; t1=L*mix(u*u,u,.25); float dt=t1-t0,t=t0+dt*g; vec3 p=uCam+D*t; float ro=densite(p.y); ro*=mix(1.,.45+1.1*bruit(p*vec3(.11,.17,.11)+vec3(uTemps*.09,-uTemps*.05,uTemps*.04)),uBrume.w); vec3 mo=moyennes(p),l=mo.x*uCiel+mo.y*uAmbre*.62+mo.z*uFeu;
+    for(int k=0;k<uNbL;k++){ vec3 e=uLp[k].xyz-p; float d2=dot(e,e),dl=sqrt(d2),po=uLp[k].w; if(dl<po){ float w=uLc[k].a<0.?1.:.5*smoothstep(8.,1.,dl); if(uLd[k].w>-.99) w*=smoothstep(uLd[k].w-.06,mix(uLd[k].w,1.,.4),dot(-e,uLd[k].xyz)/dl); l+=uLc[k].rgb/max(d2,.12)*.0796*(1.-dl/po)*w; } }
     float a=exp(-ro*dt); S+=T*l*uFumeeAlb*(1.-a); T*=a; t0=t1; if(T<.004) break; }
   if(fond) T*=1.; o0=vec4(S,T); }`
 export const COMPOSE_F = COMMUN + /* glsl */`

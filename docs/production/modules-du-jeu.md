@@ -13,7 +13,7 @@ Le coeur (`jeu/src/noyau/jeu.ts`) charge le quartier, tient le temps, la caméra
 
 ## Essayer
 `cd jeu && MODULES=<ton module>[,<autres>] JEU_TMP=<scratchpad>/<ton module> TAILLE=256 node outils/filmer.mjs <sortie.jpg> '<vue json>' ...`
-Compter 25 à 60 s. Une vue : `{"nom","l":640,"h":360,"pos":[x,y,z],"cible":[x,y,z],"fov","heure","avance":secondes simulées,"images":4,"joueur":[x,y,z,cap°],"js":"code évalué dans la page avant l'image ; sa valeur est affichée","sans":true}`. `window.jeu` donne accès à tout (`jeu.avancer(.05)` avance d'un pas sans dessiner). Les lignes de console qui commencent par `>` sont affichées. Beaucoup de pièces sont encore des volumes de secours : elles seront remplacées toutes seules.
+Compter 25 à 60 s, plus l’attente si deux essais tournent déjà. Une vue : `{"nom","l":640,"h":360,"pos":[x,y,z],"cible":[x,y,z],"fov","heure","avance":secondes simulées,"images":4,"joueur":[x,y,z,cap°],"js":"code évalué dans la page avant l'image ; sa valeur est affichée","sans":true}`. `window.jeu` donne accès à tout (`jeu.avancer(.05)` avance d'un pas sans dessiner). Les lignes de console qui commencent par `>` sont affichées. Beaucoup de pièces sont encore des volumes de secours : elles seront remplacées toutes seules.
 La machine est partagée : un seul essai à la fois, jamais en boucle automatique.
 
 ## Repères utiles
