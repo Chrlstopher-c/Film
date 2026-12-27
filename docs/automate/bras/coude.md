@@ -8,7 +8,7 @@ Le coude plie l'avant-bras de 0° (tendu) à 120°. C'est l'articulation de forc
 ### Le couple suit le poids
 Le vérin, articulé sur l'humérus à 265 mm de l'axe, pousse directement un maneton de 55 mm. Sa longueur est L = √(265² + 55² − 2 × 265 × 55 × cos ψ), où ψ est l'angle entre l'humérus et la manivelle. Le bras de levier utile est h = 265 × 55 × sin ψ / L. La flexion φ vaut ψ − 5,5°.
 
-Besoin : 100 × 9,81 × 0,335 × sin φ, plus 8 N·m pour les 5 kg d'avant-bras, poignet et main.
+Besoin : 100 × 9,81 × 0,335 × sin φ, plus 8 N·m pour les 6 kg d'avant-bras, poignet et main.
 
 | Flexion φ | Longueur (mm) | h (mm) | Couple disponible (N·m) | Couple demandé (N·m) |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Besoin : 100 × 9,81 × 0,335 × sin φ, plus 8 N·m pour les 5 kg d'avant-bras,
 | 90° | 275,8 | 52,6 | 338 | 337 |
 | 120° | 300,3 | 39,5 | 254 | 292 |
 
-Le maximum, h = 55 mm et 354 N·m (K-H04), tombe à 72°. À 90° il reste 338 N·m : la charge nominale est tenue sans réserve. Au-delà de 90°, elle retombe à 85 kg.
+Le maximum, h = 55 mm et 354 N·m (K-H04), tombe à 72°. À 90° il reste 338 N·m : la charge nominale est tenue sans réserve. À 120°, elle retombe à 87 kg.
 
 Près de l'extension, le levier est presque nul. C'est sans conséquence humérus vertical, où le poids ne tire pas encore. Bras tendu à l'horizontale, en revanche, le coude ne peut pas ramener une charge : il faut d'abord baisser l'épaule.
 

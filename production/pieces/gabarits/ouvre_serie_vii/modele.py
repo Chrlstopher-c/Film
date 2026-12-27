@@ -204,7 +204,7 @@ for s in H:
             m = 'fer_blanc' if (s, i) == (1, 2) else 'tole'; lame_tablier(s, i, y0, z0, y1, z1, w0, w1, m)
             for u in (.12, .5, .88): x = s*(.35+w0*u); y = y0+3.6*u**2.6+.1; bar('Charnon', (x-1.2,y-.25,z0-.6), (x+1.2,y-.25,z0-.6), .55, LAI if i else 'fer_noir', n=7)
             pr = [V3((s*(.35+w1*u), y1+3.6*u**2.6-.02+(z0-z1)*0, z1+.95)) for u in np.linspace(.05, .97, 9)]; riv(pr, [(s*u*.6,-1,0) for u in np.linspace(.05, .97, 9)], .3, 'acier')
-with pris(TAB[-1][0]): p = V3((-8.,-13.6,90.6)); plaquette(p, (-.12,-1,-.06), [(.55,'D-14',1.6), (-1.,'VANNES',.8)], 6.6, 4., LAM)
+with pris(TAB[-1][0]): p = V3((-8.,-13.5,90.6)); boite('Cale_plaque', p+UY*.3, (5,.8,2.4), 'acier', .1); plaquette(p, (-.12,-1,-.06), [(.55,'D-14',1.6), (-1.,'VANNES',.8)], 6.6, 4., LAM)
 with pris(TAB[1][1]): F = base3((9.6,-13.9,74.4), UX, (.18,-1,-.06)); plaque('Rustine', [[(-3.6,-3), (2.6,-3.4), (3.8,1.6), (1,3.2), (-3.2,2.4)]], .3, F, 'cuivre', .06); riv([F@V3((x,y,.15)) for x, y in ((-3,-2.4), (0,-2.6), (2.1,-2.8), (3,1.4), (.8,2.6), (-2.6,1.9))], [(.18,-1,-.06)]*6, .3, 'acier')
 with pris(LIV):
     tuyau('Chainette', [(12.4,-7,98.4), (17.6,-7,99), (18.8,-7,98.2), (18.8,-7,95.6)], .18, 'acier', lisse=False, n=4); boite('Livret', (18.8,-7,90.6), (1.5,7,10), 'fer_blanc', .25); boite('Dos_livret', (18.8,-10.3,90.6), (1.9,1.,10.2), 'peinture_rouge', .2); F = base3((19.57,-6.8,91.6), UY, UX); mot('LIVRET', F@T4(0,1.6,0), 1.5); mot('4 200 TH', F@T4(0,-1.2,0), 1.1)
@@ -321,14 +321,16 @@ with pris(TETE):
     # hublot temporal : balancier et rouage (K-C05)
     F = repere(HUB+UX*.6, -UX); tour('Anneau_hublot', [(5.4,-.9), (5.4,.5), (5,.8), (4.5,.8), (4.3,.4), (4.3,-1.2)], F, LAI, 24); tour('Fond_hublot', [(4.4,0), (0,0)], F@T4(0,0,-1.1), 'fonte', 16); tour('Verre_hublot', [(4.4,0), (2.4,.22), (0,.3)], F@T4(0,0,.35), 'verre', 16)
     for k in range(8): q = F@V3((4.95*math.cos(k*.785), 4.95*math.sin(k*.785), .68)); tour('Vis', [(.26,-.1), (.24,.14), (0,.18)], repere(q, -UX), 'acier', 5)
-    B = F@T4(.5,.7,-.35); bal = tour('Balancier', [(2.5,-.14), (2.8,-.14), (2.8,.14), (2.5,.14), (2.5,-.14)], B, LAI, 18); ax = oscillant(bal, 1.9, 2.5)
+    B = F@T4(.5,.7,-.35); bar('Axe_balancier', B@V3((0,0,-1)), B@V3((0,0,.5)), .22, 'acier_poli', 6); bal = tour('Balancier', [(2.5,-.14), (2.8,-.14), (2.8,.14), (2.5,.14), (2.5,-.14)], B, LAI, 18); ax = oscillant(bal, 1.9, 2.5)
     with pris(ax): [bar('Rayon', B@V3((2.6*math.cos(a), 2.6*math.sin(a), 0)), B@V3((-2.6*math.cos(a), -2.6*math.sin(a), 0)), .14, LAI, n=4) for a in (.3,)]; riv([B@V3((2.95*math.cos(a), 2.95*math.sin(a), 0)) for a in np.arange(8)*.785], [B.to_3x3()@V3((math.cos(a), math.sin(a), 0)) for a in np.arange(8)*.785], .16, 'acier')
     tuyau('Spiral', [B@V3((r*math.cos(a), r*math.sin(a), .1)) for a, r in zip(np.linspace(0, 15, 34), np.linspace(.3, 1.7, 34))], .05, 'acier', lisse=False, n=3); C1 = F@T4(-2.,-1.6,-.75); dent('Rouage_20', .1, 20, .25, C1, LAM, .1, trou=.6); C2, ph = engrener(C1, .1, 20, 14, rad(75)); dent('Rouage_14', .1, 14, .3, C2@Matrix.Rotation(ph, 4, 'Z'), 'acier', -.1*20/14, vif=True, trou=.15); bar('Coq', B@V3((0,-3.6,.32)), B@V3((0,.6,.32)), .3, LAM, n=5)
     for g in (C1, C2): bar('Pivot', g@V3((0,0,-.5)), g@V3((0,0,.25)), .16, 'acier_poli', n=5)
     # tourillons de mâchoire
     for s in H: art(MACH.matrix_world.translation+V3((s*8.4,0,0)), UX, 1.5, 1.6, 'bronze', 10, False, 0)
 with pris(OEIL):
-    F = repere(OEIL_P, -UY); tour('Barillet', [(4.05,-2.4), (4.05,.4), (3.7,.6), (3.7,2.2), (4.15,2.4), (4.15,3.7), (3.85,4), (3.05,4), (3.05,3.2), (3.9,3.), (3.9,1.4)], F, LAI, 24); tour('Chambre', [(3.9,0), (0,0)], F@T4(0,0,1.3), 'trou', 14); tour('Lampe_annulaire', [(1.6,1.5), (1.9,2.), (2.9,2.), (3.3,1.5)], F, 'lueur', 18); tour('Doublet', [(1.45,1.4), (1.45,2.1), (1.,2.45), (0,2.6)], F, 'verre_ambre', 12); tour('Pupille', [(.95,2.4), (0,2.75)], F, 'trou', 10)
+    F = repere(OEIL_P, -UY); tour('Barillet', [(4.05,-2.4), (4.05,.4), (3.7,.6), (3.7,2.2), (4.15,2.4), (4.15,3.7), (3.85,4), (3.05,4), (3.05,3.2), (3.9,3.), (3.9,1.4)], F, LAI, 24); tour('Chambre', [(3.9,0), (0,0)], F@T4(0,0,1.3), 'trou', 14); tour('Lampe_annulaire', [(1.4,1.25), (1.9,2.), (2.9,2.), (3.3,1.25)], F, 'lueur', 18); tour('Doublet', [(1.45,1.2), (1.45,2.1), (1.,2.45), (0,2.6)], F, 'verre_ambre', 12); tour('Pupille', [(.95,2.4), (0,2.75)], F, 'trou', 10)
+    tour('Couronne_iris', [(3.4,2.62), (3.4,2.74), (4.,2.74)], F, 'acier', 14)
+    for i in range(9): a = i*2*math.pi/9; bar('Goujon', F@V3((3.52*math.cos(a), 3.52*math.sin(a), 2.6)), F@V3((3.52*math.cos(a), 3.52*math.sin(a), 3.12)), .16, 'acier_poli', 4)
     for k in range(24): a = k*math.pi/12; q = F@V3((4.15*math.cos(a), 4.15*math.sin(a), 3.05)); bloc('Moletage', base3(q, F.to_3x3()@V3((math.cos(a), math.sin(a), 0)), -UY), .3, .3, 1.1, LAI) if k % 2 else None
     for i in range(9):
         a = i*2*math.pi/9; L_ = pivot(f'lame_iris_{i}', F@V3((3.45*math.cos(a), 3.45*math.sin(a), 2.72)), OEIL, -UY, UX); IRIS.append(L_); C = [(3.7*math.cos(a+t), 3.7*math.sin(a+t)) for t in np.linspace(-.12, 1.15, 5)]+[(r*math.cos(a+t), r*math.sin(a+t)) for t, r in ((1.2,2.6), (.95,2.0), (.6,1.85), (.25,2.1), (-.08,2.9))]
@@ -476,7 +478,7 @@ def recharge(t):
 cycle('recharge', 6., recharge)
 
 if os.environ.get('COMPTE'): import controle; exec(compile(open(controle.__file__).read().replace('r[:7]', 'r[:99]'), 'controle', 'exec'), controle.__dict__)
-exporter(dict(titre='Ouvré de série VII', espece='Gabarit commun', metier='Vannier de service, district 14', matricule='VII-6283', resume='L\'ouvrier de rue le plus courant : un œil payé, une orbite bouchée, une clé à volant à la ceinture et 145 kg de laiton à rembourser.', fiche='docs/bestiaire/gabarits/README.md', masse_kg=145, voix='nasale, seize anches'), taille=(0, 0, 184))
+exporter(dict(titre='Ouvré de série VII', espece='Gabarit commun', metier='Vannier de service, district 14', matricule='VII-6283', resume='L\'ouvrier de rue le plus courant : un œil payé, une orbite bouchée, une clé à volant à la ceinture et 145 kg de laiton à rembourser.', fiche='docs/bestiaire/gabarits/README.md', masse_kg=145, voix='nasale, seize anches'), taille=(0, 0, 184), tolerer=('Texte', 'Chiffre', 'Graduation'))   # peinture et frappe : sans épaisseur, elles ne « touchent » pas au sens du calcul
 if os.environ.get('COMPTE'):                          # décompte des facettes par organe, pour tenir le budget
     dg = bpy.context.evaluated_depsgraph_get(); D = {}
     for o in bpy.context.scene.objects:

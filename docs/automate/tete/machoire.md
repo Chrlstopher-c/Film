@@ -8,7 +8,7 @@ Cinq questions (R-M01). Source : batterie 24 V (K-E10). Transformation : deux pe
 
 ## Principe et calcul
 
-**Clapet.** Masse 0,9 kg (local), centre à 60 mm du pivot : couple de pesanteur 0,9 × 9,81 × 0,06 = 0,53 N·m ; ressort d'ouverture 0,30 N·m (local). Total 0,83 N·m. Câble tiré à 30 mm du pivot : 28 N. Ouverture maximale 25°, course de câble 30 × 0,436 = 13,1 mm, dans les 18 mm de la [gaine du cou](../vapeur-et-echappement/tuyauterie-du-cou.md). Frottement de gaine sur 180°, μ = 0,10 : facteur 1,37, soit 38 N au treuil. Fermeture en 0,15 s : environ 3,3 W.
+**Clapet.** Masse 0,9 kg (local), centre à 60 mm du pivot : couple de pesanteur 0,9 × 9,81 × 0,06 = 0,53 N·m ; ressort d'ouverture 0,30 N·m (local). Total 0,83 N·m. Câble tiré à 30 mm du pivot : 28 N. Ouverture maximale 25°, course de câble 30 × 0,436 = 13,1 mm, portée par le [Bowden de mâchoire](../vapeur-et-echappement/tuyauterie-du-cou.md) à travers le cou. Frottement de gaine sur 180°, μ = 0,10 : facteur 1,37, soit 38 N au treuil. Fermeture en 0,15 s : environ 3,3 W.
 
 Le treuil est au tronc : chaque watt dissipé dans la tête coûte de l'eau.
 
@@ -16,7 +16,7 @@ Le treuil est au tronc : chaque watt dissipé dans la tête coûte de l'eau.
 
 **Voyelles.** La caisse (0,6 L, local) est un résonateur : f = c / 2π × √(A / V·L). L'ouverture A dépend de l'angle du clapet (fente de 100 × 90 × sin θ, col L = épaisseur + 1,7 √(A/π), local). À 3° : 307 Hz, son sourd. À 10° : 430 Hz. À 25° : 547 Hz, clair. La même note change de couleur avec l'angle.
 
-**Anches.** Lame encastrée : f = 0,1615 × h / L² × √(E/ρ). Laiton, E = 100 GPa, ρ = 8 500 kg/m³. 220 Hz : h = 0,20 mm, L = 22,4 mm. Aux aigus, L descend à 14 mm. Seize notes, huit par octave : c'est la gamme de la Fonderie (local), celle que lit le [peigne d'écoute](oreille-et-hublot.md).
+**Anches.** Lame encastrée : f = 0,1615 × h / L² × √(E/ρ). Laiton, E = 100 GPa, ρ = 8 500 kg/m³. 220 Hz : h = 0,20 mm, L = 22,4 mm. À épaisseur égale, l'anche la plus aiguë, à 807 Hz, mesure 11,7 mm. Seize notes, huit par octave : c'est la gamme de la Fonderie (local), celle que lit le [peigne d'écoute](oreille-et-hublot.md).
 
 ## Pièces
 
@@ -78,7 +78,7 @@ Le treuil est au tronc : chaque watt dissipé dans la tête coûte de l'eau.
 |---|---|
 | Fonction | Donner les notes ; une soupape par anche, ouverte par un électro-aimant |
 | Matière | Sommier de porcelaine, anches de laiton, soupapes à feuillard |
-| Cotes (mm) | 120 × 40 × 14 ; anches de 14 à 22,4 de long |
+| Cotes (mm) | 120 × 40 × 14 ; anches de 11,7 à 22,4 de long |
 | Liaison | Quatre vis fendues ; seize fils depuis les [relais](../regulateur/relais-et-commande.md) |
 | Mouvement | Soupape levée de 1 mm, jusqu'à deux notes ensemble |
 | Usure visible | Anches marquées de coups de lime d'accord ; suie sur les graves |

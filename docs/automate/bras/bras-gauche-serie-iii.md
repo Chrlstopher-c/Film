@@ -1,7 +1,7 @@
 # AUT-BRAS-GAUCHE : Bras gauche de série III
 
 ## Fonction
-Le bras gauche pèse 17 kg (K-C02), date de l'an 52 et appartient à un autre moule que le reste du côté droit (K-C03). Il est en fer noir riveté et n'a ni vérin ni huile : chaînes, câbles, roues et contrepoids. Il lève moins, **un geste à la fois**, mais tient sans énergie.
+Le bras gauche pèse 17 kg (K-C02), date de l'an 52 et sort d'un autre moule que tout le côté droit (K-C03). Il est en fer noir riveté et n'a ni vérin ni huile : chaînes, câbles, roues et contrepoids. Il lève moins, **un geste à la fois**, mais tient sans énergie.
 
 Sa force vient d'un arbre carré fourni par les [adaptateurs d'énergie](../couture-des-deux-moities/adaptateurs-d-energie.md) : 60 N·m à 60 tr/min (local), soit 377 W.
 
@@ -103,7 +103,7 @@ Vis à un filet, rapport 30, angle d'hélice 5,7° : irréversible, rendement 45
 |---|---|
 | Fonction | annule le poids de l'avant-bras à tout angle |
 | Matière | tambour en colimaçon de fer, câble d'acier Ø 3, poids de fonte, deux guides |
-| Cotes (mm) | gorge de rayon 30 ; spirale de rayon 15 à 126 ; poids 5 kg, course 400 |
+| Cotes (mm) | gorge de rayon 30 ; spirale de rayon 15 à 127 ; poids 5 kg, course 400 |
 | Liaison | le long du dos gauche, relié à la gorge de la roue de coude |
 | Mouvement | le tambour fait deux tiers de tour, le poids descend quand le coude plie |
 | Usure visible | guides lustrés, bords du poids mordus de chocs |

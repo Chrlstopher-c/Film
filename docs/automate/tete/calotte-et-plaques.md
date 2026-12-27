@@ -4,7 +4,7 @@
 
 La calotte porte les organes, les isole et les rend accessibles. Deux fabrications se rejoignent au milieu : à droite, des plaques de laiton de série VII, minces, vissées, qui s'ouvrent une à une ; à gauche, une coque de fer noir de série III, épaisse, rivetée, pensée pour recevoir des coups et du feu (K-C03). La couture descend du front au menton, puis continue sur le corps.
 
-Cinq questions (R-M01). Source : aucune, sauf la bascule tirée par câble depuis le tronc. Transformation : levier sur la rotule de nuque. Mouvement : hochement et inclinaison. Rejet : chaleur à travers l'isolant, craquements. Entretien : vis contrôlées, rotule huilée.
+Cinq questions (R-M01). Source : aucune, sauf la bascule tirée par câble depuis le tronc. Transformation : poulie sur la rotule de nuque. Mouvement : tangage et lacet. Rejet : chaleur à travers l'isolant, craquements. Entretien : vis contrôlées, rotule huilée.
 
 ## Principe et calcul
 
@@ -14,7 +14,7 @@ Cinq questions (R-M01). Source : aucune, sauf la bascule tirée par câble depui
 
 **Dilatation de la couture.** Laiton 19 × 10⁻⁶ /K, fer 12 × 10⁻⁶ /K (local). Sur 300 mm et 75 K d'écart entre la rue et le foyer : (19 − 12) × 10⁻⁶ × 300 × 75 = 0,16 mm. Des trous ronds cisailleraient les boulons : le côté laiton est percé oblong, avec 0,4 mm de jeu, et serré par rondelles-ressorts. Quand le 0417 sort au froid, les boulons glissent par à-coups : tac, tac, pendant deux minutes.
 
-**Bascule.** Centre de masse à 90 mm de la rotule (local), à 25° d'inclinaison : 9 × 9,81 × 0,09 × sin 25° = 3,4 N·m. Câble à 40 mm : 84 N, soit 115 N à l'entrée de la gaine avec le facteur 1,37 ([tuyauterie du cou](../vapeur-et-echappement/tuyauterie-du-cou.md)). Un ressort de nuque porte la moitié (local).
+**Bascule.** Centre de masse à 30 mm en avant de la rotule (local) : couple 2,7 N·m. Sur une poulie de rayon 35, le Bowden tire 76 N, soit 89 N à l'entrée de la gaine avec le facteur 1,17 ([tuyauterie du cou](../vapeur-et-echappement/tuyauterie-du-cou.md)). Le ressort de rappel arrière, plus fort que le poids, relève la tête quand le câble se détend.
 
 ## Pièces
 
@@ -26,7 +26,7 @@ Cinq questions (R-M01). Source : aucune, sauf la bascule tirée par câble depui
 | Matière | Acier au creuset, socle de bronze phosphoreux (K-M07) |
 | Cotes (mm) | Méplats 10 × 4 : un bandeau, deux arceaux ; cuvette Ø 36 |
 | Liaison | Boulonnés entre eux ; cuvette sur la boule du sommet de [colonne](../ossature/bassin-et-colonne.md) |
-| Mouvement | Hochement 25° en avant, 15° en arrière, inclinaison 20° (local) |
+| Mouvement | Tangage ±30°, lacet ±75° (local) |
 | Usure visible | Cuvette polie en croissant avant : il passe ses journées penché sur la grille |
 | Son | Soupir d'huile à la rotule |
 | Défaillance | Ressort de nuque rompu : la tête tombe en avant, il la retient d'une main |

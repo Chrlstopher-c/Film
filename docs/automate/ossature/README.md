@@ -41,7 +41,7 @@ flowchart TB
 | Sortie | Charge du tronc aux logements de hanche | [hanche](../jambe/hanche.md) |
 | Sortie | Appuis de l'accumulateur et de la batterie | [accumulateur](../energie-embarquee/accumulateur-vapeur.md), [batterie](../energie-embarquee/batterie-nickel-fer.md) |
 | Sortie | Platine des trois cheminées (K-C06) | [cheminées dorsales](../vapeur-et-echappement/cheminees-dorsales.md) |
-| Passage | Arbre de remontage et flexibles par le centre de la couronne | [barillet](../regulateur/barillet-et-remontage.md) |
+| Passage | Flexible de remontage et flexibles d'huile par le centre de la couronne | [barillet](../regulateur/barillet-et-remontage.md) |
 | Couture | Vis, alésage en ligne, désaccords entre séries | [flasques et boulonnerie](../couture-des-deux-moities/flasques-et-boulonnerie.md), [désaccords](../couture-des-deux-moities/desaccords-mecaniques.md) |
 
 Aucune vapeur vive ne franchit la colonne ni la couronne (R-M05) : accumulateur et multiplicateur sont tous deux au-dessus, sur le même solide.

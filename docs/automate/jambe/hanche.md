@@ -90,7 +90,7 @@ Un joint à croisillon seul ne supporterait pas 100° de flexion. Deux renvois c
 | Cotes (mm) | 430 entre axes, plats 40 × 8 écartés de 90 ; 72 MPa sous 306 N·m |
 | Liaison | Vis fendues ; soufflet de toile d'amiante goudronnée au pli de hanche, deux colliers |
 | Mouvement | Rigide |
-| Usure | Arêtes polies par le tablier du chauffeur |
+| Usure | Arêtes polies par le tablier d'amiante du chauffeur |
 | Son | Tinte quand une pelle le heurte |
 | Défaillance | Entretoise desserrée : grincement à chaque appui |
 

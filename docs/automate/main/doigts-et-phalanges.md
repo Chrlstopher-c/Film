@@ -65,7 +65,7 @@ Largeur 20 mm, entraxe des doigts 22 mm. Cotes locales.
 | Matière | Laiton 70/30, quatre lumières, bague en bronze phosphoreux |
 | Cotes (mm) | Ø 32 à l'axe du câble ; largeur 8 ; alésage 10 ; gorge de rayon 0,7 |
 | Liaison | Folle sur l'arbre des jointures, entre les deux flasques proximales |
-| Mouvement | La course du doigt la fait tourner de 131° ; elle revient à l'ouverture |
+| Mouvement | La course du doigt la fait tourner de 132° ; elle revient à l'ouverture |
 | Usure visible | Gorge brillante, lumières bouchées de suie, ailes polies |
 | Son | Ronron bref ; couine à sec |
 | Défaillance | Bague grippée : le câble frotte sur une roue arrêtée, le doigt devient lent et le moteur chauffe |
@@ -146,7 +146,7 @@ Pince du pouce : bras de 11 + 36 × cos 20° = 44,8 mm, T = (140 × 0,0448 + 0,2
 - Biellette tordue : la redresser à froid ; faute de tige, la remplacer par un fil d'acier triplé qui bloque la DIP à 25°.
 
 ## Pour la 3D
-Générateur de doigt paramétrique (longueurs, rayons, largeur) à ajouter à [generateurs-parametriques.md](../../production/pipeline/generateurs-parametriques.md) ; mailles par le même outillage (R-P04). Détail à 10 cm : anneaux, têtes fendues, lettres. Animation : une valeur de fermeture pilote MCP (0 à 70° sur la première moitié), PIP (0 à 90° sur la seconde), DIP = 2/3 de PIP, réa du même angle que la MCP, puis encore 62° pendant la PIP (131° en tout).
+Générateur de doigt paramétrique (longueurs, rayons, largeur) à ajouter à [generateurs-parametriques.md](../../production/pipeline/generateurs-parametriques.md) ; mailles par le même outillage (R-P04). Détail à 10 cm : anneaux, têtes fendues, lettres. Animation : une valeur de fermeture pilote MCP (0 à 70° sur la première moitié), PIP (0 à 90° sur la seconde), DIP = 2/3 de PIP, réa du même angle que la MCP, puis encore 62° pendant la PIP (132° en tout).
 
 ## Un détail qui raconte
 Le réa de l'annulaire n'est pas de série. On l'a tourné dans un petit volant de vanne réformé de la Chaudière-mère : entre deux lumières on lit encore la moitié d'une flèche et « OUVR ». Chaque fois que le 0417 ferme le poing, la flèche tourne à rebours de ce qu'elle annonce.

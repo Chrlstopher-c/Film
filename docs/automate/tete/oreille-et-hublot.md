@@ -114,7 +114,7 @@ Conséquence : il comprend les Ouvrés, mais une plainte de métal ou une fuite 
 ## Pour la 3D
 
 - [Générateurs paramétriques](../../production/pipeline/generateurs-parametriques.md) : cor par balayage exponentiel, peigne par loi de longueur, vis (R-P04).
-- Balancier Ø 52 à ±46° et 2,5 Hz, jamais interpolé à vitesse réduite ; reflet ambre sur le verre.
+- [Balancier](../regulateur/echappement-et-balancier.md) Ø 56 à 2,5 Hz, amplitude ±250° en marche normale (290° ressort plein, 200° en fin de réserve), jamais interpolé à vitesse réduite ; reflet ambre sur le verre.
 - À 10 m : disque lumineux et spirale du cor. À 10 cm : grains et pastilles.
 
 ## Un détail qui raconte

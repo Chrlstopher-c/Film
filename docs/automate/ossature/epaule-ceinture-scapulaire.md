@@ -6,7 +6,7 @@
 
 Porter les bras, amortir la prise d'une charge et la rendre visible. La ceinture n'est pas un cadre fermé : ce sont deux consoles, chacune pivotant sur un axe qui court d'avant en arrière, à 60 mm de la couture (local), et posée sur un ressort. Sous le poids, l'épaule descend. Les trois mouvements du bras appartiennent à [l'épaule du bras](../bras/epaule.md). Masse : 4,5 kg (K-C02).
 
-**Cinq questions (R-M01).** Source : le poids porté. Transformation : un ressort. Mouvement : basculement de quelques degrés. Rejet : un peu de chaleur entre lames et rondelles. Entretien : suif minéral entre les lames chaque semaine, coup d'œil à la réglette à chaque prise de poste.
+**Cinq questions (R-M01).** Source : le poids porté. Transformation : un ressort. Mouvement : basculement de quelques degrés. Rejet : un peu de chaleur entre lames et rondelles. Entretien : graisse minérale entre les lames chaque semaine, coup d'œil à la réglette à chaque prise de poste.
 
 ## Principe et calcul
 

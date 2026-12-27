@@ -53,7 +53,7 @@ flowchart LR
 | Prise | cinq doigts, 140 N au pincement (K-H08) | trois mors, 36 kg, tient à froid |
 | Sans pression ni courant | coude verrouillé, levée retenue par clapet | rochets, vis irréversible |
 
-Masses du bras droit (local) : épaule 5,6 ; humérus et vérin de coude 3,4 ; avant-bras 2,2 ; poignet 1,6 ; main 1,2. Masses du gauche (local) : ossature et capotage 5,8 ; roues, chaînes et boîte 3,6 ; poignet et pince 2,6 ; contrepoids 5.
+Masses du bras droit (local) : épaule 5,0 ; humérus et vérin de coude 3,0 ; avant-bras, cassette de main comprise, 3,1 ; poignet 1,6 ; main 1,3. Masses du gauche (local) : ossature et capotage 5,8 ; roues, chaînes et boîte 3,6 ; poignet et pince 2,6 ; contrepoids 5.
 
 À deux mains, la charge est posée dans la pince puis accompagnée par la droite : le gauche donne l'appui, le droit la force. Le tronc penche à droite sous l'effort, à gauche au repos, du côté le plus lourd.
 

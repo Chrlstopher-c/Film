@@ -76,7 +76,7 @@ G = {
  '5': [[(4,6),(0,6),(0,3.4),(3,3.4),(4,2.4),(4,1),(3,0),(0,0)]],
  '6': [[(3.6,6),(1,5),(0,3),(0,1),(1,0),(3,0),(4,1),(4,2.4),(3,3.4),(.6,3.4)]],
  '7': [[(0,6),(4,6),(1.4,0)]],
- '8': [[(1.75,3.1),(1,3.1),(0,4),(0,5),(1,6),(3,6),(4,5),(4,4),(3,3.1),(2.25,3.1)], [(1.75,2.9),(1,2.9),(0,2),(0,1),(1,0),(3,0),(4,1),(4,2),(3,2.9),(2.25,2.9)]],
+ '8': [[(1.75,6),(1,6),(0,5),(0,4),(1,3),(0,2),(0,1),(1,0),(1.75,0)], [(2.25,6),(3,6),(4,5),(4,4),(3,3),(4,2),(4,1),(3,0),(2.25,0)], [(.9,3),(3.1,3)]],
  '9': [[(.4,0),(3,1),(4,3),(4,5),(3,6),(1,6),(0,5),(0,3.6),(1,2.6),(3.4,2.6)]],
  '-': [[(.6,3),(3.4,3)]],
  "'": [[(2,6.2),(1.6,4.6)]],
@@ -121,9 +121,9 @@ boite('Fond', (0,0,5.6), (2*XP, 2*YP, .9), 'tole', .1)
 
 # ---------------- panneaux peints ; le flanc gauche a pris un coup (caisse lâchée sur une borne)
 def enfonce(u, v):
-    d = ((u-13)/9.)**2+((v-15)/7.)**2; return -1.1*np.exp(-d*1.6)*(1+.35*math.sin(u*.9+v*.6))
+    a = (u-13)*.83+(v-15)*.56; b = -(u-13)*.56+(v-15)*.83; return float(-1.5*np.exp(-(abs(a)/8.)**2-(abs(b)/3.4)**1.3)+.3*np.exp(-((b-4.5)/2.)**2-(a/6.)**2))
 for F, demi in ((AV, XP-.3), (AR, XP-.3), (DR, YP-.3)): boite('Panneau', (0, 27.5, -.25), (2*demi, 43.6, .5), 'peinture_verte', .08, Mx=F)
-nu, nv = 13, 9; us = np.linspace(-YP+.3, YP-.3, nu); vs = np.linspace(5.7, 49.3, nv); V = []; T = []
+us = [-YP+.3, -13, -1, 5, 8, 10.5, 12.5, 14.5, 17, 20, 23.5, YP-.3]; vs = [5.7, 9, 11.5, 13.5, 15.3, 17, 19, 22, 30, 49.3]; nu, nv = len(us), len(vs); V = []; T = []
 for j, v in enumerate(vs):
     for i, u in enumerate(us): V.append(tuple(GA@V3((u, v, enfonce(u, v)))))
 for j, v in enumerate(vs):
@@ -134,6 +134,15 @@ for j in range(nv-1):
         a = j*nu+i; T.append([a, a+1, a+nu+1, a+nu]); 
 T += [[N0+q for q in f[::-1]] for f in [[0, nu-1, N0-1, N0-nu]]]
 maillage('Panneau_cabosse', V, T, 'peinture_verte', lisse=60.)
+
+V = []; T = []
+for u0, v0, u1, v1, e in ((8.4, 11.9, 17.4, 18.0, .42), (10.8, 11.6, 15.6, 14.6, .2), (14.0, 17.3, 18.6, 20.0, .16)):
+    for i in range(5):
+        n = len(V)
+        for t, l in ((i/5, -1), ((i+1)/5, -1), ((i+1)/5, 1), (i/5, 1)):
+            u = u0+(u1-u0)*t; v = v0+(v1-v0)*t+l*e*math.sin(math.pi*(.1+.8*t)); V.append(tuple(GA@V3((u, v, enfonce(u, v)+.1))))
+        T.append([n, n+1, n+2, n+3])
+maillage('Eraflure', V, T, 'acier')
 
 # goussets aux quatre coins de chaque face, deux nervures sur les grandes
 for F, demi in ((AV, X-4.5), (AR, X-4.5), (DR, Y-4.5), (GA, Y-4.5)):
@@ -221,8 +230,8 @@ peinture('Marque_plomb', FP, [[(-.6,-.45), (-.08,-.45), (-.08,.5), (-.6,.3)], [(
 
 # ---------------- face avant : matricule, ancien matricule barré, rapiéçage, plaque poinçonnée
 pochoir('7-4482', AV, 0, 29.8, 11., gras=.17)
-pochoir('3-0917', AV, -29.5, 36.8, 2.9, 'laine_laitier', .08)
-peinture('Barre_rouge', AV, _ruban([(-37, 36.1), (-22, 37.6)], .75), 'peinture_rouge', .14)
+pochoir('3-0917', AV, 29.3, 37.6, 3.1, 'laine_laitier', .08, .16)
+peinture('Barre_rouge', AV, _ruban([(21.2, 36.9), (37.4, 38.5)], .55), 'peinture_rouge', .14)
 pochoir('CHARGE 150', AV, 0, 40., 4.2, gras=.17)
 pochoir('TARE 58', AV, -2.6, 17.6, 4., gras=.17)
 # rapiéçage : tôle rouillée boulonnée avec ce qu'on avait sous la main
@@ -234,9 +243,9 @@ tuyau('Reprise', [AV@V3(p) for p in ((-16.2, 20.6, 0), (-13.6, 23.0, .1), (-12.6
 # plaque de fabricant
 PQ = AV@Matrix.Translation((22.5, 16.2, .22))
 plaque('Plaque', [rectangle(22, 12.4, .6)], .5, PQ, 'laiton_mat', .12)
-pochoir('FONDERIE', PQ, 2.3, 3.8, 2.2, 'encre', .3, .13)
-pochoir('N 7-4482', PQ, 0, .1, 2.3, 'encre', .3, .13)
-pochoir('JEU 2  PAS 52', PQ, 0, -3.8, 1.5, 'encre', .3, .12)
+pochoir('FONDERIE', PQ, 2.3, 3.8, 2.2, 'encre', .3, .18)
+pochoir('N 7-4482', PQ, 0, .1, 2.3, 'encre', .3, .18)
+pochoir('JEU 2  PAS 52', PQ, 0, -3.8, 1.5, 'encre', .3, .16)
 # poinçon de la maison : le Moule fermé (deux coquilles, quatre évents, point de braise)
 Q = []
 for s in (1,-1): Q += [[(-7.8+s*u, v) for u, v in q][::s] for q in ([(.12,2.7), (1.5,3.0), (1.5,4.4), (.12,4.7)],)]
@@ -267,7 +276,7 @@ maillage('Craie', V, T, 'email_blanc')
 for F, demi in ((AV, 33.), (AR, 33.), (DR, 19.), (GA, 19.)):
     Q = []
     for u in rg.uniform(-demi, demi, 5 if demi > 25 else 3):
-        v0 = 45.45; l = float(rg.uniform(2.5, 9)); e = float(rg.uniform(.3, .8)); Q.append([(u-e/2, v0), (u-.06, v0-l), (u+.06, v0-l), (u+e/2, v0)])
+        v0 = 45.45; l = float(rg.uniform(2.5, 9)); e = float(rg.uniform(.2, .55)); Q.append([(u-e/2, v0), (u-.06, v0-l), (u+.06, v0-l), (u+e/2, v0)])
     for u in rg.uniform(-demi, demi, 3): Q.append([(u-1.8, 9.5), (u+2.2, 9.5), (u+.9, 9.5+float(rg.uniform(.7,1.6))), (u-.7, 9.5+float(rg.uniform(.5,1.2)))])
     peinture('Rouille', F, Q, 'tole_rouillee', .045)
 

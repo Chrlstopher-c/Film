@@ -1,7 +1,7 @@
 # AUT-BRAS-EPAULE : Épaule du bras droit
 
 ## Fonction
-L'épaule porte les 14 kg du bras (K-C02) avec trois axes, dans cet ordre depuis le tronc : **azimut** (rotor à palette et couronne), **levée** (vérin), **torsion** de l'humérus (crémaillère et couronne). Aucune vapeur n'y entre (R-M05) : huile à 80 bar seulement (K-H01). Masse de l'épaule : 5,6 kg (local). À l'image, elle est lente : le coude claque en une seconde (K-H06), l'épaule en met deux et demie.
+L'épaule porte les 14 kg du bras (K-C02) avec trois axes, dans cet ordre depuis le tronc : **azimut** (rotor à palette et couronne), **levée** (vérin), **torsion** de l'humérus (crémaillère et couronne). Aucune vapeur n'y entre (R-M05) : huile à 80 bar seulement (K-H01). Masse de l'épaule : 5,0 kg (local). À l'image, elle est lente : le coude claque en une seconde (K-H06), l'épaule en met deux et demie.
 
 ## Principe et calculs
 
@@ -61,7 +61,7 @@ Humérus vertical, la charge ne produit aucun couple de torsion. Bras levé de c
 | Liaison | pied sur la fourche, tête sur la manivelle de 90 clavetée à l'humérus |
 | Mouvement | 141 mm en 2,45 s ; clapet piloté en pied ([conduites](flexibles-et-conduites.md)) |
 | Usure visible | tige miroir sur les 141 premiers millimètres, mate au-delà |
-| Son | deux coups et demi du multiplicateur, audibles dans le dos |
+| Son | sept coups de multiplicateur, audibles dans la poitrine |
 | Défaillance | joint de tige qui perle ; une coulure brune descend le long du dos |
 
 ### AUT-BRAS-EPAULE-03 Rotor d'azimut à une palette

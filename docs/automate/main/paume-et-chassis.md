@@ -15,7 +15,7 @@ Dimensions hors tout : paume 100 × 96 × 30 mm, main ouverte 190 mm du poignet 
 
 À la pince, la résultante du câble sur un réa enroulé de 45° vaut 2 × 461 × sin 22,5° = 353 N : la marge réelle est large, sauf sans graisse.
 
-**Flasque.** Charge nominale 100 kg au bout du bras (K-H05) : 981 N à 70 mm de la face, moment 69 N·m. Deux vis travaillent à 32 mm de l'arête d'appui : 69 / (2 × 0,032) = 1 070 N par vis. Noyau d'une vis Ø 5 (filet à 55°, K-M05), environ 11 mm² : 97 MPa, confortable pour l'acier au creuset (K-M07).
+**Flasque.** Charge nominale 100 kg au bout du bras (K-H05) : 981 N à 70 mm de la face, moment 69 N·m. Flasque carrée de 40 aux cotes du [poignet](../bras/poignet.md). Deux vis travaillent à 34 mm de l'arête d'appui : 69 / (2 × 0,034) = 1 010 N par vis. Noyau d'une vis Ø 4 (filet à 55°, K-M05), environ 7,5 mm² : 135 MPa, tenable pour l'acier au creuset (K-M07).
 
 ## Pièces P4
 
@@ -98,7 +98,7 @@ Un quart de tour du godet au début de chaque quart suffit pour les quatre.
 |---|---|
 | Fonction | Liaison démontable avec la cage du différentiel |
 | Matière | Fer noirci ; quatre vis en acier au creuset |
-| Cotes (mm) | Ø 44 × 4 ; vis Ø 5 à tête carrée sur cercle de 34 ; goupille de centrage Ø 6 |
+| Cotes (mm) | 40 × 40 × 4 ; quatre vis Ø 4 à tête carrée sur cercle de 40 ; goupille de centrage Ø 6 ; passage Ø 10 pour le câble électrique |
 | Liaison | Sur le porte-satellites de [poignet.md](../bras/poignet.md) ; les gaines passent à l'extérieur, en boucle côté intérieur |
 | Mouvement | Suit la flexion (±60°) et la rotation (±90°) |
 | Usure visible | Coups de burin de repérage, peinture mangée sous les têtes |

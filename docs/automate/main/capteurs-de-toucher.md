@@ -18,7 +18,7 @@ Des grains serrés se touchent par davantage de points : la résistance baisse. 
 | 40 | 73 | 0,37 | 5,0 |
 | 140 | 36 | 0,18 | 5,1 |
 
-Six voies au repos ou en charge consomment moins de 0,8 W, pris sur les 12 W d'organes (K-E11).
+Chaque pont tire environ 9,4 mA sur ses deux branches : les six voies prennent 1,4 W sur les 12 W d'organes (K-E11).
 
 La courbe est très pentue sous 20 N et presque plate au-delà de 40 N, où le peson prend le relais : **le charbon pour le délicat, le ressort pour le fort**.
 

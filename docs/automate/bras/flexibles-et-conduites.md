@@ -52,7 +52,7 @@ Le bras droit loge la moitié des 1,4 L du corps (K-H09). Un flexible crevé vid
 | Fonction | distribue l'huile à la levée, l'azimut, la torsion et au coude |
 | Matière | bloc de laiton, tiroirs cylindriques d'acier rodés |
 | Cotes (mm) | bloc 150 × 70 × 45 ; tiroirs Ø 8, course ±3 ; arrivée raccordée au Ø 6 du multiplicateur |
-| Liaison | vissée sur l'omoplate ; chaque tiroir tiré par une bobine de [relais](../regulateur/relais-et-commande.md) |
+| Liaison | vissée sur l'omoplate ; chaque tiroir déplacé par l'huile d'un petit tiroir pilote que tire une [tringle de came](../regulateur/relais-et-commande.md) |
 | Mouvement | trois positions : monter, tenir, descendre |
 | Usure visible | quatre tiges-témoins qui dépassent et brillent |
 | Son | cliquetis sec : on entend l'intention avant le geste |
@@ -90,7 +90,7 @@ Le bras droit loge la moitié des 1,4 L du corps (K-H09). Un flexible crevé vid
 |---|---|
 | Fonction | passent l'huile dans les pivots d'azimut et de levée |
 | Matière | noyau d'acier rodé dans un manchon de bronze, deux gorges, coupelles à tresse |
-| Cotes (mm) | Ø 26 × 55, deux voies ; jeu 0,01 |
+| Cotes (mm) | Ø 26 × 55, deux voies par raccord, empilés à l'azimut ; jeu 0,01 |
 | Liaison | noyau sur la pièce fixe, manchon entraîné par un doigt |
 | Mouvement | suit le pivot |
 | Usure visible | auréole d'huile permanente : le 0417 a l'épaule grasse |
