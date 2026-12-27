@@ -137,9 +137,47 @@ def ossature():
 ossature()
 
 # =============================================================== 3. ENVELOPPE
+# ---------------- verrière sale : le ciel du jeu passe à travers le verre, de jour comme de nuit. Tirages à part pour ne rien déplacer ailleurs
+rv = np.random.default_rng(1743)
+SUIE = ('tole', 1.)
+def tache(L, f, n, pts, mat=SUIE, e=1.3):
+    """plaquette opaque posée sur la face intérieure d'un vitrage. f(u, v) -> point, n : normale vers la nef, pts : (u, v)"""
+    L.add(mat, [tuple(f(u, v)+n*e) for u, v in pts], [tuple(range(len(pts)))])
+def feuillard(L, a, b, w, n):
+    """fer plat : deux triangles suffisent à cette hauteur"""
+    c = n.cross(b-a).normalized()*(w/2); L.add('fer_noir', [tuple(a-c), tuple(b-c), tuple(b+c), tuple(a+c)], [(0, 1, 2, 3)])
+def coulure(L, f, n, u, v, lg, w, du, dv):
+    """suie qui descend depuis (u, v) : large en tête, déviée, finie en pointe. du, dv : un centimètre en u et en v"""
+    a, b = w/2*du, lg*dv; j = rv.uniform(-.3, .3)*a
+    tache(L, f, n, [(u-a, v), (u+a, v), (u+j, v-b), (u-a*.45+j, v-b*rv.uniform(.35, .6))])
+def carreau(L, f, n, u0, u1, v0, v1, W, H, casse=.08, tole=.14, ambre=.2, coul=.7, mat=None):
+    """un carreau de verre armé de la trame : intact, ambré de crasse, cassé, ou remplacé par de la tôle. W, H : taille en cm"""
+    du, dv = (u1-u0)/W, (v1-v0)/H; r = rv.random(); C = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+    if r < casse:                                                           # il reste des éclats pris dans le mastic
+        for k in rv.choice(4, 2, replace=False):
+            a, b, c = C[k], C[(k+1) % 4], C[k-1]; t, q = rv.uniform(.3, .8), rv.uniform(.2, .7); L.add('verre', [tuple(f(*a)), tuple(f(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t)), tuple(f(a[0]+(c[0]-a[0])*q, a[1]+(c[1]-a[1])*q))], [(0, 1, 2)])
+        return
+    if r < casse+tole:                                                      # rustine de tôle, débordante, un feuillard en travers
+        m = ('tole_rouillee', .9) if rv.random() < .4 else ('tole', .9); g = 2.5; T = [(u0-g*du, v0-g*dv), (u1+g*du, v0-g*dv), (u1+g*du, v1+g*dv), (u0-g*du, v1+g*dv)]
+        tache(L, f, n, T, m, 1.8); a, b = (0, 2) if rv.random() < .5 else (1, 3); feuillard(L, f(*C[a])+n*2.6, f(*C[b])+n*2.6, 6, n); return
+    g = mat or ('verre_ambre' if r > 1-ambre else 'verre'); L.add(g, [tuple(f(*c)) for c in C], [(0, 1, 2, 3)])
+    if rv.random() < coul:
+        for _ in range(1+(rv.random() < .2)): coulure(L, f, n, u0+(u1-u0)*rv.uniform(.12, .88), v1, H*rv.uniform(.3, 1.05), rv.uniform(5, 19), du, dv)
+    for c, sens in ((u0, 1), (u1, -1)):                                     # la crasse s'entasse dans les coins du bas
+        if rv.random() < .18: a, b = rv.uniform(10, .45*W), rv.uniform(8, .4*H); tache(L, f, n, [(c, v0), (c+sens*a*du, v0), (c, v0+b*dv)])
+def bilin(a, b, c, d):
+    a, b, c, d = map(V3, (a, b, c, d)); return lambda u, v: (a.lerp(b, u)).lerp(d.lerp(c, u), v)
+def chassis(L, f, n, nu, nv, casse=.08, tole=.14, ambre=.2, coul=.7):
+    """panneau vitré : nu x nv carreaux entre petits fers. u de a vers b, v de bas en haut"""
+    W = (f(1, 0)-f(0, 0)).length/nu; H = (f(0, 1)-f(0, 0)).length/nv
+    for i in range(nu):
+        for j in range(nv): carreau(L, f, n, i/nu, (i+1)/nu, j/nv, (j+1)/nv, W, H, casse, tole, ambre, coul)
+    for i in range(nu+1): feuillard(L, f(i/nu, 0)+n*1.5, f(i/nu, 1)+n*1.5, 7 if i in (0, nu) else 4, n)
+    for j in range(nv+1): feuillard(L, f(0, j/nv)+n*2, f(1, j/nv)+n*2, 9 if j in (0, nv) else 4, n)
+
 def voute():
     """peau de la nef : zinc dehors, tôle noire dedans, bandes vitrées une travée sur deux, joints debout"""
-    E = Lot('Voute'); n = 10; ys = [YT-90]+[YT+45]+YP+[YB+40]; Po, Pi = arc(60, n), arc(12, n)
+    E = Lot('Voute'); n = 10; ys = [YT-90]+[YT+45]+YP+[YB+40]; Po, Pi, Pg = arc(60, n), arc(12, n), arc(36, n)
     Z = lambda y, q, s: (s*q[0], y, q[1])
     for k, (a, b) in enumerate(zip(ys, ys[1:])):
         m = 1 if k == 0 else 2; Y = np.linspace(a, b, m+1)
@@ -147,12 +185,19 @@ def voute():
             for c, d in zip(Y, Y[1:]):
                 for i in range(n-1):                                        # la clé reste ouverte sous le lanterneau
                     vit = k and i in (4, 5) and (k+(s > 0)) % 2 == 0; o = [Z(c, Po[i], s), Z(d, Po[i], s), Z(d, Po[i+1], s), Z(c, Po[i+1], s)]; p = [Z(c, Pi[i], s), Z(d, Pi[i], s), Z(d, Pi[i+1], s), Z(c, Pi[i+1], s)]
-                    u = rnd.random(); mo = 'vitre_sale' if vit else 'zinc' if u > .16 else 'tole_rouillee' if u > .07 else 'fer_blanc'; mi = ('arc', .05+.05*rnd.random()) if vit else ('tole', 1.) if u > .1 else ('tole_rouillee', .9); mi = (mi[0], round(mi[1], 2)) if vit else mi
-                    E.add(mo, o if s > 0 else o[::-1], [(0, 1, 2, 3)])
-                    if k: E.add(mi, p[::-1] if s > 0 else p, [(0, 1, 2, 3)])
-                    if vit:
-                        for t in (.25, .5, .75): q = lambda e: V3(Z(c+(d-c)*t, (Pi[i+e][0], Pi[i+e][1]), s)); E.barreau(q(0), q(1), 4, 5, 'fer_noir', UX, False)
-                        g = V3((s*(Po[i][0]+C_), 0, Po[i][1]-ZS)); [E.barreau(V3(Z(c+(d-c)*t, Po[i], s)), V3(Z(c+(d-c)*t, Po[i+1], s)), 5, 7, 'fer_noir', g, False) for t in (.33, .67)]
+                    u = rnd.random(); mo = 'zinc' if u > .16 else 'tole_rouillee' if u > .07 else 'fer_blanc'; mi = ('tole', 1.) if u > .1 else ('tole_rouillee', .9)
+                    if not vit:
+                        E.add(mo, o if s > 0 else o[::-1], [(0, 1, 2, 3)])
+                        if k: E.add(mi, p[::-1] if s > 0 else p, [(0, 1, 2, 3)])
+                        continue
+                    rnd.random()
+                    g = [V3(Z(y, q, s)) for y, q in ((c, Pg[i]), (d, Pg[i]), (d, Pg[i+1]), (c, Pg[i+1]))]; nn = V3((-s*(g[0].x*s+C_), 0, ZS-g[0].z)).normalized()
+                    for j in range(4):                                      # tableaux de la baie, entre les deux peaux
+                        j2 = (j+1) % 4; E.add('fer_noir', [o[j], o[j2], p[j2], p[j]], [(0, 1, 2, 3)])
+                    f = bilin(*g); chassis(E, f, nn, 3, 2, casse=.09, tole=.14, ambre=.18)
+                    if i == 4:                                              # la suie passe l'appui et file sur la tôle du dessous
+                        h = [V3(Z(y, q, s)) for y, q in ((c, Pi[i-1]), (d, Pi[i-1]), (d, Pi[i]), (c, Pi[i]))]; fb = bilin(*h); W = d-c; H = (h[3]-h[0]).length
+                        for t in rv.uniform(.04, .96, 4): coulure(E, fb, nn, t, 1., H*rv.uniform(.3, .97), rv.uniform(6, 22), 1/W, 1/H)
         for s in COTES:
             for y in [a+3]:
                 J = [V3(Z(y, q, s)) for q in Po[:n]]; H = [V3((s*(q[0]+C_), 0, q[1]-ZS)).normalized()*8 for q in Po[:n]]; E.add('zinc', [tuple(p+w) for p, h in zip(J, H) for w in (-UY*3, h, UY*3)], [(3*i+k, 3*i+k+1, 3*i+k+4, 3*i+k+3)[::s] for i in range(n-1) for k in (0, 1)])
@@ -166,7 +211,7 @@ def voute():
             x = s*(HW+60); E.boite(*sorted((s*(HW+14), x)), a, b, ZR+230, ZS+1, ('tole', .8), '-y+y-z+z'); w = b-a
             for t in ((.5,) if w < 600 else (.28, .72)):
                 y = a+w*t
-                for d, xx, m in ((s, x, ('lueur', .28)), (-s, s*(HW+14), ('arc', .14))): D = V3((d, 0, 0)); E.rev([(63, -1), (58, 8), (49, 1)], (xx, y, 2735), D, 'fonte', 10, False) if d == s else None; E.add(m, [(xx+d*2, y+51*math.cos(g), 2735+51*math.sin(g)) for g in np.arange(10)*math.pi/5], [tuple(range(10))]); E.boite(*sorted((xx+d*1, xx+d*5)), y-2.5, y+2.5, 2686, 2784, 'fer_noir', '-z+z'+('-x' if d > 0 else '+x')); E.boite(*sorted((xx+d*1, xx+d*5)), y-50, y+50, 2732, 2737, 'fer_noir', '-y+y'+('-x' if d > 0 else '+x'))
+                for d, xx, m in ((s, x, ('lueur', .28)), (-s, s*(HW+14), 'verre_ambre')): D = V3((d, 0, 0)); E.rev([(63, -1), (58, 8), (49, 1)], (xx, y, 2735), D, 'fonte', 10, False) if d == s else None; E.add(m, [(xx+d*2, y+51*math.cos(g), 2735+51*math.sin(g)) for g in np.arange(10)*math.pi/5], [tuple(range(10))]); E.boite(*sorted((xx+d*1, xx+d*5)), y-2.5, y+2.5, 2686, 2784, 'fer_noir', '-z+z'+('-x' if d > 0 else '+x')); E.boite(*sorted((xx+d*1, xx+d*5)), y-50, y+50, 2732, 2737, 'fer_noir', '-y+y'+('-x' if d > 0 else '+x'))
             E.boite(*sorted((x, x+s*5)), b-6, b+6, ZR+230, ZS, 'fer_noir', '-z+z')
         E.boite(*sorted((s*(HW+58), s*(HW+80))), YT-90, YB+44, ZS-9, ZS+4, 'zinc')                                   # chéneau de naissance
     E.fin()
@@ -176,7 +221,7 @@ def lanterneau():
         L.boite(*sorted((s*(w-6), s*w)), y0, y1, zb-20, zb+38, 'zinc', '-z'); 
         for z in (zb+52, zb+78, zb+104): L.boite(-2, 2, 0, y1-y0, -14, 14, ('zinc', .8), '-y+y', T=Matrix.Translation((s*(w-4), y0, z))@Matrix.Rotation(s*.6, 4, 'Y'))
         for y in np.linspace(y0+4, y1-4, 11): L.boite(*sorted((s*(w-9), s*(w+2))), y-5, y+5, zb-20, zb+124, 'fer_noir', '-z+z')
-        T = [(s*(w+34), y0-30, zb+112), (s*(w+34), y1+30, zb+112), (0, y1+30, zb+196), (0, y0-30, zb+196)]; L.add('zinc', T[::s], [(0, 1, 2, 3)]); L.add(('arc', .16), [(x*.8, y, z-5) for x, y, z in T][::-s], [(0, 1, 2, 3)]); L.boite(*sorted((s*(w+28), s*(w+36))), y0-30, y1+30, zb+103, zb+113, 'zinc')
+        f = bilin((s*(w+34), y0-30, zb+112), (s*(w+34), y1+30, zb+112), (0, y1+30, zb+196), (0, y0-30, zb+196)); chassis(L, f, V3((-s*84, 0, -184)).normalized(), 25, 2, casse=.07, tole=.13, ambre=.16, coul=.5); L.boite(*sorted((s*(w+28), s*(w+36))), y0-30, y1+30, zb+103, zb+113, 'zinc')
         for y in np.linspace(y0, y1, 9): L.barreau((s*(w+30), y, zb+115), (0, y, zb+199), 4, 7, 'zinc', UZ, False)
         L.boite(*sorted((s*(w-14), s*(w+8))), y0, y1, zb-44, zb-14, 'fer_noir', '-y+y')
     for y in (y0, y1): L.prisme([(-w, zb-20), (w, zb-20), (w, zb+116), (0, zb+190), (-w, zb+116)], 4, 'tole', XZ(y+2), True); L.rev([(34, 0), (34, 4), (26, 5)], (0, y+(-1 if y == y0 else 1), zb+80), (0, -1 if y == y0 else 1, 0), 'fonte', 14)
@@ -377,8 +422,13 @@ def tympan():
             if math.hypot(m[0], m[1]-zg) < rg-55: continue
             t = (a-z0)/(zt-z0); r = rnd.random(); nu = float(bruit(np.array([[m[0]/260+9, m[1]/330, 1.7]]), 4)[0])     # la lueur monte des foyers : vive et orange en bas, rouge sombre vers la clé, plus terne aux rives
             v = max(0., 1-t*.92)*(1-.35*abs(m[0])/730)*(.86+.34*nu)+rnd.uniform(-.05, .05); v = round(max(.06, min(1., v))*7)/7
-            mat = 'tole_rouillee' if r < .022 else 'vitre_sale' if r < .075 else ('lueur', round(v*.3, 3)) if nu > .22 and t < .7 else ('braise', round(v*.62, 3)); p = [(x+.8*(1 if k in (0, 3) else -1), y+rnd.uniform(-.5, .5), z) for k, (x, z) in enumerate(q)]; L.add(mat, p, [(0, 1, 2, 3)])
-            if mat != 'vitre_sale': L.add(('arc', .045) if rnd.random() < .7 else ('tole', 1.), [(x, yy+3, z) for x, yy, z in p], [(3, 2, 1, 0)])
+            glo = ('lueur', round(v*.3, 3)) if nu > .22 and t < .7 else ('braise', round(v*.62, 3)); p = [(x+.8*(1 if k in (0, 3) else -1), y+rnd.uniform(-.5, .5), z) for k, (x, z) in enumerate(q)]
+            if not (r < .075 and r >= .022): rnd.random()
+            W = max(abs(p[1][0]-p[0][0]), abs(p[2][0]-p[3][0]), 4.); H = b-a; fc = bilin(*p); nn = V3((0, 1, 0))
+            r2 = rv.random(); part = max(0., .62-t*.95)                        # en bas, des vitres si grasses que la lueur des foyers s'y accroche
+            if r2 < part: L.add(glo, p, [(0, 1, 2, 3)]); coulure(L, fc, nn, rv.uniform(.2, .8), 1., H*rv.uniform(.3, 1.), rv.uniform(4, 14), 1/W, 1/H) if rv.random() < .6 else None
+            elif W > 20: carreau(L, fc, nn, 0., 1., 0., 1., W, H, casse=.05, tole=.11, ambre=.55, coul=.42)
+            else: L.add(SUIE, p, [(0, 1, 2, 3)])
         L.boite(-wa, wa, y-4, y+5, a-2.4, a+2.4, f, '-x+x') if j else None
     for i, u in enumerate(U[1:-1], 1):
         x = abs(u); h = zt-1 if x < 1 else (ZS+math.sqrt((R_+e)**2-(x+C_)**2)); fort = i in (3, 7, 15, 19, 11); w, d = (9, 30) if fort else (2.4, 6)
