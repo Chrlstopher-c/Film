@@ -40,7 +40,29 @@ export interface Options {
   /** rouleur a horaire : heures de depart ; hors tournee il est range, hors de la file */ heures?: number[]; /** ne part pas sans courant */ aQuai?: boolean
 }
 interface Passage { z: Zone; a: number; b: number; axe: 'x' | 'z' }
-export type Cause = '' | 'arret' | 'file' | 'timbre' | 'joueur' | 'corps' | 'coupure'
+export type Cause = '' | 'arret' | 'file' | 'timbre' | 'joueur' | 'corps' | 'coupure' | 'pont'
+/** Pont levant de la Gueuse (VIL-TRANS-CANAL) : « nez » est la demi-largeur que la peniche ne franchit pas tablier baisse ; « seuil » la ligne
+ *  des feux de route, au nord du tablier ; « levee » la duree du cycle « ouvre » ; « preavis » le timbre avant que le tablier bouge ;
+ *  « annonce » la distance, et « avance » les secondes avant de quitter une grue, a partir desquelles le pont se manoeuvre */
+export const PONT = { z: 66, nez: 8.5, demi: 8.1, seuil: 59.45, bout: 71, levee: 14, preavis: 4, annonce: 30, avance: 20 }
+/** un corps au-dela du seuil est engage : sur le tablier, ou sur la pile du large d'ou l'on ne revient que par lui */
+export const surTablier = (x: number, y: number, z: number) => Math.abs(x) < PONT.demi && z > PONT.seuil + .05 && z < PONT.bout && y > -1.2 && y < 4
+export type EtatPont = 'bas' | 'annonce' | 'monte' | 'haut' | 'descend'
+export class Pont {
+  etat: EtatPont = 'bas'; /** secondes de cycle jouees : 0 baisse, PONT.levee leve */ h = 0; preavis = 0; /** un corps que le reseau ne connait pas est engage */ autre = false
+  signal: (e: EtatPont) => void = () => { }
+  /** les feux sont rouges : personne ne s'engage */ get ferme() { return this.etat !== 'bas' }
+  passer(e: EtatPont) { this.etat = e; if (e === 'annonce') this.preavis = PONT.preavis; this.signal(e) }
+  /** veut : la peniche demande le passage ; occupe : un corps est engage */
+  avancer(dt: number, veut: boolean, occupe: boolean) {
+    if (this.etat === 'bas') { if (veut) this.passer('annonce') }
+    else if (this.etat === 'annonce') { if (!veut) this.passer('bas'); else if ((this.preavis -= dt) <= 0 && !occupe) this.passer('monte') }
+    else if (this.etat === 'monte') { if (occupe) this.passer('descend'); else if ((this.h = Math.min(PONT.levee, this.h + dt)) >= PONT.levee) this.passer('haut') }
+    else if (this.etat === 'haut') { if (!veut) this.passer('descend') }
+    else if (veut && !occupe) this.passer('monte')
+    else if ((this.h = Math.max(0, this.h - dt)) <= 0) this.passer('bas')
+  }
+}
 export type Evenement = 'entree' | 'sortie' | 'arret' | 'depart' | 'sonne' | 'cloche' | 'gong'
 export class Mobile {
   nom: string; ligne: string; chemin: Chemin; s: number; dir: 1 | -1; vmax: number; acc: number; frein: number; urgence: number; avant: number; arriere: number; demi: number; arrets: Arret[]; bord: number; intervalle: number; alterne: boolean; navette: boolean; priorite: boolean; cable: boolean; actif: boolean; delai: number; jeu: number
@@ -63,7 +85,7 @@ const mod = (x: number, L: number) => ((x % L) + L) % L
 const GARDE_JOUEUR = 4, DALLE = 40
 
 export class Reseau {
-  mobiles: Mobile[] = []; zones = croisements(); joueur = { x: 0, y: 0, z: 0, r: .35, la: false }; /** corps immobiles et peignes de la Haie : seuls les n premiers comptent */ corps: { x: number; y: number; z: number; r: number }[] = []; n = 0; coupure = false; arretees = new Set<string>(); signal: (e: Evenement, m: Mobile, z?: Zone) => void = () => { }
+  mobiles: Mobile[] = []; zones = croisements(); pont = new Pont(); joueur = { x: 0, y: 0, z: 0, r: .35, la: false }; /** corps immobiles et peignes de la Haie : seuls les n premiers comptent */ corps: { x: number; y: number; z: number; r: number }[] = []; n = 0; coupure = false; arretees = new Set<string>(); signal: (e: Evenement, m: Mobile, z?: Zone) => void = () => { }
   private q: P2 = { x: 0, z: 0 }; private r: P2 = { x: 0, z: 0 }; private ordre: Mobile[] = []
   ajouter(o: Options): Mobile {
     const m = new Mobile(o), C = m.chemin
@@ -159,6 +181,21 @@ export class Reseau {
   private reprendreFile(m: Mobile) {
     const r = m.crochet!.retour!; m.chemin = r.chemin; m.s = r.s; m.reste = r.reste; m.passages = r.passages; m.arrets = r.arrets; m.navette = false; m.dir = 1; m.attente = 0; m.servi = m.ici = null; m.crochet = null
   }
+  /** metres entre le nez de la peniche et la rive du pont qu'elle aborde, dans le sens « d » ; negatif : engagee ou passee */
+  private avantPont(m: Mobile, d: 1 | -1) { return -PONT.nez - d * (d > 0 ? m.s + m.avant : m.s - m.arriere) }
+  private veutPasser(m: Mobile): boolean {
+    if (!m.actif) return false
+    if (m.s + m.avant > -PONT.nez && m.s - m.arriere < PONT.nez) return true
+    if (this.eteint(m) || m.attente > PONT.avance) return false
+    const d = this.avantPont(m, m.attente > 0 && m.navette ? -m.dir as 1 | -1 : m.dir)
+    return d > -.3 && d <= PONT.annonce
+  }
+  private manoeuvrer(dt: number) {
+    const J = this.joueur; let occupe = this.pont.autre || (J.la && surTablier(J.x, J.y, J.z)), veut = false
+    for (let i = 0; i < this.n && !occupe; i++) occupe = surTablier(this.corps[i].x, this.corps[i].y, this.corps[i].z)
+    for (const m of this.mobiles) if (m.ligne === 'peniche' && this.veutPasser(m)) veut = true
+    this.pont.avancer(dt, veut, occupe)
+  }
   private conduire(m: Mobile, dt: number) {
     if (m.crochet?.retour) {
       // rentree au point de depart du crochet : elle y est deja, il suffit que personne de sa file ne l'occupe
@@ -183,6 +220,8 @@ export class Reseau {
     for (let i = 0; i < this.n; i++) { const c = this.corps[i], d = this.distance(m, c.x, c.y, c.z, c.r, 24); if (d >= 0 && (j < 0 || d < j)) { j = d; corps = true } }
     // un rouleur sorti de sa file pour servir reste, pour les autres, un corps sur la voie
     for (const o of this.mobiles) { if (o === m || !o.actif || !o.crochet?.retour) continue; const q = o.chemin.point(o.s, this.r), d = this.distance(m, q.x, o.chemin.y, q.z, o.demi, 24); if (d >= 0 && (j < 0 || d < j)) { j = d; corps = true } }
+    // tablier non leve : la peniche s'arrete a la rive du pont
+    if (m.ligne === 'peniche' && this.pont.etat !== 'haut') { const d = this.avantPont(m, m.dir); if (d > -.3) { const k = Math.max(0, d); if (k < libre) { libre = k; cause = 'pont' } dur = Math.min(dur, k) } }
     let dedans = false
     for (const p of m.passages) {
       const d = this.rel(m, p)
@@ -264,10 +303,10 @@ export class Reseau {
     return true
   }
   /** pour la sauvegarde */
-  etat() { return { v: 1, ferme: [...this.arretees], m: this.mobiles.map(m => { const r = m.crochet?.retour; if (r) return [r.s, 1, 0, 0, 1, m.delai, r.reste, 0, null, null]; return [m.s, m.dir, m.v, m.attente, +m.actif, m.delai, m.reste === Infinity ? -1 : m.reste, m.du, m.servi ? m.servi.s : null, m.arrets.find(a => a.unique)?.s ?? null] }) } }
+  etat() { return { v: 1, ferme: [...this.arretees], p: [this.pont.etat, this.pont.h, this.pont.preavis], m: this.mobiles.map(m => { const r = m.crochet?.retour; if (r) return [r.s, 1, 0, 0, 1, m.delai, r.reste, 0, null, null]; return [m.s, m.dir, m.v, m.attente, +m.actif, m.delai, m.reste === Infinity ? -1 : m.reste, m.du, m.servi ? m.servi.s : null, m.arrets.find(a => a.unique)?.s ?? null] }) } }
   reprendre(e: any) {
     if (e?.v !== 1 || e.m?.length !== this.mobiles.length) return
-    this.arretees = new Set(e.ferme); for (const z of this.zones) { z.tenants.clear(); z.annonce = z.avant = null }
+    this.arretees = new Set(e.ferme); [this.pont.etat, this.pont.h, this.pont.preavis] = (e.p ?? ['bas', 0, 0]) as [EtatPont, number, number]; for (const z of this.zones) { z.tenants.clear(); z.annonce = z.avant = null }
     this.mobiles.forEach((m, i) => {
       if (m.crochet?.retour) this.reprendreFile(m); m.crochet = null; m.recul = m.renonce = 0
       const [s, dir, v, attente, actif, delai, reste, du, servi, appel] = e.m[i]
@@ -286,6 +325,7 @@ export class Reseau {
         else if (m.du && !this.fermee(m) && this.place(m, m.depart)) { m.du = 0; m.actif = true; m.s = m.depart; m.v = 0; if (m.reste === Infinity) m.reste = m.chemin.tour; m.servi = null; this.signal('entree', m) }
       }
       this.annoncer()
+      this.manoeuvrer(h)
       for (const m of this.ordre) if (m.actif) this.conduire(m, h)
     }
   }
@@ -337,7 +377,7 @@ export function quartier(g: Gabarits = GABARITS, postes: [number, number][] = []
   for (const k of [.02, .35, .7]) R.ajouter({ ...G('porteur'), nom: 'porteur', ligne: 'porteur', chemin: ce, s: ce.tour * k, vmax: 1.2, acc: 1.5, frein: 1.5, arrets: ap })
   // rame aerienne : un passage d'un cote, le suivant de l'autre, arret sous la gare
   R.ajouter({ ...G('rame'), nom: 'rame', ligne: 'rame', chemin: droite('x', -17, 34.2), s: -75, dir: 1, vmax: 4.8, acc: .23, frein: .32, bord: 104, intervalle: 120, alterne: true, arrets: [{ s: -28, duree: 20, nom: 'gare' }] })
-  R.ajouter({ ...G('peniche'), nom: 'peniche', ligne: 'peniche', chemin: droite('x', 66, -1.6), s: -30, dir: 1, vmax: 1.2, acc: .05, frein: .08, navette: true, arrets: [{ s: 30, duree: 90, dir: 1, nom: 'grue est' }, { s: -44, duree: 90, dir: -1, nom: 'grue ouest' }] })
+  R.ajouter({ ...G('peniche'), nom: 'peniche', ligne: 'peniche', chemin: droite('x', 66, -1.6), s: -34, dir: 1, vmax: 1.2, acc: .05, frein: .08, navette: true, arrets: [{ s: 30, duree: 90, dir: 1, nom: 'grue est' }, { s: -44, duree: 90, dir: -1, nom: 'grue ouest' }] })
   R.ajouter({ ...G('aerostat'), nom: 'aerostat', ligne: 'aerostat', chemin: cercle(8, -20, 62, 92), s: 120, vmax: 5, acc: .2, frein: .2 })
   for (const m of R.mobiles) if (m.actif && m.attente === 0) m.v = m.vmax * .6
   rouleurs(R, g, ci, ce, est, ouest, postes)

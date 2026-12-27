@@ -8,6 +8,7 @@ import type { Piece } from '../rendu/piece'
 import type { Exemplaire } from '../rendu/lots'
 import type { Jet, Pancarte, Pose, Repere } from './chargeur'
 import { volume } from './trafic-volumes'
+import { installerPont } from './trafic-pont'
 import { GABARITS, Gels, ROULEURS, quartier, type Evenement, type Gabarits, type Mobile, type P2, type Reseau, type Zone } from './trafic'
 
 /** vitesse a laquelle un corps glisse le long d'une caisse contre laquelle il marche */
@@ -225,6 +226,7 @@ const definition: Definition = {
       else if (e === 'arret' && (m.ligne === 'tramway' || m.ligne === 'convoi')) son('soupape', devant(m, 1), .6)
     }
 
+    const pont = installerPont(jeu, R)
     let coupeRue = false, heure = jeu.jour.heure
     const fini = jeu.bus.sur('coupure', c => { if (c.rue === 0) coupeRue = !c.ouverte })
     const fourgon = R.mobiles.find(m => m.ligne === 'fourgon')!
@@ -295,13 +297,13 @@ const definition: Definition = {
       rangerGeles(dt)
       if (heure < 16.7 && h >= 16.7 && h < 19 && !fourgon.actif) fourgon.delai = 0
       heure = h
-      R.avancer(dt); synchroniser(dt); degager(dt)
+      R.avancer(dt); synchroniser(dt); pont(dt); degager(dt)
       for (let i = gongs.length - 1; i >= 0; i--) if ((gongs[i].dans -= dt) <= 0) son('cloche_tram', gongs.splice(i, 1)[0].p, 1)
     }
     for (const [m, L] of corps) for (const e of L) poser(m, e)
     // ouverture du jeu : les tournees commencees avant cette heure sont deja en route
     for (const m of R.mobiles) if (m.heures) for (const h of m.heures) { const fait = (heure - h + 24) % 24; if (fait < 6) R.enRoute(m, fait * 3600 / (jeu.allure || 30)) }
-    synchroniser(0)
+    synchroniser(0); pont(0)
     /** le crochet du rouleur appele : parcours en largeur depuis le devant de la borne jusqu'a sa file, a travers ce qu'un
      *  corps de sa largeur franchit, sans jamais toucher les rails des tramways ni ceux du convoi */
     function crochet(bx: number, bz: number): P2[] | undefined {
@@ -339,7 +341,7 @@ const definition: Definition = {
       appeler(nom, p) { return R.appeler(nom, p.x, p.z, 40, { crochet: nom.startsWith('porteuse') ? crochet(p.x, p.z) : undefined, cache }) },
     }
     jeu.services.trafic = service
-    ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; gels.vider(); heure = NaN; synchroniser(0) } }
+    ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; gels.vider(); heure = NaN; synchroniser(0); pont(0) } }
     const module: Module & { reseau: Reseau } = { nom: 'trafic', avancer, fermer() { fini(); ecoute?.(); if (jeu.services.trafic === service) delete jeu.services.trafic }, reseau: R }
     return module
   }

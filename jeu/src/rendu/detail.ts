@@ -12,11 +12,11 @@ export function distanceBoite(m: ArrayLike<number>, e: number, min: number[], ma
 // Les niveaux de l'atelier (outils/empaqueter.mjs) ont une erreur proportionnelle à la taille de la pièce : on juge donc sur le rayon
 // entier. Les ouvrages (batiment, structure, colosse) sont simplifiés au plus près : leurs niveaux servent plus tôt.
 const SEUILS = [[330, 72, 30], [500, 95, 36]]
-/** un écart plus grand que ceci, en pixels, ne passe, à partir du niveau 2, que si la vue dépasse le double du budget : la forme s'effondre sous les yeux */
+/** un écart plus grand que ceci, en pixels, ne passe, à partir du niveau 2, que si la vue dépasse le double du budget : la forme change sous les yeux */
 export const ECART_MAX = 6
 const VISIBLE = 1e15
-/** niveau de détail voulu selon le rayon à l'écran t, en pixels. b (qualité) ne repousse que le niveau 0 : le niveau 1 se tient, le 2 effondre
- *  les silhouettes proches ; c'est au budget de le demander */
+/** niveau de détail voulu selon le rayon à l'écran t, en pixels. b (qualité) ne repousse que le niveau 0 : les suivants se grossissent
+ *  quand le budget le demande */
 export const niveauPour = (t: number, b: number, grand = false) => { const s = SEUILS[grand ? 1 : 0]; return t > s[0] * (grand ? Math.sqrt(b) : b) ? 0 : t > s[1] ? 1 : t > s[2] ? 2 : 3 }
 /** la brume mange le détail : au-delà de 50 m, les seuils montent */
 export const voileDeBrume = (d: number) => 1 + Math.max(0, d - 50) / 100
@@ -25,8 +25,10 @@ export const voileDeBrume = (d: number) => 1 + Math.max(0, d - 50) / 100
  *  par rapport à celle de la qualité haute (1, 1,5, 3) : une petite carte ne montre pas les mêmes écarts */
 export const plusGrossierEnOmbre = (grand: boolean, etendue: number, tol = 1) => tol >= 3 ? (etendue < 2 * tol ? 3 : 2) : grand ? (etendue < 8 * tol ? 2 : 1) : etendue < 2 * tol ? 3 : etendue < 6 * tol ? 2 : 1
 
-/** écart de forme de chaque niveau, en part de la plus grande dimension (d'après les bornes d'outils/empaqueter.mjs et l'oeil : le niveau 1 se tient, le niveau 2 perd les barreaux) ; le niveau 4 : absent */
-const ECARTS = [[0, .008, .045, .11], [0, .0012, .04, .09]]
+/** écart de forme de chaque niveau, en part de 1,7 rayon (petites pièces, puis grands ouvrages). Mesuré sur les niveaux d'outils/niveaux.mjs :
+ *  17 pièces, ombres à la distance d'emploi sur 8 angles, distance que 0,5 à 2 % des pixels de la forme dépassent (plancher d'un pixel au
+ *  niveau 1). Les pièces faites de fils (rat, passerelle, réverbère) s'écartent davantage aux niveaux 2 et 3. Niveau 4 : absent */
+const ECARTS = [[0, .002, .011, .05], [0, .002, .006, .03]]
 /** écart en pixels d'une pièce montrée au niveau n : t, rayon à l'écran en pixels */
 export const ecartPixels = (n: number, t: number, grand: boolean) => n > 3 ? t * 2 : ECARTS[grand ? 1 : 0][n] * t * 1.7
 

@@ -21,7 +21,7 @@ test('plus petit à l\'écran, plus grossier', () => {
 })
 
 test('budget : le niveau 1 des grands ouvrages part avant le niveau 2 des petites choses, et rien ne bouge sous le budget', () => {
-  const R = new Repartiteur(), pieces = [{ t: 900, grand: true, tris: [129000, 71000, 10000, 2000] }, { t: 200, grand: false, tris: [9000, 4200, 700, 150] }]
+  const R = new Repartiteur(), pieces = [{ t: 900, grand: true, tris: [129000, 71000, 10000, 2000] }, { t: 400, grand: false, tris: [9000, 4200, 700, 150] }]
   const jouer = (budget: number) => { const niv = Int8Array.from([0, 1]); const total = R.repartir(2, niv, i => pieces[i].tris, (i, n) => ecartPixels(n, pieces[i].t, pieces[i].grand), () => 0, budget); return { total, niv: [...niv] } }
   assert.deepEqual(jouer(2e5), { total: 133200, niv: [0, 1] })
   assert.deepEqual(jouer(1e5), { total: 75200, niv: [1, 1] })

@@ -370,7 +370,9 @@ for x, y, r_ in ((-200, -215, .9), (130, 10, .6), (310, 228, .8), (-60, 250, .5)
     vapeur((x, y, ZN+math.sqrt((RI-8)**2-x*x)), (0,0,-1), .25, .03, .3, 'goutte', r_)
 lanterne((0, 10, ZN+RI-8), 150, 110, 11, mat='laiton_mat'); lanterne((-278, -215, ZN+math.sqrt((RI-7)**2-278**2)), 186, 60, 8, mat='fer_noir'); lanterne((262, 228, ZN+math.sqrt((RI-7)**2-262**2)), 214, 55, 8, mat='laiton_mat')
 V = Lot('Cables')
-for a, b, f, r_ in (((-478, -120, 420), (478, -60, 470), 110, 1.8), ((-478, 130, 390), (478, 180, 350), 60, 1.4), ((-470, -300, 500), (-150, -310, ZN+RI-22), 90, 1.4)):
+# les rames de 3,6 m passent dessous : aucun câble ne pend sous 4 m ; les isolateurs sont scellés sur l'intrados
+sur_voute = lambda s, y, z: (s*math.sqrt((RI-6)**2-(z-ZN)**2), y, z)
+for a, b, f, r_ in ((sur_voute(-1, -120, 505), sur_voute(1, -60, 520), 80, 1.8), (sur_voute(-1, 130, 480), sur_voute(1, 180, 462), 45, 1.4), ((-470, -300, 500), (-150, -310, ZN+RI-22), 90, 1.4)):
     a, b = V3(a), V3(b); V.tube([a.lerp(b, t)-UZ*f*4*t*(1-t) for t in np.linspace(0, 1, 13)], r_, 'peinture_noire', 4)
     for q in (a, b): V.rev([(5, -4), (7, 0), (4, 6)], q, UZ, 'porcelaine', 8)
 V.fin()

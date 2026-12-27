@@ -71,14 +71,16 @@ void main(){
   vec3 dr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),ha=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
   float an=r.w*6.2831853+a*(r.x-.5)*.5,et=.72+.6*r.y; vec2 coin=vFeu>.5?vec2(position.x,position.y*1.7):mat2(cos(an),sin(an),-sin(an),cos(an))*vec2(position.x*et,position.y/et);   // jamais deux ronds pareils
   vec3 w=p+(dr*coin.x+ha*coin.y)*ray*1.08; vec4 e=viewMatrix*vec4(w,1.); vZ=-e.z; gl_Position=projectionMatrix*e; gl_Position.xy+=uGigue.xy*gl_Position.w;
-  vec3 q=p+vec3(0.,.4+ray*.5,0.); vS=volCiel(q); vL=volLampe(tLampes,q,uMaxLampes); vK=volLampe(tFeux,q,uMaxFeux);
+  vec3 q=p+vec3(0.,.4+ray*.5,0.); vS=volCiel(q);
+  // une fumee qui a monte voit le ciel, meme si le volume cuit (grille large) la croit sous un toit : jamais de trou noir au-dessus des toits
+  float haut=smoothstep(6.,15.,q.y)*step(e2.w,2.5); vS=mix(vS,vec4(max(vS.r,.36),0.,.56,0.),haut); vL=volLampe(tLampes,q,uMaxLampes); vK=volLampe(tFeux,q,uMaxFeux);
   vec3 to=normalize(p-uCam); vRetro=(e2.w<.5?1.:.3)*(vK.r*uFeu*pow(max(dot(to,vK.gba),0.),3.)+vL.r*uAmbre*pow(max(dot(to,vL.gba),0.),3.))*1.3;
   vDyn=lampes(w,vProche); float T=exp(-epaisseur(uCam,w)); vec3 br=lueurBrume(p,to); vFog=vec4(mix(br*.55,mix(uHorizon,uZenith,.25),smoothstep(60.,260.,distance(uCam,p)))*(1.-T),T); vAir=br*.42;       /* au loin, la fumee se fond dans le ciel, pas dans le noir */
   float c=cos(r.y*6.2831853+(r.x-.5)*a*.7),s=sin(r.y*6.2831853+(r.x-.5)*a*.7); vC=mat2(c,s,-s,c)*position.xy*1.08;
   vPar=vec4(al,u,r.z*7.3+a*.018,r.w*5.1-a*.035); vAlb=e7.rgb*(.85+.3*r.y); vDoux=max(.06,ray*.7); }`
 const VOLUTE_F = COMMUN + /* glsl */`
 in vec2 vC; in vec3 vDyn,vRetro,vProche; in vec4 vFog; in float vZ; flat in vec3 vAir; flat in vec4 vS,vL,vK,vPar; flat in vec3 vAlb; flat in float vDoux,vFeu;
-uniform sampler2D tBruit,tZ; uniform vec2 uT,uPF; uniform mat4 viewMatrix; layout(location=0) out vec4 o0;
+uniform sampler2D tBruit,tZ,tBrume; uniform vec2 uT,uPF; uniform mat4 viewMatrix; layout(location=0) out vec4 o0;
 void main(){
   float rr=dot(vC,vC); if(rr>1.17) discard;                                    // les coins du carre ne coutent rien
   float z=texture(tZ,gl_FragCoord.xy*uT).r; float fond=uPF.x*uPF.y/(uPF.y-z*(uPF.y-uPF.x));
@@ -95,7 +97,13 @@ void main(){
   // les lampes eclairent sans bruler : la vapeur reste une matiere au lieu d'un aplat creme
   vec3 lampe=max((irradiance(vL,n)*uAmbre+irradiance(vK,n)*uFeu)*.72+(vL.r*uAmbre+vK.r*uFeu)*.3,vProche)+vDyn+vRetro*(1.-dens*.55); lampe/=1.+dot(lampe,vec3(.3,.6,.1))*.9;
   // ce qui est mince laisse passer le ciel et l'air eclaire : la suie n'est pas un trou noir
-  vec3 c=vAlb*(jour+lampe)*(.8+.4*det)+(1.-vAlb)*(uHorizon*ouvert*.42+vAir*.55+lampe*.22)*(1.-dens*.55); c=mix(c,vec3(dot(c,vec3(.25,.6,.15))),.55); c=c*vFog.a+vFog.rgb; o0=vec4(c*a,a); }`
+  vec3 c=vAlb*(jour+lampe)*(.8+.4*det)+(1.-vAlb)*(uHorizon*ouvert*.42+vAir*.55+lampe*.22)*(1.-dens*.55); c=mix(c,vec3(dot(c,vec3(.25,.6,.15))),.55);
+  // une fumee reste plus sombre que le ciel derriere elle : en plein jour elle ne blanchit pas comme de la vapeur
+  float sale=1.-smoothstep(.2,.7,vAlb.g),plaf=dot(uHorizon,vec3(.25,.6,.15))*.12+.22; c*=mix(1.,min(1.,plaf/max(dot(c,vec3(.25,.6,.15)),1e-4)),sale);
+  // l'air devant la bouffee n'est jamais plus sombre que celui de la passe de brume (lampes comprises) : sinon elle se decoupe en noir
+  vec4 air=texture(tBrume,gl_FragCoord.xy*uT); c=c*vFog.a+max(vFog.rgb,air.rgb*min(1.,(1.-vFog.a)/max(1.-air.a,1e-3)));
+  // fumee, suie, et toute volute peu eclairee : brun gris. L'etalonnage de nuit bleuit et sature les noirs, on le devance
+  float l=dot(c,vec3(.25,.6,.15)),noir=max(sale,1.-smoothstep(.1,.7,l)); c=mix(c,l*mix(vec3(1.15,.98,.8),vec3(1.05,1.,.93),smoothstep(1.,10.,uHorizon.g)),noir*.85); o0=vec4(c*a,a); }`
 const TRAIT_V = COMMUN + ENTETE + /* glsl */`
 out vec2 vC; out float vZ; flat out vec4 vCol; flat out float vSorte;
 // chute libre avec un rebond amorti sur le sol ; ensuite le grain reste pose
@@ -198,11 +206,12 @@ export class SystemeParticules implements Particules {
 
   constructor(private jeu: Jeu) {
     this.tE = new THREE.DataTexture(this.donnees, LARGEUR, RANGS, THREE.RGBAFormat, THREE.FloatType); this.tE.needsUpdate = true
-    this.u = { ...jeu.moteur.u, tE: { value: this.tE }, tBruit: { value: this.tBruit }, uTp: { value: 0 }, uVent: { value: this.vent }, uDerive: { value: this.derive }, uNeige: { value: 0 } }
+    this.u = { ...jeu.moteur.u, tE: { value: this.tE }, tBruit: { value: this.tBruit }, tBrume: { value: null }, uTp: { value: 0 }, uVent: { value: this.vent }, uDerive: { value: this.derive }, uNeige: { value: 0 } }
     this.volutes = this.flux(MAX_VOLUTES, VOLUTE_V, VOLUTE_F, 1); this.traits = this.flux(MAX_TRAITS, TRAIT_V, TRAIT_F, 2)
     const f = new Float32Array(MAX_CENDRE * 4); let s = 987654321; for (let i = 0; i < f.length; i++) f[i] = (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296
     this.geoCendre = this.quad(); this.geoCendre.setAttribute('aF', new THREE.InstancedBufferAttribute(f, 4)); this.cendre = this.maille(this.geoCendre, CENDRE_V, CENDRE_F, 3)
-    jeu.moteur.avantRendu.push(() => this.preparer())
+    // la brume de l'image en cours, deja calculee quand les volutes sont dessinees (cible privee du moteur, lue sans la modifier)
+    jeu.moteur.avantRendu.push(m => { this.u.tBrume.value = (m as unknown as { rt: Record<string, THREE.WebGLRenderTarget> }).rt.brume?.texture ?? null; this.preparer() })
     const q = jeu.r.qualite; if (q === 'legere') { this.part = .55; this.voulus = 64 } else if (q === 'moyenne') this.part = .8
     this.allumerCheminees()
   }
