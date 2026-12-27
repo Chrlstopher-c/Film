@@ -99,7 +99,11 @@ def vanne(p, d, n, r, mat='laiton'):
     for i in range(4): a = i*1.5708; L.fer(G@V3((0,0,r*4.6)), G@V3((r*2.2*math.cos(a), r*2.2*math.sin(a), r*4.6)), r*.14, 'peinture_rouge')
     L.fin('Bras_vanne')
 
-def equipier(x, y, z, cap=0., lampe_=False, teinte='laiton_mat'):
+EQUIPE = []
+def equipier(x, y, z, cap=0., lampe_=False, teinte='laiton_mat', parent=None):
+    p = pivot('equipier_%d' % len(EQUIPE), (x, y, z), parent); EQUIPE.append(p)
+    with pris(p): _equipier(x, y, z, cap, lampe_, teinte)
+def _equipier(x, y, z, cap, lampe_, teinte):
     """petit Ouvré d'équipe, 165 cm : chaudière ventrue, lentille unique, trois membres utiles"""
     L = Lot(); R_ = Matrix.Translation((x, y, z))@Matrix.Rotation(cap, 4, 'Z'); P = lambda a, b, c: R_@V3((a, b, c))
     for s in (-1, 1):
@@ -178,20 +182,27 @@ for i, (nom, sx, sy) in enumerate(JAMBES):
         graisseur((hx+sx*117, hy+120, 2850), (sx,0,0), 5); graisseur((hx+sx*117, hy-120, 2850), (sx,0,0), 5)
         # moteur à huile du réducteur
         xg = hx+sx*168; zr = 2964.; zp = zr-14
-        tour('Moteur', [(0,0), (26,0), (28,6), (28,54), (22,62), (0,64)], repere((hx+sx*80, hy+48, zp), (sx,0,0)), 'laiton_mat', 14)
-        barre('Arbre_mot', (hx+sx*140, hy+48, zp), (xg+sx*8, hy+48, zp), 4, 'acier_poli', 0, n=8)
+        tour('Moteur', [(0,0), (26,0), (28,6), (28,54), (22,62), (0,64)], repere((hx+sx*80, hy+96, zp), (sx,0,0)), 'laiton_mat', 14)
+        barre('Arbre_mot', (hx+sx*140, hy+96, zp), (xg+sx*8, hy+96, zp), 4, 'acier_poli', 0, n=8)
         barre('Arbre_pig', (hx+sx*100, hy, zp), (xg+sx*8, hy, zp), 5, 'acier_poli', 0, n=8)
-        flexible([(hx+sx*80, hy+48, zp-24), (hx+sx*70, hy+90, 2850), (hx+sx*40, hy+100, 2815)], 6)
+        flexible([(hx+sx*80, hy+96, zp-24), (hx+sx*70, hy+130, 2850), (hx+sx*40, hy+120, 2815)], 6)
+        # garde en arc au-dessus de la grande roue et pont de palier devant son axe
+        arc = [V3((xg, hy+102*math.cos(a_), zr-14+102*math.sin(a_))) for a_ in np.linspace(.35, math.pi-.35, 9)]
+        for a_, b_ in zip(arc, arc[1:]): L.fer(a_, b_, 9, 'peinture_rouge')
+        for q_ in (arc[1], arc[-2]): L.fer(q_, V3((hx+sx*112, q_.y, q_.z)), 7, 'fonte')
+        L.fer((xg+sx*14, hy-108, zr-14), (xg+sx*14, hy+118, zr-14), 8, 'fonte')
+        for y_ in (0, 96): L.riv((xg+sx*23, hy+y_, zr-14), (sx,0,0), 13, 'laiton')
+        for y_ in (-108, 118): L.fer((hx+sx*112, hy+y_, zr-14), (xg+sx*14, hy+y_, zr-14), 7, 'fonte')
         L.fin('Hanche_'+nom)
         lampe_ampoule((hx+sx*150, hy-150, 2790), (sx*.3, -.3, -1), 9, False, puissance=180, portee=16) if nom in ('avg', 'avd') else None
     Pg = pivot('pignon_'+nom, (hx+sx*140, hy, zr-14), H); piv_pig[nom] = Pg
     with pris(Pg):
         plaque('Pignon_marche', _developpante(2, 14, trou=5), 15, repere((hx+sx*138, hy, zr-14), (sx,0,0)), 'acier', .3)
-        roue('Reduc_grande_'+nom, 2, 36, 8, repere((xg, hy, zr-14), (1,0,0)), 'laiton', bras=5, trou=6)
-    Mo = pivot('moteur_'+nom, (xg, hy+48, zr-14), H); piv_mot[nom] = Mo
+        roue('Reduc_grande_'+nom, 2, 84, 10, repere((xg, hy, zr-14), (1,0,0)), 'laiton', bras=6, trou=9, k=2, jante=70)
+    Mo = pivot('moteur_'+nom, (xg, hy+96, zr-14), H); piv_mot[nom] = Mo
     with pris(Mo):
         A0 = repere((xg, hy, zr-14), (1,0,0)); d = A0.to_3x3().inverted()@V3((0,1,0)); ang = math.atan2(d.y, d.x)
-        B, ph = engrener(A0, 2, 36, 12, ang); roue('Reduc_petit_'+nom, 2, 12, 8.6, B@Matrix.Rotation(ph, 4, 'Z'), 'acier', trou=4)
+        B, ph = engrener(A0, 2, 84, 12, ang); roue('Reduc_petit_'+nom, 2, 12, 11, B@Matrix.Rotation(ph, 4, 'Z'), 'acier', trou=4)
     # fût coulissant et sabot
     with pris(F):
         L = Lot(); a, b = axe(2050), axe(330+courte)
@@ -257,11 +268,17 @@ for i, (nom, sx, sy) in enumerate(JAMBES):
         L.fin('Sabot_'+nom)
 
 # ================= le cadre à 30 m
+def cremaillere_seche(Mx, m, n, h, ep):
+    """crémaillère module m, dents vers +Y, sans chanfrein (elle se lit de loin, pas la peine d'arrondir ses flancs)"""
+    P = [(math.pi*m*n/2, -h), (-math.pi*m*n/2, -h)]
+    for i in range(n): x = math.pi*m*(i-n/2); P += [(x+m*.35, -1.16*m), (x+m*1.05, m), (x+m*2.05, m), (x+m*2.75, -1.16*m)]
+    k = len(P); V = [tuple(Mx@V3((x, y, z))) for z in (-ep/2, ep/2) for x, y in P]
+    maillage('Cremaillere', V, [list(range(k)), list(range(2*k-1, k-1, -1))]+[(i, i+k, (i+1) % k+k, (i+1) % k) for i in range(k)], 'acier', lisse=20.)
 L = Lot()
 def caisson(a, b, larg, haut_, n, rm=21, rd=11, mat='fer_noir'):
     a, b = V3(a), V3(b); t = (b-a).normalized(); u = t.cross(UZ).normalized()
     s = lambda p: [p+u*larg/2, p-u*larg/2, p-u*larg/2+UZ*haut_, p+u*larg/2+UZ*haut_]
-    treillis(L, s(a), s(b), n, rm, rd, mat)
+    treillis(L, s(a), s(b), n, rm, rd, mat, gousset=True)
 for sx in (-1, 1):
     caisson((sx*XH, -1520, ZC), (sx*XH, 1520, ZC), 170, 190, 14)
     # rail de chariot sous la membrure, crémaillère m 20 à dents vers le bas
@@ -269,7 +286,7 @@ for sx in (-1, 1):
         y = sy*YH
         L.pave((sx*XH, y, 2992), (60, 620, 16), 'acier'); L.pave((sx*XH, y, 2954), (170, 620, 14), 'acier')
         L.pave((sx*XH, y, 2975), (16, 620, 34), 'fer_noir')
-        cremaillere('Cremaillere', 2, 86, 14, 16, Matrix(((0,0,-1,sx*(XH+138)), (1,0,0,y), (0,-1,0,2964), (0,0,0,1))), 'acier')
+        cremaillere_seche(Matrix(((0,0,-1,sx*(XH+138)), (1,0,0,y), (0,-1,0,2964), (0,0,0,1))), 2, 86, 14, 16)
         L.pave((sx*(XH+138), y, 2988), (22, 620, 22), 'fer_noir')
         for t in np.linspace(-290, 290, 8):
             L.pave((sx*(XH+108), y+t, 3000), (80, 24, 14), 'fer_noir'); L.riv((sx*(XH+150), y+t, 2988), (sx,0,0), 5)
@@ -287,7 +304,7 @@ for sx in (-1, 1):
         L.fer((sx*XH, sy*900, 3185), (sx*560, sy*1420, 3185), 12)
         O = [(sx*(XH+90), sy*1505), (sx*(XH-330), sy*1505), (sx*(XH+90), sy*1090)]
         maillage('Gousset_angle', [(x, y, 3186) for x, y in O]+[(x, y, 3196) for x, y in O], [(0,1,2), (5,4,3), (0,3,4,1), (1,4,5,2), (2,5,3,0)], 'fonte', lisse=20.)
-        for t in np.linspace(.08, .92, 7): L.riv((sx*(XH+90-420*t*1), sy*(1505-25), 3197), UZ, 8); L.riv((sx*(XH+90-25), sy*(1505-415*t), 3197), UZ, 8)
+        for t in np.linspace(.08, .92, 5): L.riv((sx*(XH+90-420*t*1), sy*(1505-25), 3197), UZ, 8); L.riv((sx*(XH+90-25), sy*(1505-415*t), 3197), UZ, 8)
 # tabliers : passerelles latérales et d'about, puits central ouvert
 for sx in (-1, 1): caillebotis_(L, *sorted((sx*(XH-200), sx*(XH+170))), -1510, 1510, 3200)
 caillebotis_(L, -930, 930, -1510, -1010, 3200); caillebotis_(L, -930, 930, 1090, 1510, 3200)
@@ -341,10 +358,10 @@ with pris(MA):
             for s in (-1, 1): L.pave(P(dx+s*44, dy, 2885), (14, 150, 120), 'fonte')
             L.pave(P(dx, dy, 2838), (120, 160, 30), 'fonte'); L.fer(P(dx-44, dy, 2938), P(dx+44, dy, 2938), 7, 'acier')
     # coque : trois faces pleines, façade percée
-    boite('Coque', P(0, 0, (HB+HT)/2), (2*HX, 2*HY, HT-HB), 'tole', 6, sans='-y')
+    boite('Coque', P(0, 0, (HB+HT)/2), (2*HX, 2*HY, HT-HB), 'peinture_creme', 6, sans='-y')
     Ff = Matrix(((1,0,0,RX), (0,0,-1,RY-HY), (0,1,0,0), (0,0,0,1)))    # repère de façade : X, Z, vers la rue
     baie_ = [(-170, 2150), (250, 2150), (250, 2430), (40, 2470), (-170, 2430)]
-    plaque('Facade_maison', [[(-HX, HB), (HX, HB), (HX, HT), (-HX, HT)], baie_, cercle(-295, 2620, 86), cercle(120, 2650, 52), cercle(280, 2650, 52)], 9, Ff, 'tole', 1)
+    plaque('Facade_maison', [[(-HX, HB), (HX, HB), (HX, HT), (-HX, HT)], baie_, cercle(-295, 2620, 86), cercle(120, 2650, 52), cercle(280, 2650, 52)], 9, Ff, 'peinture_creme', 1)
     # chambre des machines derrière la baie
     for c, d, m in ((P(40, -250, 2310), (440, 8, 330), 'refractaire'), (P(-180, -345, 2310), (8, 190, 330), 'brique'), (P(260, -345, 2310), (8, 190, 330), 'brique'), (P(40, -345, 2143), (440, 190, 10), 'plaque_sol'), (P(40, -345, 2478), (440, 190, 10), 'tole')):
         boite('Chambre', c, d, m, 1)
@@ -387,7 +404,7 @@ with pris(MA):
         for k in range(3):
             a = rg.uniform(-330, 330); z = rg.choice((2200, 2300, 2760)); w = rg.uniform(70, 150); h_ = rg.uniform(60, 110)
             if n_.y < 0 and -230 < a < 320 and z < 2500: continue
-            m = ('tole_rouillee', 'peinture_rouge', 'peinture_creme', 'zinc')[int(rg.integers(4))]
+            m = ('tole_rouillee', 'peinture_rouge', 'tole', 'zinc')[int(rg.integers(4))]
             L.pave((0,0,0), (w, h_, 5), m, base3(q(a, z)-n_*2, u, n_))
             for i_ in np.linspace(-1, 1, 4):
                 for j_ in (-1, 1): L.riv(q(a+i_*(w/2-10), z+j_*(h_/2-10))+n_*1, n_, 5, 'acier')
@@ -428,8 +445,8 @@ with pris(MA):
     conduite([P(-270, -310, HB-75), P(-270, -360, HB-75), P(-270, -360, HB-160), P(40, -360, HB-160), P(40, -360, HB)], 16, 'cuivre', coude=34)
     conduite([P(340, -300, HB), P(340, -300, HB-130), P(340, -380, HB-150)], 30, 'tole', coude=40)
     vanne(P(-100, -360, HB-160), UX, V3((0,-1,0)), 16)
-    cadran(repere(P(-215, -HY-3, 2290), (0,-1,0)), 34, 12, 9, 7.4, animer=(.05, 1.3)); cadran(repere(P(-300, -HY-3, 2300), (0,-1,0)), 24, 12, 9, 5.5, animer=(.08, 1.7))
-    conduite([P(-215, -HY-8, 2250), P(-215, -HY-8, 2160), P(-175, -HY-8, 2160)], 5, 'cuivre', coude=12)
+    cadran(repere(P(300, -HY-3, 2300), (0,-1,0)), 32, 12, 9, 7.4, animer=(.05, 1.3)); cadran(repere(P(392, -HY-3, 2290), (0,-1,0)), 24, 12, 9, 5.5, animer=(.08, 1.7))
+    conduite([P(300, -HY-8, 2262), P(300, -HY-8, 2160), P(262, -HY-8, 2160)], 5, 'cuivre', coude=12)
     # tubes acoustiques vers le cadre
     for k, x in enumerate((300, 330, 360)): conduite([P(x, -HY-4, 2520), P(x, -HY-12, 2770), P(x-20, -HY+30, 2870+k*4)], 7, 'laiton_mat', ecrous=True)
     plaque_id(P(350, -HY-5, 2200), (0,-1,0), [('MAISON 420 t', 11), ('ÉQUIPE DE 12', 8)], 120, 56)
@@ -440,11 +457,34 @@ with pris(MA):
     vapeur(P(180, 170, HB-200), (0,0,-1), .5, .5, .8, 'suie', parent=MA)
     vapeur(P(40, -HY+40, 2200), (0,-1,0), .4, .4, .3, 'chaleur', parent=MA)
     L.fin('Maison')
-    equipier(RX-200, RY-HY-45, 2504, 0., True); equipier(RX+HX+45, RY+150, 2504, 1.5708, False, 'tole'); equipier(RX-HX-45, RY+40, 2504, -1.2, False)
+    equipier(RX-200, RY-HY-45, 2504, 0., True, parent=MA); equipier(RX+HX+45, RY+150, 2504, 1.5708, False, 'tole', parent=MA); equipier(RX-HX-45, RY+40, 2504, -1.2, False, parent=MA)
     # mécanique visible : volant, train, foyer
-    axes_, _w = train('Train_maison', repere(P(-70, -360, 2290), (0,-1,0)), [(2, 14, 46, .35), (2, 14, 38, -.6)], .9, ep=12)
-    A1_ = axes_[1]; barre('Moyeu_train', A1_@V3((0,0,10)), A1_@V3((0,0,22)), 5.2, 'laiton_mat', 0, n=10)
-    for A_ in axes_: q_ = A_.translation; barre('Arbre_fond', V3((q_.x, RY-254, q_.z)), V3((q_.x, q_.y-6, q_.z)), 7, 'acier_poli', 0, n=8)
+    # réducteur de translation de la maison, à découvert sur la façade : pignon moteur 16, roue 72, puis 14 sur 40
+    yf = RY-HY-30
+    def face(x, z, dy=0.): return Matrix(((1,0,0,RX+x), (0,0,-1,yf+dy), (0,1,0,z), (0,0,0,1)))
+    A0 = face(-306, 2234); w0 = .12
+    roue('Facade_roue_72', 2, 72, 11, A0, 'laiton', w0, parent=MA, bras=6, trou=9, k=2, jante=60)
+    B_, p_ = engrener(A0, 2, 72, 16, .93)
+    roue('Facade_pignon_16', 2, 16, 13, B_@Matrix.Rotation(p_, 4, 'Z'), 'acier', -w0*72/16, parent=MA, trou=5)
+    A1 = face(-306, 2234, -13)
+    roue('Facade_pignon_14', 2, 14, 10, A1, 'acier', w0, parent=MA, trou=5)
+    C_, pc = engrener(A1, 2, 14, 40, -.22)
+    roue('Facade_roue_40', 2, 40, 10, C_@Matrix.Rotation(pc, 4, 'Z'), 'laiton_mat', -w0*14/40, parent=MA, bras=5, trou=8, k=2)
+    Q = [A0.translation, B_.translation, C_.translation]
+    # platine de fonte derrière le train : le laiton se détache sur le noir, pas sur la crème
+    L.pave(P(-306, -HY-8, 2240), (236, 6, 214), 'trou')
+    for x_, z_, w_, h_ in ((-306, 2133, 250, 14), (-306, 2347, 250, 14), (-427, 2240, 14, 200), (-186, 2240, 14, 200)): L.pave(P(x_, -HY-11, z_), (w_, 10, h_), 'peinture_rouge')
+    for x_ in np.linspace(-418, -196, 6):
+        for z_ in (2133, 2347): L.riv(P(x_, -HY-16, z_), (0,-1,0), 6, 'bronze')
+    for q_, d_ in zip(Q, (-26, -20, -26)):
+        barre('Arbre_fond', V3((q_.x, RY-HY+4, q_.z)), V3((q_.x, q_.y+d_, q_.z)), 5, 'acier_poli', 0, n=8)
+        L.riv((q_.x, q_.y+d_, q_.z), (0,-1,0), 14, 'laiton')
+    for a_, b_ in ((Q[0], Q[1]), (Q[0], Q[2])): L.fer(a_+V3((0,-23,0)), b_+V3((0,-23 if b_ is Q[2] else -18,0)), 7, 'fonte', 3)
+    for q_ in Q: L.pave((q_.x, RY-HY-7, q_.z), (30, 8, 30), 'fonte')
+    # arbre de renvoi vers les galets du chariot
+    L.fer(Q[1]+V3((0,22,0)), V3((Q[1].x, Q[1].y+22, HT+20)), 6, 'acier')
+    for z_ in (2420, 2580, 2790): L.fer(V3((Q[1].x, Q[1].y+22, z_)), V3((Q[1].x, RY-HY, z_)), 7, 'fonte')
+    L.fin('Reducteur_maison')
     V_ = tour('Volant_maison', [(8,-16), (20,-16), (20,16), (8,16)], repere(P(170, -330, 2285), (0,-1,0)), 'fonte', 14); r_ = rotor(V_, .6)
     with pris(r_):
         tour('Volant_jante', [(92,-18), (112,-18), (116,-8), (116,8), (112,18), (92,18), (88,0), (92,-18)], repere(P(170, -330, 2285), (0,-1,0)), 'peinture_rouge', 32)
@@ -453,11 +493,15 @@ with pris(MA):
     tour('Foyer_porte', [(0,6), (38,4), (48,0), (50,-6)], repere(P(30, -258, 2200), (0,-1,0)), 'braise', 14)
     tour('Foyer_cadre', [(48,-4), (62,-2), (60,10), (48,8)], repere(P(30, -256, 2200), (0,-1,0)), 'fonte', 14)
 
-# bras de vapeur à joints tournants entre le cadre et le toit de la maison
-EP0 = V3((-760, -560, 2878)); LB = 720.; prise = lambda hx_, hy_: V3((hx_-120, hy_-140, 2878))
-P0 = prise(RX, RY); C0 = cinematique2(EP0, P0, LB, LB, (1, -1, 0))
+# bras de vapeur à joints tournants entre le longeron gauche et le flanc gauche de la maison. Il travaille dans un
+# plan vertical, coude pendant : vu d'en haut il reste entre ses deux bouts, donc hors de la maison, des chapes et des jambes
+EP0 = V3((-1060, -600, 2760)); LB = 900.; prise = lambda hx_, hy_: V3((hx_-580, hy_, 2760))
+P0 = prise(RX, RY); C0 = cinematique2(EP0, P0, LB, LB, (0, 0, -1))
+with pris(MA):
+    conduite([(RX-HX-4, RY, 2760), (RX-580, RY, 2760)], 19, 'cuivre')
+    tour('Bride_prise', [(20,0), (42,0), (42,12), (20,12)], repere((RX-HX-2, RY, 2760), (-1,0,0)), 'fonte', 14)
 BR1 = pivot('bras_vapeur', EP0, None); BR2 = pivot('coude_vapeur', C0, BR1)
-L = Lot(); L.fer(EP0+UZ*20, EP0+UZ*320, 14); L.fer(EP0+UZ*318, (-930, -560, 3196), 12); L.fer(EP0+UZ*318, (-930, -900, 3196), 8); L.fin('Potence_vapeur')
+L = Lot(); L.fer(EP0+UZ*20, EP0+UZ*320, 14); L.fer(EP0+UZ*318, (-930, -600, 3196), 12); L.fer(EP0+UZ*318, (-930, -900, 3196), 8); L.fin('Potence_vapeur')
 tour('Joint_tournant', [(0,-30), (36,-26), (40,0), (36,26), (0,30)], Matrix.Translation(EP0), 'laiton', 14)
 conduite([EP0+UZ*26, EP0+UZ*240, (-930, -620, 3120), (-980, -700, 3120)], 14, 'cuivre', coude=40)
 with pris(BR1):
@@ -695,9 +739,8 @@ def lis(a, b, x): t = min(1, max(0, (x-a)/(b-a))); return t*t*(3-2*t)
 def engins(slew=0., leve=0., crochet=0., hx_=RX, hy_=RY, balance=0.):
     """pose la maison, la flèche, les câbles et le treuil d'un même mouvement. crochet : montée en cm"""
     placer(CX, dx=hx_-RX); placer(MA, dy=hy_-RY)
-    P1 = prise(hx_, hy_); K = cinematique2(EP0, P1, LB, LB, (1, -1, 0))
-    a0 = math.atan2((C0-EP0).y, (C0-EP0).x); a1 = math.atan2((K-EP0).y, (K-EP0).x); b0 = math.atan2((P0-C0).y, (P0-C0).x); b1 = math.atan2((P1-K).y, (P1-K).x)
-    tourner(BR1, z=math.degrees(a1-a0)); tourner(BR2, z=math.degrees((b1-b0)-(a1-a0)))
+    P1 = prise(hx_, hy_); K = cinematique2(EP0, P1, LB, LB, (0, 0, -1))
+    orienter(BR1, EP0, C0, EP0, K); orienter(BR2, C0, P0, K, P1)
     tourner(OR, z=slew); tourner(FL, x=leve); tourner(Pp, z=slew*11)
     bpy.context.view_layer.update()
     Ms = Matrix.Translation((MX, MY, 0))@Matrix.Rotation(math.radians(slew), 4, 'Z')@Matrix.Translation((-MX, -MY, 0))
@@ -728,22 +771,30 @@ def marche(t):
         placer(piv_f[nom], dx=-sx*z*(XP-XH)/2600, dy=-sy*z*(YP-YH)/2600, dz=z)
         tourner(piv_s[nom], x=(2.5*math.sin(2*math.pi*s) if s is not None else 0.))
         th = y/14.
-        tourner(piv_pig[nom], x=math.degrees(th)); tourner(piv_mot[nom], x=math.degrees(-th*3))
-    # la maison part à l'opposé de la jambe qui va se lever
-    cibles = [(-sx*440, -sy*440) for _, sx, sy in JAMBES]
-    u = (t*4+.16) % 4.; k = int(u); f = lis(0, .56, u-k)
-    a, b = cibles[(k-1) % 4], cibles[k % 4]
-    hx_ = a[0]+(b[0]-a[0])*f; hy_ = a[1]+(b[1]-a[1])*f
+        tourner(piv_pig[nom], x=math.degrees(th)); tourner(piv_mot[nom], x=math.degrees(-th*7))
+    # la maison tourne sans s'arrêter, toujours à l'opposé de la jambe levée : 2,6 m/s au lieu d'un bond de 9 m
+    th_ = 2*math.pi*(t-.175)-math.pi/4; th_ -= .11*math.sin(4*(th_+math.pi/4))      # elle s'attarde pendant la levée
+    c_, s_ = math.cos(th_), math.sin(th_)
+    hx_ = 480*math.copysign(abs(c_)**.7, c_); hy_ = 480*math.copysign(abs(s_)**.7, s_)
+    vie(t, 2, 1.6)
     engins(slew=.8*onde(t, 1, .1), leve=.35*onde(t, 4, .3), crochet=0, hx_=hx_, hy_=hy_, balance=1.2*onde(t, 4))
     tourner(PL, x=1.4*onde(t, 4, .1), y=1.1*onde(t, 4, .35))
     tourner(SG, x=22*onde(t, 4))
 
+def vie(t, f=1, marcheur=1.):
+    """l'équipe : se tourne, se penche, piétine ; chacun à son heure"""
+    for i, p in enumerate(EQUIPE):
+        k = i*.137; h = f*(1+i % 2)
+        tourner(p, z=28*onde(t, h, k)+9*onde(t, 3*f, k*2), x=6*marcheur*onde(t, 2*f, k+.2), y=3.5*onde(t, 4*f, k))
+
 def repos(t):
+    vie(t)
     engins(slew=1.6*onde(t), leve=.5*onde(t, 1, .3), crochet=14*onde(t, 1, .55), hx_=RX+16*onde(t), hy_=RY+10*onde(t, 2), balance=.8*onde(t, 2))
     tourner(PL, x=.35*onde(t, 3), y=.25*onde(t, 2, .2)); tourner(SG, x=10*onde(t, 1, .2))
 
 def travail(t):
     # pivoter, descendre, reprendre, lever : la maison recule de 2,9 m avant que la charge ne parte
+    vie(t, 2)
     s = 16*math.sin(2*math.pi*t); leve = 3.5*math.sin(2*math.pi*t)**2
     montee = -330*lis(.08, .42, t)+330*lis(.55, .92, t)
     r = lis(0, .16, t)-lis(.84, 1, t)

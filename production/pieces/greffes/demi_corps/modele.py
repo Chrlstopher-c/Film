@@ -16,13 +16,13 @@ def solide(nom, V, F, mat, lisse=45.):
 def loft(nom, S, mat, lisse=45.):
     n = len(S[0]); F = [[i*n+j, i*n+(j+1) % n, (i+1)*n+(j+1) % n, (i+1)*n+j] for i in range(len(S)-1) for j in range(n)]+[list(range(n))[::-1], [(len(S)-1)*n+j for j in range(n)]]; return solide(nom, [p for s in S for p in s], F, mat, lisse)
 def bande(nom, pts, w, ep, mat, haut=UZ, ferme=False): return balayage(nom, pts, [(-ep/2,-w/2), (ep/2,-w/2), (ep/2,w/2), (-ep/2,w/2)], mat, haut, ferme)
-def flex(pts, r, mat=FER): return flexible(pts, r, mat, pas=r*1.9)
+def flex(pts, r, mat=FER): return flexible(pts, r, mat, pas=r*2.5)
 def boule(nom, p, r, mat, n=12): return tour(nom, [(0,-r), (r*.5,-r*.87), (r*.87,-r*.5), (r,0), (r*.87,r*.5), (r*.5,r*.87), (0,r)], repere(p, UZ), mat, n)
 
 # ---- visserie allégée : une pièce par vis, rondelle à six pans
 _G = {}
 def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
-    r_big = r >= .45; c = (tete, rondelle and r_big)
+    r_big = r >= .52; c = (tete, rondelle and r_big)
     if c not in _G:
         V = []; F = []; mi = []
         def rev(prof, k, m, coiffe=True):
@@ -36,8 +36,8 @@ def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
         _G[c] = (np.array(V), F, mi)
     V, F, mi = _G[c]; o = maillage('Vis', V*r, F, None, lisse=40.); [o.data.materials.append(M[m]) for m in (FER, mat, 'trou')]; o.data.polygons.foreach_set('material_index', mi); o.matrix_world = repere(p, n, (p[0]*7+p[2]*13) % 3.1); return o
 def rivets(P, N, r, mat='bronze', h=.6):
-    a = np.arange(6)*1.0472; B = np.array([(0,0,r*h)]+[(.72*r*math.cos(t), .72*r*math.sin(t), r*h*.75) for t in a]+[(1.05*r*math.cos(t), 1.05*r*math.sin(t), -r*.4) for t in a]); F0 = [(0,1+i,1+(i+1) % 6) for i in range(6)]+[(1+i,7+i,7+(i+1) % 6,1+(i+1) % 6) for i in range(6)]; V = []; F = []
-    for i, (p, d) in enumerate(zip(P, N)): Q = np.array(V3(d).to_track_quat('Z', 'Y').to_matrix()); V.append(B@Q.T+np.array(p)); F += [tuple(i*13+k for k in f) for f in F0]
+    a = np.arange(5)*1.2566; B = np.array([(0,0,r*h)]+[(.72*r*math.cos(t), .72*r*math.sin(t), r*h*.75) for t in a]+[(1.05*r*math.cos(t), 1.05*r*math.sin(t), -r*.4) for t in a]); F0 = [(0,1+i,1+(i+1) % 5) for i in range(5)]+[(1+i,6+i,6+(i+1) % 5,1+(i+1) % 5) for i in range(5)]; V = []; F = []
+    for i, (p, d) in enumerate(zip(P, N)): Q = np.array(V3(d).to_track_quat('Z', 'Y').to_matrix()); V.append(B@Q.T+np.array(p)); F += [tuple(i*11+k for k in f) for f in F0]
     return maillage('Rivets', np.concatenate(V), F, mat, lisse=80.) if V else None
 def rivets_ligne(a, b, n, pas, r, mat='bronze'): a, b = V3(a), V3(b); k = max(2, int(round((b-a).length/pas))+1); return rivets([a.lerp(b, t) for t in np.linspace(0, 1, k)], [n]*k, r, mat)
 def couronne_vis(Mx, R0, n, r, z=0., mat='acier', tete='carree', a0=0.):
@@ -147,7 +147,7 @@ def ceinture(z, h, mat, d=.35, a0=0., a1=360., n=44, riv=True, rm='bronze'):
     bande('Ceinture', P[:-1] if plein else P, h, .55, mat, UZ, plein)
     if riv: A = np.arange(a0+3, a1-2, 15.); rivets([surf(a, z, d+.28) for a in A], [norm(a, z) for a in A], .48, rm)
 with pris(TORSE):
-    N = 32; AA = np.linspace(0, 360, N, endpoint=False)
+    N = 30; AA = np.linspace(0, 360, N, endpoint=False)
     loft('Cuve', [[surf(a, z) for a in AA] for z in (20.4, 22.5, 24, 27, 30, 34, 38, 43, 48, 53, 58, 62, 65, 67.5, 69.5, 71, 72)], BLE, 50.)
     ceinture(23.2, 2.4, FER, rm=LAM); ceinture(36.5, 1.8, LAM); ceinture(64., 2.0, LAI, rm=LAI)
     for a in (-62, 62, 180):                                                       # coutures verticales
@@ -162,7 +162,7 @@ with pris(TORSE):
     zc = 52.; yf = surf(0, zc).y
     boite('Fond_barillet', (0, yf-.2, zc), (19, 1.4, 17), 'trou', .2)
     cad = [V3((x, yf-2.3, zc+z)) for x, z in rectangle(19.6, 17.6, 4.5)]; bande('Cadre_barillet', cad, 1.9, 1.3, LAI, (0,-1,0), True)
-    for i, p in enumerate(cad[::max(1, len(cad)//14)]): vis(p+V3((0,-1,0)), (0,-1,0), .45, ('acier', 'fer_noir')[i % 2], 'fendue')
+    for i, p in enumerate(cad[::max(1, len(cad)//10)]): vis(p+V3((0,-1,0)), (0,-1,0), .45, ('acier', 'fer_noir')[i % 2], 'fendue')
     for x, z in ((-8.6, -7.6), (8.6, -7.6), (-8.6, 7.6), (8.6, 7.6)): barre('Entretoise', (x, yf, zc+z), (x, yf-2.3, zc+z), .7, LAM)
     A0 = repere((-3.6, yf-2.0, zc+1.), (0,-1,0)); m = .2
     tour('Barillet', arrondir([(0,-1.3), (4.6,-1.3), (4.9,-.9), (4.9,-.35), (0,-.35)], .15), A0, LAM, 28)
@@ -183,7 +183,7 @@ with pris(TORSE):
     W0_ = repere((3.2, yt, 33.), (0,-1,0)); roue('Treuil_60', .1, 60, .8, W0_, LAI, trou=.5, bras=4)
     W1_, q1 = engrener(W0_, .1, 60, 15, rad(180)); roue('Treuil_15', .1, 15, 1.0, W1_@Matrix.Rotation(q1, 4, 'Z'), 'acier')
     tour('Tambour', arrondir([(0,-6), (3.8,-6), (3.8,-5.3), (3.,-5.1), (3.,-1.3), (3.8,-1.1), (3.8,-.5), (0,-.5)], .15), W0_, FER, 20)
-    tuyau('Cable_tambour', [W0_@V3((3.18*math.cos(k*.785), 3.18*math.sin(k*.785), -4.7+k*.064)) for k in range(54)], .27, 'acier', lisse=False, n=5)
+    tuyau('Cable_tambour', [W0_@V3((3.18*math.cos(k*.785), 3.18*math.sin(k*.785), -4.7+k*.064)) for k in range(44)], .27, 'acier', lisse=False, n=5)
     for Ax, sx in ((W0_, 1), (W1_, -1)):
         q = Ax.translation; barre('Axe_treuil', q+V3((0,6,0)), q+V3((0,-1.6,0)), .55, 'acier_poli')
         e = q+V3((0,-1.6,0)); f = e+V3((sx*1.6,0,-6.6)); barre('Manivelle', e, f, .55, FER); barre('Poignee', f, f+V3((0,-2.6,0)), .75, LAI); vis(e+V3((0,-.5,0)), (0,-1,0), .55, LAI)
@@ -274,6 +274,15 @@ with pris(TETE):
         d = V3((math.sin(rad(a))*.3, -math.cos(rad(a))*.3, 1)).normalized(); p = V3((8.6*math.sin(rad(a)), 1.2-7.8*math.cos(rad(a)), 98.6))
         tour('Echappement', arrondir([(1.25,-.6), (1.25,.6), (.8,.9), (.72,h*.8), (1.15,h), (.8,h), (.55,h*.82)], .12), repere(p, d), (CUI, LAI, CUI, 'acier', LAI)[k], 10); tour('Trou_ech', [(.95,h*.9), (0,h*.9)], repere(p, d), 'trou', 8)
     vapeur(V3((9.6, -.3, 107)), (.2,0,1), .2, .03, .25, genre='fumee', rythme=.7, parent=TETE)
+    # ---- nuque ouverte : le train qui commande volets et lames
+    Mn = base3((0, 11.0, 87.2), (-1,0,0), (0,1,0))
+    plaque('Trappe_nuque', [rectangle(14.6, 10.4, 3.6)], 3.0, Mn@T4(0, 0, -1.15), 'trou', .12)
+    bande('Cadre_nuque', [Mn@V3((x, y, .55)) for x, y in rectangle(15, 10.8, 3.8)], 1.0, .7, LAI, (0,1,0), True)
+    N0 = Mn@T4(-2.6, -.6, .95); roue('Roue_nuque', .2, 30, .45, N0, LAI, .05, TETE, bras=5)
+    N1, pn = engrener(N0, .2, 30, 14, rad(14)); roue('Pignon_nuque', .2, 14, .65, N1@Matrix.Rotation(pn, 4, 'Z'), 'acier', -.05*30/14, TETE)
+    N2, pm = engrener(N1, .2, 14, 16, rad(-58), pn); roue('Roue_nuque2', .2, 16, .45, N2@Matrix.Rotation(pm, 4, 'Z'), CUI, .05*30/16, TETE)
+    for Ax in (N0, N1, N2): q = Ax.translation; barre('Arbre_nuque', q+V3((0,-1.2,0)), q+V3((0,.9,0)), .4, 'acier_poli', n=6); vis(q+V3((0,.9,0)), (0,1,0), .36, 'bronze', 'carree', False)
+    for x in (-7.5, 7.5): vis(Mn@V3((x, 0, .9)), (0,1,0), .42, 'acier', 'fendue', False)
     # ---- yeux : deux objectifs inégaux, volets mobiles
     YEUX = ((-4.3, 88.6, 3.3, 3.2), (4.5, 88.2, 2.7, 2.4))
     for x, z, r, sail in YEUX:
@@ -378,11 +387,11 @@ for s in (1, -1):
         barre('Charniere_coque', P_(1.4,-6.1,-2.4), P_(1.4,6.1,-2.4), .42, 'acier')
         for y_ in (-4, 4): barre('Patte_coque', P_(1.4, y_, -2.4), P_(2.4, y_*.7, -.8), .45, FER)
     L = []
-    for k, y_ in enumerate((-2.55, 0, 2.55)):
-        p0 = P_(5.7, y_, 0); l_ = (3.3, 3.6, 3.2)[k]
+    for k, y_ in enumerate((-2.9, 0, 2.9)):
+        p0 = P_(5.7, y_, 0); l_ = (4.1, 4.5, 3.9)[k]
         q0 = pivot(f'doigt_{s}_{k}a', p0, MAIN[s], hy); q1 = pivot(f'doigt_{s}_{k}b', p0+hx*l_, q0, hy)
-        with pris(q0): barre('Phalange', p0+hx*.3, p0+hx*(l_-.3), .92, LAM if not autre else CUI, .15, n=10); barre('Noeud', p0+hx*l_-hy*1.05, p0+hx*l_+hy*1.05, .55, 'acier', n=8); tuyau('Tendon', [p0+hx*.3-hz*1.0, p0+hx*(l_*.6)-hz*1.05, p0+hx*l_-hz*.8], .16, 'acier', n=4)
-        with pris(q1): barre('Phalange', p0+hx*(l_+.4), p0+hx*(l_+3.), .84, LAM if (not autre or k) else LAI, .15, n=10); boule('Bout', p0+hx*(l_+3.05), .9, 'bronze', 8); vis(p0+hx*(l_+1.6)-hz*.8, -hz, .3, 'acier', 'fendue', False)
+        with pris(q0): barre('Phalange', p0+hx*.3, p0+hx*(l_-.3), 1.05, LAM if not autre else CUI, .15, n=10); barre('Noeud', p0+hx*l_-hy*1.05, p0+hx*l_+hy*1.05, .55, 'acier', n=8); tuyau('Tendon', [p0+hx*.3-hz*1.0, p0+hx*(l_*.6)-hz*1.05, p0+hx*l_-hz*.8], .16, 'acier', n=4)
+        with pris(q1): barre('Phalange', p0+hx*(l_+.4), p0+hx*(l_+3.5), .9, LAM if (not autre or k) else LAI, .15, n=10); boule('Bout', p0+hx*(l_+3.55), 1.0, 'bronze', 8); vis(p0+hx*(l_+1.6)-hz*.8, -hz, .3, 'acier', 'fendue', False)
         L.append((q0, q1))
     p0 = P_(2.4, s*3.7, .5); dt = (hx*.62+hy*s*.7+hz*.35).normalized(); at = dt.cross(hz*.6-hy*s).normalized()
     q0 = pivot(f'pouce_{s}a', p0, MAIN[s], at); q1 = pivot(f'pouce_{s}b', p0+dt*3, q0, at)
@@ -393,30 +402,30 @@ for s in (1, -1):
     C = pivot(f'coque_{s}', P_(1.4, 0, -2.4), MAIN[s], hy); COQ[s] = C
     with pris(C):
         Mc = M0
-        for y_ in (-5.1, 5.1): plaque('Joue_coque', [[(.8,-3.2), (2.4,-3.2), (6,-3.), (9.6,-2.4), (9.6,5.4), (6.5,5.6), (4.6,3.), (2.6,-1.4), (.8,-1.6)]], .7, M0@T4(0, y_, 0)@Matrix.Rotation(math.pi/2, 4, 'X'), 'acier_poli', .2)
-        boite('Devant_coque', (7.9, 0, 5.25), (4, 10.9, .7), 'acier_poli', .25, M0)
-        boite('Sangle_coque', (8.3, 0, 5.55), (1.5, 11.6, .55), LAI, .15, M0); boite('Sangle_dos', (7.6, 0, -2.95), (1.4, 11.6, .5), LAI, .15, M0)
-        boite('Dos_coque', (7.6, 0, -2.6), (4.4, 10.9, .7), 'acier_poli', .25, M0)
-        boite('Semelle', (10.1, 0, 1.4), (.85, 11, 9), 'bronze', .3, M0)
-        boite('Fond_coque', (9.4, 0, 1.4), (.6, 10.6, 8.6), FER, .15, M0)
-        for y_ in (-3.6, 0, 3.6):
-            rivets([P_(8.2, y_, 5.62)], [hz], .5, 'bronze'); vis(P_(7.4, y_, -2.95), -hz, .5, 'acier', 'fendue')
-        for y_ in (-5.45, 5.45):
-            for x_, z_ in ((8.6, -.8), (8.6, 3.6)): vis(P_(x_, y_, z_), hy*(1 if y_ > 0 else -1), .42, LAI)
+        for y_ in (-5.1, 5.1):
+            for q0_, q1_, r_ in (((1.4,-2.4), (9.8,-2.6), .62), ((9.8,-2.9), (10,5.6), .62), ((9.8,5.2), (3.4,-2.2), .42)): barre('Joue_coque', P_(q0_[0], y_, q0_[1]), P_(q1_[0], y_, q1_[1]), r_, 'acier_poli', n=6)
+            vis(P_(9.6, y_*1.1, -2.4), hy*(1 if y_ > 0 else -1), .5, LAI); vis(P_(9.8, y_*1.1, 4.8), hy*(1 if y_ > 0 else -1), .42, LAI)
+        boite('Sangle_coque', (9.2, 0, 5.55), (1.3, 11.2, .55), LAI, .15, M0)
+        boite('Semelle', (10.1, 0, 1.4), (.9, 11, 9), 'bronze', .3, M0)
+        for y_ in (-3.6, 0, 3.6): rivets([P_(9.2, y_, 5.85)], [hz], .5, FER)
         barre('Gond', P_(1.4,-5.4,-2.4), P_(1.4,5.4,-2.4), .85, FER, n=8)
 
-# ---------------- clé carrée à manivelle, rangée contre le chariot
-def rep_cle(sock, ang, axe=(0,1,0)): a = rad(ang); return base3(sock, (math.cos(a), 0, math.sin(a)), axe)
-K_RANGE = base3((25.6, -12, 15.2), (0,0,1), (0,1,0))
+# ---------------- clé de remontage à papillon, dressée sur son porte-clé : on sait son métier de loin
+def rep_cle(sock, ang): a = rad(ang); return base3(sock, (math.cos(a), 0, math.sin(a)), (0,1,0))
+K_RANGE = base3((-24, 18, 62), (1,0,0), (0,0,1))
 CLE = pivot('cle', K_RANGE.translation); CLE.matrix_world = K_RANGE; upd(); CLE['repos'] = [list(r) for r in CLE.matrix_local]
 with pris(CLE):
-    tour('Douille', arrondir([(1.2,0), (2.2,.3), (2.2,4), (1.4,4.6), (1.0,5)], .15), K_RANGE, 'acier', 4)
-    tour('Bague_cle', [(1.0,7), (1.8,7.2), (1.8,9), (1.0,9.2)], K_RANGE, ROU, 10)
-    barre('Tige_cle', K_RANGE@V3((0,0,3.6)), K_RANGE@V3((0,0,15)), 1.15, 'acier_poli')
-    bande('Coude_cle', [K_RANGE@V3((-.6,0,14.6)), K_RANGE@V3((6.6,0,14.6))], 2.4, 1.3, ROU, K_RANGE.to_3x3()@UZ)
-    barre('Poignee_cle', K_RANGE@V3((6,0,14.4)), K_RANGE@V3((6,0,21.5)), 1.4, LAI)
-    tour('Butee', [(1.2,0), (1.7,.2), (1.7,.8), (0,1)], K_RANGE@T4(6,0,21.2), ROU, 10)
-for y_ in (-6.5, 4): boite('Fourche_cle', (24.9, y_, 13.4), (3, 1.6, 2.4), FER, .3)
+    tour('Douille', arrondir([(1.3,0), (2.4,.3), (2.4,4), (1.6,4.6), (1.2,5)], .15), K_RANGE, 'acier', 4)
+    tour('Tige_cle', [(1.25,4.6), (1.25,11)], K_RANGE, 'acier_poli', 10)
+    tour('Noix_cle', arrondir([(1.2,9.6), (2.8,10.2), (2.3,11.4), (2.7,15.5), (3.2,16.4), (1.8,18.4), (0,19)], .25), K_RANGE, LAI, 14)
+    for s in (1, -1):
+        tuyau('Aile_cle', [K_RANGE@V3((s*(10+7.6*math.cos(a)), 0, 14+6.6*math.sin(a)*(1+.18*math.cos(a)))) for a in np.linspace(0, 2*np.pi, 19)], 1.45, LAI, lisse=False, n=6, bouts=False)
+        barre('Rayon_cle', K_RANGE@V3((s*1.8,0,14)), K_RANGE@V3((s*17.4,0,14)), .65, LAI, n=6)
+        tour('Manchon_cle', [(1.7,-2.2), (1.9,-1.8), (1.9,1.8), (1.7,2.2)], repere(K_RANGE@V3((s*17.7,0,14)), K_RANGE.to_3x3()@UZ), ROU, 8)
+barre('Porte_cle', (-24, 18, ZP-.3), (-24, 18, 63), 1.05, FER, n=8)
+barre('Jambe_de_force', (-18.5, 13, ZP-.2), (-24, 18, 42), .7, FER, n=6)
+tour('Collet_porte', [(.9,0), (2.1,.2), (2.1,1.1), (.9,1.4)], T4(-24, 18, 60.8), LAI, 8)
+boite('Pied_porte', (-23.2, 17.6, ZP+.3), (4.2, 3.8, .9), FER, .2)
 
 # ---------------- matricule, ancres
 plaque_id((0, -20.05, ZP-2.2), (0,-1,0), [('BT-6047', 1.1)], 7, 2.2)
@@ -429,7 +438,7 @@ for o in list(bpy.context.scene.objects):
     elif o.type == 'MESH':
         k = o.name.split('.')[0]; n = len(o.data.polygons)
         if n > 30 and k not in ('Vis', 'Rivets', 'Cuve', 'Volant', 'Couronne_bassin', 'Corps_vanne', 'Tige_vanne', 'Chapeau_vanne', 'Moyeu_volant', 'Bras_volant', 'Moyeu', 'Ecouteur', 'Godet', 'Graisseur', 'Email', 'Graduation', 'Boitier', 'Verre', 'Verre_loupe', 'Loupe', 'Loupe_2', 'Fond_oeil', 'Culot', 'Ampoule', 'Cage', 'Plateau', 'Cadre') and not k.startswith(('Treuil', 'Roue', 'Pignon', 'COL', 'Galet', 'Rapiece', 'Disque')):
-            o.modifiers.new('Allege', 'DECIMATE').ratio = .45
+            o.modifiers.new('Allege', 'DECIMATE').ratio = .6 if k in ('Fut', 'Presse_etoupe') else .39
 
 # ================================================================ POSES
 upd()
@@ -454,7 +463,7 @@ def doigts(s, c, pouce, coque):
     for k, (q0, q1) in enumerate(L): v = c[k] if isinstance(c, (tuple, list)) else c; rot(q0, z=-82*v); rot(q1, z=-88*v)
     rot(T[0], z=40*pouce); rot(T[1], z=38*pouce)
     C = COQ[s]; C.matrix_local = T4(GLIS[s]*coque)@L0[C]@Matrix.Rotation(rad(98*coque), 4, 'Z')
-OUVERTE = dict(W=(-28, -33, 39), d=(.12, -1, -.05), n=(0, -.05, 1), pli=(-1, .4, -.25), c=(.12, .2, .3), pouce=.1, coque=1.)
+OUVERTE = dict(W=(-28, -33, 39), d=(-.3, -1, .25), n=(.1, -.55, 1), pli=(-1, .4, -.25), c=(.12, .2, .3), pouce=.1, coque=1.)
 def poing(s, y=-6., z=10.5, x=31.5): return dict(W=(s*x, y, z), d=(0,0,-1), n=(0,1,0), pli=(s, .45, 0), c=1., pouce=.7, coque=0.)
 def pose(D=None, G=None, torse=(0,0,0), tete=(0,0,0), volet=12., bouche=0., loupe=0., cle=None, frein=1., roues=0.):
     D = D or OUVERTE; G = G or poing(1)
@@ -490,12 +499,16 @@ def c_marche(t):
         if u >= .5: arm[s]['d'] = (0, .45*math.sin(2*math.pi*(u-.5)*2), -1)
     elan = math.cos(4*math.pi*t)
     pose(arm[-1], arm[1], torse=(8+4*math.sin(4*math.pi*t+.6), 0, 6*onde(t, 1, .25)), tete=(-4-2.5*math.sin(4*math.pi*t), 0, -4*onde(t, 1, .25)), volet=18, loupe=-3*elan, frein=0, roues=1080*t)
-SOCK = V3((-2, -46, 57))
+SOCK = V3((0, -53, 55))
+lisse_ = lambda u: u*u*(3-2*u)
 def c_travail(t):
-    ang = 360*t+20; K = rep_cle(SOCK, ang); g = K@V3((6, 0, 18)); effort = max(0, math.sin(rad(ang)))
-    D = dict(W=(g.x-5.6, g.y+.4, g.z+2.6), d=(1, -.1, -.1), n=(.1, 0, -1), pli=(-1, .2, -.9), c=.72, pouce=.8, coque=1.)
-    G = dict(W=(15, -40.5+.8*onde(t), 62), d=(-.25, -.15, 1), n=(0, -1, .12), pli=(1, .3, -.5), c=.08, pouce=0., coque=1.)
-    pose(D, G, torse=(9+2.5*onde(t, 1, .1), 0, 3*onde(t)), tete=(12+2*onde(t, 1, .3), 0, -9+3*onde(t)), volet=24+10*effort, loupe=26, cle=K, frein=1)
+    if t < .72: k = t/.72*3; i = min(int(k), 2); f = k-i; ang = -34+(i+lisse_(min(f/.65, 1)))*68/3; effort = math.sin(math.pi*min(f/.65, 1))   # trois crans
+    else: ang = 34-68*lisse_((t-.72)/.28); effort = 0.
+    K = rep_cle(SOCK, ang); ax_ = K.to_3x3()@UX; A = {}
+    for s in (1, -1):
+        W = K@V3((s*20.4, 0, 14))+V3((0, 7.4, 0)); A[s] = dict(W=tuple(W), d=(0,-1,0), n=tuple(-s*ax_), pli=(s, .2, -.35-s*ang*.006), c=.8, pouce=.75, coque=1.)
+    u = ang/34
+    pose(A[-1], A[1], torse=(8+3*effort, 3.5*u, 2*u), tete=(15+3*effort, -7*u, -2*u), volet=22+24*effort, loupe=26, cle=K, frein=1)
 def c_parle(t):
     syl = max(0, onde(t, 5))*(.4+.6*max(0, onde(t, 2, .15))); g = .5-.5*math.cos(2*math.pi*t); toc = bosse(t, .1, .035)+bosse(t, .22, .035)
     D = dict(OUVERTE); D['W'] = (-23-4*g, -27-3*onde(t, 2), 45+10*g); D['n'] = (-.35*g, -.05, 1); D['c'] = (.1, .15+.3*g, .25+.4*g)
