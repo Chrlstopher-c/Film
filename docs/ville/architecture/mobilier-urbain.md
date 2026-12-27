@@ -10,9 +10,9 @@ Cinq questions (R-M01). Source : la Veine, les bras des passants, la cendre des 
 
 ## Principe et calcul
 
-**Le banc qui rend treize minutes.** Un gabarit immobile à −9 °C perd environ 173 W (K-E08 rapporté à l'écart de température) et serait froid en 2 h 39. Le dos contre un banc à 35 °C sur 30 % de sa surface, il n'en perd plus que 160 : 2 h 52. Treize minutes, pour ceux qui attendent sans pouvoir payer.
+**Le banc qui rend treize minutes.** Un gabarit immobile à −9 °C perd 173 W (K-E08) et serait froid en 2 h 40 (K-E09). Le dos contre un banc à 35 °C sur 30 % de sa surface, il n'en perd plus que 160 : 2 h 53. Treize minutes, pour ceux qui attendent sans pouvoir payer.
 
-**La manivelle qui tourne à l'envers.** Un barillet se remonte par la marche ; à défaut à la clé carrée de 9 mm, 40 tours (K-E14). Celui qui ne marche pas, demi-corps ou estropié, n'a personne pour tourner la clé. La borne de remontage le fait : un arbre de manivelle porte une roue de 48 dents, qui entraîne un pignon de 12 (module 2 mm, K-M01) au bout duquel est la clé. Entraxe a = 2 × (48 + 12) / 2 = 60 mm (K-M02). Dix tours de manivelle font quarante tours de clé. Couple clé 8 N·m (local), rendement 96 % : 33 N·m à la manivelle, 167 N au bout d'un bras de 200 mm, et environ 2 kJ au total. Les deux roues tournant en sens contraire (R-M03), on tourne à gauche pour remonter à droite.
+**La manivelle qui tourne à l'envers.** Un barillet se remonte par la marche ; à défaut à la clé carrée de 9 mm, 40 tours (K-E14). Celui qui ne marche pas, demi-corps ou estropié, n'a personne pour tourner la clé. La borne de remontage le fait : un arbre de manivelle porte une roue de 48 dents, qui entraîne un pignon de 12 (module 2 mm, K-M01) au bout duquel est la clé. Entraxe a = 2 × (48 + 12) / 2 = 60 mm (K-M02). Dix tours de manivelle font quarante tours de clé. La clé demande 0,74 N·m ([barillet](../../automate/regulateur/barillet-et-remontage.md)) ; à 96 % (K-M04), cela fait 3,1 N·m à la manivelle, 15 N au bout d'un bras de 200 mm, qu'un demi-corps donne sans peine, et environ 190 J au total. Les deux roues tournant en sens contraire (R-M03), on tourne à gauche pour remonter à droite.
 
 La Fonderie paie ces bornes aux angles où la dette est la plus haute. Un corps arrêté ne rembourse rien.
 
@@ -37,7 +37,7 @@ On dit « tiens la Veine » : le banc est une file.
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Guider dans un brouillard de 40 m et dire la rue au doigt |
+| Fonction | Guider dans la brume, qui tombe à 40 m en Purge (K-V05), et dire la rue au doigt |
 | Matière | Tube de laiton, potelets de fer, bossages frappés |
 | Cotes (mm) | Ø 40 à 1 000 du sol ; un code tous les 2 000 |
 | Liaison | Potelets scellés tous les 1 600 |
@@ -61,7 +61,7 @@ Le code donne la rue en Grille et une flèche vers le poste le plus proche. Les 
 | Son | Cliquet, puis une butée nette au dixième tour |
 | Défaillance | Dent cassée : la manivelle tourne et la clé hoquette |
 
-Plaque : « TOURNEZ À GAUCHE. DIX TOURS. » Elle ne dit rien du bras qui n'en a plus la force : un voisin s'en charge, ou personne. Le barillet retrouve ses 30 h de régulation (K-E13).
+Plaque : « TOURNEZ À GAUCHE. DIX TOURS. » Elle ne dit rien de qui n'a plus de bras : un voisin s'en charge, ou personne. Le barillet retrouve ses 30 h de régulation (K-E13).
 
 ### VIL-ARCHI-MOB-04 Chasse-roue
 

@@ -22,9 +22,9 @@ flowchart LR
   MEM --> C3
 ```
 
-**Trois réserves, trois morts.** Sans vapeur, les membres faiblissent et le régulateur continue. Batterie presque vide, le moteur de cahier cale le premier : le 0417 entend son tic, peut encore relire ses propres cylindres avec le reste de courant, et ne bouge plus. Sans ressort, le différentiel n'a plus de référence, il coupe le moteur, et les deux cahiers se taisent.
+**Trois réserves, trois manques.** Sans vapeur, les membres faiblissent et le régulateur continue. Batterie presque vide, le moteur de cahier cale le premier : le 0417 entend son tic, peut encore relire ses propres cylindres avec le reste de courant, et ne bouge plus. Sans ressort, le différentiel n'a plus de référence, il coupe le moteur, et les deux cahiers se taisent.
 
-**Cinq questions (R-M01).** Source : barillet de 135 J et batterie (K-E10). Transformation : train horloger ; moteur, vis, cames. Mouvement : balancier, cames, tringles, contacts. Rejet : environ 3,5 W (local) versés dans la chemise d'eau (K-T02), un tic à cinq coups par seconde, le cliquetis des fléaux. Entretien : un voisin huile les pivots à chaque saison, à l'huile fine ([plan de graissage](../entretien-et-pannes/plan-de-graissage.md)) ; l'Ouvré remonte son ressort à la clé quand il n'a pas assez marché.
+**Cinq questions (R-M01).** Source : barillet de 134 J et batterie (K-E10). Transformation : train horloger ; moteur, vis, cames. Mouvement : balancier, cames, tringles, contacts. Rejet : environ 3,5 W (local) versés dans la chemise d'eau (K-T02), un tic à cinq coups par seconde, le cliquetis des fléaux. Entretien : un voisin huile les pivots à chaque saison, à l'huile fine ([plan de graissage](../entretien-et-pannes/plan-de-graissage.md)) ; l'Ouvré remonte son ressort à la clé quand il n'a pas assez marché.
 
 ## Interfaces
 

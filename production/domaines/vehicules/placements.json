@@ -1,0 +1,274 @@
+[
+ {
+  "p": "remise_rouleurs",
+  "x": 72,
+  "y": 0,
+  "z": 18.8,
+  "l": -90,
+  "e": 1,
+  "remplace": {
+   "p": "immeuble_c",
+   "x": 72,
+   "z": 19.8
+  },
+  "raison": "Remplace un immeuble C répété neuf fois, sans alcôve de la simulation. Avancée d'un mètre vers le viaduc : l'immeuble voisin ne la pénètre plus, il reste 1,6 m de passage au nord. Façade rue du Puisard, flanc nord visible depuis les Chandeliers."
+ },
+ {
+  "p": "col_de_recharge",
+  "x": 6.6,
+  "y": 0,
+  "z": -24.2,
+  "l": 180,
+  "e": 1,
+  "raison": "Sous l'Artère (x = 6,6), au coin nord-est du carrefour lourd. Portée des cols 2,6 m : ils couvrent la moitié de la file intérieure des Rivets. Il reste 1,4 m entre le socle et la file, 0,85 m jusqu'au passage des piétons."
+ },
+ {
+  "p": "carcasse_rouleur",
+  "x": 40.5,
+  "y": 0,
+  "z": 53.2,
+  "l": 8,
+  "e": 1,
+  "raison": "Quai, entre la grue est et le brasero, hors de l'allée des portefaix (z de 48 à 52). 5 m libres au nord, 5,7 m jusqu'à l'eau."
+ },
+ {
+  "p": "reverbere",
+  "x": 7.35,
+  "y": 0,
+  "z": -30.9,
+  "l": -90,
+  "e": 1,
+  "remplace": {
+   "p": "reverbere",
+   "x": 7.35,
+   "z": -27
+  },
+  "raison": "Même réverbère, reculé sur la chaussée : libère les deux files des Rivets."
+ },
+ {
+  "p": "reverbere",
+  "x": -7.35,
+  "y": 0,
+  "z": 24.2,
+  "l": 90,
+  "e": 1,
+  "remplace": {
+   "p": "reverbere",
+   "x": -7.35,
+   "z": 27
+  },
+  "raison": "Même réverbère, avancé sur la chaussée : libère les deux files des Cornues et la cabine de la bascule publique."
+ },
+ {
+  "p": "reverbere",
+  "x": 71.5,
+  "y": 0,
+  "z": 3.95,
+  "l": -90,
+  "e": 1,
+  "remplace": {
+   "p": "reverbere",
+   "x": 68,
+   "z": 3.95
+  },
+  "raison": "Même réverbère, déplacé : libère les deux files de la rue du Puisard."
+ },
+ {
+  "p": "reverbere",
+  "x": -71.5,
+  "y": 0,
+  "z": -3.95,
+  "l": 90,
+  "e": 1,
+  "remplace": {
+   "p": "reverbere",
+   "x": -70,
+   "z": -3.95
+  },
+  "raison": "Même réverbère, déplacé : libère les deux files de la rue du Gel."
+ },
+ {
+  "p": "echafaudage",
+  "x": 49.2,
+  "y": 0,
+  "z": 24.62,
+  "l": 0,
+  "e": 1,
+  "remplace": {
+   "p": "echafaudage",
+   "x": 48,
+   "z": 24.7
+  },
+  "raison": "Même échafaudage, retourné : il était dressé dans le mur. Dos au poste de vannes et à l'immeuble voisin, 3 cm hors de la file intérieure."
+ },
+ {
+  "p": "porteuse_de_vapeur",
+  "x": 6.6,
+  "y": 0,
+  "z": -27,
+  "l": 90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit intérieur",
+   "sens": 1,
+   "heures": "toujours",
+   "frequence": "2 tours par jour (5 h 30, 17 h 30), puis sur appel",
+   "vitesse": 1.8
+  },
+  "raison": "Départ sous le col. Arrêts : tout poste en panne, puis l'appel payé."
+ },
+ {
+  "p": "triporteur",
+  "x": 44,
+  "y": 0,
+  "z": -27,
+  "l": 90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit intérieur",
+   "sens": 1,
+   "heures": "5 h à 22 h",
+   "frequence": "un tour toutes les 4 h",
+   "vitesse": 2.5
+  },
+  "raison": "Départ derrière la dynamo, qui recharge ses caisses. Arrêt à chaque poste du circuit."
+ },
+ {
+  "p": "citerne",
+  "x": 58,
+  "y": 0,
+  "z": -27,
+  "l": 90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit intérieur",
+   "sens": 1,
+   "heures": "9 h et 15 h",
+   "frequence": "2 tours par jour",
+   "vitesse": 1.5
+  },
+  "raison": "Remplit la bâche des Bains depuis la rue du Puisard, puis l'appoint de la dynamo. Sort une troisième fois pendant une coupure, quand les bornes gèlent."
+ },
+ {
+  "p": "chevre_a_vapeur",
+  "x": 58,
+  "y": 0,
+  "z": 27,
+  "l": -90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit intérieur",
+   "sens": 1,
+   "heures": "9 h à 17 h",
+   "frequence": "un chantier par jour",
+   "vitesse": 1.0
+  },
+  "raison": "Se cale à l'est de l'échafaudage des Cornues et ferme la file intérieure pendant la levée."
+ },
+ {
+  "p": "colmateuse",
+  "x": 67.3,
+  "y": 0,
+  "z": 14,
+  "l": 0,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit intérieur",
+   "sens": 1,
+   "heures": "toujours",
+   "frequence": "à chaque trou de l'Artère",
+   "vitesse": 5.0
+  },
+  "raison": "Sort de la remise, seul véhicule à foyer tenu allumé la nuit."
+ },
+ {
+  "p": "roue_de_pli",
+  "x": -20,
+  "y": 0,
+  "z": 27,
+  "l": -90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit intérieur",
+   "sens": 1,
+   "heures": "6 h à 20 h",
+   "frequence": "un tour toutes les 3 h",
+   "vitesse": 4.0
+  },
+  "raison": "Départ derrière le Guichet, relance du volant derrière la dynamo."
+ },
+ {
+  "p": "dameur",
+  "x": -30,
+  "y": 0,
+  "z": -28.7,
+  "l": -90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit extérieur",
+   "sens": -1,
+   "heures": "22 h à 5 h",
+   "frequence": "2 tours par nuit",
+   "vitesse": 1.0
+  },
+  "raison": "Suit la balayeuse à 6 m. La file extérieure est vide de porteurs la nuit."
+ },
+ {
+  "p": "porte_corps",
+  "x": 20,
+  "y": 0,
+  "z": -28.7,
+  "l": -90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "circuit extérieur",
+   "sens": -1,
+   "heures": "5 h 10",
+   "frequence": "un aller par jour",
+   "vitesse": 0.6
+  },
+  "raison": "De la coulerie à l'école de cames, 38 m, le lendemain d'une refonte. Les élèves sortants le ramènent par le grand tour."
+ },
+ {
+  "p": "draisine",
+  "x": -60,
+  "y": 0,
+  "z": 1.3,
+  "l": 90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "voie est du tramway",
+   "sens": 1,
+   "heures": "2 h à 4 h",
+   "frequence": "un passage par nuit",
+   "vitesse": 3.0
+  },
+  "raison": "Entre deux rames espacées. Arrêts courts sur les galets usés."
+ },
+ {
+  "p": "berline",
+  "x": -92,
+  "y": 0,
+  "z": 1.3,
+  "l": 90,
+  "e": 1,
+  "mobile": true,
+  "trajet": {
+   "voie": "voie est, puis voie ouest",
+   "sens": 1,
+   "heures": "10 h 40 et 16 h 30",
+   "frequence": "un aller, un retour par jour",
+   "vitesse": 1.2
+  },
+  "raison": "Dépose au Guichet (x = -20) pendant 40 s, y reprend sa passagère au retour. Partie à 16 h 30, elle précède sur la même voie le fourgon de 16 h 42."
+ }
+]

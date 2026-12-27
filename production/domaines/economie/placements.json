@@ -1,0 +1,17 @@
+[
+ {"p": "halle_au_seau", "x": -22.4, "y": 0, "z": 48, "l": 0, "e": 1, "remplace": {"p": "entrepot_quai", "x": -22.4, "z": 48}, "raison": "Même emprise que l'entrepôt qu'elle remplace. Elle donne sur le quai, par où arrive la houille, et son pignon est regarde la chaussée. L'atelier « entrepôts de la Grise » garde ses places : ses portefaix servent la halle et les trois entrepôts restants."},
+ {"p": "tableau_des_cours", "x": -8, "y": 0, "z": 34.8, "l": 90, "e": 1, "raison": "Encastré dans la baie du pignon est, face à la chaussée. Au nord du pilier à quatre pieux (z 38,7 à 41,3), qui le cacherait plus au sud. Profondeur prise dans la halle. Prioritaire sur tout lierre de ce flanc entre z 31 et 38,6."},
+ {"p": "bascule_publique", "x": 0, "y": 0, "z": 34.8, "l": 0, "e": 1, "remplace": {"p": "sol_chaussee", "x": 0, "z": 34.8}, "raison": "Le convoi s'arrête 120 s au-dessus du tablier pendant qu'on le décharge. Cabine en z 30 à 31,2 : hors des files des Cornues, de l'allée des marcheurs (x −6,2 à −4,2) et du portique de l'Artère (x 5,8 à 7,4)."},
+ {"p": "comptoir_des_gages", "x": 72, "y": 0, "z": 56.76, "l": -90, "e": 1, "remplace": {"p": "immeuble_b", "x": 72, "z": 56.76}, "raison": "Même emprise que l'immeuble remplacé, qui n'abrite aucune alcôve de la simulation. Il ferme la perspective du quai : la roue tourne au-dessus de l'eau, le guichet donne sur le pavé (z de 49 à 55)."},
+ {"p": "caissiere_aux_tubes", "x": -22.4, "y": 0, "z": 39.8, "l": 0, "e": 1, "raison": "Centre de l'allée de la halle, face à la porte du quai. Il reste 2,7 m de chaque côté du kiosque."},
+ {"p": "presse_a_paquets", "x": 11, "y": 0, "z": 53, "l": 180, "e": 1, "raison": "Bout du rail des grues, entre le pont et le réverbère de x = 14. Façade vers la rue du quai, 3,2 m libres derrière au bord de l'eau. La péniche accoste en x = 30, jamais ici."},
+ {"p": "etal_au_seau", "x": -33.4, "y": 0, "z": 35.6, "l": 0, "e": 1, "raison": "Rang nord, dos aux plateaux de pesée."},
+ {"p": "etal_huile", "x": -29.2, "y": 0, "z": 35.6, "l": 0, "e": 1, "raison": "Pièce existante. Rang nord, l'huile près des plateaux ; huit étals de charbon côte à côte se répéteraient."},
+ {"p": "etal_huile", "x": -25, "y": 0, "z": 35.6, "l": 0, "e": 1, "raison": "Pièce existante. Rang nord, l'huile près des plateaux ; huit étals de charbon côte à côte se répéteraient."},
+ {"p": "etal_au_seau", "x": -16.6, "y": 0, "z": 35.6, "l": 0, "e": 1, "raison": "Rang nord, dos aux plateaux de pesée."},
+ {"p": "etal_pieces", "x": -33.4, "y": 0, "z": 44, "l": 180, "e": 1, "raison": "Pièce existante. Rang sud : boulons, clés, genoux ; la porte de x = −24,8 à −20 reste libre."},
+ {"p": "etal_pieces", "x": -29.2, "y": 0, "z": 44, "l": 180, "e": 1, "raison": "Pièce existante. Rang sud : boulons, clés, genoux ; la porte de x = −24,8 à −20 reste libre."},
+ {"p": "etal_au_seau", "x": -16.6, "y": 0, "z": 44, "l": 180, "e": 1, "raison": "Rang sud ; la porte de x = −24,8 à −20 reste libre."},
+ {"p": "etal_au_seau", "x": -12.4, "y": 0, "z": 44, "l": 180, "e": 1, "raison": "Rang sud ; la porte de x = −24,8 à −20 reste libre."},
+ {"p": "etal_double_fond", "x": -35.6, "y": 0, "z": 39.8, "l": 90, "e": 1, "raison": "Fond aveugle de la halle, loin de la lanterne. Mahaut y voit la porte. Présente de 22 h à 4 h seulement, l'étal replié le jour."}
+]

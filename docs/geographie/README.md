@@ -62,7 +62,7 @@ Distances à vol d'aérostat depuis la Chaudière-mère (34° N, méridien zéro
 |---|---|---|---|---|
 | Mont Bigorne | 33° N | 90 km | 6 | −39 °C au Mortier |
 | Hauts-Carreaux | 34° N | 600 km | 38 | −11 °C |
-| Capitale des Cantons | 39° N | 1 460 km | 91 | −23 °C (à 1 500 m) |
+| Capitale des Cantons | 39° N | 1 460 km | 91 | −25 °C (à 1 500 m) |
 | Ville abandonnée | 47° N | 1 510 km | 95 | −25 °C |
 | Port de la Trempe | 37° N | 1 760 km | 110 | −11 °C |
 | Capitale des Écluses | 27° N | 1 810 km | 114 | −1 °C |
@@ -77,7 +77,7 @@ Distances à vol d'aérostat depuis la Chaudière-mère (34° N, méridien zéro
 Les postes au minimum valent distance divisée par 16 km (K-G01) sur le tronçon à vol, jusqu'à la Ligne Froide. Au-delà, les réseaux étrangers ne sont pas compatibles sans adaptation.
 
 ## Repères de temps de voyage (local)
-À pied, 5 km/h, hors arrêts : la capitale des Cantons est à 12 jours, la Ligne Froide à 23. Chaque poste ajoute 4 minutes (K-P02). Un train à 40 km/h va aux Cantons en moins de deux jours ; un cargo à 18 km/h relie le Bassin à l'Ambre en cinq semaines environ, escales comprises ; un aérostat porté par les Ponts d'air fait 3 000 km par jour, quand il les trouve.
+À pied, 5 km/h, hors arrêts : la capitale des Cantons est à 12 jours, la Ligne Froide à 23. Chaque poste ajoute 4 minutes (K-P02). Un train à 40 km/h va aux Cantons en moins de deux jours ; un cargo à 18 km/h relie le Bassin à l'Ambre en trente-cinq jours environ, escales comprises ; un aérostat porté par les Ponts d'air fait 3 000 km par jour, quand il les trouve.
 
 ## Fiches P2
 

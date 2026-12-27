@@ -8,9 +8,9 @@ Les [cinquante métiers](../../travail/cinquante-metiers.md) à poinçon remplis
 
 ## Principe : vendre la fraction
 
-Le poste ne vend pas moins qu'une injection à 1 th. Un corps qui n'a besoin que de vingt minutes de chaleur paie donc trop, et le loueur vit de cet écart.
+Le poste ne vend pas moins qu'une injection à 1 th. Un corps qui n'a besoin que d'un quart d'heure de chaleur paie donc trop, et le loueur vit de cet écart.
 
-Un galet de brique de 2,5 kg (capacité 0,9 kJ par kg et par degré), chauffé à 300 °C et rendu à 100 °C, cède 2,5 × 0,9 × 200 = **450 kJ**. Avec 40 % transmis (local), 180 kJ couvrent les 140 W de perte (K-E08) pendant **21 minutes**. Un brasero à 15 % de rendement (local) tire environ 4,35 MJ d'un kilo de houille : 9,7 galets réchauffés depuis 100 °C, soit 0,013 th pièce quand le seau de braise de 12 kg vaut 1,5 th. Loué 1 boulon tenu, le galet laisse 0,087 th. Il faut **19 locations** pour combler 1,6 th de solde (K-A07).
+Un galet de brique de 2,5 kg (capacité 0,9 kJ par kg et par degré), chauffé à 300 °C et rendu à 100 °C, cède 2,5 × 0,9 × 200 = **450 kJ**. Avec 40 % transmis (local), 180 kJ couvrent les 173 W perdus dehors par −9 °C (K-E08) pendant **17 minutes**. Un brasero à 15 % de rendement (local) tire 3,6 MJ d'un kilo de braise, comptée comme la houille à 24 MJ/kg : 8 galets réchauffés depuis 100 °C, soit 0,04 th pièce quand le seau de 5 kg vaut 1,5 th (K-A09). Loué 1 boulon tenu, le galet laisse 0,06 th. Il faut **26 locations** pour combler 1,6 th de solde (K-A07).
 
 ## Les métiers
 
@@ -18,7 +18,7 @@ Un galet de brique de 2,5 kg (capacité 0,9 kJ par kg et par degré), chauffé �
 Hotte-four de tôle à huit alvéoles, galets de 180 × 120 × 70 mm en étui de toile d'amiante. Il longe les files et glisse le galet entre cuve et capotage. Un étui non rendu se paie 6 boulons. Panne : braise étouffée, il loue du tiède, et le client le sent à la troisième minute.
 
 ### VIL-RUE-MET-02 Remonteur à la clé
-La version de rue du poinçon 41. Clé carrée de 9 mm sur vilebrequin à rochet, 40 tours pour 30 heures (K-E14, K-E13), 0,54 N·m au carré (local). Un boulon les dix tours. Il compte à voix haute, parce qu'un client qui doute recompte et paie moins.
+La version de rue du poinçon 41. Clé carrée de 9 mm sur vilebrequin à rochet, 40 tours pour 30 heures (K-E14, K-E13), 0,74 N·m au carré ([barillet](../../automate/regulateur/barillet-et-remontage.md)). Un boulon les dix tours. Il compte à voix haute, parce qu'un client qui doute recompte et paie moins.
 
 ### VIL-RUE-MET-03 Accordeur de voix
 Ouvre le volet de gorge et règle les anches de laiton. Raccourcir de 0,5 mm une lame de 20 mm monte la note de 5 % ; une goutte de 2 mg de soudure en bout la descend de 2 % (calcul local). Limes-aiguilles, fer chauffé, diapason à six lames. Une voix rendue trop claire ne ressemble plus à son porteur : certains exigent qu'on leur laisse un défaut.
@@ -33,7 +33,7 @@ Lit les trous d'une feuille de cuivre pour ceux dont les capteurs de doigt sont 
 À l'[Étage de Cendre](../strates/etage-de-cendre.md), il conduit par une corde d'acier de 6 m ceux qui ne connaissent pas les timbres. Cloche au genou, lampe à la hanche. Une burette du palier au quai. Il évite les [bouches à purge](../strates/etage-de-cendre.md) à l'oreille : quatre minutes entre deux souffles.
 
 ### VIL-RUE-MET-07 Cramponneur
-Visse au Grand Froid quatre pointes d'acier M8 sous les sabots, filetage à 55° (K-M05). Il travaille assis sur un tabouret bas, la jambe du client sur ses genoux. 2 boulons la paire, repose gratuite une fois. Pointe oubliée au dégel : elle raye les planchers et l'atelier présente la note.
+Visse au Grand Froid quatre pointes d'acier de 8 sous les sabots, filetage à 55° (K-M05). Il travaille assis sur un tabouret bas, la jambe du client sur ses genoux. 2 boulons la paire, repose gratuite une fois. Pointe oubliée au dégel : elle raye les planchers et l'atelier présente la note.
 
 ### VIL-RUE-MET-08 Dégivreur de charnières
 Bouilloire à bec sur le dos, 3 L chauffés au brasero. Au petit matin, à −9 °C (K-V04), les volets, trappes et genoux gelés le réclament par deux coups sur la conduite. Un filet chaud, puis huile aussitôt, sans quoi l'eau regèle plus profond.

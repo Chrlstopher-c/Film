@@ -5,7 +5,7 @@
 ## Principe et cause
 Qui branche un envoyé peut le débrancher. Aucune puissance n'accepte que son représentant soit à la merci d'un Vannier : l'ambassade apporte donc son énergie, son entretien et sa réserve. L'inviolabilité, ici, n'est pas une porte que la police n'ouvre pas, c'est un réservoir que la ville ne commande pas. Sa limite est le stock : une ambassade tient tant que ses soutes tiennent, environ une fournée, 20 jours (local). Passé cela, elle négocie sa propre livraison, et la négociation a commencé.
 
-Les distances expliquent le reste. Marchefer est à 7 170 km, Fulminal à 12 650 : un envoyé décide seul pendant des semaines, et ses ordres arrivent quand la situation a changé.
+Les distances expliquent le reste. Marchefer est à 7 170 km, Fulminal à 12 650 : un envoyé décide seul pendant des cinquaines, et ses ordres arrivent quand la situation a changé.
 
 ## Comment ça marche
 La présentation a son rite. L'arrivant pose sa demi-roue sur le banc, la Gérante la sienne, tubes et tringles les approchent ; les dents doivent engrener sans jeu (même module, R-M02). Alors seulement le courrier est reçu. Les lettres sont des bandes de cuivre poinçonnées, ou de vive anche.

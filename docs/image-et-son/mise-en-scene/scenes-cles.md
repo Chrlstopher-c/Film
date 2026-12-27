@@ -6,7 +6,7 @@ Sous-système : [mise en scène](README.md). Constantes : K-C03, K-C04, K-T01, K
 Fixer les images dont dépend le film, tirées des [trois actes](../../recits/les-trois-actes-en-sequences.md) (REC-SEQ) et de l'[arc](../../recits/arc-du-film.md). On les fabrique en premier : chacune éprouve une difficulté de la chaîne, et si elle tient, ses voisines suivent.
 
 ## Principe et calcul
-Chaque scène déplace une grandeur que le spectateur peut suivre sans réplique (R-A12) : niveau d'eau, hauteur de craie, mètres à parcourir, millimètres de relief. Exemple : en scène 4, Anselme boite à 2,2 km/h sur 1,1 km, soit 30 minutes ; la visibilité de 40 m (K-V05) fait que la silhouette du poste n'apparaît que dans les 65 dernières secondes. Avant, il marche sans but visible.
+Chaque scène déplace une grandeur que le spectateur peut suivre sans réplique (R-A12) : niveau d'eau, hauteur de craie, mètres à parcourir, millimètres de relief. Exemple : en scène 4, Anselme boite à 2,2 km/h sur 1,1 km, soit 30 minutes ; la visibilité de 40 m en Purge (K-V05) fait que la silhouette du poste n'apparaît que dans les 65 dernières secondes. Avant, il marche sans but visible.
 
 Contraintes communes : [grammaire](grammaire-de-camera.md) pour la focale et le porteur, [grille](grille-de-densite.md) avant rendu. Les scènes de tête montrent le verre de tempe : on y lit si III est près de venir.
 

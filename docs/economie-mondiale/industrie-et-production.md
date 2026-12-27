@@ -8,7 +8,7 @@ Une industrie est une file de transformations de chaleur. La houille donne la va
 
 La chaîne d'un corps commence à la refonte. Le tri à l'étincelle écarte le cuivre et le soufre, qui fendent l'acier (voir [métallurgie](../techniques/metallurgie.md)). Le haut fourneau, le convertisseur et le creuset donnent trois qualités. Les pièces sont coulées, forgées, tournées aux normes de la Fonderie (K-M01 à K-M07) : modules autorisés, filetage à 55 degrés, rivets de 3 à 20 mm. Puis les ateliers de montage, où des Bras et des gabarits réunissent ossature, accumulateur (6,5 kg, K-E01), batterie, régulateur et livret.
 
-La capitale coule environ 130 corps par jour (local), 52 000 par an, dont 40 pour l'exportation. Cela fait 18,9 t de métal coulé par jour, pris pour l'essentiel sur les morts récents ([refonte](../societe/fonderie/procedure-de-refonte.md)), et surtout 546 000 th de créances neuves par jour (130 × 4 200). La production réelle de la Fonderie n'est pas le métal : ce sont des dettes à corps.
+La capitale coule 130 corps par jour, 52 000 par an : 120 courants à la salle de coulée et 10 grands à la fosse. Dix partent à l'exportation et 120 restent, pour 120 refontes : la ville ne grandit pas. Les seuls 120 courants font 17,4 t de métal par jour, pris pour l'essentiel sur les morts récents ([refonte](../societe/fonderie/procedure-de-refonte.md)), et surtout 504 000 th de créances neuves (120 × 4 200). La production réelle de la Fonderie n'est pas le métal : ce sont des dettes à corps.
 
 La paie de l'atelier est uniforme, 14 th pour douze heures (K-A02), jamais versée aux endettés (K-A03). L'atelier n'a donc pas de salaire à décaisser : sa seule dépense de chaleur est la vapeur qu'il consomme et qu'il revend en injections aux mêmes corps.
 

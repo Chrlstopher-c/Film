@@ -35,7 +35,7 @@ Un ovale couché de toile grise, pincé sur un fil par une poulie. En dessous, u
 - **Mouvement** : elle se ride au froid, se tend près d'une cheminée.
 - **Son** : froissement de tôle mince.
 - **Usure** : ventre noirci par ses propres lampes, rustines datées au pochoir.
-- **Défaillance** : fuite d'environ 1 % par jour (local), rattrapée à la bouteille chaque semaine ; une couture ouverte et il pend au câble par sa poulie.
+- **Défaillance** : fuite d'environ 1 % par jour (local), rattrapée à la bouteille chaque cinquaine ; une couture ouverte et il pend au câble par sa poulie.
 
 ### BES-VOL-ALLUM-02 Poulie de tournée
 - **Matière et cotes** : réa de bronze Ø 60 mm à gorge striée, galet presseur à ressort, frein à sabot ; câble d'acier sans fin Ø 4 mm mené à 0,8 m/s par un treuil de district.
@@ -85,7 +85,7 @@ Ils se suivent à une lampe d'écart, 200 lampes par tournée (local), espacées
 ## 8. Trois individus
 - **Coupelle-Fêlée.** Une bouffée de gaz lui a roussi la moitié de la vessie, réparée d'un fuseau neuf, clair, qu'on voit de loin. Depuis, il attend deux secondes avant chaque lampe.
 - **Le Traînard**, ressort avachi, n'arrive qu'à 18 lampes par armage. Il a gravé sur sa came les lampes sous lesquelles dort quelqu'un, et les éteint en dernier.
-- **Mèche-Courte.** Il a lâché le câble une nuit de vent et passé une semaine accroché à une girouette des Arcades. Il revient parfois à cet endroit, à hélice, au risque de ne pas rentrer.
+- **Mèche-Courte.** Il a lâché le câble une nuit de vent et passé une cinquaine accroché à une girouette des Arcades. Il revient parfois à cet endroit, à hélice, au risque de ne pas rentrer.
 
 ## 9. Pannes et mort
 Couture ouverte, rochet rompu, gorge usée, flamme dans la vessie. Contre la fuite : une pastille de bitume tiédie ; contre le câble gelé : un voisin qui le pousse. La mort la plus redoutée est « la torche » : platine découvert près d'une couture ouverte, une flamme presque invisible, puis une coque qui tombe.

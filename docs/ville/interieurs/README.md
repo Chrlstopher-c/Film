@@ -7,7 +7,7 @@ Cinq pièces où la ville se passe à couvert : un logis, un atelier interdit, u
 
 | Besoin | Cause | Objet |
 |---|---|---|
-| Dos au chaud | la cuve perd 140 W (K-E08) | dosseret à vapeur |
+| Dos au chaud | la cuve perd 140 à 188 W selon le froid (K-E08) | dosseret à vapeur |
 | Poids ôté des vérins | 145 kg pour le 0417 (K-C01) | banc d'appui et crochets d'épaules |
 | Huile rattrapée | les joints fuient | tôle égouttoir et burette |
 | Buée évacuée | chemise de tête évaporative (K-T02) | chatière haute |

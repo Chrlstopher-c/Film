@@ -17,7 +17,7 @@ Une foulée dure 1,667 s : 2 160 foulées par heure de marche. À une heure par 
 Une fissure avance parce que sa pointe est aiguë et concentre l'effort. On perce à cette pointe un trou de Ø 6 : l'angle vif devient un arrondi. Puis on rive par-dessus une doublante qui reprend la charge. Six rivets Ø 6 (K-M06), cisaillement admis 100 MPa (local) : 6 × π × 3² × 100 = 17 kN, pour 2,25 kN à transmettre (voir [boulonnerie](flasques-et-boulonnerie.md)). La doublante est très largement surdimensionnée : celui qui l'a posée ne savait pas calculer, ou ne voulait pas recommencer.
 
 ### Lire la chronologie
-La couche dit l'âge. Sous la peinture noire d'origine : l'an 52. Perçage brillant puis bruni, sans peinture : l'an 81. Rivets en laiton sur fer : après 81, pris sur la moitié droite faute de rivets anciens. Trait de craie : cette semaine.
+La couche dit l'âge. Sous la peinture noire d'origine : l'an 52. Perçage brillant puis bruni, sans peinture : l'an 81. Rivets en laiton sur fer : après 81, pris sur la moitié droite faute de rivets anciens. Trait de craie : la veille.
 
 ## Ce que porte la couture, de haut en bas
 

@@ -26,13 +26,13 @@ Seuil de galets dans l'estuaire de la Grise, couvert de 2 m d'eau à basse mer. 
 Fonds de l'Huileuse d'où montent des globules bruns gros comme des burettes. Ils s'étalent en nappes irisées de plusieurs centaines de kilomètres. L'huile écrémée se raffine et se boit ; les écumeurs vivent sur des pontons et en vendent aux armateurs.
 
 ### GEO-OCE-04 La Mer qui Brûle
-Zone où la nappe, épaissie par un courant tournant, s'enflamme sous la foudre. Elle peut brûler des semaines, colonne noire visible à 100 km. Les routes la contournent par le sud, ce qui ajoute neuf jours.
+Zone où la nappe, épaissie par un courant tournant, s'enflamme sous la foudre. Elle peut brûler des cinquaines, colonne noire visible à 100 km. Les routes la contournent par le sud, ce qui ajoute neuf jours.
 
 ### GEO-OCE-05 La Fosse des Cloches
 Au milieu de la Trempe, 9 800 m de fond (local). Des bruits de métal frappé en remontent, réguliers, attribués aux épaves qui s'écrasent sous la pression bien après leur naufrage. Les équipages n'ont pas tous accepté cette explication.
 
 ### GEO-OCE-06 Les Îles de Laitier
-Chapelet d'îles volcaniques noires au sud de la Trempe, seuls relais de vapeur sur la route de l'Ambre. Chacune a un Postier-phare, un dépôt de charbon et trois mois de réserve. Qui les tient tient le cuivre du Voltar.
+Chapelet d'îles volcaniques noires au sud de la Trempe, seuls relais de vapeur sur la route de l'Ambre. Chacune a un Postier-phare, un dépôt de charbon et trois fournées de réserve. Qui les tient tient le cuivre du Voltar.
 
 ## Contradiction
 La mer est ouverte sur les cartes et fermée par les réserves. Un cargo n'est libre que tant qu'il a du charbon, et le charbon se vend surtout dans des ports qui appartiennent à quelqu'un. La Ligue proclame la liberté des eaux et taxe la seule porte praticable ; la Fonderie dénonce le péage et fait payer, au Port de la Trempe, des droits plus lourds encore. Les écumeurs de l'Huileuse, qui produisent leur propre combustible, sont les seuls navigateurs autonomes du monde : les deux puissances les traitent de pirates et leur achètent leur huile.

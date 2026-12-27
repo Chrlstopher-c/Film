@@ -24,7 +24,7 @@ Un pendule qui bat une fois par seconde devrait mesurer un mètre, disaient des 
 
 ### LAN-MES-03 Le zéro peint à un
 
-Les manomètres de la Fonderie affichent la pression **absolue** : l'aiguille au repos à l'air libre marque 1. Une cuve vide et ouverte semble donc garder quelque chose, et les enfants de moule s'y trompent. Les Ouvrés disent « à 4 » pour la basse utile (K-E02). Dans le vide, ils lisent un bar de trop ([physique du vide](../cosmos/physique-du-vide-pour-un-ouvre.md)), et les équipages peignent un trait un bar plus bas que le rouge.
+Les manomètres de la Fonderie affichent la pression **absolue** : l'aiguille au repos à l'air libre marque 1. Une cuve vide et ouverte semble donc garder quelque chose, et les petites coulées s'y trompent. Les Ouvrés disent « à 4 » pour la basse utile (K-E02). Dans le vide, ils lisent un bar de trop ([physique du vide](../cosmos/physique-du-vide-pour-un-ouvre.md)), et les équipages peignent un trait un bar plus bas que le rouge.
 
 ### LAN-MES-04 Le therme, kilo facturé
 
@@ -34,7 +34,7 @@ Un therme est gagé sur 1 kg de vapeur au poste (K-A01). L'injection livre 0,76 
 
 | Mot | Vaut | Usage |
 |---|---|---|
-| un coup | 160 s à pleine force (K-E06) | « porte-le en deux coups » |
+| un coup | 160 s cumulées à pleine force (K-E06) | « porte-le en deux coups » |
 | une cuve | 16 km à pied, ou 3 h 20 immobile (K-G01, K-E09) | distance et froid |
 | une batterie | 5 h 15 (K-E12) | ce qu'on peut veiller |
 | un ressort | 30 h (K-E13) | jusqu'à l'arrêt de l'esprit |
@@ -56,7 +56,7 @@ La Fonderie vend des unités et les mesure avec ses propres instruments. Le post
 
 ## Vu depuis Hautfourneau
 
-Chaque atelier expose sa cale fille sous une vitre, souvent ternie, et un seau de neige pour la refroidir. Les tarifs émaillés indiquent les prix au kilo, au seau et à la burette. Les affranchis achètent au kilo ; les endettés au coup, parce qu'ils ne savent jamais combien de temps leur cuve tiendra. Les enfants de moule apprennent à dire « deux cuves » avant de savoir compter en kilomètres. Les Vanniers, eux, raisonnent en cuves restantes dans le quartier qu'ils coupent.
+Chaque atelier expose sa cale fille sous une vitre, souvent ternie, et un seau de neige pour la refroidir. Les tarifs émaillés indiquent les prix au kilo, au seau et à la burette. Les affranchis achètent au kilo ; les endettés au coup, parce qu'ils ne savent jamais combien de temps leur cuve tiendra. Les petites coulées apprennent à dire « deux cuves » avant de savoir compter en kilomètres. Les Vanniers, eux, raisonnent en cuves restantes dans le quartier qu'ils coupent.
 
 ## À l'image
 

@@ -26,7 +26,7 @@ Compression simple : 6 434 / 113 = 57 MPa et 10 053 / 201 = 50 MPa, pour 150 MPa
 Coude : 6 434 / (10 × 14) = 46 MPa sur le bronze, pour 50 admis (local). Levée : 10 053 / (14 × 18) = 40 MPa. La rotule du coude s'use la première : c'est voulu, elle se change en deux minutes et coûte moins qu'une tige.
 
 ### Pourquoi des segments qui fuient
-Une garniture souple étanche mieux mais cuit : au tronc et près des foyers, l'huile dépasse ce qu'aucune tresse ne supporte en frottant à 90 mm/s. La fonte tient la chaleur et s'use lentement, contre une fuite d'environ 2 mL/min par piston de 32 à 80 bar et huile chaude. Le bras paie cette fuite en dérive (calcul dans la fiche [coude](coude.md)) ; le verrou et les clapets pilotés la rattrapent. La tresse d'amiante reste aux sorties de tige, où elle se resserre de l'extérieur.
+Une garniture souple étanche mieux mais cuit : au tronc et près des foyers, l'huile est trop chaude pour qu'une tresse tienne en frottant à 90 mm/s. La fonte tient la chaleur et s'use lentement, contre une fuite d'environ 2 mL/min par piston de 32 à 80 bar et huile chaude. Le bras paie cette fuite en dérive (calcul dans la fiche [coude](coude.md)) ; le verrou et les clapets pilotés la rattrapent. La tresse d'amiante reste aux sorties de tige, où elle se resserre de l'extérieur.
 
 Le frottement des segments et de la tresse est pris à 80 N (local), soit 1,2 % de l'effort du coude. À froid, jusqu'à −25 °C dehors (K-V04), il triple : les premiers gestes du matin partent en retard, puis d'un coup.
 
@@ -135,7 +135,7 @@ Le frottement des segments et de la tresse est pris à 80 N (local), soit 1,2 % 
 ## Pannes et réparation de fortune
 - **Segment cassé, aucun de rechange.** Retirer les morceaux, garder l'autre : le vérin marche, dérive deux fois plus.
 - **Tige striée.** Rabattre les lèvres de la strie à la pierre, dans le sens de la tige, puis noyer d'huile.
-- **Tresse morte.** Un cordon de toile d'amiante roulé dans du graphite fait la semaine.
+- **Tresse morte.** Un cordon de toile d'amiante roulé dans du graphite tient cinq jours.
 - **Tige faussée.** Redressage à froid sous la presse entre deux vés de cuivre ; elle garde une marque et perd un quart de sa marge au flambage.
 - **Axe perdu.** Un boulon lisse du même diamètre, jamais fileté dans la portée.
 

@@ -10,7 +10,7 @@ La chaîne du Bassin compte quatre postes. Le haut fourneau consomme environ une
 
 Le laiton des capotages est du cuivre et du zinc à 70/30 (K-M07). Il s'emboutit à froid, durcit sous le marteau et se recuit au rouge sombre. Le bronze phosphoreux fait les paliers. Les assemblages sont rivés (K-M06) ou brasés ; rien ne se soude qui doive se démonter (R-M08).
 
-La taille gouverne le temps. Une paroi met d'autant plus longtemps à se figer que le carré de son épaisseur est grand. Avec un coefficient de 3 s/mm² pour la fonte en moule de sable (local) : 10 mm se figent en 75 s, 200 mm en 8 h 20, 600 mm en 75 h. Un torse de colosse de 2 000 t (K-B08) exige donc trois jours avant que sa paroi soit solide, des semaines avant qu'on le démoule, et 2 000 t de coke, soit 2 800 t de houille : 11 h 40 de la consommation de la Chaudière-mère (K-N02).
+La taille gouverne le temps. Une paroi met d'autant plus longtemps à se figer que le carré de son épaisseur est grand. Avec un coefficient de 3 s/mm² pour la fonte en moule de sable (local) : 10 mm se figent en 75 s, 200 mm en 8 h 20, 600 mm en 75 h. Un torse de colosse de 2 000 t (K-B08) exige donc trois jours avant que sa paroi soit solide, des fournées avant qu'on le démoule, et 2 000 t de coke, soit 2 800 t de houille : 11 h 40 de la consommation de la Chaudière-mère (K-N02).
 
 ## État de l'art en 94
 **Possible** : aciers au carbone réguliers, aciers au manganèse qui durcissent sous le choc (dents de pelles, mâchoires), blindages à face cémentée, coulées monoblocs de 300 t d'un seul jet (local).

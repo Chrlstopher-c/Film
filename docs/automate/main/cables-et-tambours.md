@@ -149,4 +149,4 @@ Les six voies sont gravées I, M, A, E, P (flexion du pouce) et O (opposition).
 Générateurs d'engrenages, de vis, de tambour et de gaine spiralée ([generateurs-parametriques.md](../../production/pipeline/generateurs-parametriques.md), R-P04). Animer par fermeture : tambour 360°, vis 30 tours, pignon 150 tours (flou permis), aiguille 0 à 24 mm. La roue droite tourne à l'inverse du pignon (R-M03).
 
 ## Un détail qui raconte
-Sur la fenêtre du médius, un trait de peinture blanche marque le deuxième contact. L'équipe de quart y a appris que le 0417 tient sa pelle à 95 N exactement : au-dessus, il est en colère.
+Sur la fenêtre du médius, un trait de peinture blanche marque le deuxième contact. L'équipe de quart y a appris à lire le 0417 : un [outil se tient à 40 N](capteurs-de-toucher.md) ; quand l'aiguille passe le trait, 95 N, il est en colère.

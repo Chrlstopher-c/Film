@@ -1,0 +1,300 @@
+[
+ {
+  "nom": "loge_des_bras",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 1,
+  "dims": [
+   1660,
+   1900,
+   2340
+  ],
+  "fiches": [
+   "docs/societe/factions/syndicat-des-bras.md",
+   "docs/travail/guildes.md",
+   "docs/bestiaire/main-d-oeuvre/bras-de-forge.md",
+   "docs/ville/architecture/toits-et-cheminees.md"
+  ],
+  "brief": "Atelier de brides de la Fonderie. Le syndicat des Bras n'a pas de local : il se réunit ici parce que ses votants y sont vissés. Ombre chinoise : trois sheds inégaux, quatre boîtes d'esprit en laiton dans le froid, cheminée de 5 m, ventilateur, citerne, treuil ; une poutre-caisson rivetée de 15 m perce la façade à 6 m du sol et avance de 2,2 m sur la rue. Rez ouvert sur 9 x 5,4 m : cisaille à vapeur, volant de 3,2 m contre la baie, pignon de 14 et roue de 70 au module 20 (K-M01). Colonnes de fonte tous les 4 m, coursive en saillie de 90 cm, brique brûlée, minium. Vapeur : piquage sur la Veine, détendeur, cylindre, purge au caniveau. Poutre polie aux points de frappe. VISITABLE, 10 x 9 m. Ancres : poste metier='bras_de_forge' (trois), interactions 'frapper_poutre' et 'cles', accroche de pince à x −560, z 640. 120 000 triangles."
+ },
+ {
+  "nom": "modelerie_premier_moule",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 1,
+  "dims": [
+   1300,
+   1700,
+   2300
+  ],
+  "fiches": [
+   "docs/societe/factions/culte-du-premier-moule.md",
+   "docs/croyances/culte-du-premier-moule.md",
+   "docs/techniques/metallurgie.md",
+   "docs/ville/architecture/toits-et-cheminees.md"
+  ],
+  "brief": "Modelerie où l'on trace les plaques-modèles ; le culte du Premier Moule y mesure ses lignées après 20 h. Elle ferme la rue des Cornues. Façade : deux demi-coquilles de moule en fonte de 9 m, dressées en saillie de 1,1 m et écartées de 1,6 m ; la porte P4 est dans la fente. Au-dessus, trois regards ronds de 700 mm en triangle, éclairés par l'étuve, visibles à 45 m. Toit : cheminée d'étuve de 23 m, lanterneau, silo à sable, goulotte vibrante, mitre, palan. Baie latérale : romaine à châssis, fléau de 6 m, contrepoids de 900 kg. Étuve à noyaux à la houille, buée de sable par trois évents. Fosse de moulage de 2,4 x 2,4 x 3,4 m à x −480, la conduite de la cave s'ouvre au fond. VISITABLE, 9 x 10 m, seuil de 12 cm. Ancres : douze assises, interactions 'mesurer', 'peser', 'descendre'. 115 000 triangles."
+ },
+ {
+  "nom": "agence_matricules",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 1,
+  "dims": [
+   1660,
+   1700,
+   2300
+  ],
+  "fiches": [
+   "docs/societe/fonderie/hierarchie-et-services.md",
+   "docs/societe/fonderie/symboles-et-livrees.md",
+   "docs/politique/administration-et-formulaires.md",
+   "docs/communications/tubes-pneumatiques.md"
+  ],
+  "brief": "L'agence des Matricules : la Fonderie y classe le casier de chaque corps et reçoit les pochoirs. Angle est (+X) : tour ronde de verre armé et de fonte, Ø 4,2 m, haute de 18 m, en saillie de 90 cm, coiffée d'un cône de zinc. Dedans tourne un tambour vertical de 3 m : 24 couronnes de 48 tiroirs, 1 152 casiers de laiton, un tour en 96 s, roue de 160 dents et pignon de 16 au module 20 en pied. Un lecteur grimpe le long sur crémaillère et tend le bras au bon tiroir. Façade de carreaux ivoire, noire au-dessus du bras du laveur. Toit : cône, réservoir d'air des tubes, compresseur sous auvent, deux cheminées, ventilateur, treuil. Éventail de sept tubes de 60 suivis jusqu'aux guichets. VISITABLE, 11 x 8 x 4,8 m, trois guichets. Niche du guichetier à x 290. Ancres : file (dix), interactions 'pochoir', 'casier'. 125 000 triangles."
+ },
+ {
+  "nom": "fosse_aux_numeros",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 1,
+  "dims": [
+   2600,
+   1570,
+   1700
+  ],
+  "fiches": [
+   "docs/travail/chomage-et-insolvabilite.md",
+   "docs/travail/cadences-et-horaires.md",
+   "docs/travail/cinquante-metiers.md",
+   "docs/ville/architecture/structures-et-passerelles.md"
+  ],
+  "brief": "Bureau de placement du quai, annexe de la fosse d'embauche des Presses, ouvert de 4 h 30 à 6 h. Halle en trois arcs de fonte de 22 m, ouverte sur le canal ; à 2 m derrière la façade, quatre gradins de 18 cm descendent vers un parterre où l'on tient debout. Au fond, tableau de 240 volets de tôle, numéros de 300 mm, mus par arbre à cames, chaînes et contrepoids de 600 kg dans une tour ajourée de 16 m. La chaire du contremaître pend d'un pont roulant : elle parcourt les rangs à 1,4 m des poitrines et lit les manomètres. Toit : pavillon de crieur de 2,2 m, lanterneau, tour des poids, treuil, trois hottes de brasero. Vapeur : treuil de 4 kW, échappement par colonne. Pilier plein de x −330 à −110. Sol usé en bandes, fond de salle presque neuf. Ancres : file (vingt-quatre), poste metier='contremaitre', interactions 'rang', 'ceder'. 110 000 triangles."
+ },
+ {
+  "nom": "tour_tiede",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 1,
+  "dims": [
+   880,
+   1200,
+   2520
+  ],
+  "fiches": [
+   "docs/societe/factions/insolvables.md",
+   "docs/travail/chomage-et-insolvabilite.md",
+   "docs/politique/revoltes-et-revolutions.md",
+   "docs/energie/charbon-eau-cendres/eau-et-adoucissement.md"
+  ],
+  "brief": "Tour de réfrigération des bains, habitée par une trentaine d'insolvables. Les bains y envoient 12 m³ d'eau à 42 °C par heure (local) : elle descend douze gradins de tôle, tiédit l'air, repart à 22 °C. Fût évasé de 25,2 m, ossature de fer en croix, persiennes tordues ; deux montants jumelés en façade, à x −240, portent le pylône du rail aérien. Au pied, pompe à balancier de 3 m, volant et biellette visibles, tuyau montant suivi jusqu'à la gouttière haute. Trente niches de 2 100 x 800 x 700 sur trois rangs, volets taillés dans des réclames, tabliers pendus, givre au vent. Brisures : cheminée évasée, gouttières, échelle, treuil, mât de lampe, coursive en saillie de 80 cm. L'occupant casse la glace des persiennes chaque nuit : c'est son loyer. Panache vers l'arrière. Entrée P3 sur la face +X, jamais en façade. VISITABLE au rez. Ancres : douze assises, interactions 'regle', 'remonter', 'glace'. 115 000 triangles."
+ },
+ {
+  "nom": "soufflerie_de_laitier",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 1,
+  "dims": [
+   1360,
+   1600,
+   1900
+  ],
+  "fiches": [
+   "docs/societe/factions/souffleurs.md",
+   "docs/ville/interieurs/atelier-clandestin-des-souffleurs.md",
+   "docs/energie/reseau-vapeur/comptage.md",
+   "docs/techniques/metallurgie.md"
+  ],
+  "brief": "Fabrique légale de calorifuge, couverture d'une équipe de Souffleurs. Un cubilot de 5 m fond le laitier ; un jet de vapeur à 4 bar éclate la coulée en fibres dans une chambre bombée de tôle rivetée, ventre de 7 x 5 m en saillie de 1,2 m au-dessus de 3 m. Trois hublots de 500 : filet orange, tempête blanche, tambour collecteur de 3 m entraîné par un train de laiton. Toit : cubilot à mitre, trois manches filtrantes de 6 m qui se gonflent, cyclone, silo, treuil. À la potence, une balle de laine de 80 kg sert de signal : haute, le collier est ouvert ; au sol, un Vannier rôde. Le compteur légal passe 90 kg/h ; la prise cachée en vole 39, couverte par le bruit du jet. VISITABLE, 8 x 7 m : cardes, balles, mur pivotant sur un puits de 900. Interactions 'balle', 'mur', 'injection_cachee' ; cycles 'monte', 'descend'. 118 000 triangles."
+ },
+ {
+  "nom": "poste_de_la_haie",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 1,
+  "dims": [
+   900,
+   1500,
+   1950
+  ],
+  "fiches": [
+   "docs/bestiaire/ordre-et-police/peloton-de-surveillance.md",
+   "docs/societe/lois-et-propagande/surveillance-mecanique.md",
+   "docs/bestiaire/ordre-et-police/oeil-de-rue.md",
+   "docs/societe/lois-et-propagande/code-de-la-chaleur.md"
+  ],
+  "brief": "Le poste d'Ordre, bâti en 92 à côté de la tour tiède pour compter qui y entre. Six stalles sans porte, 950 x 2 300, entraxe 1 050, s'ouvrent côte à côte à x −178 à 347 : les membres du peloton s'y tiennent debout, couplés à un arbre mural de 24 mm à hauteur de taille, tourné par une machine à vapeur visible au pied de la tour pour garder leur huile fluide. Au-dessus, galerie blindée en saillie de 1,1 m sur consoles, meurtrières vitrées ; derrière, bobine de cuivre des mandats qu'un marteau ravive. À x −360, tour-lanterne de 19,5 m dans l'axe de la rue des Rivets, volet battant, came et tringles apparentes. Toit : six tuyères, la quatrième refaite en cuivre, réservoir, treuil, cloche, séchoir à volets. Tôle noire repeinte chaque fournée, seuil-bascule. Intérieur vu des stalles seulement. Ancres : poste metier='haie' (six), interaction 'fiche'. 105 000 triangles."
+ },
+ {
+  "nom": "maison_de_la_grille",
+  "lot": "batiment",
+  "genre": "batiment",
+  "priorite": 2,
+  "dims": [
+   1060,
+   1500,
+   2000
+  ],
+  "fiches": [
+   "docs/politique/elections-et-corruption.md",
+   "docs/politique/gouverner-hautfourneau.md",
+   "docs/histoire/rachat-de-la-ville.md"
+  ],
+  "brief": "Permanence d'un des 31 délégués de la Commune, celui de la grille dix-sept (local), indécis sur le traité de péage. Au rez, la vraie grille de fonte du premier foyer, 3 x 2,4 m, sert de porche en saillie de 70 cm. Au-dessus, balcon et baie de 4 x 4,5 m : quatre colonnes de verre de 2 m où l'on vote à la bille. Le toit porte la trémie de la compagnie, pyramide renversée de 3 m sur quatre poteaux, targette plombée et goulotte qui descend droit dans les colonnes. Élévateur à 60 godets sur la face +X, moteur 110 V, roues de 280 et 1 120 mm au module 8 : chaque matin il brasse les billes pour que la targette ne grippe pas. Toit : clocheton, cheminée, girouette de laiton, réservoir. Émail bleu ancien sous des plaques ivoire vissées. VISITABLE, 6 x 7 m. Ancres : interactions 'colonne', 'dent', six assises. 105 000 triangles."
+ },
+ {
+  "nom": "haie_membre",
+  "lot": "creature",
+  "famille": "ordre",
+  "genre": "creature",
+  "priorite": 1,
+  "fiches": [
+   "docs/bestiaire/ordre-et-police/peloton-de-surveillance.md"
+  ],
+  "brief": "Un membre du peloton de surveillance, posé six fois en ligne et en phase exacte. Colonne droite de 1,95 m, 210 kg : tête étroite à fente, tronc-fourreau noir traversé à 1,02 m du sol par un arbre cannelé de 24 mm, cardan double et soufflet de toile de chaque côté. Flanc gauche : volet-rempart de 1,9 x 1,1 m sur deux gonds, roulette au bas, crochets de jonction, affiche vissée, rayures à hauteur de mains. Épaule droite : gaffe à volant de 2,2 m, couronne à quatre fentes. Bras court à peigne de 28 palpeurs. Cuve de 14 kg d'eau dans le dos, soupape haute. Variante chef : bobine de mandats et lanterne à éclipses. Cycles : repos, marche (1,33 s, avance 1,3), controle (peigne posé, 9,6 s), ferme (volet qui claque, boucle=False), travail (trois tours de gaffe), froid. Ancres : 'arbre_g', 'arbre_d', regard, prise_vapeur. 38 000 triangles, puisqu'ils sont six."
+ },
+ {
+  "nom": "ernestine_la_goutte",
+  "lot": "creature",
+  "famille": "bras",
+  "genre": "creature",
+  "priorite": 2,
+  "fiches": [
+   "docs/societe/factions/syndicat-des-bras.md",
+   "docs/bestiaire/main-d-oeuvre/bras-de-forge.md"
+  ],
+  "brief": "Bras de forge de série V, 1,9 t, qui ouvre et ferme les votes du syndicat. Elle pend au plafond : platine de fonte de 900 x 900 à huit boulons de 36, couronne d'azimut de 112 dents et pignon de 14 au module 8, épaule double, coude en V, tenailles noires. Portée 3,9 m. Le flexible du coude suinte depuis des années ; elle refuse la réparation hors des heures payées. Une goutte brune tombe toutes les 4 s. Creux dans la platine avec son premier écrou. Peinture minium mangée, pointe de pince écrasée par les coups. Cycles : repos (balancement d'un sixième de tour en 14 s), travail (présente une bride à la cisaille), vote (coup mat, silence de 3 s, coup mat, boucle=False), parle (coups roulés), froid. Origine à la platine (au_sol=False). Ancres : interaction 'remonter', regard, main. 60 000 triangles."
+ },
+ {
+  "nom": "guichetier_a_tiroirs",
+  "lot": "creature",
+  "famille": "fixes",
+  "genre": "creature",
+  "priorite": 2,
+  "fiches": [
+   "docs/politique/administration-et-formulaires.md",
+   "docs/communications/tubes-pneumatiques.md",
+   "docs/bestiaire/fixes/README.md"
+  ],
+  "brief": "Fixe sans jambes encastré dans la façade de l'agence, côté rue, pour servir la file du dehors. Meuble de fonte et de laiton de 1,5 x 2,9 m, profondeur 70 cm, saillie 25 cm : dix-huit tiroirs à ressort en trois colonnes, deux bras courts qui glissent sur une crémaillère horizontale, tête réduite à un volet de laiton à trois lames et une loupe pendue. À gauche, bouche de tube de 60 mm et pile de pochoirs sur une broche ; à droite, presse à plomber et timbre de matricule à quatre molettes. Poignées polies au milieu, rangée du bas oxydée faute de demandes. Il frappe, plombe, refuse, toujours dans cet ordre. Cycles : repos (classe), travail (12 s : prend le pochoir, frappe, plombe, envoie la cartouche), refuse (tiroir qui claque, boucle=False), ferme (volet baissé, vanne coupée), parle (lames du volet). Fond au plan y = 0. Ancres : file (six), interaction 'pochoir'. 55 000 triangles."
+ },
+ {
+  "nom": "lucien_trente_neuf",
+  "lot": "creature",
+  "famille": "personnages",
+  "genre": "creature",
+  "priorite": 1,
+  "fiches": [
+   "docs/societe/factions/insolvables.md",
+   "docs/travail/chomage-et-insolvabilite.md",
+   "docs/societe/langage-et-culture/habillage-et-parures.md"
+  ],
+  "brief": "Lucien Trente-Neuf, qui tient les dates de la tour tiède. Porteur déclassé de série VI, 1,68 m, 118 kg : épaules faites pour un bât qu'on lui a repris, deux embases vides et quatre trous de boulon dans le dos, genoux rochetés trop forts pour ce qu'il porte. Flanc droit recoupé dans une réclame émaillée : moitié de mot, un chiffre, la tôle ne suit pas la courbe. Tablier d'amiante sur le manomètre, qui se soulève à chaque pas et laisse voir l'aiguille basse. Sacoche de goupilles à la hanche, clé de 9 mm nue au poignet. Œil unique à diaphragme lent, hublot de balancier rayé. Il va et vient sans destination, parce que la marche remonte son ressort. Cycles : repos (compte sur la règle), marche (courte, chargée à vide, avance 0,9), travail (quarante tours de clé, 4 s bouclées), parle, froid, compte (avance une goupille, boucle=False). Ancres : regard, main, insigne d'épaule. 60 000 triangles."
+ },
+ {
+  "nom": "cyprien_surcote",
+  "lot": "creature",
+  "famille": "personnages",
+  "genre": "creature",
+  "priorite": 2,
+  "fiches": [
+   "docs/societe/factions/culte-du-premier-moule.md",
+   "docs/croyances/culte-du-premier-moule.md"
+  ],
+  "brief": "Cyprien Surcote, gardien de la Plaque sans visage, ancien modeleur de série IV, 1,79 m, 152 kg. Silhouette d'équerre : tronc plat et haut comme une planche à tracer en tôle, cou à deux rotules qui le plie en avant, longs avant-bras parallèles finis par des doigts de laiton à bouts calibrés de 2, 5 et 10 mm. Épaulière droite de laiton frotté, trois marques en creux où les fidèles frappent le salut. Compas de retrait de 420 mm à secteur gradué et règle de modeleur pendus sous le capot droit, poche de tôle à la hanche. Vue basse : trois lentilles empilées sur coulisse, il approche la pièce de son œil. Capotage crème passé, joints de sable gris. Cycles : repos (referme le compas cran par cran), marche (penchée, avance 1,1), travail (pose deux pointes, reste immobile 2 s, lit), salut (trois coups, boucle=False), parle, froid. Ancres : regard, main droite, interaction 'mesurer'. 60 000 triangles."
+ },
+ {
+  "nom": "damase_contretemps",
+  "lot": "creature",
+  "famille": "personnages",
+  "genre": "creature",
+  "priorite": 3,
+  "fiches": [
+   "docs/societe/factions/souffleurs.md",
+   "docs/ville/interieurs/atelier-clandestin-des-souffleurs.md",
+   "docs/bestiaire/ordre-et-police/vannier.md"
+  ],
+  "brief": "Damase Contretemps, qui tient l'horaire des colliers. Ancien calorifugeur de série V, 1,70 m, 130 kg : corps en tonneau étroit gainé de fibres grises collées par la vapeur, comme un tuyau mal emballé ; seuls les genoux, les mains et la tête sont nus. Une canne d'écoute de Vannier de 1,5 m, volée, pend à l'épaule : disque de laiton contre l'oreille en pavillon, tige à poser sur la conduite. Oreille droite bouchée par vingt ans de jets. Dans le dos, caisse de batterie rapiécée : dix-sept éléments, trois alvéoles vides obturées à la tôle. Index aplati par les vis de selle, poinçon de cité gratté sur la nuque. Craie de soufre dans une cartouche de ceinture. Cycles : repos (écoute un tuyau), marche (avance 1,2, second pied en retard d'un huitième), travail (serre une vis de rappel), signal (frappe quatre longs, deux brefs, boucle=False), parle, froid. Ancres : regard, main, oreille. 58 000 triangles."
+ },
+ {
+  "nom": "pince_ouverte",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 1,
+  "cotes": "190 x 90 x 150 cm",
+  "fiche": "docs/societe/factions/syndicat-des-bras.md",
+  "brief": "L'enseigne du syndicat des Bras : une pince de Bras réformé boulonnée sous le bout de la poutre de la loge, lisible à 25 m en ombre. Deux mors de forge de 70 cm, axe de 60, vérin d'huile vidé remplacé par un câble qui file dans un œillet vers l'atelier, contrepoids en gueuse de 12 kg, ressort de rappel. Mors fermés, on travaille ; mors ouverts vers le sol, la demi-nuit est commencée et l'atelier s'arrête six heures. La Fonderie la tolère : elle est inscrite à l'inventaire comme enseigne à pièce morte, avec sa plaque de location. Numéro de série lisible, mors droit rechargé à la soudure, huile noire sous l'axe, minium resté dans les creux. Fixation en y = 0, l'objet avance vers la rue (au_sol=False). Pivots 'mors_g' et 'mors_d', cycles ouvre et ferme de 3 s non bouclés, repos (tic d'articulation au vent). Panneau d'inventaire. 9 000 triangles."
+ },
+ {
+  "nom": "hampe_trois_points",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 1,
+  "cotes": "Ø 60 x 290 cm",
+  "fiche": "docs/societe/factions/culte-du-premier-moule.md",
+  "brief": "L'étendard du Premier Moule, sorti devant la modelerie les soirs de mesure. Hampe de tube de bronze de 2,9 m emboîtée dans un socle de fonte de 60 cm qui est un vrai godet de coulée retourné. En tête, un triangle de fer plat porte trois disques de bronze de 280 mm, mobiles sur des tourillons de laiton : ils claquent à la bise et renvoient la lueur des lampes, trois points clairs reconnus à 30 m. Sous le triangle, une nappe de cotte de mailles de 50 x 90 cm lestée de douze gueusets de bronze, un par lignée du quartier, tous de taille différente. Bronze jaune où l'on pose la main, vert dans les plis, un disque refondu plus petit de 1,5 %. Se porte à deux mains : prise à 95 et 140 cm. Cycles : repos (disques et nappe au vent), porte (nappe qui balance). Ancres : main (deux), interaction 'saluer'. 8 500 triangles."
+ },
+ {
+  "nom": "plaque_sans_visage",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 2,
+  "cotes": "30 x 4 x 38 cm sur socle de 96 cm",
+  "fiche": "docs/croyances/culte-du-premier-moule.md",
+  "brief": "L'objet que le culte ne laisse pas voir au passant : une plaque-modèle de bronze de 30 cm, rapportée de la Grande Casse. Les mains ont effacé tout le relief du haut ; il reste une dépouille de contour, deux trous de boulon et trois points en bas. Creux profonds noirs, surface polie comme un palier, bord gauche entaillé par un ferrailleur. Elle tient sur un chevalet de fonte de 96 cm à trois griffes de bronze garnies d'amiante, articulé pour la coucher sous le compas ; à droite, une coupelle avec une carotte limée à la taille d'un ongle ; à gauche, une lampe basse de 25 cd qui rase le métal et met les creux en ombre. Chaînette et anneau de levage pour le palan de la fosse. Le relief vient d'une vraie sculpture, pas d'une texture. Ancres : interaction 'toucher', assise au sol devant (trois), accroche du palan. 8 000 triangles."
+ },
+ {
+  "nom": "lanterne_du_seuil",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 1,
+  "cotes": "50 x 76 x 60 cm",
+  "fiche": "docs/societe/fonderie/symboles-et-livrees.md",
+  "brief": "La lanterne qui dit qu'une maison de la Fonderie est ouverte. Bras de fer forgé de 500 à contrefiche, scellé par deux tirefonds à tête carrée ; panier de fer Ø 260 x 420, verre épais fumé en dedans, chapeau de tôle à quatre évents alignés, grille à braise et cendrier à tirette qu'on vide par dessous. Au dos du bras, une plaque ovale porte le Moule fermé : deux coquilles jointes, quatre évents, un point de braise écaillé. C'est la seule source de la rue qui ne dépend ni de la dynamo ni de la Veine : en Purge, elle reste allumée seule. Triangle de suie sur le mur, coulure de rouille aux tirefonds, un verre remplacé par du mica. Lampe chaude 90 cd portée 10 m groupe='braise' ombre=True, émetteur de braises faible. Balancement de 4 degrés, période 1,3 s. Dos en y = 0 (au_sol=False). Ancre : interaction 'tiedir'. 7 000 triangles."
+ },
+ {
+  "nom": "regle_des_quarante",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 1,
+  "cotes": "64 x 6 x 22 cm",
+  "fiche": "docs/societe/factions/insolvables.md",
+  "brief": "Le registre des insolvables, sans un mot ni un chiffre. Rail de tôle de 600 x 40 percé de quarante trous de 4 mm au pas de 14, vissé dans une niche derrière un volet de fer. Trente goupilles d'acier de 1,5 mm, une par corps, avancent d'un trou par jour sans injection inscrite ; un trou en reçoit plusieurs. Pour les distinguer, les têtes diffèrent : boucle, bille, écrou, tige tordue, bague de cuivre. Trous ovales et clairs au milieu, presque neufs à droite ; deux goupilles rouillées sont soudées au trente-neuvième trou. Dessous, gouttière de rechange avec six goupilles et un clou tranché. Lampe de poche morte, éclairage par l'embrasure. Chaque goupille est un objet séparé nommé 'goupille_00' à 'goupille_29', que le jeu déplace le long de X ; pivot 'volet', cycle ouvre non bouclé. Dos en y = 0 (au_sol=False). Ancres : interaction 'regle', main. 6 500 triangles."
+ },
+ {
+  "nom": "tablier_manometre",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 1,
+  "cotes": "24 x 5 x 34 cm",
+  "fiche": "docs/societe/factions/insolvables.md",
+  "brief": "Le tablier qui cache une aiguille basse, signe des insolvables, en deux emplois. Porté : toile d'amiante goudronnée de 240 x 300, deux crochets pris aux vis du capot de poitrine, ourlet raidi, trou brûlé au droit de la soupape, coin cassé net par le gel. Pendu : le même tablier au bout d'une potence de fer rond de 60 cm, sur la façade de la tour tiède, dit qu'il reste une niche ; plus de tablier, plus de place. De loin c'est un carré noir qui bat contre des persiennes claires. L'exporter avec la potence dans un pivot séparé 'potence', que le jeu cache quand le tablier est porté. Trois bandes articulées suffisent au mouvement, pas de tissu simulé. Reprise au fil de cuivre, trace de craie d'un ancien prix. Cycles : pendu (bat au vent), porte (se soulève au pas). Origine au milieu des crochets (au_sol=False). Ancre : accroche 'poitrine'. 3 000 triangles."
+ },
+ {
+  "nom": "collier_a_vis",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 1,
+  "cotes": "78 x 70 x 80 cm",
+  "fiche": "docs/societe/factions/souffleurs.md",
+  "brief": "Le collier de prise des Souffleurs, posé sous l'Artère de 600. Selle de fonte en deux coquilles au rayon de 300 mm, deux sangles d'acier de 30 x 3 serrées par quatre écrous carrés, joint tressé qui déborde, presse-garniture de 60, robinet de bronze, vis de rappel avec sa manivelle de 180 et foret de 14 à pointe de 3. Un panneau de tôle du calorifuge, rapporté, pivote pour le cacher : fausse rouille plus orange que la vraie, rivets peints. Trois points de craie de soufre en triangle à côté, nœud à un tour de trop sur le fil de la bague. Coulure blanche de condensat sous la selle, glaçon au bec. Pivots 'trappe', 'vis', 'robinet' ; cycles perce (18 s, vis à un tour par seconde, boucle=False), ouvre, ferme ; jet et sifflement quand il est ouvert. Origine sur l'axe de l'Artère (au_sol=False). Ancres : interaction 'collier', prise_vapeur. 9 000 triangles."
+ },
+ {
+  "nom": "sceau_des_trente_et_un",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 3,
+  "cotes": "120 x 75 x 150 cm",
+  "fiche": "docs/politique/gouverner-hautfourneau.md",
+  "brief": "La presse d'essai du sceau de la Commune, copie d'exercice de la maison de la grille. Bâti de fonte à col de cygne, roue d'acier de 31 dents au module 8, 248 mm au primitif, dont chaque dent se retire par une clavette. Seize sont montées, l'une est en laiton parce que son délégué a perdu la vraie. La roue engrène une crémaillère de 40 dents qui pousse la presse ; il en faut seize pour finir la course, sans quoi elle saute et retombe. Manivelle de 300, contrepoids, plateau avec une feuille de cuivre dont le bord dentelé montre qui a refusé. Râtelier mural de quinze encoches vides, noms repoussés au poinçon. Graisse sèche, crémaillère mordue à l'endroit du saut. Pivots 'roue' et 'presse' ; cycles scelle (6 s) et saute (3 s), non bouclés. Dents nommées 'dent_01' à 'dent_31'. Ancres : interaction 'dent', main. 9 000 triangles."
+ },
+ {
+  "nom": "insignes_de_corps",
+  "lot": "objet",
+  "genre": "objet",
+  "priorite": 1,
+  "cotes": "planche de sept pièces, 3 à 12 cm chacune",
+  "fiche": "docs/societe/fonderie/symboles-et-livrees.md",
+  "brief": "Sept marques portées sur le corps, exportées comme sous-objets séparés à accrocher aux gabarits et au 0417. Fonderie : plastron émaillé de 80 x 50, ivoire à point de braise ou bleu-gris, chiffre de 20, deux vis. Syndicat : premier écrou de 36 passé dans un anneau d'épaule, un par service rendu. Premier Moule : poche de tôle de 80 x 60 x 40 rivée au flanc droit, tintement. Souffleurs : mousqueton de ceinture vide et trois points de craie jaune de 25 mm. Insolvables : goupille de rechange plantée dans une patte d'épaule. Ordre : fiche à encoches de 80 x 180 dans une pince de dos, encoches découpées. Commune : dent d'acier de module 8 à la sangle. Chaque marque est visible à 6 m par sa place, plus que par sa taille : poitrine, épaule, flanc, ceinture, dos. Une usure propre à chacune. Origine de chaque sous-objet à sa fixation (au_sol=False). 5 000 triangles en tout."
+ }
+]

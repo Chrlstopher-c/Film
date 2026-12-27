@@ -62,7 +62,7 @@ On y monte par `montee` (quatorze volées, un ascenseur vivant). Au loin : `chem
 | Lieu | Habitants |
 |---|---|
 | Carrefour | Crieur au nord-ouest, horloge vivante au sud-est, fontaine à huile, œil de rue sur le magasin |
-| Poste de Mathurine | mur ouest du guichet, à l'angle de la venelle, façade nord |
+| Poste de Mathurine, celui d'Anselme | mur ouest du guichet, à l'angle de la venelle, façade nord |
 | Forge | deux Bras de forge, un ajusteur |
 | Taverne | Eulalie, neuf habitués |
 | Venelle sud-ouest | Octavie, après 21 h |

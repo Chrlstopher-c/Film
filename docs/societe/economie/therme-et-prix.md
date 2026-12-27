@@ -12,7 +12,7 @@ Le therme mesure tout ce qui se paie. Il est gagé sur 1 kg de vapeur au poste (
 
 **Ce qu'il coûte à la Fonderie.** La Chaudière-mère tire 1 800 t de vapeur de 240 t de charbon (K-N01, K-N02), soit 7,5 kg par kilogramme. Au carreau, la houille vaut environ 200 th la tonne (local). Le kilo de vapeur vendu 1 th a brûlé 133 g de charbon, soit 0,027 th : il est revendu trente-sept fois la houille qu'il a coûtée. La Compagnie répond qu'il porte aussi les conduites, l'eau adoucie et 77 800 postiers (K-P07). C'est exact, et aucune affiche ne chiffre la part de chacun.
 
-**Pourquoi on ne se chauffe pas au charbon.** Un seau de 5 kg donnerait, à la Chaudière, 37 kg de vapeur pour 1,5 th. Un accumulateur ne brûle rien : il reçoit de la vapeur faite ailleurs. Celui qui voudrait la faire chez lui a besoin d'une chaudière, et la détenir vaut saisie au nom de la loi sur le stockage de vapeur. D'où les files au poste et les chaudrons cachés du [marché noir](marche-noir.md).
+**Pourquoi on ne se chauffe pas au charbon.** Un seau de 5 kg donnerait, à la Chaudière, 37 kg de vapeur pour 1,5 th. Au détail, la tonne revient à 300 th, contre 200 au carreau : la différence paie portage et braisage. Un accumulateur ne brûle rien : il reçoit de la vapeur faite ailleurs. Celui qui voudrait la faire chez lui a besoin d'une chaudière, et la détenir vaut saisie au nom de la loi sur le stockage de vapeur. D'où les files au poste et les chaudrons cachés du [marché noir](marche-noir.md).
 
 **Tarif d'atelier.** Prix = 0,5 th de tampon + 1 th par quart d'heure d'ajusteur + pièce (barème de la [fiche des pannes](../../automate/entretien-et-pannes/catalogue-des-pannes.md)). L'heure de l'ajusteur est donc facturée 4 th, alors que sa journée de 12 h lui est inscrite 14 th, soit 1,17 th l'heure. Douze heures de pose facturées 48 th laissent 34 th à la Fonderie. Sans tampon, la rue demande environ la moitié.
 
@@ -33,7 +33,7 @@ La dernière colonne divise le prix par le solde de 1,6 th (K-A07) : des jours d
 | 8 | Couverture de laitier neuve | 45 | 28,1 | VIE-LOGIS-04 |
 | 9 | Montée d'ascenseur | 1 | 0,6 | BES-FIX-ASC |
 | | **Entretien du corps** | | | |
-| 10 | Burette d'huile de 0,25 L | 0,4 | 0,2 | K-A09 |
+| 10 | Burette d'huile de 100 mL | 0,4 | 0,2 | K-A09 |
 | 11 | Pot de graisse de 250 g | 1 | 0,6 | AUT-ENT-GRAIS |
 | 12 | Tampon de réparation | 0,5 | 0,3 | AUT-ENT-PANNE |
 | 13 | Quart d'heure d'ajusteur | 1 | 0,6 | AUT-ENT-PANNE |
@@ -114,10 +114,10 @@ Texte du tableau : « UN KILO : UN THERME. LIVRET EN MAIN. » La plaque dit « u
 |---|---|
 | Fonction | Fixer le volume vendu 0,4 th (K-A09) |
 | Matière | Gobelet de fer-blanc à fond serti, plomb au bord |
-| Cotes (mm) | Intérieur Ø 60 × 88, soit 0,25 L |
+| Cotes (mm) | Intérieur Ø 50 × 51, soit 100 mL |
 | Liaison | Chaînette au comptoir de l'huilier |
 | Mouvement | Plongé, rasé à la lame, vidé dans la burette du client |
-| Usure visible | Fond repoussé à la bille : 10 mm volent 28 mL |
+| Usure visible | Fond repoussé à la bille : 10 mm volent 20 mL |
 | Son | Glouglou bref, puis choc sur le comptoir |
 | Défaillance | Plomb refondu : la mesure est fausse et passe pour juste |
 

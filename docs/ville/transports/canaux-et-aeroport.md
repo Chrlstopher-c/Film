@@ -8,11 +8,11 @@ Le canal amène par eau la charge que le rail coûterait trop à traîner : houi
 
 **Section.** Canal principal de 14 m sur 2,5 m, banquettes de 1,5 m à 40 cm sous l'eau, écluses de 40 × 8 m, chute de 3 m ([Nageurs](../../bestiaire/nageurs/README.md)). L'eau, tiédie vers 20 °C par les condenseurs, gèle aux rives.
 
-**Éclusée.** 40 × 8 × 3 = 960 m³ descendus à chaque passage, pris à la Grise. Deux vantelles de 0,5 m² : temps de remplissage t = 2 A √h / (C a √(2g)) = 2 × 320 × 1,73 / (0,62 × 1 × 4,43) = **400 s**. Avec manœuvres, un passage dure 20 min, 72 par jour et par écluse, pour environ 32 péniches qu'il faudrait si tout le charbon venait par eau (K-N02).
+**Éclusée.** 40 × 8 × 3 = 960 m³ descendus à chaque passage, pris à la Grise. Deux vantelles de 0,5 m² : temps de remplissage t = 2 A √h / (C a √(2g)) = 2 × 320 × 1,73 / (0,62 × 1 × 4,43) = **400 s**. Avec manœuvres, un passage dure 20 min, 72 par jour et par écluse, quand il faudrait 32 péniches de 180 t par jour si tout le charbon venait par eau (K-N02).
 
 **Ponts.** La péniche vide dépasse l'eau de 1,9 m, sa timonerie de 1,9 encore : tout pont laisse 4,2 m.
 
-**Mât.** La nef de 60 × 14 m tourne librement autour de la pointe et présente son nez au vent. Par 30 m/s, nez au vent, coefficient 0,07 sur 154 m² : 0,5 × 1,34 × 900 × 154 × 0,07 = **6,5 kN**. Si la tête gèle et qu'elle reste en travers (660 m², coefficient 0,9) : **358 kN**, 55 fois plus, soit 29 MN·m au pied d'un mât de 80 m. Aucun treillis de cette taille ne les tient. Une goupille casse donc à 40 kN et rend la nef au vent.
+**Mât.** La nef de 60 × 14 m tourne librement autour de la pointe et présente son nez au vent. Par 30 m/s, nez au vent, coefficient 0,07 sur 154 m² : 0,5 × 1,34 × 900 × 154 × 0,07 = **6,5 kN**. Si la tête gèle et qu'elle reste en travers (660 m², coefficient 0,9) : **358 kN**, 55 fois plus, soit 29 MN·m au pied d'un mât de 80 m. Aucun treillis de cette taille ne les tient. Une goupille casse donc à 38 kN et rend la nef au vent.
 
 **Cinq questions (R-M01).** Source : pesanteur de l'eau aux écluses, vapeur aux chaudières de péniche, courant 110 V au mât, vent sur la coque. Transformation : vantelles, crémaillères, tambours. Mouvement : niveau, halage, rotation. Rejet : eau perdue, boue, chaleur, condensats. Entretien : trois éclusiers par écluse ; au mât, des gréeurs attachés par une laisse d'acier.
 

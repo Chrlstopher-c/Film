@@ -28,7 +28,7 @@ Chambre de brique de 10 m, haute de 2 m, large de 45 cm (local). Une défourneus
 Trame d'amiante tissée aux tisseuses, enduite de brai chaud puis de talc. Elle fait soufflets, tabliers, capes et bâches. Au gel elle craque, à la chaleur elle poisse et garde l'empreinte des prises.
 
 ### TEC-CHIM-03 Burette poinçonnée
-Flacon d'étain de 0,25 L (local) scellé d'un plomb : coupe, teneur en soufre, atelier. À 0,4 th la burette (K-A09), le trafic consiste à allonger d'eau et de noir de fumée. On éprouve en laissant tomber une goutte sur une plaque chaude : l'eau crépite.
+Flacon d'étain de 100 mL scellé d'un plomb : coupe, teneur en soufre, atelier. À 0,4 th la burette (K-A09), le trafic consiste à allonger d'eau et de noir de fumée. On éprouve en laissant tomber une goutte sur une plaque chaude : l'eau crépite.
 
 ### TEC-CHIM-04 Poudre jaune
 Phénol de goudron traité à l'acide nitrique. Elle teint en jaune les capotages de ceux qui la manient ; on les appelle les Jaunis, et personne ne s'assied près d'eux. Fondue dans les obus, elle détone au choc si des sels de fer s'y forment : chaque coque est émaillée dedans.

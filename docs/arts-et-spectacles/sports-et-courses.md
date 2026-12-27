@@ -3,7 +3,7 @@
 Domaine : [Arts, jeux et spectacles](README.md).
 
 ## Principe et cause
-Courir coûte une injection, et l'injection est inscrite au livret. Un sport de Hautfourneau se mesure donc en charges : une charge donne 0,76 kg de vapeur (K-E03), 26,6 Wh de travail (K-E04) et 160 secondes à pleine force (K-E06). On ne demande pas qui est le plus fort, puisque la puissance est bornée à 600 W (K-E05). On demande qui gaspille le moins, ou qui supporte le mieux d'être presque vide.
+Courir coûte une injection, et l'injection est inscrite au livret. Un sport de Hautfourneau se mesure donc en charges : une charge donne 0,76 kg de vapeur (K-E03), 26,6 Wh de travail (K-E04) et 160 secondes cumulées à pleine force, 77 d'une traite (K-E06). On ne demande pas qui est le plus fort, puisque la puissance est bornée à 600 W (K-E05). On demande qui gaspille le moins, ou qui supporte le mieux d'être presque vide.
 
 ## Comment ça marche
 Toute épreuve commence à la borne, devant témoins. L'accumulateur est rempli à 16 bar (K-E01), la prise de chaque concurrent reçoit un fil et un plomb, et son manomètre de poitrine reste découvert. L'épreuve finit à 4 bar (K-E02) ou à la ligne. Un coureur qui se remplit en route est exclu, un coureur dont la purge fuit aussi : il courait avec moins, mais la règle ne rend rien. Les juges sont des Postiers, qui savent lire une aiguille et une soudure. La foule paie au tronc ; la Fonderie prélève 1 th par ligne de pari (local, voir [assurances et paris](../economie-mondiale/assurances-et-paris.md)).
@@ -11,7 +11,7 @@ Toute épreuve commence à la borne, devant témoins. L'accumulateur est rempli 
 ## Éléments nommés
 
 ### SPE-SPO-01 Le Traîneau sec
-Un traîneau de fonte chargé à 200 kg (local), tiré au harnais sur une piste de plaques aux Presses. Avec un frottement de 0,2 (local), il faut 392 N : une charge ne peut pas l'emmener au-delà de 244 m. La piste en compte 250, pour que personne n'arrive au bout. Trop vite, les pertes de joints montent ; trop lentement, l'accumulateur perd ses 140 W (K-E08) dans la nuit. **Le Radin**, chauffeur ainsi nommé parce qu'il n'ouvre jamais sa purge, a fait 229 m en 93 (local).
+Un traîneau de fonte chargé à 200 kg (local), tiré au harnais sur une piste de plaques aux Presses. Avec un frottement de 0,2 (local), il faut 392 N : une charge ne peut pas l'emmener au-delà de 244 m. La piste en compte 250, pour que personne n'arrive au bout. Trop vite, les pertes de joints montent ; trop lentement, l'accumulateur perd ses 173 W (K-E08, à −9 °C) dans la nuit. **Le Radin**, chauffeur ainsi nommé parce qu'il n'ouvre jamais sa purge, a fait 229 m en 93 (local).
 
 ### SPE-SPO-02 La Montée des lourds
 Réservée aux corps d'au moins 140 kg. On grimpe l'escalier de service d'une tour de l'Étage de Cendre vers les Arcades, à 70 m (K-V02). Élever 145 kg (K-C01) de 70 m demande 99,6 kJ ; une charge n'en donne que 95,8. Même sans aucune perte, on s'arrêterait à 67 m. Chaque record est peint au mur avec la date et le matricule. Le plus haut trait est à 58 m (local). Les coursiers, plus légers, ne sont pas admis : on les soupçonne d'y arriver. Le dernier trait reçoit une visite des Huissiers, qui veulent savoir où le grimpeur a pris sa vapeur.
@@ -34,7 +34,7 @@ Deux Bras voisins de la [Main-d'œuvre](../bestiaire/main-d-oeuvre/README.md), b
 La compagnie fournit le charbon des braseros et aime ces épreuves, où ses clients brûlent leur crédit pour rien. Le prix ne peut pas se mettre de côté : stocker de la vapeur est illégal, et la victoire se consomme le jour même ou se perd. Puis les Huissiers recrutent sur la piste. Les vainqueurs du Traîneau se voient offrir le recouvrement, parce qu'ils savent doser une charge et arriver froids chez les autres. **Le Radin** a refusé. Trois des cinq derniers champions ont accepté (local), et ils saisissent maintenant dans les rues où on les acclamait.
 
 ## Vu depuis Hautfourneau
-On reconnaît les soirs de Boule Rouge aux pinces portées à l'épaule et aux fers noirs qu'on fait chauffer devant les portes. Les enfants de moule jouent à la boule froide avec un boulet de rebut et s'en plaignent. Au bas de la tour, des traits peints montent jusqu'à 58 m ; au-dessus, le mur est propre.
+On reconnaît les soirs de Boule Rouge aux pinces portées à l'épaule et aux fers noirs qu'on fait chauffer devant les portes. Les petites coulées jouent à la boule froide avec un boulet de rebut et s'en plaignent. Au bas de la tour, des traits peints montent jusqu'à 58 m ; au-dessus, le mur est propre.
 
 ## À l'image
 1. Plan large : la cour des Presses dans la brume, douze joueurs, une boule rouge passant de pince en pince (R-D03), les godets qui fument.

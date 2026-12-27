@@ -21,7 +21,7 @@ Une tige suspendue, deux segments plats en équerre, et une main à trois doigts
 
 **Quatre axes.** A1 épaule à plat ±160°, A2 coude à plat ±145°, A3 coulisse verticale, A4 roulis de la main sans butée. Rayon : r² = 0,7² + 0,6² + 2 × 0,7 × 0,6 × cos θ2 ; coude à 90°, r = 0,92 m.
 
-**Vitesse et couple.** Charge de 3 kg à 1,3 m, bras et main compris : J = 17,7 kg·m². Quart de tour en 0,8 s, profil en triangle : α = 4θ/t² = 9,8 rad/s², couple 174 N·m, pointe 0,68 kW. En 0,6 s il faudrait 1,6 kW : le Bras ne les a pas, et cette limite fixe sa cadence. Avec 8 kg (J = 26 kg·m²) il prend 1,1 s.
+**Vitesse et couple.** Charge de 3 kg à 1,3 m, bras et main compris : J = 17,7 kg·m². Quart de tour en 0,8 s, profil en triangle : α = 4θ/t² = 9,8 rad/s², couple 174 N·m, pointe 0,68 kW. En 0,6 s il faudrait 1,6 kW : le Bras ne les a pas, et cette limite fixe sa cadence. Avec 8 kg (J = 26 kg·m²) il prend 1,0 s.
 
 ## 5. Anatomie
 

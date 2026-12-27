@@ -62,7 +62,7 @@ Le matin, à l'[Étage de Cendre](../../ville/strates/etage-de-cendre.md) : le �
 Au premier plan, une chauffeuse astique son masque ; au plan médian, un porteur fait la queue à un poste ; au fond, des falots s'éteignent. La vapeur vient toujours d'une purge, d'une couronne ou d'une cheminée désignée (R-V04).
 
 ## 6. Règles et constantes appliquées
-**Convention de calcul commune (local).** Le travail mécanique coûte à la cuve 17,2 fois sa valeur (1 650 kJ stockés pour 95,8 kJ de travail, K-E01 à K-E04). La marche pendulaire est comptée à 0,012 à 0,015 × m g d, la course à ressorts à part. La perte à l'arrêt de 140 W (K-E08) vaut par cuve standard.
+**Convention de calcul commune (local).** Le travail mécanique coûte à la cuve 17,2 fois sa valeur (1 650 kJ stockés pour 95,8 kJ de travail, K-E01 à K-E04). La marche pendulaire est comptée à 0,012 à 0,015 × m g d, la course à ressorts à part. La perte à l'arrêt par cuve standard est celle de K-E08 : 140 W en atelier à +25 °C, 173 W à −9 °C, 188 W à −25 °C.
 
 **Conséquence dramatique.** Plus un métier bouge, plus vite il doit s'arrêter : le coursier tous les 1,7 km, le porteur tous les 39 m de montée, le chauffeur toutes les 35 minutes de pelle. Les files aux postes sont la première image de la dette.
 

@@ -4,7 +4,7 @@ Sous-système : [énergie embarquée](README.md). Constantes : K-E01 à K-E09, K
 
 ## 2. Fonction
 
-Une cuve verticale dans le dos, à droite de la couture, garde 6,5 kg d'eau à 201 °C sous 16 bar (K-E01). Elle ne contient ni foyer ni combustible : on lui vend de la chaleur au poste, elle la rend en vapeur quand la pression baisse. Source : l'injection. Conversion : détente spontanée de l'eau. Produit : de la vapeur pour le [multiplicateur](multiplicateur-hydraulique.md). Rejet : 140 W de chaleur (K-E08) et le souffle de la soupape. Entretien : le poste, et l'Ouvré lui-même pour la vidange (R-M01).
+Une cuve verticale dans le dos, à droite de la couture, garde 6,5 kg d'eau à 201 °C sous 16 bar (K-E01). Elle ne contient ni foyer ni combustible : on lui vend de la chaleur au poste, elle la rend en vapeur quand la pression baisse. Source : l'injection. Conversion : détente spontanée de l'eau. Produit : de la vapeur pour le [multiplicateur](multiplicateur-hydraulique.md). Rejet : 140 à 188 W de chaleur selon le froid (K-E08) et le souffle de la soupape. Entretien : le poste, et l'Ouvré lui-même pour la vidange (R-M01).
 
 ## 3. Principe et calcul
 
@@ -22,7 +22,7 @@ Masse : virole et fonds en tôle de 3 mm, 6,3 kg ; eau 6,5 ; laine, tôle et rob
 
 Contrainte : à 15 bar effectifs, σ = p × r / t = 1,5 × 80 / 3 = 40 MPa. Avec un joint riveté à deux rangs (rendement 0,7, local), 57 MPa. Cisaillement par rivet : 38 MPa. L'épreuve se fait à 25 bar (local).
 
-Refroidissement : 140 W (K-E08) sur 1 650 kJ donnent 3 h 20 (K-E09) avant de passer sous 4 bar. Ensuite le refroidissement ralentit avec l'écart de température : par -9 °C (K-V04) l'eau atteint 0 °C environ 22 h plus tard, par -25 °C environ 15 h (local, constante de temps 7 h 50). Passé ce délai elle gèle et ouvre les coutures. Un Ouvré tombé froid a moins d'une journée pour être retrouvé.
+Refroidissement : en atelier, 140 W (K-E08) sur 1 650 kJ donnent 3 h 20 (K-E09) avant de passer sous 4 bar ; dehors, 2 h 40 à −9 °C (173 W) et 2 h 25 à −25 °C (188 W). Ensuite le refroidissement ralentit avec l'écart de température : par -9 °C (K-V04) l'eau atteint 0 °C environ 22 h plus tard, par -25 °C environ 15 h (local, constante de temps 7 h 50). Passé ce délai l'eau gèle, d'abord dans les piquages et les tubes : ce sont eux qui ouvrent les coutures. Un Ouvré tombé froid a moins d'une journée pour être retrouvé.
 
 ## 4. Pièces
 
@@ -86,7 +86,7 @@ Debout ou à plat ventre, la bouche reste dans le ciel de vapeur. Sur le dos, no
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Limiter la perte à 140 W (K-E08) |
+| Fonction | Limiter la perte à 140 W en atelier (K-E08) |
 | Matière | Laine de laitier sous deux coquilles de tôle, joint de toile d'amiante goudronnée |
 | Cotes (mm) | Épaisseur 25 (K-E08) ; coquilles de 0,8 (local) |
 | Liaison | Deux demi-coquilles sur charnières, trois sauterelles de laiton |
@@ -160,4 +160,4 @@ Voir le [catalogue des pannes](../entretien-et-pannes/catalogue-des-pannes.md).
 
 ## 8. Un détail qui raconte
 
-Sur la coquille gauche, à 90 cm du sol, un disque de la largeur d'une petite coulée est poli jusqu'au métal clair. Chaque soir, au poste, quelqu'un de très petit vient s'adosser au 0417 et se chauffe à ses frais. Il n'a jamais fait un pas de côté. Cette chaleur est comptée dans ses 140 W.
+Sur la coquille gauche, à 90 cm du sol, un disque de la largeur d'une petite coulée est poli jusqu'au métal clair. Chaque soir, au poste, quelqu'un de très petit vient s'adosser au 0417 et se chauffe à ses frais. Il n'a jamais fait un pas de côté. Cette chaleur est comptée dans sa perte de cuve (K-E08).

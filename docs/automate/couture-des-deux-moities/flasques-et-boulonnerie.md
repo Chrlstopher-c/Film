@@ -6,7 +6,7 @@
 
 Tenir les deux demi-châssis de l'[ossature](../ossature/README.md) par 22 vis de couture (local, K-C03), les laisser se dilater chacun à sa façon, séparer laiton et fer noir, rester démontable à la clé (R-M08).
 
-**Cinq questions (R-M01).** Source : aucune, c'est une charpente. Transformation : des efforts verticaux deviennent frottement entre les rives. Mouvement : glissements de quelques dixièmes. Rejet : condensation, craquements. Entretien : le 0417 et un voisin d'équipe, chaque semaine ; aucun poste n'y touche.
+**Cinq questions (R-M01).** Source : aucune, c'est une charpente. Transformation : des efforts verticaux deviennent frottement entre les rives. Mouvement : glissements de quelques dixièmes. Rejet : condensation, craquements. Entretien : le 0417 et un voisin d'équipe, à chaque cinquaine ; aucun poste n'y touche.
 
 ## Principe et calculs
 

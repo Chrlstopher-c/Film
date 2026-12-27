@@ -45,7 +45,7 @@ flowchart LR
 | ART-LUM-ETAL | [Étalonnage](etalonnage.md) | comment la scène devient une image |
 
 ## Ce que l'on voit et entend
-En bas, on voit des points ambre avant de voir des corps : une lampe porte à une centaine de mètres là où une silhouette s'efface à 40 (K-V05). Les nuages partent d'un trou précis, montent, s'amincissent par les bords et disparaissent ; chacun a son bruit, claquement d'échappement, toux de bouche à purge, gémissement de fuite. Les arcs grésillent et dérivent, les filaments ne clignotent pas (courant continu), le gaz souffle. En montant, la couleur passe de l'ambre serré au jour bleuté de la Verrière, sans retouche : l'air change.
+En bas, on voit des points ambre avant de voir des corps : une lampe porte à quelque 150 m là où une silhouette s'efface à 90, 40 en Purge (K-V05). Les nuages partent d'un trou précis, montent, s'amincissent par les bords et disparaissent ; chacun a son bruit, claquement d'échappement, toux de bouche à purge, gémissement de fuite. Les arcs grésillent et dérivent, les filaments ne clignotent pas (courant continu), le gaz souffle. En montant, la couleur passe de l'ambre serré au jour bleuté de la Verrière, sans retouche : l'air change.
 
 ## Règles et constantes appliquées
 R-M01, R-M09, R-V02, R-V03, R-V04, R-V05, R-D02, R-D05, R-S04, R-F01, R-F03, R-F12, R-A21, R-P04, R-P05. K-V02, K-V04, K-V05, K-N04, K-N06, K-N07, K-C04, K-C06, K-E03, K-T02, K-T03.

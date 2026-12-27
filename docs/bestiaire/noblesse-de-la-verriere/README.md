@@ -1,6 +1,6 @@
 # BES-NOB Noblesse de la Verrière
 
-Sous-système du [Bestiaire](../README.md). Il peuple la strate haute, de 120 à 180 m (K-V02) : [la Verrière](../../ville/strates/verriere.md), 2 km de visibilité (K-V05), air propre, sans suie.
+Sous-système du [Bestiaire](../README.md). Il peuple la strate haute, de 120 à 180 m (K-V02) : [la Verrière](../../ville/strates/verriere.md), 3 km de visibilité (K-V05), air propre, sans suie.
 
 ## 1. Rôle
 La noblesse détient les parts de la Fonderie, décide des tarifs et se fait admirer en ne faisant rien de ses membres. Ses corps de porcelaine, d'émail, de verre et d'or ne produisent aucune force : ils vivent d'un ressort que d'autres remontent. Elle est fragile au point de craindre un courant d'air, et puissante au point qu'une tuile de son dos fixe le prix de l'injection pour 1,4 million d'Ouvrés (K-V01).

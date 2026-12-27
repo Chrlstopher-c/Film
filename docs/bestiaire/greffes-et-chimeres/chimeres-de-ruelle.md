@@ -23,12 +23,12 @@ Un torse court sur deux jambes de longueurs différentes, parfaitement droit tan
 
 **La vapeur volée porte moins.** Le collier de prise se pose sur une Veine à 10 bar (K-N06), pas sur un injecteur à 16 bar. L'eau de la cuve monte à 180 °C au lieu de 201. La détente jusqu'à 4 bar libère : vapeur = 6,5 × (1 − e^(−Δh / L)), avec Δh = 762,8 − 604,7 = 158 kJ/kg et L = 2 074 kJ/kg (tables, local), soit **0,48 kg au lieu de 0,76** (K-E03). Une charge piquée vaut 63 % d'une charge de poste, environ 1 030 kJ tirés de la cuve.
 
-**La rue plate coûte 5,6 fois la rigole.** Dans la rigole, marche pendulaire : 0,013 × m × g = 13 J/m. Sur sol plat, le bassin penche de atan(120 / 320) = 21° et le centre de masse monte et retombe de 60 mm à chaque foulée de 1 m (local) : 105 × 9,81 × 0,06 = 62 J/m de plus, soit 75 J/m. La cuve paie 17,2 fois le travail (K-E01 contre K-E04) et perd 140 W (K-E08).
+**La rue plate coûte 5,6 fois la rigole.** Dans la rigole, marche pendulaire : 0,013 × m × g = 13 J/m. Sur sol plat, le bassin penche de atan(120 / 320) = 21° et le centre de masse monte et retombe de 60 mm à chaque foulée de 1 m (local) : 105 × 9,81 × 0,06 = 62 J/m de plus, soit 75 J/m. La cuve paie 17,2 fois le travail (K-E01 contre K-E04) et perd 173 W à −9 °C (K-E08).
 
 | Terrain | Pris à la cuve à 0,6 m/s | Autonomie | Distance |
 |---|---|---|---|
-| Rigole | 138 + 140 = 278 W | 62 min | 2,2 km |
-| Chaussée plate | 776 + 140 = 916 W | 19 min | 680 m |
+| Rigole | 138 + 173 = 311 W | 55 min | 2 km |
+| Chaussée plate | 776 + 173 = 949 W | 18 min | 650 m |
 
 Il ne monte pas aux Arcades : les boulevards n'y ont pas de rigole ouverte (local).
 
@@ -84,7 +84,7 @@ Les deux pièces d'origine n'ont pas le même module. On ne les engrène jamais 
 | Mouvement | Les pans bas battent un peu à la marche |
 | Usure visible | Émail éclaté aux angles, auréoles de rouille ; on lit « VOTRE CORPS EST CONT », « LE 3 » |
 | Son | Tintement de pans |
-| Défaillance | Pan arraché : la cuve nue perd plus vite que ses 140 W |
+| Défaillance | Pan arraché : la cuve nue perd plus vite que ses 173 W |
 
 ### BES-CHI-RUELLE-05 Lanterne de genou
 | Champ | Valeur |

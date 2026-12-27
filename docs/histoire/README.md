@@ -101,7 +101,7 @@ Les dates sans mention viennent du [canon](../00-canon/08-le-grand-monde.md) ou 
 | 86 (local) | Premier collier pirate sur une Artère |
 | 87 (local) | Série VIII |
 | 88 | Ouverture de la mine de la Scorie |
-| 89 (local) | Mort de Ferrand Pointe-Haute |
+| 89 (local) | Mort de Ferrand Pointe-Haute sur la Scorie |
 | 90 (local) | Quota de charbon aux ateliers |
 | 91 | Premières lueurs observées sur Creuset |
 | 91 (local) | Grève des Chauffes, 19 jours |

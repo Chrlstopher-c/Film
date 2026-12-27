@@ -27,7 +27,7 @@ Un buste de porcelaine posé sur un coffre de laiton à pieds courts. Les deux b
 
 **Le silence.** La vitesse est tenue par un moulinet à deux palettes, entraîné par trois étages z 72 / z 12 (module 0,5, entraxe 21), soit 216 fois le cylindre : 7,2 tours par seconde. Le rendement des trois engrènements est 0,96³ = 0,88 (K-M04). Sans compensation, le couple du ressort tombe de 27,9 à 14 N·m et le moulinet ralentit d'environ 28 % : la dernière piste traîne. Les bons automates ont une fusée à chaîne ([horlogerie](../../techniques/horlogerie-et-ressorts.md)) qui rend le couple constant ; les modestes s'affaissent, et la salle l'entend.
 
-**Les cinq questions (R-M01).** Source : ressort. Transformation : barillet, cylindre à goupilles, leviers. Mouvement : mains, tête, instrument. Rejet : souffle du moulinet. Entretien : goupilles redressées chaque semaine, leviers huilés au graphite, nettoyage par le serviteur ; un changement de numéro exige la [graveuse de cames](../machines-de-la-coulee/graveuse-de-cames.md) et coûte 40 th (local).
+**Les cinq questions (R-M01).** Source : ressort. Transformation : barillet, cylindre à goupilles, leviers. Mouvement : mains, tête, instrument. Rejet : souffle du moulinet. Entretien : goupilles redressées chaque cinquaine, leviers huilés au graphite, nettoyage par le serviteur ; un changement de numéro exige la [graveuse de cames](../machines-de-la-coulee/graveuse-de-cames.md) et coûte 40 th (local).
 
 ## 5. Anatomie
 
@@ -119,7 +119,7 @@ Entre deux numéros, les mains sont à lui : il peut dire une phrase, générale
 - **Sidonie-aux-Timbres**, ancien Bras trieur de la Main-d'œuvre remonté en buste, a gardé sa vieille patine sur l'avant-bras gauche. Quand le patron parle de tarifs, elle tient un accord faux qu'on ne peut pas lui reprocher : c'est dans son cylindre.
 
 ## 9. Pannes et mort
-Goupilles couchées, chaîne rompue, batterie oubliée, moulinet voilé. Une panne pendant une réception se punit : on laisse l'automate muet dans un couloir jusqu'à réparation, parfois des semaines. Il meurt quand le barillet casse sans que la Fonderie juge le remplacement rentable ; son cylindre est alors effacé à la lime et vendu comme laiton, le buste refondu. Quand l'actionnaire change de goût, l'automate change d'air, c'est-à-dire de cames : c'est la refonte à petite échelle, et il perd ce qu'il savait faire la veille.
+Goupilles couchées, chaîne rompue, batterie oubliée, moulinet voilé. Une panne pendant une réception se punit : on laisse l'automate muet dans un couloir jusqu'à réparation, parfois des fournées. Il meurt quand le barillet casse sans que la Fonderie juge le remplacement rentable ; son cylindre est alors effacé à la lime et vendu comme laiton, le buste refondu. Quand l'actionnaire change de goût, l'automate change d'air, c'est-à-dire de cames : c'est la refonte à petite échelle, et il perd ce qu'il savait faire la veille.
 
 ## 10. Pour la 3D
 - **Générateurs** : [paramétriques](../../production/pipeline/generateurs-parametriques.md) pour le cylindre goupillé, les engrenages et la fusée (R-P04).

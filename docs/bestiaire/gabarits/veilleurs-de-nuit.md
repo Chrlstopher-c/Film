@@ -4,7 +4,7 @@
 Gabarit (K-B02), métier de garde du froid, code `VEIL`. On les appelle « les Falots ».
 
 ## 2. Métier, et pourquoi cette forme (R-B03)
-La nuit descend à −25 °C (K-V04). Un Ouvré en veille dehors sans injection se réveille sans force pour marcher au poste ; sans marche, plus de remontage (K-E14), et le barillet s'arrête 30 h plus tard (K-E13). Son eau de tête, elle, peut geler avant. Le veilleur fait la ronde, trouve ceux qui refroidissent, les couvre, les réchauffe, les remonte, et leur inscrit la note. Il n'est pas là par bonté : il garde le **gage** de la Fonderie (R-S02). Haut pour regarder dans les alcôves des étages, lent pour entendre, chargé comme un poêle ambulant, il n'a pas d'yeux du tout : la brume ne laisse voir qu'à 40 m en bas (K-V05) et la suie ferme le reste. Il **écoute**.
+La nuit descend à −25 °C (K-V04). Un Ouvré en veille dehors sans injection se réveille sans force pour marcher au poste ; sans marche, plus de remontage (K-E14), et le barillet s'arrête 30 h plus tard (K-E13). Son eau de tête, elle, peut geler avant. Le veilleur fait la ronde, trouve ceux qui refroidissent, les couvre, les réchauffe, les remonte, et leur inscrit la note. Il n'est pas là par bonté : il garde le **gage** de la Fonderie (R-S02). Haut pour regarder dans les alcôves des étages, lent pour entendre, chargé comme un poêle ambulant, il n'a pas d'yeux du tout : la brume ne laisse voir qu'à 90 m dans la rue, 40 m en Purge (K-V05), et la suie ferme le reste. Il **écoute**.
 
 ## 3. Silhouette
 Une très haute cloche sur deux jambes en échasses, couronnée d'un grand falot, le dos hérissé de rouleaux de couvertures. Une longue tige à pavillon descend d'une épaule jusqu'au sol. Du ventre rougeoie une grille carrée qui marche au rythme des pas.
@@ -18,9 +18,9 @@ Une très haute cloche sur deux jambes en échasses, couronnée d'un grand falot
 | Énergie | deux accumulateurs (2 × K-E01), batterie K-E10, barillet K-E13 ; foyer à charbon pour les briques seulement |
 | Membres, yeux | 2 bras, 2 jambes, 0 œil |
 
-**Sa propre réserve.** Marche à coût 0,012 m g v (local) = 20 W, soit 353 W sur les cuves ; pertes 280 W. Autonomie = 3 300 000 / 633 = **87 minutes**. Une nuit de douze heures demande huit arrêts au poste, deux cuves chaque fois, payés par la Fonderie qui les répercute sur le quartier.
+**Sa propre réserve.** Marche à coût 0,012 m g v (local) = 20 W, soit 353 W sur les cuves ; pertes 376 W à −25 °C (K-E08). Autonomie = 3 300 000 / 729 = **75 minutes**. Une nuit de douze heures demande neuf arrêts au poste, deux cuves chaque fois, payés par la Fonderie qui les répercute sur le quartier.
 
-**La couverture.** Une cuve nue d'Ouvré en veille perd environ 188 W à −25 °C (local) : froid en 2 h 26, alors que K-E09 donne 3 h 20 à température douce. Une couverture de 50 mm de laine de laitier par-dessus les 25 mm d'isolant (K-E08) triple la résistance : 63 W, **7 h 16**. C'est la seule différence entre se relever et être refondu.
+**La couverture.** Une cuve nue d'Ouvré en veille perd 188 W à −25 °C (K-E08) : froid en 2 h 26, alors que K-E09 donne 3 h 20 en atelier à +25 °C. Une couverture de 50 mm de laine de laitier par-dessus les 25 mm d'isolant (K-E08) triple la résistance : 63 W, **7 h 16**. C'est la seule différence entre se relever et être refondu.
 
 **La brique.** Quatre briques de 3 kg chauffées à 400 °C et utiles au-dessus de 170 °C : Q = 12 × 0,9 × 230 = 2 484 kJ. Avec 40 % transmis (local), 994 kJ compensent 188 W pendant **88 minutes**.
 

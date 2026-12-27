@@ -4,7 +4,7 @@
 Guetteur de brume, famille des Volants, code BES-VOL-GUET. Le corps qui flotte et le corps qui tient le treuil portent un seul nom et une seule dette.
 
 ## 2. Métier, et pourquoi cette forme
-À l'Étage de Cendre on ne voit qu'à 40 m (K-V05). Les convois du [rail aérien](../../ville/transports/lignes-de-rail-aerien.md) et les tramways ont besoin de plus. Le guetteur est lâché au-dessus d'un carrefour, à 10 ou 30 m, au cœur de la brume. Comme l'œil n'y sert presque à rien, il écoute : il claque, puis mesure le retour du son, et ses deux grands pavillons écartés disent de quel côté. Il est coupé en deux : une oreille légère qui flotte, et un treuil lourd resté sur un toit, qui mange le courant (R-B03).
+À l'Étage de Cendre on ne voit qu'à 90 m, 40 m en Purge (K-V05). Les convois du [rail aérien](../../ville/transports/lignes-de-rail-aerien.md) et les tramways ont besoin de plus. Le guetteur est lâché au-dessus d'un carrefour, à 10 ou 30 m, en pleine brume. Comme l'œil n'y sert presque à rien, il écoute : il claque, puis mesure le retour du son, et ses deux grands pavillons écartés disent de quel côté. Il est coupé en deux : une oreille légère qui flotte, et un treuil lourd resté sur un toit, qui mange le courant (R-B03).
 
 ## 3. Silhouette
 Un ballon allongé à trois ailerons, au bout d'un fil oblique. Sous lui, une barre horizontale de 2,4 m terminée par deux cornets évasés. Au milieu, une lampe ronde et une cloche.
@@ -73,7 +73,7 @@ Un ballon allongé à trois ailerons, au bout d'un fil oblique. Sous lui, une ba
 - **Usure** : brins cassés près de la nacelle.
 - **Défaillance** : câble rompu, l'oreille s'envole et le treuil reste, muet, à dérouler du vide.
 
-**Cinq questions (R-M01)** : énergie, courant et gaz ; transformation, cames, ressorts, treuil ; mouvement, montée, orientation, claquement ; rejet, bruit, suie, chaleur de la lampe ; entretien, un ajusteur, chaque semaine, mèche, style et brins.
+**Cinq questions (R-M01)** : énergie, courant et gaz ; transformation, cames, ressorts, treuil ; mouvement, montée, orientation, claquement ; rejet, bruit, suie, chaleur de la lampe ; entretien, un ajusteur, chaque cinquaine, mèche, style et brins.
 
 ## 6. Expression
 Canaux : cadence du claquoir, angle des cornets, couleur de la lampe, hauteur sur le câble.

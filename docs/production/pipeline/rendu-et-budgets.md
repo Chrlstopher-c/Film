@@ -65,11 +65,11 @@ Mémoire de pointe : 1,66 Go.
 | Champ | Valeur |
 |---|---|
 | Loi | extinction `σ = 3,912 / V`, V visibilité (K-V05) |
-| Étage de Cendre | V = 40 m : σ = 0,098 par mètre, densité 0,00098 par unité ; il reste 38 % du contraste à 10 m, 2 % à 40 m |
-| Presses | V = 150 m : densité 0,00026 ; 77 % à 10 m |
+| Étage de Cendre | V = 90 m : σ = 0,043 par mètre, densité 0,00043 par unité, 65 % du contraste à 10 m ; en Purge, V = 40 m : σ = 0,098, 38 % |
+| Presses | V = 200 m : densité 0,00020 ; 82 % à 10 m |
 | Brume homogène | composée après coup avec la profondeur : `pixel = T × surface + (1 − T) × brume`, `T = e^(−σd)`, coût nul |
 | Vapeur à source | volume à bruit seulement là où un émetteur existe (R-V04), 1 rebond |
-| Conséquence | à l'Étage de Cendre on ne construit rien de détaillé au-delà de 40 m |
+| Conséquence | à l'Étage de Cendre on ne construit rien de détaillé au-delà de 90 m |
 
 ### PRO-PIPE-RENDU-06 Budgets par pièce
 
@@ -126,4 +126,4 @@ Zones de repos d'environ 20 % (R-D05) : un cadre calme dans l'ombre se calcule p
 
 ## Un détail qui raconte
 
-À 40 m, l'Étage de Cendre efface tout. Le budget de la rue la plus pauvre est le plus facile à tenir : ses habitants ne voient pas l'immeuble d'en face, le moteur non plus.
+À 90 m, l'Étage de Cendre efface tout, à 40 m en Purge. Le budget de la rue la plus pauvre est le plus facile à tenir : ses habitants ne voient pas l'immeuble d'en face, le moteur non plus.

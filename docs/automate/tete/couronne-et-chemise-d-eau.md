@@ -6,7 +6,7 @@ Le régulateur ne doit pas dépasser 60 °C (K-T01) : au-delà, la dilatation fa
 
 Cinq questions (R-M01). Source : chaleur de la tête et du foyer. Transformation : eau en vapeur. Mouvement : air tiré ou soufflé, clapets levés. Rejet : 60 g/h de vapeur. Entretien : détartrage à chaque saison, plein au poste.
 
-La chemise n'est pas un tissu mouillé : c'est une coque de porcelaine dégourdie, poreuse comme une gargoulette, autour du bloc du régulateur. L'eau la traverse, la face externe sèche et se refroidit. Ce qu'on prend pour une armure intérieure est un vase.
+La chemise n'est pas un tissu mouillé : c'est une coque de porcelaine dégourdie, poreuse comme une gargoulette, autour du bloc du régulateur. L'eau la traverse, la face externe sèche et se refroidit.
 
 ## Principe et calcul
 

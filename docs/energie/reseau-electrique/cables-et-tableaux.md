@@ -115,7 +115,7 @@ Un ampère-heure dépose 1,22 g ; au millième, un poste moyen de 874 W dépose 
 ## Pannes et réparation de fortune
 
 - **Boîte noyée.** La pomper, la sécher au brasero, recouler. En attendant, un pont de tôle isolé sur porcelaine alimente le tronçon depuis le départ voisin.
-- **Tube fondu.** Un câble volant sur consoles de porcelaine longe la façade des semaines durant ; les petites coulées apprennent à passer dessous.
+- **Tube fondu.** Un câble volant sur consoles de porcelaine longe la façade des cinquaines durant ; les petites coulées apprennent à passer dessous.
 - **Piquage.** Les [Souffleurs](../../societe/factions/souffleurs.md) mordent la barre par la boîte avec des pinces à dents et un fil enterré dans la neige ; la neige fond et les montre.
 
 ## Pour la 3D

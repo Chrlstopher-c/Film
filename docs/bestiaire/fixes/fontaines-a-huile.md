@@ -22,13 +22,13 @@ Une jarre de cuivre ventrue sur un fût cannelé, coiffée d'un dôme à chemine
 | Cuve | 200 L à 35 °C |
 | Chauffage | serpentin sur Capillaire 4 bar, 144 °C (K-N06) |
 | Puissance thermique | 140 W en moyenne, 190 W par grand gel |
-| Dose | 0,25 L, une burette (local), 0,4 th (K-A09) |
+| Dose | 100 mL, une burette, 0,4 th (K-A09) |
 | Becs | à 700, 1 100 et 1 500 mm du sol |
 | Esprit | barillet (K-E13), remonté par la manivelle des buveurs |
 
 **Ce que coûte la tiédeur (R-B08).** Surface 2 m², 25 mm de laine de laitier : coefficient global 1,57 W/m²·K (local). Entre 35 et −9 °C : 1,57 × 2 × 44 = **138 W** ; à −25 °C, 188 W. La vapeur condensée à 4 bar cède 2 133 kJ par kilogramme : 0,23 kg/h, **5,6 kg par jour**, soit 5,6 th (K-A01). Si la burette, payée 0,3 th à la Fonderie, se revend 0,4 (local), la marge est de 0,1 th : il faut **56 burettes par jour** pour le seul chauffage. Dans une impasse qui n'en boit que quarante, la Jarre s'endette de 1,6 th par jour, exactement comme ceux qu'elle sert (K-A07).
 
-**Ce que coûte le froid.** La dose est montée dans un godet sous le dôme, à 2 050 mm, et redescend par gravité. Bec haut (Ø 8, 600 mm de tube, 550 de charge) : à 35 °C (viscosité 0,04 Pa·s), 20 mL/s, burette en 13 s. Cuve froide à −9 °C (1,0 Pa·s, local), 0,8 mL/s : **plus de 5 minutes**, plus qu'un arrêt au poste (K-P02).
+**Ce que coûte le froid.** La dose est montée dans un godet sous le dôme, à 2 050 mm, et redescend par gravité. Bec haut (Ø 8, 600 mm de tube, 550 de charge) : à 35 °C (viscosité 0,04 Pa·s), 20 mL/s, burette en 5 s. Cuve froide à −9 °C (1,0 Pa·s, local), 0,8 mL/s : **2 minutes**, la moitié d'un arrêt au poste (K-P02).
 
 **Cinq questions (R-M01).** Source : Capillaire et bras des buveurs. Transformation : serpentin, manivelle, piston. Mouvement : dose, compteur, clapets. Rejet : condensats, chaleur. Entretien : elle guide, les buveurs exécutent.
 
@@ -55,7 +55,7 @@ Vanne d'isolement, manomètre, soupape et purge sous le fût (R-M10).
 |---|---|
 | Fonction | Mesurer une burette et la compter |
 | Matière | Cylindre de bronze rodé, piston à segments, vis, compteur à roues de laiton |
-| Cotes (mm) | Alésage 60, course 88, soit 249 mL ; manivelle 180 ; roues de compteur module 1 (K-M01) |
+| Cotes (mm) | Alésage 60, course 35,4, soit 100 mL ; manivelle 180 ; roues de compteur module 1 (K-M01) |
 | Liaison | Entre la cuve et les trois becs, derrière une porte à hublot |
 | Mouvement | Six tours de manivelle par dose ; le sixième lâche un doigt qui avance le compteur d'un cran (R-M02) |
 | Usure visible | Poignée de la manivelle devenue jaune clair |

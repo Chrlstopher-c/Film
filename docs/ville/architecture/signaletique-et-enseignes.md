@@ -10,13 +10,13 @@ Cinq questions (R-M01). Source : la lumière des lampes et la chaleur des foyers
 
 ## Principe et calcul
 
-**La portée.** Dans un brouillard de visibilité 40 m (K-V05), le contraste d'une lettre blanche sur bleu chute comme exp(−3,9 d/40). Avec un contraste de départ de 0,8 et un seuil de 0,05 (local), la lecture s'arrête à 28 m. Une lettre se lit à environ 300 fois sa hauteur (local) : 95 mm suffisent. Les plaques de rue portent des lettres de 100 mm. Plus gros serait payé et illisible.
+**La portée.** Dans une visibilité V, le contraste d'une lettre blanche sur bleu chute comme exp(−3,9 d/V). Avec un contraste de départ de 0,8 et un seuil de 0,05 (local), la lecture s'arrête à 0,71 V : 64 m dans la rue ordinaire, 28 m en Purge (K-V05). Une lettre se lit à environ 300 fois sa hauteur (local). Les plaques de rue portent des lettres de 100 mm, lisibles à 30 m : 95 mm suffisaient en Purge, et plus gros se paierait pour les seuls jours clairs.
 
 **Deux écritures.** Les enseignes publiques sont en lettres pleines émaillées. Les matricules et les noms qui engagent sont en Grille à huit, rivets Ø 6 sur les portes, Ø 20 sur les façades (K-M06), cellule de 80 × 200 mm (LAN-ECR).
 
 **Le prix du mot.** Chaque lettre emboutie se paie (R-A04) : 0,05 th (local). Une affiche de 40 lettres coûte 2 th, une nuit d'alcôve. On écrit court.
 
-**Le temps de la vapeur.** Un gabarit marche à 5 km/h : 90 m prennent 65 s. Les bornes de distance comptent en mètres et en minutes, parce qu'un accumulateur à pleine force ne dure que 160 s (K-E06) et qu'un client presque vide les lit comme une sentence.
+**Le temps de la vapeur.** Un gabarit marche à 5 km/h : 90 m prennent 65 s. Les bornes de distance comptent en mètres et en minutes, parce qu'un accumulateur à pleine force ne dure que 160 s cumulées, dont 77 d'une traite (K-E06), et qu'un client presque vide les lit comme une sentence.
 
 ## Pièces
 
@@ -63,7 +63,7 @@ Les Souffleurs y déplacent six rivets pendant une réparation. L'Huissier voit 
 | Son | Cliquetis de chaîne, tic d'une articulation |
 | Défaillance | Maillon rompu : la pièce tombe, et son propriétaire paie la tête qu'elle a cabossée |
 
-La pièce est « Propriété de la Fonderie » (R-S02) : le commerçant ne l'a pas achetée, il la loue 0,1 th par jour (local), sans quoi elle repart au creuset. Il préfère une pièce reconnaissable à une enseigne peinte : on la voit à 28 m et elle sent l'huile. Les voisins reconnaissent le numéro et savent à qui elle servait.
+La pièce est « Propriété de la Fonderie » (R-S02) : le commerçant ne l'a pas achetée, il la loue 0,1 th par jour (local), sans quoi elle repart au creuset. Il préfère une pièce reconnaissable à une enseigne peinte : on la voit à 30 m et elle sent l'huile. Les voisins reconnaissent le numéro et savent à qui elle servait.
 
 ### VIL-ARCHI-SIGN-04 Moulinet de chaleur
 

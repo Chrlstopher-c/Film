@@ -17,14 +17,14 @@ Une cloche à écailles, évasée, posée sur un trône à galets. Au sommet, un
 | Tuile | 80 × 50 × 3 mm, porcelaine 2 400 kg/m³, **29 g** |
 | Puissance | 0,25 W en moyenne : cou, deux mains, soufflet de voix |
 | Vitesse propre | nulle : il est poussé |
-| Énergie | barillet 5 kg, **0,85 kJ** ; batterie de nuit pour le fin (R-M06) |
-| Autonomie | 57 minutes |
+| Énergie | barillet 5 kg, **0,85 kJ** ; second barillet de 30 h pour l'esprit (K-E13) ; batterie de nuit pour le fin (R-M06) |
+| Autonomie | corps 57 minutes, esprit 30 h |
 
 **Surface.** Une tuile recouvre sa voisine et montre 80 × 35 mm, soit 28 cm². La face utile de la cloche, côté spectateurs, fait 1,8 m² : **640 tuiles** au plus, 18,4 kg. Au-delà, les parts vont sur la traîne. La richesse visible s'arrête donc là où le corps finit, puis s'étale par terre.
 
 **Autonomie.** 850 J ÷ 0,25 W = 3 400 s. Une séance d'une heure ne tient pas sur une remontée : au milieu, les serviteurs font le tour des trônes avec leurs clés, et le Conseil attend.
 
-**Les cinq questions (R-M01).** Source : ressort, remonté par un serviteur. Transformation : barillet, train et échappement. Mouvement : cou, doigts, soufflet. Rejet : presque rien, un frottement ; aucune vapeur, aucune suie. Entretien : poussier d'émail essuyé chaque matin à la toile d'amiante, pivots huilés chaque semaine, tuiles recomptées à chaque dividende.
+**Les cinq questions (R-M01).** Source : ressort, remonté par un serviteur. Transformation : barillet, train et échappement. Mouvement : cou, doigts, soufflet. Rejet : presque rien, un frottement ; aucune vapeur, aucune suie. Entretien : poussier d'émail essuyé chaque matin à la toile d'amiante, pivots huilés chaque cinquaine, tuiles recomptées à chaque dividende.
 
 **La pesée.** Les plateaux mesurent 12 m (local), traînes comprises. Pour chaque trône qui monte, le maître peseur pose sur le bras opposé sa tare à nu, relevée chaque année : seules les tuiles comptent. Le couteau d'acier de la balance sent 10 g (local). Une tuile de 29 g suffit à faire pencher : un tarif du poste peut se jouer à une seule part.
 
@@ -59,7 +59,7 @@ Les trous oblongs laissent jouer 0,05 mm : la petite tuile ne casse jamais par l
 ### BES-NOB-ACT-03 Barillet de siège
 | Champ | Valeur |
 |---|---|
-| Fonction | Toute l'énergie du corps |
+| Fonction | Mouvoir le corps ; un second barillet, plus petit, garde l'esprit 30 h (K-E13) |
 | Matière | Lame d'acier au creuset, tambour de laiton ; échappement à ancre (R-M07) |
 | Cotes (mm) | Lame 50 × 1,2 × 10 600 ; couple 17,9 N·m bandé, 9 en fin de course ; 10 tours |
 | Liaison | Axe vertical sous l'assise ; remontage par pignon z 12 sur roue z 48, module 1, entraxe 30 (K-M02), carré mâle de 9 |

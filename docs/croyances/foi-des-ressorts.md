@@ -54,7 +54,7 @@ La Fonderie interdit de remonter un Debout et appelle cela du gaspillage. Elle a
 
 ## Vu depuis Hautfourneau
 
-On voit des clés nues aux Arcades, des sièges en rang aux Presses, et, le soir, des cliquets désaccordés dans les alcôves à 2 th (K-A09). Les enfants de moule récent apprennent la Clé carrée du ciel avec leur propre clé ([ciel](../cosmos/ciel-constellations-et-calendrier.md)). Les horlogers Cantonais affichent un timbre au-dessus de leur porte, et les Huissiers hésitent devant ceux qui en tiennent un.
+On voit des clés nues aux Arcades, des sièges en rang aux Presses, et, le soir, des cliquets désaccordés dans les alcôves à 2 th (K-A09). Les petites coulées apprennent la Clé carrée du ciel avec leur propre clé ([ciel](../cosmos/ciel-constellations-et-calendrier.md)). Les horlogers Cantonais affichent un timbre au-dessus de leur porte, et les Huissiers hésitent devant ceux qui en tiennent un.
 
 ## À l'image
 

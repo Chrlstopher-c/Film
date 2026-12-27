@@ -59,7 +59,7 @@ Toutes les valeurs sont (local). Un projet de façade ou de pont qui mord sur ce
 
 ## Ce que l'on voit et entend
 
-Des viaducs ondulés passent au-dessus des toits de l'Étage de Cendre : la rame descend de sa gare sans un coup de piston. Sous les pieds, le câble court dans une fente de 30 mm avec un froissement continu et des galets qui tictaquent tous les 10 m. Aux carrefours, un bras de tôle tombe et un gong sonne avant que la machine soit visible, puisqu'à l'Étage de Cendre on voit à 40 m (K-V05). Le long des murs tièdes, une file lente aux manomètres bas. Sur le canal, des portes d'écluse qui gémissent ; tout en haut, un fuseau gris qui tourne autour de son mât.
+Des viaducs ondulés passent au-dessus des toits de l'Étage de Cendre : la rame descend de sa gare sans un coup de piston. Sous les pieds, le câble court dans une fente de 30 mm avec un froissement continu et des galets qui tictaquent tous les 10 m. Aux carrefours, un bras de tôle tombe et un gong sonne avant que la machine soit visible, surtout en Purge, quand on ne voit qu'à 40 m (K-V05). Le long des murs tièdes, une file lente aux manomètres bas. Sur le canal, des portes d'écluse qui gémissent ; tout en haut, un fuseau gris qui tourne autour de son mât.
 
 ## Règles et constantes appliquées
 

@@ -15,7 +15,7 @@ La [Huitième cheminée](chantier-de-la-huitieme-cheminee.md) fera brûler 34 t 
 
 **Pylône.** 616 t au-dessus des massifs, sur quatre pieds : 1,51 MN chacun. Caisson de 350 × 350 × 12 mm, 162 cm² : 93 MPa pour 100 admissibles (local). Panneaux de 6 m : le flambement ne vient qu'à 17 MN.
 
-**Dilatation.** 12 × 10⁻⁶ × 30 000 mm × 40 K (de −25 °C à +15 °C, K-V04) = **14,4 mm** par travée. Sans rouleaux, la travée pousserait sa voisine jusqu'à déchausser le chapiteau.
+**Dilatation.** 12 × 10⁻⁶ × 30 000 mm × 45 K (de −25 °C à +20 °C local, K-V04) = **16 mm** par travée. Sans rouleaux, la travée pousserait sa voisine jusqu'à déchausser le chapiteau.
 
 ## 4. Pièces
 

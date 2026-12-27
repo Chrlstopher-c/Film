@@ -35,7 +35,7 @@ La boîte à crabots met 0,3 s à s'engager ; le tiroir droit répond aussitôt.
 | Froissement derrière l'oreille | fléaux en dispute | peigne à vérifier |
 | Flaque sous le pied gauche | raccord de hanche | ligaturer, compléter la bâche |
 
-**Fuites.** La série III n'a ni gorge, ni joint, ni bouchon de purge : toute huile qui lui arrive y reste ou tombe. Une goutte toutes les 30 s au raccord de hanche, 0,05 mL, sur 12 h, font 72 mL, soit 5 % du 1,4 L (K-H09). En burette de 0,25 L (local) à 0,4 th (K-A09) : 0,12 th par jour. Le solde de −1,6 th (K-A07) devient −1,7. Le désaccord est payant.
+**Fuites.** La série III n'a ni gorge, ni joint, ni bouchon de purge : toute huile qui lui arrive y reste ou tombe. Une goutte toutes les 30 s au raccord de hanche, 0,05 mL, sur 12 h, font 72 mL, soit 5 % du 1,4 L (K-H09). En burettes de 100 mL à 0,4 th (K-A09) : 0,29 th par jour. Le solde de −1,6 th (K-A07) devient −1,9. Le désaccord est payant.
 
 ## Pièces
 
@@ -71,7 +71,7 @@ La boîte à crabots met 0,3 s à s'engager ; le tiroir droit répond aussitôt.
 |---|---|
 | Fonction | Guider les 24 fléaux qui traversent la couture et pèsent VII contre III |
 | Matière | Porcelaine émaillée en deux demi-peignes |
-| Cotes (mm) | Fenêtre 40 × 20 ; dents de 0,8 entre fléaux de 1 |
+| Cotes (mm) | Fenêtre 40 × 20 ; dents de 0,6 entre fléaux de 1 (38 occupés sur 40) |
 | Liaison | Un demi-peigne par rive, serré par deux vis ; jeu absorbé entre les deux |
 | Mouvement | Fixe |
 | Usure visible | Encoches creusées aux voies 17 et 23, poussière de fer |

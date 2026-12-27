@@ -63,7 +63,7 @@ Total : 11,0 + 8,5 + 4,5 + 2,0 = 26,0 kg (K-C02). Par appartenance : demi-châss
 
 - À 10 m : un dos haut, fendu de haut en bas par une rainure de 40 mm, avec un réservoir d'un côté, un coffre de l'autre, et une épaule plus basse que l'autre dès qu'il porte.
 - À 1 m : dans la rainure, une chaîne plate court sur cinq croissants empilés. Quand le dos se plie, les quatre étages tournent du même angle, comme les lames d'un mètre pliant.
-- À 10 cm : les roues à douze dents dont trois seulement sont polies, le bouchon de bronze au milieu d'une vertèbre de fer, la réglette des épaules graduée en kilogrammes.
+- À 10 cm : les roues de douze dents dont trois seulement sont taillées et une seule polie, le bouchon de bronze au milieu d'une vertèbre de fer, la réglette des épaules graduée en kilogrammes.
 - Son : la chaîne qui claque maillon après maillon sur les croissants, les rondelles qui sonnent à droite, les lames qui grincent à gauche, la couronne qui roule quand il pelle.
 
 ## Règles et constantes appliquées

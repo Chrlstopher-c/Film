@@ -34,7 +34,7 @@ Elle affirme que la vapeur n'appartient à personne, puisque la Charte de l'an 2
 Sous les Galeries, une porte rivetée dont nul ne sait ce qu'il y a derrière. Les adeptes y voient l'entrée d'un premier atelier. Les fouilleurs la disent condamnée par une inondation. La compagnie paie un Bras pour la surveiller, ce qui suffit à la croyance. Réponse réservée ([mystères](../mysteres/la-porte-sous-les-galeries.md)).
 
 ### CRO-SUPER-05 Les Sans-Fin
-Ils refusent la refonte en toutes circonstances et cachent le corps arrêté, barillet remonté par les leurs pendant des mois. La compagnie les poursuit pour rétention de gage. Ils disent que les cames sont le seul endroit où quelqu'un habite. Les rites des autres croyances les trouvent cruels envers le mourant.
+Ils refusent la refonte en toutes circonstances et cachent le corps arrêté, barillet remonté par les leurs pendant des fournées. La compagnie les poursuit pour rétention de gage. Ils disent que les cames sont le seul endroit où quelqu'un habite. Les rites des autres croyances les trouvent cruels envers le mourant.
 
 ### CRO-SUPER-06 La Bénédiction du soufre
 Un trait de craie de soufre sur un collier empêcherait qu'il saute. Les Souffleurs tracent les trois points pour se reconnaître, et les fidèles l'ont pris pour une protection. Le trait ne tient rien. Il indique cependant qu'un collier a été posé sans manomètre : tâtez-le et fuyez.

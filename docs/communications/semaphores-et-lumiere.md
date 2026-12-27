@@ -3,7 +3,7 @@
 Domaine [Communications et presse](README.md). Des bras le jour, des lampes la nuit, des miroirs au soleil. La grammaire des signes relève de [langues et signaux](../langues/signaux-de-vapeur-et-de-lumiere.md) ; cette fiche traite des tours, des portées et de ceux qui les tiennent.
 
 ## Principe et cause
-La lumière franchit ce qu'un corps ne franchit pas. Entre deux forts séparés de 16 km (K-G01), un Ouvré met 3 h 20 à pied ; une lampe répond à l'instant. Elle ne coûte ni fil ni tube, seulement une tour, une lunette et un guetteur éveillé. Mais elle ne porte que là où l'air est clair. La brume limite à 40 m la visibilité à l'Étage de Cendre, à 150 m aux Presses, et la laisse à 2 km à la Verrière (K-V05). Voir loin est un bien des hauteurs (R-S04).
+La lumière franchit ce qu'un corps ne franchit pas. Entre deux forts séparés de 16 km (K-G01), un Ouvré met 3 h 20 à pied ; une lampe répond à l'instant. Elle ne coûte ni fil ni tube, seulement une tour, une lunette et un guetteur éveillé. Mais elle ne porte que là où l'air est clair. La brume limite la visibilité à 90 m à l'Étage de Cendre (40 en Purge), à 200 m aux Presses, et la laisse à 3 km à la Verrière (K-V05). Voir loin est un bien des hauteurs (R-S04).
 
 ## Comment ça marche
 La courbure d'Enclume (K-G02) borne la portée : d'un mât de 12 m, l'horizon est à 12,4 km, et deux mâts de 12 m se voient jusqu'à 25 km. Une lampe de 200 W à filament de brai derrière un miroir de 40 cm donne environ 20 000 candelas (local). À 16 km, cela laisse 7,8 × 10^-5 lux à l'optique du guetteur par temps parfait, largement vu la nuit. La suie l'efface : sous 14 km de visibilité (local), la chaîne casse.

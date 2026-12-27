@@ -27,10 +27,10 @@ flowchart TD
 | Strate | Cote (K-V02) | Vue | Température courante | Fond sonore | Ouvrés (local) |
 |---|---|---|---|---|---|
 | Galeries | −60 à 0 m | 25 m (local) | +5 à +20 °C (local) | un coup de pompe toutes les 15 s | 170 000 |
-| Étage de Cendre | 0 à 25 m | 40 m (K-V05) | −5 °C (local) | timbres de carrefour, purges | 420 000 |
-| Presses | 25 à 70 m | 150 m (K-V05) | +4 °C (local) | frappes et poinçons | 610 000 |
+| Étage de Cendre | 0 à 25 m | 90 m, 40 en Purge (K-V05) | −5 °C (local) | timbres de carrefour, purges | 420 000 |
+| Presses | 25 à 70 m | 200 m (K-V05) | +4 °C (local) | frappes et poinçons | 610 000 |
 | Arcades | 70 à 120 m | 600 m (local) | +10 °C (local) | tubes, tampons, sirène météo | 188 000 |
-| Verrière | 120 à 180 m | 2 km (K-V05) | 22 °C (local) | porcelaine et balanciers | 12 000 |
+| Verrière | 120 à 180 m | 3 km (K-V05) | 22 °C (local) | porcelaine et balanciers | 12 000 |
 
 Ces effectifs font le total de 1,4 million et servent de référence aux autres fiches (R-F01). Ils comptent les corps là où ils logent : la moitié active (K-N08) se déplace.
 

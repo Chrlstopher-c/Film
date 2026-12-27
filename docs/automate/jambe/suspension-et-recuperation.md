@@ -1,7 +1,7 @@
 # AUT-JAMBE-SUSPENSION : Chocs, freinage, maintien et récupération
 
 ## 2. Fonction
-La suspension reçoit les talons, arrête le genou droit avant qu'il ne cogne, empêche un 0417 immobile de s'affaisser, et tient la comptabilité honnête de ce que la marche rend.
+La suspension reçoit les talons, arrête le genou droit avant qu'il ne cogne, empêche un 0417 immobile de s'affaisser, et tient le compte, joule par joule, de ce que la marche rend.
 
 ## 3. Principe et calculs
 **Choc du talon droit.** Vitesse verticale 0,3 m/s (local), course 8 mm : E = ½ × 145 × 0,3² + 145 × 9,81 × 0,008 = 17,9 J. Pour un ressort linéaire, F = 2E / x = 4,5 kN, trois fois le poids. Huit rondelles élastiques Ø 50 en série (1,05 mm chacune sous 4,8 kN, local) donnent 8,4 mm.

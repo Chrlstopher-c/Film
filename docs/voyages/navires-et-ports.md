@@ -3,7 +3,7 @@
 `VOY-NAV` · Le voyage sur l'eau : la traversée la moins chère au kilogramme et la plus chère à vivre.
 
 ## Principe et cause
-Un métal coule. Un corps qui traverse l'eau le fait dans une coque, sur des flotteurs, ou appartient à la famille des Nageurs (K-B07). La coque porte lourd pour peu de charbon : un cargo de 6 000 t de déplacement à 18 km/h demande environ 570 kW à l'arbre et brûle 0,58 t de houille à l'heure (rendement 12 %, local). Au kilomètre et à la tonne, c'est le quart de ce que dépense le rail. Mais le trajet dure des semaines, et chaque jour à bord coûte à un passager ses huit injections (K-A04) et sa batterie (K-A05). La mer vend le transport à bas prix et facture le temps.
+Un métal coule. Un corps qui traverse l'eau le fait dans une coque, sur des flotteurs, ou appartient à la famille des Nageurs (K-B07). La coque porte lourd pour peu de charbon : un cargo de 6 000 t de déplacement à 18 km/h demande environ 570 kW à l'arbre et brûle 0,58 t de houille à l'heure (rendement 12 %, local). Au kilomètre et à la tonne, c'est le quart de ce que dépense le rail. Mais le trajet dure des fournées, et chaque jour à bord coûte à un passager ses huit injections (K-A04) et sa batterie (K-A05). La mer vend le transport à bas prix et facture le temps.
 
 ## Comment ça marche
 Du Bassin à l'Ambre par la [Trempe](../geographie/oceans-trempe-et-huileuse.md) : environ 11 000 km, 26 jours sans escale ni tempête, 35 avec les relâches. Sur 26 jours le cargo brûle 365 t ; sur 35, 490 t. Pour 4 000 t de charge (local), c'est une tonne sur huit à onze.
@@ -21,7 +21,7 @@ Les vents d'ouest poussent au retour d'Ambre ; à l'aller on les a de face, et c
 ## Éléments nommés
 
 ### VOY-NAV-01 Le cargo à chaudière
-Coque de tôle rivetée de 110 m (local), rivets Ø 20 (K-M06), deux chaudières à l'arrière, cheminées couchées sur charnières pour les ponts de la Ligue. Équipage de 24 (local) : chauffeurs, soutiers, un graisseur d'arbre, un capitaine à longue vue. L'eau de mer détruit les chaudières en quelques semaines ; le navire condense sa vapeur et la renvoie au foyer, avec une réserve douce de 60 m³ (local). La traînée de sel blanc aux évacuations dit depuis combien de temps il tient la mer.
+Coque de tôle rivetée de 110 m (local), rivets Ø 20 (K-M06), deux chaudières à l'arrière, cheminées couchées sur charnières pour les ponts de la Ligue. Équipage de 24 (local) : chauffeurs, soutiers, un graisseur d'arbre, un capitaine à longue vue. L'eau de mer détruit les chaudières en quelques cinquaines ; le navire condense sa vapeur et la renvoie au foyer, avec une réserve douce de 60 m³ (local). La traînée de sel blanc aux évacuations dit depuis combien de temps il tient la mer.
 
 ### VOY-NAV-02 La soute à passagers
 Entre chaufferie et soute à houille, là où la paroi est tiède sans dépasser 40 °C. Des couchettes de fonte sur trois rangs, une sangle de mailles à chaque pied, un robinet de vapeur pour quatre places. La poussière de charbon entre dans les joints ; on les essuie à l'huile au réveil. Le chef de soute remonte les barillets à la clé de 9 mm (K-E14) une fois par jour, pour 0,5 th (local).

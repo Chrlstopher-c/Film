@@ -29,7 +29,7 @@ La mise la plus sérieuse n'est ni une burette ni un jeton. On mise « deux tour
 Rite importé de la [Grande Casse](../nations/grande-casse.md) : on coupe une petite roue en deux, chacun garde sa part, et le pari se règle quand les deux moitiés se retrouvent. Utilisé pour les paris à long terme : le retour d'un équipage, la débâcle de la Grise.
 
 ## Contradiction
-La compagnie interdit de parier des injections et vend le jeu qui apprend aux enfants de moule qu'une dette ne redescend pas. Elle ne peut en revanche rien prélever sur un tour de clé : ce pari n'a ni montant, ni plaque, ni témoin. Les Huissiers y voient une caisse de solidarité déguisée et saisissent les entailles quand ils en trouvent. Ils détruisent alors la mémoire d'une dette, et les alcôves se disputent sur qui doit combien de tours à qui.
+La compagnie interdit de parier des injections et vend le jeu qui apprend aux petites coulées qu'une dette ne redescend pas. Elle ne peut en revanche rien prélever sur un tour de clé : ce pari n'a ni montant, ni plaque, ni témoin. Les Huissiers y voient une caisse de solidarité déguisée et saisissent les entailles quand ils en trouvent. Ils détruisent alors la mémoire d'une dette, et les alcôves se disputent sur qui doit combien de tours à qui.
 
 ## Vu depuis Hautfourneau
 On entend le Train aux files : le cliquetis d'un quart de tour, puis un silence, puis un juron quand le blocage tombe. Les tables de Douze mille sont aux buvettes des Presses, et l'on voit des vieux tricher en gardant un Huissier sous la paume. Le 0417 joue le Train avec sa main gauche et gagne sans savoir pourquoi.

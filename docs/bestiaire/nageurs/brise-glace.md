@@ -57,7 +57,7 @@ La force croît avec le carré de l'épaisseur : attendre cinq jours (13 cm au l
 
 ### BES-NAG-BRIS-04 Foyer et contrepoids
 - **Matière et cotes** : chaudière Ø 0,9 × 1,6 m à manomètre, soupape et purge (R-M10), foyer sur le flanc opposé à la lèvre, soute à charbon en trappe ; lest de 3 t de gueuses de fonte. Condenseur sous la coque.
-- **Charbon** : 3,7 kg par kWh mécanique (rendement 40 %, K-E04, chaudière à 7 kg/kg, local), soit 44 kg/h, 440 kg et 55 th pour dix heures au seau de 12 kg (K-A09, local).
+- **Charbon** : 3,7 kg par kWh mécanique (rendement 40 %, K-E04, chaudière à 7 kg/kg, local), soit 44 kg/h, 440 kg et 132 th pour dix heures, en seaux de 5 kg à 1,5 th (K-A09).
 - **Son et usure** : ronflement du tirage ; tôle roussie autour de la porte.
 - **Panne** : arrimage rompu, lest qui glisse ; la coque perd sa gîte et racle le fond.
 

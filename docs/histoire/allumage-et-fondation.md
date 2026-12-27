@@ -1,7 +1,7 @@
 # HIS-ALL : L'allumage et la fondation (an 0)
 
 ## Principe et cause
-L'an 0 de la Grande Chauffe est l'allumage de la Chaudière-mère. La cause est thermique avant d'être politique. Un corps qui se garde chaud seul perd environ 140 W par son calorifuge (K-E08) : aux 11 000 fondateurs (local), cela fait 1,5 MW jeté dans la nuit. Un grand ballon perd par sa surface, qui croît moins vite que son volume : mettre la chaleur en commun coûte beaucoup moins que la garder chacun dans son dos. Dehors, à −9 °C de moyenne (K-V04), la première communauté qui sait faire cette addition gagne.
+L'an 0 de la Grande Chauffe est l'allumage de la Chaudière-mère. La cause est thermique avant d'être politique. Un corps qui se garde chaud seul perd dehors environ 173 W par son calorifuge (K-E08) : aux 11 000 fondateurs (local), cela fait 1,9 MW jeté dans la nuit. Un grand ballon perd par sa surface, qui croît moins vite que son volume : mettre la chaleur en commun coûte beaucoup moins que la garder chacun dans son dos. Dehors, à −9 °C de moyenne (K-V04), la première communauté qui sait faire cette addition gagne.
 
 Le lieu réunit trois choses : un banc de charbon affleurant, le **Grand Banc** (local), qu'on peut abattre à la pioche ; la rivière **la Grise** (local), que les rejets chauds tiennent libre de glace ; une cuvette à l'abri des vents, au pied des contreforts d'où l'on voit le mont Bigorne.
 

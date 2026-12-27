@@ -4,7 +4,7 @@ Sous-système : [énergie embarquée](README.md). Constantes : K-E10 à K-E12, K
 
 ## 2. Fonction
 
-La batterie alimente les moteurs fins (R-M06), l'œil et les organes : 45 W et 12 W en moyenne (K-E11). C'est une caisse de 12 kg qui glisse dans un coffre à gauche du dos, de l'autre côté de la couture par rapport à la cuve, et que le postier remplace en 90 s (K-P02). On se présente au poste de dos. Source : la charge au râtelier, un peu la [dynamo](dynamo-d-echappement.md). Rejet : de l'hydrogène et une buée de potasse. Entretien : le postier pour l'eau, l'Ouvré pour les lames (R-M01).
+La batterie alimente les moteurs fins (R-M06), l'œil et les organes : 45 W et 12 W en moyenne (K-E11). C'est une caisse de 12 kg qui glisse dans un coffre à gauche du dos, de l'autre côté de la couture par rapport à la cuve, et que le postier remplace en un échange de 90 s (K-P02), dont 70 s sans courant. On se présente au poste de dos. Source : la charge au râtelier, un peu la [dynamo](dynamo-d-echappement.md). Rejet : de l'hydrogène et une buée de potasse. Entretien : le postier pour l'eau, l'Ouvré pour les lames (R-M01).
 
 ## 3. Principe et calcul
 
@@ -17,7 +17,7 @@ Le couple fer et nickel dans la potasse est choisi parce qu'il survit à tout : 
 - Gaz : les 1,4 Ah excédentaires décomposent l'eau, environ 0,5 g par élément, 9,7 g et 12 L d'hydrogène par batterie et par charge (local, loi de Faraday). Douze batteries au râtelier dégagent près de 150 L : le poste est ouvert à tous les vents pour cette raison.
 - Eau : 25 mL de réserve au-dessus des plaques (local) donnent une cinquantaine de charges avant de découvrir les plaques.
 
-La cuve, à 40 mm de l'autre côté de la rainure, laisse fuir 140 W : une feuille de mica percée, au flanc de la loge, en laisse passer assez pour garder la potasse au-dessus de 0 °C. C'est la raison du voisinage, cuve à droite, caisse à gauche.
+La cuve, à 40 mm de l'autre côté de la rainure, laisse fuir au moins 140 W (K-E08) : une feuille de mica percée, au flanc de la loge, en laisse passer assez pour garder la potasse au-dessus de 0 °C. C'est la raison du voisinage, cuve à droite, caisse à gauche.
 
 Le courant ne doit jamais s'établir sur les lames pendant qu'elles glissent : un arc près d'évents qui soufflent de l'hydrogène ferait sauter la loge. D'où un interrupteur que seul le verrou ferme, après que les lames sont en place.
 

@@ -6,7 +6,7 @@
 
 Porter les bras, amortir la prise d'une charge et la rendre visible. La ceinture n'est pas un cadre fermé : ce sont deux consoles, chacune pivotant sur un axe qui court d'avant en arrière, à 60 mm de la couture (local), et posée sur un ressort. Sous le poids, l'épaule descend. Les trois mouvements du bras appartiennent à [l'épaule du bras](../bras/epaule.md). Masse : 4,5 kg (K-C02).
 
-**Cinq questions (R-M01).** Source : le poids porté. Transformation : un ressort. Mouvement : basculement de quelques degrés. Rejet : un peu de chaleur entre lames et rondelles. Entretien : graisse minérale entre les lames chaque semaine, coup d'œil à la réglette à chaque prise de poste.
+**Cinq questions (R-M01).** Source : le poids porté. Transformation : un ressort. Mouvement : basculement de quelques degrés. Rejet : un peu de chaleur entre lames et rondelles. Entretien : graisse minérale entre les lames chaque cinquaine, coup d'œil à la réglette à chaque prise de poste.
 
 ## Principe et calcul
 
@@ -141,7 +141,7 @@ Vis hautes, bras tendu : 824 / 0,09 / 2 = 4,6 kN chacune, soit 125 MPa sur 36,6 
 
 - Rondelle fendue : rondelle plate et ressort d'une vieille soupape ; épaule plus dure.
 - Lame rompue : demi-lame bridée en travers, charge limitée à 40 kg (local).
-- Coussinet sec : huile de burette à 0,4 th (K-A09), payée de sa poche.
+- Coussinet sec : une burette de 100 mL à 0,4 th (K-A09), payée de sa poche.
 
 Voir [usure visible](../entretien-et-pannes/usure-visible.md).
 
@@ -151,4 +151,4 @@ Voir [usure visible](../entretien-et-pannes/usure-visible.md).
 
 ## Un détail qui raconte
 
-Sous les trois lames gauches, une quatrième, courte, qui ne figure sur aucun plan. Elle n'entre en contact qu'au-delà de 4 mm et retient un peu l'épaule qui penchait. Le poinçon est celui de la quatrième équipe de chauffe : un cadeau, pris sur une vieille grille de foyer (R-B07).
+Sous les trois lames gauches, une quatrième, courte, qui ne figure sur aucun plan. Elle n'entre en contact qu'au-delà de 5 mm, plus que n'en prennent 100 kg posés : elle ne retient que les à-coups. Le poinçon est celui de la quatrième équipe de chauffe : un cadeau, pris sur une vieille grille de foyer (R-B07).

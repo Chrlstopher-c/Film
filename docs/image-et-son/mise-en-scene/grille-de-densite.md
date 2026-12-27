@@ -12,9 +12,10 @@ La profondeur dépend de la suie. Transmission : T = exp(−β d), avec β = 3,9
 
 | Strate (K-V02) | β (par m) | T à 3 m | T à 12 m | T à 40 m | Fond utile |
 |---|---|---|---|---|---|
-| Étage de Cendre | 0,098 | 0,75 | 0,31 | 0,02 | 12 à 30 m, au-delà des lampes seules |
-| Presses | 0,026 | 0,92 | 0,73 | 0,35 | 25 à 110 m |
-| Verrière | 0,002 | 0,99 | 0,98 | 0,92 | jusqu'au kilomètre |
+| Étage de Cendre | 0,043 | 0,88 | 0,59 | 0,18 | 20 à 70 m, au-delà des lampes seules |
+| Étage de Cendre en Purge | 0,098 | 0,75 | 0,31 | 0,02 | 12 à 30 m, au-delà des lampes seules |
+| Presses | 0,020 | 0,94 | 0,79 | 0,46 | 30 à 145 m |
+| Verrière | 0,0013 | 1,00 | 0,98 | 0,95 | jusqu'au kilomètre |
 
 Galeries : réglage de la Cendre. Arcades : réglage des Presses (locaux).
 

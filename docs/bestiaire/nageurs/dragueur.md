@@ -74,7 +74,7 @@ Une barge basse et large, fendue en son milieu d'un bac qui fume de vapeur froid
 - **Fumée** : blanche et régulière au travail ; noire quand il force et chauffe mal.
 
 ## 7. Comportement, langage, vie sociale
-Il travaille seul, mais ses pieux parlent au canal entier. Une série de deux coups lents veut dire « je suis planté, contournez-moi ». Les [Péniches vivantes](peniche-vivante.md) lâchent leur chaîne à son approche. Le charbon de travail est à la charge du concessionnaire ; le feu de veille, lui, est poinçonné au livret (R-S01). Un feu couvert brûle 4 kg/h, soit 48 kg et 6 th par nuit (K-A09, seau de 12 kg, local) : beaucoup le laissent mourir et passent la nuit au barillet. Rallumer prend deux heures.
+Il travaille seul, mais ses pieux parlent au canal entier. Une série de deux coups lents veut dire « je suis planté, contournez-moi ». Les [Péniches vivantes](peniche-vivante.md) lâchent leur chaîne à son approche. Le charbon de travail est à la charge du concessionnaire ; le feu de veille, lui, est poinçonné au livret (R-S01). Un feu couvert brûle 4 kg/h, soit 48 kg et 14 th par nuit (seau de 5 kg à 1,5 th, K-A09) : beaucoup le laissent mourir et passent la nuit au barillet. Rallumer prend deux heures.
 
 Tout corps remonté du fond doit être déclaré à la [Fonderie](../../societe/fonderie/procedure-de-refonte.md), qui paie 1 th la prise (local). Certains rendent en secret le cahier de cames aux proches, au risque d'être refondus.
 

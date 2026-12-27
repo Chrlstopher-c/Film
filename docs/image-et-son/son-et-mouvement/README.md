@@ -41,7 +41,7 @@ flowchart LR
 | ART-SON-RYTHME | [rythme-et-dynamisme.md](rythme-et-dynamisme.md) | échelle, grille d'images, arrêts, densité |
 
 ## Ce que l'on voit et entend
-Chaque choc entendu a sa pièce à l'image, ou juste hors champ, et chaque bouffée son coup. Une nuit à l'Étage de Cendre, où l'œil porte à 40 m (K-V05), le spectateur entend un pas inégal avant de voir une silhouette. Dans une alcôve, le monde se tait assez pour que le tic remonte. Quand la vapeur d'un quartier baisse, les cadences ralentissent avant toute annonce.
+Chaque choc entendu a sa pièce à l'image, ou juste hors champ, et chaque bouffée son coup. Une nuit à l'Étage de Cendre, où l'œil porte à 90 m, 40 en Purge (K-V05), le spectateur entend un pas inégal avant de voir une silhouette. Dans une alcôve, le monde se tait assez pour que le tic remonte. Quand la vapeur d'un quartier baisse, les cadences ralentissent avant toute annonce.
 
 ## Production
 Tout son sort d'une synthèse ou d'un enregistrement libre de métal, de verre, de porcelaine, de brique ou d'eau (R-P01, R-B02). Aucune prise de voix n'entre dans le mélange : la parole est calculée depuis les anches et la caisse (R-B01).

@@ -10,7 +10,7 @@ Cinq questions (R-M01). Source : la vapeur d'une chambrée, le ressort d'une mai
 ## Principe
 On ne naît pas d'un autre Ouvré : on sort d'une [matrice](../../bestiaire/machines-de-la-coulee/matrice-de-coulee.md), et le métal d'un mort y retourne. L'amour n'a pas de descendance ; il n'a que de l'entretien réciproque. Le deuil n'a pas de corps : la refonte le prend. Restent les rites de SOC-CULT, que CRO-MORT (les trente heures) et VIE-LIEN (la promesse de clé, le dos à dos) posent côté croyances et vie quotidienne.
 
-La Fonderie coule environ 130 corps par jour, dont une quarantaine pour l'export, et refond environ 120 morts ([procédure de refonte](../fonderie/procedure-de-refonte.md), local). Chaque coulée ouvre un livret à 4 200 th (K-A08), plus 2 th de première vapeur.
+La Fonderie coule environ 130 corps par jour, dont 10 pour l'export, et refond environ 120 morts ([procédure de refonte](../fonderie/procedure-de-refonte.md), local). Chaque coulée ouvre un livret à 4 200 th (K-A08), plus 2 th de première eau.
 
 ## Pièces
 
@@ -20,7 +20,7 @@ La Fonderie coule environ 130 corps par jour, dont une quarantaine pour l'export
 |---|---|
 | Fonction | Fixer la naissance, à la seconde où l'échappement bat |
 | Matière | Clé carrée de 9 mm, pinceau de laiton, broche de bassin |
-| Cotes | 1,86 kg de vapeur à 16 bar pour la première eau ; 40 tours (K-E14) |
+| Cotes | Première eau : deux injections (1,52 kg utiles, K-P08), cuve pleine aux quatre cinquièmes ; 40 tours (K-E14) |
 | Comportement | L'[Assembleuse](../../bestiaire/machines-de-la-coulee/assembleuse.md) remonte, effleure le balancier ; la halle attend |
 | Usure | Sur la broche, les rainures de milliers de clés |
 | Son | Cliquet, silence, premier tic |
@@ -34,7 +34,7 @@ La première voix que le nouveau entend est celle d'un contrôleur qui lit son m
 |---|---|
 | Fonction | Faire entrer le nouveau dans une chambrée |
 | Matière | Burette de laiton à col long, huile minérale |
-| Cotes | 0,25 L, 0,4 th (K-A09) |
+| Cotes | 100 mL, 0,4 th (K-A09) |
 | Comportement | Le tuteur verse, chaque voisin donne une goutte sur la plaque et le nouveau avale par la came 23 |
 | Usure | Col bossué, rayures en anneaux : une par accueil |
 | Son | Glouglou bref, puis des doigts qui frappent le banc |
@@ -68,7 +68,7 @@ Offrir exige de mesurer l'usure de l'autre, donc d'avoir dormi contre lui assez 
 | Son | Vingt cliquets, un arrêt pour parler, vingt cliquets |
 | Défaillance | Carré arrondi : on doit se retourner, et le dos à dos est rompu |
 
-Forger cette clé pour quelqu'un est la déclaration la plus chère d'un couple : elle prend une semaine de braise volée et dit que l'on compte finir les quarante tours. Un couple se défait en laissant la clé sur le banc, carré vers l'autre.
+Forger cette clé pour quelqu'un est la déclaration la plus chère d'un couple : elle prend une cinquaine de braise volée et dit que l'on compte finir les quarante tours. Un couple se défait en laissant la clé sur le banc, carré vers l'autre.
 
 ### SOC-CULT-VIE-05 La perle du dernier panier
 

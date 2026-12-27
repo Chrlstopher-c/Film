@@ -1,6 +1,6 @@
 # BES-ORD-FOUR Fourgon de refonte
 
-Sous-système : [machines de l'ordre](README.md). Constantes : K-B04, K-B02, K-C01, K-E09, K-E13, K-N02, K-V04, K-M01, K-A09. Règles : R-B03, R-B05, R-B08, R-M01, R-M10, R-S02, R-S03.
+Sous-système : [machines de l'ordre](README.md). Constantes : K-B04, K-B02, K-C01, K-E08, K-E09, K-E13, K-N02, K-V04, K-M01, K-A09. Règles : R-B03, R-B05, R-B08, R-M01, R-M10, R-S02, R-S03.
 
 ## 1. Nom, famille, code
 
@@ -27,7 +27,7 @@ Un long coffre bas et arrondi sur six roues ferrées, une cheminée courte à l'
 
 **Calcul (R-B08).** Chargé, à 12 200 kg. Roulement : F = 12 200 × 9,81 × 0,02 = 2,39 kN ; à 1,5 m/s et 0,85 de transmission, 4,2 kW. En côte à 8 % : 12 kN à 1,2 m/s, 16,9 kW. À 14 kg de vapeur par kWh (local) : 59 à 237 kg/h, soit 8 à 32 kg de charbon par heure (7,5 kg de vapeur par kg, comme K-N02). Les 600 L durent 10 h à 60 kg/h en moyenne.
 
-**La chaleur perdue.** Flancs à 40 °C, 14 m², 10 W/m²K (local), air à −9 °C (K-V04) : 6,9 kW, autant que 49 gabarits au repos (140 W chacun). La nuit, des insolvables sans alcôve se collent contre lui. Il attend qu'ils s'endorment ou qu'ils partent. Aucune règle ne lui dit lequel des deux attendre.
+**La chaleur perdue.** Flancs à 40 °C, 14 m², 10 W/m²K (local), air à −9 °C (K-V04) : 6,9 kW, autant que 40 gabarits au repos (173 W chacun à −9 °C, K-E08). La nuit, des insolvables sans alcôve se collent contre lui. Il attend qu'ils s'endorment ou qu'ils partent. Aucune règle ne lui dit lequel des deux attendre.
 
 ## 5. Anatomie
 
@@ -102,7 +102,7 @@ Un corps de série VII pèse 145 kg (K-C01). La valeur du métal est portée au 
 | Son | Ronflement continu, échappement à deux temps mous |
 | Défaillance | Tube percé : le foyer s'éteint et il refroidit sur place avec sa charge |
 
-Cinq questions (R-M01). Source : charbon de la soute. Transformation : foyer, vapeur, deux cylindres à double effet. Mouvement : six roues, tablier, élévateur. Rejet : fumée, cendre au cendrier, 6,9 kW par les flancs. Entretien : soutier aux postes, ramonage chaque semaine, soupape plombée, purge chaque matin (R-M10).
+Cinq questions (R-M01). Source : charbon de la soute. Transformation : foyer, vapeur, deux cylindres à double effet. Mouvement : six roues, tablier, élévateur. Rejet : fumée, cendre au cendrier, 6,9 kW par les flancs. Entretien : soutier aux postes, ramonage chaque cinquaine, soupape plombée, purge chaque matin (R-M10).
 
 ### BES-ORD-FOUR-06 Boîte à peigne
 
@@ -152,7 +152,7 @@ Il ne force jamais : il attend que la vanne soit fermée et la batterie retirée
 
 ## 9. Pannes et mort
 
-Roue prise dans un rail de tramway, foyer éteint par la cendre, porte soudée par le gel. Quand il meurt chargé, les corps refroidissent avec lui en 3 h 20 (K-E09) et un autre Fourgon vide d'abord ses berceaux un à un, puis prend en remorque la carcasse de 9 t, que son tablier de 400 kg ne porterait pas.
+Roue prise dans un rail de tramway, foyer éteint par la cendre, porte soudée par le gel. Quand il meurt chargé, les corps refroidissent avec lui en 2 h 40 (K-E09) et un autre Fourgon vide d'abord ses berceaux un à un, puis prend en remorque la carcasse de 9 t, que son tablier de 400 kg ne porterait pas.
 
 ## 10. Pour la 3D
 

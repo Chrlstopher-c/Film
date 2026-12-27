@@ -12,7 +12,7 @@ Une banque veut des salles sans piliers. L'arc reporte la charge sur des appuis 
 | Sens | Ce qu'on perçoit |
 |---|---|
 | Lumière | Jour latéral par les baies, Foyer visible par temps clair, lampes à globe d'émail |
-| Air | Sec, suie fine sur les rebords seulement ; vue à 600 m (local), entre les 150 m du bas et les 2 km du haut (K-V05) |
+| Air | Sec, suie fine sur les rebords seulement ; vue à 600 m (local), entre les 200 m des Presses et les 3 km de la Verrière (K-V05) |
 | Son | Tubes pneumatiques, tampons, poinçons, volets ; 55 dB (local) |
 | Température | +10 °C sous les voûtes (local) |
 

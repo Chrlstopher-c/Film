@@ -31,6 +31,7 @@ def verin(p, q, D, tige, sortie, mat, prises, pivots):
     tour('Verin', [(0,-r*.7), (r*.8,-r*.7), (r*1.15,r*.3), (r*1.15,r*2.6), (r*.9,r*2.9), (r*.9,m-r), (r*1.12,m-r*.9), (r*1.12,m), (tige*.6,m+r*.4)], F, mat, 12); tour('Capot_moteur', [(r*1.1,r*.6), (r*1.3,r*.8), (r*1.3,r*2.1), (r*1.1,r*2.3)], F, NOIR, 12); a = set(bpy.data.objects)-av; av = set(bpy.data.objects)
     tour('Tige', [(tige/2,L*.3), (tige/2,L-r*.5)], F, 'acier_poli', 8); tour('Oeil', [(0,-r*.6), (r*.8,-r*.6), (r*.8,r*.6), (0,r*.6)], repere(q, UX), 'acier', 10); viser(a, pivots[0], p, pivots[1], q); viser(set(bpy.data.objects)-av, pivots[1], q, pivots[0], p)
 GL = dict(zip('ABCDEFGHIJLMNOPQRSTUVXYZÉ0123456789-.+', '00 26 40|12 32;00 06 36 45 44 33 03|33 42 41 30 00;41 30 10 01 05 16 36 45;00 06 26 44 42 20 00;40 00 06 46|03 33;00 06 46|03 33;45 36 16 05 01 10 30 41 43 23;00 06|40 46|03 43;20 26;01 10 30 41 46;06 00 40;00 06 22 46 40;00 06 40 46;10 01 05 16 36 45 41 30 10;00 06 36 45 44 33 03;10 01 05 16 36 45 41 30 10|22 40;00 06 36 45 44 33 03|23 40;01 10 30 41 42 33 13 04 05 16 36 45;20 26|06 46;06 01 10 30 41 46;06 20 46;00 46|06 40;06 23 46|23 20;06 46 00 40;40 00 06 46|03 33|27 38;10 01 05 16 36 45 41 30 10;05 26 20;05 16 36 45 44 00 40;05 16 36 45 44 33 42 41 30 10 01|33 13;30 36 02 42;46 06 03 33 42 41 30 10 01;45 36 16 05 01 10 30 41 42 33 03;06 46 10;13 04 05 16 36 45 44 33 13 02 01 10 30 41 42 33;01 10 30 41 45 36 16 05 04 13 43;13 33;20 21;13 33|22 24'.split(';')))
+GL['W'] = '00 16 23 36 40'
 def graver(txt, Mx, h, mat='encre', g=.13, tambour=None):
     """lettres au trait, 14 triangles pièce. tambour=(rayon, angle) : enroulées sur un cylindre d'axe X"""
     V = []; F = []; e = h/6; x0 = -(len(txt)*6-2)*e/2
@@ -68,7 +69,7 @@ MO = {s: pivot('mors_'+'gd'[s > 0], (s*2.4, -25, 176.6), PO) for s in (1,-1)}
 CU, TI, PI, BA = {}, {}, {}, {}
 for s in (1,-1): n = 'gd'[s < 0]; CU[s] = pivot('cuisse_'+n, H[s], T); TI[s] = pivot('tibia_'+n, K[s], CU[s]); PI[s] = pivot('pied_'+n, A[s], TI[s]); BA[s] = pivot('basque_'+n, (s*10, 12.3, 101.5), T)
 B0, P0 = V3((0,9,96.5)), V3((0,48,4)); G0 = B0.lerp(P0, .46)+V3((0,1,.4)); BH = pivot('bequille_haut', B0, T); BB = pivot('bequille_bas', G0, BH); SA = pivot('sabot', P0, BB)
-VO = pivot('volet_guichet', (0,-14.2,150), T); TR = pivot('tiroir', (0,-14,147.5), T); AV = pivot('avis', (0,-14,149), TR); PAU = pivot('volet_niche', (8.7,-16,160.5), T)
+VO = pivot('volet_guichet', (0,-14.2,150), T); TR = pivot('tiroir', (0,-14,147.5), T); AV = pivot('avis', (0,-.6,148.5), TR); PAU = pivot('volet_niche', (8.7,-16,160.5), T)
 DR = [pivot(f'tambour_{i}', (-11.6+i*1.98,-14.5,160.5), T) for i in range(6)]
 BR = pivot('epaule_pince', (-24.4,2,134), T); CB = pivot('coude_pince', (-24.4,10,110), BR); PB = pivot('poignet_pince', (-24.4,-13,113), CB); MB = {s: pivot('mors_batterie_'+'hb'[s < 0], (-24.4,-15,113+s*2.6), PB) for s in (1,-1)}
 CH = pivot('compte_pose', (20.8,-9,141), T); INT = pivot('renvoi_epaule', (0,0,0), T); MOT = pivot('pignon_epaule', (0,0,0), T)
@@ -77,7 +78,7 @@ CH = pivot('compte_pose', (20.8,-9,141), T); INT = pivot('renvoi_epaule', (0,0,0
 with pris(T):
     sec = lambda z, w, y0, y1, c: [(w-c,y0,z), (w,y0+c,z), (w,y1-c,z), (w-c,y1,z), (-w+c,y1,z), (-w,y1-c,z), (-w,y0+c,z), (-w+c,y0,z)]
     V = sec(99,16.5,-15,11.5,3)+sec(168,21,-15,15,3)+sec(168,21.7,-15.7,15.7,3.2)+sec(172,15,-9.5,13,2.6)
-    maillage('Coffre', V, [(i, i+1, i+9, i+8) for i in range(7)]+[(i, i+8, i+15, i+7)[::-1] if 0 else (i, (i+1) % 8, 8+(i+1) % 8, 8+i) for i in range(16, 24) for _ in (0,)]+[tuple(range(24,32)), tuple(range(23,15,-1)), tuple(range(7,-1,-1))], NOIR, lisse=30.)
+    maillage('Coffre', V, [(i, i+1, i+9, i+8) for i in range(7) if i != 1]+[(16+i, 16+(i+1) % 8, 24+(i+1) % 8, 24+i) for i in range(8)]+[tuple(range(24,32)), tuple(range(23,15,-1)), tuple(range(7,-1,-1))], NOIR, lisse=30.)
     balayage('Corniche', [V3(p) for p in sec(168,21,-15,15,3)], [(-.4,-1.), (.55,-1.), (.7,-.55), (1.05,-.3), (1.15,.35), (.4,.7), (-.4,.7)][::-1], OR, ferme=True)
     boite('Semelle', (0,-1.7,98.6), (32,25.6,2.2), OS, .5)
     for s in (1,-1):
@@ -98,14 +99,16 @@ with pris(T):
     # lampe de lecture sous capot, au-dessus du livret
     nappe('Capot_lampe', lambda u, v: (-6.65+(u-.5)*11, -15.4-2.1*math.sin(v*1.9), 155.1+1.5*math.cos(v*1.9)), 2, 7, .14, OR); 
     for x in (-12.15,-1.15): boite('Joue_lampe', (x,-16.3,155.6), (.3,2.1,1.9), OR, .2)
-    barre('Tube_lampe', (-12.2,-16.5,155.4), (-1.1,-16.5,155.4), .36, 'lampe', n=8)['intensite'] = .55; lampe((-6.6,-18.2,154), 5., (1.,.7,.38), 2.2, (0,-.35,-1), 110)
+    barre('Tube_lampe', (-12.2,-16.5,155.4), (-1.1,-16.5,155.4), .36, 'lampe', n=8)['intensite'] = 1.; lampe((-6.6,-18.4,154), 12., (1.,.7,.38), 2.2, (0,-.35,-1), 110)
     # guichet : cadre, seuil poli
     plaque('Cadre_guichet', [rectangle(24.4,8,1.2,0,149.7), rectangle(21.6,5.8,.7,0,149.7)], 1.1, FA(-15.9), OR, .3); boite('Seuil', (0,-16.4,146.2), (22.4,1.9,.7), 'acier_poli', .2)
     for x in (-11.6,11.6):
         for z in (146.4,153): vis((x,-16.4,z), -UY, .2, tete='fendue', rondelle=False)
+    g = np.random.default_rng(7); V = []; [V.extend([(x+.22*math.cos(a), y+.22*math.sin(a), 146.535+.09*math.sin(a+q)) for a in np.arange(5)*1.2566]) for x, y, q in zip(g.uniform(-9.6,9.6,13), g.uniform(-17.1,-15.9,13), g.uniform(0,6,13))]
+    maillage('Confettis', V, [tuple(range(i*5,i*5+5)) for i in range(13)], 'cuivre', lisse=5.)          # rognures du poinçon, restées dans la rainure
     # voix : six anches derrière la grille
     boite('Sommier', (-6.2,-14.2,143.2), (10.4,1.4,.8), OS, .1)
-    for i in range(6): boite('Anche', (-10.6+i*1.75,-13.5,140.4+.12*i), (.5,.16,4.7-i*.45), OR, .04)
+    for i in range(6): h = 5.4-i*.45; boite('Anche', (-10.6+i*1.75,-13.6,143-h/2), (.5,.16,h), OR, .04)
     plaque('Cadre_voix', [rectangle(11.4,7.4,.8,-6.2,140.4), rectangle(10.3,6.2,.5,-6.2,140.4)], .5, FA(-15.6), OS, .12)
     # bosse : le tiroir ajouté sous la niche, tôle d'une autre main
     boite('Bosse', (8.4,-17.2,140.6), (11,5.2,9), 'tole', .5); plaque('Collerette_bosse', [rectangle(13,10.8,.5,8.4,140.6)], .3, FA(-15.6), 'tole', .08)
@@ -114,8 +117,8 @@ with pris(T):
     # niche à portraits : boule, objectif, iris
     Fn = repere((8.7,-16,160.5), -UY); tour('Collet_niche', arrondir([(4.3,-1.5), (4.3,.1), (5.5,.1), (5.75,-.15), (5.75,-.7), (4.5,-.8)][::-1], .1), Fn, OR); couronne_vis(Fn, 5.15, 8, .16, .1, tete='fendue')
     tour('Boule', [(4.25*math.sin(a), 4.25*math.cos(a)) for a in np.linspace(2., .62, 8)], Fn, OS); tour('Objectif', arrondir([(2.35,2.6), (2.75,3.3), (2.75,4.55), (2.5,4.75), (2.2,4.75), (2.05,4.2), (2.05,3.)], .1), Fn, OR); tour('Lentille', [(2.1*math.sin(t), 3.45+.75*math.cos(t)) for t in np.linspace(1.57,0,5)], Fn, 'verre')
-    for i in range(7): maillage('Lame_iris', [(2.1*math.cos(a), 2.1*math.sin(a), 3.05+.02*i) for a in (0,.55,1.1)]+[(.62*math.cos(a), .62*math.sin(a), 3.12+.02*i) for a in (1.5,.6)], [(0,1,2,3,4)], 'laiton_mat', lisse=5.).matrix_world = Fn@Matrix.Rotation(i*2*math.pi/7, 4, 'Z')
-    tour('Fond_chambre', [(2.3,3.0), (0,3.0)], Fn, 'lueur', 10)['intensite'] = .5; ancre('regard', (8.7,-20.6,160.5), -UY, parent=T)
+    for i in range(7): maillage('Lame_iris', [(q*math.cos(a), q*math.sin(a), h) for q, a, h in ((2.08,-.15,3.02), (2.08,.45,3.06), (2.08,1.05,3.12), (.74,1.35,3.2), (.74,.45,3.1))], [(0,1,2,3,4)], 'acier', lisse=5.).matrix_world = Fn@Matrix.Rotation(i*2*math.pi/7, 4, 'Z')
+    tour('Fond_chambre', [(2.62,2.95), (0,2.95)], Fn, 'arc', 10)['intensite'] = .4; ancre('regard', (8.7,-20.6,160.5), -UY, parent=T)          # la plaque argentée renvoie un jour froid
     for s in (1,-1): vis((8.7+s*5.0,-17.2,160.5), UX*s, .3, tete='fendue')
     # horlogerie visible : barillet de 30 h, rouage, échappement, balancier
     plaque('Platine', [[(-7.6,105.4), (7.6,105.4), (8.4,131.2), (-8.4,131.2)]], .3, FA(-9.6), 'laiton_mat', .05)
@@ -137,16 +140,35 @@ with pris(T):
     graver('SAISIE 6 TH', FA(-15.57,-6.65,165.1), .85, 'encre_rouge')
     # flancs : portes de caisse, panneaux hauts, ouïes, charnières
     for s in (1,-1):
-        F = FL(s); n = F.to_3x3()@UZ; plaque('Porte_caisse', [rectangle(17.6,30,.8,-2*s,19)], .5, F@Matrix.Translation((0,0,.2)), NOIR, .14); plaque('Panneau_flanc', [rectangle(19.6,28.5,.8,-1*s,51)], .5, F@Matrix.Translation((0,0,.2)), NOIR, .14)
+        F = FL(s); n = F.to_3x3()@UZ; plaque('Porte_caisse', [rectangle(17.6,30,.8,-2*s,19)]+([rectangle(12.4,14,.6,-1.2,25.3)] if s > 0 else []), .5, F@Matrix.Translation((0,0,.2)), NOIR, .14); plaque('Panneau_flanc', [rectangle(19.6,28.5,.8,-1*s,51)], .5, F@Matrix.Translation((0,0,.2)), NOIR, .14)
         for ys, zs in (((-9.8,5.8), (6,32)), ((-9.8,7.8), (38.6,63.6))): [vis(F@V3((y*s,z,.45)), n, .26, tete='fendue', rondelle=False) for y in ys for z in zs]
         for z in (10,27): barre('Charniere', F@V3((7*s,z-2,.5)), F@V3((7*s,z+2,.5)), .45, OR, n=8)
-        barre('Poignee', F@V3((-8*s,16,1.7)), F@V3((-8*s,22,1.7)), .35, OR, n=8); [barre('Pied_poignee', F@V3((-8*s,z,.3)), F@V3((-8*s,z,1.7)), .3, OR, n=6) for z in (16.4,21.6)]
-        # revers à cran : pare-suie du compteur et du guichet, relevé en col au-dessus des épaules
-        X = V3((s,.2,0)); W = lambda x, z, d=0: V3((0,-15.75,z))+X*0+V3((s*x,(x-16.5)*.2,0))-UY*d; ct = [(12.8,128.6), (15.8,141.6), (17.0,150), (17.3,165.5), (17.9,174.6), (22.4,179), (26.6,181.4), (25.6,172.6), (22,169.6), (27.8,166.4), (26.4,157.5), (22.8,144.5), (17.6,133.4)]
+        yp, zp = (-9.2*s, 22) if s > 0 else (-8*s, 16); barre('Poignee', F@V3((yp,zp,1.7)), F@V3((yp,zp+6,1.7)), .35, OR, n=8); [barre('Pied_poignee', F@V3((yp,z,.3)), F@V3((yp,z,1.7)), .3, OR, n=6) for z in (zp+.4,zp+5.6)]
+        # revers à pointe : pare-suie du compteur et du guichet
+        X = V3((s,.2,0)); W = lambda x, z, d=0: V3((0,-15.75,z))+V3((s*x,(x-16.5)*.2,0))-UY*d; ct = [(12.8,128.6), (15.8,141.6), (17.0,150), (17.3,165.5), (17.4,170.4), (22.6,170.2), (23.4,166.9), (28.2,168.6), (27.,158.5), (23.2,145), (17.6,133.4)]
         Mr = base3(W(16.5,150), X*s if s > 0 else -X, V3((0,-1,0))); inv = Mr.inverted(); q = [inv@W(x,z) for x, z in ct]; plaque('Revers', [arrondir([(a.x,a.y) for a in q], .5, ferme=True)], .55, Mr, NOIR, .16)
-        tuyau('Passepoil', [W(x,z,.1) for x, z in ct[4:]+ct[:1]], .24, OR, lisse=False, n=5); [vis(W(x,z,.28), -UY, .22, OR, 'fendue', False) for x, z in ((18.6,164), (18.4,152), (17.3,141.5), (19.2,173.6))]
+        tuyau('Passepoil', [W(x,z,.1) for x, z in ct[4:]+ct[:1]], .24, OR, lisse=False, n=5); [vis(W(x,z,.28), -UY, .22, OR, 'fendue', False) for x, z in ((18.6,164), (18.4,152), (17.3,141.5))]
+        # col droit : écran d'arbre d'épaule, haut devant, couché vers l'arrière, doublé de rouge
+        cb = lissage([(17.2,-16.2,168.3), (20.6,-15.3,168.3), (22.2,-11.5,168.3), (22.5,-3,168.3), (22.3,6,168.3), (21.6,12.4,168.3)], 61)
+        def co(u, v): p = cb[min(60, int(round(u*60)))]; h = np.interp(u, (0,.12,.3,.6,1), (9.5,12.8,11.2,7.4,3.2)); return (s*(p[0]+h*(.06*v+.3*v*v)*min(1,.35+u*4)), p[1]-h*.22*v*v*max(0,1-u*3.2), p[2]+h*v)
+        nappe('Col_droit', co if s > 0 else (lambda u, v: co(1-u, v)), 13, 5, .3, NOIR, 'peinture_rouge'); tuyau('Jonc_col', [V3(co(0,v)) for v in (0,.5)]+[V3(co(u,1)) for u in np.linspace(0,1,13)]+[V3(co(1,0))], .24, OR, lisse=False, n=5)
+        for u in (.3,.62,.92): vis(V3(co(u,.22))+UX*s*.02, UX*s, .24, OR, 'fendue', False)
+    # caisse nickel-fer visible : éléments, barrettes, bornes ; on lit sa charge sans l'ouvrir
+    F = FL(1); n = F.to_3x3()@UZ; q = [(-12,0), (8.5,0), (12,69.15), (-12,69.15)]; plaque('Tole_flanc', [q, rectangle(12.8,14.4,.6,-1.2,25.3)], .3, F@Matrix.Translation((0,0,-.13)), NOIR, .03)
+    boite('Alveole', (-1.2,25.3,-5.2), (14,15.6,.3), 'trou', .05, F); boite('Tablette_caisse', (-1.2,17.9,-2.6), (13.6,.6,5.4), OS, .1, F)
+    for i in range(4): y = -5.7+i*3; boite('Element', (y,23.2,-3.1), (2.75,10.2,3.6), 'zinc', .25, F); tour('Borne', arrondir([(.62,-.2), (.62,.5), (.3,.6), (.3,1.3), (0,1.3)], .08), F@Matrix.Translation((y,28.2,-2.8))@Matrix.Rotation(-math.pi/2, 4, 'X'), 'cuivre' if i % 2 else 'porcelaine', 8)
+    for y in (-4.2,1.8): boite('Barrette', (y,28.9,-2.8), (3.9,.35,.9), 'cuivre', .08, F)
+    tuyau('Cable_caisse', [F@V3((3.4,29,-2.8)), F@V3((4.6,30.4,-2.4)), F@V3((5.,32.6,-1.6)), F@V3((4.6,33.4,-1))], .34, 'peinture_rouge', n=6); plaque('Etiquette', [rectangle(6.4,2.6,.2)], .12, F@Matrix.Translation((-2.7,22.4,-1.26)), 'laiton_mat', .03); graver('300 WH', F@Matrix.Translation((-2.7,22.4,-1.18)), 1.05)
+    plaque('Cadre_caisse', [rectangle(14.2,15.8,1.2,-1.2,25.3), rectangle(12.2,13.8,.6,-1.2,25.3)], .4, F@Matrix.Translation((0,0,.55)), OR, .12)
+    for y in (-4.2,-1.2,1.8): barre('Barreau_caisse', F@V3((y,18.2,.5)), F@V3((y,32.4,.5)), .22, OR, n=6)
+    for y, z in ((-7.6,18.2),(5.2,18.2),(-7.6,32.4),(5.2,32.4)): vis(F@V3((y,z,.75)), n, .19, tete='fendue', rondelle=False)
+    # rapiéçage du flanc droit : le coin enfoncé par une porte claquée
+    plaque('Piece_flanc', [[(-3,57), (7.4,56), (7.8,66.4), (-2,67)]], .3, FL(-1)@Matrix.Translation((0,0,.55)), 'tole', .06); [rivets_ligne(FL(-1)@V3((a,b,.68)), FL(-1)@V3((c,d,.68)), FL(-1).to_3x3()@UZ, 2, .2, 'fer_noir') for a, b, c, d in ((-2.2,57.6,6.8,56.7), (-1.3,66.3,7.2,65.8))]
     for i in range(9): boite('Ouie', (-1,48.5+i*1.35,.75), (15,.9,.7), NOIR, .12, FL(1))
     vapeur((21.5,3,152), UX, .12, .08, .25, 'chaleur')
+    # burette à bec, pendue au dos : il graisse son empreinte tous les soirs
+    Bu = FD@Matrix.Translation((8,14,3.1))@Matrix.Rotation(-math.pi/2, 4, 'X'); tour('Burette', arrondir([(0,-3.6), (2.9,-3.6), (3.,-3.2), (2.7,-.6), (1.2,1.8), (.75,2.2), (.75,3), (0,3)], .15), Bu, 'cuivre', 14); tuyau('Bec_burette', [Bu@V3(q) for q in ((0,0,2.8), (.2,0,5), (1.2,0,7.4), (2.8,0,9))], .3, OR, rayons=np.linspace(1.3,.45,14), n=6)
+    barre('Berceau_burette', FD@V3((4.9,11.4,3.1)), FD@V3((11.1,11.4,3.1)), .3, OS, n=6); [barre('Patte_burette', FD@V3((x,11.4,.2)), FD@V3((x,11.4,3.1)), .3, OS, n=6) for x in (5,11)]
     # dos : porte, prise de charge, ouïes
     MD = FD@Matrix.Translation((0,0,.2)); nd = FD.to_3x3()@UZ; plaque('Porte_dos', [rectangle(25,52,1,0,37)], .5, MD, NOIR, .14); [vis(PD(x,z,.45), nd, .28, tete='fendue', rondelle=False) for x in (-11.4,11.4) for z in (112,128,144,160)]
     for i in range(8): boite('Ouie_dos', (0,17+i*1.7,.7), (17,1.05,.7), NOIR, .14, FD)
@@ -156,7 +178,7 @@ with pris(T):
 # tambours chiffrés
 for i, d in enumerate(DR):
     with pris(d):
-        c = V3((-11.6+i*1.98,-14.5,160.5)); tour('Tambour', [(.5,-.9), (2.,-.86), (2.,.86), (.5,.9)], repere(c, UX), 'email_blanc', 20)
+        c = V3((-11.6+i*1.98,-14.5,160.5)); tour('Tambour', [(.5,-.9), (2.,-.86), (2.,.86), (.5,.9)], repere(c, UX), 'peinture_creme' if i == 2 else 'email_blanc', 20)          # le chiffre des milliers a jauni : il bouge peu
         v = (0,0,4,3,1,8)[i]; [graver(str((v+k) % 10), base3(c, UX, UZ), .92, 'encre', .15, (2.02, math.pi/2+k*math.pi/5)) for k in range(10)]
 with pris(VO):
     plaque('Volet', [rectangle(22.6,6.1,.5,0,150.2)], .45, FA(-14.1), OR, .12); boite('Bouton_volet', (0,-14.6,148), (3,.8,.7), OR, .2); [barre('Nervure', (-10,-14.4,z), (10,-14.4,z), .16, OR, n=6) for z in (150.2,151.6)]
@@ -164,7 +186,7 @@ with pris(TR):
     boite('Fond_tiroir', (0,-7.6,147.3), (20.4,17,.35), 'acier', .08); boite('Levre', (0,-15.7,147.6), (20.8,.6,1.2), 'acier_poli', .15); [boite('Joue_tiroir', (x,-7.6,147.8), (.4,17,1.2), 'acier', .08) for x in (-10.1,10.1)]
     barre('Poincon', (7,-13,146.6), (7,-13,148.2), .3, 'bronze')
 with pris(AV):
-    boite('Avis', (0,-6.2,148.5), (15,13,.09), 'fer_blanc', .02); FV = base3((0,-6.2,148.56), UX, UZ); plaque('Bandeau', [rectangle(14.2,3.4,0,0,4)], .04, FV, 'encre_rouge', .01); graver('AVIS DE SAISIE', FV@Matrix.Translation((0,4,.04)), 1.2, 'email_blanc'); graver('6 TH + 2 TH', FV@Matrix.Translation((0,.7,.02)), 1.5); graver('PAYEZ SOUS 3 JOURS', FV@Matrix.Translation((0,-2.2,.02)), .9); graver('OU VANNE TOURNÉE', FV@Matrix.Translation((0,-4.2,.02)), .9)
+    boite('Avis', (0,-6.2,148.47), (15,13,.16), 'fer_blanc', .02); FV = base3((0,-6.2,148.56), UX, UZ); plaque('Bandeau', [rectangle(14.2,3.4,0,0,4)], .04, FV, 'encre_rouge', .01); graver('AVIS DE SAISIE', FV@Matrix.Translation((0,4,.04)), 1., 'email_blanc'); graver('FRAIS 6 + 2 TH', FV@Matrix.Translation((0,.7,.02)), 1.); graver('PAYEZ SOUS 3 JOURS', FV@Matrix.Translation((0,-1.7,.02)), .76); graver('VANNE FERMÉE SINON', FV@Matrix.Translation((0,-3.8,.02)), .76)
 with pris(PAU):
     c = V3((8.7,-16,160.5)); nappe('Volet_niche', lambda u, v: c+V3((math.cos(math.pi*u), -math.sin(math.pi*u)*math.cos(.35+v*1.55), math.sin(math.pi*u)*math.sin(.35+v*1.55)))*4.75, 13, 7, .22, OR)
     for s in (1,-1): tour('Oreille', arrondir([(0,-.3), (1.05,-.3), (1.05,.3), (0,.3)], .1), repere(c+UX*s*4.75, UX*s), OR)
@@ -194,7 +216,7 @@ with pris(INT): denture('Pignon_12', .1, 12, 1.1, Mi@Matrix.Rotation(fi,4,'Z'), 
 with pris(MOT): denture('Pignon_moteur', .1, 12, .7, Mm@Matrix.Rotation(fm,4,'Z'), 'acier', trou=.25)
 for p, c in ((INT, ci), (MOT, cm)): p.matrix_world = Matrix.Translation((c.x,c.y,c.z)) if 0 else p.matrix_world
 with pris(EP):
-    roue('Roue_60', .1, 60, .7, YZ(S0,6.1), OR, k=2, trou=.6, bras=5); axe(S0, UX, 3.1, 6.6, 'laiton_mat', 6)
+    denture('Roue_60', .1, 60, .7, YZ(S0,6.1), OR, trou=.6, bras=5); axe(S0, UX, 3.1, 6.6, 'laiton_mat', 6)
     plaque('Rochet', [[(r*math.cos(a), r*math.sin(a)) for i in range(18) for r, a in ((3.0, i*.34907), (2.45, i*.34907+.04))], cercle(0,0,.65,10)], .5, YZ(S0,-6.1), 'acier', .06)
     for x in (2.7,-2.7): longeron(S0, E0, UX, 2.9, 2.6, .8, x, NOIR, 2)
     barre('Entretoise', S0.lerp(E0,.5)-UX*2.8, S0.lerp(E0,.5)+UX*2.8, .5, OR); axe(E0, UX, 3., 7.4, OR, 6)
@@ -237,7 +259,7 @@ for s in (1,-1):
     with pris(CU[s]):
         axe(h, UX, 3.3, 6.6, 'laiton_mat', 5); tour('Cuisse', arrondir([(2.5,2.4), (2.9,5), (2.75,9), (2.1,20), (1.75,32), (1.75,Lh-4.4), (2.3,Lh-3.6), (2.3,Lh-2)], .4), repere(h, dh), NOIR)
         for z, r in ((4.6,3.05), (12,2.72), (33.4,1.95)): bague(h+dh*z, dh, r)
-        for x in (2.9,-2.9): plaque('Joue_genou', [capsule(6.4, 2.5, 1.5)], .7, base3(k+UX*x, -dh, UX), OS, .12)
+        for x in (2.9,-2.9): plaque('Joue_genou', [capsule(6.4, 2.5, 1.5)], .7, base3(k+UX*x, -dh, UX), 'tole' if s < 0 and x < 0 else OS, .12)
         p1 = h+dh*10.5+nh*4.6; boite('Oreille_verin', (0,0,2.4), (1.6,2,4.4), OS, .25, base3(h+dh*10.5, UX, nh))
     with pris(TI[s]):
         axe(k, UX, 2.6, 5., OR, 5); tour('Tibia', arrondir([(2.,1.8), (2.1,4), (1.7,10), (1.3,24), (1.15,Lt-3)], .4), repere(k, dt), NOIR); q1 = k+dt*9.5+nt*4.2; boite('Levier_tibia', (0,0,2.2), (1.5,2.2,4), OS, .25, base3(k+dt*9.5, UX, nt))
@@ -248,13 +270,13 @@ for s in (1,-1):
     with pris(PI[s]):
         x0 = s*12; ov = lambda k_, z: [(x0+7*k_*math.copysign(abs(math.cos(t))**.75, math.cos(t))*(1-.12*max(0,math.sin(t))), -5-14*k_*math.copysign(abs(math.sin(t))**.8, math.sin(t))) for t in np.linspace(0,2*np.pi,26,endpoint=False)]
         zs = ((.9,.35), (.97,.8), (1.,1.9), (.96,2.9), (.86,3.5)); V = [(x, y, z) for k_, z in zs for x, y in ov(k_, z)]; nn = 26; maillage('Patin', V, [(i*nn+(j+1) % nn, i*nn+j, (i+1)*nn+j, (i+1)*nn+(j+1) % nn) for i in range(4) for j in range(nn)]+[tuple(range(nn))], 'mailles', lisse=60.)
-        plaque('Dessus_patin', [ov(.89,0)], .5, Matrix.Translation((0,0,3.55)), NOIR, .12); plaque('Lisse_patin', [ov(1.02,0), ov(.96,0)], .5, Matrix.Translation((0,0,1.2)), 'laiton_mat', .1)
-        for i, (x, y) in enumerate([(x, y) for y in (-16,-12,-7.5,-3,1.5,5.5) for x in (-3.8,0,3.8)]):
-            if not (s < 0 and i == 15): tour('Plomb_semelle', [(0,0), (.8,0), (.7,.6)], Matrix.Translation((x0+x,y,0)), 'zinc', 6)
+        plaque('Dessus_patin', [ov(.89,0)], .5, Matrix.Translation((0,0,3.55)), NOIR, .12); plaque('Lisse_patin', [ov(1.02,0), ov(.96,0)], .5, Matrix.Translation((0,0,1.2)), 'laiton_mat', 0.)
+        for i, (x, y) in enumerate([(x, y) for y in (-15.5,-9.5,-4,1,5.5) for x in (-4,4)]):
+            if not (s < 0 and i == 8): tour('Plomb_semelle', [(0,0), (.8,0), (.7,.6)], Matrix.Translation((x0+x,y,0)), 'zinc', 6)
         for x in (2.5,-2.5): plaque('Chape_cheville', [arrondir([(-7,3.6), (3,3.6), (1.4,9.4), (0,12), (-3,12.2), (-4.6,10.8)], .8, ferme=True)[::1]], .7, base3((x0+x,0,0), UY, UX), NOIR, .14)
         barre('Axe_cheville', a-UX*3.1, a+UX*3.1, .8, 'acier_poli'); [vis((x0+x,y,3.8), UZ, .36, tete='fendue') for x in (-3.9,3.9) for y in (-8.5,2)]
         ressort((x0,-11,3.6), (x0,-6.6,8.2), .8, .16, 4); boite('Butee', (x0,-6.4,8.2), (4.6,1.2,1.6), OS, .2)
-        for i in range(5): r = i*1.3; tuyau('Meche_laine', [(x0+(i-2)*1.5,8.1,1.6), (x0+(i-2)*1.7,9.6,1.3+.2*(i % 2)), (x0+(i-2)*1.9+.4,10.4,.7)], .3, 'laine_laitier', rayons=(1,.8,.2), n=3) if s > 0 or i < 2 else None
+        for i in range(5): r = i*1.3; tuyau('Meche_laine', [(x0+(i-2)*1.5,8.1,1.6), (x0+(i-2)*1.7,9.6,1.3+.2*(i % 2)), (x0+(i-2)*1.9+.4,10.4,.7)], .3, 'laine_laitier', lisse=False, rayons=(1,.8,.2), n=3) if s > 0 or i < 2 else None
 
 # ================= basques
 for s in (1,-1):
@@ -288,7 +310,7 @@ with pris(BR):
 with pris(CB):
     axe(c0, UX, 2.4, 5., OR, 5); d = (p0-c0).normalized(); tour('Avant_bras', arrondir([(1.7,1.8), (1.9,3), (1.9,10), (1.35,11), (1.2,22.4)], .2), repere(c0, d), NOIR); [bague(c0+d*z, d, r, .45) for z, r in ((3.4,2.1), (10.2,2.1), (20,1.6))]
     flexible([(-26.4,8.6,113.6), (-27.2,3,114.6), (-26.6,-4,114.2), (-25.6,-9,113.6)], .36, OS)
-verin(a0.lerp(c0,.3)+V3((0,-3.4,-.6)), c0.lerp(p0,.45)+V3((0,.3,2.4)), 1.9, .8, .45, OR, False, pivots=(BR, CB))
+verin(a0.lerp(c0,.3)+V3((0,-3.4,-.6)), c0.lerp(p0,.45)+V3((0,.3,2.4)), 1.9, 1.15, .5, OR, False, pivots=(BR, CB))
 with pris(BR): boite('Oreille', a0.lerp(c0,.3)+V3((0,-1.7,-.2)), (3.,4,1.4), OS, .2)
 with pris(CB): boite('Oreille', c0.lerp(p0,.45)+V3((0,.3,1.4)), (1.1,1.5,2.4), OS, .2)
 with pris(PB):
@@ -301,8 +323,8 @@ for s, m in MB.items():
 
 for o in bpy.data.objects:
     if o.type in ('MESH','CURVE'): o['suie'] = .35 if any(n in o.name for n in ('Patin','sabot','Sabot','Meche')) else .06
-def laquer(hauts=62., sain=(.348, .62)):
-    """laque entretenue : au-dessus des genoux, la peinture noire est prise dans une zone saine de la texture et lustrée d'huile ; en bas elle s'écaille"""
+def laquer(hauts=13., sain=(.348, .62)):
+    """laque entretenue : au-dessus des patins, la peinture noire est prise dans une zone saine de la texture et lustrée d'huile ; en bas elle s'écaille"""
     noir = [o for o in bpy.data.objects if o.type in ('MESH','CURVE') and o.data.materials and o.data.materials[0].name == NOIR]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     for o in [o for o in noir if o.type == 'CURVE']:
         me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg); n = lies(bpy.data.objects.new(o.name, me)); me.materials.clear(); me.materials.append(M[NOIR]); n.parent = o.parent; n.matrix_parent_inverse = o.matrix_parent_inverse; n.matrix_local = o.matrix_local; n['lisse'] = o.get('lisse', 50.); bpy.data.objects.remove(o)
@@ -331,7 +353,17 @@ def col(e=0., c=0., p=0., mors=0., cle=0.):
     """e épaule, c coude, p poignet en degrés, + vers l'avant ; mors : ouverture ; cle : rotation"""
     tourner(EP, x=e); tourner(CO, x=c); tourner(PO, x=p); [tourner(m, y=-s*mors) for s, m in MO.items()]; tourner(CLE, z=cle)
     for q, c_, k in ((INT, ci, -5), (MOT, cm, 20)): R_ = Matrix.Rotation(math.radians(e*k), 4, 'X'); q.matrix_local = Matrix([list(r) for r in q['repos']])@(Matrix.Translation(V3((0,c_.y,c_.z)))@R_@Matrix.Translation(-V3((0,c_.y,c_.z))))
-def guichet(v=0., t=0., a=0., inc=0.): placer(VO, dz=5.6*v); placer(TR, dy=-9*t); placer(AV, dy=-10*a, dz=.9*min(1,a*2), rx=inc)
+L1, L2 = (E0-S0).length, (W0-E0).length; ang = lambda v: math.degrees(math.atan2(v.z, v.y))
+def crosse(y, z, inc=0., mors=0., cle=0.):
+    """mène le poignet du col au point (y, z) du coffre, coude haut ; inc : balancement de la mâchoire"""
+    v = V3((0,y,z))-S0; d = min(max(v.length, L2-L1+.6), L1+L2-.3); e = ang(v)-math.degrees(math.acos((L1*L1+d*d-L2*L2)/(2*L1*d))); E = S0+V3((0,math.cos(math.radians(e)),math.sin(math.radians(e))))*L1; c = ang(S0+v.normalized()*d-E); k = lambda a: (a+180) % 360-180
+    e = k(e-ang(E0-S0)); c = k(c-ang(W0-E0)-e); col(e, c, inc-e-c, mors, cle)
+def toc(t, D, t0, t1, t2, t3, h=9.):
+    """la béquille se lève, cherche, tombe d'un coup sec à D cm derrière, puis revient"""
+    for a, b, y0, y1 in ((t0,t1,0,D), (t2,t3,D,0)):
+        if a < t < b: q = (t-a)/(b-a); return y0+(y1-y0)*lisse_(min(1,q*1.35)), h*math.sin(math.pi*q**1.7)
+    return (D if t1 <= t <= t2 else 0), 0
+def guichet(v=0., t=0., a=0., inc=0.): placer(VO, dz=5.6*v); placer(TR, dy=-9*t); placer(AV, dy=-15*a, dz=.5*min(1,a*2), rx=inc)
 def pince(e=0., c=0., p=0., o=0.): tourner(BR, x=e); tourner(CB, x=c); tourner(PB, x=p); [placer(m, dz=s*o) for s, m in MB.items()]
 def paupiere(f): tourner(PAU, x=62*f-8)
 def compteur(unites=0., tous=0.): [tourner(d, x=(36*unites if i == 5 else 0)+360*tous) for i, d in enumerate(DR)]
@@ -342,32 +374,33 @@ def cle_(t, pts):
     return pts[-1][1]
 cran = lambda x: math.floor(x)+lisse_(min(1, (x-math.floor(x))/.3))
 def repos(t):
-    r = cle_(t, [(0,0), (.28,0), (.36,1), (.62,1), (.72,0), (1,0)]); corps(dx=.35*onde(t), dz=-.25+.2*onde(t,1,.3), rx=.5*onde(t,1,.1), rz=-3.2*r)
-    col(-1.5*onde(t,1,.1)-3*r, 2*onde(t,1,.22), 2.2*onde(t,2,.3)-.5*onde(t), 2*cle_(t, [(0,0), (.78,0), (.82,1), (.88,0), (1,0)])); guichet(); pince(1.2*onde(t,1,.4), -1.5*onde(t,1,.45), 0, .3*cle_(t, [(0,0), (.45,0), (.5,1), (.6,0), (1,0)]))
+    r = cle_(t, [(0,0), (.28,0), (.36,1), (.62,1), (.72,0), (1,0)]); corps(dx=.35*onde(t), dz=-.25+.2*onde(t,1,.3), rx=.5*onde(t,1,.1)+1.6*r, rz=-8*r)
+    crosse(-25-9*r+1.2*onde(t,1,.1), 189.5+6*r+.8*onde(t,1,.3), 2.2*onde(t,2,.3)-.5*onde(t)+3*r, 3*cle_(t, [(0,0), (.78,0), (.82,1), (.88,0), (1,0)])); guichet(); pince(1.2*onde(t,1,.4), -1.5*onde(t,1,.45), 0, .3*cle_(t, [(0,0), (.45,0), (.5,1), (.6,0), (1,0)]))
     paupiere(.45+.55*cle_(t, [(0,0), (.18,0), (.2,1), (.23,0), (.66,0), (.68,1), (.71,0), (1,0)])-.3*r); compteur(); tourner(CH, x=2.5*onde(t,2), y=0)
 def marche(t):
-    ap = .62; fo = 68.; P = {}
+    ap = .56; fo = 74.; P = {}
     for s, d in ((1,0.), (-1,.5)):
         u = (t+d) % 1.
         if u < ap: P[s] = (fo*(u/ap-.5), 0, 0)
         else: q = (u-ap)/(1-ap); P[s] = (fo*(.5-lisse_(q)), 7.5*math.sin(math.pi*q)**1.1, 13*math.sin(2*math.pi*q)*(1-q))
-    u = (t+.42) % 1.; ab = .5; fb = 110*ab*1.0; q = (u-ab)/(1-ab); y = -21+(fb*(u/ab-.5) if u < ab else fb*(.5-lisse_(q))); z = 0 if u < ab else 11*math.sin(math.pi*q)**1.2
-    m = -math.cos(4*math.pi*(t-.06)); corps(dx=-1.5*math.cos(2*math.pi*(t-.31))*-1, dz=-4.2+.9*m, rx=2.4+.5*onde(t,2), ry=.9*onde(t,1,-.06), rz=2.2*math.cos(2*math.pi*t), pieds=P, bq=(y,z))
+    u = (t+.42) % 1.; ab = .5; fb = 132*ab; q = (u-ab)/(1-ab); y = -21+(fb*(u/ab-.5) if u < ab else fb*(.5-lisse_(q))); z = 0 if u < ab else 11*math.sin(math.pi*q)**1.2
+    m = -math.cos(4*math.pi*(t-.03)); corps(dx=-1.5*math.cos(2*math.pi*(t-.31))*-1, dz=-6.2+.9*m, rx=2.4+.5*onde(t,2), ry=.9*onde(t,1,-.06), rz=2.2*math.cos(2*math.pi*t), pieds=P, bq=(y,z))
     col(-7+1.2*onde(t,2,.1), 4-1.2*onde(t,2,.05), .6+3.4*onde(t,2,-.08)); guichet(); pince(-6+5*onde(t,1,.25), 5-3*onde(t,1,.3), 1); paupiere(.35); compteur(); tourner(CH, x=9*onde(t,1,.15), y=-abs(3*onde(t,1,.1)))
 def travail(t):
-    c = lambda *p: cle_(t, p); m = c((0,0), (.16,1), (.62,1), (.8,0), (1,0)); x = c((0,0), (.1,0), (.3,1), (.6,1), (.78,0), (1,0)); b = c((0,0), (.3,0), (.4,1), (.56,1), (.64,0), (1,0)); f = c((0,0), (.4,0), (.44,1), (.54,1), (.58,0), (1,0)); o = c((0,0), (.2,0), (.3,1), (.4,1), (.44,.12), (.54,.12), (.58,1), (.66,1), (.76,0), (1,0)); k = c((0,0), (.45,0), (.52,1), (.8,1), (.9,0), (1,0))
-    corps(dy=-3*x, dz=-1.5*x-1.2*b, rx=3*x+1.5*b); col(86*m-3*x+7*b, -70*x-4*b, -86*m+67*x-3*b+2*onde(t,2)*(1-f), 34*o, 90*k); guichet()
+    c = lambda *p: cle_(t, p); b = c((0,0), (.27,0), (.41,1), (.6,1), (.7,0), (1,0)); f = c((0,0), (.4,0), (.44,1), (.56,1), (.6,0), (1,0)); o = c((0,0), (.12,0), (.26,1), (.41,1), (.445,.1), (.57,.1), (.61,1), (.72,1), (.86,0), (1,0)); k = c((0,0), (.46,0), (.55,1), (.84,1), (.94,0), (1,0))
+    y = c((0,-25), (.1,-25), (.32,-58), (.68,-58), (.9,-25), (1,-25)); z = c((0,189.5), (.04,189.5), (.2,204), (.27,204), (.41,174), (.445,175.5), (.6,175.5), (.74,204), (.8,204), (.96,189.5), (1,189.5)); w = c((0,0), (.1,0), (.2,8), (.32,-6), (.4,2), (.44,0), (.66,0), (.78,-8), (.9,4), (1,0)); x = c((0,0), (.1,0), (.32,1), (.66,1), (.88,0), (1,0)); choc = math.exp(-((t-.55)/.012)**2)
+    corps(dy=-3*x, dz=-1.5*x-1.6*b-.5*choc, rx=3*x+1.2*b); crosse(y, z, w-(3*x+1.2*b)*f, 34*o, 90*k); guichet()
     e = c((0,0), (.5,0), (.64,1), (.76,1), (.92,0), (1,0)); pince(-62*e, 20*e, 40*e, 5.4*c((0,0), (.54,0), (.63,1), (.68,1), (.73,.75), (.84,.75), (.95,0), (1,0))); paupiere(.45-.35*x); compteur(); tourner(CH, x=3*onde(t,3))
 def parle(t):
     c = lambda *p: cle_(t, p); g = c((0,0), (.16,1), (.84,1), (1,0)); v = c((0,0), (.12,0), (.18,1), (.84,1), (.9,0), (1,0)); a = c((0,0), (.22,0), (.38,1), (.7,1), (.82,0), (1,0)); voix = max(0, onde(t,1,-.1))*(.5+.5*onde(t,9))
-    corps(dz=-15*g+.4*onde(t,3)*g, dy=2*g, rx=2.6*g, rz=2*onde(t)*g); col(-6*g, 5*g, 2*onde(t,2)-3*g, 5*voix); guichet(v*(.9+.1*voix), a, a, 9*a); pince(-5*g, 6*g, 0, .5*voix); paupiere(.45-.3*a+.5*c((0,0), (.5,0), (.52,1), (.55,0), (1,0))); compteur(); tourner(CH, x=2*onde(t,2))
+    corps(dz=-15*g+.4*onde(t,3)*g, dy=2*g, rx=2.6*g, rz=2*onde(t)*g, bq=toc(t,16,.05,.18,.84,.97)); crosse(-25-3*g, 189.5+5*g, 2*onde(t,2)-3*g, 5*voix); guichet(v*(.9+.1*voix), .35*a, a, 24*c((0,0), (.32,0), (.4,1), (.66,1), (.74,0), (1,0))+1.5*voix*a); pince(-5*g, 6*g, 0, .5*voix); paupiere(.45-.3*a+.5*c((0,0), (.5,0), (.52,1), (.55,0), (1,0))); compteur(); tourner(CH, x=2*onde(t,2))
 def constate(t):
     c = lambda *p: cle_(t, p); g = c((0,0), (.2,1), (.82,1), (1,0)); r = c((0,0), (.2,0), (.34,1), (.86,1), (1,1)); n = 10*min(1, max(0, (t-.36)/.44)); reg = c((0,0), (.36,0), (.44,1), (.52,-.6), (.62,.7), (.72,0), (1,0))
-    corps(dz=-38*g, dy=3*g, rx=1.5*g, rz=3.5*reg); col(-12*g, 10*g, 1.5*onde(t,2)); guichet(.5*c((0,0), (.36,0), (.42,1), (.78,1), (.84,0), (1,0))); pince(-3*g, 4*g); paupiere(.45*(1-g)+.02+.6*c((0,0), (.33,0), (.35,1), (.38,0), (.78,0), (.8,1), (.84,0), (1,0))); compteur(cran(n) if n < 10 else 10, r); tourner(CH, x=2.5*onde(t,4))
+    corps(dz=-38*g, dy=3*g, rx=1.5*g, rz=3.5*reg, bq=toc(t,30,.04,.24,.8,.98,12)); crosse(-25+2*g, 189.5+6*g, 1.5*onde(t,2)+3*reg); guichet(.5*c((0,0), (.36,0), (.42,1), (.78,1), (.84,0), (1,0))); pince(-3*g, 4*g); paupiere(.45*(1-g)+.02+.6*c((0,0), (.33,0), (.35,1), (.38,0), (.78,0), (.8,1), (.84,0), (1,0))); compteur(cran(n) if n < 10 else 10, r); tourner(CH, x=2.5*onde(t,4))
 def froid(t):
-    f = max(0, onde(t,1))**2; corps(dz=-24+.8*onde(t), dy=2, rx=7+.5*onde(t,6)*f, ry=1.4); col(-20, 16+1.2*onde(t,1,.2), 5+1.5*onde(t,6)*f, 0); guichet(); pince(-9, 14, 0); paupiere(.8+.12*onde(t)); compteur(); tourner(CH)
+    f = max(0, onde(t,1))**2; corps(dz=-24+.8*onde(t), dy=2, rx=7+.5*onde(t,6)*f, ry=1.4, bq=(18,0)); col(-20, 16+1.2*onde(t,1,.2), 5+1.5*onde(t,6)*f, 0); guichet(); pince(-9, 14, 0); paupiere(.8+.12*onde(t)); compteur(); tourner(CH)
 def peur(t):
-    f = onde(t,5); corps(dz=-1.5+.4*f, dy=4, rx=-2.5, rz=1.2*onde(t), bq=(-9,9+1.2*onde(t,2))); col(-24+.8*f, 20, 6+2*f, 0); guichet(); pince(9, -10+.8*f, 0); paupiere(.05+.5*max(0, onde(t,2))**6); compteur(); tourner(CH, x=4*f)
-cycle('repos', 6, repos); cycle('marche', 1., marche, avance=1.1); cycle('travail', 6.5, travail); cycle('parle', 5, parle); cycle('constate', 6, constate); cycle('froid', 4, froid); cycle('peur', 1.6, peur)
+    f = onde(t,5); corps(dz=-1.5+.4*f, dy=4, rx=-2.5, rz=1.2*onde(t), bq=(-9,9+1.2*onde(t,2))); crosse(-16+.4*f, 198.6, 6+2*f, 0); guichet(); pince(9, -10+.8*f, 0); paupiere(.05+.5*max(0, onde(t,2))**6); compteur(); tourner(CH, x=4*f)
+cycle('repos', 6, repos); cycle('marche', 1.2, marche, avance=1.32); cycle('travail', 6.5, travail); cycle('parle', 5, parle); cycle('constate', 6, constate); cycle('froid', 4, froid); cycle('peur', 1.6, peur)
 ancre('interaction', (0,-24,148), -UY, parent=T, action='presenter_livret'); ancre('accroche', (0,30.6,186), -UZ, parent=CO, usage='lanterne')
-exporter(dict(titre='Huissier de chaleur', resume="Il ferme la vanne de nuque et facture sa marche. Seul agent sans vapeur : on n'entend que sa béquille.", metier='huissier', fiche='docs/bestiaire/ordre-et-police/huissier-de-chaleur.md'), taille=(0, 0, 205), tolerer=('Graduation',))
+exporter(dict(titre='Huissier de chaleur', resume="Il ferme la vanne de nuque et facture sa marche. Seul agent sans vapeur : on n'entend que sa béquille.", metier='huissier', fiche='docs/bestiaire/ordre-et-police/huissier-de-chaleur.md'), taille=(0, 0, 205), tolerer=('Graduation', 'Gravure'))

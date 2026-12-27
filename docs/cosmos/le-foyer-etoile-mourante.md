@@ -55,7 +55,7 @@ La Fonderie livre au Verre-Blanc charbon et acier contre un silence sur deux suj
 
 ## Vu depuis Hautfourneau
 
-Le Foyer n'est visible qu'au-dessus des Arcades par temps clair. Au solstice d'hiver il monte à 39° au plus, pendant 10 h 25. À l'Étage de Cendre (K-V05, 40 m de visibilité), c'est une lueur sans contour. L'air clair, donc le Foyer, est une affaire d'altitude (R-S04). Les Vanniers tiennent des tables de consommation de charbon qui montent depuis 60 ans : ils les attribuent aux fuites.
+Le Foyer n'est visible qu'au-dessus des Arcades par temps clair. Au solstice d'hiver il monte à 39° au plus, pendant 10 h 25. À l'Étage de Cendre (K-V05, 90 m de visibilité), c'est une lueur sans contour. L'air clair, donc le Foyer, est une affaire d'altitude (R-S04). Les Vanniers tiennent des tables de consommation de charbon qui montent depuis 60 ans : ils les attribuent aux fuites.
 
 ## À l'image
 

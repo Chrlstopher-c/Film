@@ -25,7 +25,7 @@ flowchart TD
 
 ### La trame
 
-Une unité de 30 cm, égale au pas de deux rangées de rivets : 30 mm pour le Ø 10, 60 mm pour le Ø 20 (K-M06). Toute cote de module en est un multiple.
+Une unité de 30 cm, soit 10 pas de rivets Ø 10 ou 5 pas de Ø 20 (K-M06). Toute cote de module en est un multiple.
 
 | Grandeur | Cote |
 |---|---|
@@ -82,7 +82,7 @@ Fichiers : `production/pieces/architecture/<nom>/`, noms sans accent (`porte_p3`
 | VIL-ARCHI-STRU | Structures et passerelles | Les poteaux sont des tuyaux d'eau tiède | [structures-et-passerelles.md](structures-et-passerelles.md) |
 | VIL-ARCHI-FAC | Façades modulaires | La taille d'une porte est un prix de chaleur | [facades-modulaires.md](facades-modulaires.md) |
 | VIL-ARCHI-TOIT | Toits et cheminées | Un bon toit reste blanc | [toits-et-cheminees.md](toits-et-cheminees.md) |
-| VIL-ARCHI-SIGN | Signalétique et enseignes | La rue se lit à 28 m, ou sous les doigts | [signaletique-et-enseignes.md](signaletique-et-enseignes.md) |
+| VIL-ARCHI-SIGN | Signalétique et enseignes | La rue se lit à 30 m, ou sous les doigts | [signaletique-et-enseignes.md](signaletique-et-enseignes.md) |
 | VIL-ARCHI-MOB | Mobilier urbain | Chaque objet de rue rend une minute à quelqu'un | [mobilier-urbain.md](mobilier-urbain.md) |
 
 ## Ce que l'on voit et entend

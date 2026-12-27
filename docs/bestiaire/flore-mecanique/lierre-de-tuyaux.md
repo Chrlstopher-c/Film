@@ -20,18 +20,18 @@ Un faisceau de tubes fins qui longe une façade, se croise, se rejoint en nœuds
 
 | Grandeur | Valeur |
 |---|---|
-| Taille | Faisceaux de 3 à 300 m ; tube Ø 42 extérieur, Ø 34 intérieur (local) |
-| Masse | 3,7 kg par mètre de tube d'acier |
-| Puissance | Il n'en produit aucune : il en perd, 242 W par mètre nu |
+| Taille | Faisceaux de 3 à 300 m ; tube Ø 40 extérieur, paroi 2,5 |
+| Masse | 2,3 kg par mètre de tube d'acier |
+| Puissance | Il n'en produit aucune : il en perd, 227 W par mètre nu |
 | Vitesse | 3 m par réparation ; une « marche » de 3,5 mm par nuit sur les murs en pente |
 | Énergie | Vapeur du Capillaire à 4 bar (K-N06) |
 | Autonomie | Sa longueur est bornée par son débit d'alimentation |
 
-**Calcul (R-B08).** Tube nu par −9 °C (K-V04), h = 12 W/m²K (local) : q = 12 × π × 0,042 × 153 = **242 W/m**, soit 0,41 kg de vapeur condensée par heure et par mètre. Calorifugé de 30 mm de laine de laitier : 58 W/m, 0,10 kg/h.
+**Calcul (R-B08).** Tube nu par −9 °C (K-V04), h = 11,8 W/m²K (local) : q = 11,8 × π × 0,040 × 153 = **227 W/m**, soit 0,38 kg de vapeur condensée par heure et par mètre. Calorifugé de 30 mm de laine de laitier : 60 W/m, 0,10 kg/h.
 
-**Longueur maximale.** Une prise de 108 kg/h (local) alimente un lierre dont 15 % est nu : perte moyenne 0,15 kg/h/m, donc plus de vapeur au-delà de **745 m**. Le lierre ne dépasse jamais cette taille, parce que personne ne rallonge un tube qui ne donne que de l'eau.
+**Longueur maximale.** Une prise de 108 kg/h (local) alimente un lierre dont 15 % est nu : perte moyenne 0,144 kg/h/m, donc plus de vapeur au-delà de **750 m**. Le lierre ne dépasse jamais cette taille, parce que personne ne rallonge un tube qui ne donne que de l'eau.
 
-**Pression.** À 0,03 kg/s, la vapeur file à 15 m/s et perd 22 kPa par 100 m (frottement λ = 0,03, local). À 300 m dont 40 m nus, 39 % du débit est déjà retombé en eau (42 kg/h) : les dernières alcôves reçoivent un gargouillis.
+**Pression.** À 0,03 kg/s, la vapeur file à 14 m/s et perd 19 kPa par 100 m (frottement λ = 0,03, local). À 300 m dont 40 m nus, 39 % du débit est déjà retombé en eau (42 kg/h) : les dernières alcôves reçoivent un gargouillis.
 
 **Cinq questions (R-M01).** Source : Capillaire. Transformation : détente et condensation. Mouvement : dilatation, coups de bélier. Rejet : chaleur, buée, condensat perdu (K-N04). Entretien : [Réparateurs](../rampants/reparateur-de-fuites.md), [Scolopendres](../rampants/scolopendre-de-conduite.md), voisins à la clé.
 

@@ -8,11 +8,11 @@ Vendre ce que le livret ne verra pas : vapeur sans poinçon, pièces sans tampon
 
 ## Principe et calcul
 
-**Le chaudron de nuit.** Un seau de 5 kg (1,5 th, K-A09) porte 150 MJ à 30 MJ/kg (local). Une petite chaudière de 37 % en met 55 dans l'eau, et chaque kilo de vapeur à 16 bar en demande 2,75 : **20 kg** par nuit de 10 h. Vendu 0,7 th l'injection, le seau rend 14 th, soit 12,5 th nets. Un chaudron de 120 th (local) est payé en dix nuits.
+**Le chaudron de nuit.** Un seau de 5 kg (1,5 th, K-A09) porte 120 MJ à 24 MJ/kg. Une petite chaudière de 37 % en met 44 dans l'eau, et chaque kilo de vapeur à 16 bar en demande 2,75 : **16 kg** par nuit de 10 h. Vendu 0,7 th l'injection, le seau rend 11,2 th, soit 9,7 th nets. Un chaudron de 120 th (local) est payé en treize nuits.
 
 **Pourquoi on n'achète qu'une injection par jour.** Chaque injection achetée au noir est 1 th que le livret n'inscrit pas. Avec une par jour, le solde passe de −1,6 à −0,6 th (K-A07). Avec deux, la dette baisserait de 0,4 th, et un livret qui baisse attire les peignes le jour même (R-S03). La rue a sa règle : une, jamais deux.
 
-**Pourquoi la Compagnie chasse le chaudron plus que le collier.** La vapeur volée sur une Veine est portée en perte de ligne et répartie entre les livrets du secteur ([comptage](../../energie/reseau-vapeur/comptage.md)) : la Fonderie ne perd rien. La vapeur d'un chaudron ne passe par aucun de ses compteurs : 20 kg par nuit sont 20 th qu'elle ne vendra pas. Elle affiche : « UNE CHAUDIÈRE CACHÉE : LE PALIER SAUTE. » Sur ce point elle a raison. Un réservoir de 20 L d'eau à 201 °C qui s'ouvre libère trois fois l'énergie d'un accumulateur de gabarit (K-E01).
+**Pourquoi la Compagnie chasse le chaudron plus que le collier.** La vapeur volée sur une Veine est portée en perte de ligne et répartie entre les livrets du secteur ([comptage](../../energie/reseau-vapeur/comptage.md)) : la Fonderie ne perd rien. La vapeur d'un chaudron ne passe par aucun de ses compteurs : 16 kg par nuit sont 16 th qu'elle ne vendra pas. Elle affiche : « UNE CHAUDIÈRE CACHÉE : LE PALIER SAUTE. » Sur ce point elle a raison. Un réservoir de 20 L d'eau à 201 °C qui s'ouvre libère trois fois l'énergie d'un accumulateur de gabarit (K-E01).
 
 **Les pièces.** Une greffe tamponnée coûte la pièce, 5 th de tampon et la pose. Sans tampon, le marché demande environ la moitié ([barème](therme-et-prix.md)), et le porteur risque la refonte.
 
@@ -31,7 +31,7 @@ Vendre ce que le livret ne verra pas : vapeur sans poinçon, pièces sans tampon
 | Son | Ronflement bas, goutte du purgeur, sifflet de la soupape |
 | Défaillance | Niveau d'eau bas : la tôle rougit et s'ouvre |
 
-Cinq questions (R-M01). Source : charbon, 0,5 kg à l'heure. Transformation : foyer de 4,2 kW, eau en vapeur. Mouvement : soupape et jet à l'injection. Rejet : fumée dans le conduit du palier, cendre au seau. Entretien : le vendeur, qui rode le clapet chaque semaine. La paroi travaille à 56 MPa (15 bar effectifs sur Ø 300 et 4 mm), et le manomètre et le purgeur ne sont jamais vendus à part (R-M10).
+Cinq questions (R-M01). Source : charbon, 0,5 kg à l'heure. Transformation : foyer de 3,3 kW, eau en vapeur. Mouvement : soupape et jet à l'injection. Rejet : fumée dans le conduit du palier, cendre au seau. Entretien : le vendeur, qui rode le clapet à chaque cinquaine. La paroi travaille à 56 MPa (15 bar effectifs sur Ø 300 et 4 mm), et le manomètre et le purgeur ne sont jamais vendus à part (R-M10).
 
 ### SOC-ECO-NOIR-02 Bec d'injection de fortune
 

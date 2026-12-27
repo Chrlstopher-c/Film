@@ -15,7 +15,7 @@ Matières permises : fer, acier, laiton, cuivre, bronze, fonte, tôle, verre, é
 ## Boire, manger, tenir la tête froide
 
 ### VIL-RUE-ACC-01 Burette à col
-Fer-blanc embouti, Ø 60 × 190, 0,25 L, bec coudé. Pendue à la sangle ; le fond bosselé dit son âge. Glouglou court, puis une goutte au bec.
+Fer-blanc embouti, Ø 45 × 110, 100 mL, bec coudé. Pendue à la sangle ; le fond bosselé dit son âge. Glouglou court, puis une goutte au bec.
 
 ### VIL-RUE-ACC-02 Godet à anse
 Laiton repoussé, Ø 70 × 55. Porte le grésil d'un voisin sortant d'atelier. Anse polie par le pouce ; tintement de grains.
@@ -50,7 +50,7 @@ Brique de 180 × 120 × 70, étui à rabat bouclé. Loué par les [loueurs de ch
 Cuve de tôle Ø 400, grille de fonte, pieds repliables de 600. Brûle environ 3 kg de houille à l'heure au plein feu (local). Cendre autour, tôle bleuie.
 
 ### VIL-RUE-ACC-12 Seau de braise
-Tôle de 2 mm, 15 L, anse de fil. 12 kg de tout-venant à 1,5 th. Marque de propriétaire frappée au flanc ; cogne en marchant.
+Tôle de 2 mm, 15 L, anse de fil. 5 kg de braise à 1,5 th (K-A09). Marque de propriétaire frappée au flanc ; cogne en marchant.
 
 ### VIL-RUE-ACC-13 Paravent à béquilles
 Trois panneaux de 600 × 1 800, charnières à goupille. Grince à la Lame, suie sur la face au vent.

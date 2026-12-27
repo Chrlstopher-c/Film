@@ -23,13 +23,13 @@ Un bac rectangulaire sur quatre pieds courbes, d'où montent des tiges de hauteu
 | Taille | Bac 2 000 × 1 000 × 450 mm ; tiges de 200 à 900 (local) |
 | Masse | 620 kg, dont 480 kg de sable (local) |
 | Puissance | 150 W de chaleur ; mécanique inférieure à 1 mW hors ressort |
-| Vitesse | Ouverture de 61° en 20 min ; bac à un tour par semaine |
+| Vitesse | Ouverture de 61° en 20 min ; bac à un tour par cinquaine |
 | Énergie | Vapeur du Capillaire (K-N06) sous le sable ; barillet de 8 jours |
 | Autonomie | Ouvert tant que l'air dépasse 17 °C |
 
 **Calcul (R-B08).** Le bac maintient son sable à 30 °C sous un salon à 24 °C. Perte par le dessus : h × A × ΔT = 10 × 2 × 6 = 120 W (h local), 150 W avec les flancs. Vapeur condensée : 150 × 86 400 / 2 133 000 = **6,1 kg par jour**, soit 6 th (K-A01). Un Ouvré endetté s'injecte pour 8 th de vapeur par jour (K-A04).
 
-**Cinq questions (R-M01).** Source : vapeur à 4 bar et ressort. Transformation : chaleur en courbure, ressort en rotation. Mouvement : lames et bac. Rejet : chaleur dans le salon, condensat renvoyé au retour. Entretien : [serviteur silencieux](../noblesse-de-la-verriere/serviteurs-silencieux.md), chiffon et clé, chaque septième jour.
+**Cinq questions (R-M01).** Source : vapeur à 4 bar et ressort. Transformation : chaleur en courbure, ressort en rotation. Mouvement : lames et bac. Rejet : chaleur dans le salon, condensat renvoyé au retour. Entretien : [serviteur silencieux](../noblesse-de-la-verriere/serviteurs-silencieux.md), chiffon et clé, chaque cinquaine.
 
 ## 5. Anatomie
 
@@ -108,9 +108,9 @@ Chaque lame est équilibrée par une goutte de plomb derrière la charnière. La
 |---|---|
 | Fonction | Présenter chaque rosace à la lampe et aux visiteurs |
 | Matière | Barillet de ressort d'acier, échappement à ancre, couronne de bronze |
-| Cotes (mm) | Pignon z 16, couronne z 112, module 2 ; entraxe 128 (K-M02) |
+| Cotes (mm) | Pignon z 16, couronne z 80, module 2 ; entraxe 96 (K-M02) |
 | Liaison | Axe vertical sous le bac, carré de remontage de 9 mm |
-| Mouvement | Pignon à un tour par jour, bac à un tour en 7 jours |
+| Mouvement | Pignon à un tour par jour, bac à un tour en 5 jours |
 | Usure visible | Carré arrondi, rayures autour du trou de clé |
 | Son | Un tic toutes les deux secondes, le soir seulement audible |
 | Défaillance | Non remonté : la face cachée reste cachée et les invités s'en aperçoivent |

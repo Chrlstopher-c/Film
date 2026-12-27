@@ -48,11 +48,11 @@ Aucune couture en long n'est placée en bas, où l'eau stagne.
 | Mouvement | Aucun ; les boulons se resserrent à chaud après chaque remise en service |
 | Usure visible | Acier bleu puis brun, festons de fil de cuivre rose laissés par les [araignées tireuses](../../bestiaire/menuaille/araignees-tireuses-de-fil.md), coulure de tartre sous un joint fatigué |
 | Son | Chuintement fin quand le joint cède |
-| Défaillance | Joint soufflé sur un secteur : jet en lame, deux boulons voisins rongés en une semaine |
+| Défaillance | Joint soufflé sur un secteur : jet en lame, deux boulons voisins rongés en une cinquaine |
 
 **Calcul.** La pression tire sur la paire avec 15 bar sur un disque de 620 mm : 453 kN. Vingt-quatre boulons à noyau de 314 mm² travaillent à 60 MPa.
 
-La Fonderie interdit de calorifuger les brides. Une fuite cachée sous la laine mouille les boulons des mois durant, et on l'apprend quand la couronne part. Une bride nue perd environ 1,4 kW, autant que 6 m de conduite habillée : 61 kg de vapeur par jour. Cette chaleur est facturée aux quartiers comme perte de ligne ([comptage](comptage.md)).
+La Fonderie interdit de calorifuger les brides. Une fuite cachée sous la laine mouille les boulons des fournées durant, et on l'apprend quand la couronne part. Une bride nue perd environ 1,4 kW, autant que 6 m de conduite habillée : 61 kg de vapeur par jour. Cette chaleur est facturée aux quartiers comme perte de ligne ([comptage](comptage.md)).
 
 ### ENE-VAP-ART-03 Colonne montante et coude de pied
 

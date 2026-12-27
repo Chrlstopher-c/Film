@@ -154,7 +154,7 @@ Un sifflet la nuit fait lever les voisins : ils comptent le temps avant qu'il s'
 - `demarrer(nom, 'batiment')` ; `balayage` pour joints debout, gouttières et rails, `cheminee` pour les souches, `conduite` pour évents, `rivets_ligne` (R-P04, [générateurs](../../production/pipeline/generateurs-parametriques.md)). Matières : zinc, cuivre, brique, refractaire, tole, verre.
 - Détail : à 10 m, rangées de mitres et blanc continu avec ses ronds noirs ; à 1 m, joints et supports ; à 10 cm, givre et vis. Moins de 4 000 triangles par pan de 2,4 m (local).
 - Animation : mitres qui pivotent avec un retard d'une seconde sur le vent, glaçon qui tombe, fumée couchée, sifflet avec jet de 1 s (R-V04).
-- Au-delà de 40 m (K-V05) à l'Étage de Cendre, les toits se réduisent à des silhouettes de mitres.
+- Au-delà de 90 m à l'Étage de Cendre, 40 m en Purge (K-V05), les toits se réduisent à des silhouettes de mitres.
 
 ## Un détail qui raconte
 

@@ -1,7 +1,7 @@
 # VAI : Vaisseaux et conquête du vide (P1)
 
 ## Rôle du domaine
-Le domaine **VAI** dit comment des machines quittent Enclume, où elles vont, ce que cela coûte et qui ne revient pas. La [physique du ciel](../cosmos/README.md) est fixée ailleurs ; ici sont les engins, les corps et les comptes. Le vide est le seul endroit où l'on est moins vite froid que dans la rue (K-E09 : 3 h 20 au sol, environ 18 h là-haut), mais rien n'y brûle : on emporte tout ou l'on jette de la glace.
+Le domaine **VAI** dit comment des machines quittent Enclume, où elles vont, ce que cela coûte et qui ne revient pas. La [physique du ciel](../cosmos/README.md) est fixée ailleurs ; ici sont les engins, les corps et les comptes. Le vide est le seul endroit où l'on est moins vite froid que dans la rue (K-E09 : 2 h 40 à −9 °C, environ 18 h là-haut), mais rien n'y brûle : on emporte tout ou l'on jette de la glace.
 
 Deux sentiments le traversent. La **beauté** : des disques d'un hectare, une neige qui part en ligne droite, une ville devenue tache sous les nuages. La **solitude** : sept minutes de lumière, une clé qu'un seul autre peut tourner, des morts intacts que personne ne va chercher.
 

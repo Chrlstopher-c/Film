@@ -14,16 +14,16 @@ Fixer, pour chaque lumière du film et du jeu, sa température de couleur, son i
 
 | Source | K (local) | cd (local) | Relatif | Teinte | Portée Cendre | Portée Presses | Portée Verrière |
 |---|---|---|---|---|---|---|---|
-| Lueur gauche du 0417 | 1 200 | 0,1 | 0,006 | #B0220C | 42 m | 93 m | 250 m |
-| Lampe d'œil, 8 W | 1 850 | 9 | 0,56 | #FFA246 | 75 m | 205 m | 1,1 km |
-| Bec à gaz | 1 900 | 12 | 0,75 | #FFA64D | 78 m | 215 m | 1,1 km |
-| Filament 55 W | 2 100 | 16 | 1 | #FFB568 | 80 m | 220 m | 1,2 km |
-| Lanterne à réflecteur | 2 100 | 200 | 12 | #FFB568 | 100 m | 295 m | 2 km |
-| Arc au charbon | 3 800 | 1 200 | 75 | #DBEBFF | 115 m | 350 m | 2,6 km |
+| Lueur gauche du 0417 | 1 200 | 0,1 | 0,006 | #B0220C | 70 m | 110 m | 270 m |
+| Lampe d'œil, 8 W | 1 850 | 9 | 0,56 | #FFA246 | 140 m | 255 m | 1,3 km |
+| Bec à gaz | 1 900 | 12 | 0,75 | #FFA64D | 145 m | 265 m | 1,4 km |
+| Filament 55 W | 2 100 | 16 | 1 | #FFB568 | 150 m | 275 m | 1,5 km |
+| Lanterne à réflecteur | 2 100 | 200 | 12 | #FFB568 | 200 m | 370 m | 2,6 km |
+| Arc au charbon | 3 800 | 1 200 | 75 | #DBEBFF | 230 m | 445 m | 3,5 km |
 | Porte de foyer ouverte | 1 540 | 3 200 | 200 | #FF8709 | dans la nef | dans la nef | sans objet |
-| Fanal de signal, 200 W | 2 200 | 20 000 | 1 250 | #FFBC75 | 140 m | 440 m | 3,7 km |
+| Fanal de signal, 200 W | 2 200 | 20 000 | 1 250 | #FFBC75 | 285 m | 565 m | 5,1 km |
 
-La lampe d'œil porte à 75, 205 et 1 100 m : ce sont les portées des signaux de lampe (LAN-SIG). Multiplier l'intensité par 75 entre filament et arc ne fait gagner que 35 m à l'Étage de Cendre : en bas, on ne voit pas plus loin en payant plus.
+La lampe d'œil porte à 140, 255 et 1 300 m, 75 m à l'Étage de Cendre en Purge : ce sont les portées des signaux de lampe (LAN-SIG). Multiplier l'intensité par 75 entre filament et arc ne fait gagner que 80 m à l'Étage de Cendre : en bas, on ne voit pas plus loin en payant plus.
 
 **La porte de foyer comme étalon.** Une ouverture de 600 × 450 à 1 540 K, prise pour un corps noir, rayonne σT⁴S = 86 kW et envoie 12 kW/m² à 1,5 m, ce que reçoit un chauffeur devant sa porte ouverte ([foyers](../../energie/chaudiere-mere/foyers-et-grilles.md)). Sa luminance visible, 11 900 cd/m², donne 3 200 cd.
 
@@ -135,7 +135,7 @@ Un globe cassé se remplace par une tôle percée de 40 trous, qui jette une ét
 
 ## Pour la 3D
 - Cycles : couleur par nœud corps noir ; 1 unité = 1 cm (R-P03), donc puissance d'un point lumineux P = 184 × I watts (4πI/683, multiplié par 10⁴). Une ampoule : 2 900 W avant exposition.
-- Jeu : intensité en candelas dans `lampes.bin`, matières 35 à 39 pour les surfaces émissives (`docs/production/contrats.md`).
+- Jeu : intensité en candelas dans `lampes.bin`, matières 35 à 39 pour les surfaces émissives (`docs/production/contrats.md`). Les candelas posées dans l'atelier sont des unités de réglage de l'image, sans valeur de canon : les intensités du monde sont celles du tableau.
 - Rayon de source : filament 30 mm, globe d'arc 175 mm, porte de foyer 300 mm, pour des ombres justes.
 - Au loin, une lampe devient un disque émissif et son halo ([brouillard](brouillard-et-suie.md)).
 - R-D05 : une lampe sur trois peut manquer ou être voilée ; l'ombre fait le repos.

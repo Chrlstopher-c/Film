@@ -65,7 +65,7 @@ La Haute-Amarre réunit jusqu'à 400 nefs liées par passerelles de mailles, san
 
 ## Le paradoxe et le conflit
 
-Les libres sont les Ouvrés les plus attachés du monde : un mousqueton en permanence, à la nef, au voisin, à l'ancre. Sans l'acier, la toile et l'huile du sol, ils tombent en un mois. Ils ne reconnaissent aucune frontière et vivent de la franchir : un gabarit à froid, couché en soute, passe la [Ligne Froide](../frontieres/la-ligne-froide.md) sans être compté. Or la Fonderie vend l'hydrogène à crédit et garde la coque en gage ; plusieurs clans volent sur des nefs déjà saisies sur le livret, qui livrent parfois leurs passagers. On ne s'amarre plus à eux, et ils ont encore des réservoirs pleins.
+Les libres sont les Ouvrés les plus attachés du monde : un mousqueton en permanence, à la nef, au voisin, à l'ancre. Sans l'acier, la toile et l'huile du sol, ils tombent en une fournée. Ils ne reconnaissent aucune frontière et vivent de la franchir : un gabarit à froid, couché en soute, passe la [Ligne Froide](../frontieres/la-ligne-froide.md) sans être compté. Or la Fonderie vend l'hydrogène à crédit et garde la coque en gage ; plusieurs clans volent sur des nefs déjà saisies sur le livret, qui livrent parfois leurs passagers. On ne s'amarre plus à eux, et ils ont encore des réservoirs pleins.
 
 ## Vu depuis Hautfourneau
 

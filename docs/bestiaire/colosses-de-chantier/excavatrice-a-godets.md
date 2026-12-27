@@ -17,7 +17,7 @@ Une roue dentée de godets, plus haute qu'un immeuble, au bout d'un col en treil
 | Masse | 900 t |
 | Puissance | 400 kW installés, 240 kW en moyenne |
 | Vitesse | roue à 2 tr/min ; déplacement 0,1 m/s, soit 360 m/h |
-| Autonomie | soutes de 12 t : 32 h |
+| Autonomie | soutes de 12 t : 26 h |
 
 **Débit.** 0,9 × 0,7 (remplissage) × 10 godets × 2 tr/min × 60 = **756 m³/h**, soit 832 t/h de cendre tassée à 1,1 t/m³. Elle remuerait en 42 minutes la cendre que la ville produit en un jour (576 t, K-N03).
 
@@ -25,9 +25,9 @@ Une roue dentée de godets, plus haute qu'un immeuble, au bout d'un col en treil
 
 **Sol.** Quatre chenilles de 12 × 2,5 m : 900 t × 9,81 / 120 m² = **74 kPa**, le quart de ce que la voie admet. Rouler à 0,1 m/s avec une résistance de 10 % du poids demande 88 kW.
 
-**Charbon.** 240 kW × 3 600 / (0,08 × 29 MJ/kg) = **372 kg/h**, 37 kg de cendre ; un poste de douze heures brûle 4,5 t.
+**Charbon.** 240 kW × 3 600 / (0,08 × 24 MJ/kg) = **450 kg/h**, 45 kg de cendre ; un poste de douze heures brûle 5,4 t.
 
-Elle extrait 1 % de coke (local) de ce qu'elle remue, soit 8 t/h : vingt-deux fois sa consommation. Le règlement lui interdit d'en brûler un seul morceau. Tout part à la pesée de la Fonderie, puis on lui facture son charbon (R-S01).
+Elle extrait 1 % de coke (local) de ce qu'elle remue, soit 8 t/h : dix-huit fois sa consommation. Le règlement lui interdit d'en brûler un seul morceau. Tout part à la pesée de la Fonderie, puis on lui facture son charbon (R-S01).
 
 Rejet : poussière grise, fumée, vapeur, cendre. Entretien : 40 Ouvrés en deux relèves (R-M01).
 
@@ -41,7 +41,7 @@ Rejet : poussière grise, fumée, vapeur, cendre. Entretien : 40 Ouvrés en deux
 | Cotes (mm) | Ø 11 000, largeur 2 400 ; dents de 450, trois par godet |
 | Liaison | Arbre Ø 600 sur deux paliers de bronze au bout du col, graisseurs à vis |
 | Mouvement | 2 tr/min, un godet toutes les 3 s |
-| Usure | Dents raccourcies et luisantes, rechargées au marteau chaque semaine |
+| Usure | Dents raccourcies et luisantes, rechargées au marteau chaque cinquaine |
 | Son | Crissement, puis chute sourde sur le tapis, en cadence |
 | Défaillance | Dent arrachée dans le tapis : la bande se fend, tout s'arrête |
 
@@ -64,7 +64,7 @@ Rejet : poussière grise, fumée, vapeur, cendre. Entretien : 40 Ouvrés en deux
 | Matière | Rails sur la queue, wagonnets de fonte, aiguille monumentale en laiton |
 | Cotes (mm) | Course 14 000 ; 4 wagonnets de 6 t ; aiguille de 3 000 |
 | Liaison | Pivot central sur la tourelle ; câbles des wagonnets sur un treuil à cliquet |
-| Mouvement | La roue et le col exercent un moment de 3 300 t·m ; en un poste, les soutes perdent 4,5 t : on recule un wagonnet |
+| Mouvement | La roue et le col exercent un moment de 3 300 t·m ; en un poste, les soutes perdent 5,4 t : on recule un wagonnet |
 | Usure | Cadran frotté à l'endroit où le chef de lest pose le doigt |
 | Son | Roulement court, choc de butoir |
 | Défaillance | Câble de lest rompu : le wagonnet file au bout, la roue se lève du front |

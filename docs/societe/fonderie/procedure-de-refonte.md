@@ -9,7 +9,7 @@ SOC-FOND-REF. La maison dit « la reprise ».
 Ramener un corps froid ou saisi à la halle, le désarmer, effacer son cahier, peser son métal, fermer son livret, et remettre en service tout ce qui peut servir.
 
 ## 3. Principe et calcul
-Trois contraintes fixent les délais. La veillée dure le temps du barillet, 30 h (K-E13). Une cuve pleine qui gèle se fend après environ 37 h à −4 °C (local). La maison a donc **7 heures** après le dernier tic pour venir : la veillée est tolérée, le retard ne l'est pas. Un fourgon à 1,5 m/s couvre 37 km en ce temps, plus que la ville ; le seul obstacle est l'ordre de sa tournée.
+Trois contraintes fixent les délais. La veillée dure le temps du barillet, 30 h (K-E13). À −4 °C, l'eau d'une cuve pleine gèle d'abord dans les piquages et les tubes, qui ouvrent les coutures après environ 37 h (local). La maison a donc **7 heures** après le dernier tic pour venir : la veillée est tolérée, le retard ne l'est pas. Un fourgon à 1,5 m/s couvre 37 km en ce temps, plus que la ville ; le seul obstacle est l'ordre de sa tournée.
 
 Le métal est crédité au poids : 0,6 th par kg (local), soit 87 th pour 145 kg (K-C01). Un série VII occupé chaque jour depuis 81 doit 12 520 th en 94 : après crédit, 12 433 th. Le solde est passé au compte du quartier, puis, au vote annuel des tarifs, ce qui n'a pas été recouvré entre dans le prix de la série suivante. La dette survit à deux écritures.
 

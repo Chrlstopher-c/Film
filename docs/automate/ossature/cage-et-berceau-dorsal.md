@@ -6,17 +6,17 @@
 
 Faire du haut du tronc un seul solide, posé sur la dernière vertèbre : il loge le multiplicateur devant, pend derrière lui l'accumulateur et la batterie comme une hotte, et reçoit les épaules, la tête et les cheminées. Masse : 8,5 kg (K-C02).
 
-**Cinq questions (R-M01).** Source et transformation : aucune, c'est une charpente. Mouvement : il suit la colonne ; la batterie coulisse, les portes s'ouvrent. Rejet : la chaleur de l'accumulateur, 140 W (K-E08). Entretien : vis de couture et appuis contrôlés chaque semaine, batterie sortie par le postier à chaque échange.
+**Cinq questions (R-M01).** Source et transformation : aucune, c'est une charpente. Mouvement : il suit la colonne ; la batterie coulisse, les portes s'ouvrent. Rejet : la chaleur de l'accumulateur, 140 W à l'atelier à +25 °C, 173 W à −9 °C (K-E08). Entretien : vis de couture et appuis contrôlés chaque cinquaine, batterie sortie par le postier à chaque échange.
 
 ## Principe
 
-**La disposition.** Accumulateur à droite : cuve et laine dans un gabarit de Ø 220 (local, K-E07, K-E08). Batterie à gauche, coffre haut de 420, large de 180, profond de 200 (local). Entre les deux, une rainure de 40 mm (local) : la couture, laissée ouverte, où passent la chaîne et les croissants de la [colonne](bassin-et-colonne.md). Largeur du dos : 200 + 40 + 220 = 460 mm. Le multiplicateur est en travers de la poitrine, devant le haut de la colonne, où il contrebalance une part du dos.
+**La disposition.** Accumulateur à droite : cuve et laine dans un gabarit de Ø 220 (local, K-E07, K-E08). Batterie à gauche, coffre haut de 260, large de 180, profond de 340 (local), pour une [caisse](../energie-embarquee/batterie-nickel-fer.md) de 330 × 140 × 230 entrée dans sa longueur. Entre les deux, une rainure de 40 mm (local) : la couture, laissée ouverte, où passent la chaîne et les croissants de la [colonne](bassin-et-colonne.md). Largeur du dos : 180 + 40 + 220 = 440 mm. Le multiplicateur est en travers de la poitrine, devant le haut de la colonne, où il contrebalance une part du dos.
 
 **La hotte.** Accumulateur plein 14 kg, batterie 12 kg (K-C02), appuis 2,6 kg : 28,6 kg. Avec un choc de 3 fois le poids (local) : 28,6 × 9,81 × 3 = 842 N. Le centre de masse est à 140 mm derrière le plan d'attache ; deux rangs de vis écartés de 220 mm reprennent 842 × 140 / 220 = 536 N d'arrachement. Par vis (quatre de Ø 10) : √(210² + 268²) = 341 N, soit 4,3 MPa.
 
 **La dilatation.** L'accumulateur passe de − 9 °C (K-V04) à 201 °C (K-E01). Acier, 12 × 10⁻⁶ par degré (local) : en longueur 12 × 10⁻⁶ × 210 × 440 = 1,11 mm, en diamètre 0,42 mm. Un appui fixe en bas, un appui glissant en haut.
 
-**Le pont de chaleur.** La cuve repose sur six plots de porcelaine de 10 × 10 mm traversant les 25 mm de laine de laitier. Conduction 1,5 W/m·K (local), écart 175 K : 1,5 × 6 × 10⁻⁴ × 175 / 0,025 = 6,3 W, soit 4,5 % de la perte. Des appuis d'acier en perdraient trente fois plus.
+**Le pont de chaleur.** La cuve repose sur six plots de porcelaine de 10 × 10 mm traversant les 25 mm de laine de laitier. Conduction 1,5 W/m·K (local), écart 175 K à l'atelier : 1,5 × 6 × 10⁻⁴ × 175 / 0,025 = 6,3 W, soit 4,5 % des 140 W (K-E08). Des appuis d'acier en perdraient trente fois plus.
 
 ## Pièces
 
@@ -67,7 +67,7 @@ Trois plots portent l'appui : 14 × 9,81 × 3 = 412 N sur 300 mm², soit 1,4 MPa
 |---|---|
 | Fonction | Recevoir le coffre de la [batterie](../energie-embarquee/batterie-nickel-fer.md) et le laisser sortir par l'arrière au poste (K-P01, K-E10). 1,0 kg |
 | Matière | Coulisses de bronze de série VII sur montants de fer de série III, butoirs de cuivre |
-| Cotes (mm) | Logement 182 × 202 × 422 ; course 200 |
+| Cotes (mm) | Logement 156 × 232 × 340 avant cales ; course 330 |
 | Liaison | Riveté au caisson gauche par une plaque d'adaptation de 4 mm |
 | Mouvement | Translation horizontale ; verrou à quart de tour |
 | Usure visible | Bronze lustré sur les deux tiers, peinture du postier sur l'entrée |
@@ -137,7 +137,7 @@ Voir [flasques et boulonnerie](../couture-des-deux-moities/flasques-et-boulonner
 
 ## Pour la 3D
 
-[Générateurs](../../production/pipeline/generateurs-parametriques.md) pour vis, rivets et cerces (R-P04). La rainure doit laisser voir la chaîne en contre-jour. Animer : coulisse sur 200 mm, portes sur 100°, anneau pendant, tics de dilatation après injection.
+[Générateurs](../../production/pipeline/generateurs-parametriques.md) pour vis, rivets et cerces (R-P04). La rainure doit laisser voir la chaîne en contre-jour. Animer : coulisse sur 330 mm, portes sur 100°, anneau pendant, tics de dilatation après injection.
 
 ## Un détail qui raconte
 

@@ -57,7 +57,7 @@ La Ligue compte en lunes de 18,85 jours, parce que ses portes obéissent à la m
 
 ### LAN-CAL-05 Le compte du Blanc
 
-Le [Verre-Blanc](../nations/verre-blanc.md) compte les jours depuis sa première plaque, an −36, sans saisons ni fournées. Le 13 de la fournée 8 de l'an 94 y est le jour 52 153 (local). Pour les veilleuses, une année ne sert à rien : une lueur se date au dixième de seconde, pas au mois.
+Le [Verre-Blanc](../nations/verre-blanc.md) compte les jours depuis sa première plaque, an −36, sans saisons ni fournées. Le 13 de la fournée 8 de l'an 94 y est le jour 52 153 (local). Pour les veilleuses, une année ne sert à rien : une lueur se date au dixième de seconde, pas à la fournée.
 
 ### LAN-CAL-06 Les autres comptes
 
@@ -69,7 +69,7 @@ La Fonderie vend le temps à la fournée et le calcule à l'heure. Elle refuse a
 
 ## Vu depuis Hautfourneau
 
-On lit la date aux gestes : des tabliers de laine de laitier dehors disent la fournée 19, des burettes posées au chaud la fournée 4. Aux portes, une petite roue de laiton à deux crans avance d'une dent par jour. Aux Galeries, où le ciel n'existe pas, on compte les coups de Vanniers. Les enfants de moule récitent les vingt noms avant d'apprendre leurs chiffres.
+On lit la date aux gestes : des tabliers de laine de laitier dehors disent la fournée 19, des burettes posées au chaud la fournée 4. Aux portes, une petite roue de laiton à deux crans avance d'une dent par jour. Aux Galeries, où le ciel n'existe pas, on compte les coups de Vanniers. Les petites coulées récitent les vingt noms avant d'apprendre leurs chiffres.
 
 ## À l'image
 

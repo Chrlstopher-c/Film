@@ -15,7 +15,7 @@ Ville à 34° nord, axe incliné de 17°, équinoxe au jour 10 de la fournée 8 
 | F9 J13 | 6,0° | 5 h 44 | −0,8° | +3,4° | 62° | 18 h 16 |
 | F9 J14 | 6,3° | 5 h 43 | −0,6° | +3,5° | 62° | 18 h 17 |
 
-L'[ouverture](../mise-en-scene/sequence-d-ouverture.md), de 5 h 15 à 5 h 40 le F8 J13, passe donc d'un Foyer à 9° sous l'horizon à 4° : la Verrière sort d'un bleu profond, et le premier quart commence sans aucun jour direct. Trois semaines plus tard, la lance descend à 6 h avec un premier rayon rasant sur les seuls toits.
+L'[ouverture](../mise-en-scene/sequence-d-ouverture.md), de 5 h 15 à 5 h 40 le F8 J13, passe donc d'un Foyer à 9° sous l'horizon à 4° : la Verrière sort d'un bleu profond, et le premier quart commence sans aucun jour direct. Une fournée plus tard, la lance descend à 6 h avec un premier rayon rasant sur les seuls toits.
 
 **Temps du film** (choix local, à suivre par toutes les fiches qui datent une scène) :
 
@@ -97,7 +97,7 @@ Le F8 J19 à 2 h, le 0417 marche 1,1 km : en bas, des halos et du givre ; au-des
 | Son | Sirène à deux coups, tôles qui vibrent |
 | Défaillance | Vapeur verticale dans un plan de Lame : faute de raccord |
 
-La perte d'une cuve à chaud passe de 140 à plus de 200 W (K-E08, GEO-CLI-01) : on voit des files doubler aux postes.
+La perte d'une cuve à chaud passe de 173 à plus de 200 W (K-E08, GEO-CLI-01) : on voit des files doubler aux postes.
 
 ### ART-LUM-HEUR-06 La Chape
 | Champ | Valeur |

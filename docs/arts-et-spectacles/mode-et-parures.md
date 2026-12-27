@@ -3,7 +3,7 @@
 Domaine : [Arts, jeux et spectacles](README.md).
 
 ## Principe et cause
-Un Ouvré perd 140 W à travers son isolation (K-E08). Tout ce qu'il porte, frotte ou polit change cette perte, donc sa facture. La parure est d'abord un calorifuge qu'on montre. Une cape de toile d'amiante doublée de laine de laitier qui retient 25 W (local) épargne environ 1,1 kg de vapeur par jour, soit un peu plus d'une injection à 1 th (K-P08). Portée hors du travail seulement, elle en épargne la moitié : une cape à 40 th (local) se rembourse en 73 jours, moins de quatre fournées (calcul local). Presque tout le monde en a une, et on les vole aux patères des postes.
+Un Ouvré perd 140 W à travers son isolation en atelier, 173 W à −9 °C (K-E08). Tout ce qu'il porte, frotte ou polit change cette perte, donc sa facture. La parure est d'abord un calorifuge qu'on montre. Une cape de toile d'amiante doublée de laine de laitier qui retient 25 W (local) épargne environ 1,1 kg de vapeur par jour, soit un peu plus d'une injection à 1 th (K-P08). Portée hors du travail seulement, elle en épargne la moitié : une cape à 40 th (local) se rembourse en 73 jours, moins de quatre fournées (calcul local). Presque tout le monde en a une, et on les vole aux patères des postes.
 
 ## Comment ça marche
 Trois surfaces comptent. Sur le **métal**, un laiton poli rayonne peu, un laiton noirci beaucoup : sur une isolation de 25 mm, le poli gagne environ 6 % de la perte, soit 8 W et un tiers de kilo de vapeur par jour (calcul local). Sur la **toile**, le bitume tient la buée hors des joints. Sur la **tête**, les cinq échappements (K-T03) donnent à la fumée une forme qu'on peut régler. La mode suit le portefeuille : les affranchis polissent, les endettés doublent.

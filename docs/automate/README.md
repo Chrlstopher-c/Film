@@ -44,7 +44,7 @@ L'audit de la première version 3D est à part : [écarts de la V1](ecarts-v1.md
 
 ## Cinq choses à retenir
 
-1. **La force est brève.** La pleine puissance dure 77 s par charge, de 16 à 9 bar. Ensuite le 0417 faiblit, et sous 4 bar ses membres s'arrêtent (K-E02).
+1. **La force est brève.** La pleine puissance dure 77 s d'une traite, de 16 à 9 bar, et 160 s en tout si le 0417 souffle entre deux efforts (K-E06). Sous 4 bar ses membres s'arrêtent (K-E02).
 2. **L'esprit boit ce que le corps condense.** La réserve de tête tient 8 h (K-T04) pour une journée de 12 h. Sans travail, pas d'eau nouvelle, et la tête chauffe vers 60 °C (K-T01).
 3. **Trois réserves, trois manques.** Sans vapeur, les membres lâchent et l'esprit continue. Sans batterie, les gestes cessent et le balancier bat encore. Sans ressort, il meurt.
 4. **La couture se voit et s'entend.** Vingt-deux vis joignent deux normes de perçage qui ne tombent face à face que tous les 90 mm. Le bras ancien n'a aucune huile : un moteur à dents lui envoie un arbre tournant.

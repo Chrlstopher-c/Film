@@ -18,7 +18,7 @@ Maintenir un film entre les pièces qui frottent. Cinq questions (R-M01) : sourc
 
 ## 3. Les points
 
-Lubrifiants : G graphitée ; T lames, graphitée épaisse ; B Bowden et câbles ; V vaseline de charbon ; H huile brune (K-H09) ; F huile fine à pivots ; M godet à mèche ; S graphite sec. « q » = cran. Fréquence : P, prise de quart ; O, octave ; C, saison (100 jours, local). Accès : **seul** ou **à deux**.
+Lubrifiants : G graphitée ; T lames, graphitée épaisse ; B Bowden et câbles ; V vaseline de charbon ; H huile brune (K-H09) ; F huile fine à pivots ; M godet à mèche ; S graphite sec. « q » = cran. Fréquence : P, prise de quart ; O, octave ; C, saison (5 fournées, 100 jours). Accès : **seul** ou **à deux**.
 
 | N° | Point | Produit | Dose | Fréq. | Accès |
 |---|---|---|---|---|---|
@@ -66,7 +66,7 @@ Lubrifiants : G graphitée ; T lames, graphitée épaisse ; B Bowden et câbles 
 
 **Bilan.** 28 points sur 41 demandent un voisin, dont 12 des 17 quotidiens. La main droite ne sert ni son propre bras ni son dos, et la [pince gauche](../bras/bras-gauche-serie-iii.md) ne sait que monter, plier, tourner et saisir : elle ne croise pas le corps. À 20 s par point quotidien (local), 5 min 40 s, plus que les 4 minutes d'un arrêt (K-P02) : on graisse avant, dans la rue.
 
-**Coût.** Environ 1,8 mL de graisse et 11 mL d'huile par jour, dont 10 pour compenser les tresses. À 0,4 th la burette de 0,25 L (K-A09, contenance locale) et 1 th le pot de 250 g (local) : 0,025 th par jour, 10 th par année de 400 jours, en plus du solde de −1,6 th (K-A07).
+**Coût.** Environ 1,8 mL de graisse et 11 mL d'huile par jour, dont 10 pour compenser les tresses, sans compter la [goutte de la hanche](../couture-des-deux-moities/desaccords-mecaniques.md). À 0,4 th la burette de 100 mL (K-A09) et 1 th le pot de 250 g (local) : 0,05 th par jour, 20 th par année de 400 jours, en plus du solde de −1,6 th (K-A07).
 
 ## 4. Pièces
 

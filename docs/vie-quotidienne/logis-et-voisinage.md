@@ -4,7 +4,7 @@ Domaine : [Vie quotidienne](README.md). Constantes : K-A09, K-E08, K-E09, K-E11,
 
 ## Principe et cause
 
-Un Ouvré ne loge pas pour s'abriter de la pluie mais pour perdre moins de chaleur. Un corps debout dehors rayonne et cède 140 W par sa cuve (K-E08), ce qui vide l'accumulateur en 3 h 20 (K-E09). Une paroi, une couverture ou un voisin réduit cette perte, et le prix d'un logis est le prix des watts qu'il retient. La Fonderie possède les murs et les conduites de retour qui les tiédissent ; elle loue donc la chaleur, par nuit.
+Un Ouvré ne loge pas pour s'abriter de la pluie mais pour perdre moins de chaleur. Un corps debout dehors, à −9 °C, rayonne et cède 173 W par sa cuve (K-E08), ce qui vide l'accumulateur en 2 h 40 (K-E09). Une paroi, une couverture ou un voisin réduit cette perte, et le prix d'un logis est le prix des watts qu'il retient. La Fonderie possède les murs et les conduites de retour qui les tiédissent ; elle loue donc la chaleur, par nuit.
 
 ## Comment ça marche
 
@@ -12,7 +12,7 @@ Sur douze heures de repos (calcul local, alcôve maintenue à 20 °C, couverture
 
 | Abri | Perte | Énergie sur 12 h | Charges de vapeur | Prix |
 |---|---|---|---|---|
-| Dehors, moyenne de −9 °C | 140 W | 6,05 MJ | 3,7 | 3,7 th |
+| Dehors, moyenne de −9 °C | 173 W | 7,5 MJ | 4,5 | 4,5 th |
 | Dehors, nuit à −25 °C | 188 W | 8,1 MJ | 4,9 | 4,9 th |
 | Dehors, couvert, nuit à −25 °C | 63 W | 2,7 MJ | 1,65 | 1,65 th |
 | Alcôve chauffée, nue | 117 W | 5,05 MJ | 3,1 | 3,1 th + 2 th |

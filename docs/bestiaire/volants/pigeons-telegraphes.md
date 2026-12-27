@@ -4,7 +4,7 @@
 Pigeon télégraphe, famille des Volants, code BES-VOL-PIGEON. La rue dit « un pigeon » ; la Fonderie écrit « porteur de dépêches ».
 
 ## 2. Métier, et pourquoi cette forme
-Il porte un cylindre gravé d'un relais à l'autre quand le télégraphe sur câble n'arrive pas ou ne doit pas être écouté. Au-dessus des Presses on voit à 150 m (K-V05) : il file droit sur la lampe du relais suivant. Il doit monter contre le vent des rues et ne rien peser : son flanc est une bouteille, son nez un porte-cylindre, et il n'a pas de pattes, seulement un patin et un crochet, car il ne marche jamais. Un ressort seul le tiendrait quelques secondes ; il vole à l'air comprimé (R-B03).
+Il porte un cylindre gravé d'un relais à l'autre quand le télégraphe sur câble n'arrive pas ou ne doit pas être écouté. Au-dessus des Presses on voit à 200 m (K-V05) : il file droit sur la lampe du relais suivant. Il doit monter contre le vent des rues et ne rien peser : son flanc est une bouteille, son nez un porte-cylindre, et il n'a pas de pattes, seulement un patin et un crochet, car il ne marche jamais. Un ressort seul le tiendrait quelques secondes ; il vole à l'air comprimé (R-B03).
 
 ## 3. Silhouette
 Un fuseau court, deux ailes longues et raides à trois lattes visibles. Une queue en éventail à cinq lames. Sous le ventre de tôle, la bosse ronde d'un volant gyroscopique, qui le distingue de tout autre petit volant.

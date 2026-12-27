@@ -26,7 +26,7 @@ Leur date courte a une raison : personne ne bouge pour un millénaire. Ils le di
 Le commis de la nuit des fils, nommé par ses collègues pour sa tôle roussie. Il n'a jamais demandé de date : ses disciples lui en ont donné une après sa refonte.
 
 ### CRO-FOYER-02 Le verre à suie
-Disque de verre de 40 mm (local), tenu par un cercle de fer-blanc, noirci à la flamme d'un bec à huile. Il coupe la lumière assez pour voir les grandes Escarbilles sans dommage. Les enfants de moule en font des lunettes de jeu.
+Disque de verre de 40 mm (local), tenu par un cercle de fer-blanc, noirci à la flamme d'un bec à huile. Il coupe la lumière assez pour voir les grandes Escarbilles sans dommage. Les petites coulées en font des lunettes de jeu.
 
 ### CRO-FOYER-03 La craie des dates
 Craie minérale, jaune soufre pour la prochaine date, blanche pour les manquées. Les effacer coûte à la compagnie un bras de façade ; elle préfère que la liste des erreurs reste.
@@ -52,7 +52,7 @@ Depuis 91, des lueurs viennent de Creuset ([lueurs](../cosmos/creuset-et-ses-lue
 
 ## Vu depuis Hautfourneau
 
-Aux Cendres, on moque les crieurs, et l'on garde pourtant leur verre. Les rires d'une cantine s'arrêtent quand un Vannier compte à voix basse ce qu'on a brûlé ce mois-ci. La craie jaune des dates est à hauteur d'épaule de gabarit, au coin des rues où les files de poste passent.
+Aux Cendres, on moque les crieurs, et l'on garde pourtant leur verre. Les rires d'une cantine s'arrêtent quand un Vannier compte à voix basse ce qu'on a brûlé cette fournée. La craie jaune des dates est à hauteur d'épaule de gabarit, au coin des rues où les files de poste passent.
 
 ## À l'image
 

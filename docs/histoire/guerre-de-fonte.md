@@ -3,7 +3,7 @@
 ## Principe et cause
 L'**Empire de Fonte** porte ses hauts fourneaux à dos de colosses. Vers 55 (local), ses veines de surface sont vidées, et il n'existe pas d'économie de repli : un fourneau qu'on laisse refroidir se fend et se perd. Il lui faut le charbon des Hauts-Carreaux, donc le Bassin. Une nation dont les villes marchent ne négocie pas longtemps : elle vient chercher.
 
-La marche coûte cher. Un colosse de 3 000 t à 1 m/s, avec une résistance au roulement et au pas de 5 % du poids (local), réclame environ 1,47 MW, dans la fourchette K-B08. Avec un rendement de 8 % (local) et un charbon à 29 MJ/kg, il brûle près de 2,3 t par heure, sans compter le fourneau qu'il porte. Une marche de 600 km (local) demande 167 h et environ 380 t par colosse. La guerre est donc d'abord une affaire de chariots de charbon.
+La marche coûte cher. Un colosse de 3 000 t à 1 m/s, avec une résistance au roulement et au pas de 5 % du poids (local), réclame environ 1,47 MW, dans la fourchette K-B08. Avec un rendement de 8 % (local) et un charbon à 24 MJ/kg, il brûle près de 2,8 t par heure, sans compter le fourneau qu'il porte. Une marche de 600 km (local) demande 167 h et environ 460 t par colosse. La guerre est donc d'abord une affaire de chariots de charbon.
 
 ## Comment on s'est battu
 L'Empire avance par **étapes chauffées** : des colosses-fourneaux, puis des trains d'injection, puis des gabarits moulés d'un bloc. Le Bassin ne peut pas affronter de face une masse qui écrase une maison sans ralentir. Il choisit le **siège froid** : détruire les dépôts, les postes et l'eau devant et derrière l'ennemi. Un colosse sans charbon s'assied et ne se relève jamais. La doctrine s'applique aux deux camps ; la ville de Fer-Levant (local) perd ses 61 postes en une nuit.
@@ -32,7 +32,7 @@ Doctrine écrite sur une tôle de 40 lignes par le commandant Héloïse Fourneuf
 Gabarits de fer noir riveté, dessinés en 52, robustes, réparables à la forge de campagne avec des rivets de 10 mm (K-M06). Pas de beauté, peu de pièces rares. Des milliers servirent comme porteurs d'accumulateurs ; les survivants restent reconnaissables à leurs épaules usées par les sangles. La moitié gauche du 0417 est de ce fer-là.
 
 ### HIS-FON-04 Les Trains-Étuves
-Wagons-chaudières, chacun portant 40 places d'injection (local), dont les cheminées trahissent la position. L'ennemi les vise d'abord. Un train perdu condamne la troupe qui l'attendait dans les 3 h 20 (K-E09).
+Wagons-chaudières, chacun portant 40 places d'injection (local), dont les cheminées trahissent la position. L'ennemi les vise d'abord. Un train perdu condamne la troupe qui l'attendait dans les 2 h 40 (K-E09).
 
 ### HIS-FON-05 La Refonte de guerre
 Décret de 61 (local) : tout métal ramassé sur le champ revient au creuset sous 40 jours, cahier de cames compris. Les 140 000 morts du Bassin (local) représentent, à 145 kg chacun (K-C01), environ 20 000 t de métal. La guerre a été une mine pour la compagnie.

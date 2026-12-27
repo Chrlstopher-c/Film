@@ -8,7 +8,7 @@ La strate du travail : ateliers, halles de coulée, postes de palier et alcôves
 ## Principe : des planchers qui chantent
 Tout atelier repose sur des poutres de tôle. Une poutre simplement appuyée de portée L a pour première fréquence f = (π/2) √(EI / mL⁴). Avec L = 8 m, E = 200 GPa, I = 4 × 10⁻⁴ m⁴ et 1 500 kg par mètre (locaux) : **f = 5,7 Hz**. Sa flèche au repos vaut 10 mm.
 
-Une presse à 170 coups par minute frappe à 2,83 Hz ; son deuxième harmonique tombe sur la poutre. À chaque coup le plancher reçoit la poussée au bon moment, l'amplitude croît, les rivets cisaillent. La Fonderie interdit la bande à 8 % près. La plaque est sur chaque volant : « 155 À 185 COUPS : INTERDIT. »
+Une presse à 170 coups par minute frappe à 2,83 Hz ; son deuxième harmonique tombe sur la poutre. À chaque coup le plancher reçoit la poussée au bon moment, l'amplitude croît, les rivets cisaillent. La Fonderie interdit la bande à 9 % près. La plaque est sur chaque volant : « 155 À 185 COUPS : INTERDIT. »
 
 ## Ambiance
 | Sens | Ce qu'on perçoit |
@@ -16,7 +16,7 @@ Une presse à 170 coups par minute frappe à 2,83 Hz ; son deuxième harmonique 
 | Lumière | Bouches de forge orange, verrières d'atelier crasseuses, la Scorie les soirs de vent |
 | Air | Limaille en suspension, huile chaude, condensation qui goutte des poutres |
 | Son | Marteaux, poinçons, courroies, conversations de Bras d'une poutre à l'autre ; 95 dB en atelier, 70 sur les coursives (local) |
-| Température | +4 °C dehors, +25 °C près des ateliers (local) ; vue à 150 m (K-V05) |
+| Température | +4 °C dehors, +25 °C près des ateliers (local) ; vue à 200 m (K-V05) |
 
 ## Peuplement et architecture
 Familles (local, part des 610 000) : [gabarits](../../bestiaire/gabarits/README.md) 47 % ; Bras 31 % ; [fixes](../../bestiaire/fixes/README.md) 8 % ; [rouleurs](../../bestiaire/rouleurs/README.md) 6 % ; [rampants](../../bestiaire/rampants/README.md) 3 % ; [volants](../../bestiaire/volants/README.md) 3 % ; [ordre](../../bestiaire/ordre-et-police/README.md) 1 % ; chimères 1 %. Les [machines de la coulée](../../bestiaire/machines-de-la-coulee/README.md) tiennent les halles.
@@ -120,7 +120,7 @@ Un plancher qui chante reçoit un bloc de fonte au milieu de la portée : la fr�
 15. Au bout d'une rue, le [poseur de ponts](../../bestiaire/colosses-de-chantier/poseur-de-ponts.md) Bout-du-Vide, arrêté depuis 93, nez tendu vers une pile jamais construite.
 
 ## La vue qui la résume
-Depuis un palier, à la relève : au premier plan la borne et sa file, au milieu trois étages ouverts où des Bras frappent l'un après l'autre comme la tringle l'ordonne, au fond le pont inachevé dans la brume à 150 m. Le mouvement descend la rue en vague, volet après volet.
+Depuis un palier, à la relève : au premier plan la borne et sa file, au milieu trois étages ouverts où des Bras frappent l'un après l'autre comme la tringle l'ordonne, au fond le pont inachevé dans la brume à 200 m. Le mouvement descend la rue en vague, volet après volet.
 
 ## Pour la 3D
 Planchers et escaliers modulaires au pas de 8 m et 12 m ([kit](../architecture/structures-et-passerelles.md), R-P03). Chaque Bras cale son cycle sur la tringle avec un décalage propre. Vibration du plancher : 5,7 Hz, amplitude liée aux frappes.

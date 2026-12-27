@@ -44,8 +44,8 @@ flowchart LR
 
 ## Faits à respecter
 
-- Un atelier des Presses soumis à la visite ferme un jour sur sept (ordonnance de 85, local) : ce jour coûte environ 9 th.
-- Sur dix ans, six jours travaillés et un clos mènent de 4 200 à 14 825 th ; sept sur sept, à 10 600 th.
+- Un atelier des Presses soumis à la visite ferme un jour sur cinq (ordonnance de 85, local) : ce jour coûte environ 9 th.
+- Sur dix ans, quatre jours travaillés et un clos mènent de 4 200 à 16 520 th ; cinq sur cinq, à 10 600 th.
 - La Fonderie refond sur la Marque tenue, jamais sur l'âge : sous 50 %, un corps neuf se paie en moins d'un an.
 
 ## Ce que l'on voit et entend

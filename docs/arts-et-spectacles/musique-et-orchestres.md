@@ -10,9 +10,9 @@ Un Ouvré ne souffle pas. Un son lui coûte de la vapeur, du courant ou du resso
 
 **La distance compte.** À −9 °C (K-V04), le son parcourt 326 m par seconde. Une battue étalée sur 40 m arrive aux extrémités avec 0,12 seconde de retard : les grandes formations se règlent sur une lampe à volet.
 
-**Les notes viennent du métal.** Un tube d'acier de 60 × 3 mm posé sur deux colliers distants de 1,5 m donne environ 73 Hz ; rapprochés à 1 m, 164 Hz (calcul local). On accorde en déplaçant les colliers à la clé. Une lame d'acier de 1 mm d'épaisseur et de 50 mm de long sonne vers 334 Hz ; à 100 mm, vers 84 Hz. La voix, elle, est pauvre : l'anche d'un gabarit commun a quatre timbres. Chanter à plus de quatre hauteurs demande plusieurs corps.
+**Les notes viennent du métal.** Un tube d'acier de 60 × 3 mm posé sur deux colliers distants de 1,5 m donne environ 73 Hz ; rapprochés à 1 m, 164 Hz (calcul local). On accorde en déplaçant les colliers à la clé. Une lame d'acier de 1 mm d'épaisseur et de 50 mm de long sonne vers 334 Hz ; à 100 mm, vers 84 Hz. La voix d'un gabarit commun a seize anches, donc seize notes, mais un accord de plus de quatre demande plusieurs corps.
 
-**La forme la plus courue est la Bouffée** : une pièce de 160 secondes, la durée à pleine force (K-E06). La fin n'est pas écrite. Chacun joue jusqu'à ce que son manomètre tombe, et celui qui sonne encore quand les autres se taisent gagne le droit de choisir la suivante.
+**La forme la plus courue est la Bouffée** : une pièce de 160 secondes de souffle à pleine force, ce que donne une charge (K-E06), jouée par salves : d'une traite, un corps tient 77 s. La fin n'est pas écrite. Chacun joue jusqu'à ce que son manomètre tombe, et celui qui sonne encore quand les autres se taisent gagne le droit de choisir la suivante.
 
 ## Éléments nommés
 

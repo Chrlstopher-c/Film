@@ -6,7 +6,7 @@
 
 Laisser tourner sans laisser jouer : la couronne de virage entre bassin et tourelle, les quatre axes de la colonne, les paliers des épaules. Un chauffeur pique dans le tas devant lui et jette sur le côté, dans l'ouverture du foyer : son buste pivote de 35° de chaque côté (local) sans que les pieds bougent. Masse : 2,0 kg (K-C02).
 
-**Cinq questions (R-M01).** Source : aucune en propre ; la couronne est entraînée par l'élan des bras. Transformation : un ressort spiral emmagasine une part de cet élan et la rend. Mouvement : rotations et oscillations. Rejet : chaleur de frottement, graisse usée. Entretien : un tour de chapeau sur chaque graisseur à la prise de poste, couronne lavée au pétrole lampant à chaque saison.
+**Cinq questions (R-M01).** Source : aucune en propre ; la couronne est entraînée par l'élan des bras. Transformation : un ressort spiral emmagasine une part de cet élan et la rend. Mouvement : rotations et oscillations. Rejet : chaleur de frottement, graisse usée. Entretien : à la prise de poste, les crans du [plan de graissage](../entretien-et-pannes/plan-de-graissage.md) sur chaque graisseur ; couronne lavée au pétrole lampant à chaque saison.
 
 ## Principe et calcul
 
@@ -122,7 +122,7 @@ Charge maximale : 8,1 kN sur 625 mm², soit 13 MPa.
 ## Pannes et réparation de fortune
 
 - Billes manquantes : sacrifier des entretoises pour garder les porteuses, jamais moins de 45 (local), charge réduite.
-- Coussinet fini : clinquant de laiton roulé autour de l'axe, bon une semaine.
+- Coussinet fini : clinquant de laiton roulé autour de l'axe, bon cinq jours.
 - Ressort cassé : riveter un œil neuf au bout de la lame, deux rivets Ø 3 (K-M06).
 
 Voir [plan de graissage](../entretien-et-pannes/plan-de-graissage.md) et [trousse de l'Ouvré](../entretien-et-pannes/trousse-de-l-ouvre.md).

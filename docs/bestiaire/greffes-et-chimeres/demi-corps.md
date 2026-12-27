@@ -33,7 +33,7 @@ Un torse droit sur une caisse plate à quatre galets, les coudes écartés, deux
 | Intérêts | −3 (K-A06) | −2,2 |
 | Solde | **−1,6** | **−2,8** |
 
-La vapeur baisse peu, car la cuve perd ses 140 W jambes ou non (K-E08). Les intérêts baissent de 0,8 th avec le capital retiré. Le salaire baisse de 3. L'écart de 1,2 th par jour rattrape les 1 120 th effacés en **933 jours**, un peu plus de deux ans de 400 jours. Le livret poinçonne chaque ligne (R-S03) ; aucune ne fait la soustraction.
+La vapeur baisse peu, car la cuve perd autant, jambes ou non (K-E08). Les intérêts baissent de 0,8 th avec le capital retiré. Le salaire baisse de 3. L'écart de 1,2 th par jour rattrape les 1 120 th effacés en **933 jours**, un peu plus de deux ans de 400 jours. Le livret poinçonne chaque ligne (R-S03) ; aucune ne fait la soustraction.
 
 **Cinq questions (R-M01).** Source : poste et bras. Transformation : huile à 80 bar dans les bras, poussée au sol ou treuil. Mouvement : roulage, halage. Rejet : chaleur, bruit des galets. Entretien : un voisin remonte le barillet, car rouler ne le remonte pas (K-E14).
 

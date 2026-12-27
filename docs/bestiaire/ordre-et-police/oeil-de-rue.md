@@ -8,7 +8,7 @@ Sous-système : [machines de l'ordre](README.md). Constantes : K-B09, K-V04, K-V
 
 ## 2. Métier, et pourquoi cette forme
 
-Il doit trouver, la nuit et dans le brouillard, les corps qui se chauffent hors du compte : piquages clandestins, injections à la sauvette, réunions d'Ouvrés tièdes. La lumière ne porte pas assez (40 m à l'Étage de Cendre, K-V05), et une image demanderait une plaque à révéler. Il regarde donc la chaleur : un miroir creux ramasse le rayonnement et le concentre sur une lame qui se courbe en chauffant. Sa forme en découle : une coupe large au bout d'un col, qui doit rester froide pour ne pas se voir elle-même.
+Il doit trouver, la nuit et dans le brouillard, les corps qui se chauffent hors du compte : piquages clandestins, injections à la sauvette, réunions d'Ouvrés tièdes. La lumière montre des silhouettes à 90 m (K-V05) sans dire lesquelles sont tièdes, et une image demanderait une plaque à révéler. Il regarde donc la chaleur : un miroir creux ramasse le rayonnement et le concentre sur une lame qui se courbe en chauffant. Sa forme en découle : une coupe large au bout d'un col, qui doit rester froide pour ne pas se voir elle-même.
 
 ## 3. Silhouette
 

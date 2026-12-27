@@ -81,7 +81,7 @@ Les machines à différences ne lisent que des [trous](../techniques/calcul-meca
 
 ## Vu depuis Hautfourneau
 
-Les enseignes publiques sont en lettres pleines, émaillées, pour être lues en trois secondes (R-A04). La Grille est l'écriture de ce qui engage : matricules au front, couvertures des livrets, plombs, tôles de dépôt, contrats, noms sur les casiers. Aux Galeries, on la lit au toucher dans le noir ; aux Arcades, les écrivains publics, loupe à l'œil, facturent 1 th la tôle de dix lignes (local). Les enfants de moule apprennent d'abord les quatre points seuls, puis les chiffres, parce que leur matricule est la première chose qu'on leur demande.
+Les enseignes publiques sont en lettres pleines, émaillées, pour être lues en trois secondes (R-A04). La Grille est l'écriture de ce qui engage : matricules au front, couvertures des livrets, plombs, tôles de dépôt, contrats, noms sur les casiers. Aux Galeries, on la lit au toucher dans le noir ; aux Arcades, les écrivains publics, loupe à l'œil, facturent 1 th la tôle de dix lignes (local). Les petites coulées apprennent d'abord les quatre points seuls, puis les chiffres, parce que leur matricule est la première chose qu'on leur demande.
 
 ## À l'image
 

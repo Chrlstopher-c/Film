@@ -31,7 +31,7 @@ La marque du pays en ombre chinoise : des **cheminées dans le dos**. Toute la d
 
 ### NAT-BAS-01 Le chauffeur à trois cheminées
 
-Gabarit (K-B02) voûté, accumulateur cylindrique dorsal (K-E07), trois cheminées inégales au-dessus des épaules, pelle ou ringard en prolongement du bras. Silhouette : un dos plus haut que la tête. Il fatigue en 160 s à pleine force (K-E06) et travaille donc par bouffées, entre deux injections.
+Gabarit (K-B02) voûté, accumulateur cylindrique dorsal (K-E07), trois cheminées inégales au-dessus des épaules, pelle ou ringard en prolongement du bras. Silhouette : un dos plus haut que la tête. Il fatigue en 77 s à pleine force (K-E06) et travaille donc par bouffées, entre deux injections.
 
 ### NAT-BAS-02 Le Bras de poutre
 
@@ -57,7 +57,7 @@ Feuilles de 120 × 80 mm (local), poinçonnées à chaque journée : la dette de
 
 ### NAT-BAS-07 La brigade de la Ligne
 
-Fantassins affrétés le long de la [Ligne Froide](../frontieres/la-ligne-froide.md), chacun attelé à un fourgon-chaudière qui lui donne ses 3 h 20 de rayon (K-E09). Une brigade sans fourgon n'est qu'une file de statues. La solde est de 14 th, inscrite, jamais versée (K-A03).
+Fantassins affrétés le long de la [Ligne Froide](../frontieres/la-ligne-froide.md), chacun attelé à un fourgon-chaudière qui lui donne ses 2 h 40 de sursis dans le froid (K-E09). Une brigade sans fourgon n'est qu'une file de statues. La solde est de 14 th, inscrite, jamais versée (K-A03).
 
 ## Architecture, son
 

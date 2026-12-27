@@ -10,18 +10,18 @@ Porter la dette sur du cuivre et rendre son calcul public, affiché et légal (R
 
 **La formule.** Dette du soir = dette du matin + vapeur 8 (K-A04) + caisses 4,6 (K-A05) + intérêts 3 (K-A06) − journée 14 (K-A03) + réparations, amendes et loyers. Un jour travaillé ajoute 1,6 th (K-A07).
 
-**Le jour de vanne close.** Depuis l'ordonnance de visite de 85 (local), prise après la rupture d'une Veine sous une tôlerie, chaque atelier des Presses ferme sa vanne un jour sur sept : la dilatation desserre les brides et il faut les reprendre à froid. Aucune journée n'est frappée, tout le reste court. Abrité, l'Ouvré ajoute environ 9 th (chiffrage TRA-CHOM : intérêts, une caisse, deux loyers). Fours et chaufferies à feu continu ne ferment pas.
+**Le jour de vanne close.** Depuis l'ordonnance de visite de 85 (local), prise après la rupture d'une Veine sous une tôlerie, chaque atelier des Presses ferme sa vanne le cinquième jour de chaque cinquaine : la dilatation desserre les brides et il faut les reprendre à froid. Aucune journée n'est frappée, tout le reste court. Abrité, l'Ouvré ajoute environ 9 th (chiffrage TRA-CHOM : intérêts, une caisse, deux loyers). Fours et chaufferies à feu continu ne ferment pas.
 
-**Hypothèses.** Départ à 4 200 th (K-A08), sans les 2 th de première eau de la [coulée](../fonderie/coulee-et-dette-de-naissance.md) ; année de 400 jours (K-G02) ; six jours travaillés puis un clos ; Marque toujours tenue ; prix constants ; ni accident ni amende. Un an compte 343 jours travaillés et 57 clos : 343 × 1,6 + 57 × 9 = 1 061,8 th.
+**Hypothèses.** Départ à 4 200 th (K-A08), sans les 2 th de première eau de la [coulée](../fonderie/coulee-et-dette-de-naissance.md) ; année de 400 jours (K-G02) ; quatre jours travaillés puis un clos ; Marque toujours tenue ; prix constants ; ni accident ni amende. Un an compte 320 jours travaillés et 80 clos : 320 × 1,6 + 80 × 9 = 1 232 th.
 
 | Cas | 1 an | 5 ans | 10 ans |
 |---|---|---|---|
-| A. Feu continu, sept jours sur sept | 4 840 | 7 400 | 10 600 |
-| B. Six plus un clos, abrité (9 th) | 5 262 | 9 509 | 14 825 |
-| C. Six plus un, couché froid (5 th) | 5 034 | 8 369 | 12 541 |
-| D. Cas B, demi-alcôve 1 th les jours travaillés, huile, grésil et graisse 0,1 th | 5 645 | 11 424 | 18 654 |
+| A. Feu continu, cinq jours sur cinq | 4 840 | 7 400 | 10 600 |
+| B. Quatre plus un clos, abrité (9 th) | 5 432 | 10 360 | 16 520 |
+| C. Quatre plus un, couché froid (5 th) | 5 112 | 8 760 | 13 320 |
+| D. Cas B, demi-alcôve 1 th les jours travaillés, huile, grésil et graisse 0,1 th | 5 792 | 12 160 | 20 120 |
 
-En B, la dette monte de 2,66 th par jour en moyenne et double en 1 581 jours, un peu moins de quatre ans, contre six ans et demi en A. Le cas C coûte moins cher et se paie en conduites gelées : on ne s'y risque que près d'une Veine.
+En B, la dette monte de 3,08 th par jour en moyenne et double en 1 364 jours, moins de trois ans et demi, contre six ans et demi en A. Le cas C coûte moins cher et se paie en conduites gelées : on ne s'y risque que près d'une Veine.
 
 **L'intérêt fixe.** Les 3 th ne se composent pas. Ils valent 28,6 % par an sur 4 200 th et 9,6 % sur 12 520 th. La Compagnie affiche que le taux baisse avec l'âge, et c'est vrai. La somme exigée chaque jour ne bouge pas.
 

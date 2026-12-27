@@ -6,7 +6,7 @@ Sous-système : [réseau de vapeur](README.md). Constantes : K-N01, K-N04, K-N05
 
 Trois choses arrivent à une conduite chaude : elle fabrique de l'eau, elle change de longueur, elle se perce. Cette fiche dit par quoi on évacue l'eau, par quoi on laisse bouger le métal, et ce que coûte un trou.
 
-Cinq questions (R-M01). Source : la chaleur perdue et la température. Transformation : vapeur en eau, degrés en millimètres. Mouvement : cloches qui tombent, arches qui plient, flotteurs. Rejet : condensats rendus à 45 % (K-N04). Entretien : crépines chaque semaine, calorifuge par la [Scolopendre](../../bestiaire/rampants/scolopendre-de-conduite.md).
+Cinq questions (R-M01). Source : la chaleur perdue et la température. Transformation : vapeur en eau, degrés en millimètres. Mouvement : cloches qui tombent, arches qui plient, flotteurs. Rejet : condensats rendus à 45 % (K-N04). Entretien : crépines à chaque cinquaine, calorifuge par la [Scolopendre](../../bestiaire/rampants/scolopendre-de-conduite.md).
 
 ## Principe et calcul
 

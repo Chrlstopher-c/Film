@@ -16,7 +16,7 @@ Une faillite d'État est autre chose : en 38, la Commune devait 96 millions à 7
 
 ## Éléments nommés
 
-### ECM-FAI-01 La Semaine des Jetons Froids (47, local)
+### ECM-FAI-01 La Cinquaine des Jetons Froids (47, local)
 Une rumeur de recuvage de la Chaudière-mère, fausse, court par les conduites. En cinq jours, 500 000 jetons (local) se présentent aux bornes, soit 500 t de vapeur réclamées en plus, dans une ville dont la Chaudière, alors bien plus petite, n'avait aucune marge. La Fonderie coupe deux quartiers pour servir les autres, puis impose la marque de strate et « un jeton par passage ». Environ 640 morts de froid (local). Depuis, le therme n'est plus le même partout.
 
 ### ECM-FAI-02 Le Plombage de la Tréfilerie Cassagne (81, local)

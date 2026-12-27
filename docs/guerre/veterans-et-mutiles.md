@@ -31,7 +31,7 @@ Série III, jambe droite perdue à l'hiver de siège de 64 (local). Elle vend de
 Ancien pilier impérial de 400 kg, sorti de sa Halte par la Ligne Froide en 66 (local). Il ne monte plus les escaliers et sert d'étai sous une passerelle de l'Étage de Cendre, à côté d'un brigadier du Bassin qui l'a, dit-on, frappé devant Fer-Levant. Ils partagent le même tuyau de retour et ne parlent jamais de cette nuit-là.
 
 ### GUE-VET-07 La potence de greffe des Galeries
-Atelier clandestin monté sur une ancienne grue de halage. Des membres récupérés y attendent sur crochets, rangés par filetage (K-M05). Les greffes s'y font de nuit, sans poinçon, contre des mois de vapeur au [marché des Souffleurs](../crime-et-justice/bandes.md). Une jambe trop longue se compense par une semelle ; la boiterie reste.
+Atelier clandestin monté sur une ancienne grue de halage. Des membres récupérés y attendent sur crochets, rangés par filetage (K-M05). Les greffes s'y font de nuit, sans poinçon, contre des fournées de vapeur au [marché des Souffleurs](../crime-et-justice/bandes.md). Une jambe trop longue se compense par une semelle ; la boiterie reste.
 
 ## La contradiction
 La compagnie dresse des plaques « aux défenseurs de la Chaudière » et fait passer les mêmes défenseurs à la refonte quand la saison des Purges les trouve sans injection pendant 40 jours (ordre de 92, local). Les Vétérans ne réclament pas d'honneur : ils réclament que le temps de guerre cesse de compter comme une absence.

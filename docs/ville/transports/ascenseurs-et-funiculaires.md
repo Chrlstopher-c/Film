@@ -8,7 +8,7 @@ Du fond des Galeries au sommet de la Verrière il y a 240 m (K-V02), et l'altitu
 
 **La Goutte.** Entre les [Presses](../strates/presses.md) et les [Arcades](../strates/arcades.md), 45 m, les condensats des radiateurs d'en haut doivent redescendre vers la Chaudière-mère (K-N04). On les fait descendre dans le ventre d'une voiture. Deux cages sont liées par un câble sur une poulie de tête, sur une rampe de 90 m à 30°. La voiture du haut remplit sa caisse, pèse plus que celle du bas, et la hisse.
 
-Pire cas : douze gabarits de 145 kg montent, personne ne descend, soit 1,74 t de déséquilibre. Frottement 0,02 sur 9,3 t en mouvement : 1,8 kN, l'équivalent de 0,37 t d'eau sur la pente. Pour accélérer à 0,2 m/s², encore 0,38 t. Il faut **2,5 t d'eau**. Une conduite de 200 mm à 2 m/s en donne 63 L/s : plein en 40 s. À 1,5 m/s la course dure une minute, et 30 départs par heure avalent 78 m³, un dixième des 810 t/h de condensats récupérés dans la ville (local, d'après K-N01 et K-N04). L'eau paie la montée et retourne à la chaudière au même endroit qu'avant (R-M04).
+Pire cas : douze gabarits de 145 kg montent, personne ne descend, soit 1,74 t de déséquilibre. Frottement 0,02 sur 9,3 t en mouvement : 1,8 kN, l'équivalent de 0,37 t d'eau sur la pente. Pour accélérer à 0,2 m/s², encore 0,38 t. Il faut **2,5 t d'eau**. Une conduite de 200 mm à 2 m/s en donne 63 L/s : plein en 40 s. À 1,5 m/s la course dure une minute, et 30 départs par heure avalent 75 m³, près d'un dixième des 810 t/h de condensats récupérés dans la ville (local, d'après K-N01 et K-N04). L'eau paie la montée et retourne à la chaudière au même endroit qu'avant (R-M04).
 
 **Le Chapelet.** Pour un gabarit seul, une chaîne sans fin de cages ouvertes, une tous les 3 m, à 0,3 m/s. On monte en marche. Les descendants équilibrent les cages ; au pire, 15 passagers montent et aucun ne descend : 15 × 145 × 9,81 × 0,3 = 6,4 kW, soit 7,7 kW au moteur à travers deux engrènements (K-M04) et les roues. Débit : 360 par heure et par sens.
 
@@ -93,7 +93,7 @@ Déséquilibre maximal 15 t, soit 14,7 kW utiles et 18 kW au moteur. Il sert aus
 |---|---|
 | Fonction | Laisser monter à pied, et vendre la vapeur en chemin |
 | Matière | Limons de fer, marches de tôle larmée, garde-corps de tubes |
-| Cotes (mm) | Marche 180 de haut, 300 de profondeur, 2 400 de large ; palier tous les 12 m de dénivelé dans les Presses (local) |
+| Cotes (mm) | Marche 180 de haut, 300 de profondeur, 1 800 de large ([STRU-08](../architecture/structures-et-passerelles.md)) ; palier tous les 12 m de dénivelé dans les Presses (local) |
 | Liaison | Rivé aux façades et aux piles |
 | Mouvement | Aucun |
 | Usure visible | Deux ornières dans les marches, à l'écartement d'une paire de sabots |

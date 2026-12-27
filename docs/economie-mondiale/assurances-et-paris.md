@@ -2,7 +2,7 @@
 
 ## Principe et cause
 
-Une assurance met de la chaleur en commun pour celui qui en manque. Elle ne fonctionne que si tous les assurés ne manquent pas au même moment. Or le froid frappe tout le monde à la fois. Quand la nuit descend de −9 à −25 °C (K-V04), les pertes des accumulateurs (140 W, K-E08) montent d'environ 8,5 % (calcul local) : pour 1,4 million de corps, près de 17 MW de plus, à peu près 23 t de vapeur par heure. Aucune mutuelle de rue ne peut fournir cela. Seuls les Cantons, loin, avec leurs poids, peuvent couvrir un risque qui ne les touche pas.
+Une assurance met de la chaleur en commun pour celui qui en manque. Elle ne fonctionne que si tous les assurés ne manquent pas au même moment. Or le froid frappe tout le monde à la fois. Quand la nuit descend de −9 à −25 °C (K-V04), les pertes des accumulateurs passent de 173 à 188 W (K-E08), 8,7 % de plus : pour 1,4 million de corps, 21 MW, à peu près 28 t de vapeur par heure (calcul local). Aucune mutuelle de rue ne peut fournir cela. Seuls les Cantons, loin, avec leurs poids, peuvent couvrir un risque qui ne les touche pas.
 
 ## Comment ça marche
 

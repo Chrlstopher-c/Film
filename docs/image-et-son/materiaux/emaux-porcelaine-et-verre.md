@@ -46,7 +46,7 @@ Recette : Voronoi et bruit autour de foyers groupés (œillets, arêtes, bas de 
 
 Recette : couches au pochoir : masque de lettres net, débord de 0,1 mm, épaisseur 0,05 mm en Bump. Le texte vient des données, jamais d'une image au hasard (R-D06).
 
-À éviter : des lettres de plus de 160 mm à l'Étage de Cendre, où l'on ne voit pas au-delà de 40 m (K-V05).
+À éviter : des lettres de plus de 360 mm à l'Étage de Cendre, où l'on ne voit pas au-delà de 90 m (K-V05).
 
 ### ART-MAT-EMAIL-03 Porcelaine glacée
 

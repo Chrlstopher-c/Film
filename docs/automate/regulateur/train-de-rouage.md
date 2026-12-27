@@ -18,7 +18,7 @@ Module 0,5 pour les deux premiers engrènements, qui portent le couple ; module 
 Barillet : 0,2 tr/h, un tour en 5 h, six tours en 30 h (K-E13).
 Produit : 8 × 7,5 × 5 × 10 = **3 000**, et 0,2 × 3 000 = **600 tr/h**, soit 10 tr/min. Avec 15 dents et 30 alternances par tour : 600 × 30 = **18 000 alternances/h** (K-C05).
 
-**Sens** (R-M03), vus du hublot droit : barillet horaire, A1 antihoraire, A2 horaire, A3 antihoraire, A4 horaire. Chaque roue n'a qu'un menant et au plus une prise de force : aucun triangle bloqué.
+**Sens** (R-M03), vus du hublot droit : barillet horaire, A1 antihoraire, A2 horaire, A3 antihoraire, A4 horaire. Chaque roue n'a qu'un menant : aucun triangle bloqué.
 
 **Puissance.** L'échappement demande 0,97 mW. Quatre engrènements à 96 % (K-M04) : 0,97 / 0,849 = 1,14 mW. Le différentiel prélève 0,03 mW (local). Total **1,17 mW**, soit 127 J en 30 h. Couple moyen au barillet : P / ω = 1,17 · 10⁻³ / 3,49 · 10⁻⁴ = **3,36 N·m**.
 
@@ -109,7 +109,7 @@ Produit : 8 × 7,5 × 5 × 10 = **3 000**, et 0,2 × 3 000 = **600 tr/h**, soit 
 
 ## Pannes et réparation de fortune
 - Cendre dans les dents : soufflet, puis brosse de fils de laiton.
-- Dent de roue cassée : une goupille d'acier plantée et limée au profil tient quelques semaines.
+- Dent de roue cassée : une goupille d'acier plantée et limée au profil tient quelques cinquaines.
 - Arrêt inexpliqué : faire jouer chaque arbre ; celui qui n'a plus de jeu est le coupable.
 
 ## Pour la 3D

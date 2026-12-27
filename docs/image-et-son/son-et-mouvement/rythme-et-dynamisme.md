@@ -93,7 +93,7 @@ Faire que la durée d'un geste dise la taille, la masse et la réserve de celui 
 | Champ | Valeur |
 |---|---|
 | Fonction | Faire monter une scène par une grandeur lisible (R-A12) |
-| Vapeur qui baisse | Coups de pompe plus mous, puis membres qui n'achèvent pas leur course ; pleine force au plus 160 s (K-E06), moins quand la pression tombe |
+| Vapeur qui baisse | Coups de pompe plus mous, puis membres qui n'achèvent pas leur course ; pleine force au plus 77 s d'une traite (K-E06), moins quand la pression tombe |
 | Batterie vide | Doigts, œil, mâchoire s'arrêtent ; le tic continue |
 | Ressort bas | Même cadence, amplitude du balancier réduite |
 | Quartier coupé | L'orgue sonne faux, les Portes se taisent après 30 h (K-E13) |

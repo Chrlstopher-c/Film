@@ -82,7 +82,29 @@ Une machine lourde a de l'inertie : départ lent, dépassement, rattrapage. Pas 
 | `ancre('accroche', p, n, sorte='...')` | où l'on peut pendre une lanterne, une conduite, une affiche |
 | `collision(objet)`, `boite_col(centre, dims, Mx)` | ce qui arrête un corps ou le porte. Bâtiments et structures : sols, murs, garde-corps, **rampes inclinées à la place des marches**. Volumes simples, moins de 3 000 triangles. Créatures : rien |
 
-## 6. Pièges connus
+## 6. Monter un bâtiment
+La loi est `docs/production/charte-des-batiments.md` : un bâtiment est une machine où l'on entre. `archi.py` donne les murs, les ouvertures, l'ossature et les toits ; `machines.py` donne les organes qui bougent.
+1. Imports : `from archi import *; from machines import *` après `base`, `meca`, `anim`. Origine au milieu de la façade, au niveau de la rue.
+2. Repère de façade : `F = pan((0, 0, 0))`. X court le long du mur, Z monte, **−Y sort vers la rue**. Quatre faces d'un volume : `f = faces(1440, 1000)`, puis `Mx, l = f['avant']` (aussi `droite`, `arriere`, `gauche`). Décaler : `dec(Mx, x=, y=, z=)`.
+3. Choisir **la machine avant le mur** : quel organe dit le métier, d'où vient sa vapeur, où elle s'échappe. Lui réserver sa baie, son toit ou sa saillie.
+4. Façade : `facade(Mx, l, niveaux, style, motif, graine=n)`. Styles `cendre`, `presses`, `fonderie`. `motif` : une chaîne par niveau, du bas vers le haut, une lettre par travée. `F` fenêtre, `P` porte, `.` mur plein ; les autres lettres sont dans la référence. `F['haut']` rend la cote du dessus, `F['baies']` les ouvertures.
+5. Mur sur mesure : liste de `baie(x, z, l, h, genre)` et `baie_porte(x, 'P3')`, puis `mur(Mx, l, h, baies)`, puis `fenetre(Mx, b)` ou `porte(Mx, b)` pour chacune. Un mur sans baie déclarée n'est pas percé.
+6. Aux angles, passer `onglets` à `soubassement`, `bandeau` et `corniche` : les moulures se rejoignent.
+7. Toit : `terrasse`, `pan_zinc`, `sheds`, puis au moins cinq organes de tailles différentes.
+8. Collisions : `mur`, `plancher`, `escalier` (rampe) et `garde_corps` posent les leurs. Une porte `ouverte` laisse passer ; une porte `battante` n'arrête personne.
+9. Tout traverse ce qui le porte de 1 à 2 cm. Poser un `Lot('Trottoir')` sous ce qui tient au sol devant la façade.
+10. `graine` différente sur chaque appel : deux façades de même graine ont les mêmes réparations.
+11. Finir par les sept questions du test du bloc, sur les quatre faces.
+
+```python
+F = pan((0, 0, 0)); f = facade(F, 960, 3, 'presses', ['FPGF', 'FFFF', 'OFFO'], graine=11)
+for (Mx, l) in [v for k, v in faces(960, 800).items() if k != 'avant']: mur(Mx, l, f['haut'], [])
+terrasse(-480, 480, 0, 800, f['haut'])
+souche((-300, 500, f['haut']), graine=3); citerne((250, 520, f['haut'])); ventilateur((0, 300, f['haut']))
+```
+Coûts : façade de 9,6 m à trois niveaux, 11 300 à 11 600 triangles (`detail=0` : 9 100 à 9 500 ; `detail=2` : 11 900 à 12 200).
+
+## 7. Pièges connus
 - Un objet déjà attaché à un pivot ne se rattache pas : créer dans le bon `with pris(...)`.
 - `rotor`, `piston`, `oscillant` prennent un **objet** dont l'axe Z local est l'axe de rotation (`tour`, `roue` conviennent).
 - Les appuis au sol sont à z = 0 exactement, au repos.

@@ -8,7 +8,7 @@ Chaque corps au travail porte ses propres dangers : de l'eau à 201 °C (K-E01),
 ## Comment ça marche
 Un accident n'existe que s'il est **constaté** : une fiche de cuivre frappée par un veilleur, un contremaître ou un mécanicien avant que le corps soit froid. Le Constat dit la pièce, le geste, la faute. La faute est presque toujours « écart au geste gravé », car un geste gravé ne peut pas avoir tort.
 
-Ensuite viennent trois coûts. La pièce, au Barème. La pose, au [dispensaire](../soins/mecaniciens-et-dispensaires.md). L'arrêt, le plus lourd : un corps sans journée, abrité en alcôve, coûte environ 9 th par jour (local) au lieu de 1,6 (K-A07). Dix jours d'immobilité valent près de deux mois de travail ordinaire.
+Ensuite viennent trois coûts. La pièce, au Barème. La pose, au [dispensaire](../soins/mecaniciens-et-dispensaires.md). L'arrêt, le plus lourd : un corps sans journée, abrité en alcôve, coûte environ 9 th par jour (local) au lieu de 1,6 (K-A07). Dix jours d'immobilité valent près de trois fournées de travail ordinaire.
 
 ## Éléments
 

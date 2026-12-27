@@ -125,7 +125,7 @@ Par brouillard, les [guetteurs de brume](../../bestiaire/volants/guetteurs-de-br
 
 ## 5. Pannes et réparation de fortune
 
-Rail cassé : deux éclisses serrées par des étaux et passage au pas. Sablières vides : on jette de la cendre tamisée. Gong fêlé : un guetteur frappe la pile, un coup par rame. Bouillotte froide en plein creux : la suivante la pousse jusqu'à la gare, et les deux mécaniques se facturent la vapeur pendant des semaines. Aucun colosse ne franchit une ligne : la grue se démonte, le porteur de quartier fait le tour.
+Rail cassé : deux éclisses serrées par des étaux et passage au pas. Sablières vides : on jette de la cendre tamisée. Gong fêlé : un guetteur frappe la pile, un coup par rame. Bouillotte froide en plein creux : la suivante la pousse jusqu'à la gare, et les deux mécaniques se facturent la vapeur pendant des fournées. Aucun colosse ne franchit une ligne : la grue se démonte, le porteur de quartier fait le tour.
 
 ## 6. Pour la 3D
 
@@ -136,4 +136,4 @@ Rail cassé : deux éclisses serrées par des étaux et passage au pas. Sablièr
 
 ## 7. Un détail qui raconte
 
-Sur la pile 17 (local), à hauteur de la première traverse, les locataires ont vissé une gouttière de fer-blanc qui mène l'huile des éclisses vers une burette. Elle en recueille une par mois, 0,4 th (K-A09). La brigade de voie connaît la gouttière et graisse ce joint un peu plus que les autres.
+Sur la pile 17 (local), à hauteur de la première traverse, les locataires ont vissé une gouttière de fer-blanc qui mène l'huile des éclisses vers une burette. Elle en recueille une par fournée, 0,4 th (K-A09). La brigade de voie connaît la gouttière et graisse ce joint un peu plus que les autres.

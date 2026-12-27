@@ -25,7 +25,7 @@ Publié en 61, affiché sur tôle émaillée dans les gares. Il permet de fondre
 Règle non écrite : on ne lit pas le cahier d'un mort d'en face, on le rend sous plomb ou on le détruit devant témoins. La Casse ne la reconnaît pas et vend les cylindres ramassés par rangées sur des bâches. Un cylindre greffé peut rendre un métier, ou un autre Ouvré qui réclame le corps.
 
 ### GUE-DROIT-05 La liste des quarante jours
-Depuis 92 (local), un livret sans injection pendant quarante jours déclare son porteur mort, même vivant. Pensée pour les Purges, elle s'applique aux soldats égarés : revenu après six semaines, un prisonnier est un mort qui marche, saisissable à vue. Des listes entières sont clouées aux portes de quartier, barrées à la pointe quand le nom réapparaît.
+Depuis 92 (local), un livret sans injection pendant quarante jours déclare son porteur mort, même vivant. Pensée pour les Purges, elle s'applique aux soldats égarés : revenu après quarante jours, un prisonnier est un mort qui marche, saisissable à vue. Des listes entières sont clouées aux portes de quartier, barrées à la pointe quand le nom réapparaît.
 
 ### GUE-DROIT-06 La clause des villes mobiles
 La Trêve des Seize (66) interdit postes, conduites et tas de charbon sur la bande, mais rien sur un fourneau qui marche. La clause n'a jamais été écrite (local). Les juristes du Bassin soutiennent que la marche d'une ville est un acte de guerre ; ceux de l'Empire, que la ville se déplace chez elle. La Patiente reste là, comme preuve pour les deux.

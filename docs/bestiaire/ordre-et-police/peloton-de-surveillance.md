@@ -130,7 +130,7 @@ Au pire, 4,8 / 0,5 = 9,6 secondes. La cible attend ces secondes le peigne sur la
 | Son | Battement de tôle, à la cadence du message |
 | Défaillance | Came folle : un faux appel fait venir le fourgon dans une rue vide |
 
-Portée utile 150 m aux Presses, 40 m à l'Étage de Cendre (K-V05).
+Portée utile 200 m aux Presses, 90 m à l'Étage de Cendre (K-V05).
 
 ## 6. Expression (R-B05)
 
@@ -152,7 +152,7 @@ Ils ne parlent que par coups sur les volets : un pour halte, deux pour fermer l'
 
 ## 9. Pannes et mort
 
-Gel des soufflets de cardan, goupille cassée, volet arraché par le vent. Privé de vapeur loin d'un poste, le peloton reste en ligne, debout, pendant que les cuves tiédissent, plus lentement que les 3 h 20 (K-E09) d'une cuve de 6,5 kg. Un membre mort n'est pas détaché : les cinq autres le portent par l'arbre jusqu'à l'atelier, ses jambes traînant à la cadence.
+Gel des soufflets de cardan, goupille cassée, volet arraché par le vent. Privé de vapeur loin d'un poste, le peloton reste en ligne, debout, pendant que les cuves tiédissent, plus lentement que les 2 h 40 (K-E09) d'une cuve de 6,5 kg seule dans la rue. Un membre mort n'est pas détaché : les cinq autres le portent par l'arbre jusqu'à l'atelier, ses jambes traînant à la cadence.
 
 ## 10. Pour la 3D
 

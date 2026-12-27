@@ -46,7 +46,7 @@ Poste fixe des [Écluses](../nations/ligue-des-ecluses.md) en amont, tenu par de
 Éclusière réfugiée depuis 89 (local), arrivée avec ses soufflets fendus par la saumure. Elle monte des réseaux d'eau dans les Galeries, interdits par la Fonderie, sciés par les Vanniers et reposés. Son premier coup de bélier mal amorti a noyé une rue ; elle y loge encore.
 
 ### FRO-EXI-06 La liste des rendus
-Tôle mensuelle affichée aux consulats : matricules réclamés par leur pays d'origine. La Ligue réclame ses fuyards de dette contre des tonnes de péage ; l'Empire réclame les siens au poids, puisque leur rang est leur masse, et paie au kilo.
+Tôle de fournée affichée aux consulats : matricules réclamés par leur pays d'origine. La Ligue réclame ses fuyards de dette contre des tonnes de péage ; l'Empire réclame les siens au poids, puisque leur rang est leur masse, et paie au kilo.
 
 ## Contradiction et conflit
 La Fonderie a besoin de bras et ne veut pas de bouches de cuve : elle accueille les réfugiés qu'elle peut inscrire à un livret et expulse les autres, puis dénonce la « fuite » de ses propres endettés comme un vol. Elle rend aux Écluses leurs insolvables tout en exigeant que la Casse rende les siens, à quoi personne à la Casse ne peut répondre puisqu'il n'y a pas de gouvernement.

@@ -27,10 +27,10 @@ flowchart LR
 | Hanche | vérin double effet et piston de relance | vérin simple effet, retour par la pesanteur |
 | Genou | vérin Ø 32 (alésage de K-H03), robinet | bielle, ressort, point mort, butée |
 | Flexion possible | 0 à 110° | 0 à 70° |
-| Cheville | 7 lames, rend 13 J | ressort à boudin, rend 8 J |
+| Cheville | 7 lames, rend 13 J | ressort à boudin, rend 8,5 J |
 | Sabot | 270 × 110 mm, 6 crampons vissés | 290 × 130 mm, 8 crampons rivetés |
 | Balancement | 15 images | 18 images |
-| À froid | le genou s'affaisse d'environ 1° par minute | le genou reste verrouillé |
+| Sans pression | le genou s'affaisse d'environ 1° par minute | le genou reste verrouillé |
 
 ## Cotes et masses (local, sauf totaux K-C02)
 Axe de hanche à 945 mm du sol, cuisse 430 mm, jambe 420 mm, axe de cheville à 95 mm.

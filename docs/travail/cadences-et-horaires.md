@@ -10,7 +10,7 @@ Deux quarts se partagent les vingt-quatre heures : l'**Allume**, de 6 h à 18 h,
 
 À la relève, chacun veut partir ou prendre son service avec l'accumulateur plein. Pour 700 000 corps à 1 kg facturé (K-P08), il faut 700 t de vapeur. Les injections disposent de 470 t/h (K-N09) : la relève ne peut pas durer moins de 89 minutes, même si les 77 800 postes (K-P07), à neuf clients chacun, pourraient l'expédier en 36 minutes. En allant plus vite, on tirerait 1 170 t/h et les Capillaires (K-N06) s'effondreraient. D'où les vagues.
 
-Entre deux injections, le travail avance par bouffées : 160 s à pleine force (K-E06), puis du travail lent. Les bons ouvriers ne sont pas les plus forts, ce sont ceux qui placent leurs efforts.
+Entre deux injections, le travail avance par bouffées : 77 s d'une traite à pleine force, 160 s sur toute la charge (K-E06), puis du travail lent. Les bons ouvriers ne sont pas les plus forts, ce sont ceux qui placent leurs efforts.
 
 ## Éléments
 

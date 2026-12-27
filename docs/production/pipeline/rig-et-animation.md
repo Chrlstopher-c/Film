@@ -34,7 +34,7 @@ Faire bouger une machine comme elle bougerait : chaque pièce tourne autour d'un
 | Unités | tours par seconde, centimètres, coups par seconde, radians |
 | Limite | un mouvement perpétuel ne peut pas être enfant d'un autre : l'export refuse |
 | Charge | la vitesse est donnée à pleine cadence ; le jeu la ralentit quand l'habitant manque de vapeur |
-| Exemple | plongeur du multiplicateur de la V2 : amplitude 11 mm à 0,83 Hz. C'est l'état du code ; la [fiche](../../automate/energie-embarquee/multiplicateur-hydraulique.md) (course 50 mm, 3 coups par seconde) fait foi |
+| Exemple | plongeur du multiplicateur de la V2 : amplitude 11 mm à 0,83 Hz. C'est l'état du code ; la [fiche](../../automate/energie-embarquee/multiplicateur-hydraulique.md) (course 50 mm, 1 coup par seconde au travail, 3 à pleine force) fait foi |
 
 ### PRO-PIPE-RIG-03 Train à horloge maîtresse (mode film)
 

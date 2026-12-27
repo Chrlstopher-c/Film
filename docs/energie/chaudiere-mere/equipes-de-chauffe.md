@@ -65,7 +65,7 @@ Il porte sa clé de 9 mm (K-E14) et celle d'un chauffeur refondu en 91, que les 
 | Son | Sec, portant à 30 m dans la nef |
 | Défaillance | Coup de bélier pris pour un signal : toute la nef se retourne |
 
-Trois coups sont aussi le signal du Vannier avant de tourner le volant. Les nouveaux confondent. Au bout d'une semaine, l'oreille sépare la goulotte de la conduite.
+Trois coups sont aussi le signal du Vannier avant de tourner le volant. Les nouveaux confondent. Au bout d'une cinquaine, l'oreille sépare la goulotte de la conduite.
 
 ### ENE-CHAU-EQUI-04 La relève
 | Champ | Valeur |
@@ -124,7 +124,7 @@ Un cri de soupape retiré de la prime de nef, une couronne notée en panique, un
 Elle partage avec [Recule 2291](../../bestiaire/gabarits/chauffeurs-et-soutiers.md) les façades II-3 et II-4, à côté du 0417, qui lance des deux côtés avec deux écoles.
 
 ## Montage d'une équipe
-Un nouveau entre par les cendres, six mois (local) au mâchefer. Puis une saison au niveau d'eau, où l'erreur tue le plus. Il ne touche la pelle que lorsque Tisonne l'a regardé dormir, c'est-à-dire refroidir sur le banc sans s'éteindre.
+Un nouveau entre par les cendres, neuf fournées (local) au mâchefer. Puis une saison au niveau d'eau, où l'erreur tue le plus. Il ne touche la pelle que lorsque Tisonne l'a regardé dormir, c'est-à-dire refroidir sur le banc sans s'éteindre.
 
 ## Pannes et réparation de fortune
 - **Chauffeur à l'arrêt** : on le porte sur le banc des clés ; si sa batterie est morte, deux soutiers l'échangent au poste de nef en 4 minutes (K-P02).

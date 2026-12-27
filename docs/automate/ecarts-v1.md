@@ -2,7 +2,7 @@
 
 Audit de `personnages/0417/v1/build.py` au regard des règles. La V1 est une étude de style : l'image est bonne, la machine est fausse. La V2 corrige ce tableau, dans cet ordre.
 
-**Écart majeur : la V1 est à moitié humaine, ce que R-B01 interdit désormais.** La moitié gauche est entièrement remplacée par le fer noir de série III (K-C03) ; peau, pilosité, œil organique, cuir et tissu disparaissent (R-B02).
+**Écart majeur : la moitié gauche de la V1 n'est pas une machine, ce que R-B01 interdit.** Elle est entièrement remplacée par le fer noir de série III (K-C03), et toute matière vivante disparaît (R-B02).
 
 | # | Constat sur la V1 | Règle | Correction V2 |
 |---|---|---|---|

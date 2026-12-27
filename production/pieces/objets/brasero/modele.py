@@ -113,8 +113,8 @@ for rang, z in enumerate((32.1, 34.3)):
 def plaque_courbe(nom, th0, th1, z0, z1, r, ep, mat, n=6):
     ts = np.linspace(th0, th1, n+1)
     nappe(nom, [(pol(t, r+ep, z0), pol(t, r+ep, z1)) for t in ts], mat)
-    for z, fl in ((z0, False), (z1, True)): nappe(nom+'_c', [(pol(t, r-.2, z), pol(t, r+ep, z)) for t in ts], mat, not fl)
-    for t, fl in ((th0, True), (th1, False)): nappe(nom+'_b', [(pol(t, r-.2, z0), pol(t, r+ep, z0)), (pol(t, r-.2, z1), pol(t, r+ep, z1))], mat, fl)
+    for z, fl in ((z0, False), (z1, True)): nappe(nom+'_c', [(pol(t, r-.2, z), pol(t, r+ep+.05, z)) for t in ts], mat, not fl)
+    for t, fl in ((th0, True), (th1, False)): nappe(nom+'_b', [(pol(t, r-.2, z0), pol(t, r+ep+.05, z0)), (pol(t, r-.2, z1), pol(t, r+ep+.05, z1))], mat, fl)
 plaque_courbe('Couvre_joint', 112, 123, 31.3, bord(117)-1.4, R0, .35, 'tole', 2)
 for k in range(9):
     for j, th in enumerate((114.6, 120.4)):
@@ -150,14 +150,14 @@ for i, (th, z, t) in enumerate(((205.5, 53.5, 'carree'), (215, 53.2, 'fendue'), 
 
 # ---------------------------------------------------------------- écriture au trait (poinçon sur la plaque, clou sur la tôle)
 def plat(M, txt, u, v, h, larg, pas, ep, mat, rot=0.):
-    """texte frappé : M porte un point (u, v) de la surface écrite dans le monde"""
+    """texte frappé : M porte un point (u, v, relief) de la surface écrite dans le monde ; un bord de chaque trait mord la tôle"""
     c_, s_ = math.cos(rad(rot)), math.sin(rad(rot)); V = []; F = []; u0 = -(len(txt)-1)*pas/2-larg/2
-    q_ = lambda x, y: M(u+x*c_-y*s_, v+x*s_+y*c_)
+    q_ = lambda x, y, d: M(u+x*c_-y*s_, v+x*s_+y*c_, d)
     for i, c in enumerate(txt):
         for l in GLYPHES.get(c, ()):
             pts = [V3((u0+i*pas+x*larg, (y-.5)*h, 0)) for x, y in l]
             for p, q in zip(pts, pts[1:]):
-                d = (q-p).normalized(); m = V3((-d.y, d.x, 0))*ep/2; p2, q2 = p-d*ep*.4, q+d*ep*.4; n = len(V); V += [q_(w.x, w.y) for w in (p2-m, q2-m, q2+m, p2+m)]; F.append([n, n+1, n+2, n+3])
+                d = (q-p).normalized(); m = V3((-d.y, d.x, 0))*ep/2; p2, q2 = p-d*ep*.4, q+d*ep*.4; n = len(V); V += [q_(w.x, w.y, d_) for w, d_ in ((p2-m, -.05), (q2-m, -.05), (q2+m, .06), (p2+m, .06))]; F.append([n, n+1, n+2, n+3])
     maillage('Frappe', V, F, mat, lisse=5.)
 GLYPHES = {'A': [[(0,0),(.5,1),(1,0)], [(.2,.4),(.8,.4)]], 'B': [[(0,0),(0,1),(.8,.85),(0,.52),(.95,.25),(0,0)]],
  'C': [[(1,.85),(.5,1),(0,.65),(0,.3),(.5,0),(1,.15)]], 'E': [[(.95,1),(0,1),(0,0),(.95,0)], [(0,.52),(.7,.52)]],
@@ -175,14 +175,16 @@ def gravure(txt, th_c, z, h, larg, pas):
         dz = rnd.uniform(-.15, .15); pente = rnd.uniform(-.07, .07)
         for l in GLYPHES[c]:
             pts = [(th_c+math.degrees((u0+i*pas+x*larg*(.45 if c == 'I' else 1)+y*pente*h)/R0), z+dz+y*h+rnd.uniform(-.06, .06)) for x, y in l]
-            trait('Rayure', pts, .3, 'acier_poli', .1)
+            trait('Rayure', pts, .36, 'acier_poli', .1)
 TP, ZP = 312., 55.
-def surf(u, v, ep=.47): return pol(TP+math.degrees(u/R0), R0+ep, ZP+v)
+def surf(u, v, d=None, ep=.45):
+    th = TP+math.degrees(u/R0); c = 14.6/4; a = (th-(TP-14.6)) % (2*c)-c      # facette de la plaque
+    return pol(th, (R0+ep)*math.cos(rad(c))/math.cos(rad(a))+(0. if d is None else (-.006 if d < 0 else .1)), ZP+v)
 plaque_courbe('Plaque_cuve', TP-14.6, TP+14.6, ZP-3.7, ZP+3.7, R0, .45, 'laiton_mat', 4)
-plat(surf, 'CUVE 16 BAR', 0, 2.0, 1.4, .68, .93, .2, 'encre')
-plat(surf, 'III-2291', 0, -2.0, 1.2, .72, 1.1, .18, 'encre')
-plat(lambda u, v: surf(u, v, .485), 'RÉFORMÉE', .2, -.1, 1.9, .92, 1.32, .34, 'encre_rouge', 14)
-for sx, sy in ((-1, 1), (1, -1)): boulon(surf(sx*5.1, sy*3.0, .45), radial(TP+sx*13), .36, 'fer_noir', True)
+plat(surf, 'CUVE 16 BAR', 0, 2.35, 1.4, .68, .93, .24, 'encre')
+plat(surf, 'III-2291', 0, -2.45, 1.3, .72, 1.1, .26, 'encre')
+plat(lambda u, v, d: surf(u, v, d), 'RÉFORMÉE', .2, -.15, 1.6, .92, 1.32, .34, 'encre_rouge', 6)
+for sx, sy in ((-1, 1), (1, -1)): boulon(surf(sx*5.1, sy*3.0), radial(TP+sx*13), .36, 'fer_noir', True)
 gravure('LA BRAISE', 263, 44.6, 2.1, 1.25, 1.75)
 gravure('NE SE COMPTE PAS', 265, 41.0, 1.9, .95, 1.36)
 
@@ -235,15 +237,20 @@ def tas(nom, z0, R, H, mat, nr, nt, rug, c=(0, 0)):
             if (i+1) % 2: F += [[A+k, B+k, B+k1], [A+k, B+k1, A+k1]]
             else: F += [[A+k, B+k, A+k1], [A+k1, B+k, B+k1]]
     return maillage(nom, V, F, mat, lisse=20.)
-tas('Cendres', 11.55, 12.6, 3.1, 'cendre', 3, 10, .7, (.6, -.8))
 def morceau(c, r, mat, inten=None, aplat=.8):
     """éclat de houille : bloc à cassures franches"""
     Q = Matrix.Rotation(rnd.uniform(0, 6.3), 3, 'Z')@Matrix.Rotation(rnd.uniform(-.7, .7), 3, 'X')@Matrix.Rotation(rnd.uniform(-.7, .7), 3, 'Y'); c = V3(c)
-    W = [Q@(V3((x*rnd.uniform(.4, 1.), y*rnd.uniform(.4, 1.), z*rnd.uniform(.4, 1.)*aplat))*r) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
-    o = maillage('Houille', [c+w for w in W], [(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)], mat, lisse=25.)
+    W = []
+    for k in range(6):
+        a = math.pi*k/3+rnd.uniform(-.35, .35); h = (1 if k % 2 else -1)*rnd.uniform(.45, .95)*aplat; l = rnd.uniform(.75, 1.55)
+        W.append(Q@V3((l*math.cos(a), l*math.sin(a)*.82, h))*r)
+    F = [(1, 3, 5), (0, 4, 2), (0, 2, 1), (1, 2, 3), (2, 4, 3), (3, 4, 5), (4, 0, 5), (5, 0, 1)]
+    o = maillage('Houille', [c+w for w in W], F, mat, lisse=18.)
     if inten is not None: o['intensite'] = inten
+    if mat == 'charbon': o['suie'] = 1.
     return o
-for x, y, r, m, i in ((-4, -6, 1.7, 'charbon', None), (5, -8.5, 1.3, 'braise', .35), (2.5, 3, 1.6, 'cendre', None), (-7, 1, 1.2, 'charbon', None)):
+tas('Cendres', 11.55, 12.6, 3.1, 'cendre', 3, 10, .7, (.6, -.8))
+for x, y, r, m, i in ((-4, -6, 1.7, 'charbon', None), (5, -8.5, 1.3, 'braise', .2), (2.5, 3, 1.6, 'cendre', None), (-7, 1, 1.2, 'charbon', None)):
     morceau((x, y, 11.6+3.1*(1-((x*x+y*y)**.5/12.6)**2.2)), r, m, i)
 # poignée pour tirer et vider : le milieu est poli
 tuyau('Anse_cendrier', [(-4.2, -13.2, 14), (-3.8, -18.6, 14.2), (3.8, -18.6, 14.2), (4.2, -13.2, 14)], .55, 'fer_noir', lisse=False, n=5)
@@ -270,19 +277,47 @@ for i, x in enumerate(np.linspace(-17, 17, 7)):
     fer('Fer_grille', (x, -y+.1, ZG), (x, y-.1, ZG), .85, 'fer_noir', 4)
 
 # ---------------------------------------------------------------- le lit de braises
-o = tas('Coeur', 50.3, 21.2, 18.5, 'braise', 4, 18, 1.1); o['intensite'] = .13
+def lit(z0, R, H, nr, nt, rug):
+    """le tas, facette par facette : vif en bas où l'air arrive, couvert de croûte en haut"""
+    V = [V3((0, 0, z0+H))]; F = []
+    for i in range(1, nr+1):
+        q = i/nr
+        for k in range(nt):
+            a = 2*math.pi*(k+.5*(i % 2)+rnd.uniform(-.22, .22)*(i < nr))/nt; j = rnd.uniform(-1, 1)*rug*(i < nr)
+            V.append(V3((R*q*math.cos(a), R*q*math.sin(a), z0+H*(1-q**2.2)+j)))
+    F += [(0, 1+k, 1+(k+1) % nt) for k in range(nt)]
+    for i in range(nr-1):
+        A, B = 1+i*nt, 1+(i+1)*nt
+        for k in range(nt):
+            k1 = (k+1) % nt
+            if (i+1) % 2: F += [(A+k, B+k, B+k1), (A+k, B+k1, A+k1)]
+            else: F += [(A+k, B+k, A+k1), (A+k1, B+k, B+k1)]
+    lots = {}
+    for n_, f in enumerate(F):
+        hz = (sum(V[v].z for v in f)/3-z0)/H; u = rnd.random()
+        g = 3 if u < .07+.12*(1-hz) else (2 if u < .24+.3*(1-hz) else (1 if u < .5+.25*(1-hz) else 0))
+        lots.setdefault(g, []).append(f)
+    for g, fs in sorted(lots.items()):
+        used = sorted({v for f in fs for v in f}); m = {v: j for j, v in enumerate(used)}
+        o = maillage('Coeur', [V[v] for v in used], [[m[v] for v in f] for f in fs], 'charbon' if g == 0 else 'braise', lisse=5.)
+        if not g: o['suie'] = 1.
+        if g: o['intensite'] = (0, .004, .018, .08)[g]
+    # éclats vifs tombés dans les creux : ce sont eux que l'on voit de loin
+    for k in range(16):
+        v = V[1+nt*(2+k % (nr-2))+(k*7) % nt]; morceau(v+V3((0, 0, .15)), rnd.uniform(.9, 1.45), 'braise', rnd.uniform(.12, .22), .65)
+lit(50.3, 21.2, 18.5, 6, 20, 1.3)
 def haut_lit(r): return 50.3+18.5*(1-(r/21.2)**2.2)
 # dessus : noir et cendre, la braise vive dans les creux
 for i in range(27):
     q = math.sqrt((i+.5)/27); a = i*2.39996; r = 19.2*q+rnd.uniform(-.8, .8); x, y = r*math.cos(a), r*math.sin(a)
-    u = rnd.random(); m, it = ('braise', .6) if u < .26 else (('cendre', None) if u < .36 else ('charbon', None))
+    u = rnd.random(); m, it = ('braise', .28) if u < .26 else (('cendre', None) if u < .36 else ('charbon', None))
     morceau((x, y, haut_lit(abs(r))+rnd.uniform(-.6, .4)), rnd.uniform(2.2, 3.5) if m != 'braise' else rnd.uniform(1.6, 2.4), m, it)
 # derrière les jours : des morceaux posés sur la grille
 for c, w, zb, zt in JOURS:
     for k, s in enumerate(np.linspace(-.75, .75, 3 if w > 20 else 2)):
         u = rnd.random()
-        morceau(pol(c+s*w, R0-EP-2.2, ZG+2.3+rnd.uniform(-.3, .8)), rnd.uniform(3.0, 3.8), 'braise' if k % 2 else 'charbon', .45 if k % 2 else None)
-        if k % 2 == 0: morceau(pol(c+s*w+5, R0-EP-2.6, ZG+6+rnd.uniform(-.8, .8)), rnd.uniform(1.6, 2.2), 'braise' if k else 'charbon', .3 if k else None)
+        morceau(pol(c+s*w, R0-EP-2.2, ZG+2.3+rnd.uniform(-.3, .8)), rnd.uniform(2.4, 3.1) if k % 2 else rnd.uniform(3.0, 3.6), 'braise' if k % 2 else 'charbon', .06 if k % 2 else None)
+        if k % 2 == 0: morceau(pol(c+s*w+5, R0-EP-2.6, ZG+6+rnd.uniform(-.8, .8)), rnd.uniform(1.6, 2.2), 'braise' if k else 'charbon', .12 if k else None)
 
 # ---------------------------------------------------------------- anses de portage, poli là où les pinces prennent
 for th, z in ((184, 61.5), (35, 61.5)):
@@ -313,7 +348,7 @@ def galet(c, rz, rx, num):
     tour('Galet', [(0, 0), (6.3, 0), (6.9, .6), (6.9, 3.9), (6.2, 4.6), (0, 4.6)], M_, 'brique', 12)
     tour('Cercle_galet', [(6.8, 1.6), (7.15, 1.7), (7.15, 2.8), (6.8, 2.9)], M_, 'fer_noir', 12)
     tuyau('Oreille_galet', [M_@V3(p) for p in ((-2.4, 0, 4.3), (-1.5, 0, 6.3), (1.5, 0, 6.3), (2.4, 0, 4.3))], .45, 'fer_noir', lisse=False, n=5)
-    plat(lambda u, v: M_@V3((u, v, 4.62)), num, 0, -3.3, 2.4, 1.4, 2.0, .45, 'encre')
+    plat(lambda u, v, d: M_@V3((u, v, 4.6+(-.006 if d < 0 else .09))), num, 0, -3.3, 2.4, 1.4, 2.0, .45, 'encre')
 galet((-15.8, -3.5, ZS+.95), 8, 0, '27')
 
 # ---------------------------------------------------------------- potence à bouilloire : pivote pour l'ôter du feu
@@ -359,7 +394,7 @@ e = piston(couv, .35, 3.4, parent=crochet); attacher(bout_, e)
 vapeur((13.6, -6.8, 88.2), (.75, -.5, .45), .5, .05, .6, 'vapeur', 1.3, parent=crochet)
 
 # ---------------------------------------------------------------- feu, lumière, ancres
-lampe((0, -2, 74.5), 190, (1., .44, .14), 7., ombre=True, groupe='braise')
+lampe((0, -13, 83), 60, (1., .34, .08), 7., ombre=True, groupe='braise')
 lampe((0, -4, 17.5), 12, (1., .34, .09), 1.6, groupe='braise')
 vapeur((0, 0, 73), (0, 0, 1), 1.2, .05, .9, 'braises')
 vapeur((-3, -6, 71), (.1, -.2, 1), .5, .03, 1.8, 'etincelles', .45)

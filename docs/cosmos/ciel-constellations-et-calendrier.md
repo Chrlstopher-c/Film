@@ -29,7 +29,7 @@ L'an 94 est en saison des Purges (K-V01). L'an commence au jour de l'allumage, e
 Étoile fixe, à 34° de hauteur vue de Hautfourneau, près de l'axe de rotation. Sur une plaque des Moules Anciens (an −212), elle est à 1,7° du centre : l'axe d'Enclume tourne lentement sur 21 000 ans (local). La mesure prouve l'âge de la plaque, et aussi qu'on regardait le ciel avant la chaleur centrale.
 
 ### COS-CIEL-02 La Clé carrée
-Quatre étoiles en carré et une tige de trois. Utilisée comme signal de remontage : « la Clé haute » veut dire qu'il faut se relever. Les enfants de moule récent apprennent à la chercher, parce qu'un ressort se remonte avec une clé de 9 mm (K-E14) et que la figure dit la même chose.
+Quatre étoiles en carré et une tige de trois. Utilisée comme signal de remontage : « la Clé haute » veut dire qu'il faut se relever. Les petites coulées apprennent à la chercher, parce qu'un ressort se remonte avec une clé de 9 mm (K-E14) et que la figure dit la même chose.
 
 ### COS-CIEL-03 Les Sept Cheminées
 Sept étoiles alignées, de la plus orangée à la plus blanche. La Fonderie affirme qu'elles ont annoncé la Chaudière-mère (K-V03). Les cartes des Cantons, d'avant l'an 0, les nomment « le Râteau ». Le nom a changé ; les étoiles n'ont pas bougé.
@@ -52,7 +52,7 @@ Les Écluses datent leurs contrats par lunes et les Observants comptent en jours
 
 ## Vu depuis Hautfourneau
 
-Aux Galeries le ciel n'existe pas : on date par les cloches et les coups de vanne. À l'Étage de Cendre, visibilité 40 m, on voit une lumière et rien d'autre. Aux Presses, 150 m, la Scorie perce les soirs de vent. Les constellations sont un luxe d'au-dessus : la Verrière les voit (2 km, K-V05) et loue des tabourets de lunette 1 th l'heure (local). Le Bas Peuple connaît les noms par les enseignes : « À la Clé carrée » est une échoppe de remontage, « Les Sept Cheminées » une cantine à huile.
+Aux Galeries le ciel n'existe pas : on date par les cloches et les coups de vanne. À l'Étage de Cendre, visibilité 90 m, on voit une lumière et rien d'autre. Aux Presses, 200 m, la Scorie perce les soirs de vent. Les constellations sont un luxe d'au-dessus : la Verrière les voit (3 km, K-V05) et loue des tabourets de lunette 1 th l'heure (local). Le Bas Peuple connaît les noms par les enseignes : « À la Clé carrée » est une échoppe de remontage, « Les Sept Cheminées » une cantine à huile.
 
 ## À l'image
 

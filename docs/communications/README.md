@@ -35,7 +35,7 @@ flowchart TD
 | Coursier | 4 m/s | environ 50 min avec 4 injections | 1 à 2 th | guildes et Fonderie | par pesée et plomb |
 | Pigeon télégraphe | 12,7 m/s par bonds de 1,1 km | environ 17 min | 1 th par bond | relais | au perchoir |
 
-Les grandes distances comptent en jours. La capitale des Cantons est à 42 h de train et à quelques minutes de fil. La Ligne Froide ne se franchit par aucun câble. Aucun câble ne traverse les océans : sans isolant souple, une gaine de plomb bourrée de mica se fend à la pose. Vers le Voltar, une nouvelle prend cinq semaines de cargo ou quelques jours d'aérostat.
+Les grandes distances comptent en jours. La capitale des Cantons est à 42 h de train et à quelques minutes de fil. La Ligne Froide ne se franchit par aucun câble. Aucun câble ne traverse les océans : sans isolant souple, une gaine de plomb bourrée de mica se fend à la pose. Vers le Voltar, une nouvelle prend trente-cinq jours de cargo ou quelques jours d'aérostat.
 
 ## Fiches
 

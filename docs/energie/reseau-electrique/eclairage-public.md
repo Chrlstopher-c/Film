@@ -63,7 +63,7 @@ Le porte-charbon, qu'on appelle Talon parce qu'il rend chaque talon de crayon co
 | Son | Grincement du rochet, claquement sourd de la remise en place |
 | Défaillance | Câble givré : la lanterne reste en bas, à hauteur de tête, et brûle à découvert |
 
-La plaque au pied dit : « Mât sous tension. Ne pas s'adosser. » On s'y adosse quand même : il est tiède. Au-delà de 40 m (K-V05), à l'Étage de Cendre, on ne voit plus la lanterne, seulement une boule de brouillard blanc.
+La plaque au pied dit : « Mât sous tension. Ne pas s'adosser. » On s'y adosse quand même : il est tiède. Au-delà de 90 m à l'Étage de Cendre, 40 en Purge (K-V05), on ne distingue plus la lanterne, seulement une boule de brouillard blanc.
 
 ### ENE-ELEC-ECL-04 Lampe à filament de brai
 

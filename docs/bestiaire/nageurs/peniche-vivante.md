@@ -4,7 +4,7 @@
 Péniche vivante, famille des Nageurs (K-B07), code BES-NAG-PEN.
 
 ## 2. Métier, et pourquoi cette forme
-Elle porte le charbon, la ferraille et les pièces brutes à travers les canaux. Une charge de 180 t ne se pousse pas sur une eau étroite avec une roue : le remous ronge les quais et la roue patine. La Péniche se **hale elle-même** sur une chaîne posée au fond du canal. Elle la prend à l'étrave, la fait tourner sur un barbotin au cœur de sa coque, la relâche à la poupe. Elle avale sa route (R-B03).
+Elle porte le charbon, la ferraille et les pièces brutes à travers les canaux. Une charge de 180 t ne se pousse pas sur une eau étroite avec une roue : le remous ronge les quais et la roue patine. La Péniche se **hale elle-même** sur une chaîne posée au fond du canal. Elle la prend à l'étrave, la fait tourner sur un barbotin au milieu de sa coque, la relâche à la poupe. Elle avale sa route (R-B03).
 
 Le reste suit : coque à fond plat et flancs droits, pour porter ; un écubier d'étrave et un écubier de poupe, bordés de bronze ; une timonerie basse qui passe sous les ponts.
 
@@ -27,7 +27,7 @@ Un long parallélépipède noir au ras de l'eau, un monticule de charbon à la c
 
 **Traction.** L'eau repart vers l'arrière le long de la coque : vitesse relative 1,2 / (1 − 0,23) = 1,56 m/s. Résistance R = ½ × 1 000 × 0,5 × 8,2 × 1,56² = 5 kN (coefficient 0,5, local). Puissance au barbotin : 5 × 1,2 / 0,7 = 8,6 kW. Au démarrage, 235 t à 0,05 m/s² ajoutent 11,8 kN, soit 16,8 kN à la chaîne.
 
-**Charbon.** 3,7 kg par kWh mécanique (rendement 40 %, K-E04, et 7 kg de vapeur par kilogramme de charbon, local) : 37 kg/h à 10 kW, 440 kg pour douze heures, soit 55 th au seau de 12 kg (K-A09, local). Cela pèse 0,24 % de sa cargaison. À ce tonnage, les 5 760 t quotidiennes de la Chaudière-mère (K-N02) demanderaient 32 péniches par jour ; les rails portent le reste.
+**Charbon.** 3,7 kg par kWh mécanique (rendement 40 %, K-E04, et 7 kg de vapeur par kilogramme de charbon, local) : 37 kg/h à 10 kW, 440 kg pour douze heures, soit 132 th au détail, en seaux de 5 kg à 1,5 th (K-A09). Cela pèse 0,24 % de sa cargaison. À ce tonnage, les 5 760 t quotidiennes de la Chaudière-mère (K-N02) demanderaient 32 péniches par jour ; les rails portent le reste.
 
 ## 5. Anatomie
 

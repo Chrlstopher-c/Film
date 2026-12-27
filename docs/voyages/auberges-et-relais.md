@@ -3,7 +3,7 @@
 `VOY-AUB` · Ce qui attend le voyageur entre deux trains, entre deux cargos, au bord d'une bande : un robinet, une niche, quelqu'un qui tient la clé.
 
 ## Principe et cause
-Un voyageur arrêté perd sa chaleur comme un autre, et plus vite s'il n'a pas de paroi : 140 W dehors par −9 °C (K-E08), 39 W dans une alcôve chauffée et couverte ([logis](../vie-quotidienne/logis-et-voisinage.md)). Le relais vend les watts qu'il retient. Le long du [rail](rail-transcontinental.md), la compagnie impose un poste tous les 16 km au plus (K-G01) ; une auberge ajoute à ce poste des alcôves, une remise pour les bagages, et la surveillance.
+Un voyageur arrêté perd sa chaleur comme un autre, et plus vite s'il n'a pas de paroi : 173 W dehors par −9 °C (K-E08), 39 W dans une alcôve chauffée et couverte ([logis](../vie-quotidienne/logis-et-voisinage.md)). Le relais vend les watts qu'il retient. Le long du [rail](rail-transcontinental.md), la compagnie impose un poste tous les 16 km au plus (K-G01) ; une auberge ajoute à ce poste des alcôves, une remise pour les bagages, et la surveillance.
 
 Le charbon coûte peu plus cher loin de la mine : le transporter sur 1 000 km en brûle 3 %. La nuit, elle, coûte bien plus : 2 th à Hautfourneau (K-A09), 3 th à Dernier-Robinet (local). La différence tient au monopole. Au bout d'une ligne, il n'y a qu'une porte.
 

@@ -4,7 +4,7 @@ Domaine [Langues, noms et mesures](README.md). Constantes : K-E03, K-C04, K-T03,
 
 ## Principe et cause
 
-Il n'y a aucun fil pour la voix et la brume de l'Étage de Cendre arrête l'œil à 40 m (K-V05). Il reste le métal, la vapeur et la lumière. Le choc dans l'acier court à environ 5 100 m/s et franchit six rues, le son dans l'air à 326 m/s à −9 °C, la lumière va partout où la suie la laisse passer. Chaque signal a un coût : crier par la vapeur consomme la réserve qu'on voulait garder pour marcher.
+Il n'y a aucun fil pour la voix et la brume de l'Étage de Cendre arrête l'œil à 90 m, 40 en Purge (K-V05). Il reste le métal, la vapeur et la lumière. Le choc dans l'acier court à environ 5 100 m/s et franchit six rues, le son dans l'air à 326 m/s à −9 °C, la lumière va partout où la suie la laisse passer. Chaque signal a un coût : crier par la vapeur consomme la réserve qu'on voulait garder pour marcher.
 
 ## Comment ça marche
 
@@ -53,7 +53,7 @@ Les signaux sont le seul langage que la Fonderie ne sait pas lire en entier, et 
 
 ## Vu depuis Hautfourneau
 
-La ville entière sonne : sirènes, sifflets à la hausse de Verrière, coups dans les murs, couronnes blanches en file devant les postes. Aux Galeries, où nulle lumière ne porte loin, on parle par les tuyaux et les enfants de moule apprennent les trois coups avant leur nom. Aux Presses, les guetteurs d'Étincelle frappent les lueurs de Creuset vers les parieurs d'en bas. Le Fanal, sur la Scorie, est le signal le plus lointain : éteint, un accident.
+La ville entière sonne : sirènes, sifflets à la hausse de Verrière, coups dans les murs, couronnes blanches en file devant les postes. Aux Galeries, où nulle lumière ne porte loin, on parle par les tuyaux et les petites coulées apprennent les trois coups avant leur nom. Aux Presses, les guetteurs d'Étincelle frappent les lueurs de Creuset vers les parieurs d'en bas. Le Fanal, sur la Scorie, est le signal le plus lointain : éteint, un accident.
 
 ## À l'image
 

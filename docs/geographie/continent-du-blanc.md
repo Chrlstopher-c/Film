@@ -10,7 +10,7 @@ La surface est d'environ 18 millions de km² (local). Avec l'inclinaison retenue
 ## Comment ça marche
 Des champs de miroirs orientables concentrent la lumière sur une tour noire où fond un sel. Ce sel chaud, à 500 °C (local), est stocké dans des puits creusés dans la roche et garnis de brique et de laine de laitier. Le jour, on charge les puits ; la nuit, on les vide en vapeur. Un monastère se juge à son volume de puits : celui qui en manque avant le retour du Foyer éteint des corps, les plus jeunes d'abord ou les plus vieux, selon sa règle.
 
-La frontière thermique est ici brutale. À −55 °C, un gabarit commun perd son accumulateur en 2 h 40 environ au lieu de 3 h 20 (K-E09), soit 13 km de marche ; avec une bise de tempête qui double la perte, 7 km (local). Les monastères sont donc reliés par des galeries sous la glace, chauffées par les retours de condensats, avec un poste tous les 5 km. En surface, on circule dans des traîneaux à foyer (K-B04) ou l'on ne circule pas.
+La frontière thermique est ici brutale. À −55 °C, un gabarit commun nu perd son accumulateur en 2 h 10 environ, contre 2 h 40 à −9 °C (K-E09) : 11 km de marche, 13 avec un matelas de passage ; avec une bise de tempête qui double la perte, 5 à 7 km (local). Les monastères sont donc reliés par des galeries sous la glace, chauffées par les retours de condensats, avec un poste tous les 5 km. En surface, on circule dans des traîneaux à foyer (K-B04) ou l'on ne circule pas.
 
 L'accès depuis le Bassin se fait l'été par aérostat, ou par la mer Close, bras gelé de la Trempe, quand les brise-glace ouvrent une route. L'hiver, le Blanc ne parle que par feux et par miroirs.
 

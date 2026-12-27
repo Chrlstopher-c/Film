@@ -21,7 +21,7 @@ rue   sas    salle d'attente         | grille |  greffe         | dépôt
 - **Râtelier** : la charge tiédit le mur du fond.
 - **Lumière** : lampes à incandescence sur le 110 V (K-N07), basses, abat-jour d'émail vert. Elles éclairent le livret posé, jamais la face de celui qui lit.
 
-**Calcul de l'attente.** Une cuve immobile perd 140 W (K-E08), soit 504 kJ par heure : 0,31 charge, donc **0,31 th** (K-A01). Contester un report demande en moyenne quatre heures de banc (local) : 1,2 th, les trois quarts du déficit d'une journée (K-A07). La Fonderie a raison sur un point : chauffer la salle y attirerait tous les Ouvrés froids du quartier. Le résultat est qu'on conteste les grosses erreurs et qu'on paie les petites.
+**Calcul de l'attente.** Dans la salle froide, à +4 °C (local), une cuve immobile perd 160 W (K-E08), soit 576 kJ par heure : 0,35 charge, donc **0,35 th** (K-A01). Contester un report demande en moyenne quatre heures de banc (local) : 1,4 th, près des neuf dixièmes du déficit d'une journée (K-A07). La Fonderie a raison sur un point : chauffer la salle y attirerait tous les Ouvrés froids du quartier. Le résultat est qu'on conteste les grosses erreurs et qu'on paie les petites.
 
 **Calcul du râtelier.** Douze agents (local), deux caisses chacun (K-E10) : 24 caisses, en 8 lignes de 3 sur 110 V à 2,5 A (K-P03), soit 20 A et **2,2 kW**, le double d'un poste (K-P04). Une charge absorbe 460 Wh en 7 h (K-P05) : 11 kWh par jour si tous sortent.
 
@@ -63,7 +63,7 @@ rue   sas    salle d'attente         | grille |  greffe         | dépôt
 | Mouvement | Trois tiroirs ouverts à la fois ; le poinçon frappe toutes les 6 s |
 | Usure visible | Poignée du tiroir des « un an et plus » noire d'huile |
 | Son | Glissières, frappe du poinçon, lecture monocorde des matricules |
-| Défaillance | Tiroir 7 voilé depuis 91 : elle classe ces dettes à la main, avec un mois de retard |
+| Défaillance | Tiroir 7 voilé depuis 91 : elle classe ces dettes à la main, avec une fournée de retard |
 
 Elle est endettée elle aussi et s'acquitte à son propre guichet, devant elle-même.
 
@@ -145,4 +145,4 @@ Soufflet crevé : un coursier relève les yeux à pied. Courant coupé : on poin
 [Générateurs](../../production/pipeline/generateurs-parametriques.md) : tiroirs, plaques, glissières. Lumière froide partout, ambre dans le seul caisson (R-V02). Plan idéal : du banc, à hauteur de débiteur, le givre sur la grille au premier plan, Clotilde tiède derrière la vitre.
 
 ## Un détail qui raconte
-Une place du banc porte 0,2 mm de moins de peinture que les autres, côté porte du greffe. Un vieux porteur y revient chaque jour de chôme depuis deux ans pour un report faux de 1 th. Il repart toujours avant son tour : à la quatrième heure, il a déjà perdu plus que ce qu'il réclame.
+Une place du banc porte 0,2 mm de moins de peinture que les autres, côté porte du greffe. Un vieux porteur y revient chaque jour de chôme depuis deux ans pour un report faux de 1 th. Il repart toujours avant son tour : après trois heures, il a déjà perdu plus que ce qu'il réclame.

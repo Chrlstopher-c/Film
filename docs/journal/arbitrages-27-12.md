@@ -26,9 +26,13 @@ Chaque ligne tranche une contradiction relevée par les relectures. La valeur de
 | 20 | Voix | seize anches, seize notes ; un accord de plus de quatre demande plusieurs corps |
 | 21 | Rabotage des cylindres | 0,05 mm au rayon par passe : Ø 24 devient Ø 22,4 après seize |
 | 22 | Multiplicateur | 1 coup/s en travail courant, 3 coups/s à pleine force |
-| 23 | Pleine force | K-E06 reste 160 s, cumulées sur une charge avec des repos : 77 s d'une traite, le reste revient quand l'eau chaude rebout |
+| 23 | Effort sur une charge | 77 s à pleine force ou 160 s à mi-force. Les « 160 s cumulées avec repos » étaient fausses : sans chaleur ajoutée, la pression ne remonte pas |
 | 24 | Horaires du 0417 | quart de nuit, 18 h à 6 h ; il occupe l'alcôve de 7 h à 17 h |
 | 25 | « Trois-Coups » | nom du pigeon télégraphe ; la presse démolie s'appelle « la Bègue » |
 | 26 | Ferrand Pointe-Haute | mort sur la Scorie ; il a donc quitté la planète |
 | 27 | Visibilité | 90 m dans la rue, 40 m en Purge, 200 m aux Presses, 3 km à la Verrière |
 | 28 | Lampes du jeu | les candelas de l'atelier sont des unités de réglage de l'image, sans valeur de canon |
+| 29 | Froid dehors | un corps nu tient 2 h 40 à −9 °C, soit 13 km ; sous un matelas de passage en laine de laitier, 3 h 20, soit 16 km. La Ligne Froide (K-G01) est réglée sur le matelas : qui part nu tombe 3 km avant |
+| 30 | Fosse des grands corps | dix coulées par jour en châssis de sable, au sol de la halle voisine de la rotonde ; un grand corps refroidit trois jours dans sa fosse, trente fosses tournent |
+| 31 | Charbon des compagnies | une coque ou un atelier de compagnie paie au carreau, 200 th/t ; un indépendant paie au détail, 300 th/t |
+| 32 | Coke de coulée | 9 kg par corps neuf coulé en fonte récente ; 29 kg quand il faut d'abord refondre et affiner un mort |

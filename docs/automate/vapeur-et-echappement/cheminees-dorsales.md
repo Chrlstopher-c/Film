@@ -6,7 +6,7 @@ Sous-système : [circuit vapeur](README.md). Règles : R-M01, R-M09, R-V01, R-V0
 
 Trois cheminées, trois causes de vapeur, trois voix (K-C06). Le fer rejette ce que les pistons ont utilisé : il dit l'effort. Le cuivre ne s'ouvre que si l'accumulateur dépasse sa tare : il dit le danger. Le laiton rend le trop-plein et l'air du condenseur : il dit le repos. Un spectateur qui a vu la machine dix minutes sait, de dos et dans le brouillard, ce qu'elle est en train de vivre.
 
-Cinq questions (R-M01). Source : vapeur des pistons, de la soupape et du condenseur. Transformation : détente à l'air libre. Mouvement : deux clapets. Rejet : panache, bruit, gouttes. Entretien : ramonage à la brosse d'acier chaque semaine.
+Cinq questions (R-M01). Source : vapeur des pistons, de la soupape et du condenseur. Transformation : détente à l'air libre. Mouvement : deux clapets. Rejet : panache, bruit, gouttes. Entretien : ramonage à la brosse d'acier à chaque cinquaine.
 
 ## Principe et calcul
 
@@ -73,7 +73,7 @@ Cinq questions (R-M01). Source : vapeur des pistons, de la soupape et du condens
 | Liaison | Vissée en sortie de la soupape, collier sur la platine, trou de vidange Ø 1,5 au point bas |
 | Mouvement | Fixe |
 | Usure visible | Lèvre noire, coulure verte sous le trou de vidange |
-| Son | Muette ; puis cri à 3 000 Hz, audible à travers la brume bien au-delà des 40 m de vue (K-V05) |
+| Son | Muette ; puis cri à 3 000 Hz, audible à travers la brume bien au-delà des 90 m de vue dans la rue, 40 en Purge (K-V05) |
 | Défaillance | Vidange bouchée : de l'eau stagne, le premier cri est un gargouillis et un crachat |
 
 ### AUT-VAP-CHEMIN-05 Cheminée de laiton
@@ -97,7 +97,7 @@ Cinq questions (R-M01). Source : vapeur des pistons, de la soupape et du condens
 | Matière | Fils d'acier torsadés, âme en fil double, anneau de laiton |
 | Cotes (mm) | Tête Ø 22 × 60 ; tige 480 ; fil Ø 0,3 |
 | Liaison | Glissée dans deux brides sous la platine |
-| Mouvement | Va-et-vient à la main, une fois par semaine |
+| Mouvement | Va-et-vient à la main, une fois par cinquaine |
 | Usure visible | Fils couchés d'un côté, noirs à la base |
 | Son | Frottement rêche, puis chute d'écailles de suie |
 | Défaillance | Tête cassée dans le tube : contre-pression, à extraire avec un crochet |

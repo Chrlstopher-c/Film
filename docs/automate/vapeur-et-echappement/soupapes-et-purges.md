@@ -6,7 +6,7 @@ Sous-système : [circuit vapeur](README.md). Règles : R-M01, R-M08, R-M09, R-M1
 
 L'accumulateur contient 6,5 kg d'eau à 201 °C sous 16 bar (K-E01) dans le dos d'un Ouvré qui travaille devant des foyers. Cet ensemble l'empêche d'éclater et permet de savoir ce qu'il contient : une soupape tarée à 17 bar, un bouchon fusible, un manomètre, des robinets d'épreuve, des purges et une vanne d'isolement (R-M10).
 
-Cinq questions (R-M01). Source : pression de l'accumulateur. Transformation : ressort, métal fusible, tube qui se déforme. Mouvement : clapet, aiguille, boisseaux. Rejet : sifflement, boues, eau chaude. Entretien : purge chaque matin, épreuve et plombage par la Fonderie chaque saison.
+Cinq questions (R-M01). Source : pression de l'accumulateur. Transformation : ressort, métal fusible, tube qui se déforme. Mouvement : clapet, aiguille, boisseaux. Rejet : sifflement, boues, eau chaude. Entretien : purge à chaque arrêt au poste, épreuve et plombage par la Fonderie chaque saison.
 
 ## Principe et calcul
 
@@ -20,9 +20,9 @@ Cinq questions (R-M01). Source : pression de l'accumulateur. Transformation : re
 
 **Prix d'un cri.** Redescendre de 17 à 16,3 bar vaporise 6,5 × (871,9 − 862,6) / 1 928 = 31 g d'eau (table, local). Au tarif du therme (K-A01), 0,03 th. Un chauffeur qui tourne le dos à une porte de foyer juste après sa recharge chauffe sa cuve à travers les 25 mm de laine de laitier (K-E08) : avec une tôle à 400 °C, environ 190 W entrent (local). Il faut 94 kJ pour passer de 16 à 17 bar : il crie au bout de 8 minutes. Les anciens travaillent de face et s'écartent toutes les 5 minutes.
 
-**Enveloppe.** Cuve Ø 160 (K-E07), acier riveté 3 mm : σ = p D / (2 t). Aux 16 bar effectifs de la tare, σ = 1,6 × 160 / 6 = 43 MPa ; avec un joint riveté à 0,6, 71 MPa, pour une limite de 250 MPa (local) : coefficient 3,5.
+**Enveloppe.** Cuve Ø 160 (K-E07), acier riveté 3 mm : σ = p D / (2 t). Aux 16 bar effectifs de la tare, σ = 1,6 × 160 / 6 = 43 MPa ; avec un joint riveté à 0,7, 61 MPa, pour une limite de 250 MPa (local) : coefficient 4,1.
 
-**Second rempart.** Si la soupape est calée, un bouchon fusible étain-argent fond à 221 °C (local), température de l'eau vers 23,5 bar. Le coefficient est alors encore de 2,5. Un disque de cuivre aurait dû n'avoir que 0,03 mm pour céder là : trop fragile pour un dos qui cogne des portes, d'où le choix de la chaleur plutôt que de la tôle.
+**Second rempart.** Si la soupape est calée, un bouchon fusible étain-argent fond à 221 °C (local), température de l'eau vers 23,5 bar. Le coefficient est alors encore de 2,9. Un disque de cuivre aurait dû n'avoir que 0,03 mm pour céder là : trop fragile pour un dos qui cogne des portes, d'où le choix de la chaleur plutôt que de la tôle.
 
 ## Pièces
 
@@ -92,8 +92,8 @@ Cuve pleine, l'eau monte à 375 mm ; vidée de sa charge, à 310. Le robinet bas
 | Matière | Robinets à boisseau de bronze, tringle commune en acier pour les cylindres |
 | Cotes (mm) | Purge Ø 4 ; purgeurs Ø 3 ; clé carrée de 9 (K-E14) |
 | Liaison | Point bas de la cuve, deux culasses et glace du multiplicateur ; becs dirigés derrière les talons |
-| Mouvement | Purge 1 s par matin ; purgeurs ouverts les premiers coups |
-| Usure visible | Bitume brûlé sur le sol de l'alcôve, becs blanchis |
+| Mouvement | Purge de 2 s avant chaque injection, environ 0,35 kg, pour rendre les 2,8 kg de trop par jour ; purgeurs ouverts les premiers coups |
+| Usure visible | Bitume brûlé sur la dalle du poste, becs blanchis |
 | Son | Souffle rageur, gouttes qui crépitent |
 | Défaillance | Purgeurs oubliés fermés : l'eau incompressible bloque un piston et fend une culasse |
 
@@ -110,14 +110,14 @@ Un cylindre froid de 3 kg porté de -9 à 150 °C (local) condense environ 110 g
 | Mouvement | Manœuvre lente à la main |
 | Usure visible | Un rayon tordu, peinture rouge usée |
 | Son | Couinement, puis choc sourd au siège |
-| Défaillance | Volant grippé : impossible de réparer sans laisser la cuve refroidir 3 h 20 (K-E09) |
+| Défaillance | Volant grippé : impossible de réparer sans laisser la cuve refroidir 3 h 20 en atelier (K-E09) |
 
 ## Montage dans l'ordre
 
 1. Visser le bouchon fusible et la purge sur la cuve vide, filets garnis de graphite.
 2. Poser la soupape, puis la vanne d'isolement et les robinets d'épreuve.
 3. Former la queue-de-cochon, la remplir d'eau, visser le manomètre.
-4. Éprouver à l'eau froide à 24 bar (local), bouchon fusible remplacé par un tampon.
+4. Éprouver à l'eau froide à 25 bar (local), bouchon fusible remplacé par un tampon.
 5. Tarer à chaud contre le manomètre étalon, plomber, frapper la date sur le capot (R-S02).
 
 ## Pannes et réparation de fortune

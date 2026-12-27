@@ -61,7 +61,7 @@ Une tige d'acier seule s'allonge de 11 millionièmes par degré : entre −9 et 
 | Son | Cliquet rapide, à la relève seulement |
 | Défaillance | Plomb brisé : l'horloge est déclarée fausse et le témoin suspect |
 
-C'est la pièce du crime. 80 mm de longueur en trop ou en moins changent la marche de 1 %. À la relève du matin, le Régleur descend la lentille de 160 mm ; à celle du soir, il la remonte d'autant. La journée « de 12 heures » dure alors **12 h 07**, la nuit 11 h 53, et le compte des 24 heures reste juste. Aucun ciel ne le dément : à l'Étage de Cendre on voit à 40 m (K-V05), et les [constellations](../../cosmos/ciel-constellations-et-calendrier.md) ne donnent l'heure qu'au quart près. Les Ouvrés règlent leur balancier (K-C05) sur la Vieille : ils comptent avec le mensonge.
+C'est la pièce du crime. 80 mm de longueur en trop ou en moins changent la marche de 1 %. À la relève du matin, le Régleur descend la lentille de 160 mm ; à celle du soir, il la remonte d'autant. La journée « de 12 heures » dure alors **12 h 07**, la nuit 11 h 53, et le compte des 24 heures reste juste. Aucun ciel ne le dément : à l'Étage de Cendre on voit à 90 m (K-V05), et les [constellations](../../cosmos/ciel-constellations-et-calendrier.md) ne donnent l'heure qu'au quart près. Les Ouvrés règlent leur balancier (K-C05) sur la Vieille : ils comptent avec le mensonge.
 
 ### BES-FIX-HORL-03 Échappement et rouage
 

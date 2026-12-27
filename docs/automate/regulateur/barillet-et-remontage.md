@@ -103,8 +103,8 @@ Un chauffeur posté 12 h à sa grille piétine et marche peu : il finit ses jour
 
 ## Pannes et réparation de fortune
 - Pas de clé : une clé à molette ouverte à 9, ou l'entraide ; prêter sa clé est une politesse qui engage.
-- Lame cassée près de l'œil : repercer au rouge et raccourcir ; on perd une demi-heure de réserve par 7 cm.
-- Flexible rompu : le déposer et remonter à la clé matin et soir.
+- Lame criquée près de l'œil, vue à l'entretien : casser à la crique, repercer au rouge et raccourcir ; on perd une demi-heure de réserve par 7 cm. Rompue en service, elle tue.
+- Flexible rompu : le déposer et remonter à la clé au début et à la fin de chaque quart.
 
 ## Pour la 3D
 - Ressort : spirale paramétrique dont le rayon suit la réserve ; visible joue démontée.
@@ -112,4 +112,4 @@ Un chauffeur posté 12 h à sa grille piétine et marche peu : il finit ses jour
 - Animation : clé 1 tr/s, crécelle ; tambour fixe à l'échelle d'un plan ; flexible qui tressaille à chaque pas.
 
 ## Un détail qui raconte
-Sous le volet de nuque, une encoche à la lime par nuit où le 0417 est tombé à moins d'une heure de réserve. Il y en a onze. Les trois premières sont d'une autre lime, plus grosse, et le volet est pourtant neuf : quelqu'un a reproduit, de mémoire, un compte qu'il tenait ailleurs.
+Sous le volet de nuque, une encoche à la lime pour chaque fois que le 0417 est tombé à moins d'une heure de réserve. Il y en a onze. Les trois premières sont d'une autre lime, plus grosse, et le volet est pourtant neuf : quelqu'un a reproduit, de mémoire, un compte qu'il tenait ailleurs.

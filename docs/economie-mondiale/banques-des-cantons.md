@@ -36,7 +36,7 @@ Serrer le frein d'un bloc au nom d'un État et poser un cadenas à deux clés, l
 
 ## Contradiction
 
-La neutralité est une promesse de capacité : « tous les poids se relèvent ». La Tournante la rompt en silence, et la Syndique est la seule à tenir le frein. La Fonderie dépose à Clairance pour payer ses achats étrangers, car le therme ne franchit pas la frontière. Si les puissances apprennent que 1 poids sur 14 peut un matin ne pas être à sa place (190 sur 2 700), elles viendront la même fournée réclamer le leur. Les blocs descendus ensemble donneraient plus que les câbles ne transmettent, ceux restés bas rendraient moins que leur poinçon, et il faudrait des semaines d'eau pour relever les autres. Les Coupeurs savent comment on tranche un brin ; la Syndique sait comment on lâche un frein.
+La neutralité est une promesse de capacité : « tous les poids se relèvent ». La Tournante la rompt en silence, et la Syndique est la seule à tenir le frein. La Fonderie dépose à Clairance pour payer ses achats étrangers, car le therme ne franchit pas la frontière. Si les puissances apprennent que 1 poids sur 14 peut un matin ne pas être à sa place (190 sur 2 700), elles viendront la même fournée réclamer le leur. Les blocs descendus ensemble donneraient plus que les câbles ne transmettent, ceux restés bas rendraient moins que leur poinçon, et il faudrait des cinquaines d'eau pour relever les autres. Les Coupeurs savent comment on tranche un brin ; la Syndique sait comment on lâche un frein.
 
 ## Vu depuis Hautfourneau
 

@@ -79,7 +79,7 @@ La cheville emmagasine le poids qui bascule vers l'avant et le rend au départ d
 | Cotes (mm) | 6 pièces, filet 1/4 à 55° (K-M05), saillie 8, tête carrée 8 |
 | Liaison | Taraudages bouchés de graisse, serrage à la clé |
 | Mouvement | Aucun |
-| Usure | Pointe arrondie en trois semaines (local), tête marquée par la clé |
+| Usure | Pointe arrondie en une fournée (local), tête marquée par la clé |
 | Son | Crissement sur la pierre, cliquetis sur les grilles |
 | Défaillance | Crampon perdu : glissade, et un taraudage qui se remplit de glace |
 

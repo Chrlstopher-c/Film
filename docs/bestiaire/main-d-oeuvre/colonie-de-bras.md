@@ -40,7 +40,7 @@ Deux rangées de bras minces et identiques, courbés vers le même point comme l
 
 ### BES-BRAS-COLO-03 Le fléau des voix
 - **Matière et cotes** : arbre creux de laiton sur couteaux, 40 ressorts spiraux égaux de 0,5 N·m chacun, came de déclic.
-- **Fonction** : pour changer d'ouvrage, chaque bras tend ou non son ressort. Au-delà de 10,5 N·m, 21 voix, la came tombe et toute la table change de planche. Les couples s'additionnent sur l'arbre : le vote se compte tout seul.
+- **Fonction** : pour changer d'ouvrage, chaque bras tend ou non son ressort. Dès 10,5 N·m, soit 21 voix, la came tombe et toute la table change de planche. Les couples s'additionnent sur l'arbre : le vote se compte tout seul.
 - **Son** : montée de cliquets un à un, puis un coup de gong.
 - **Usure et panne** : un ressort fatigué pèse moins : ce bras est ignoré sans que nul le sache. Le frottement doit rester sous une voix.
 
@@ -71,7 +71,7 @@ Deux rangées de bras minces et identiques, courbés vers le même point comme l
 La peur replie les bras vers le mur, chaque rangée tournant le dos à l'autre. La joie est la vague. La fatigue est un vote qui n'atteint plus 21 voix : personne ne veut rien, et l'ancien ouvrage continue.
 
 ## 7. Comportement, langage, vie sociale
-Entre eux, les quarante ne se parlent presque pas : ils sont la phrase. Avec les autres Bras, l'un d'eux, désigné par le fléau, frappe sur la poutre ; les voisins disent que la Colonie parle « au pluriel et en retard ». Chaque bras garde pourtant une fantaisie que la table n'enclenche pas : un doigt qui tambourine, un objet ramassé. Quand on en remplace un, les 39 autres lui apprennent son geste en lui guidant le poignet, plusieurs semaines durant. Le [syndicat des Bras](../../societe/factions/syndicat-des-bras.md) la courtise : compte-t-elle pour une voix ou pour quarante ?
+Entre eux, les quarante ne se parlent presque pas : ils sont la phrase. Avec les autres Bras, l'un d'eux, désigné par le fléau, frappe sur la poutre ; les voisins disent que la Colonie parle « au pluriel et en retard ». Chaque bras garde pourtant une fantaisie que la table n'enclenche pas : un doigt qui tambourine, un objet ramassé. Quand on en remplace un, les 39 autres lui apprennent son geste en lui guidant le poignet, plusieurs cinquaines durant. Le [syndicat des Bras](../../societe/factions/syndicat-des-bras.md) la courtise : compte-t-elle pour une voix ou pour quarante ?
 
 ## 8. Trois individus
 Trois membres, car la Colonie de la halle des Presses a aussi ses personnes.
@@ -80,7 +80,7 @@ Trois membres, car la Colonie de la halle des Presses a aussi ses personnes.
 - **Le Quarante**, au bout de l'arbre. Arrivé en retard sur tout, il a fait de son accent une manière : on le reconnaît à l'oreille, et il est le seul à dire « je ».
 
 ## 9. Pannes et mort
-Limaille dans la table (les [rats de laiton](../menuaille/rats-de-laiton.md) sont tolérés pour cela), ressort de voix détendu, palier chaud. Réparation de fortune : brider une tringle au fil de laiton, ce qui isole un bras qui travaille alors à la main, à contretemps. La Colonie meurt par morceaux : au-delà de 20 bras perdus, le vote est impossible et la table reste sur sa dernière planche, que les survivants rejouent sans pièce, jusqu'au dernier ressort.
+Limaille dans la table (les [rats de laiton](../menuaille/rats-de-laiton.md) sont tolérés pour cela), ressort de voix détendu, palier chaud. Réparation de fortune : brider une tringle au fil de laiton, ce qui isole un bras qui travaille alors à la main, à contretemps. La Colonie meurt par morceaux : dès 20 bras perdus, le vote est impossible et la table reste sur sa dernière planche, que les survivants rejouent sans pièce, jusqu'au dernier ressort.
 
 ## 10. Pour la 3D
 Générateurs : un seul bras paramétrique instancié 40 fois avec usure selon la position (R-B07), arbre, tringles et encoches. Animation : une horloge commune pilotant tous les cycles, décalage de 0 à 4,7 ms le long de l'arbre, vague volontairement exagérée à l'écran (local). Plan idéal : descente sous le plancher pendant un vote, les cliquets se comptent, le gong tombe, et au-dessus quarante poignets partent ensemble.

@@ -22,7 +22,7 @@ Les corps de fer noir de série III ont une oreille d'un seul accord, à 251 Hz 
 
 ### LAN-ARG-03 La bouche mouillée
 
-Dans les Galeries, près de l'eau, la condensation colle les clapets. Les consonnes traînent, les voyelles s'allongent en soupirs. Les Mouillés des Écluses y ont apporté leur syntaxe de marée, et les enfants de moule des Galeries disent « à la montante » sans avoir vu la mer. La Verrière les imite pour rire ; ceux d'en bas ne rient pas.
+Dans les Galeries, près de l'eau, la condensation colle les clapets. Les consonnes traînent, les voyelles s'allongent en soupirs. Les Mouillés des Écluses y ont apporté leur syntaxe de marée, et les petites coulées des Galeries disent « à la montante » sans avoir vu la mer. La Verrière les imite pour rire ; ceux d'en bas ne rient pas.
 
 ### LAN-ARG-04 Le silence de la Verrière
 

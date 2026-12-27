@@ -119,4 +119,4 @@ La roue a 15 dents. Chaque dent passe par les deux palettes, une oscillation ent
 - Animation : sinusoïde à 2,5 Hz, amplitude pilotée par la réserve ; à 24 images/s, 9,6 images par période, flou de mouvement obligatoire sur les vis. Roue : saut de 12° toutes les 0,2 s.
 
 ## Un détail qui raconte
-La 7e vis de la jante est en fer noir. Une vis de laiton avait été perdue au montage des deux moitiés ; l'assembleur l'a remplacée par une vis prise sur le balancier retiré de la série III, puis l'a limée jusqu'au même poids. Il reste de l'autre horloge ce seul gramme, qui passe cinq fois par seconde devant le hublot.
+La 7e vis de la jante est en fer noir. Une vis de laiton avait été perdue au montage des deux moitiés ; l'assembleur l'a remplacée par une vis prise sur le balancier retiré de la série III, puis l'a limée jusqu'au même poids. Il reste de l'autre horloge ce dixième de gramme, qui passe cinq fois par seconde devant le hublot.

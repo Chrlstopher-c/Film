@@ -41,7 +41,7 @@ flowchart LR
 
 | Code | Croissance | Ce qui la fait grandir | Vitesse | Où (K-V02) | Fiche |
 |---|---|---|---|---|---|
-| BES-FLO-JARD | Parterre thermométrique, loué | Commande de l'atelier ; bilames et ressort | Aucune pousse, un tour par semaine | Verrière | [jardins-de-la-verriere.md](jardins-de-la-verriere.md) |
+| BES-FLO-JARD | Parterre thermométrique, loué | Commande de l'atelier ; bilames et ressort | Aucune pousse, un tour par cinquaine | Verrière | [jardins-de-la-verriere.md](jardins-de-la-verriere.md) |
 | BES-FLO-MOUS | Croûtes de sel, rouille, givre | Fuite qui s'évapore ou gèle | 0,4 mm par jour de sel, 2,4 de givre (local) | Toutes, surtout Cendre et Galeries | [mousses-de-condensation.md](mousses-de-condensation.md) |
 | BES-FLO-LIER | Réseau de tuyaux rajoutés | Prises et contournements | 3 m par réparation (local) | Étage de Cendre, Presses | [lierre-de-tuyaux.md](lierre-de-tuyaux.md) |
 | BES-FLO-CHAM | Cônes et dômes de cendre | Gouttes, courants d'air, braise | 5 mm par jour (local) | Galeries | [champignons-de-cendre.md](champignons-de-cendre.md) |

@@ -20,14 +20,14 @@ Une tête piquée du nez, chaudière de travers et cheminée penchée. Trois cai
 | Masse | 48 t à vide, 88 t chargé (local) |
 | Charge utile | 40 t de houille |
 | Énergie | foyer, charbon pris sur la charge |
-| Puissance | 235 kW en rampe, 300 kW de pointe (local) |
+| Puissance | 235 kW en rampe, 270 kW de pointe (local) |
 | Vitesse | 7 km/h en rampe, 18 à plat |
-| Autonomie | soute de 1 t, soit environ 16 montées |
+| Autonomie | soute de 1 t, soit environ 13 montées |
 | Débit | 30 rotations par jour, 1 200 t (local) |
 
 **Rampe.** F = 88 000 × 9,81 × (0,12 + 0,005) = 108 kN. À 2 m/s : 216 kW sur les pignons ; deux engrènements à 96 % (K-M04) demandent 234 kW au moteur.
 
-**Charbon.** Rendement global 8 % (local), 29 MJ/kg : 357 kg à l'heure à 230 kW. Une rampe de 1,2 km, soit 144 m de dénivelé, dure 10 min et brûle 60 kg, 0,15 % de ce qu'il porte.
+**Charbon.** Rendement global 8 % (local), 24 MJ/kg : 441 kg à l'heure à 235 kW. Une rampe de 1,2 km, soit 144 m de dénivelé, dure 10 min et brûle 74 kg, 0,18 % de ce qu'il porte.
 
 **Dent.** Deux pignons de traction se partagent l'effort : 54 kN chacun. Module 20, largeur 120, facteur de forme 0,31 (local) : σ = 54 000 / (0,12 × 0,02 × 0,31) = 73 MPa. Large marge pour de l'acier.
 
@@ -130,7 +130,7 @@ Sans cette pente, l'eau se déplacerait de 48 cm sur les 4 m et laisserait un bo
 
 ## 6. Expression
 
-Quatre canaux (R-B05) : **sifflet** grave, **choc d'attelages** du bout à l'autre, **lueur du foyer** par la porte ajourée, **portes de benne** qu'il entrouvre, **cadence** des dents.
+Cinq canaux (R-B05) : **sifflet** grave, **choc d'attelages** du bout à l'autre, **lueur du foyer** par la porte ajourée, **portes de benne** qu'il entrouvre, **cadence** des dents.
 
 - **Peur** : toutes les griffes abattues d'un coup, soupapes hurlantes.
 - **Joie** : un choc d'attelage qui parcourt la rame aller et retour.

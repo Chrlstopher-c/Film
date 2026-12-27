@@ -75,7 +75,7 @@ Un coude énorme plié en V sous une poutre, comme une équerre suspendue. En ba
 La peur fige le poignet, tenailles closes. La joie est une double frappe inutile après le dernier coup. La fatigue retarde la cadence d'un quart de temps.
 
 ## 7. Comportement, langage, vie sociale
-Le couple tenant et frappeur ne se sert presque pas de la poutre : le métal entre eux suffit, un coup long veut dire « tourne », deux rebonds « assez ». Séparés, ils forgent mal pendant des semaines. Les autres Bras les jugent hautains. La nuit, chacun oscille en sens inverse de l'autre pour que la poutre vibre moins, et celui dont le ressort baisse tape une fois, faiblement : l'autre sort la clé.
+Le couple tenant et frappeur ne se sert presque pas de la poutre : le métal entre eux suffit, un coup long veut dire « tourne », deux rebonds « assez ». Séparés, ils forgent mal pendant des fournées. Les autres Bras les jugent hautains. La nuit, chacun oscille en sens inverse de l'autre pour que la poutre vibre moins, et celui dont le ressort baisse tape une fois, faiblement : l'autre sort la clé.
 
 ## 8. Trois individus
 - **Grand-Serrage**, tenant, série VII, forge des Presses. Il a perdu son frappeur à la refonte et garde sa masse accrochée à sa platine ; aucun nouveau partenaire ne la lui fait décrocher.

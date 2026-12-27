@@ -17,7 +17,7 @@ Une très longue poutre en treillis, horizontale, plus fine au nez. Trois portiq
 | Charge | travée de 30 × 10 m, 180 t |
 | Puissance | 110 kW installés, 35 kW en moyenne |
 | Vitesse | lancement 0,05 m/s ; une travée par jour |
-| Autonomie | soute de 4 t : trois jours |
+| Autonomie | soute de 4 t : deux jours et demi |
 
 **Lancement.** Appuis arrière à 10 m et central à 40 m, comptés depuis la queue. Le nez dépasse de 32 m. Centre de masse : (300 × 36 + 140 × 8) / 440 = **27,1 m**, soit 12,9 m en arrière de l'appui central. Il ne peut pas basculer tant que la maison est en queue.
 
@@ -25,7 +25,7 @@ Une très longue poutre en treillis, horizontale, plus fine au nez. Trois portiq
 
 **Appuis.** Le portique avant se pose d'abord sur la pile, à 70 m ; la travée ne s'avance qu'ensuite. L'appui central porte alors jusqu'à 410 t. Quatre vérins Ø 450 à 80 bar (K-H01) donnent 519 t. Sur la pile : 400 t / (2 patins de 1,2 × 1,6 m) = **1,02 MPa**, à répartir sur un chapiteau de pierre.
 
-**Énergie.** Riper 180 t à 0,02 m/s coûte 35 kW utiles, 44 kW au moteur ; rouler 620 t à 0,05 m/s, 3 kW. Charbon : 35 kW × 3 600 / (0,08 × 29 MJ/kg) = **54 kg/h**, 1,3 t par jour.
+**Énergie.** Riper 180 t à 0,02 m/s coûte 35 kW utiles, 44 kW au moteur ; rouler 620 t à 0,05 m/s, 3 kW. Charbon : 35 kW × 3 600 / (0,08 × 24 MJ/kg) = **66 kg/h**, 1,6 t par jour.
 
 Rejet : fumée, purges, rognures de rivets chaudes, captées par un tablier de mailles. Entretien : 18 Ouvrés logés sur le dos (R-M01).
 
@@ -89,7 +89,7 @@ Rejet : fumée, purges, rognures de rivets chaudes, captées par un tablier de m
 | Mouvement | Balaie, se fixe, se recale à chaque mètre |
 | Usure | Objectif voilé de suie, essuyé par un bras à tampon de mailles |
 | Son | Petits déclics de molette |
-| Défaillance | Brouillard à 40 m de visibilité (K-V05) : il tâtonne avec le fil lesté |
+| Défaillance | Brouillard de Purge, 40 m de vue (K-V05) : il tâtonne avec le fil lesté |
 
 ### BES-COL-PONT-06 La maison roulante
 | Champ | Valeur |

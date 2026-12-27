@@ -101,7 +101,7 @@ Il doit son nom à la nuit où la compagnie fit frapper le rythme de Noële par 
 4. Charger, peser, compter.
 5. Fermer le robinet, maquiller la selle, repartir par un autre chemin que l'aller.
 
-La cache elle-même pose un problème de neige : 40 corps perdent 5,6 kW (K-E08), de quoi fondre 57 kg de neige à l'heure à −9 °C (K-V04). Une cache sous rue nue se signale par un rond noir ; on les installe donc sous des retours de condensats ou des planchers d'atelier déjà tièdes.
+La cache elle-même pose un problème de neige : 40 corps perdent 6,9 kW (K-E08), de quoi fondre 71 kg de neige à l'heure à −9 °C (K-V04). Une cache sous rue nue se signale par un rond noir ; on les installe donc sous des retours de condensats ou des planchers d'atelier déjà tièdes.
 
 ## Signes de reconnaissance
 Trois points en triangle à la craie de soufre sur les conduites piquées (la marque du Triple Point, que le culte du Moule emploie pour d'autres raisons). Un nœud à un tour de trop, dirigé vers le haut, sur les bagues de réparation. Une ceinture à mousqueton sans rien au bout. Le rythme de Noële : quatre longs, deux brefs. Pour ceux qu'ils cachent, pas de nom de poste : reprendre un nom, disent-ils, c'est finir le travail de la refonte.

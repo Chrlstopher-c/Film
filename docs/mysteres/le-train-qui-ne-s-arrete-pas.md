@@ -26,7 +26,7 @@ Les Postiers de la voie le nomment la Sans-Halte. Ils se transmettent son passag
 ## Éléments nommés
 
 ### MYS-TRAIN-01 La locomotive à condenseur
-Machine à foyer, 40 m de tubes de refroidissement couchés sur le dos, qui rend à la cuve l'eau qu'elle a fait bouillir (local). Elle consomme environ 0,5 t de houille à l'heure (local). Un aller-retour de 3 470 km à 35 km/h dure 99 heures et brûle près de 50 t, soit environ 6 200 th au tarif du seau (K-A09, seau de 12 kg, local).
+Machine à foyer, 40 m de tubes de refroidissement couchés sur le dos, qui rend à la cuve l'eau qu'elle a fait bouillir (local). Elle consomme environ 0,5 t de houille à l'heure (local). Un aller-retour de 3 470 km à 35 km/h dure 99 heures et brûle près de 50 t, soit environ 15 000 th au tarif du seau (K-A09, 5 kg).
 
 ### MYS-TRAIN-02 La raquette de la Traînée
 À l'est de la ville, la voie se referme en une boucle qui permet de repartir sans manœuvre. Entre deux voyages, le convoi y tourne au pas, lampe éteinte, à 4 km/h. On l'entend de loin : un joint de rail claque à intervalles fixes toute la nuit, et les rampants sauvages évitent la zone.
@@ -44,7 +44,7 @@ Au dégel de 93, un attelage a sauté près d'un poste et le convoi a continué 
 Conducteur du convoi, ainsi nommé parce qu'il n'a jamais dépassé 35 km/h, même en retard. Série IV, contrat de route : un an de dette effacé par douze allers et retours (local). Il recharge sa batterie et son accumulateur à bord. Aux rares Ouvrés qui lui crient une question, il montre ses deux mains ouvertes, puis la borne.
 
 ## La contradiction
-La Gérance jure que la voie du nord est fermée, et la frappe pourtant plus régulièrement que celle des Cantons. Les Huissiers disent Haut-Tirage trop chère à atteindre, alors qu'un train y passe deux fois par fournée. Les proches des 1 400 Restés voudraient qu'il s'arrête, une seule heure. Ferréol passe à 300 m des cheminées-témoins, qu'il connaît toutes ; son contrat prévoit la perte de tous ses mois acquis au premier arrêt.
+La Gérance jure que la voie du nord est fermée, et la frappe pourtant plus régulièrement que celle des Cantons. Les Huissiers disent Haut-Tirage trop chère à atteindre, alors qu'un train y passe deux fois par fournée. Les proches des 1 400 Restés voudraient qu'il s'arrête, une seule heure. Ferréol passe à 300 m des cheminées-témoins, qu'il connaît toutes ; son contrat prévoit la perte de toutes ses fournées acquises au premier arrêt.
 
 ## Vu depuis Hautfourneau
 « Il est parti avec la Sans-Halte » se dit d'un voisin disparu dont personne n'a le courage de chercher le livret. Aux Cendres, un colporteur vend des places à bord pour 90 th, avec une corde et un crochet. La Traînée garde la trace de ceux qui les ont essayés.

@@ -6,7 +6,7 @@ Domaine : [Mines et ressources](README.md). Le cuivre conduit, l'étain tient. L
 Le cuivre porte le courant et la chaleur mieux que tout métal abordable : conduites, chemises de tête, bobines, et les 70 % du laiton (K-M07). L'étain fait avec lui le bronze des paliers (K-M07), fond dès 232 °C et sert à braser et protège la tôle de la rouille. Le premier vient surtout de l'[Ambre](../geographie/continent-de-l-ambre.md), de l'autre côté d'une mer. Le second sort de filons étroits des Crémaillères, chez les Cantons. Un corps de Hautfourneau contient donc au moins deux frontières.
 
 ## Comment ça marche
-Le Voltar tire son cuivre des monts Vert-de-Gris, et d'une seconde source qu'il ne nomme pas : ses piles. En se rongeant, les 1 280 t de zinc qu'il use chaque jour font déposer environ 1 240 t de cuivre ([Voltar](../nations/voltar.md)), près de 500 000 t par an. Les lingots voyagent cinq à six semaines, passent le Port de la Trempe quand la mer le permet, les écluses de la Ligue quand elle ne le permet pas.
+Le Voltar tire son cuivre des monts Vert-de-Gris, et d'une seconde source qu'il ne nomme pas : ses piles. En se rongeant, les 1 280 t de zinc qu'il use chaque jour font déposer environ 1 240 t de cuivre ([Voltar](../nations/voltar.md)), près de 500 000 t par an. Les lingots voyagent trente-cinq à quarante jours, passent le Port de la Trempe quand la mer le permet, les écluses de la Ligue quand elle ne le permet pas.
 
 En ville, le métal est tréfilé aux Presses, guipé de fil de verre ou d'amiante, et posé en barres sous porcelaine. Il revient par la refonte et par le vol. Un gabarit en porte environ 8 kg (local), soit 11 200 t dans les corps de la capitale.
 

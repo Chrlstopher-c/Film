@@ -28,7 +28,7 @@ La rotonde est une horloge : la potence n'a qu'à tourner, aucun trajet de méta
 
 **Calcul de tirage.** 120 corps × 9 kg = 1,08 t de coke par jour, 31 GJ, 364 kW moyens. À 12 kg d'air par kilo : 0,16 kg/s de fumées à 500 °C, 0,36 m³/s. Avec 30 m de conduit par -9 °C (K-V04), la dépression vaut 9,81 × 30 × (1,34 − 0,46) = **259 Pa** et la vitesse 14 m/s : 0,03 m² suffiraient. On fore Ø 400, à registre, parce que l'oxyde de zinc du laiton tapisse tout.
 
-**Calcul d'air.** 54 kW de grappes à évacuer avec 20 K d'échauffement : 2,2 m³/s, pris par des volets bas, rendus au lanterneau.
+**Calcul d'air.** 40 kW de grappes (trois fosses à 13 kW) à évacuer avec 20 K d'échauffement : 1,7 m³/s, pris par des volets bas, rendus au lanterneau.
 
 ## Pièces
 

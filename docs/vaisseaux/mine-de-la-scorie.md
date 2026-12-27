@@ -39,7 +39,7 @@ Quand les miroirs se taisent, la base vit sur ses accumulateurs d'eau chaude ent
 Le [Fanal](../cosmos/la-scorie.md), lampe à arc de 10 kW, est allumé par la veilleuse de nuit : c'est à elle que la ville regarde.
 
 ## Contradiction : la relève qui ne vient pas
-Les premiers mineurs de 88 sont restés : aucun étage ne pouvait les reprendre, et leurs cadrans ont été lus à distance jusqu'à l'arrêt. Depuis, le contrat promet le retour par le cargo. Or chaque corps à bord remplace 200 kg de glace, et le trajet dure 40 jours à l'aller. La Fonderie prolonge les relèves « pour raison de chargement ». La doyenne de Fond-Blanc, Gertrude Fourche, série V, y est depuis 90 (local) et envoie chaque fournée la même phrase en lampe : « Poids du lingot correct. » Les plus jeunes la citent pour dire qu'ils veulent repartir ; les anciens, pour dire qu'ici au moins aucune bise ne les vide en 3 h 20.
+Les premiers mineurs de 88 sont restés : aucun étage ne pouvait les reprendre, et leurs cadrans ont été lus à distance jusqu'à l'arrêt. Depuis, le contrat promet le retour par le cargo. Or chaque corps à bord remplace 200 kg de glace, et le trajet dure 40 jours à l'aller. La Fonderie prolonge les relèves « pour raison de chargement ». La doyenne de Fond-Blanc, Gertrude Fourche, série V, y est depuis 90 (local) et envoie chaque fournée la même phrase en lampe : « Poids du lingot correct. » Les plus jeunes la citent pour dire qu'ils veulent repartir ; les anciens, pour dire qu'ici au moins aucune bise ne les vide en 2 h 40.
 
 La Ligue, elle, réclame que la mine cesse : elle accuse la Fonderie de voler les marées. La masse prise est dérisoire ; la position, non.
 

@@ -87,7 +87,7 @@ Le matricule de la porte est riveté en Grille à huit sur le jambage droit, riv
 | Fonction | Dépôts de tramways et entrées de convois |
 | Matière | Lames de tôle articulées, tambour sous linteau, treuil à vis sans fin |
 | Cotes (mm) | 3 200 × 4 200 ; module 4 800 sur deux niveaux ; lames de 150 |
-| Liaison | Glissières de fer, contrepoids dans les poteaux STRU-01 voisins |
+| Liaison | Glissières de fer, contrepoids en gaine le long des poteaux voisins |
 | Mouvement | Montée à 0,2 m/s, 21 s ; une moitié reste baissée l'hiver |
 | Usure visible | Lames pliées à hauteur de tampon, repeintes en rouge |
 | Son | Cliquet continu et fracas des lames |
@@ -161,4 +161,4 @@ Chaque module a sa vanne d'isolement et sa purge (R-M08) : on coupe une alcôve 
 
 ## Un détail qui raconte
 
-Dans l'impasse des Ferrailles, une porte P4 est murée jusqu'à mi-hauteur et n'a plus qu'une P2. Son propriétaire a calculé qu'aucun porteur ne venait depuis deux ans. Le porteur qui logeait là passait de côté, le bât démonté, et y rentrait encore la semaine dernière.
+Dans l'impasse des Ferrailles, une porte P4 est murée jusqu'à mi-hauteur et n'a plus qu'une P2. Son propriétaire a calculé qu'aucun porteur ne venait depuis deux ans. Le porteur qui logeait là passait de côté, le bât démonté, et y rentrait encore la cinquaine dernière.

@@ -3,7 +3,7 @@
 `FRO-LIG` · P2. Une bande vide de 16 km sur environ 1 400 km entre le dernier poste du Bassin et la Grande Casse, et ce qu'elle fait à un corps qui la traverse.
 
 ## Principe et cause
-Un accumulateur chargé à 16 bar contient 1 650 kJ de chaleur utile jusqu'à 4 bar (K-E01, K-E02). La laine de laitier en laisse fuir 140 W (K-E08). La division donne 3 h 16. À 5 km/h, cela fait 16 km (K-G01). La frontière n'est donc pas une ligne que l'on garde, c'est une durée que l'on ne peut pas dépasser.
+Un accumulateur chargé à 16 bar contient 1 650 kJ de chaleur utile jusqu'à 4 bar (K-E01, K-E02). La laine de laitier en laisse fuir 140 W en atelier, environ 170 W à −4 °C (K-E08). Personne ne passe sans un **matelas de passage**, laine de laitier sanglée sur le dos, qui ramène la perte à 140 W (local) : la division donne alors 3 h 16. À 5 km/h, cela fait 16 km (K-G01). Nu, on s'arrête vers 13. La frontière n'est donc pas une ligne que l'on garde, c'est une durée que l'on ne peut pas dépasser.
 
 La Trêve des Seize, signée en 66 dans un wagon-étuve ([guerre de Fonte](../histoire/guerre-de-fonte.md)), a démonté postes, conduites et tas de charbon sur cette largeur. La bande couvre 22 400 km² (local), du rivage de la mer Grise au golfe Gras, à 2 700 km de la Chaudière-mère ([Grande Casse](../geographie/deserts-et-grande-casse.md)). Température moyenne à cette latitude : −4 °C.
 
@@ -37,7 +37,7 @@ Il reste 105 Wh de batterie : ce n'est pas elle qui limite.
 
 Les conditions changent la carte. Nuit à −20 °C : froid au km 15. Vent de la [Lame](../geographie/climats-et-vents.md), 200 W de perte : km 11,5. Bise doublant la perte : km 8. Seize kilomètres sont le meilleur cas, pas la règle.
 
-Deux exceptions existent. La laine doublée des officiers et des Huissiers porterait la cuve à 28 km ([blindages](../guerre/armes-et-blindages.md)), mais la batterie s'arrête vers 25. Et la [Patiente](../guerre/colosses-de-guerre.md), porteur impérial assis au milieu de la bande depuis 66, offre un feu à mi-chemin à qui sait frapper sur sa coque.
+Deux exceptions existent. La laine doublée des officiers et des Huissiers porterait la cuve à 23 km ([blindages](../guerre/armes-et-blindages.md)), mais la batterie s'arrête vers 25. Et la [Patiente](../guerre/colosses-de-guerre.md), porteur impérial assis au milieu de la bande depuis 66, offre un feu à mi-chemin à qui sait frapper sur sa coque.
 
 ## Éléments nommés
 

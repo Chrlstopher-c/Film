@@ -3,7 +3,7 @@
 Capitale de l'[Empire de Fonte](../nations/empire-de-fonte.md), position moyenne à 7 170 km de Hautfourneau, sur les Coulées Noires à −10 °C. 25 porteurs, 60 000 habitants (local). Empereur : Bourdon IV, 38 t.
 
 ## Principe et cause
-Un haut fourneau qu'on laisse refroidir se fend et se perd. Le minerai s'épuise en quelques années. Le basalte porte un géant ; aucun rail ne le porterait. L'Empire a donc mis le fourneau sur le géant, et la capitale sur le fourneau. Un porteur de 4 000 t avance à 0,2 m/s : un pas d'un mètre toutes les cinq secondes, environ 5 800 pas par journée de huit heures, 5,8 km. Il dépense 390 kW pour marcher et brûle 0,6 t de houille à l'heure. Les 25 porteurs en brûlent 120 t par journée de marche, sans leurs fourneaux.
+Un haut fourneau qu'on laisse refroidir se fend et se perd. Le minerai s'épuise en quelques années. Le basalte porte un géant ; aucun rail ne le porterait. L'Empire a donc mis le fourneau sur le géant, et la capitale sur le fourneau. Un porteur de 4 000 t avance à 0,2 m/s : un pas d'un mètre toutes les cinq secondes, environ 5 800 pas par journée de huit heures, 5,8 km. Il dépense 390 kW pour marcher et brûle 0,74 t de houille à l'heure. Les 25 porteurs en brûlent près de 150 t par journée de marche, sans leurs fourneaux.
 
 La chaleur a une seconde conséquence. Les 60 000 habitants pèsent environ 18 000 t, à 300 kg de moyenne. La population est une cargaison, et la société un plan d'arrimage.
 

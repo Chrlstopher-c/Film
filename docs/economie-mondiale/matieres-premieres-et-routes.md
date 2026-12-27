@@ -33,7 +33,7 @@ Ligne de fer ouverte en 36 (local) qui contourne Pierre-Sourde (voir [la guerre 
 Wagons à bâche de toile bitumée, marqués « ferraille », chargés de zinc brut, qui partent de nuit vers le Port. Leurs essieux chantent plus bas que ceux des vrais wagons de ferraille : les aiguilleurs le savent, et reçoivent une burette.
 
 ### ECM-ROU-04 Le chapelet du sud
-Îles volcaniques noires au sud de la Trempe (voir [les océans](../geographie/oceans-trempe-et-huileuse.md)) : chacune a un Postier-phare, un dépôt et trois mois de réserve. Qui les tient tient le cuivre du Voltar. Le bailleur de charbon des îles, payé en crans, note chaque cargo sur un registre de laiton.
+Îles volcaniques noires au sud de la Trempe (voir [les océans](../geographie/oceans-trempe-et-huileuse.md)) : chacune a un Postier-phare, un dépôt et trois fournées de réserve. Qui les tient tient le cuivre du Voltar. Le bailleur de charbon des îles, payé en crans, note chaque cargo sur un registre de laiton.
 
 ### ECM-ROU-05 La pesée au tombereau
 Au péage, une bascule unique, gardée à deux (voir [relations et alliances](../nations/relations-et-alliances.md)). Chaque chaland y donne une tonne sur vingt ; la bascule est plombée, les deux gardiens comptent ensemble, et la moindre erreur ouvre un incident diplomatique. Sur les 5 760 t de la capitale, cela ferait 288 t si tout passait par l'eau.

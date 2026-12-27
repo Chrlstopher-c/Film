@@ -144,4 +144,4 @@ Le contact n'ouvre pas la main : il prévient le régulateur et laisse la came d
 Bouton, perle et bague à modéliser une fois puis instancier (R-P04). Coupe éclatée utile en gros plan : mailles, piston, mica, grains. Animation : piston 0,15 mm invisible à 1 m ; montrer le toucher par le tic des relais, le frémissement de la lame et les trois tapotements (amplitude des doigts 15°, cadence 3 par seconde).
 
 ## Un détail qui raconte
-Le bouton de l'index ne contient pas que du charbon de la Fonderie. Au dernier échange de grains, faute de stock, l'ouvré a pilé un morceau de charbon de la grille n° 3, où il travaille. Ce doigt est plus sensible que les autres, et le 0417 s'en sert pour éprouver la chaleur des choses et la sincérité des poignes.
+Le bouton de l'index ne contient pas que du charbon de la Fonderie. Au dernier échange de grains, faute de stock, l'Ouvré a pilé un morceau de charbon de la grille n° 3, où il travaille. Ce doigt est plus sensible que les autres, et le 0417 s'en sert pour éprouver la chaleur des choses et la sincérité des poignes.

@@ -3,7 +3,7 @@
 Domaine [Politique et institutions](README.md). À Hautfourneau, une révolte est d'abord un problème de chaleur : il faut désobéir et rester chaud.
 
 ## Principe et cause
-Un insurgé coupé a devant lui 3 h 20 (K-E09), soit 200 minutes, s'il ne bouge pas, et 160 s de pleine force (K-E06) s'il se bat. Toute insurrection qui n'a pas pris une vanne, percé un collier ou stocké de l'eau chaude avant ce terme meurt sans un coup. D'autre part la ville est une seule masse thermique : ce qu'on ferme en haut finit par se payer en bas. Les révoltes réussissent contre un volant, presque jamais contre le réseau.
+Un insurgé coupé a devant lui, dans la rue à −9 °C, 2 h 40 (K-E09), soit 160 minutes, s'il ne bouge pas, et, s'il se bat, 160 s de pleine force cumulées, 77 d'une traite (K-E06). Toute insurrection qui n'a pas pris une vanne, percé un collier ou stocké de l'eau chaude avant ce terme meurt sans un coup. D'autre part la ville est une seule masse thermique : ce qu'on ferme en haut finit par se payer en bas. Les révoltes réussissent contre un volant, presque jamais contre le réseau.
 
 ## Comment ça marche
 Quatre moyens existent. Refuser : ne plus présenter son livret, ne plus alimenter. Voler : piquer la vapeur au collier. Détourner : inverser une vanne. Se serrer : réduire les pertes. Aucun ne suffit seul, et la compagnie a une réponse à chacun.
@@ -18,7 +18,7 @@ Quatre moyens existent. Refuser : ne plus présenter son livret, ne plus aliment
 ## Éléments nommés
 
 ### POL-REV-01 Le Tas
-Un corps perd sa chaleur par sa surface. Cent vingt-cinq gabarits serrés en bloc exposent ensemble environ cinq fois moins de tôle par tête : en théorie, 28 W chacun au lieu de 140 (K-E08), et plus de 16 heures au lieu de 3 h 20. En pratique les corps se touchent mal : comptez 56 W et un peu plus de 8 heures (local). Au centre on cuit, au bord on gèle ; un tas discipliné tourne, un quart de tour toutes les dix minutes. C'est l'arme des sans-volant, et elle a une limite : un régulateur au-delà de 60 °C déraille (K-T01).
+Un corps perd sa chaleur par sa surface. Cent vingt-cinq gabarits serrés en bloc exposent ensemble environ cinq fois moins de tôle par tête : en théorie, 35 W chacun au lieu de 173 (K-E08), et 13 heures au lieu de 2 h 40. En pratique les corps se touchent mal : comptez 69 W et un peu plus de 6 heures (local). Au centre on cuit, au bord on gèle ; un tas discipliné tourne, un quart de tour toutes les dix minutes. C'est l'arme des sans-volant, et elle a une limite : un régulateur au-delà de 60 °C déraille (K-T01).
 
 ### POL-REV-02 Les Refusants de 38
 Environ 4 000 corps (local), moins de 2 % de la ville de l'époque, jettent au foyer le livret qu'on vient de leur remettre. La compagnie coupe leurs quartiers quatre jours. Les survivants descendent aux Galeries. Ils n'ont rien renversé mais fondé une contre-société : les Souffleurs, qui savent rapiécer une conduite, partager un échappement et mentir à un compteur.
@@ -42,7 +42,7 @@ La seule qui ait changé le régime n'a tué personne le jour même : le [rachat
 Les chauffeurs veulent rompre la laisse et nourrissent la Chaudière qui la tient. S'ils l'éteignent, ils meurent avec la ville ; s'ils la servent, ils servent la compagnie. Une nouvelle fracture s'ouvre : la turbine de l'ajusteuse Sarrat épargnerait environ 215 t de vapeur à l'heure, donc des équipes entières de chauffe. Ceux qui firent la grève de 91 voudront peut-être la briser, contre ceux qu'elle chaufferait moins cher (voir [propulsion et air liquide](../techniques/propulsion-et-air-liquide.md)).
 
 ## Vu depuis Hautfourneau
-On reconnaît un quartier inquiet à ses dos : les files se serrent sans ordre, les couronnes baissent, les burettes circulent. La compagnie, pour l'année 94, a affiché des Purges de 6 h par tronçon (local), près du double des 3 h 20 (K-E09) : seuls survivent sans dommage ceux qui ont stocké de l'eau chaude ou tourné au tas. Aux Arcades, on dit « incident de réseau ». En bas, on dit « on tourne le tas ».
+On reconnaît un quartier inquiet à ses dos : les files se serrent sans ordre, les couronnes baissent, les burettes circulent. La compagnie, pour l'année 94, a affiché des Purges de 6 h par tronçon (local), plus du double des 2 h 40 de la rue (K-E09) : seuls survivent sans dommage ceux qui ont stocké de l'eau chaude ou tourné au tas. Aux Arcades, on dit « incident de réseau ». En bas, on dit « on tourne le tas ».
 
 ## À l'image
 1. Plan en plongée aux Galeries : un tas de cent corps tourne lentement d'un quart, ceux du bord entrent, ceux du centre sortent fumants dans le noir bleu (R-V02).

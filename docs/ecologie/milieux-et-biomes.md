@@ -4,7 +4,7 @@ Domaine : [Écologie mécanique](README.md). Un milieu se définit par ce qu'un 
 
 ## Principe et cause
 
-Une machine sauvage n'a pas de poste. Il lui faut une différence : de température, de hauteur, de pression, de vitesse entre deux surfaces, ou deux métaux dans de l'eau salée. Là où tout est également froid et immobile, rien ne marche. La carte des biomes est donc la carte des écarts. Dehors, la température moyenne suit 13,3 − 71,3 × sin²(latitude) en degrés (local, voir [climats](../geographie/climats-et-vents.md)), et le froid ferme les pistes : un gabarit commun est froid après 16 km (K-G01). Les engins sauvages vont plus loin parce qu'ils savent s'arrêter des mois sans mourir : un ressort détendu ne coûte rien à attendre.
+Une machine sauvage n'a pas de poste. Il lui faut une différence : de température, de hauteur, de pression, de vitesse entre deux surfaces, ou deux métaux dans de l'eau salée. Là où tout est également froid et immobile, rien ne marche. La carte des biomes est donc la carte des écarts. Dehors, la température moyenne suit 13,3 − 71,3 × sin²(latitude) en degrés (local, voir [climats](../geographie/climats-et-vents.md)), et le froid ferme les pistes : un gabarit commun est froid après 16 km (K-G01). Les engins sauvages vont plus loin parce qu'ils savent s'arrêter des fournées sans mourir : un ressort détendu ne coûte rien à attendre.
 
 ## Comment ça marche
 

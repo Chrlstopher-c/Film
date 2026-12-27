@@ -40,7 +40,7 @@ Puisatier de nuit, oreille de cuivre agrandie à la main, qui loue son écoute 0
 Certains parlent au mur. Il n'est jamais revenu de réplique qui tienne compte de la question. Les fidèles répondent que les morts sont distraits. Un veilleur a frappé deux coups contre la conduite ; la voix a continué sa phrase, l'a terminée, et l'a recommencée depuis le début.
 
 ### MYS-VOIX-06 La liste des quartiers bavards
-Depuis la Semaine des Jetons Froids (47, local), la compagnie tient la liste des rues où une rumeur part trop vite. Les voix y ont ajouté une colonne. Les alcôves notées perdent leur tour de faveur en Purge, et leurs occupants apprennent à se taire avant d'apprendre à dormir.
+Depuis la Cinquaine des Jetons Froids (47, local), la compagnie tient la liste des rues où une rumeur part trop vite. Les voix y ont ajouté une colonne. Les alcôves notées perdent leur tour de faveur en Purge, et leurs occupants apprennent à se taire avant d'apprendre à dormir.
 
 ## La contradiction
 Jacinthe veut que la voix soit vraie, et elle ne veut pas savoir d'où elle vient : si on remonte le tube, les Huissiers remonteront avec. Marin Fosse vit de son enquête et perdrait son métier en la finissant. La compagnie voudrait faire taire les murs, mais boucher les tronçons morts l'obligerait à admettre qu'elle ne les a jamais retirés de son inventaire, et qu'un air s'y déplace sans qu'elle le facture.

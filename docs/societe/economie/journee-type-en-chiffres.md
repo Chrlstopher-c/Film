@@ -6,7 +6,7 @@ Sous-système : [économie de la dette](README.md). Constantes : K-A02 à K-A07,
 
 Suivre un gabarit endetté pendant un quart et fermer chaque bilan : thermes, vapeur, électricité, eau, minutes, et ce que la Fonderie en tire.
 
-L'exemple est Lucette, série VII coulée à la Braise de 86 (local), ébarbeuse (métier 24) dans une tôlerie des Presses soumise à la [vanne close](livret-et-calcul-de-la-dette.md). Coulée il y a 3 352 jours, dont 478 clos, elle doit environ 13 100 th à Marque toujours tenue, sans loyer ni accident.
+L'exemple est Lucette, série VII coulée à la Braise de 86 (local), ébarbeuse (métier 24) dans une tôlerie des Presses soumise à la [vanne close](livret-et-calcul-de-la-dette.md). Coulée il y a 3 352 jours, dont 670 clos, elle doit environ 14 500 th à Marque toujours tenue, sans loyer ni accident.
 
 ## Principe et calcul
 
@@ -53,7 +53,7 @@ Onze minutes de pleine force : le reste du quart se fait à petite pression, et 
 
 Dix-huit brides de moins doublent presque la montée du livret.
 
-**Le septième jour.** Vanne close : intérêts 3, une caisse 2, deux loyers 4, total 9 th (TRA-CHOM). Une semaine de Lucette coûte 6 × 1,6 + 9 = 18,6 th, soit 2,66 par jour.
+**Le cinquième jour.** Vanne close : intérêts 3, une caisse 2, deux loyers 4, total 9 th (TRA-CHOM). Une cinquaine de Lucette coûte 4 × 1,6 + 9 = 15,4 th, soit 3,08 par jour.
 
 ## Pièces
 
@@ -83,7 +83,7 @@ Dix-huit brides de moins doublent presque la montée du livret.
 | Son | Burin à air, grêle rapide, puis choc sur le rouleau |
 | Défaillance | Bavure oubliée : joint pincé, la pièce revient et n'est pas comptée |
 
-Ces brides remontent sur les Veines que la visite du septième jour resserre.
+Ces brides remontent sur les Veines que la visite du cinquième jour resserre.
 
 ### SOC-ECO-JOUR-03 La caisse de midi
 
@@ -93,7 +93,7 @@ Ces brides remontent sur les Veines que la visite du septième jour resserre.
 | Matière | Vingt éléments nickel-fer dans leur caisse de 12 kg (K-E10) |
 | Cotes (mm) | Fiche de la [batterie](../../automate/energie-embarquee/batterie-nickel-fer.md) |
 | Liaison | Échange dorsal au poste de l'atelier |
-| Mouvement | 90 s d'échange, œil éteint, doigts figés |
+| Mouvement | 90 s d'échange, dont 70 s sans courant : œil éteint, doigts figés |
 | Usure visible | Poignée brillante, croix rayées par d'anciens porteurs |
 | Son | Verrou d'un quart de tour, claquement du couteau |
 | Défaillance | Caisse à demi chargée qui affiche plein : arrêt vers 17 h |
@@ -116,15 +116,15 @@ Ces brides remontent sur les Veines que la visite du septième jour resserre.
 | Champ | Valeur |
 |---|---|
 | Fonction | Refaire le niveau d'huile (K-H09) et s'asseoir avec quelqu'un |
-| Matière | Burette de fer-blanc à bec, 0,25 L |
-| Cotes (mm) | Ø 60 × 90, bec de 45 |
+| Matière | Burette de fer-blanc à bec, 100 mL |
+| Cotes (mm) | Ø 45 × 70, bec de 45 |
 | Liaison | Pendue au col par un crochet |
-| Mouvement | Versée à 10 mL par jour, dure 25 jours |
+| Mouvement | Versée à 10 mL par jour, dure 10 jours |
 | Usure visible | Bec tordu, col noirci |
 | Son | Glouglou court, bec qui tinte au goulot voisin |
 | Défaillance | Huile coupée d'eau : elle crépite sur la plaque d'essai |
 
-Payée 0,4 th (K-A09), la burette pèse 0,016 th par jour : le repas ne creuse rien.
+Payée 0,4 th (K-A09), la burette pèse 0,04 th par jour : le repas ne creuse rien.
 
 ## Ordre de la journée
 
@@ -149,4 +149,4 @@ Payée 0,4 th (K-A09), la burette pèse 0,016 th par jour : le repas ne creuse r
 
 ## Un détail qui raconte
 
-Le septième jour, Lucette descend quand même à la tôlerie. Elle dit que la marche remonte son ressort (K-E14). Elle reste une heure devant le volet fermé, à l'endroit où l'on tend les livrets.
+Le cinquième jour, Lucette descend quand même à la tôlerie. Elle dit que la marche remonte son ressort (K-E14). Elle reste une heure devant le volet fermé, à l'endroit où l'on tend les livrets.

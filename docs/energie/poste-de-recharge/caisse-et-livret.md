@@ -54,7 +54,7 @@ Un second compteur suit les coups du [surpresseur](alimentation-du-poste.md). Co
 | Cotes (mm) | Barillet Ø 90 ; jeu poinçon-matrice 0,02 ; course 3 |
 | Liaison | Sur la platine du guichet, au-dessus de la tirette |
 | Mouvement | Le barillet tourne de 120°, le genou frappe, un ressort relève |
-| Usure visible | Bavure qui s'élargit, à affûter à la pierre chaque mois |
+| Usure visible | Bavure qui s'élargit, à affûter à la pierre à chaque fournée |
 | Son | « Tac » clair, plus sourd pour la fente |
 | Défaillance | Poinçon cassé : le trou reste borgne, bosse sans ouverture, que la Fonderie compte quand même |
 

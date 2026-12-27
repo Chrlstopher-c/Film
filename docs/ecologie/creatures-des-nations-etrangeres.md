@@ -39,7 +39,7 @@ Ces engins gênent chaque nation là où elle vit : une Molette coince une pouli
 
 ## Vu depuis Hautfourneau
 
-Ces engins arrivent dans les caisses, coincés dans les barges ou les rouleaux de toile. Un marinier montre un Flotteron aux Galeries : sans marée, il reste fermé, et personne ne le croit capable de tenir une porte de 30 m de haut. Un Ludion échoué sur la Verrière fait couper l'allumage de tous les réchauds voisins. Les enfants de moule échangent un Percepteur mort contre deux burettes (K-A09).
+Ces engins arrivent dans les caisses, coincés dans les barges ou les rouleaux de toile. Un marinier montre un Flotteron aux Galeries : sans marée, il reste fermé, et personne ne le croit capable de tenir une porte de 30 m de haut. Un Ludion échoué sur la Verrière fait couper l'allumage de tous les réchauds voisins. Les petites coulées échangent un Percepteur mort contre deux burettes (K-A09).
 
 ## À l'image
 

@@ -61,7 +61,7 @@ Humérus vertical, la charge ne produit aucun couple de torsion. Bras levé de c
 | Liaison | pied sur la fourche, tête sur la manivelle de 90 clavetée à l'humérus |
 | Mouvement | 141 mm en 2,45 s ; clapet piloté en pied ([conduites](flexibles-et-conduites.md)) |
 | Usure visible | tige miroir sur les 141 premiers millimètres, mate au-delà |
-| Son | sept coups de multiplicateur, audibles dans la poitrine |
+| Son | sept coups de multiplicateur, trois par seconde à pleine force, audibles dans la poitrine |
 | Défaillance | joint de tige qui perle ; une coulure brune descend le long du dos |
 
 ### AUT-BRAS-EPAULE-03 Rotor d'azimut à une palette

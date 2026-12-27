@@ -3,12 +3,12 @@
 Domaine [Guerre et armées](README.md). Échelle K-B08 : 8 à 90 m, 20 à 4 000 t, foyer propre et équipe interne.
 
 ## Principe et cause
-Un colosse est un fourneau qui marche, ou une ville. Il porte sa chaleur avec lui : il franchit la bande des 16 km (K-G01) sans relais ni poste. Il la paie en charbon. Un colosse de 3 000 t à 1 m/s demande environ 1,47 MW de mouvement, soit près de 2,3 t de houille par heure à 8 % de rendement (local). Qui tient la chauffe tient le géant.
+Un colosse est un fourneau qui marche, ou une ville. Il porte sa chaleur avec lui : il franchit la bande des 16 km (K-G01) sans relais ni poste. Il la paie en charbon. Un colosse de 3 000 t à 1 m/s demande environ 1,47 MW de mouvement, soit près de 2,8 t de houille par heure à 8 % de rendement (local). Qui tient la chauffe tient le géant.
 
 ## Comment ça marche
-Quatre appuis, dont deux au sol pendant la marche, chacun sur une semelle de 40 m² : pour 3 200 t, la pression approche 3,9 bar. Le basalte la porte ; la glace mince, la boue de dégel et les vides des anciennes galeries cèdent. Les soutes d'un géant de tête contiennent environ 200 t de houille (local), soit 87 heures de marche. Au-delà, il attend son train.
+Quatre appuis, dont deux au sol pendant la marche, chacun sur une semelle de 40 m² : pour 3 200 t, la pression approche 3,9 bar. Le basalte la porte ; la glace mince, la boue de dégel et les vides des anciennes galeries cèdent. Les soutes d'un géant de tête contiennent environ 200 t de houille (local), soit 72 heures de marche. Au-delà, il attend son train.
 
-Affamé, il ne meurt pas d'un coup. Une cuve de 40 t d'eau, bien garnie, garde sa chaleur près de deux semaines (calcul local), mais l'huile des membres épaissit au gel et les jambes refusent d'abord. Les colosses abandonnés gardent longtemps un foyer tiède sous des membres raides : ceux de l'intérieur peuvent vivre, sans pouvoir sortir ni être secourus.
+Affamé, il ne meurt pas d'un coup. Une cuve de 40 t d'eau, bien garnie, garde sa chaleur près de treize jours (calcul local), mais l'huile des membres épaissit au gel et les jambes refusent d'abord. Les colosses abandonnés gardent longtemps un foyer tiède sous des membres raides : ceux de l'intérieur peuvent vivre, sans pouvoir sortir ni être secourus.
 
 Un géant s'abat par les articulations. Le scier demande des heures, de l'eau, des équipes qui travaillent à sa hauteur et des bras qui les couvrent ; aucun procédé ne tient en un geste.
 
@@ -21,7 +21,7 @@ Colosse impérial de tête, 68 m, 3 200 t, 400 ouvriers dans les flancs. Tombé 
 Ville marcheuse impériale tombée en 64, restée sur ses genoux, quarante étages de fourneaux penchés de 11°. Son foyer central n'a jamais été éteint : les occupants entretiennent la braise pour elle. L'Empire la réclame comme corps, les trente mille habitants comme logis ([déserts et Casse](../geographie/deserts-et-grande-casse.md)). Elle parle encore, lentement, et demande des nouvelles d'une Halte détruite.
 
 ### GUE-COL-03 La Longue-Patte
-Grue marcheuse du Bassin, 74 m, 1 100 t, réquisitionnée en 60 (local). À 0,5 m/s, elle brûle environ 0,4 t de houille à l'heure (local). On lui a tendu un câble-scie de 90 m entre deux bras, pour découper les conduites de ravitaillement ennemies. Rendue aux chantiers après la trêve, elle refuse toujours de poser une charge à côté d'un foyer allumé.
+Grue marcheuse du Bassin, 74 m, 1 100 t, réquisitionnée en 60 (local). À 0,5 m/s, elle brûle environ 0,5 t de houille à l'heure (local). On lui a tendu un câble-scie de 90 m entre deux bras, pour découper les conduites de ravitaillement ennemies. Rendue aux chantiers après la trêve, elle refuse toujours de poser une charge à côté d'un foyer allumé.
 
 ### GUE-COL-04 Le Boit-Cuve
 Colosse creux de l'Empire, 40 m, armé d'une trompe de fonte à pompe, conçu pour aspirer les réservoirs de rive et vider les prises d'eau avant que le charbon brûle. Il suivait les Piliers à l'arrière et n'attaquait jamais. Capturé avec sa cuve pleine, il pompe désormais l'eau d'appoint d'un faubourg du Bassin, sous le poinçon « Propriété de la Fonderie » (R-S02).

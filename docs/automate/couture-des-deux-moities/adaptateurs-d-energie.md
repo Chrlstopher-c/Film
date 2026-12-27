@@ -99,8 +99,8 @@ Le dard n'a aucun tampon. Le postier le voit à chaque échange.
 |---|---|
 | Fonction | Brancher le 12 V tantôt sur la moitié basse, tantôt sur la haute |
 | Matière | Deux couteaux de cuivre, socle de porcelaine, ressort d'acier, came de laiton |
-| Cotes (mm) | 70 × 45 × 30 ; came à deux crans sur un arbre d'un tour en 16 minutes, mené depuis un mobile d'un tour en 2 minutes par des roues 12 et 96, m 0,5, a = 27 (local) |
-| Liaison | Sur la plaque des relais ; prend le temps au [train de rouage](../regulateur/train-de-rouage.md) |
+| Cotes (mm) | 70 × 45 × 30 ; came à deux crans sur un arbre d'un tour en 16 minutes, mené depuis la roue de vis du cahier (1 tr/min) par deux étages 12/24 et 12/96, m 0,5, a = 9 et 27 (local) |
+| Liaison | Sur la plaque des relais ; mené par le moteur du [cahier de cames](../regulateur/cahier-de-cames.md), sans rien prendre au barillet |
 | Mouvement | La came arme, le ressort bascule en 10 ms ; les deux pôles ouvrent avant de fermer |
 | Usure visible | Couteaux noircis, verre de capot piqué |
 | Son | « Tac » toutes les 8 minutes, et la lueur gauche cligne |

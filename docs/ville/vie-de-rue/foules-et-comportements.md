@@ -8,11 +8,11 @@ Faire marcher ensemble des corps de 2 cm et de 90 m sans que la rue ressemble à
 
 ## Principe et calcul
 
-Marcher coûte peu : environ 0,012 m g v (local), soit 19 W pour un gabarit de 145 kg à 1,1 m/s. Attendre debout coûte 140 W à la cuve (K-E08). La foule se comporte donc en conséquence : on avance, on s'abrite contre un mur tiède, on se serre dans les files et on ne flâne pas. Seuls les affranchis s'arrêtent sans raison.
+Marcher coûte peu : environ 0,012 m g v (local), soit 19 W pour un gabarit de 145 kg à 1,1 m/s. Attendre debout dehors coûte 173 W à la cuve par −9 °C (K-E08). La foule se comporte donc en conséquence : on avance, on s'abrite contre un mur tiède, on se serre dans les files et on ne flâne pas. Seuls les affranchis s'arrêtent sans raison.
 
 **Débit d'une rue.** Largeur 6 m, densité 0,8 corps par m² (relève), 0,8 m/s : 0,8 × 0,8 × 6 = **3,8 corps par seconde**, 230 par minute. Hors relève, 0,2 par m². Un plan large de 30 × 8 m à 0,5 par m² tient 120 agents.
 
-**La brume.** À l'[Étage de Cendre](../strates/etage-de-cendre.md), la vue porte à 40 m (K-V05). Un coursier à 4 m/s a 10 s entre le moment où il voit et celui où il touche, et 5,4 m de freinage sur le givre ([coursiers](../../bestiaire/gabarits/coursiers.md)). Il sonne donc sa trompe, et la foule réagit au son avant l'image.
+**La brume.** À l'[Étage de Cendre](../strates/etage-de-cendre.md), la vue tombe à 40 m en Purge (K-V05). Un coursier à 4 m/s a 10 s entre le moment où il voit et celui où il touche, et 5,4 m de freinage sur le givre ([coursiers](../../bestiaire/gabarits/coursiers.md)). Il sonne donc sa trompe, et la foule réagit au son avant l'image.
 
 ## Allures
 
@@ -28,7 +28,7 @@ Vitesses tirées des fiches liées ; rayons, priorités et seuil de froid locaux
 | Gabarit froid (manomètre sous 6 bar) | 0,6 | 0,4 | 5 |
 | [Menuaille](../../bestiaire/menuaille/rats-de-laiton.md) (K-B01) | 0,6 | 0,1 | aucune, elle évite tout |
 
-La priorité suit la masse et la charge : celui qui ne peut pas freiner passe. Un tramway de 28 t à 4 m/s, freiné à 0,8 m/s², s'arrête en 10 m (local).
+La priorité suit la masse et la charge : celui qui ne peut pas freiner passe. Un tramway de 28 t à 4 m/s, freiné à 1 m/s², s'arrête en 12 m, came comprise ([rues](../transports/rues-et-regles-de-circulation.md)).
 
 ## Comportements
 
@@ -39,7 +39,7 @@ Un agent dont le manomètre (K-C07) passe sous 6 bar ou dont la batterie faiblit
 De 5 h 15 à 6 h 30 et de 17 h 15 à 18 h 30, six vagues par quart. Deux courants qui se croisent se rangent d'eux-mêmes en couloirs le long des deux murs, le plus chargé du côté le plus tiède. On voit des sacs de condensat et des outils à l'épaule. Les couronnes fument en bouffées égales (K-T03).
 
 ### VIL-RUE-FOU-03 La grappe tiède
-Autour d'une bouche à purge, d'une fontaine ou d'un brasero, des agents immobiles se serrent en demi-cercle, dos vers le vent. Huit corps perdent environ 1,1 kW et la purge en rend près de 2,9 ([strates](../strates/etage-de-cendre.md)). La grappe se resserre à chaque coup de flotteur, toutes les quatre minutes, et s'écarte entre deux.
+Autour d'une bouche à purge, d'une fontaine ou d'un brasero, des agents immobiles se serrent en demi-cercle, dos vers le vent. Huit corps perdent environ 1,4 kW et la purge en rend près de 2,9 ([strates](../strates/etage-de-cendre.md)). La grappe se resserre à chaque coup de flotteur, toutes les quatre minutes, et s'écarte entre deux.
 
 ### VIL-RUE-FOU-04 L'ouverture sur le coursier
 La trompe sonne à 15 m ; les agents devant s'écartent d'un demi-pas du même côté, sans tourner la tête, puis referment. Un porteur ne bouge pas : la trompe change de ton et le coursier passe au large.
@@ -80,7 +80,7 @@ Un agent sur 500 tombe en cours de plan (local) : genou bloqué, couronne en jet
 
 ## Pour la 3D
 
-- Niveaux : à moins de 15 m, squelette complet, expression, usure ; de 15 à 40 m, cycles instanciés à variantes (R-A22) ; au-delà de 40 m, lampes et capots simplifiés, sans membres.
+- Niveaux : à moins de 15 m, squelette complet, expression, usure ; de 15 à 40 m, cycles instanciés à variantes (R-A22) ; de 40 à 90 m (K-V05), lampes et capots simplifiés, sans membres.
 - Animations : marche, marche chargée, file, serrage, arrêt poitrine, chute ; chaque cycle décalé d'une phase propre à l'agent, sinon les corps marchent ensemble comme un peloton.
 - Évitement : forces de voisinage à 3 pas de rayon, priorité du tableau, sans jamais se traverser.
 

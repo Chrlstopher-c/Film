@@ -2,7 +2,7 @@
 
 ## 1. Fonction
 
-Une rue de Hautfourneau reçoit dans la même largeur un scarabée de 35 mm, des gabarits, des fiacres, un tramway de 14 m et, certains jours, une rame de houille de 28 m. Elle porte aussi les conduites qui chauffent. La voirie doit les séparer par la hauteur et la largeur, puis régler ce qui reste : les carrefours, où la brume de l'Étage de Cendre limite la vue à 40 m (K-V05).
+Une rue de Hautfourneau reçoit dans la même largeur un scarabée de 35 mm, des gabarits, des fiacres, un tramway de 14 m et, certains jours, une rame de houille de 28 m. Elle porte aussi les conduites qui chauffent. La voirie doit les séparer par la hauteur et la largeur, puis régler ce qui reste : les carrefours, où la brume de l'Étage de Cendre limite la vue à 90 m, et à 40 en Purge (K-V05).
 
 ## 2. Principe : qui s'arrête le plus court cède
 
@@ -18,7 +18,7 @@ Distance d'arrêt : d = v × t + v² / (2a), avec t le temps que la came de croi
 | [Tramway](../../bestiaire/rouleurs/tramways.md) | 4 | 1,0 | 1,0 | 12 m |
 | [Convoi minier](../../bestiaire/rouleurs/convoi-minier.md) à plat | 5 | 0,4 | 1,5 | 39 m |
 
-Le convoi s'arrête à 1 m de la limite de visibilité : à l'Étage de Cendre il passe au pas, cloche battante.
+En Purge, le convoi s'arrête à 1 m de la limite de vue : à l'Étage de Cendre il passe alors au pas, cloche battante.
 
 Règles qui complètent celle de la Nouée : on tient sa droite, sens des doubles voies des Galeries posées en 18 (local) ; un porteur chargé à genoux rochetés ne repart pas deux fois, on le contourne ; la menuaille n'a aucun droit et tout le monde évite d'en écraser, puisqu'elle ramasse la limaille.
 
@@ -82,7 +82,7 @@ On lit le droit d'entrée sur le manomètre de poitrine. Le mur coupe surtout le
 | Mouvement | Aucun ; une borne sur dix est creuse et abrite un purgeur |
 | Usure visible | Chapeau poli par ceux qui s'y assoient, flancs entaillés par les moyeux |
 | Son | Tintement quand un fiacre la touche pour recaler son compte-rues |
-| Défaillance | Borne déplacée par un choc : les fiacres comptent faux toute la semaine |
+| Défaillance | Borne déplacée par un choc : les fiacres comptent faux jusqu'à la clôture de la fournée |
 
 ### VIL-TRANS-RUE-05 Dalle annonciatrice et bras de carrefour
 | Champ | Valeur |

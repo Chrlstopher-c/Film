@@ -14,7 +14,7 @@ La dette ne baisse jamais (R-S03) : l'insolvabilité ne peut donc pas être son 
 | Chaleur | 4 th (deux fois 2 th, K-A09, local) | environ 7 th (7,2 injections) | 0 |
 | **Total** | **9 th** | **12 th** | **5 th** |
 
-Un jour travaillé creuse de 1,6 th (K-A07). Le chômeur abrité s'endette cinq à six fois plus vite. Il n'a pas le choix d'être économe : un corps perd 140 W (K-E08) qu'il fasse quelque chose ou non.
+Un jour travaillé creuse de 1,6 th (K-A07). Le chômeur abrité s'endette cinq à six fois plus vite. Il n'a pas le choix d'être économe : un corps perd au moins 140 W (K-E08) qu'il fasse quelque chose ou non.
 
 ## La descente
 1. **Jour 0** : le numéro de métier est raturé (accident, atelier fermé, Marque manquée).

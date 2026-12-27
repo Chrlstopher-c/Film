@@ -13,12 +13,13 @@ Donner à chaque strate sa densité, sa composition et son comportement, avec le
 | Strate | V | β (1/m) | ω | Suie (mg/m³) | Eau (g/m³) | Transmis à 10 m | à 50 m |
 |---|---|---|---|---|---|---|---|
 | Galeries | 25 m (local) | 0,156 | 0,65 | 7,3 | 0,28 | 21 % | 0 % |
-| Étage de Cendre | 40 m (K-V05) | 0,098 | 0,60 | 5,2 | 0,15 | 38 % | 1 % |
-| Presses | 150 m (K-V05) | 0,026 | 0,70 | 1,0 | 0,05 | 77 % | 27 % |
+| Étage de Cendre | 90 m (K-V05) | 0,043 | 0,60 | 2,3 | 0,07 | 65 % | 11 % |
+| Étage de Cendre en Purge | 40 m (K-V05) | 0,098 | 0,60 | 5,2 | 0,15 | 38 % | 1 % |
+| Presses | 200 m (K-V05) | 0,020 | 0,70 | 0,78 | 0,04 | 82 % | 38 % |
 | Arcades | 600 m (local) | 0,0065 | 0,85 | 0,13 | 0,02 | 94 % | 72 % |
-| Verrière | 2 km (K-V05) | 0,0020 | 0,90 | 0,03 | 0,006 | 98 % | 91 % |
+| Verrière | 3 km (K-V05) | 0,0013 | 0,90 | 0,017 | 0,004 | 99 % | 94 % |
 
-Un cadre de rue en bas suit une règle simple : à 10 m on perd déjà plus de la moitié du contraste, à 40 m il n'en reste que 2 %. Les trois plans (R-D02) tiennent donc dans 30 m : mains et rivets à 2 m, corps à 8 m, lampes et masses à 25 m.
+Un cadre de rue en bas suit une règle simple : à 10 m on perd un tiers du contraste, et en Purge plus de la moitié ; à 40 m il en reste 18 %, 2 % en Purge. Les trois plans (R-D02) tiennent donc dans 30 m : mains et rivets à 2 m, corps à 8 m, lampes et masses à 25 m.
 
 ## Unités
 

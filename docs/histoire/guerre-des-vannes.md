@@ -12,7 +12,7 @@ Aucune des deux nations n'a d'armée : des équipes de métier, des chalands bli
 - Les Écluses crèvent les conduites du Bassin depuis l'amont par le coup de bélier : une vanne fermée d'un coup sur une eau à 2 m/s frappe à environ 28 bar de surpression (voir [hydraulique](../techniques/hydraulique.md)).
 - La Ligue envoie des nageurs scier les portes des réservoirs ; le Bassin fait garder les prises par des bras à demeure.
 
-Le froid compte plus que les armes. Un quartier coupé met 3 h 20 à mourir (K-E09) si ses habitants restent immobiles ; un combattant envoyé à plus de 16 km d'un poste ne revient pas (K-G01). Les assauts se préparent donc en haltes : chaque troupe traîne ses chalands-bouilloires.
+Le froid compte plus que les armes. Dans un quartier coupé, à −9 °C, un habitant immobile est froid en 2 h 40 (K-E09) ; un combattant envoyé à plus de 16 km d'un poste ne revient pas (K-G01). Les assauts se préparent donc en haltes : chaque troupe traîne ses chalands-bouilloires.
 
 ## Déroulé
 | An | Fait |

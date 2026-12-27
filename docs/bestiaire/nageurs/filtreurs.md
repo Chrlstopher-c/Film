@@ -29,7 +29,7 @@ Une roue large et basse couchée dans l'eau, ceinturée de lames courtes. De cha
 
 **Couple et pendule.** Le frottement du racloir et l'eau demandent 20 N·m. La masse suspendue de 20 kg à 0,25 m en oppose au plus 49 : elle penche de asin(20 / 49) ≈ 24°. Les cheminées penchent du même angle. L'effort se lit sur sa silhouette.
 
-**Économie.** Une journée de 16 h rend environ 128 L, rachetés 0,015 th le litre par la Fonderie (local) : 1,9 th. Le charbon coûte 16 kg, soit 2 th (seau de 12 kg à 1,5 th, K-A09, local), et l'intérêt d'un corps de 600 th coûte 0,4 th (local, à proportion de K-A06). Solde : −0,5 th par jour. La dette monte chaque journée travaillée (R-S03).
+**Économie.** Une journée de 16 h rend environ 128 L, rachetés 0,015 th le litre par la Fonderie (local) : 1,9 th. Le charbon coûte 16 kg, soit 4,8 th (seau de 5 kg à 1,5 th, K-A09), et l'intérêt d'un corps de 600 th coûte 0,4 th (local, à proportion de K-A06). Solde : −3,3 th par jour. La dette monte chaque journée travaillée (R-S03).
 
 ## 5. Anatomie
 

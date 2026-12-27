@@ -29,7 +29,7 @@ Valeurs (local) sauf identifiant.
 
 **Premier remontage.** Clé carrée de 9 mm, 40 tours (K-E14), 0,74 N·m à la main : à un tour par seconde, 40 secondes pour 30 h d'esprit (K-E13).
 
-**Première eau.** L'accumulateur entre vide. Pour avoir 6,5 kg d'eau à 201 °C (K-E01) à partir d'eau à 20 °C, on injecte de la vapeur à 16 bar : m × (2 794 − 858) = (6,5 − m) × 775, soit **1,86 kg** de vapeur. Deux injections facturées. Le livret s'ouvre à 4 200 th (K-A08) plus 2 th d'injections (K-P08, 1 th l'une) avant le premier pas.
+**Première eau.** L'accumulateur entre vide. La remplir de 6,5 kg d'eau à 201 °C (K-E01) à partir d'eau à 20 °C demanderait **1,86 kg** de vapeur à 16 bar : m × (2 794 − 858) = (6,5 − m) × 775. La Fonderie facture deux injections, 1,52 kg utiles (K-P08) : la cuve sort aux quatre cinquièmes, et le nouveau-né paie sa troisième en sortant. Le livret s'ouvre à 4 200 th (K-A08) plus 2 th d'injections (1 th l'une) avant le premier pas.
 
 **Cinq questions (R-M01).** Énergie : réseau électrique et Veine. Transformation : moteurs à courant continu, vérins. Mouvement : rotation de la couronne, avance radiale des bras. Rejet : copeaux, étincelles, huile de coupe chaude. Entretien : deux ajusteurs à quatre bras, graissage à chaque dixième corps.
 
@@ -74,7 +74,7 @@ Elle ne trace jamais, puisque le gabarit porte la cote. Un corps de sa halle n'a
 - **Cotes** : rivets Ø 3 à 10 (K-M06) ; vis de couture serrées à un couple réglé par masselotte à déclic.
 - **Mouvement** : du centre du corps vers les bords.
 - **Son** : déclic du couple atteint, rafales de rivetage.
-- **Usure** : mâchoires de clé arrondies, remplacées chaque semaine.
+- **Usure** : mâchoires de clé arrondies, remplacées chaque cinquaine.
 - **Défaillance** : déclic collé, vis cassée dans son trou, une demi-heure perdue à l'extraire.
 
 ### BES-COUL-ASSEM-06 Bras de la clé et du pinceau

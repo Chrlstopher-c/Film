@@ -10,9 +10,9 @@ Une cuve pleine contient 6,5 kg d'eau à 201 °C (K-E01). Percée, elle en déte
 
 Le blindage se paie. Une plaque d'acier de 5 mm sur 1 m² pèse environ 40 kg. Un gabarit de 145 kg (K-C01) passe à 185 kg ; si le courant des moteurs croît avec la masse, l'autonomie électrique tombe de 5 h 15 (K-E12) à environ 4 h 20 (local). Un corps blindé est plus sûr contre la fléchette et mort plus tôt contre le temps.
 
-La protection la plus précieuse n'est pas le fer mais la laine. La cuve perd 140 W à travers 25 mm de laine de laitier (K-E08). Portée à 50 mm, la perte descend vers 80 W (local), le sursis passe à près de 5 h 40, et la cuve tiendrait 28 km au lieu de 16 ; la batterie, elle, s'arrête vers 25. Le coût est d'un kilo environ. La double laine existe ; elle est réservée aux Huissiers et aux officiers. Un brigadier qui marche 25 km franchit la Ligne Froide : la Fonderie tient ses soldats par une couche d'isolant qu'elle ne leur donne pas.
+La protection la plus précieuse n'est pas le fer mais la laine. À travers 25 mm de laine de laitier, la cuve perd 140 W en atelier et 173 W à −9 °C (K-E08). Portée à 50 mm, la perte à −9 °C descend vers 100 W (local), le sursis passe de 2 h 40 à près de 4 h 40, et la cuve tiendrait 23 km au lieu de 13 ; la batterie, elle, s'arrête vers 25. Le coût est d'un kilo environ. La double laine existe ; elle est réservée aux Huissiers et aux officiers. Un brigadier à double laine franchit la Ligne Froide avec 7 km de marge : la Fonderie tient ses soldats par une couche d'isolant qu'elle ne leur donne pas.
 
-La même laine, mouillée, conduit beaucoup mieux la chaleur. À une perte quadruplée (local), la cuve tombe en 50 minutes. C'est le secret des [lances à glacer](../nations/ligue-des-ecluses.md) et la raison des bâches de brai enduites par-dessus le capotage.
+La même laine, mouillée, conduit beaucoup mieux la chaleur. À une perte quadruplée (local), la cuve tombe en 40 minutes à −9 °C. C'est le secret des [lances à glacer](../nations/ligue-des-ecluses.md) et la raison des bâches de brai enduites par-dessus le capotage.
 
 ## Éléments nommés
 

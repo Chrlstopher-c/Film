@@ -21,14 +21,14 @@ Lui : un énorme cylindre à la proue, une chaudière debout comme une tour à l
 | Énergie | foyer à charbon | accumulateur, 900 kg d'eau |
 | Puissance de pointe (local) | 20 kW | 5 kW |
 | Vitesse | 3,6 km/h, en va-et-vient | 2,9 km/h |
-| Autonomie, attelés | 2 h d'eau, 4 h de charbon | 1 h 14 |
+| Autonomie, attelés | 2 h d'eau, 3 h 20 de charbon | 1 h 14 |
 | Entretien | eau aux bouches, soute à midi | vapeur prêtée par le Dameur |
 
-**Dameur.** Sur cendre fraîche, roulement 0,1 (local) : 9 000 × 9,81 × 0,1 = 8,8 kN ; à 1 m/s, 8,8 kW. Moyenne 10 kW avec les accessoires, rendement global 6 % (local) : 167 kW de feu, donc 20,7 kg de charbon à l'heure, 248 kg en 12 heures. À 10 kg le seau (local) et 1,5 th (K-A09), 37 th par jour. La chaudière évapore environ 170 kg d'eau à l'heure pour lui seul.
+**Dameur.** Sur cendre fraîche, roulement 0,1 (local) : 9 000 × 9,81 × 0,1 = 8,8 kN ; à 1 m/s, 8,8 kW. Moyenne 10 kW avec les accessoires, rendement global 6 % (local) : 167 kW de feu, donc 25 kg de houille à l'heure (24 MJ/kg), 300 kg en 12 heures. Au détail, 60 seaux de 5 kg à 1,5 th (K-A09), 90 th par jour. La chaudière évapore environ 170 kg d'eau à l'heure pour lui seul.
 
 **Cylindre.** 4,5 t sur 1,7 m : 26 kN par mètre de génératrice, assez pour serrer la cendre.
 
-**Glaneuse.** Roulement 0,5 kW, brosse centrale 1,9 kW, disques et pertes : 3 kW. Charge de 900 × 0,117 = 106 kg de vapeur, 3,7 kWh (K-E03, K-E04) : 1 h 14. Le Dameur lui doit donc 86 kg de vapeur à l'heure, qu'il paie de 11 kg de charbon de plus. Attelé, il brûle donc 32 kg et boit 256 L à l'heure.
+**Glaneuse.** Roulement 0,5 kW, brosse centrale 1,9 kW, disques et pertes : 3 kW. Charge de 900 × 0,117 = 106 kg de vapeur, 3,7 kWh (K-E03, K-E04) : 1 h 14. Le Dameur lui doit donc 86 kg de vapeur à l'heure, qu'il paie de 13 kg de charbon de plus. Attelé, il brûle donc 38 kg et boit 256 L à l'heure.
 
 ## 5. Anatomie
 
@@ -137,7 +137,7 @@ Dameur : **chapeau de cheminée** qui se lève ou se rabat, **porte de foyer** d
 
 ## 7. Comportement et vie sociale
 
-Ils se parlent en chocs sur le tuyau, qui reste leur meilleur conducteur : trois coups, « j'ai faim ». Les [rats de laiton](../menuaille/rats-de-laiton.md) suivent son coffre ; elle en laisse tomber un peu. La limaille revient à la Fonderie au poids, et un onzième (local) disparaît chaque semaine vers des greffes. Les passants d'une alcôve froide viennent se coller à sa tour.
+Ils se parlent en chocs sur le tuyau, qui reste leur meilleur conducteur : trois coups, « j'ai faim ». Les [rats de laiton](../menuaille/rats-de-laiton.md) suivent son coffre ; elle en laisse tomber un peu. La limaille revient à la Fonderie au poids, et un onzième (local) disparaît chaque cinquaine vers des greffes. Les passants d'une alcôve froide viennent se coller à sa tour.
 
 ## 8. Trois individus
 

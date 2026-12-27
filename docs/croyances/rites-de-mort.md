@@ -32,17 +32,17 @@ Une feuille de fer-blanc de 60 × 90 mm (local), tenue sur le matricule du front
 Le rythme de Noële des Galeries accompagne ceux qui partent à la refonte, les insolvables en premier. Les proches se tiennent au mur de la halle et frappent sur les conduites. Le son monte d'étage en étage. Aucun agent ne sait le lire comme un mot.
 
 ### CRO-MORT-04 Le rendu d'eau
-Les [Dévots de la Chaudière](devots-de-la-chaudiere.md) purgent la cuve et la tête dans un retour, pour que le mort ne compte pas parmi l'eau perdue. Les autres laissent l'eau à la cuve : la glace la fend, et c'est le bruit qui annonce que la veillée a trop duré.
+Les [Dévots de la Chaudière](devots-de-la-chaudiere.md) purgent la cuve et la tête dans un retour, pour que le mort ne compte pas parmi l'eau perdue. Les autres laissent l'eau à la cuve : les piquages gèlent les premiers et ouvrent les coutures, et c'est ce bruit qui annonce que la veillée a trop duré.
 
 ### CRO-MORT-05 Les tôles des quarante jours
 Depuis 92 (local), un livret sans injection pendant quarante jours vaut mort, vivant ou pas. La liste est clouée à la porte du quartier. Les familles qui savent un proche vivant barrent son nom à la pointe et ne veillent pas. Celles qui l'ignorent veillent autour d'une alcôve vide, avec une clé posée sur la paillasse de toile.
 
 ### CRO-MORT-06 La Veillée sans fin
-En remontant un barillet chaque jour, on peut garder un corps immobile pendant des mois : le balancier bat, et les yeux s'ouvrent quand on lui prête une batterie. Une alcôve des Cendres en garderait un depuis huit mois (local). Les Toujours l'appellent miracle ; les Demandeurs, torture ; la compagnie, rétention de gage.
+En remontant un barillet chaque jour, on peut garder un corps immobile pendant des fournées : le balancier bat, et les yeux s'ouvrent quand on lui prête une batterie. Une alcôve des Cendres en garderait un depuis douze fournées (local). Les Toujours l'appellent miracle ; les Demandeurs, torture ; la compagnie, rétention de gage.
 
 ## La contradiction
 
-La Fonderie veut le corps vite : une cuve pleine qui gèle se fend après environ 37 h à −4 °C (local), et un corps laissé dans une alcôve est volé en morceaux. Sa crainte est fondée. La famille veut ses trente heures, parce que la refonte efface les cames et qu'après il n'y aura plus personne à qui parler. L'Huissier attend donc au mur, sans toucher avant le dernier tic, et écoute aussi. Certains accélèrent en ôtant la batterie, ce que leurs propres Conditions n'autorisent pas.
+La Fonderie veut le corps vite : une cuve pleine qui gèle s'ouvre aux coutures, par ses piquages, après environ 37 h à −4 °C (local), et un corps laissé dans une alcôve est volé en morceaux. Sa crainte est fondée. La famille veut ses trente heures, parce que la refonte efface les cames et qu'après il n'y aura plus personne à qui parler. L'Huissier attend donc au mur, sans toucher avant le dernier tic, et écoute aussi. Certains accélèrent en ôtant la batterie, ce que leurs propres Conditions n'autorisent pas.
 
 Les croyances se disputent le mort jusqu'à la porte. Le culte réclame la carotte, les Dévots l'eau, la Foi un tour, et la compagnie tout.
 

@@ -19,9 +19,9 @@ Une tour de ballots posée sur deux piliers courts, sans tête au sommet. À hau
 | Énergie | deux accumulateurs (2 × K-E01), batterie K-E10, barillet K-E13 |
 | Bras, jambes, yeux | 2 bras courts, 2 jambes et 1 béquille, 3 yeux |
 
-**À plat.** La marche est pendulaire : on compte un coût de 0,015 × m g d (local). P = 0,015 × 490 × 9,81 × 0,7 = **50 W**, soit 870 W pris sur la cuve (rapport 17,2 entre K-E01 stockée et K-E04 rendue). Pertes de deux cuves : 280 W (K-E08). Autonomie = 3 300 000 / 1 150 = 2 870 s : **48 minutes, 2 km**.
+**À plat.** La marche est pendulaire : on compte un coût de 0,015 × m g d (local). P = 0,015 × 490 × 9,81 × 0,7 = **50 W**, soit 870 W pris sur la cuve (rapport 17,2 entre K-E01 stockée et K-E04 rendue). Pertes de deux cuves à −9 °C : 346 W (K-E08). Autonomie = 3 300 000 / 1 216 = 2 714 s : **45 minutes, 1,9 km**.
 
-**En montant.** P = 490 × 9,81 × 0,12 = **577 W**, soit 9 940 W sur les cuves. Autonomie = 3 300 000 / (9 940 + 280) = 323 s, et **39 m de dénivelé**. Des Presses aux Arcades il y a 45 m, du bas de l'Étage de Cendre aux Arcades 70 m (K-V02) : aucun porteur ne les gravit d'une traite. Les escaliers ont des [postes](../../energie/poste-de-recharge/facade-et-borne.md) à chaque grand palier, et les porteurs y font la queue.
+**En montant.** P = 490 × 9,81 × 0,12 = **577 W**, soit 9 940 W sur les cuves. Autonomie = 3 300 000 / (9 940 + 346) = 321 s, et **39 m de dénivelé**. Des Presses aux Arcades il y a 45 m, du bas de l'Étage de Cendre aux Arcades 70 m (K-V02) : aucun porteur ne les gravit d'une traite. Les escaliers ont des [postes](../../energie/poste-de-recharge/facade-et-borne.md) à chaque grand palier, et les porteurs y font la queue.
 
 **Debout, chargé : zéro.** Béquille enclenchée et genoux rochetés, aucune huile ne circule ; seule la cuve refroidit.
 

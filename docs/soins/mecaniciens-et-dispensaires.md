@@ -31,10 +31,10 @@ Mécanicienne de série V au dispensaire 17, à l'Étage de Cendre. Elle a rempl
 Ancien hangar de tramways sous un bras de la Grise, quatre marbres, un palan sur rail, des bancs de tôle chauffés par un retour de condensats. La file commence dehors à −9 °C (K-V04). On s'y relaie à la clé pour ne pas perdre sa place ni son ressort (K-E13).
 
 ### SOI-MEC-05 Le rachemineur
-Il n'a ni numéro de métier ni poinçon ([cinquante métiers](../travail/cinquante-metiers.md)). Il charge sur une civière à roulettes le corps tombé dans la rue et le pousse jusqu'au marbre, contre deux tours de clé. Un gabarit immobile a 3 h 20 (K-E09) ; le rachemineur choisit donc d'abord le plus chaud, qu'il peut encore sauver, et parfois le plus riche.
+Il n'a ni numéro de métier ni poinçon ([cinquante métiers](../travail/cinquante-metiers.md)). Il charge sur une civière à roulettes le corps tombé dans la rue et le pousse jusqu'au marbre, contre deux tours de clé. Un gabarit immobile dans la rue a 2 h 40 (K-E09) ; le rachemineur choisit donc d'abord le plus chaud, qu'il peut encore sauver, et parfois le plus riche.
 
 ### SOI-MEC-06 La potence sans enseigne
-Quand le billet dit « au fer » et que le porteur refuse, il reste la [potence de greffe des Galeries](../guerre/veterans-et-mutiles.md), de nuit, sans poinçon. Les mécaniciens de compagnie y travaillent parfois après leur service, avec leurs propres fraises. Le prix se paie en mois de vapeur, et la greffe se lira à l'étincelle le jour de la refonte.
+Quand le billet dit « au fer » et que le porteur refuse, il reste la [potence de greffe des Galeries](../guerre/veterans-et-mutiles.md), de nuit, sans poinçon. Les mécaniciens de compagnie y travaillent parfois après leur service, avec leurs propres fraises. Le prix se paie en fournées de vapeur, et la greffe se lira à l'étincelle le jour de la refonte.
 
 ## Conflit
 

@@ -20,9 +20,9 @@ Deux longues jambes à trois segments repliés en Z, un torse minuscule, un bras
 
 **La foulée.** 2,4 appuis par seconde, contact de 0,22 s. Effort de pointe F = m g × (π/2) × (0,417/0,22) = **1 985 N**, trois fois son poids. Lames comprimées de 80 mm : k = 24,8 kN/m, énergie stockée ½ F x = **79 J**. Elles rendent 70 % (local) : il ne paie que 24 J par appui, **57 W**. Sans ressort : 190 W. Soit 95 W mécaniques à la cuve après un rendement de 0,6 (local).
 
-**La cuve.** Au prorata de K-E01 à K-E04 : 3 kg d'eau, 762 kJ stockés, 12,3 Wh de travail. Isolée à 15 mm seulement (local), elle perd 139 W. Autonomie = 762 000 / (95 × 17,2 + 139) = 428 s : **7 minutes, 1,7 km**. Il court donc d'un [poste](../../energie/poste-de-recharge/bras-d-injection.md) à l'autre, et les postes sont à chaque coin de rue (K-P07).
+**La cuve.** Au prorata de K-E01 à K-E04 : 3 kg d'eau, 762 kJ stockés, 12,3 Wh de travail. Isolée à 15 mm seulement (local), elle perd 139 W à +25 °C, 172 W à −9 °C. Autonomie = 762 000 / (95 × 17,2 + 172) = 422 s : **7 minutes, 1,7 km**. Il court donc d'un [poste](../../energie/poste-de-recharge/bras-d-injection.md) à l'autre, et les postes sont à chaque coin de rue (K-P07).
 
-**La facture.** Trois heures de course et douze heures chaudes (local) consomment 23,7 MJ, soit l'équivalent de **14,4 injections standard**, contre 8 pour un autre (K-A04). Au tarif d'1 th par charge standard : solde journalier 14 − 14,4 − 4,6 − 3 = **−8 th**, cinq fois le trou ordinaire (K-A07). Ceux qui vont le plus vite doivent le plus. La Fonderie le sait et les emploie elle-même.
+**La facture.** Trois heures de course et douze heures chaudes (local) dans la rue à −9 °C consomment 26,9 MJ, soit l'équivalent de **16,3 injections standard**, contre 8 pour un autre (K-A04). Au tarif d'1 th par charge standard : solde journalier 14 − 16,3 − 4,6 − 3 = **−9,9 th**, six fois le trou ordinaire (K-A07). Ceux qui vont le plus vite doivent le plus. La Fonderie le sait et les emploie elle-même.
 
 **Freinage.** Sol sec, coefficient 0,5 : 1,6 m à 4 m/s. Givre, 0,15 : **5,4 m**. En virage de 5 m de rayon, il se penche de atan(4² / (5 × 9,81)) = 18°.
 
@@ -56,7 +56,7 @@ Deux longues jambes à trois segments repliés en Z, un torse minuscule, un bras
 ### BES-GAB-COUR-04 Tambour à plis
 - **Matière, attache** : barillet de tôle émaillée à six alvéoles, à l'épaule sans bras.
 - **Cotes** : Ø 220 × 300, 3,6 kg à vide, alvéole de 2 kg au plus.
-- **Mouvement** : un quart de tour présente une alvéole à la main unique ; chaque porte a sa serrure à lames.
+- **Mouvement** : un sixième de tour présente une alvéole à la main unique ; chaque porte a sa serrure à lames.
 - **Son** : cliquet de coffre.
 - **Usure** : peinture des matricules de clients grattée et repeinte.
 - **Défaillance** : serrure gelée ; le pli arrive mais ne sort pas, et le livreur est retenu avec.

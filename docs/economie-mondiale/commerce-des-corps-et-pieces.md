@@ -30,7 +30,7 @@ Pâte de brai et de poudre de cuivre qu'on applique sur une pièce volée pour m
 Cahiers ramassés sur les champs de 60 à 66. Un cylindre de chauffeur, essayé à la manivelle, fait faire à l'essayeur les gestes d'un autre : il se vend 40 à 200 th (local) selon le métier gravé. La [Grande Casse](../nations/grande-casse.md) a des acheteurs, les Huissiers des listes, et Mère Rustine refuse d'arbitrer.
 
 ### ECM-COR-06 La série d'exportation
-Gabarits coulés pour les mines et les ports étrangers, à l'épaule renforcée et aux vérins prévus pour l'eau ou le courant continu selon la destination. Leur matricule commence par une lettre d'acheteur. Il en sort environ 40 par jour (local) sur les 130 coulées de la capitale (voir [industrie](industrie-et-production.md)).
+Gabarits coulés pour les mines et les ports étrangers, à l'épaule renforcée et aux vérins prévus pour l'eau ou le courant continu selon la destination. Leur matricule commence par une lettre d'acheteur. Il en sort 10 par jour sur les 130 coulées de la capitale (voir [industrie](industrie-et-production.md)).
 
 ## Contradiction
 

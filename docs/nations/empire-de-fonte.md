@@ -19,7 +19,7 @@ Le [continent de la Fonte](../geographie/continent-de-la-fonte.md) offre deux ch
 
 ## Comment ça marche
 
-Un porteur de 4 000 t (le maximum de K-B08) pose deux pieds de 40 m² : environ 4,9 bar sous la semelle. Le basalte l'encaisse, le sable cède, la glace mince rompt. À 0,2 m/s, il dépense environ 390 kW et brûle 0,6 t de houille par heure (rendement 8 %), sans compter son fourneau, dont le gaz de gueulard complète. Huit heures font 5,8 km ; 300 jours de marche par an, 1 700 km sur la **Voie Damée** et ses embranchements. L'hiver dur et les articulations usées se passent accroupi sur les Socles.
+Un porteur de 4 000 t (le maximum de K-B08) pose deux pieds de 40 m² : environ 4,9 bar sous la semelle. Le basalte l'encaisse, le sable cède, la glace mince rompt. À 0,2 m/s, il dépense environ 390 kW et brûle 0,74 t de houille par heure (rendement 8 %), sans compter son fourneau, dont le gaz de gueulard complète. Huit heures font 5,8 km ; 300 jours de marche par an, 1 700 km sur la **Voie Damée** et ses embranchements. L'hiver dur et les articulations usées se passent accroupi sur les Socles.
 
 Marchefer compte 25 porteurs et 60 000 habitants (local). Seuls 1,5 million de sujets vivent ainsi. Les 10,5 millions restants tiennent les **Haltes**, villes fixes qui stockent le charbon et attendent. Une Halte qui n'a pas son quota à l'arrivée de la Marche est démontée et chargée.
 

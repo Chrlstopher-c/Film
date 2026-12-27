@@ -23,11 +23,11 @@ Le chauffeur est un coin penché : un grand masque plat en avant, les cheminées
 
 **La pelletée.** 8 kg de charbon et 4 kg de pelle (local), levés de 0,5 m et lancés à 3,5 m/s : E = 12 × 9,81 × 0,5 + ½ × 12 × 3,5² = **132 J**. Avec 60 % entre le travail de vapeur et le fer de pelle (local), elle coûte 221 J des 95,8 kJ d'une charge (K-E04) : 434 pelletées si rien d'autre ne fuyait.
 
-**Ce qui fuit.** À 10 pelletées par minute, la demande est de 37 W mécaniques, soit 633 W pris sur les 1 650 kJ stockés (rapport 17,2). On ajoute 140 W de pertes (K-E08) : autonomie = 1 650 000 / (633 + 140) = 2 133 s, **35 minutes, 355 pelletées, 2,8 t**. Huit injections (K-A04) font 4 h 45 de pelle et 22,8 t par journée ; le reste des douze heures va au piquage, au râclage et à l'attente.
+**Ce qui fuit.** À 10 pelletées par minute, la demande est de 37 W mécaniques, soit 633 W pris sur les 1 650 kJ stockés (rapport 17,2). On ajoute 140 W de pertes (K-E08, chaufferie à 25 °C ou plus) : autonomie = 1 650 000 / (633 + 140) = 2 133 s, **35 minutes, 355 pelletées, 2,8 t**. Huit injections (K-A04) font 4 h 45 de pelle et 22,8 t par journée ; le reste des douze heures va au piquage, au râclage et à l'attente.
 
 **Portance du soutier.** Trois disques de 350 mm : p = 190 × 9,81 / (3 × π × 0,175²) = **6,5 kPa**. Un chauffeur de 145 kg sur deux sabots de 30 × 16 cm (local) presse à 14,8 kPa, le double sur un seul. Sur un tas, il s'enfonce.
 
-**Cinq questions (R-M01).** Vapeur au [poste](../../energie/poste-de-recharge/bras-d-injection.md) ; multiplicateur et huile à 80 bar (K-H01) ; pelle ou perche ; bouffées, chaleur, suie ; le porteur du corps au plan de graissage, chaque soir, burette à la main (K-A09).
+**Cinq questions (R-M01).** Vapeur au [poste](../../energie/poste-de-recharge/bras-d-injection.md) ; multiplicateur et huile à 80 bar (K-H01) ; pelle ou perche ; bouffées, chaleur, suie ; lui-même, au plan de graissage, chaque soir, burette à la main (K-A09).
 
 ## 5. Anatomie
 ### BES-GAB-CHAUF-01 Masque pare-feu
@@ -44,7 +44,7 @@ Le chauffeur est un coin penché : un grand masque plat en avant, les cheminées
 - **Cotes** : deux étages, 12/60 module 1 (a = 36 mm) puis 14/56 module 2 (a = 70 mm), rapport 20 (K-M02).
 - **Mouvement** : un moteur à 3 000 tr/min donne 150 tr/min, un demi-tour en 0,2 s. Pour 7 N·m à la pelle, il tire 0,38 N·m, 119 W en pointe (rendement 0,96², K-M04).
 - **Son** : « zzic » à chaque jetée.
-- **Usure** : dents 1 à 30 de la roue de sortie, seules à travailler, brillantes.
+- **Usure** : 28 des 56 dents de la roue de sortie, seules à travailler, brillantes.
 - **Défaillance** : dent cassée, le charbon tombe en tas à la porte au lieu de s'étaler.
 
 ### BES-GAB-CHAUF-03 Dos ailetté

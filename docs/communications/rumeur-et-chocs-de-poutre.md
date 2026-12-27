@@ -18,7 +18,7 @@ La grammaire est celle des [Bras de poutre](../bestiaire/main-d-oeuvre/bras-de-p
 Tube de cuivre de 25 mm qui court sous les corniches d'un Fixe à l'autre, avec un clapet à chaque bout ([les Fixes](../bestiaire/fixes/README.md)). La voix met 0,6 s pour 200 m à -9 °C. Les [Portes](../bestiaire/fixes/portes-et-concierges.md) y disent les poids : deux kilos de moins chez le voisin, une plaque de capotage vendue.
 
 ### COM-RUM-02 Le relayeur de coin
-Métier sans licence : un Ouvré qui loge près d'un tuyau bien placé, refrappe ce qu'il entend et reçoit une burette par semaine (local) de ses voisins. Bastien, dit Deux-Coups parce qu'il répète toujours le premier coup deux fois, est si précis qu'on lui confie les noms. Il a une seule faute connue, et la rue s'en souvient comme d'un anniversaire.
+Métier sans licence : un Ouvré qui loge près d'un tuyau bien placé, refrappe ce qu'il entend et reçoit une burette par cinquaine (local) de ses voisins. Bastien, dit Deux-Coups parce qu'il répète toujours le premier coup deux fois, est si précis qu'on lui confie les noms. Il a une seule faute connue, et la rue s'en souvient comme d'un anniversaire.
 
 ### COM-RUM-03 La règle des deux chemins
 On ne croit une nouvelle grave que frappée par deux voisins qui ne se sont pas entendus. Un bon relayeur ajoute à sa phrase le nom de celui qu'il a entendu, et la chaîne se remonte. Les Vanniers, pour cette raison, frappent au hasard entre leurs vrais coups ([espions](../frontieres/espions.md)).
@@ -29,7 +29,7 @@ Corbel 0009 frappait trois coups sur la conduite avant de tourner le volant (gue
 ### COM-RUM-05 Quatre longs, deux brefs
 Le rythme de [Noële des Galeries](../histoire/figures-historiques.md), première des Souffleurs. Il accompagne les insolvables qui partent à la refonte et remonte d'étage en étage jusqu'à la Verrière. Aucun Huissier ne sait le lire comme un délit : ce n'est ni un mot, ni une consigne.
 
-### COM-RUM-06 La Semaine des Jetons Froids
+### COM-RUM-06 La Cinquaine des Jetons Froids
 En 47 (local), une fausse rumeur de recuvage de la Chaudière-mère court par les conduites. En cinq jours, 500 000 jetons se présentent aux bornes, la Fonderie coupe deux quartiers, et environ 640 corps meurent de froid ([crises](../economie-mondiale/crises-et-faillites.md)). La compagnie a gardé depuis une liste des quartiers où la rumeur part trop vite, et les premiers coups de coupure y sont donnés en plein jour.
 
 ### COM-RUM-07 La salle des rythmes tièdes

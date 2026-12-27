@@ -16,7 +16,7 @@ La laisse n'est pas une chaîne, c'est un bilan énergétique. Trois horloges to
 
 | Réserve | Ce qu'elle donne | Chez un gabarit commun |
 |---|---|---|
-| Vapeur (accumulateur) | La force | 160 secondes à pleine puissance |
+| Vapeur (accumulateur) | La force | 160 secondes à pleine puissance, coupées de repos |
 | Batterie | L'endurance | 5 h 15 |
 | Ressort | L'esprit, les réflexes, la mémoire | 30 h |
 

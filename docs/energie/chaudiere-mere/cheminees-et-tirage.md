@@ -21,7 +21,7 @@ Une colonne de gaz chaud pèse moins qu'une colonne d'air froid de même hauteur
 **La nuit à −25 °C**, l'air pèse 1,42 kg/m³ et le tirage monte à 1 590 Pa, 14 % de plus. Les feux s'emballent quand la ville a le plus froid, les soupapes chantent, et il faut fermer les registres. Un tireur de registre de nuit est le seul corps de la nef qui surveille le thermomètre du dehors.
 
 ## La cheminée elle-même
-Sept fûts de brique, à 150 m du centre, un par nef. Elles dépassent la Verrière (120 à 180 m, K-V02) de 60 m : la suie retombe plus loin, sur les Presses et les Cendres, où la visibilité tombe à 40 m (K-V05). Chacune porte à 31 m (local) une bande de brique plus sombre, à la hauteur du premier conduit de l'an 0.
+Sept fûts de brique, à 150 m du centre, un par nef. Elles dépassent la Verrière (120 à 180 m, K-V02) de 60 m : la suie retombe plus loin, sur les Presses et les Cendres, où la visibilité tombe à 90 m, 40 en Purge (K-V05). Chacune porte à 31 m (local) une bande de brique plus sombre, à la hauteur du premier conduit de l'an 0.
 
 | Grandeur | Valeur (local) |
 |---|---|

@@ -19,7 +19,7 @@ Faire reconnaître le 0417 sans le voir, et dire son état : réserve, charge, f
 | Talon droit | 88 dB | Cendre de jour, 80 dB | 5 m |
 | Talon droit | 88 dB | Cendre de nuit, 55 dB (local) | 89 m |
 
-La nuit, le pas dépasse les 40 m de vue (K-V05). De jour, il disparaît dans la foule à cinq mètres.
+La nuit, le pas dépasse les 90 m de vue, 40 en Purge (K-V05). De jour, il disparaît dans la foule à cinq mètres.
 
 **Le tic ne se monte jamais à la main.** Pour le faire entendre, on enlève le monde, avec une cause : purge finie, porte fermée, nuit, tête posée contre une tôle qui le conduit.
 
@@ -72,13 +72,11 @@ La nuit, le pas dépasse les 40 m de vue (K-V05). De jour, il disparaît dans la
 |---|---|
 | Fonction | Compter le travail |
 | Source | [Pistons jumeaux de 80 mm](../../automate/energie-embarquee/multiplicateur-hydraulique.md), balancier à butées de laiton, clapet de cheminée |
-| Rythme | À pleine puissance, trois coups par seconde ; rien à l'arrêt ; « clac, clac-clac » au travail, les deux butées étant inégales |
+| Rythme | Au travail courant, un coup par seconde, « clac, clac-clac », les deux butées étant inégales ; à pleine puissance, trois coups par seconde ; rien à l'arrêt |
 | Niveau et spectre | Choc mat, puis « tchouf » et clapet à 1,5 kHz (local) |
 | Prise | Fût de tôle frappé, jet d'air sec, couvercle de fonte |
 | Usure | Suie dans la cheminée : les coups ralentissent et s'assourdissent |
 | Défaillance | Membre en butée : sifflement étranglé de la soupape d'huile à 95 bar |
-
-La fiche de distribution compte environ un coup par seconde pour le même débit ; à arbitrer. Le son suit ici la géométrie de la pompe.
 
 ### ART-SON-SIGN-06 La voix
 | Champ | Valeur |

@@ -1,6 +1,6 @@
 # BES-RAMP-FUIT Réparateur de fuites
 
-Sous-système : [rampants](README.md). Constantes : K-B05, K-M01, K-M02, K-M05, K-N06, K-T01, K-E13, K-A04. Règles : R-B03, R-B05, R-B08, R-M02, R-M09.
+Sous-système : [rampants](README.md). Constantes : K-B05, K-M01, K-M02, K-M05, K-N06, K-T01, K-E13, K-A03. Règles : R-B03, R-B05, R-B08, R-M02, R-M09.
 
 ## 1. Nom, famille, code
 
@@ -125,7 +125,7 @@ Canaux : la **tête** qui se penche, les **bilames** qu'il ne commande pas et qu
 
 ## 7. Comportement, langage, vie sociale
 
-Une fois serré, il bavarde en cliquets avec les voisins. Les passants s'arrêtent, se chauffent contre lui, lui demandent des nouvelles. Si le soudeur tarde, il devient le collier du carrefour, avec un surnom et des petites dettes d'huile envers ceux qui l'ont tenu au courant. Le [Code de la chaleur](../../societe/lois-et-propagande/code-de-la-chaleur.md) compte la vapeur qu'il a sauvée et la porte au crédit de la Fonderie. Sa journée de 14 th reste inscrite (K-A04).
+Une fois serré, il bavarde en cliquets avec les voisins. Les passants s'arrêtent, se chauffent contre lui, lui demandent des nouvelles. Si le soudeur tarde, il devient le collier du carrefour, avec un surnom et des petites dettes d'huile envers ceux qui l'ont tenu au courant. Le [Code de la chaleur](../../societe/lois-et-propagande/code-de-la-chaleur.md) compte la vapeur qu'il a sauvée et la porte au crédit de la Fonderie. Sa journée de 14 th reste inscrite (K-A03).
 
 ## 8. Trois individus
 

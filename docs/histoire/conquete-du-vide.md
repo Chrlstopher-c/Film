@@ -25,7 +25,7 @@ De 71 à 94, le calendrier autorise 230 tirs au plus ; on en compte environ 205 
 Le bloc d'essai de 71 n'a jamais été retrouvé. Le souffle a brisé toutes les vitres jusqu'aux Arcades, et la neige du Bigorne est descendue en avalanche sur un camp de 800 terrassiers (local). La date est célébrée ; les morts sont sur une plaque au pied du tube, que personne ne visite.
 
 ### HIS-VID-02 L'ingénieur Ferrand Pointe-Haute
-Corps de fer long sans jambes, vissé sur chariot (local), ayant calculé les chambres étagées avec des totalisateurs à cames. Il a fait porter à son propre corps un essai à 90 pesanteurs : une jambe écrasée. Il est mort de rouille à la mine en 89 (local) sans avoir quitté la planète.
+Corps de fer long sans jambes, vissé sur chariot (local), ayant calculé les chambres étagées avec des totalisateurs à cames. Il a fait porter à son propre corps un essai à 90 pesanteurs : une jambe écrasée. Monté sur la Scorie, il y est mort de rouille à la mine en 89 (local).
 
 ### HIS-VID-03 La Cage de Chute
 Cuve où le voyageur est plongé dans une huile minérale pour que la poussée s'étale. Les corps de porcelaine de la Verrière se briseraient à 150 g (K-X04) : le ciel est interdit à la noblesse. Ceux qui montent sont des endettés robustes, auxquels le contrat promet un an de dette effacé par voyage (local).

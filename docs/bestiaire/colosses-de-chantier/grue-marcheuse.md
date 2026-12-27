@@ -4,7 +4,7 @@
 Grue marcheuse, famille des colosses de chantier, code BES-COL-GRUE.
 
 ## 2. Métier, et pourquoi cette forme
-Elle lève jusqu'à 60 t à 20 m de son axe (local) et les pose là où aucun rail ne va. Une grue fixe se démonte en trois semaines pour avancer d'un pâté de maisons ; celle-ci y va seule. Il lui faut quatre jambes pour qu'il en reste trois au sol quand l'une se lève, et un contrepoids mobile pour rester au-dessus de ces trois-là. Le contrepoids le moins cher est ce qu'elle doit de toute façon emporter : chaudière, charbon, eau et logement de l'équipe. La maison est le contrepoids, et la maison se déplace (R-B03).
+Elle lève jusqu'à 60 t à 20 m de son axe (local) et les pose là où aucun rail ne va. Une grue fixe se démonte en une fournée pour avancer d'un pâté de maisons ; celle-ci y va seule. Il lui faut quatre jambes pour qu'il en reste trois au sol quand l'une se lève, et un contrepoids mobile pour rester au-dessus de ces trois-là. Le contrepoids le moins cher est ce qu'elle doit de toute façon emporter : chaudière, charbon, eau et logement de l'équipe. La maison est le contrepoids, et la maison se déplace (R-B03).
 
 ## 3. Silhouette
 Quatre pylônes en treillis, écartés comme les pieds d'un tabouret, portent un cadre carré à 30 m du sol. Sous le cadre pend une maison de tôle à cheminée, jamais au milieu. Au-dessus, un mât et une flèche montent à 88 m, haubans tendus, lanterne au bout.
@@ -16,7 +16,7 @@ Quatre pylônes en treillis, écartés comme les pieds d'un tabouret, portent un
 | Masse | 1 400 t, dont 420 t de maison coulissante et 45 t par jambe |
 | Puissance | 250 kW installés, 90 kW en moyenne |
 | Vitesse | 6 m toutes les 460 s, soit 47 m/h |
-| Autonomie | soute de 3 t : 21 h |
+| Autonomie | soute de 3 t : 17 h |
 
 **Équilibre sur trois pieds.** Une jambe levée, le bord du triangle d'appui est la diagonale qui passe par le centre. Il faut placer le centre de masse à 2 m de ce bord : la maison recule de 2 × 1 400 / 420 = **6,7 m** vers le pied opposé. En charge, 60 t à 20 m exigent 2,9 m de recul ; elle ne marche jamais en charge. Jambe levée, les deux pieds de la diagonale portent alors 44 % du poids chacun, soit 6,06 MN sur 25 m² : **242 kPa**, contre 137 kPa au repos sur quatre.
 
@@ -24,7 +24,7 @@ Quatre pylônes en treillis, écartés comme les pieds d'un tabouret, portent un
 
 **Levage.** 60 t sur 6 brins, rendement de mouflage 0,92 : 107 kN par brin. Câble d'acier Ø 36, rupture 713 kN (0,55 × d²), sécurité 6,7. Crochet à 0,25 m/s : 147 kW utiles, 174 kW au moteur (K-M04, 96 % par engrènement).
 
-**Charbon.** 90 kW × 3 600 / (0,08 × 29 MJ/kg) = **140 kg/h**, 14 kg de cendre (K-N03), environ 540 L d'eau d'appoint avec un condenseur qui en rend 45 %.
+**Charbon.** 90 kW × 3 600 / (0,08 × 24 MJ/kg) = **169 kg/h**, 17 kg de cendre (K-N03), environ 650 L d'eau d'appoint avec un condenseur qui en rend 45 %.
 
 Rejet : fumée, vapeur d'échappement, cendre par trémie. Entretien : son équipe de 12, à chaque relève (R-M01).
 
@@ -113,7 +113,7 @@ Avant chaque pas, la maison part à l'opposé de la jambe qui va se lever : les 
 
 ## 8. Trois individus
 - **Aplomb**, série III, coulée en 52. Elle a perdu une jambe d'origine en 66 et marche avec une jambe plus courte de 40 cm, rattrapée par une semelle de rails empilés ; elle refuse qu'on la remplace.
-- **Girouette**, série VII. Elle tourne toujours sa flèche vers le quartier où vit son ancien chef de chauffe, mis au froid pour dette ; le contremaître a fait poser une butée, qu'elle plie un peu chaque semaine.
+- **Girouette**, série VII. Elle tourne toujours sa flèche vers le quartier où vit son ancien chef de chauffe, mis au froid pour dette ; le contremaître a fait poser une butée, qu'elle plie un peu chaque cinquaine.
 - **Quatre-Moins-Un**. Son équipe l'a surnommée ainsi après une nuit passée trois pieds au sol, le quatrième au-dessus d'une alcôve occupée, à attendre qu'on évacue. Il lui en est resté une rotule faussée et le respect de tout l'Étage de Cendre.
 
 ## 9. Pannes et mort

@@ -13,7 +13,7 @@ Faire travailler ensemble des corps de 60 g et de 3 600 t qui ne se voient pas, 
 
 **Hauteur.** Un [porteur](../../bestiaire/gabarits/porteurs.md) chargé gravit 39 m d'une traite. À 62 m sur le [Pont Haut](chantier-du-pont-haut.md), il lui faut un arrêt ; à 148 m sur la [Huitième](chantier-de-la-huitieme-cheminee.md), trois. D'où les treuils et le poste volant au sommet.
 
-**Voir et entendre.** La visibilité est de 40 m à l'Étage de Cendre (K-V05) : un conducteur de levage ne voit pas un crochet à 62 m. Tout ordre passe par la lampe, le sifflet ou le coup dans l'acier.
+**Voir et entendre.** En Purge, la vue tombe à 40 m à l'Étage de Cendre (K-V05) : un conducteur de levage ne voit pas un crochet à 62 m. Tout ordre passe par la lampe, le sifflet ou le coup dans l'acier.
 
 **Le son.** 5 100 m/s dans une poutre (local), mais chaque joint riveté l'étouffe : au-delà de trois joints, un voisin relaie ([parler de poutre](../../bestiaire/main-d-oeuvre/README.md)).
 

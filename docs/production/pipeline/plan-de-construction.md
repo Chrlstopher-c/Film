@@ -102,7 +102,7 @@ Budget dépassé : retirer d'abord les rivets hors de vue, puis les faces caché
 
 ## Pour la 3D
 
-Plans de démonstration : le 0417 en contre-jour de forge ; le Bras vu depuis l'enclume ; le rat au ras du sol, nez sur un arbre ; le poste vu dans son miroir ; la rue depuis une borne, brume à 40 m.
+Plans de démonstration : le 0417 en contre-jour de forge ; le Bras vu depuis l'enclume ; le rat au ras du sol, nez sur un arbre ; le poste vu dans son miroir ; la rue depuis une borne, brume de Purge à 40 m.
 
 ## Un détail qui raconte
 

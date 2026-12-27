@@ -112,7 +112,7 @@ Le vérin pousse 251 kN (80 bar sur 314 cm²). Le reste du noir part aux émaill
 | Son | Crissement doux, cliquet du treuil |
 | Défaillance | Câble gelé sur le tambour : la nacelle penche, le racleur attend la relève |
 
-L'air de la Verrière porte à 2 km (K-V05) parce qu'on y essuie. L'eau de rinçage, chauffée, ruisselle noire sur les toits des Arcades (R-S04).
+L'air de la Verrière porte à 3 km (K-V05) parce qu'on y essuie. L'eau de rinçage, chauffée, ruisselle noire sur les toits des Arcades (R-S04).
 
 ## 4. Montage
 

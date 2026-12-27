@@ -26,7 +26,7 @@ Quatre ailes en éventail, fines au point de luire par transparence. Deux longue
 
 **Portée.** Lâchée de 30 m, elle plane environ 120 m avant de devoir trouver de la chaleur.
 
-**Fuite typique.** Un piquage qui perd 5 kg de vapeur par heure relâche près de 3,7 kW, contre 140 W pour le calorifuge d'un gabarit (K-E08). La nuée trouve les deux ; elle préfère la fuite.
+**Fuite typique.** Un piquage qui perd 5 kg de vapeur par heure relâche près de 3,7 kW, contre 173 W pour le calorifuge d'un gabarit dehors à −9 °C (K-E08). La nuée trouve les deux ; elle préfère la fuite.
 
 ## 5. Anatomie
 
@@ -75,7 +75,7 @@ Canaux : le timbre de la nuée, la couleur montrée (blanc au-dessus, laiton au-
 - **Fatigue** (l'aube) : les amas collent, immobiles, ne sautent plus.
 
 ## 7. Comportement, langage, vie sociale
-Aucun langage : une phalène qui a trouvé de la chaleur en attire d'autres parce que leurs ailes la réchauffent un peu et que l'air y monte. L'amas est une carte involontaire. Au petit matin, les ramasseurs (gabarits à trémie) les cueillent au crochet, les rangent sur un tambour à 40 logements et les remontent : 300 pièces × 1,2 J, moins de 400 J pour la nuée. Les [Souffleurs](../../societe/factions/souffleurs.md) posent des leurres, réchauds sans conduite, et les nuées s'y pressent ; le [vannier](../ordre-et-police/vannier.md) coupe alors un quartier qui n'avait rien. Un insolvable caché dans une alcôve froide perd ses 140 W dans les murs : une nuée sur une porte vaut une dénonciation.
+Aucun langage : une phalène qui a trouvé de la chaleur en attire d'autres parce que leurs ailes la réchauffent un peu et que l'air y monte. L'amas est une carte involontaire. Au petit matin, les ramasseurs (gabarits à trémie) les cueillent au crochet, les rangent sur un tambour à 40 logements et les remontent : 300 pièces × 1,2 J, moins de 400 J pour la nuée. Les [Souffleurs](../../societe/factions/souffleurs.md) posent des leurres, réchauds sans conduite, et les nuées s'y pressent ; le [vannier](../ordre-et-police/vannier.md) coupe alors un quartier qui n'avait rien. Un insolvable caché dans une alcôve froide perd ses 173 W dans les murs : une nuée sur une porte vaut une dénonciation.
 
 ## 8. Trois individus
 La nuée n'a pas de personnes ; les ramasseurs en ont trois.

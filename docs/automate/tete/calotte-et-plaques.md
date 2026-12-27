@@ -14,7 +14,7 @@ Cinq questions (R-M01). Source : aucune, sauf la bascule tirée par câble depui
 
 **Dilatation de la couture.** Laiton 19 × 10⁻⁶ /K, fer 12 × 10⁻⁶ /K (local). Sur 300 mm et 75 K d'écart entre la rue et le foyer : (19 − 12) × 10⁻⁶ × 300 × 75 = 0,16 mm. Des trous ronds cisailleraient les boulons : le côté laiton est percé oblong, avec 0,4 mm de jeu, et serré par rondelles-ressorts. Quand le 0417 sort au froid, les boulons glissent par à-coups : tac, tac, pendant deux minutes.
 
-**Bascule.** Centre de masse à 30 mm en avant de la rotule (local) : couple 2,7 N·m. Sur une poulie de rayon 35, le Bowden tire 76 N, soit 89 N à l'entrée de la gaine avec le facteur 1,17 ([tuyauterie du cou](../vapeur-et-echappement/tuyauterie-du-cou.md)). Le ressort de rappel arrière, plus fort que le poids, relève la tête quand le câble se détend.
+**Bascule.** Centre de masse à 30 mm en avant de la rotule (local) : la pesanteur penche la tête avec 2,7 N·m, le ressort arrière la retient avec 5,4 (local). Pour pencher, le Bowden tire la différence : sur une poulie de rayon 35, 76 N, soit 89 N à l'entrée de la gaine avec le facteur 1,17 ([tuyauterie du cou](../vapeur-et-echappement/tuyauterie-du-cou.md)). Câble détendu, le ressort relève la tête.
 
 ## Pièces
 

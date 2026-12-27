@@ -19,6 +19,8 @@ Force au coude : pression d'huile × section du vérin de 32 mm (K-H03) ; charge
 | Économie, au choix | 16 à 5 | 40 bar tenus | 50 kg | 253, puis 41 en tiède | 83 kJ au total |
 | Froid | sous 4 (K-E02) | nulle | rien | 0 | chaleur seule |
 
+Le tableau vaut pour une charge tirée d'une traite. S'il pose sa charge quand le volet quitte l'ambre, l'eau chaude rebout, la pression remonte et le volet y revient : en à-coups, il cumule 160 s de pleine force (K-E06).
+
 Plein et tiède totalisent 91 kJ, soit 25 Wh : à 5 % de K-E04, ce qui contrôle le calcul. L'économie ne crée rien et perd même 8 kJ en étranglant la vapeur, mais chaque flexion coûte moins : 294 gestes au lieu de 206, à demi-force. Un pelleteur choisit l'économie ; un porteur ne peut pas.
 
 ### Le mode froid
@@ -68,7 +70,7 @@ Seuils locaux, gravés sur le tambour par la Fonderie.
 |---|---|
 | Fonction | Montrer la pression de cuve, 0 à 20 bar absolus, rouge au-delà de 16 (K-C07) |
 | Matière | Tube courbe de laiton, secteur denté, pignon, cadran émaillé, verre bombé |
-| Cotes (mm) | Cadran Ø 70 ; aiguille 30 ; secteur et pignon module 0,3 ; capillaire Ø 3 (local) |
+| Cotes (mm) | Cadran Ø 70 ; aiguille 30 ; secteur et pignon module 0,3 ; capillaire Ø 4 (local) |
 | Liaison | Capillaire de cuivre venant du fond haut de la cuve, vanne d'isolement |
 | Mouvement | Balaie 270° ; tremble à chaque bouffée |
 | Usure visible | Repères à l'émail ajoutés à 9 et 4, verre étoilé |
@@ -165,7 +167,7 @@ Son zéro est la mort.
 
 ## 6. Pannes et réparation de fortune
 
-- **Manomètre aveugle.** Pincer le capillaire, compter les gestes : 80 pleins après une injection.
+- **Manomètre aveugle.** Pincer le capillaire, compter les gestes : 80 pleins d'une traite après une injection, 166 avec des repos.
 - **Compteur mort.** Tenir le compte à la craie depuis l'échange : une heure vaut un cinquième de caisse.
 - **Clapet collé fermé.** Le basculer à la clé par la tige carrée.
 - **Délestage intempestif.** Ponter la lame d'un fil, jusqu'au prochain contrôle.
@@ -178,4 +180,4 @@ Son zéro est la mort.
 
 ## 8. Un détail qui raconte
 
-Au bord du manomètre, un minuscule trait d'émail rouge marque 6 bar : le point où le clapet de froid rouvre, que la Fonderie n'indique pas. Le 0417 l'a peint après avoir attendu toute une nuit une injection trop courte, qui l'avait laissé à 5,8 bar, facturé 1 th et incapable de remuer un membre.
+Au bord du manomètre, un minuscule trait d'émail rouge marque 6 bar : le point où le clapet de froid rouvre, que la Fonderie n'indique pas. Le 0417 l'a peint après un quart entier perdu sur une injection trop courte, qui l'avait laissé à 5,8 bar, facturé 1 th et incapable de remuer un membre.

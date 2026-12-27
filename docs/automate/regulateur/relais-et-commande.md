@@ -6,7 +6,7 @@ Sous-système : [Régulateur](README.md).
 Cet étage transforme les levées des [deux cahiers](cahier-de-cames.md) en ordres pour le corps, sur 24 voies. Il arbitre entre VII et III, puis parle deux langages : le courant pour les organes fins (R-M06), l'huile pilotée pour les membres (R-M05).
 
 ## Principe et calculs
-**La table à goupilles.** Chaque came a trois doigts suiveurs. Sous eux, 24 lames transversales, une par voie, comme le sommier d'un orgue. Une goupille plantée sur un doigt au droit d'une lame fait que ce geste actionne cette voie. Apprendre un geste, c'est déplacer des goupilles. La série III a sa propre table, sur les mêmes 24 voies recâblées par les assembleurs.
+**La table à goupilles.** Chaque came a trois doigts suiveurs, un par piste (lent, courant, forcé) ; un seul est abaissé à la fois. Sous eux, 24 lames transversales, une par voie, comme le sommier d'un orgue. Une goupille plantée sur un doigt au droit d'une lame fait que ce geste actionne cette voie. Apprendre un geste, c'est déplacer des goupilles. La série III a sa propre table, sur les mêmes 24 voies recâblées par les assembleurs.
 
 **L'arbitrage.** Chaque voie est un fléau de 12 mm : VII pousse un bout, III l'autre, la sortie est prise à 4 mm du côté VII. Sortie y = (2 x₇ + x₃) / 3, avec x de 0 à 6 mm, seuil d'action 3,0 mm (local).
 
@@ -19,7 +19,7 @@ Cet étage transforme les levées des [deux cahiers](cahier-de-cames.md) en ordr
 
 Règle qui en découle, sans que personne l'ait voulue : **l'autre ne peut rien commencer seul ; il peut finir, hâter ou forcer ce que le 0417 entame.**
 
-**Voies.** V01 à V06 : les six voies de la main droite. V07 poignet, V08 mâchoire, V09 et V10 cou, V11 diaphragme, V12 mise au point. V13 à V16 : épaules et coudes. V17 main gauche. V18 à V22 : hanches, genoux, verrou de cheville. V23 anche de voix, V24 alarme. Soit 14 voies électriques (V01 à V12, V23, V24) et 10 à tringle (V13 à V22).
+**Voies.** V01 à V06 : les six voies de la main droite. V07 poignet, V08 mâchoire, V09 et V10 cou, V11 diaphragme, V12 mise au point. V13 à V16 : épaules et coudes. V17 main gauche. V18 à V22 : hanches, genoux, verrou de cheville. V23 sommier de voix, V24 alarme. Soit 14 voies électriques (V01 à V12, V23, V24) et 10 à tringle (V13 à V22).
 
 **Courant.** Relais à accrochage : une impulsion de 40 ms bascule, un verrou tient. Bobine de 240 Ω : 24 / 240 = 0,10 A, 2,4 W, soit 96 mJ par bascule. À 10 bascules par seconde, **0,96 W** (local). Un relais ordinaire tenu coûterait 2,4 W par voie, et six doigts fermés videraient la part des organes (K-E11).
 

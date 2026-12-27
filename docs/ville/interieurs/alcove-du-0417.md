@@ -3,7 +3,7 @@
 Constantes : K-E03, K-E08, K-E13, K-E14, K-C01, K-C04, K-T04, K-A09, K-V04. Règles : R-M01, R-M09, R-D04, R-F01, R-F11.
 
 ## Fonction
-Empêcher un chauffeur de refroidir entre deux quarts. Impasse du Tirant, niche 14, aux [Presses](../strates/presses.md) (local). Le [0417](../../societe/personnages/anselme-0417.md) l'occupe de 19 h à 5 h ; Lucienne, calorifugeuse de nuit, de 7 h à 17 h. Chacun paie 1 th sur les 2 de la nuit (K-A09). Ils se croisent rarement et se parlent par une tôle.
+Empêcher un chauffeur de refroidir entre deux quarts. Impasse du Tirant, niche 14, aux [Presses](../strates/presses.md) (local). Le [0417](../../societe/personnages/anselme-0417.md), de quart de 18 h à 6 h, l'occupe de 7 h à 17 h ; Lucienne, calorifugeuse de jour, de 19 h à 5 h. Chacun paie 1 th des 2 que coûte la place (K-A09). Ils se croisent rarement et se parlent par une tôle.
 
 ## Plan coté (mm)
 
@@ -24,9 +24,9 @@ Niche de brique : 800 large, 2 100 haut, 700 profond. Le 0417 (1,84 m) se tient 
 ## Chaleur et lumière
 - **Dosseret** ([ENE-VAP-VEIN-06](../../energie/reseau-vapeur/veines-et-capillaires.md)) : 0,2 kg/h de vapeur, 131 W ([comptage](../../energie/reseau-vapeur/comptage.md)).
 - **Sa propre cuve**, et les cloisons tièdes des niches voisines.
-- **Lumière** : le réverbère de l'impasse par les trous du rideau ; la lampe ambre de son œil, 8 W (K-C04) ; la lueur rouge sombre du gauche quand le volet est baissé. Aucune flamme.
+- **Lumière** : le jour gris de l'impasse, ou son réverbère, par les trous du rideau ; la lampe ambre de son œil, 8 W (K-C04) ; la lueur rouge sombre du gauche quand le volet est baissé. Aucune flamme.
 
-**Calcul du volet.** Façade 0,8 × 2,1 = 1,68 m². Fuites par les côtés et le fond : 1,5 W/K (local). Rideau de cartes seul, 6 W/m²·K : déperdition 11,6 W/K, soit 11 K gagnés, 2 °C dans la niche par -9 °C (K-V04). Avec un volet de toile goudronnée doublé de laine de laitier, 1,5 W/m²·K : 4,0 W/K, 33 K, **24 °C**. Par -25 °C il reste 8 °C, et il se relève une fois pour aller au poste. Le volet lui coûte un geste et lui épargne l'essentiel d'une course.
+**Calcul du volet.** Façade 0,8 × 2,1 = 1,68 m². Fuites par les côtés et le fond : 1,5 W/K (local). Deux sources : le dosseret, 131 W, et la cuve, qui cède d'autant moins que la niche est chaude (K-E08). Rideau de cartes seul, 6 W/m²·K, soit 11,6 W/K en tout : 15 °C dans la niche par −9 °C (K-V04). Volet de toile goudronnée doublé de laine de laitier baissé, 1,5 W/m²·K, soit 4,0 W/K : 52 °C, trop près des 60 °C où son régulateur se dérègle (K-T01). Il le baisse donc à mi-hauteur, 7,8 W/K, **26 °C**. Lucienne, la nuit, le ferme : par −25 °C sa niche tient 39 °C.
 
 ## Pièces
 
@@ -66,7 +66,7 @@ Niche de brique : 800 large, 2 100 haut, 700 profond. Le 0417 (1,84 m) se tient 
 | Mouvement | Se déroule en quatre secondes ; le rideau oscille de 20 au vent |
 | Usure visible | Pièce rivetée à hauteur de clé, goudron craquelé au pli |
 | Son | Froissement lourd, cliquetis de cartes |
-| Défaillance | Cordon rompu : volet à moitié, givre sur le banc |
+| Défaillance | Cordon rompu : le volet reste enroulé, la niche retombe à 15 °C |
 
 ### VIL-INT-ALC-04 Fente de clé
 | Champ | Valeur |
@@ -86,7 +86,7 @@ Niche de brique : 800 large, 2 100 haut, 700 profond. Le 0417 (1,84 m) se tient 
 | Champ | Valeur |
 |---|---|
 | Fonction | Rattraper l'huile des joints et la rendre buvable ou vendable |
-| Matière | Tôle étamée, entonnoir, burette de 0,25 L |
+| Matière | Tôle étamée, entonnoir, burette de 100 mL |
 | Cotes (mm) | 780 × 660, pente 3°, rebord 15 |
 | Liaison | Posé sur quatre rivets en saillie, tiré par une poignée |
 | Mouvement | Immobile ; une goutte par minute côté gauche |

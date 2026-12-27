@@ -10,10 +10,10 @@ Seule source de vérité chiffrée. Une fiche cite l'identifiant (`K-E03`) à c�
 | K-E03 | Vapeur produite par charge complète | 0,76 kg |
 | K-E04 | Travail mécanique par charge (rendement 40 %) | 26,6 Wh |
 | K-E05 | Puissance de pointe | 600 W mécaniques |
-| K-E06 | Durée à pleine force | 160 s |
+| K-E06 | Durée d'effort sur une charge | 77 s à pleine force (4,75 g/s) ou 160 s à mi-force (2,3 g/s) ; au-dessous de 9 bar, plus que des gestes lents |
 | K-E07 | Réservoir | cylindre dorsal Ø 160 mm × 440 mm, 8,8 L, acier riveté 3 mm |
-| K-E08 | Isolation et perte à chaud | 25 mm de laine de laitier sous tôle, 140 W perdus |
-| K-E09 | Refroidissement complet, immobile | 3 h 20 |
+| K-E08 | Isolation et perte à chaud | 25 mm de laine de laitier sous tôle ; perte de 140 W en atelier à +25 °C, 173 W à −9 °C, 188 W à −25 °C |
+| K-E09 | Refroidissement complet, immobile | 3 h 20 en atelier à +25 °C ; 2 h 40 à −9 °C |
 | K-E10 | Batterie nickel-fer | 20 éléments, 24 V, 12,5 Ah, 300 Wh, 12 kg |
 | K-E11 | Consommation électrique moyenne | 57 W (12 W organes et régulation, 45 W moteurs) |
 | K-E12 | Autonomie électrique | 5 h 15 |
@@ -100,7 +100,7 @@ Seule source de vérité chiffrée. Une fiche cite l'identifiant (`K-E03`) à c�
 | K-A06 | Intérêts du corps | 3 th/jour |
 | K-A07 | Solde quotidien | **−1,6 th** : la dette monte chaque jour travaillé |
 | K-A08 | Prix d'un corps de série VII, dette de naissance | 4 200 th |
-| K-A09 | Repères | burette d'huile 0,4 th ; alcôve chauffée aux Presses 2 th/nuit ; seau de charbon 1,5 th |
+| K-A09 | Repères | burette d'huile de 100 mL 0,4 th ; alcôve chauffée aux Presses 2 th/nuit ; seau de charbon ou de braise de 5 kg 1,5 th au détail |
 
 ## V : ville
 | ID | Grandeur | Valeur |
@@ -109,7 +109,7 @@ Seule source de vérité chiffrée. Une fiche cite l'identifiant (`K-E03`) à c�
 | K-V02 | Strates | Galeries (−60 à 0 m), Étage de Cendre (0 à 25 m), Presses (25 à 70 m), Arcades (70 à 120 m), Verrière (120 à 180 m) |
 | K-V03 | Cheminées de la Chaudière-mère | 7, hautes de 240 m |
 | K-V04 | Température extérieure | −9 °C de moyenne, jusqu'à −25 °C la nuit |
-| K-V05 | Visibilité | 40 m à l'Étage de Cendre, 150 m aux Presses, 2 km à la Verrière |
+| K-V05 | Visibilité | 90 m dans la rue à l'Étage de Cendre, 40 m en Purge, 200 m aux Presses, 3 km à la Verrière |
 
 ## B : échelles du bestiaire
 | ID | Famille | Taille | Masse | Puissance de pointe | Énergie |

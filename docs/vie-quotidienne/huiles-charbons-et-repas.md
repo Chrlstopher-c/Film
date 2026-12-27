@@ -8,7 +8,7 @@ Un gabarit perd de l'huile à chaque mouvement, parce qu'aucun joint n'est soupl
 
 ## Comment ça marche
 
-Avaler est la came 23 du cahier : le goulot s'ouvre, l'huile descend dans la bâche ([cahier de cames](../automate/regulateur/cahier-de-cames.md)). Les granulés passent par une trappe voisine et tombent dans le panier. Un gabarit courant consomme environ 10 mL d'huile et 100 g de granulés par jour (local). Une burette de 0,25 L ([chimie et houille](../techniques/chimie-et-houille.md)), payée 0,4 th (K-A09), dure 25 jours. Un seau de 5 kg lavés à 1,5 th (K-A09, contenance locale) dure 50. Le repas pèse environ 0,05 th par jour : ce n'est pas lui qui creuse le livret.
+Avaler est la came 23 du cahier : le goulot s'ouvre, l'huile descend dans la bâche ([cahier de cames](../automate/regulateur/cahier-de-cames.md)). Les granulés passent par une trappe voisine et tombent dans le panier. Un gabarit courant consomme environ 10 mL d'huile et 100 g de granulés par jour (local). Une burette de 100 mL ([chimie et houille](../techniques/chimie-et-houille.md)), payée 0,4 th (K-A09), dure 10 jours. Un seau de 5 kg lavés à 1,5 th (K-A09) dure 50. Le repas pèse environ 0,07 th par jour : ce n'est pas lui qui creuse le livret.
 
 Le circuit se ferme ailleurs. Les granulés usés vont dans des bacs de rue, et les balayeurs les rapportent à la Chaudière-mère qui les brûle avec les 5 760 t de la journée (K-N02). Avec 1,4 million de mangeurs (K-N08), cela fait environ 140 t par jour, 2,4 % de son charbon.
 

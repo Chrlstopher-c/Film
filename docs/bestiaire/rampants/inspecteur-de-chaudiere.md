@@ -142,7 +142,7 @@ Une cuve de 1,6 m par 6 m porte environ 1 070 rivets au pas de 60 (K-M06, Ø 20)
 
 ## 8. Trois individus
 
-- **Do-Dièse** a une neuvième lame fendue et n'entend plus rien au-dessus de 3 100 Hz. Il frappe deux fois chaque rivet et reste le plus lent et le plus exact du quartier.
+- **Demi-Ton** a une neuvième lame fendue et n'entend plus rien au-dessus de 3 100 Hz. Il frappe deux fois chaque rivet et reste le plus lent et le plus exact du quartier.
 - **Félix-le-Fêlé** a refusé de signer un corps de chaudière que la Fonderie voulait rallumer. Il a perdu son câble neuf, travaille avec un vieux, raccordé en six endroits, et frappe tout ce qu'il rencontre, y compris les Huissiers.
 - **Petit-Nacre** est resté huit mois dans un corps scellé, barillet remonté par sa marche sur les parois. Il en est sorti avec une carte de chaque rivet en mémoire et une peur des portes qu'on ferme.
 

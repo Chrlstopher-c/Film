@@ -3,13 +3,13 @@
 Domaine P1. Code `GUE`. Canon : [le grand monde](../00-canon/08-le-grand-monde.md), [constantes](../00-canon/03-constantes.md), [règles](../00-canon/02-regles.md).
 
 ## Rôle
-Sur Enclume, faire la guerre, c'est couper la chaleur. Un gabarit commun sans feu perd sa cuve en 3 h 20 (K-E09) et ne marche que 16 km depuis son dernier poste (K-G01). On ne vise donc pas d'abord les corps : on vise le charbon, l'eau, le poste, la vanne et le temps qu'il reste à l'aiguille. Le domaine fixe qui se bat, avec quoi, où, selon quel droit, et ce qui reste après : des corps incomplets, des dettes gonflées, des cahiers de cames vendus au poids. Le ton est grave : aucune bataille n'est belle, aucune arme n'est décrite au point de se fabriquer.
+Sur Enclume, faire la guerre, c'est couper la chaleur. Un gabarit commun sans feu perd sa cuve en 2 h 40 à −9 °C (K-E09) et, même matelassé, ne marche que 16 km depuis son dernier poste (K-G01). On ne vise donc pas d'abord les corps : on vise le charbon, l'eau, le poste, la vanne et le temps qu'il reste à l'aiguille. Le domaine fixe qui se bat, avec quoi, où, selon quel droit, et ce qui reste après : des corps incomplets, des dettes gonflées, des cahiers de cames vendus au poids. Le ton est grave : aucune bataille n'est belle, aucune arme n'est décrite au point de se fabriquer.
 
 ## Vue d'ensemble
 
 ```mermaid
 flowchart TD
-  CH["Houille, eau, poste"] -->|"3 h 20 de sursis"| SOL["Soldat : cuve et batterie"]
+  CH["Houille, eau, poste"] -->|"2 h 40 de sursis"| SOL["Soldat : cuve et batterie"]
   SOL --> ARM["Huit armées"]
   ARM --> TAC["Siège thermique"]
   TAC --> ARME["Lances à glacer, obus, aimants, miroirs"]
@@ -37,7 +37,7 @@ flowchart TD
 
 | Sujet | Valeur |
 |---|---|
-| Sursis d'un gabarit coupé de tout poste | 3 h 20 (K-E09), 16 km à pied (K-G01) |
+| Sursis d'un gabarit coupé de tout poste | 2 h 40 immobile à −9 °C (K-E09), 16 km à pied matelassé (K-G01) |
 | Ration de guerre d'un gabarit | environ 2,5 kg de houille et 9,5 L d'eau par jour (local) |
 | Guerre de Fonte, morts | environ 380 000 au total, dont 140 000 du Bassin (local) |
 | Métal rendu par les morts du Bassin | environ 20 000 t (local) |

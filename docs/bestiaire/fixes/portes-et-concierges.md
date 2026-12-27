@@ -29,7 +29,7 @@ Un porche de fonte trop haut, coiffé d'une boîte à toit pentu d'où pend un p
 
 **Calcul du battant (R-B08).** Vantail de 1,0 × 2,2 m, 80 kg : inertie autour du gond I = m w² / 3 = 26,7 kg·m². Il atteint 45°/s (0,785 rad/s) en 0,5 s, soit 1,57 rad/s² : couple d'inertie 42 N·m. Avec 20 N·m de frottement de gonds et de joint (local), 62 N·m. Puissance mécanique 62 × 0,785 = 49 W ; à travers la vis sans fin (0,45), un étage droit (0,96, K-M04) et un moteur à 0,7 (local) : **162 W**, soit 1,5 A sous 110 V. Une ouverture complète avec refermeture coûte environ 260 J ; 600 passages par jour (local) font 43 Wh.
 
-**Cinq questions (R-M01).** Source : 110 V et ressort. Transformation : moteur, vis, pignons. Mouvement : battant, pêne. Rejet : chaleur de vis, grincement. Entretien : le locataire du bas, burette aux gonds chaque semaine.
+**Cinq questions (R-M01).** Source : 110 V et ressort. Transformation : moteur, vis, pignons. Mouvement : battant, pêne. Rejet : chaleur de vis, grincement. Entretien : le locataire du bas, burette aux gonds chaque cinquaine.
 
 ## 5. Anatomie
 

@@ -38,7 +38,7 @@ Cinq questions (R-M01). Source : batterie (K-E10) pour la lueur et la cellule, s
 | Fonction | Protéger la barrette et signifier |
 | Matière | Tôle de fer 1 mm, axe d'acier, fil de traction |
 | Cotes (mm) | Ø 36 ; levier 14 ; rotation 80° |
-| Liaison | Axe au-dessus de l'orbite ; moteur commun avec les tiroirs de grille |
+| Liaison | Axe au-dessus de l'orbite ; son propre fil, séparé du tiroir de grille |
 | Mouvement | Fermé par ressort sans courant ; battements en cas de doute |
 | Usure visible | Bord inférieur brillant, trou d'axe ovalisé |
 | Son | Clac de clé de poêle |

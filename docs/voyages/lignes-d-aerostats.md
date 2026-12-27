@@ -43,7 +43,7 @@ La route à sens unique fait des clans les seuls à passer au-dessus de la Ligne
 Perrine Drisse défend le droit d'amarre, que la Fonderie a violé en 93 (local). Plusieurs doyens préfèrent négocier une remise sur le gaz. La Doyenne est élue pour la durée d'un rassemblement ; elle ne peut pas promettre au-delà.
 
 ## Vu depuis Hautfourneau
-On voit les nefs partir vers l'est et jamais revenir par l'est : elles reparaissent à l'ouest, un mois plus tard. Les enfants de moule récents croient qu'il y en a deux flottes. Aux Presses, les endettés connaissent la date du prochain passage de chaque clan et le nombre de cubes que coûte une soute. Les huissiers notent qui lève la tête, et qui compte ses cubes.
+On voit les nefs partir vers l'est et jamais revenir par l'est : elles reparaissent à l'ouest, une fournée et demie plus tard. Les petites coulées croient qu'il y en a deux flottes. Aux Presses, les endettés connaissent la date du prochain passage de chaque clan et le nombre de cubes que coûte une soute. Les huissiers notent qui lève la tête, et qui compte ses cubes.
 
 ## À l'image
 1. **La purge au mât** : un gabarit ouvre son robinet, un long jet blanc, ses bras tombent l'un après l'autre ; deux gréeurs à quatre bras le plient dans un berceau.

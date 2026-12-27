@@ -5,7 +5,7 @@
 ## Principe et cause
 La bande de 16 km (K-G01) est un terrain où rien ne se recharge. Un corps qui s'y arrête ne meurt pas tout de suite. Vapeur perdue, clapet fermé sous 4 bar (K-E02), il ne bouge plus ; sa batterie tient encore quelques heures, son barillet 30 h (K-E13). Pendant ce temps il pense, voit et, tant qu'il y a du courant, parle. La mort est la fin du ressort.
 
-Le froid conserve. À −4 °C, l'eau de la cuve ne gèle qu'environ 37 h après le clapet (25 h par vent, local) : le barillet s'arrête d'abord, puis la glace fend les conduites du condenseur. La rouille avance à peine. Un Debout de 66 peut avoir son cahier de cames intact en 94.
+Le froid conserve. À −4 °C, l'eau de la cuve ne gèle qu'environ 37 h après le clapet (25 h par vent, local) : le barillet s'arrête d'abord, puis la glace prend les piquages et les tubes et ouvre les coutures. La rouille avance à peine. Un Debout de 66 peut avoir son cahier de cames intact en 94.
 
 ## Comment ça marche : pourquoi on ne sauve personne
 Un secouriste parti avec une [pompe de passage](la-ligne-froide.md) peut aller au km 8 et revenir : c'est tout son budget. Pour ramener un corps de 145 kg sur la neige, il faut tirer environ 213 N (frottement 0,15, local) en plus de sa marche. À 2,5 km/h, la pompe demanderait 320 W : elle en donne 60. Elle cale. Même un moteur plus gros viderait les 205 Wh restants en 37 minutes, soit 1,5 km de halage.

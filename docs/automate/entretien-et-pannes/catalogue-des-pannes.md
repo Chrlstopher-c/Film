@@ -85,7 +85,7 @@ Chaque fiche donne ce qu'on **voit**, ce qu'on **entend**, la **cause**, la **fo
 ### AUT-ENT-PANNE-12 Coussinet de colonne fini
 - **Voit** chapeau vite vide, limaille dorée. **Entend** clappement à la flexion.
 - **Cause** bronze usé ou tourné dans son logement.
-- **Fortune** clinquant roulé autour de l'axe, une semaine.
+- **Fortune** clinquant roulé autour de l'axe, une cinquaine.
 - **Officiel** presse et alésage en ligne aux [paliers](../ossature/roulements-et-paliers.md) : **28,5 th**.
 
 ### AUT-ENT-PANNE-13 Bille de couronne écaillée
@@ -144,9 +144,9 @@ Chaque fiche donne ce qu'on **voit**, ce qu'on **entend**, la **cause**, la **fo
 
 ### AUT-ENT-PANNE-22 Ressort de barillet cassé
 - **Voit** hublot immobile. **Entend** une détonation sèche, puis plus de balancier.
-- **Cause** ruban fatigué au crochet.
-- **Fortune** aucune : sans ressort l'Ouvré est mort, et il le reste tant que le [barillet](../regulateur/barillet-et-remontage.md) reste vide.
-- **Officiel** ruban neuf : **43,5 th**, si quelqu'un les avance avant le fourgon de refonte.
+- **Cause** ruban fatigué au crochet du [barillet](../regulateur/barillet-et-remontage.md).
+- **Fortune** aucune : passé la dernière minute, l'Ouvré est mort.
+- **Officiel** ruban neuf posé avant la rupture, sur une crique vue à l'entretien : **43,5 th**.
 
 ### AUT-ENT-PANNE-23 Chaîne gauche qui saute
 - **Voit** coude gauche qui sursaute, brin mou contre le capot. **Entend** claquement rythmé.
@@ -174,4 +174,4 @@ Chaque panne est un état à interrupteur : un matériau (huile, calcaire), une 
 
 ## 8. Un détail qui raconte
 
-Dans le barème émaillé de l'atelier, la ligne du ressort cassé est la seule qu'aucun doigt n'a polie. On ne la consulte pas pour soi.
+Dans le barème émaillé de l'atelier, la ligne du ruban de barillet est la seule qu'aucun doigt n'a polie. On ne la consulte pas pour soi.

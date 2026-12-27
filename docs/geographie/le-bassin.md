@@ -3,7 +3,7 @@
 `GEO-BAS` · Le continent qui porte Hautfourneau. Il a le même nom que la nation qui y domine, et ses deux voisines n'aiment pas cela.
 
 ## Principe et cause
-Une plaque ancienne s'est affaissée en son centre et a formé la **Cuvette**, une dépression de 420 km sur 300 km (local) remplie de couches de carbone. La couche la plus proche, le Grand Banc, a décidé du site de la ville ; elle est épuisée depuis l'an 18 (local), et le charbon vient désormais des **Hauts-Carreaux**, à l'est. La ville est restée là où était son combustible. Le même creux piège l'air froid et la suie : l'inversion de température explique les −25 °C nocturnes (K-V04) et les 40 m de visibilité à l'Étage de Cendre (K-V05).
+Une plaque ancienne s'est affaissée en son centre et a formé la **Cuvette**, une dépression de 420 km sur 300 km (local) remplie de couches de carbone. La couche la plus proche, le Grand Banc, a décidé du site de la ville ; elle est épuisée depuis l'an 18 (local), et le charbon vient désormais des **Hauts-Carreaux**, à l'est. La ville est restée là où était son combustible. Le même creux piège l'air froid et la suie : l'inversion de température explique les −25 °C nocturnes (K-V04) et les 90 m de visibilité à l'Étage de Cendre, 40 en Purge (K-V05).
 
 Le continent couvre 34 millions de km² (local), du 62e parallèle nord aux abords de l'équateur. Toute sa moitié septentrionale est sous la glace.
 
@@ -41,10 +41,10 @@ La bande de terre noire sous le vent de Hautfourneau, à l'est, sur 250 km. La c
 À 1 757 km au nord-ouest, tenu par le Bassin. C'est sa seule façade maritime, et elle est prise par les glaces environ 150 jours par an. Le reste du temps, les cargos doivent payer les écluses de la Ligue ou se serrer contre ces quais courts. Voir [le port](../villes-du-monde/port-de-la-trempe.md).
 
 ## Contradiction
-La nation du Bassin appelle tout le continent « chez nous » et le dessine d'une seule teinte sur ses cartes. Elle n'en tient qu'un gros tiers. Elle dépend des deux autres : sans les roulements et les ressorts des Cantons, ses postes s'arrêtent ; sans le chenal de la Ligue, ses marchandises restent à quai cinq mois. La guerre des Vannes (23 à 31) s'est jouée sur ce goulot, et aucune carte n'a réglé qui possède l'eau de la Grise : celui qui la retient, celui qui la boit, ou celui qui la laisse sortir. Les Cantons menacent parfois d'ouvrir leurs vannes d'un coup au dégel ; personne ne sait s'ils le feraient.
+La nation du Bassin appelle tout le continent « chez nous » et le dessine d'une seule teinte sur ses cartes. Elle n'en tient qu'un gros tiers. Elle dépend des deux autres : sans les roulements et les ressorts des Cantons, ses postes s'arrêtent ; sans le chenal de la Ligue, ses marchandises restent à quai cent cinquante jours. La guerre des Vannes (23 à 31) s'est jouée sur ce goulot, et aucune carte n'a réglé qui possède l'eau de la Grise : celui qui la retient, celui qui la boit, ou celui qui la laisse sortir. Les Cantons menacent parfois d'ouvrir leurs vannes d'un coup au dégel ; personne ne sait s'ils le feraient.
 
 ## Vu depuis Hautfourneau
-Le continent arrive par trois portes. Par l'est, des wagons cantonais plombés, petits, silencieux, avec des caisses de spiraux dans la laine de laitier. Par l'ouest, des barges qui sentent la vase et le métal mouillé, menées par des Ouvrés à soufflets. Par le nord, le froid : quand le vent descend de la Nappe, les alcôves à 2 th (K-A09) sont pleines avant la tombée du jour. Les enfants de moule récents apprennent le monde par les affiches : « LAITON DU HAUT. EAU DU BAS. CHARBON D'ICI. »
+Le continent arrive par trois portes. Par l'est, des wagons cantonais plombés, petits, silencieux, avec des caisses de spiraux dans la laine de laitier. Par l'ouest, des barges qui sentent la vase et le métal mouillé, menées par des Ouvrés à soufflets. Par le nord, le froid : quand le vent descend de la Nappe, les alcôves à 2 th (K-A09) sont pleines avant la tombée du jour. Les petites coulées apprennent le monde par les affiches : « LAITON DU HAUT. EAU DU BAS. CHARBON D'ICI. »
 
 ## À l'image
 1. **Le bord de la Cuvette** : depuis la bordure, à l'aube, un couvercle de brume de suie percé des sept cheminées de 240 m (K-V03). Au premier plan un Postier et sa file de voyageurs, au fond la ligne blanche des Crémaillères.

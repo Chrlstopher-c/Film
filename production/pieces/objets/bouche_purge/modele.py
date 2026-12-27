@@ -106,16 +106,9 @@ for y, a in ((-32.6, .12), (32.6, -.09)):
     boite('Bride_barre', (0,0,0), (8.2, 4.0, .5), 'tole', .15, Mx=Matrix.Translation((x, y, 4.35))@Matrix.Rotation(a, 4, 'Z'))
     boite('Cavalier', (x, y, 4.2), (3.2, 3.2, .75), 'acier', .2)
     tete((x-2.7, y+.3*a*9, 4.58), .62, False, .4); tete((x+2.75, y-.3*a*9, 4.58), .55, y > 0, 1.1, 'laiton_mat')
-# givre resté sur les bouts de barreaux que personne ne foule
-for i in (0, 1, 2, 11, 12):
-    for s in (-1, 1):
-        if (i, s) in ((2, 1), (11, -1)): continue
-        x = XB[i]; l = float(rg.uniform(4, 11 if i in (0, 12) else 7))
-        pastille('Givre_b', [(x-1.3, s*29.6), (x+1.3, s*29.6), (x+1.2, s*(29.6-l*.55)), (x+.2, s*(29.6-l)), (x-.5, s*(29.6-l*.6)), (x-1.25, s*(29.6-l*.75))][::s], 3.62, .16, 'porcelaine', .3)
-
 # ---------------- côté trappe : purgeur à flotteur, vanne d'isolement (visibles trappe levée)
 C = (38.5, -17, 0)
-tour('Purgeur', [(7.6,.2), (7.6,1.35), (7.3,1.65), (6.4,1.7), (6.4,2.1), (6.1,2.25), (2.2,2.45), (1.9,2.75), (0,2.75)], repere(C, UZ), 'bronze', 14)
+tour('Purgeur', [(7.6,.2), (7.6,1.35), (7.3,1.65), (6.4,1.7), (6.4,2.1), (6.1,2.25), (2.2,2.45), (1.9,2.75), (0,2.75)], repere(C, UZ), 'bronze', 12)
 for k in range(5): a = k*2*math.pi/5+.35; tete((C[0]+5.0*math.cos(a), C[1]+5.0*math.sin(a), 2.28), .5, k == 3, a)
 cyl('Conduite_amont', (38.5, -10, 1.25), (38.5, 9.5, 1.25), 1.15, 'cuivre', 8)
 cyl('Conduite_aval', (32, -17, 1.25), (26, -17, 1.25), 1.15, 'cuivre', 8)
@@ -155,21 +148,22 @@ cycle('ouvre', 2.2, lambda t: tourner(PT, z=-105*(t*t*(3-2*t))+4*math.sin(math.p
 
 # ---------------- manomètre sous verre et soupape, sur la platine fixe (R-M10)
 MX, MY = 38.6, 21.4
-plaque('Platine', [rectangle(20.4, 19.0, .6, MX, 19.6), [(MX+4.95*math.cos(a), MY+4.95*math.sin(a)) for a in np.linspace(0, 2*np.pi, 16, endpoint=False)]], .9, Matrix.Translation((0,0,3.45)), 'tole', .15)
+plaque('Platine', [rectangle(20.4, 19.0, .6, MX, 19.6), [(MX+4.95*math.cos(a), MY+4.95*math.sin(a)) for a in np.linspace(0, 2*np.pi, 14, endpoint=False)]], .9, Matrix.Translation((0,0,3.45)), 'tole', .15)
 cyl('Siege_mano', (MX, MY, .2), (MX, MY, 2.0), 2.4, 'bronze', 8)
-tour('Boitier', [(5.2,1.8), (5.2,3.0), (4.7,3.2), (4.55,2.5), (0,2.5)], repere((MX,MY,0), UZ), 'laiton', 16)
-EM = tour('Email', [(4.4,2.62), (0,2.62)], repere((MX,MY,0), UZ), 'email_blanc', 16)
+tour('Boitier', [(5.2,1.8), (5.2,3.0), (4.7,3.2), (4.55,2.5), (0,2.5)], repere((MX,MY,0), UZ), 'laiton', 14)
+EM = tour('Email', [(4.62,2.45), (4.4,2.62), (0,2.62)], repere((MX,MY,0), UZ), 'email_blanc', 14)
+TRAITS = []
 def rayon(a, r0, r1, w, m, z=2.635):
-    c, s = math.cos(a), math.sin(a); maillage('Trait_cadran', [(MX+r*c-w*q*s, MY+r*s+w*q*c, z) for r, q in ((r0,1), (r0,-1), (r1,-1), (r1,1))], [(0,1,2,3)], m)
+    c, s = math.cos(a), math.sin(a); TRAITS.append(maillage('Trait_cadran', [(MX+r*c-w*q*s, MY+r*s+w*q*c, z) for r, q in ((r0,1), (r0,-1), (r1,-1), (r1,1))], [(0,1,2,3)], m))
 ang = lambda v: math.radians(225-270*v/16)                                  # 0 à 16 bar, rouge au-dessus de 10
 for v in range(17): rayon(ang(v), 3.0 if v % 5 == 0 else 3.4, 4.0, .13 if v % 5 == 0 else .07, 'encre_rouge' if v > 10 else 'encre')
 for v in range(10, 16): rayon(ang(v+.5), 4.05, 4.35, .42, 'encre_rouge')
-aig = maillage('Aiguille', [(-1.1,-.22,0), (3.6,0,0), (-1.1,.22,0)], [(0,1,2)], 'encre'); aig.matrix_world = Matrix.Translation((MX,MY,2.76))@Matrix.Rotation(ang(10), 4, 'Z'); oscillant(aig, .05, 2.3)
+aig = maillage('Aiguille', [(-1.2,-.38,0), (3.9,0,0), (-1.2,.38,0)], [(0,1,2)], 'encre'); aig.matrix_world = Matrix.Translation((MX,MY,2.76))@Matrix.Rotation(ang(10), 4, 'Z'); oscillant(aig, .05, 2.3)
 cyl('Moyeu_aiguille', (MX, MY, 2.6), (MX, MY, 2.95), .42, 'laiton')
-fondre(EM, [grave('BAR', Matrix.Translation((MX, MY-2.0, 2.65)), 1.0)])
-tour('Verre', [(4.62,3.05), (3.0,3.65), (0,3.85)], repere((MX,MY,0), UZ), 'verre', 16)
-tour('Lunette', [(5.9,3.8), (5.9,4.3), (5.45,4.6), (4.75,4.55), (4.55,3.0)], repere((MX,MY,0), UZ), 'laiton', 16)
-for dx in (-2.1, 2.1): cyl('Garde', (MX+dx, 16.0, 4.52), (MX+dx, 26.8, 4.52), .36, 'acier_poli', 5)
+fondre(EM, TRAITS+[grave('BAR', Matrix.Translation((MX, MY-2.0, 2.65)), 1.0)])
+tour('Verre', [(4.62,3.05), (3.0,3.65), (0,3.85)], repere((MX,MY,0), UZ), 'verre', 14)
+tour('Lunette', [(5.9,3.8), (5.9,4.3), (5.45,4.6), (4.75,4.55), (4.55,3.0)], repere((MX,MY,0), UZ), 'laiton', 14)
+for dx in (-3.1, 3.1): cyl('Garde', (MX+dx, 16.5, 4.5), (MX+dx, 26.3, 4.5), .27, 'acier_poli', 5)
 for k in range(4): a = math.pi/4+k*math.pi/2; tete((MX+7.1*math.cos(a), MY+6.6*math.sin(a), 3.9), .48, k % 2 == 0, a)
 tour('Soupape', [(1.9,0), (1.9,.3), (1.35,.4), (1.35,.85), (.9,1.05), (0,1.08)], repere((31.0,13.2,3.88), UZ), 'bronze', 8)
 trait((30.3, 13.2), (31.7, 13.2), .28, 4.96, 'trou', .05)
@@ -178,13 +172,15 @@ plaquette((40.6, 13.0, 3.95), [('JET CONTINU :', 1.15), ('LE QUARTIER PAIE', 1.1
 # ---------------- ce que le geste laisse sur le cadre
 # quatre places assises : la fonte y est polie par les plaques de hanche
 def usure(cx, cy, a, L, w):
-    c, s = math.cos(a), math.sin(a); P = [(-L/2,-w*.1), (-L*.42,-w*.4), (-L*.1,-w*.46), (L*.2,-w*.36), (L*.44,-w*.42), (L/2,0), (L*.4,w*.42), (L*.05,w*.5), (-L*.24,w*.34), (-L*.46,w*.38)]
-    pastille('Assise_polie', [(cx+x*c-y*s, cy+x*s+y*c) for x, y in P], 3.955, .08, 'acier', .2)
+    """deux plages rondes, une par plaque de hanche"""
+    c, s = math.cos(a), math.sin(a)
+    for k, P in ((-1, [(-4.6,0), (-2.4,-1.25), (1.8,-1.05), (3.9,.1), (1.2,1.3), (-3.1,.95)]), (1, [(-3.3,.15), (-1.6,-1.0), (2.9,-1.25), (4.4,-.2), (2.2,1.05), (-1.9,1.25)])):
+        o = k*L*.27; pastille('Assise_polie', [(cx+(o+x*L/19)*c-y*w/2.8*s, cy+(o+x*L/19)*s+y*w/2.8*c) for x, y in P], 3.955, .08, 'acier', .2)
 PLACES = [(-17, -32.4, 0), (8, 32.4, 0), (-52.3, 5, math.pi/2), (52.3, -9, math.pi/2)]
-for x, y, a in PLACES: usure(x, y, a, 19, 2.8)
+for x, y, a in PLACES: usure(x, y, a, 17, 2.4)
 # vis d'ancrage au sol
 for k, (x, y) in enumerate(((-33,-32.5), (-1,-32.5), (48.5,-32.3), (49.5,32.3), (-27,32.5), (-49.5,32.3), (-52.4,-16), (-52.4,22), (52.4,14))):
-    tete((x, y, 3.98), .85 if k != 1 else .65, k in (1, 6), .3*k, 'acier' if k != 4 else 'laiton_mat', rond=True)
+    tete((x, y, 3.98), .85 if k != 1 else .65, k in (1, 6), .3*k, 'acier' if k != 4 else 'laiton_mat', rond=k in (0, 4))
 # coin fendu au gel, cerclé d'une plaque rapportée
 CC = V3((-47.5, -27.5, 0)); A0 = math.radians(221)
 F4 = []
@@ -207,32 +203,69 @@ g1 = grave('186', Matrix.Translation((-33.5, 32.6, 4.03)), 2.7, 'acier'); trait(
 fondre(CADRE, [g1, grave('217', Matrix.Translation((-41.2, 32.6, 4.03)), 2.7, 'acier_poli')])
 PO = tour('Poincon', [(1.75,0), (1.7,.14), (1.35,.14), (1.3,.03), (0,.03)], repere((33,32.4,3.98), UZ), 'acier', 8); fondre(PO, [grave('F4', Matrix.Translation((33, 32.4, 4.02)), 1.5, 'encre')])
 
-# ---------------- givre : liseré tout autour, fondu là où l'on s'assied
-def sur_cadre():
-    P = np.array([p[:2] for p in contour(114, 74, 9.5, 8)]); P = np.r_[P, P[:1]]; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; n = int(d[-1]/4.1)
-    s = np.arange(n)*d[-1]/n; Q = np.stack([np.interp(s, d, P[:,0]), np.interp(s, d, P[:,1])], 1); t = np.roll(Q, -1, 0)-np.roll(Q, 1, 0); t /= np.linalg.norm(t, axis=1)[:,None]; return Q, np.stack([t[:,1], -t[:,0]], 1), s
-Q, N, S = sur_cadre(); n = len(Q); V = []
-fond = []
-for i in range(n):
-    q, nn = Q[i], N[i]; f = 1.
-    for x, y, a in PLACES: f = min(f, float(lisse01(8.5, 13.5, math.hypot(q[0]-x, q[1]-y))))
-    B = np.array([[S[i]*.11, 0, 0], [S[i]*.43, 3, 0]]); b0, b1 = bruit(B, 4); c0, c1 = bruit(B*2.3, 11); dent = .55 if i % 2 else -.45
-    dedans = min(2.6, max(.1, .9+1.0*b1+.7*c1+dent*.7)*f+.05); dehors = min(2.95, .2+max(.1, 1.7+1.1*b0+.6*c0+dent)*f); ep = max(.04, .16+.12*c0)*f+.02; fond.append(f)
-    for off, z in ((-dedans, PENTE(dedans)-.05), (-.05, 1.12+ep), (dehors*.45, ep*1.6), (dehors, 0.)):
-        p = q+nn*off; V.append((p[0], p[1], z))
-k = 4; F = [(i*k+j, i*k+j+1, ((i+1) % n)*k+j+1, ((i+1) % n)*k+j) for i in range(n) for j in range(k-1)]
-def grain(x, y, z, r, a):
-    """paillette de givre à quatre pans, fondue dans le liseré"""
-    b = len(V); r1, r2 = r*float(rg.uniform(.55, 1.6)), r*float(rg.uniform(.4, .9)); c, s = math.cos(a), math.sin(a)
-    V.extend([(x+c*r1, y+s*r1, z(r1*c, r1*s)), (x-s*r2, y+c*r2, z(-r2*s, r2*c)), (x-c*r1*.7, y-s*r1*.7, z(-.7*r1*c, -.7*r1*s)), (x+s*r2*1.2, y-c*r2*1.2, z(1.2*r2*s, -1.2*r2*c)), (x, y, z(0, 0)+.2)]); F.extend((b+i, b+(i+1) % 4, b+4) for i in range(4))
-for i in range(n):
-    if fond[i] < .5: continue
-    t = np.array((-N[i][1], N[i][0]))
-    for _ in range(2):                                        # sur le chanfrein, en grains serrés qui remontent
-        d = float(rg.uniform(.7, 2.5)); p = Q[i]-N[i]*d+t*float(rg.uniform(-2, 2))
-        def zc(dx, dy, p=p, q=Q[i], nn=N[i]): u = -((p[0]+dx-q[0])*nn[0]+(p[1]+dy-q[1])*nn[1]); return PENTE(min(2.75, max(0, u)))-.04
-        grain(p[0], p[1], zc, float(rg.uniform(.3, .75))*(1.2-d*.25), float(rg.uniform(0, 3.14)))
-maillage('Givre', V, F, 'porcelaine', lisse=12.)
+# ---------------- givre : croûte mince en plaques sales, grenaille qui meurt sur le sol, rien là où l'on s'assied
+P_ = np.array([p[:2] for p in contour(114, 74, 9.5, 8)]); P_ = np.r_[P_, P_[:1]]; D_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]; TOUR_ = float(D_[-1])
+def bord(s):
+    """point et normale sortante à l'abscisse s du tour du cadre"""
+    q = np.array([np.interp((s+e) % TOUR_, D_, P_[:,k]) for e in (0,) for k in (0,1)])
+    t = np.array([np.interp((s+.8) % TOUR_, D_, P_[:,k])-np.interp((s-.8) % TOUR_, D_, P_[:,k]) for k in (0,1)]); t /= np.linalg.norm(t)
+    return q, np.array((t[1], -t[0])), t
+def assis(q):
+    f = 1.
+    for x, y, a in PLACES: f = min(f, float(lisse01(8.0, 14.0, math.hypot(q[0]-x, q[1]-y))))
+    return f
+def froid(q): return .45+.55*float(lisse01(14, 40, math.hypot(q[0]+8, q[1]-3)))      # loin de la rampe chaude, le givre tient
+GV, GF = [], []
+def eclat(x, y, z, r, a, n=(0, 0)):
+    """paillette : un triangle ; n donne la pente du support pour la coucher dessus"""
+    b = len(GV)
+    for k, q in enumerate((1.0, float(rg.uniform(.35, .7)), float(rg.uniform(.45, .9)))):
+        t = a+k*2.1+float(rg.uniform(-.4, .4)); dx, dy = r*q*math.cos(t), r*q*math.sin(t)
+        GV.append((x+dx, y+dy, z-(dx*n[0]+dy*n[1])*PENTE_K+(.07 if k == 0 else 0)))
+    GF.append((b, b+1, b+2))
+PENTE_K = 2.9/2.8
+def borne(x, y): return max(-59.7, min(59.7, x)), max(-39.7, min(39.7, y))
+# plaques de croûte : (début, longueur) en fraction du tour, avec des manques
+for s0, L in ((.005,.085), (.11,.05), (.19,.115), (.335,.04), (.40,.10), (.53,.07), (.625,.12), (.775,.035), (.835,.085), (.945,.045)):
+    s0 *= TOUR_; L *= TOUR_; k = max(4, int(L/2.3)); base = len(GV); ph = float(rg.uniform(0, 9))
+    for i in range(k+1):
+        sa = s0+L*i/k; q, nn, t = bord(sa); u = i/k; bout = min(1., u/.22, (1-u)/.22)**.6 if 0 < i < k else .04
+        f = assis(q)*froid(q)*bout; c0, c1 = bruit(np.array([[sa*.13+ph, 0, 0], [sa*.31, 3+ph, 0]]), 7)
+        dehors = .1+max(.05, .7+.7*c0+float(rg.uniform(-.5, .9 if i % 2 else .1)))*f; dedans = .02+max(.0, .5+1.0*c1+float(rg.uniform(-.35, .35)))*f
+        h = 1.13*min(1., .3+.8*f*float(rg.uniform(.6, 1.1)))       # la croûte épouse le pied du cadre et mord le chanfrein
+        haut = ((-dedans, PENTE(min(2.7, dedans))+.04), (.12, 1.2)) if h > .9 else ((.04, h), (.12+dehors*.3, h*.55))
+        for off, z in haut+((max(dehors, .5+dehors*.4), .02),):
+            p = q+nn*off; x, y = borne(*p); GV.append((x, y, z))
+    GF.extend((base+i*3+j, base+i*3+j+1, base+(i+1)*3+j+1, base+(i+1)*3+j) for i in range(k) for j in range(2))
+CROUTE = (len(GV), len(GF))
+# grenaille au sol, de plus en plus rare vers le dehors
+for _ in range(430):
+    sa = float(rg.uniform(0, TOUR_)); q, nn, t = bord(sa); f = assis(q)*froid(q)
+    if float(rg.uniform(0, 1)) > f: continue
+    d = .1+3.8*float(rg.uniform(0, 1))**2.2; x, y = borne(*(q+nn*d))
+    eclat(x, y, .06, float(rg.uniform(.22, .6))*(1-d*.12), float(rg.uniform(0, 6.3)))
+# grains blancs sur la croûte et au pied du chanfrein, tout le tour
+for _ in range(175):
+    sa = float(rg.uniform(0, TOUR_)); q, nn, t = bord(sa)
+    if float(rg.uniform(0, 1)) > assis(q)*froid(q)+.15 or assis(q) < .4: continue
+    d = .1+2.4*float(rg.uniform(0, 1))**1.5; p = q-nn*d
+    eclat(p[0], p[1], PENTE(d)-.01, float(rg.uniform(.2, .55)), float(rg.uniform(0, 6.3)), tuple(nn))
+# cristaux remontés sur le chanfrein et le dessus, en grappes dans les coins froids
+for sx, sy, m in ((-1,-1,1.), (-1,1,.9), (1,1,.6), (1,-1,.5)):
+    q0 = np.array((sx*54.2, sy*34.2)); s0 = D_[int(np.argmin(np.linalg.norm(P_-q0, axis=1)))]
+    for _ in range(int(34*m)):
+        sa = s0+float(rg.normal(0, 6.5)); q, nn, t = bord(sa); d = .15+4.6*float(rg.uniform(0, 1))**1.8
+        if assis(q) < .8: continue
+        p = q-nn*d; eclat(p[0], p[1], (PENTE(d) if d < 2.8 else 4.0)+.04, float(rg.uniform(.18, .55))*(1.1-d*.12), float(rg.uniform(0, 6.3)), tuple(nn) if d < 2.8 else (0, 0))
+# et sur les bouts de barreaux que personne ne foule
+for i, lg in ((0,11), (1,7), (2,4), (3,3), (11,5), (12,10)):
+    for s in (-1, 1):
+        if (i, s) in ((2, 1), (11, -1)): continue
+        for _ in range(int(lg*1.1)):
+            d = lg*float(rg.uniform(0, 1))**1.6
+            eclat(XB[i]+float(rg.uniform(-.8, .8))*(1-d/lg*.6), s*(29.3-d), 3.73, float(rg.uniform(.45, 1.25))*(1-d/lg*.55), float(rg.uniform(0, 6.3)))
+givre = maillage('Givre', GV[:CROUTE[0]], GF[:CROUTE[1]], 'porcelaine', lisse=45.); givre['suie'] = .75
+maillage('Grains_givre', GV[CROUTE[0]:], [tuple(k-CROUTE[0] for k in f) for f in GF[CROUTE[1]:]], 'porcelaine', lisse=12.)['suie'] = .35
 
 # ---------------- jeu : souffle rythmé, places assises, interactions, collision
 vapeur((-12, 3, 2.4), UZ, debit=2.2, taille=.45, vitesse=2.6, rythme=1/240)          # toutes les quatre minutes

@@ -1,6 +1,6 @@
 # CIT-CLA : Clairance, la ville suspendue à ses poids
 
-Capitale des [Cantons du Ressort](../nations/cantons-du-ressort.md), 1 500 m, 39° N, −23 °C de moyenne, à 1 460 km de Hautfourneau. Environ 240 000 habitants (local). Syndique : Honorine Vernier.
+Capitale des [Cantons du Ressort](../nations/cantons-du-ressort.md), 1 500 m, 39° N, −25 °C de moyenne, à 1 460 km de Hautfourneau. Environ 240 000 habitants (local). Syndique : Honorine Vernier.
 
 ## Principe et cause
 Un corps cantonais ne porte presque rien : hors câble, il va 14 m, très en deçà des 16 km d'un gabarit commun (K-G01). Clairance vit donc de la chute. Le jour, l'eau de fonte descend de 500 m dans les conduites forcées et tourne les roues qui tirent les filoirs. La nuit, le gel étrangle la source et des blocs de fonte suspendus dans des puits prennent le relais. À 40 W par habitant, la ville demande 9,6 MW, soit 2,4 m³/s sous 500 m à 80 % de rendement.
@@ -43,7 +43,7 @@ Cloche de bronze de 800 kg (local) dans un clocher sans cadran. Trois coups : le
 Aube de la fournée 8. Vernier compte les blocs à la lampe depuis la Salle du Frein. Sept aiguilles touchent le trait haut. La huitième, celle de la Fonderie, s'arrête à 40 m dessous : la prise d'eau du quartier des Balanciers a gelé. Le délégué du Comptoir monte l'escalier en chaise portée. Elle a deux minutes. Elle ouvre la vanne du brin de sa propre guilde vers la roue des puits. Aux Balanciers, les corps suspendus ralentissent puis pendent, immobiles, par paquets, à quatorze mètres de tout. L'aiguille monte. Le délégué regarde le cadran et signe. Par la fenêtre, on entend des timbres de détresse, un par un.
 
 ## Contradiction
-La neutralité de Clairance repose sur des blocs qui doivent être en haut, et ils sont en bas la moitié de la nuit. Tant que personne ne regarde avant l'aube, le dépôt est intact. Or le Foyer décline (K-G03), la saison de fonte raccourcit, et certaines semaines l'eau ne remonte plus tout. La Syndique interdit de publier les jauges. Un graisseur de brin, qui voit les règles de laiton d'en haut, vend désormais ses relevés ; les Coupeurs le cherchent, et deux ambassades aussi.
+La neutralité de Clairance repose sur des blocs qui doivent être en haut, et ils sont en bas la moitié de la nuit. Tant que personne ne regarde avant l'aube, le dépôt est intact. Or le Foyer décline (K-G03), la saison de fonte raccourcit, et certaines cinquaines l'eau ne remonte plus tout. La Syndique interdit de publier les jauges. Un graisseur de brin, qui voit les règles de laiton d'en haut, vend désormais ses relevés ; les Coupeurs le cherchent, et deux ambassades aussi.
 
 ## Vu depuis Hautfourneau
 Le Comptoir des Cantons aux Arcades, avec son filoir privé entraîné à la vapeur. Des spiraux à 60 th, des caisses plombées, des affiches portant un cours et une date. Et une rumeur, transmise par les tubes : un soir, un banquier a demandé à retirer son poids et a dû attendre le matin.

@@ -6,7 +6,7 @@ Sous-système : [strates](README.md). Constantes : K-V02, K-V04, K-V05, K-N03, K
 Le niveau du sol : on y roule, on y décharge, on y dort le long des Veines, et les colosses y passent. Tout l'étage porte les quatre autres et les Galeries sous lui.
 
 ## Principe : entendre avant de voir
-La vue porte à 40 m (K-V05). Par la loi de Koschmieder, V = 3,912 / β, le brouillard de suie a un coefficient d'extinction β de 0,098 par mètre. Une silhouette s'efface à 40 m, mais une lampe de 200 candelas reste perceptible vers 100 m (loi d'Allard, seuil local de 1 µlx). La foule se lit donc comme un champ de points ambre, et les carrefours se reconnaissent au son.
+La vue porte à 90 m dans la rue, 40 m en Purge (K-V05). Par la loi de Koschmieder, V = 3,912 / β, le coefficient d'extinction β du brouillard de suie passe de 0,043 à 0,098 par mètre. Une silhouette s'efface à 90 m, mais une lampe de 200 candelas reste perceptible vers 200 m, et 100 m en Purge (loi d'Allard, seuil local de 1 µlx). La foule se lit donc comme un champ de points ambre, et les carrefours se reconnaissent au son.
 
 ## Ambiance
 | Sens | Ce qu'on perçoit |
@@ -63,7 +63,7 @@ Une maille de 64 m² chargée de 5 t par m² (local) pèse 320 t ; quatre pieux 
 | Son | Toussotement, puis long souffle |
 | Défaillance | Flotteur collé : jet continu, compté et facturé au quartier |
 
-À chaque coup, 2 kg d'eau passent à l'air libre : 15 % se vaporisent, soit 0,3 kg et 690 kJ, 2,9 kW en moyenne. Huit corps serrés autour perdent 1,1 kW (K-E08). Une part des 55 % de condensats jamais rendus (K-N04) réchauffe là des endettés.
+À chaque coup, 2 kg d'eau passent à l'air libre : 15 % se vaporisent, soit 0,3 kg et 690 kJ, 2,9 kW en moyenne. Huit corps serrés autour perdent 1,4 kW (K-E08). Une part des 55 % de condensats jamais rendus (K-N04) réchauffe là des endettés.
 
 ### VIL-STRATE-CEN-04 Timbre de carrefour
 | Champ | Valeur |

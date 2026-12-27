@@ -6,7 +6,7 @@ Sous-système : [circuit vapeur](README.md). Règles : R-M01, R-M05, R-M06, R-M0
 
 Dix conduites relient le tronc à la tête. Aucune ne porte de vapeur vive (R-M05). La matière dit la fonction : cuivre pour l'eau, fer annelé pour l'électricité, laiton pour l'huile, acier pour les câbles Bowden, bronze pour le retour d'eau. Un ajusteur dépose la tête en lisant les couleurs, sans plan.
 
-Cinq questions (R-M01). Source : condensats, huile du circuit des membres, batterie 24 V (K-E10), moteurs et cames. Transformation : aucune, ce sont des liaisons. Mouvement : lacet de ±75° et tangage de ±30° (local). Rejet : gouttes, suintements. Entretien : graisse des câbles chaque semaine, recuit des spires chaque saison.
+Cinq questions (R-M01). Source : condensats, huile du circuit des membres, batterie 24 V (K-E10), moteurs et cames. Transformation : aucune, ce sont des liaisons. Mouvement : lacet de ±75° et tangage de ±30° (local). Rejet : gouttes, suintements. Entretien : graisse des câbles à chaque octave, recuit des spires chaque saison.
 
 ## Principe et calcul
 
@@ -33,7 +33,7 @@ Le flexible de marche Ø 4 du [barillet](../regulateur/barillet-et-remontage.md)
 
 **Tangage.** Tête de 9 kg (K-C02), centre de masse 30 mm devant le pivot (local) : couple 2,7 N·m. Sur une poulie de rayon 35, le câble tire 76 N. Avec un coude de 90° et μ = 0,10, facteur e^(μθ) = e^0,157 = 1,17 : le moteur fournit 89 N, dont 15 % se perdent dans la gaine. Course : ±30° × 35 = 37 mm.
 
-**Commande de marche.** Le robinet demande environ 33 N au levier (local). Avec 180° de coudes cumulés, e^0,314 = 1,37 : il faut tirer à 46 N.
+**Commande de marche.** Le robinet demande environ 33 N au levier (local). Avec 180° de coudes cumulés, e^0,314 = 1,37 : il faut tirer à 45 N.
 
 **Vérification vapeur.** La plus haute température du cou est celle des condensats, sous 100 °C. La fumée de la couronne naît dans la tête, par évaporation (K-T02, K-T03), et non dans un tuyau (R-V04).
 
@@ -82,7 +82,7 @@ Le flexible de marche Ø 4 du [barillet](../regulateur/barillet-et-remontage.md)
 
 | Champ | Valeur |
 |---|---|
-| Fonction | La marche (1,8 Hz, local) approche le battement du balancier (2,5 Hz, K-C05) : un amortisseur à huile protège l'esprit des secousses |
+| Fonction | La marche frappe 1,2 pas par seconde ; son double, 2,4 Hz, frôle le balancier (2,5 Hz, K-C05) : un amortisseur à huile protège l'esprit |
 | Matière | Laiton 70/30, huile minérale brune (K-H09) |
 | Cotes (mm) | Ø 6 × 1 ; détendeur à 3 bar (local) en amont |
 | Liaison | Vanne au tronc, raccord à la rotule de nuque |

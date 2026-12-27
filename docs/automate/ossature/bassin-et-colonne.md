@@ -6,7 +6,7 @@
 
 Porter le tronc, le plier de 48° en avant et le redresser chargé, avec 12° de cambrure en arrière (local). La colonne n'a aucune inclinaison de côté : le 0417 se penche avec ses hanches. Masse : 11,0 kg (K-C02).
 
-**Cinq questions (R-M01).** Source : huile à 80 bar (K-H01). Transformation : deux vérins, une moufle, une chaîne. Mouvement : quatre axes parallèles. Rejet : huile de retour, échauffement des coussinets. Entretien : graissage des axes à chaque poste, tension de chaîne chaque semaine, par le chauffeur lui-même ou un voisin d'équipe.
+**Cinq questions (R-M01).** Source : huile à 80 bar (K-H01). Transformation : deux vérins, une moufle, une chaîne. Mouvement : quatre axes parallèles. Rejet : huile de retour, échauffement des coussinets. Entretien : graissage des axes à chaque poste, tension de chaîne chaque cinquaine, par le chauffeur lui-même ou un voisin d'équipe.
 
 ## Principe
 

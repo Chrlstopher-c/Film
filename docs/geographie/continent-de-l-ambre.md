@@ -23,7 +23,7 @@ Plateaux de grès rouge et jaune à 1 800 m, découpés par des canyons de 900 m
 Bassin de poussière de 1 200 km (local) où naissent les grands orages. La visibilité y tombe à 5 m. La poussière chargée colle aux capotages et fait claquer des étincelles entre les doigts. Un gabarit non relié à la terre par une traîne de chaînette risque de voir ses petits moteurs grillés (R-M06).
 
 ### GEO-AMB-03 Les monts Vert-de-Gris
-Chaîne de cuivre qui longe la côte sur 4 000 km. Le minerai affleure en plaques vertes et bleues. Le Voltar en tire ses conducteurs et en vend au reste du monde par cargos. C'est la première raison pour laquelle un armateur du Bassin accepte cinq à six semaines de mer.
+Chaîne de cuivre qui longe la côte sur 4 000 km. Le minerai affleure en plaques vertes et bleues. Le Voltar en tire ses conducteurs et en vend au reste du monde par cargos. C'est la première raison pour laquelle un armateur du Bassin accepte trente-cinq à quarante jours de mer.
 
 ### GEO-AMB-04 La Coudée
 Fleuve de 2 600 km qui ne coule que 90 jours par an (local). Le reste du temps, son lit sert de route : fond de galets durs, sans dénivelé. Les crues arrivent sans pluie visible, depuis des orages à 300 km. Des sémaphores d'amont donnent une heure de préavis.

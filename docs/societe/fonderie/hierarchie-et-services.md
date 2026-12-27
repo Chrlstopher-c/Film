@@ -33,7 +33,7 @@ flowchart TD
 | Huissiers | 200 | tournées |
 | Nouvelles | 40 | Arcades |
 
-Ordre type. Le Conseil fixe la production ; la Gérante envoie à la Coulée : « Il est constaté un besoin de 2 600 corps pour la fournée. » Une fournée compte 20 jours, cela fait 130 coulées par jour, dont une quarantaine pour l'exportation ([commerce des corps](../../economie-mondiale/commerce-des-corps-et-pieces.md)). Aucune plaque ne dit combien iront à la dette : tous.
+Ordre type. Le Conseil fixe la production ; la Gérante envoie à la Coulée : « Il est constaté un besoin de 2 600 corps pour la fournée. » Une fournée compte 20 jours, cela fait 130 coulées par jour, dont dix pour l'exportation ([commerce des corps](../../economie-mondiale/commerce-des-corps-et-pieces.md)). Aucune plaque ne dit combien iront à la dette : tous.
 
 ## 4. Unités P4
 

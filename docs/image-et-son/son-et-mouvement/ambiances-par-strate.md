@@ -35,7 +35,7 @@ La Verrière est la strate la plus calme et l'une des plus longues en écho : ri
 ### ART-SON-STRATE-02 Étage de Cendre
 | Champ | Valeur |
 |---|---|
-| Fonction | Se diriger sans voir au-delà de 40 m (K-V05) |
+| Fonction | Se diriger sans voir au-delà de 90 m, 40 en Purge (K-V05) |
 | Matière et cotes | Dalles sur mâchefer, plancher de tôle à 25 m, [timbres de carrefour](../../ville/strates/etage-de-cendre.md) à cloches Ø 250 et Ø 180 |
 | Nappe | Foule ferrée et purges, 80 dB |
 | Coups | Timbres à came, un motif propre à chaque carrefour |

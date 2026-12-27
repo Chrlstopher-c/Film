@@ -25,7 +25,7 @@ Vitesse des latérales : 1 800 / 144 = 12,5 tr/min, soit 75°/s. Flexion de 60°
 Denture conique : 4,05 N·m à un rayon moyen de 12,4 mm font 327 N ; avec un module moyen de 0,83 et une largeur de 6, σ = 327 / (6 × 0,83 × 0,35) = 188 MPa.
 
 ### Ce que les moteurs ne peuvent pas faire
-100 kg (K-H05) tenus à 75 mm de l'axe de flexion font 74 N·m, neuf fois le couple disponible. Les dents coniques, trop petites, ne le supporteraient pas non plus. La charge ne passe donc pas par elles : un crabot relie directement la cage à la fourche. Il est commandé par l'huile du coude, sans ordre du régulateur. À 11,5 bar, soit une douzaine de kilos en main, coude à 90°, le piston de Ø 10 vainc ses 90 N et engage. En dessous, les moteurs suffisent (8 N·m / 0,736 N·m par kilo = 11 kg).
+100 kg (K-H05) tenus à 75 mm de l'axe de flexion font 74 N·m, neuf fois le couple disponible. Les dents coniques, trop petites, ne le supporteraient pas non plus. La charge ne passe donc pas par elles : un crabot relie directement la cage à la fourche. Il est commandé par l'huile du coude, sans ordre du régulateur. À 10 bar, soit une dizaine de kilos en main, coude à 90°, le piston de Ø 10 vainc ses 80 N et engage. En dessous, les moteurs suffisent (8 N·m / 0,736 N·m par kilo = 11 kg).
 
 Conséquence visible : le 0417 oriente sa main, puis il force. Il ne sait pas faire l'inverse. En rotation, rien ne bloque : une charge saisie de travers pivote jusqu'à pendre sous l'axe.
 
@@ -102,9 +102,9 @@ Conséquence visible : le 0417 oriente sa main, puis il force. Il ne sait pas fa
 |---|---|
 | Fonction | raidit la flexion quand le coude force |
 | Matière | deux couronnes à dents frontales d'acier, petit piston, ressort |
-| Cotes (mm) | 60 dents sur un rayon de 30 ; piston Ø 10, ressort de rappel 90 N, course 2 |
+| Cotes (mm) | 60 dents sur un rayon de 30 ; piston Ø 10, ressort de rappel 80 N, course 2 |
 | Liaison | une couronne sur la cage, l'autre coulisse dans la fourche ; piston relié à la chambre de poussée du coude |
-| Mouvement | engage au-dessus de 11,5 bar, se retire au ressort |
+| Mouvement | engage au-dessus de 10 bar, se retire au ressort |
 | Usure visible | dents frontales luisantes sur deux secteurs seulement |
 | Son | « tchac » sec juste avant que le coude ne soulève |
 | Défaillance | ressort grippé : poignet raide à vide, gestes de planche |
@@ -120,7 +120,7 @@ Conséquence visible : le 0417 oriente sa main, puis il force. Il ne sait pas fa
 | Mouvement | 91 tours moteur font 273° d'aiguille |
 | Usure visible | graduations noircies, verre étoilé |
 | Son | deux tics aux extrémités |
-| Défaillance | contact encrassé : le moteur force en butée et sent le vernis chaud |
+| Défaillance | contact encrassé : le moteur force en butée et sent l'émail chaud |
 
 ## Montage dans l'ordre
 1. Monter les trains entre leurs platines, contrôler les entraxes au pied à coulisse, tourner à la main : aucun point dur.

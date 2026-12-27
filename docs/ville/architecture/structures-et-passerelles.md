@@ -4,7 +4,7 @@ Sous-système : [architecture](README.md). Constantes : K-V02, K-V04, K-B02, K-M
 
 ## Fonction
 
-L'ossature porte les niveaux et les passages au-dessus des rues, puisque le sol est plein. Elle doit recevoir des corps lourds, supporter des écarts de température de 44 K sur une année (K-V04, de −25 à 19 °C sur les parois, local) et se démonter à la clé.
+L'ossature porte les niveaux et les passages au-dessus des rues, puisque le sol est plein. Elle doit recevoir des corps lourds, supporter des écarts de température de 45 K sur une année (K-V04, de −25 à 20 °C sur les parois, local) et se démonter à la clé.
 
 Cinq questions (R-M01). Source : le poids, la chaleur des condensats. Transformation : charge en compression dans les poteaux, en flexion dans les poutres. Mouvement : dilatation sur galets, flèche des planchers, aiguille des pesons. Rejet : eau condensée, bruit de tôle. Entretien : riveurs, journaliers, concierges pour les purges.
 
@@ -18,7 +18,7 @@ Cinq questions (R-M01). Source : le poids, la chaleur des condensats. Transforma
 
 **La Cloche.** En 79 (local), la passerelle de la Cloche portait un porteur chargé et trois gabarits, 925 kg. Les longerons travaillaient vers 103 MPa, choc des pas compris, loin de la rupture. Un ancrage scellé dans une brique gelée, sous une purge qui fuyait, est sorti du mur. La Fonderie a fait essayer tous les ancrages légers à 600 kg et posé les plaques : « 600 KG SUR CE PLANCHER. PAS 601. » Elle a raison : personne ne voit l'état d'un scellement. Les porteurs y perdent : à 490 kg chargés, l'un d'eux passe seul et fait attendre tout le monde, cuve qui refroidit.
 
-**Dilatation.** ΔL = 12 × 10⁻⁶ × L × 44 K : 2,5 mm pour 4,8 m, 25 mm pour 48 m de coursive d'un seul tenant. D'où un chariot à chaque extrémité.
+**Dilatation.** ΔL = 12 × 10⁻⁶ × L × 45 K : 2,6 mm pour 4,8 m, 26 mm pour 48 m de coursive d'un seul tenant. D'où un chariot à chaque extrémité.
 
 ## Pièces
 
@@ -29,7 +29,7 @@ Cinq questions (R-M01). Source : le poids, la chaleur des condensats. Transforma
 | Fonction | Porter les niveaux et descendre les condensats |
 | Matière | Fer riveté en caisson, coude de fonte au pied, trappe de visite |
 | Cotes (mm) | 240 × 240 × 3 600, paroi 8 ; rivets Ø 10 au pas de 30 (K-M06) |
-| Liaison | Platines boulonnées 8 × M20 à tête carrée (K-M05) entre niveaux |
+| Liaison | Platines à huit boulons de 20 à tête carrée (K-M05) entre niveaux |
 | Mouvement | Aucun ; l'eau y tombe par gorgées |
 | Usure visible | Vert-de-gris à la trappe, bande lustrée à hauteur d'épaule |
 | Son | Glouglou bref toutes les quelques secondes |
@@ -128,7 +128,7 @@ L'arbre de renvoi fait la somme des quatre suspentes : l'aiguille lit la même c
 | Son | Martèlement des sabots, claquement des béquilles au palier |
 | Défaillance | Marche descellée qui sonne : les porteurs la sautent |
 
-La largeur laisse passer un bât et un gabarit qui le double. Un porteur monte 0,12 m/s, soit les 39 m d'une charge en cinq minutes et demie ([porteurs](../../bestiaire/gabarits/porteurs.md)). Les grands paliers accueillent une [borne](../../energie/poste-de-recharge/facade-et-borne.md) tous les 36 m de dénivelé environ (local).
+La largeur laisse passer un bât et un gabarit qui le double. Un porteur monte 0,12 m/s, soit les 39 m d'une charge en cinq minutes et demie ([porteurs](../../bestiaire/gabarits/porteurs.md)). Dans les Presses, un [palier à poste](../strates/presses.md) avec sa [borne](../../energie/poste-de-recharge/facade-et-borne.md) revient tous les 12 m de dénivelé (local).
 
 ## Montage dans l'ordre
 
@@ -154,4 +154,4 @@ La largeur laisse passer un bât et un gabarit qui le double. Un porteur monte 0
 
 ## Un détail qui raconte
 
-Au milieu de la passerelle de la Cloche, reposée en 80, un seul longeron porte des rivets de laiton au lieu de fer. Les trois gabarits de 79 en ont payé chacun un sur leur livret. Le quatrième rivet, à côté, est en fer : personne n'a payé pour le porteur.
+Au milieu de la passerelle de la Cloche, reposée en 80, un longeron porte trois rivets de laiton parmi ceux de fer. Les trois gabarits de 79 en ont payé chacun un sur leur livret. Le quatrième, à côté, est en fer : personne n'a payé pour le porteur.

@@ -32,7 +32,7 @@ flowchart LR
 Usure : environ 700 kg par jour, plus 2,3 t de chutes d'atelier, pour 3 t de limaille au sol ([chaîne de la menuaille](../bestiaire/menuaille/chaine-alimentaire.md), local). Les balayeurs en prennent 70 %, la menuaille 15 %, et 15 % part aux caniveaux et à la Traînée, soit environ 180 t par an de métal dispersé pour toujours : le poids de 1 200 gabarits.
 
 ### ECL-CYC-03 Le fer du ciel
-La grenaille venue de [Limaille](../cosmos/limaille.md) tombe à moins de 5 kg par an sur toute la ville. Les enfants de moule la récoltent au peigne aimanté et la vendent en fiole. Elle ne compense rien : moins d'une partie sur trente mille de la perte annuelle.
+La grenaille venue de [Limaille](../cosmos/limaille.md) tombe à moins de 5 kg par an sur toute la ville. Les petites coulées la récoltent au peigne aimanté et la vendent en fiole. Elle ne compense rien : moins d'une partie sur trente mille de la perte annuelle.
 
 ### ECL-CYC-04 La mine de guerre
 La [Grande Casse](../nations/grande-casse.md) en retire environ 230 000 t par an. Le stock se vide dans onze ans. Une fois épuisé, la faune lourde du Seuil n'aura plus de pièces et le Bassin plus de ferraille à bon marché.

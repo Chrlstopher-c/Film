@@ -36,7 +36,7 @@ Cadran émaillé de 400 mm, gradué de 0 à 20 bar, piqué sur la maîtresse con
 Quatre trous de vis, propres, à droite de la huitième plaque de l'Acte. Le guide de la compagnie dit qu'on avait prévu une plaque de garde. La crasse autour des huit plaques est la même qu'autour du vide : l'emplacement a porté quelque chose assez longtemps pour noircir ses bords.
 
 ### MYS-PROPH-04 Le vote à 17
-La nuit du rachat, 14 délégués sur 31 ont voté contre (local). La phrase est signalée pour la première fois dans les mois qui suivent, sous les grilles de leurs quartiers. L'un d'eux, Élie Maudry, est parti aux Galeries avec les Refusants. Aucun de ses cylindres n'est connu, sinon peut-être un, à la [Resserre de Noële](../savoirs/bibliotheques-de-cylindres.md).
+La nuit du rachat, 14 délégués sur 31 ont voté contre (local). La phrase est signalée pour la première fois dans les fournées qui suivent, sous les grilles de leurs quartiers. L'un d'eux, Élie Maudry, est parti aux Galeries avec les Refusants. Aucun de ses cylindres n'est connu, sinon peut-être un, à la [Resserre de Noële](../savoirs/bibliotheques-de-cylindres.md).
 
 ### MYS-PROPH-05 Les gravures à quatre
 Des milliers de traits sous les manomètres de quartier. La compagnie les fait meuler chaque saison et les remplace par une tôle : « QUATRE BAR : APPELEZ, NE TOUCHEZ PAS. » La consigne est utile (R-M10) et nourrit la phrase qu'elle veut effacer.

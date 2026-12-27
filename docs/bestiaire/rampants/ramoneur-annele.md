@@ -4,7 +4,7 @@ Sous-système : [rampants](README.md). Constantes : K-B05, K-E10, K-M01, K-M02, 
 
 ## 1. Nom, famille, code
 
-Ramoneur annelé, famille des rampants, code BES-RAMP-RAM. Matricule poinçonné sur chaque anneau : « RAM-VII-0312-3/6 — Propriété de la Fonderie » (R-S02) ; le dernier chiffre dit la place dans le corps.
+Ramoneur annelé, famille des rampants, code BES-RAMP-RAM. Matricule poinçonné sur chaque anneau : « RAM-VII-0312-3/6, Propriété de la Fonderie » (R-S02) ; le dernier chiffre dit la place dans le corps.
 
 ## 2. Métier, et pourquoi cette forme
 

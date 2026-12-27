@@ -17,7 +17,7 @@ Les sept cheminées de 240 m (K-V03) ne peuvent plus aspirer davantage d'air sur
 
 **Cadence.** 1,5 m par jour au plus : le mortier du dessous doit prendre avant d'être chargé. À 148 m, cela fait 66 m³, 126 t, 33 000 briques (local) : trois Bras maçons sur 20 h, une brique toutes les 6,5 s chacun. Restent 92 m, soit **61 jours sans gel**. Commencée en 92 (local), elle a été arrêtée sept fois.
 
-**Chute.** Une brique lâchée à 148 m arrive à 54 m/s avec 3,6 kJ (frottement de l'air négligé). D'où un cercle interdit de 40 m et un filet sous la couronne.
+**Chute.** Une brique de 3 kg lâchée à 148 m arrive à 54 m/s avec 4,4 kJ (frottement de l'air négligé). D'où un cercle interdit de 40 m et un filet sous la couronne.
 
 ## 4. Pièces
 

@@ -6,7 +6,7 @@ Domaine : [Techniques du monde](README.md). Le verre permet de voir loin, de cha
 Un miroir renvoie la lumière sous l'angle où il la reçoit ; une lentille la courbe en la ralentissant. Un miroir creux ramasse sur un point ce qui tombait sur une surface. La cause économique est claire : la lumière du Foyer (K-G03) ne se facture pas, mais elle est faible, et elle faiblit. La capter demande de grandes surfaces, du verre sans défaut et des heures de polissage.
 
 ## Comment ça marche
-Le verre se fond en pots, se brasse à la tige de terre pour chasser les stries, puis se recuit : un disque de 1,5 m refroidit six mois (local), et un refroidissement pressé le fait éclater sur la table de polissage. Le miroir de télescope est creusé à l'émeri puis argenté par un bain tiré de la houille, qui rend environ 93 % de la lumière (local). Le bronze blanc poli n'en rend que 65 %, mais ne se raye pas au gel.
+Le verre se fond en pots, se brasse à la tige de terre pour chasser les stries, puis se recuit : un disque de 1,5 m refroidit neuf fournées (local), et un refroidissement pressé le fait éclater sur la table de polissage. Le miroir de télescope est creusé à l'émeri puis argenté par un bain tiré de la houille, qui rend environ 93 % de la lumière (local). Le bronze blanc poli n'en rend que 65 %, mais ne se raye pas au gel.
 
 Les monastères du [Verre-Blanc](../nations/verre-blanc.md) alignent des champs de miroirs orientés par horloges vers une chaudière perchée. Avec 4 000 miroirs de 2 m² et 500 W/m² reçus (local), le champ ramasse 4 MW de chaleur ; après pertes de miroir, de chaudière et de machine, environ 480 kW de travail. Huit mille mètres carrés pour la puissance de pointe de 800 gabarits (K-E05). La concentration a une borne : on ne chauffe jamais plus qu'à la surface de l'étoile, et le rapport maximal, pour un Foyer vu sous 0,3° de rayon (local), est d'environ 36 000. En champ, on en obtient quelques centaines.
 
@@ -43,7 +43,7 @@ Au monastère d'observation, un veilleur presse une touche à chaque éclat de C
 Le Verre-Blanc garde la recette du verre sans stries et le bain d'argent, et ne vend que des pièces finies. La Fonderie voudrait ses miroirs pour ses vaisseaux et craint ses champs : une chaudière chauffée par le ciel est une chaudière sans vanne. Les moines, de leur côté, se divisent sur le registre des lueurs. Sœur Lunule soutient que les intervalles suivent une suite ordonnée ; le prieur interdit de répondre avec les héliostats. Cent miroirs tournés vers Creuset seraient visibles de loin, et personne ne sait par qui.
 
 ## Vu depuis Hautfourneau
-À l'Étage de Cendre, la visibilité tombe à 40 m (K-V05) : l'optique y sert à peu. À la Verrière, les propriétaires regardent Creuset à la lunette, par mode. Plus bas, on connaît le verre par les hublots qu'on ne peut pas remplacer : un œil rayé reste rayé, et la lentille d'occasion garde la courbe de son ancien porteur.
+À l'Étage de Cendre, la visibilité tombe à 90 m, 40 en Purge (K-V05) : l'optique y sert à peu. À la Verrière, les propriétaires regardent Creuset à la lunette, par mode. Plus bas, on connaît le verre par les hublots qu'on ne peut pas remplacer : un œil rayé reste rayé, et la lentille d'occasion garde la courbe de son ancien porteur.
 
 ## À l'image
 1. Plan large polaire : quatre mille miroirs pivotent d'un cran ensemble, et un frisson de lumière court sur la neige.

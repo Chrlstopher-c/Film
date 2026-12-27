@@ -24,7 +24,7 @@ Le soufre rend la neige fondue corrosive. Le laiton perd son zinc et rosit ([rou
 À l'est des ateliers de poudre, l'acide picrique teint la neige et les corps des Jaunis ([chimie](../techniques/chimie-et-houille.md)). La fonte entraîne le colorant vers la Grise. Les nicheurs refusent les pièces jaunes : on ne sait pas si elles détonent encore.
 
 ### ECL-SUIE-04 La buée de coke
-La trempe des fours lève un nuage qui retombe sur l'Étage de Cendre, avec ses goudrons. Les toits en sont vernis, les trottoirs virent au violet sous les épurateurs. Une menuaille qui roule sur ce goudron y reste prise et sert de repère aux enfants de moule.
+La trempe des fours lève un nuage qui retombe sur l'Étage de Cendre, avec ses goudrons. Les toits en sont vernis, les trottoirs virent au violet sous les épurateurs. Une menuaille qui roule sur ce goudron y reste prise et sert de repère aux petites coulées.
 
 ### ECL-SUIE-05 La poussière d'oxyde
 L'épurateur à oxyde retient une part du soufre du gaz d'éclairage ([chimie](../techniques/chimie-et-houille.md)). La masse noircie, mal régénérée, prend feu. La nettoyer est une punition d'atelier : le puni sort avec des filetages qui ne tournent plus.
@@ -41,7 +41,7 @@ L'affiche des postes annonce que les cheminées réchauffent le monde et que br�
 
 ## Vu depuis Hautfourneau
 
-La suie se mesure au chiffon : un essuyage de lentille toutes les deux heures aux Galeries, une fois par jour à la Verrière, à 2 km de visibilité (K-V05) contre 40 m en bas. Les capotages des quartiers est portent un voile mat que rien n'enlève sans huile. Les loueurs montrent leurs murs à la lampe et baissent le prix d'un quart de therme là où le noir dépasse le poignet (local).
+La suie se mesure au chiffon : un essuyage de lentille toutes les deux heures aux Galeries, une fois par jour à la Verrière, à 3 km de visibilité (K-V05) contre 90 m en bas. Les capotages des quartiers est portent un voile mat que rien n'enlève sans huile. Les loueurs montrent leurs murs à la lampe et baissent le prix d'un quart de therme là où le noir dépasse le poignet (local).
 
 ## À l'image
 

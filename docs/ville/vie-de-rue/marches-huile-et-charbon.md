@@ -8,11 +8,11 @@ Vendre ce que les corps avalent et ce que les braseros brûlent, en quantités q
 
 ## Principe et calcul
 
-Un gabarit boit environ 10 mL d'huile et mange 100 g de granulés par jour (local, voir [repas](../../vie-quotidienne/huiles-charbons-et-repas.md)). Pour 1,4 million de corps (K-N08) : **14 000 L**, soit 56 000 burettes de 0,25 L à 0,4 th (K-A09), 22 400 th par jour ; et **140 t** de charbon lavé, soit 28 000 seaux de grille de 5 kg. Face aux 5 760 t de la Chaudière (K-N02), c'est 2,4 % : la Fonderie peut fermer ce robinet sans éteindre un seul foyer à elle.
+Un gabarit boit environ 10 mL d'huile et mange 100 g de granulés par jour (local, voir [repas](../../vie-quotidienne/huiles-charbons-et-repas.md)). Pour 1,4 million de corps (K-N08) : **14 000 L**, soit 140 000 burettes de 100 mL à 0,4 th (K-A09), 56 000 th par jour ; et **140 t** de charbon lavé, soit 28 000 seaux de grille de 5 kg. Face aux 5 760 t de la Chaudière (K-N02), c'est 2,4 % : la Fonderie peut fermer ce robinet sans éteindre un seul foyer à elle.
 
-**Le trajet d'un litre.** Un [Filtreur](../../bestiaire/nageurs/filtreurs.md) (K-B07) le tire du canal et le cède 0,015 th à la Fonderie. Lavé et revendu à une [fontaine](../../bestiaire/fixes/fontaines-a-huile.md), il vaut 1,2 th ; versé à la burette, 1,6 th. La marge entre le canal et le bec est d'un facteur 107.
+**Le trajet d'un litre.** Un [Filtreur](../../bestiaire/nageurs/filtreurs.md) (K-B07) le tire du canal et le cède 0,015 th à la Fonderie. Lavé et versé à la burette, il vaut 4 th (K-A09) : 267 fois plus entre le canal et le bec.
 
-**Deux seaux, un prix.** Le seau de grille (5 kg, lavé, calibré, pour manger) et le seau de braise (12 kg, tout-venant, pour brûler) se vendent 1,5 th tous deux (K-A09, contenances locales). La différence de 7 kg paie le lavage et le tri.
+**Deux seaux, un prix.** Le seau de grille (lavé, calibré, pour manger) et le seau de braise (pour brûler) font tous deux 5 kg à 1,5 th au détail (K-A09), soit 300 th la tonne quand elle en vaut 200 au carreau : la différence paie le portage, le lavage ou le braisage.
 
 **Cinq questions (R-M01).** Source : chalands, canal, dépôts plombés. Transformation : lavage, calibrage, réchauffe. Mouvement : treuils, pompes à main, chariots. Rejet : poussière, lies, eau noire au caniveau. Entretien : les étaliers, à la relève.
 
@@ -41,14 +41,14 @@ Sa plaque dit : « BURETTE NON RENDUE : 2 BOULONS. »
 ### VIL-RUE-MAR-02 Burette à trait
 | Champ | Valeur |
 |---|---|
-| Fonction | Doser 0,25 L au vu du client |
+| Fonction | Doser 100 mL au vu du client |
 | Matière | Verre épais cerclé de laiton, col à bec |
-| Cotes (mm) | Ø 60, hauteur 130 sous le col, bec Ø 8 ; trait à 90 |
+| Cotes (mm) | Ø 40, hauteur 100 sous le col, bec Ø 8 ; trait à 80 |
 | Liaison | Pendue par le col à une tringle sous l'auvent |
 | Mouvement | Remplie au robinet, tenue à hauteur de capteur optique |
 | Usure visible | Verre bruni jusqu'au trait, bavures au bec |
 | Son | Tintement en chaîne quand un tram passe |
-| Défaillance | Fond épaissi à la brasure : un étalier triche de 20 mL, et une plaque d'épreuve ne le voit pas |
+| Défaillance | Fond épaissi à la brasure : un étalier triche de 10 mL, et une plaque d'épreuve ne le voit pas |
 
 On vérifie en plongeant une tige graduée au fond. Les vieux en portent une dans la sangle.
 
@@ -69,7 +69,7 @@ On vérifie en plongeant une tige graduée au fond. Les vieux en portent une dan
 |---|---|
 | Fonction | Peser avant de vendre |
 | Matière | Fléau d'acier à deux plateaux de tôle, poids de fonte poinçonnés |
-| Cotes (mm) | Fléau de 800, couteaux trempés ; poids de 5 et 12 kg |
+| Cotes (mm) | Fléau de 800, couteaux trempés ; poids de 1 et 5 kg |
 | Liaison | Suspendu à une potence rivée au pilier, à la vue de l'allée |
 | Mouvement | Le plateau descend, une aiguille de 300 oscille et s'arrête |
 | Usure visible | Plateau de vente creusé, plomb de la Fonderie sur le couteau central |
@@ -98,7 +98,7 @@ Un bloc brillant annonce un palier qui fatigue. Des écouteurs de paliers attend
 | Cotes (mm) | Ø 30 × 250 ; course 100 pour 20 kg, soit 5 mm par kg |
 | Liaison | Tenue à la main, rentrée dans une jambe creuse |
 | Mouvement | Le ressort s'allonge, l'index descend |
-| Usure visible | Réglette effacée autour de 5 et de 12 |
+| Usure visible | Réglette effacée autour de 5 |
 | Son | Vibration aiguë d'un quart de seconde |
 | Défaillance | Ressort fatigué : il lit fort et fait accuser un honnête |
 

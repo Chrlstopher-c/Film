@@ -6,7 +6,7 @@ Sous-système : [réseau de vapeur](README.md). Constantes : K-N05, K-N06, K-M01
 
 Couper, rouvrir, détendre, et décider qui a la main sur le volant. Une ville qui perd sa chaleur en 3 h 20 (K-E09) se gouverne par ses robinets. Aux Presses, deux volants d'Artère portent les noms que les équipes leur ont donnés, la Corbel et la Fourneuf ([figures](../../histoire/figures-historiques.md)).
 
-Cinq questions (R-M01). Source : les bras qui tournent. Transformation : un couple au volant devient une poussée sur la tige. Mouvement : opercules et clapets. Rejet : suintement au presse-étoupe, sifflement du siège. Entretien : graissage des vis chaque semaine, rodage des sièges à la Purge.
+Cinq questions (R-M01). Source : les bras qui tournent. Transformation : un couple au volant devient une poussée sur la tige. Mouvement : opercules et clapets. Rejet : suintement au presse-étoupe, sifflement du siège. Entretien : graissage des vis à chaque cinquaine, rodage des sièges à la Purge.
 
 ## Principe et calcul
 
@@ -110,15 +110,15 @@ Reculer le poids d'un cran soulage un quartier riche ou affame un quartier pauvr
 
 Corbel frappait la tôle nue. Après trois conduites ébréchées, la Commune a rivé des tas (local). Les conduites pirates n'en ont pas.
 
-### ENE-VAP-VAN-07 Tringle du second volant
+### ENE-VAP-VAN-07 Tringle des têtes de vanne
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Commander depuis le bâti de la Gérante les vannes des strates hautes |
+| Fonction | Relayer vers les têtes des vannes hautes le couple monté par l'[arbre à torsion](../../societe/factions/actionnaires.md) du second volant, un quart par tringle |
 | Matière | Arbres d'acier, joints de cardan, paliers de bronze, fourreau de tôle |
 | Cotes (mm) | Arbres Ø 60 par longueurs de 3 000 ; renvois à pignons coniques de 24 dents, module 4 |
-| Liaison | Du bâti à la tête de vanne, par une boîte à crabots qui débraye le volant local |
-| Mouvement | Rotation lente ; l'arbre se tord de 7° sur 60 m avant d'entraîner la tête |
+| Liaison | De la chambre de vannes de la Verrière à la tête, par une boîte à crabots qui débraye le volant local |
+| Mouvement | Rotation lente ; sous 200 N·m, la tringle se tord de 7° sur 60 m avant d'entraîner la tête |
 | Usure visible | Fourreau neuf au milieu de maçonneries anciennes |
 | Son | Ronflement dans les murs, avant que rien ne bouge |
 | Défaillance | Cardan grippé : la Verrière ferme à moitié et ne le sait qu'au froid |

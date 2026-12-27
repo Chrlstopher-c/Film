@@ -38,7 +38,7 @@ Les cinq questions (R-M01) :
 | Transformation | Courant, rotation, réduction 150, enroulement de câble |
 | Mouvement | Fermeture en 1,6 s, pincement de 140 N poignet droit |
 | Rejet | Chaleur des moteurs, ronflement, claquements de butée |
-| Entretien | Graissage par l'ouvré à chaque prise de quart, câbles changés au poste |
+| Entretien | Graissage par l'Ouvré à chaque prise de quart, câbles changés au poste |
 
 ## Interfaces
 | Sens | Ce qui passe | Vers |

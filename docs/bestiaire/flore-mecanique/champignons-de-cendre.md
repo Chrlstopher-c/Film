@@ -25,11 +25,11 @@ Une colonne grise, rétrécie à la taille, qui porte un chapeau noir et luisant
 | Puissance | Braise lente : environ 50 W pour un dôme de 1 m (local) |
 | Vitesse | La colonne se découvre de 5 mm par jour (local), 40 cm en 80 jours |
 | Énergie | Charbon imbrûlé, 5 % de la masse (local) |
-| Autonomie | Une braise de 1 m brûle environ 130 jours |
+| Autonomie | Une braise de 1 m brûle environ 95 jours |
 
 **Calcul (R-B08).** Chaleur produite dans un dôme de rayon r : écart central ΔT = q × r² / (6 k), avec q = 100 W/m³ et k = 0,15 W/m·K (locaux). Dans une galerie à 20 °C : r = 0,3 m donne 30 °C au centre ; r = 0,6 m donne 60 °C ; r = 0,9 m donne 110 °C. Au-delà de 1,2 m de large, le cœur dépasse 60 °C, le seuil où l'échappement d'une tête se dérègle (K-T01). La règle des Galeries, rayée sur les parois : « Plus de 1,2 m : ne t'y couche pas. »
 
-**Durée.** Un dôme de 0,52 m³ contient 18 kg de charbon ; à 52 W, il en consomme 140 g par jour.
+**Durée.** Un dôme de 0,52 m³ contient 18 kg de charbon ; à 52 W, il en consomme 190 g par jour (houille à 24 MJ/kg).
 
 **Cinq questions (R-M01).** Source : charbon imbrûlé et pesanteur. Transformation : oxydation lente, hydratation, érosion. Mouvement : retrait du sol, gonflement, chutes. Rejet : chaleur, fumée, poussière, monoxyde. Entretien : [fouisseur](../rampants/fouisseur-de-cendre.md), qui les avale.
 
@@ -71,7 +71,7 @@ La colonne de Ø 80 sous ce chapeau travaille à 17 kPa ; la cendre prise tient 
 | Matière | Chaux contenue dans la cendre, mouillée par le condensat (K-N04) |
 | Cotes (mm) | 3 à 40 d'épaisseur |
 | Liaison | Cimente la surface au cœur meuble |
-| Mouvement | Prend en deux à trois semaines, puis se fissure |
+| Mouvement | Prend en trois à quatre cinquaines, puis se fissure |
 | Usure visible | Craquelures en plaques, sels blancs dans les fentes |
 | Son | Croûte qui casse sous une chenille |
 | Défaillance | Fausse solidité : la croûte porte la main et rompt sous le corps |

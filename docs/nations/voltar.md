@@ -33,7 +33,7 @@ En ombre chinoise : **une colonne de disques** empilés (des isolateurs) surmont
 
 ### NAT-VOL-02 Le paratonnerre
 
-Fixe (K-B09) de 12 m, presque tout en mât, ancré par trois haubans. Il attend l'orage, immobile des semaines. Ceux qui survivent à cinquante coups portent le titre de Frappés et ne parlent plus qu'en morceaux.
+Fixe (K-B09) de 12 m, presque tout en mât, ancré par trois haubans. Il attend l'orage, immobile des cinquaines. Ceux qui survivent à cinquante coups portent le titre de Frappés et ne parlent plus qu'en morceaux.
 
 ### NAT-VOL-03 Le bobineur
 

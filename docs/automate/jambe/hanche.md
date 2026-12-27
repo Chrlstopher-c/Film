@@ -8,7 +8,7 @@ La hanche porte le tronc, lance la jambe et empêche le bassin de tomber de côt
 
 **Marche (droite).** Pousser 15° avec le gros vérin coûterait quatre fois trop d'huile. Un piston Ø 16 mm, à côté, donne 8 MPa × π × 8² = 1 608 N, soit 113 N·m. Course 70 × 0,262 = 18,3 mm, huile 3,7 mL, travail 29 J par pas. Pendant ce temps les deux chambres du gros vérin communiquent : la cuisse balance seule, comme un pendule.
 
-**Marche (gauche).** La série III n'a pas de relance. Son vérin simple effet pousse 8° : 9,8 mm, 7,9 mL, 63 J. La jambe gauche boit donc deux fois plus que la droite. Le cumul, 92 J par foulée de 1,667 s, fait 55 W. Sur une charge de 26,6 Wh (K-E04), avec 0,85 de rendement d'huile (local), cela donne 24 minutes, environ 900 m. Voilà pourquoi il y a un poste à chaque coin de rue.
+**Marche (gauche).** La série III n'a pas de relance. Son vérin simple effet pousse 8° : 9,8 mm, 7,9 mL, 63 J. La jambe gauche boit donc deux fois plus que la droite. Le cumul, 92 J par foulée de 1,667 s, fait 55 W. Sur une charge de 26,6 Wh (K-E04), avec 0,85 de rendement d'huile (local), cela donne 24 minutes, environ 900 m, avant de compter la perte de cuve (K-E08). Voilà pourquoi il y a un poste à chaque coin de rue.
 
 **Bassin.** En appui sur une jambe, les 134 kg portés par elle sont à 110 mm (local) de son axe : 134 × 9,81 × 0,11 = 145 N·m qui veulent renverser le bassin. Aucun vérin ne s'y oppose. Une butée l'arrête après 4° : à 60 mm de l'axe elle encaisse 2,4 kN. La chute vaut 220 × sin 4° = 15 mm côté jambe levée. Le 0417 ne retient pas son bassin, il s'assoit dessus, d'où son roulis.
 

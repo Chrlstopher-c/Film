@@ -24,7 +24,7 @@ flowchart LR
   GRI -->|"990 m³ par heure"| HF
   CAN -->|"étain tenu et eau"| HF
   EMP -->|"lingots"| HF
-  VOL -->|"cinq à six semaines de mer"| HF
+  VOL -->|"35 à 40 jours de mer"| HF
   CAS -->|"pièces limées"| HF
   HF -->|"houille troquée"| CAS
   HF -->|"houille du zinc"| VOL

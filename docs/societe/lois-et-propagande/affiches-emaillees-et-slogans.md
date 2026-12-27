@@ -10,7 +10,7 @@ Dire un prix, un délai ou une menace à un passant pressé. Neuf mots au plus, 
 
 Tôle d'acier de 0,8 mm, 600 × 900 : 3,4 kg, plus 0,4 kg d'émail. Trois cuissons vers 820 °C (local), masse, fond et noir, demandent 5,9 MJ utiles ; à 20 % de rendement de four, environ 1 kg de houille par plaque, moins cher qu'un seau (1,5 th, K-A09). Elle dure vingt ans (local), une [plaque de fer-blanc](../../communications/presse-de-fer-blanc.md) une journée : on émaille ce qu'on ne compte pas retirer, on emboutit ce qui change.
 
-Lettres : lecture confortable jusqu'à 250 fois leur hauteur (local). À l'Étage de Cendre, visibilité 40 m (K-V05), dépasser 160 mm ne sert à rien. Une plaque de porte, lue à 10 m, porte 40 mm.
+Lettres : lecture confortable jusqu'à 250 fois leur hauteur (local). À l'Étage de Cendre, visibilité 90 m (K-V05), dépasser 360 mm ne sert à rien ; en Purge, à 40 m, 160 mm suffisent. Une plaque de porte, lue à 10 m, porte 40 mm.
 
 ### SOC-LOI-PLAQ-01 La plaque
 

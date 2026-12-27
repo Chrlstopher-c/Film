@@ -48,7 +48,7 @@ flowchart LR
 
 ## Ce que l'on voit et entend à l'image
 
-À la relève, la rue change en dix minutes : les volets des étals se lèvent, les braseros rougissent, les files des postes se forment, les couronnes fument. On entend le glissement des seaux, le crépitement d'une goutte sur la fonte, les clés de 9 mm qui cliquettent dans les dos, la cloche d'un meneur dans la brume. À l'Étage de Cendre, où l'œil porte à 40 m (K-V05), la densité se lit d'abord par les lampes. Entre les relèves, la chaussée se vide et ne reste que ce qui ne peut pas partir : les Fixes, les étals cadenassés, un corps qui attend un tour de clé.
+À la relève, la rue change en dix minutes : les volets des étals se lèvent, les braseros rougissent, les files des postes se forment, les couronnes fument. On entend le glissement des seaux, le crépitement d'une goutte sur la fonte, les clés de 9 mm qui cliquettent dans les dos, la cloche d'un meneur dans la brume. À l'Étage de Cendre, où l'œil porte à 90 m et à 40 en Purge (K-V05), la densité se lit d'abord par les lampes. Entre les relèves, la chaussée se vide et ne reste que ce qui ne peut pas partir : les Fixes, les étals cadenassés, un corps qui attend un tour de clé.
 
 ## Règles et constantes appliquées
 
@@ -57,9 +57,9 @@ flowchart LR
 - R-D02 et R-D03 : trois plans habités, douze mouvements indépendants.
 - R-A25 : chaque agent de foule porte une destination, une charge et une raison d'être pressé.
 - R-F02 : un métier de rue a une cause (un manque), une image et un perdant.
-- K-E09 : un corps immobile dehors a 3 h 20 devant lui ; la rue est organisée autour de ce délai.
+- K-E09 : un corps immobile dehors a 2 h 40 devant lui par −9 °C ; la rue est organisée autour de ce délai.
 
 ## Arbitrages pris ici (locaux)
 
 - Monnaie de trottoir : le **boulon tenu** vaut 0,1 th, quatre font une burette. Le jeton de laiton reste aux affranchis et aux étrangers ([monnaies](../../economie-mondiale/monnaies-et-changes.md)).
-- Deux seaux à 1,5 th : le seau de grille (5 kg lavés, à manger) et le seau de braise (12 kg tout-venant, à brûler).
+- Deux seaux de 5 kg à 1,5 th (K-A09) : le seau de grille (lavé, à manger) et le seau de braise (à brûler).

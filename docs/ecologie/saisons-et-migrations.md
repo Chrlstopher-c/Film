@@ -23,7 +23,7 @@ Les Ouvrés suivent le mouvement : ramasseurs, Vanniers et bandes se déplacent 
 Les rats figent leurs files à mi-parcours, les grilles se vident de phalènes, les Goutteuses gèlent sous leur goutte. Seuls ceux qui logent contre une bride ou une alcôve continuent. Les balayeurs de la Fonderie ramassent alors le métal immobile à pleines bennes : la saison la plus riche de l'année pour la compagnie, la plus pauvre pour les nicheurs.
 
 ### ECL-SAIS-02 La débâcle
-Trois à cinq semaines de Dégel (local, [climats](../geographie/climats-et-vents.md)). Les [Géliviers](machines-sauvages.md) gagnent un cycle par jour et se répandent vers l'amont. Les sols de la Traînée lâchent leur laiton de l'année. Les conduites fendues se révèlent, et toute la menuaille s'y porte.
+Vingt à trente-cinq jours de Dégel (local, [climats](../geographie/climats-et-vents.md)). Les [Géliviers](machines-sauvages.md) gagnent un cycle par jour et se répandent vers l'amont. Les sols de la Traînée lâchent leur laiton de l'année. Les conduites fendues se révèlent, et toute la menuaille s'y porte.
 
 ### ECL-SAIS-03 Roue de débâcle
 1,5 kg (K-B01), moulée pour signaler l'épaisseur de glace au chenal. **Énergie** : le courant de la Grise ; une aube de 200 cm² dans 1 m/s pousse d'environ 12 N et remonte son barillet en une minute à l'amarre (local). **Mécanisme** : ressort qui relève un crochet ; elle s'ancre, se remonte, lâche, dérive. **Rejet** : clapot. **Entretien** : aucun, la glace l'écrase. Elle descend de Pierre-Sourde jusqu'aux estuaires, où les écluses la retiennent et la Ligue la saisit comme épave.

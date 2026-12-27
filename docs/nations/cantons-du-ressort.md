@@ -65,7 +65,7 @@ Maisons hautes et étroites de pierre et de tôle émaillée, poulies sous les a
 
 ## Le paradoxe et le conflit
 
-La nation réputée la plus libre, sans dette de naissance, ne permet à personne de s'éloigner de quatorze mètres de ce que la guilde des câbles lui loue : 3 crans par jour (local). Et sa neutralité repose sur un débit qui baisse : le Foyer décline (K-G03), les glaciers reculent, la Syndique le sait par les jauges et interdit leur publication. La Fonderie doit son existence à des feuilles de dette que les Cantons avaient mises en gage les unes des autres. Et si les banques avouent qu'elles ne pourront plus lever tous les poids déposés, chaque puissance viendra chercher les siens la même semaine.
+La nation réputée la plus libre, sans dette de naissance, ne permet à personne de s'éloigner de quatorze mètres de ce que la guilde des câbles lui loue : 3 crans par jour (local). Et sa neutralité repose sur un débit qui baisse : le Foyer décline (K-G03), les glaciers reculent malgré le froid (il neige moins : l'air sec et la suie qui noircit la glace font reculer le front), la Syndique le sait par les jauges et interdit leur publication. La Fonderie doit son existence à des feuilles de dette que les Cantons avaient mises en gage les unes des autres. Et si les banques avouent qu'elles ne pourront plus lever tous les poids déposés, chaque puissance viendra chercher les siens la même cinquaine.
 
 ## Vu depuis Hautfourneau
 

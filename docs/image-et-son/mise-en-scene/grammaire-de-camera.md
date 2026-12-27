@@ -3,12 +3,12 @@
 Sous-système : [mise en scène](README.md). Constantes : K-C03, K-C04, K-C05, K-T01, K-V05. Règles : R-V05, R-V02, R-M07, R-D02, R-F05.
 
 ## Fonction
-Donner à tous les plans la même physique, pour que deux images faites à des mois d'écart se raccordent. La caméra n'existe pas dans la fiction et ne traverse pourtant rien : ni cloison, ni vitre, ni vapeur sous pression.
+Donner à tous les plans la même physique, pour que deux images faites à des fournées d'écart se raccordent. La caméra n'existe pas dans la fiction et ne traverse pourtant rien : ni cloison, ni vitre, ni vapeur sous pression.
 
 ## Principe et calculs
 Capteur virtuel de 36 × 15,06 mm, image au rapport 2,39, 3 840 × 1 607 points, 24 images par seconde, obturateur à 180° soit 1/48 s (tous locaux).
 
-Largeur cadrée à la distance d : L = 36 / f × d. Taille d'un objet à l'image : p = s / L × 3 840. Anselme (1,84 m, K-C01) à 10 m au 35 mm fait 687 points, 43 % de la hauteur ; à 40 m, limite de l'Étage de Cendre (K-V05), 172 points.
+Largeur cadrée à la distance d : L = 36 / f × d. Taille d'un objet à l'image : p = s / L × 3 840. Anselme (1,84 m, K-C01) à 10 m au 35 mm fait 687 points, 43 % de la hauteur ; à 40 m, limite en Purge (K-V05), 172 points ; à 90 m, limite de la rue hors Purge, 76 points.
 
 Profondeur de champ : hyperfocale H = f² / (N × c) + f, cercle de confusion c = 0,030 mm (local). Au 85 mm à f/2,8 sur 2 m, le net va de 1,96 à 2,05 m. Au 24 mm à f/5,6 sur 6 m, de 2,2 m à l'infini.
 

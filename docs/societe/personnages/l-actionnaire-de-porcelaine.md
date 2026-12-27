@@ -44,7 +44,7 @@ De face, une cloche à écailles comme les autres, un peu moins haute. De dos, u
 
 ### SOC-PERSO-ACT-03 Démarche
 
-Aucune. Elle n'a jamais fait un pas. Un serviteur la pousse sur les rails d'émail ; un autre remonte le barillet au milieu de la séance. Sa présence au bas de la ville est impossible : la porcelaine se fend au froid des Presses, et le Mortier est pour elle un autre monde (K-X04).
+Aucune. Elle n'a jamais fait un pas. Un serviteur la pousse sur les rails d'émail ; un autre remonte au milieu de la séance le barillet de 57 minutes qui meut le corps. Un second, de 30 h (K-E13), garde l'esprit. Sa présence au bas de la ville est impossible : la porcelaine se fend au froid des Presses, et le Mortier est pour elle un autre monde (K-X04).
 
 ### SOC-PERSO-ACT-04 Voix et canaux
 
@@ -89,7 +89,7 @@ Elle ne connaît Anselme que par une ligne : « reprise de matériel, avoir dél
 ## 5. Montage dans l'ordre
 
 1. Trône à galets, puis les douze arceaux et la couronne d'épaules en porcelaine.
-2. Barillet de siège sous l'assise ; tête en urne.
+2. Deux barillets sous l'assise, 57 minutes pour le corps et 30 h pour l'esprit (K-E13) ; tête en urne.
 3. Visser les 290 tuiles numérotées sur l'avant, deux vis d'or et une rondelle de mica chacune.
 4. Accrocher le poids à la paume.
 

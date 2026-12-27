@@ -3,14 +3,14 @@
 Domaine [Guerre et armées](README.md). Voir [la guerre de Fonte](../histoire/guerre-de-fonte.md) et [la guerre des Vannes](../histoire/guerre-des-vannes.md).
 
 ## Principe et cause
-Un corps immobile et coupé de tout poste a 3 h 20 (K-E09). Une ville en a davantage, parce que ses murs et ses conduites gardent la chaleur, mais elle finit au même point. Assiéger, c'est empêcher le charbon, l'eau et la vapeur d'entrer, et attendre. Le plan le moins cher est presque toujours de ne pas attaquer.
+Dehors, à −9 °C, un corps immobile et coupé de tout poste a 2 h 40 (K-E09). Une ville en a davantage, parce que ses murs et ses conduites gardent la chaleur, mais elle finit au même point. Assiéger, c'est empêcher le charbon, l'eau et la vapeur d'entrer, et attendre. Le plan le moins cher est presque toujours de ne pas attaquer.
 
 ## Comment ça marche
 Trois temps. **Compter** : des guetteurs relèvent les panaches par couronnes et par cheminées, puis estiment la houille d'après la couleur de la fumée et la cadence des purges. **Couper** : détruire les voies, les tas de charbon, puis les prises d'eau. L'eau vient en premier, parce qu'elle se remplace moins vite (doctrine de Fourneuf). **Tenir** : empêcher les sorties pendant que la place s'éteint.
 
 Une garnison de 1 100 gabarits brûle environ 2,8 t de houille par jour (2,5 kg par tête, local). Avec 120 t en réserve, elle tient quarante-trois jours, puis choisit qui s'arrête. Un quartier qui ne bouge plus dépense le moins, et c'est aussi le moment où il ne peut plus se défendre.
 
-L'assaillant subit la même loi. Chaque kilomètre gagné allonge sa chaîne de ravitaillement, et ses guetteurs doivent revenir à un feu toutes les 3 h 20. D'où la marche en relais : un fourgon avance de 8 km, s'arrête, les autres le rejoignent et le dépassent.
+L'assaillant subit la même loi. Chaque kilomètre gagné allonge sa chaîne de ravitaillement, et ses guetteurs doivent revenir à un feu toutes les 2 h 40. D'où la marche en relais : un fourgon avance de 8 km, s'arrête, les autres le rejoignent et le dépassent.
 
 ## Éléments nommés
 

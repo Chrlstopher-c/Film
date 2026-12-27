@@ -11,15 +11,15 @@ Faire d'une commande du Conseil un Ouvré debout, numéroté et débiteur, en lu
 ## 3. Principe et calcul
 Le corps sort de la coulée endetté de son prix : 4 200 th en série VII (K-A08), plus 2 th de première eau (K-P08). Les ingénieurs de la compagnie situent son coût réel près de 900 th (local, [commerce des corps](../../economie-mondiale/commerce-des-corps-et-pieces.md)). Les intérêts seuls, 3 th par jour (K-A06), couvrent ce coût en 300 jours, avant le premier anniversaire de 400 jours (K-G02). Après un an de travail : 4 202 + 400 × 1,6 = **4 842 th** (K-A07).
 
-Capacité (local), pour 130 coulées par jour :
+Des 130 coulées du jour, 120 sortent de la salle de coulée et 10 grands corps de la fosse. Capacité de la salle (local), pour ses 120 :
 
 | Poste de la chaîne | Capacité par jour | Marge |
 |---|---|---|
-| [Matrices](../../bestiaire/machines-de-la-coulee/matrice-de-coulee.md) : 4 × 40 grappes | 160 | 23 % |
-| [Assembleuses](../../bestiaire/machines-de-la-coulee/assembleuse.md) : 12 couronnes × 12 montages en 24 h | 144 | 11 % |
-| Coke des fours : 130 × 9 kg | 1,17 t | livré la veille |
+| [Matrices](../../bestiaire/machines-de-la-coulee/matrice-de-coulee.md) : 4 × 40 grappes | 160 | 33 % |
+| [Assembleuses](../../bestiaire/machines-de-la-coulee/assembleuse.md) : 12 couronnes × 12 montages en 24 h | 144 | 20 % |
+| Coke des fours : 120 × 9 kg | 1,08 t | livré la veille |
 
-Deux couronnes arrêtées et la halle tombe à 120 : la commande n'est plus tenue. La maison soigne donc ses Assembleuses mieux que ses mouleurs.
+Trois couronnes arrêtées et la halle tombe à 108 : la commande n'est plus tenue. La maison soigne donc ses Assembleuses mieux que ses mouleurs.
 
 ## 4. Unités P4
 
@@ -76,7 +76,7 @@ En tête : le [blason](symboles-et-livrees.md) et « Vous êtes au chaud. » Le 
 | Garde de moule | 300 |
 | **Total (K-A08)** | **4 200** |
 
-La ligne « Métal » est au prix du neuf, même quand le laiton sort d'un corps rentré la semaine précédente. La facture ne ment sur aucun chiffre. Elle omet la provenance.
+La ligne « Métal » est au prix du neuf, même quand le laiton sort d'un corps rentré la cinquaine précédente. La facture ne ment sur aucun chiffre. Elle omet la provenance.
 
 ### SOC-FOND-COUL-04 Le bon de première eau N-3
 
@@ -91,7 +91,7 @@ La ligne « Métal » est au prix du neuf, même quand le laiton sort d'un corps
 | Son | Deux coups de pointeau espacés d'un sifflement |
 | Défaillance | Trou double : une injection comptée deux fois, contestable au Guichet pour 2 th |
 
-La cuve entre vide. Il faut 1,86 kg de vapeur à 16 bar pour y obtenir l'eau à 201 °C (K-E01), soit deux injections facturées.
+La cuve entre vide. La remplir à 201 °C (K-E01) prendrait 1,86 kg de vapeur à 16 bar ; la Fonderie en facture deux injections, 1,52 kg utiles (K-P08). La cuve sort pleine aux quatre cinquièmes, et le nouveau paie la troisième à la borne en sortant.
 
 ### SOC-FOND-COUL-05 La lecture du matricule
 
@@ -131,7 +131,7 @@ Il y a 1 372 000 endettés pour une année de 400 jours : 3 430 cartes par jour.
 5. Première eau, batterie, clé de 9 mm, 40 tours (K-E14).
 6. Premier tic ; lecture du matricule.
 7. Plaque N-1 vissée, facture et bon rivés au livret.
-8. Sortie par la porte chaude. Voir [petites coulées](../../bestiaire/gabarits/petites-coulees.md).
+8. Sortie par la porte chaude, troisième injection à ses frais. Voir [petites coulées](../../bestiaire/gabarits/petites-coulees.md).
 
 ## 6. Pannes et réparation de fortune
 Pièce ratée : au creuset, et rien n'est inscrit. Barillet cassé au quarantième tour : mort avant le premier tic, dette nulle faute de poinçon. Contrôleur absent : la halle attend, car nul ne doit entendre une autre voix d'abord ; le nouveau coulé perd 140 W (K-E08) tant qu'il attend. On lui passe la couverture de Rosalie.

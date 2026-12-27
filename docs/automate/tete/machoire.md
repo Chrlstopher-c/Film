@@ -80,7 +80,7 @@ Le treuil est au tronc : chaque watt dissipé dans la tête coûte de l'eau.
 | Matière | Sommier de porcelaine, anches de laiton, soupapes à feuillard |
 | Cotes (mm) | 120 × 40 × 14 ; anches de 11,7 à 22,4 de long |
 | Liaison | Quatre vis fendues ; seize fils depuis les [relais](../regulateur/relais-et-commande.md) |
-| Mouvement | Soupape levée de 1 mm, jusqu'à deux notes ensemble |
+| Mouvement | Soupape levée de 1 mm, jusqu'à quatre notes ensemble ; un accord plus large demande plusieurs corps |
 | Usure visible | Anches marquées de coups de lime d'accord ; suie sur les graves |
 | Son | Timbre d'harmonium, attaque franche |
 | Défaillance | Calamine sur une anche : note fausse ou muette, et un mot manque |

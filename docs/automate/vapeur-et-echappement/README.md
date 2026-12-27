@@ -21,8 +21,8 @@ flowchart TB
     K --> B["Bâche à condensats"]
     B -->|"poussée des coups"| Q["Réservoir de tête"]
     Q -->|"retour en bronze"| B
-    B -->|"surplus, pompe d'appoint"| A
     B -->|"trop-plein et air"| L["Cheminée de laiton"]
+    A -->|"surplus, purge au poste"| G["Dalle du poste"]
     Q -->|"évaporation"| V["Couronne du crâne"]
 ```
 
@@ -53,7 +53,7 @@ La logique tient sans aucune pièce qui tourne en continu : la charge d'huile co
 
 ## Ce que l'on voit et entend à l'image
 
-À 10 m : trois tuyaux de hauteurs inégales dans le dos, le plus haut, en fer, coiffé d'un clapet qui bat en bouffées rondes. La cadence dit l'effort : silence à l'arrêt, trois « clac » par seconde à pleine charge, et un boitement « clac, clac-clac » propre au 0417.
+À 10 m : trois tuyaux de hauteurs inégales dans le dos, le plus haut, en fer, coiffé d'un clapet qui bat en bouffées rondes. La cadence dit l'effort : silence à l'arrêt, un « clac » par seconde en travail courant, trois à pleine force, et un boitement « clac, clac-clac » propre au 0417.
 
 À 1 m : le peigne d'ailettes sur le côté gauche, noir et mouillé près de la prise, givré plus loin ; le collier de spires de cuivre autour du cou ; à la poitrine, la plaque des trois cadrans et, sous elle, la jauge d'eau de tête.
 
@@ -65,7 +65,7 @@ Sons, du grave au aigu : coup sourd du pot, claquement du tiroir, clapet du fer,
 
 - **R-M01, R-M09** : chaque assemblage a sa source, son rejet, son entretien et ses pannes visibles et audibles.
 - **R-M02, R-M03, K-M01, K-M02** : secteurs en module 2 et compte-coups en module 0,5, sens inverses par engrènement.
-- **R-M04** : la dynamo, la pompe d'appoint et la montée d'eau prélèvent sur le piston et le pot, sans rien créer.
+- **R-M04** : la dynamo et la montée d'eau prélèvent sur le piston et le pot, sans rien créer.
 - **R-M05, R-M06, R-M07** : vapeur au tronc, fin mouvement électrique, commande par came et câble.
 - **R-M08, R-M10** : vannes d'isolement, soupape, manomètre et purges.
 - **R-V01, R-V04** : laiton pour mesurer, cuivre pour conduire ; toute vapeur a une bouche identifiée.
@@ -74,8 +74,8 @@ Sons, du grave au aigu : coup sourd du pot, claquement du tiroir, clapet du fer,
 
 ### Les chiffres qui tiennent ensemble
 
-- Une charge : 0,76 kg de vapeur, 26,6 Wh, 160 s à 600 W (K-E03 à K-E06).
+- Une charge : 0,76 kg de vapeur, 26,6 Wh, 160 s cumulées à 600 W (K-E03 à K-E06).
 - Cadence à pleine force : trois coups de 25 mL par seconde, soit 75 mL d'huile par seconde (local).
-- Recharge : 0,753 kg condensés dans la cuve pour revenir de 4 à 16 bar (K-E01, K-E02).
+- Recharge : 0,76 kg par arrêt (K-P08). Huit arrêts apportent 6,1 kg pour 3,3 kg tirés au travail : 2,8 kg à purger par jour.
 - Eau de tête : 0,5 L pour 8 h (K-T04), journée de 12 h (K-A02), donc 240 g à distiller en route.
 - Sûreté : soupape à 17 bar, fusible vers 23,5 bar (local), rouge dès 16 (K-C07).

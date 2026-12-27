@@ -6,7 +6,7 @@ Passer le jour 40. Est insolvable non celui qui doit beaucoup, mais celui qui ce
 Ils ne sont pas une organisation. Ils sont une classe fabriquée par une règle, et qui a dû apprendre à se compter.
 
 ## Principe
-La cause est arithmétique. Un corps perd 140 W (K-E08) qu'il fasse quelque chose ou non, et ses intérêts courent à 3 th par jour (K-A06). Une journée non travaillée coûte 9 th en alcôve, 12 th dehors, 5 th couché froid (TRA-CHOM). Quarante jours coûtent donc 360, 480 ou 200 th. Le moins cher est de ne rien faire, et le moins cher conduit à la presse.
+La cause est arithmétique. Un corps perd au moins 140 W (K-E08) qu'il fasse quelque chose ou non, et ses intérêts courent à 3 th par jour (K-A06). Une journée non travaillée coûte 9 th en alcôve, 12 th dehors, 5 th couché froid (TRA-CHOM). Quarante jours coûtent donc 360, 480 ou 200 th. Le moins cher est de ne rien faire, et le moins cher conduit à la presse.
 
 **Le seul horizon.** Une seule journée inscrite rouvre le livret. Elle vient surtout de la Réserve de Purge, où la compagnie embauche des chômeurs pour détartrer des tronçons isolés six heures (local). En dehors des Purges, il n'y a presque pas de porte.
 
@@ -106,7 +106,7 @@ Certains essaient avant cela la lime. Les **Limeurs** (CRO-SUPER-01) effacent le
 Un tablier sur la poitrine, une marche sans destination le long des murs tièdes, une goupille de rechange à l'épaule, et le regard qui s'arrête aux listes des éteints à la porte de chaque quartier, à la recherche de ses quatre chiffres. On se salue d'un « voisin », jamais d'un nom.
 
 ## Contradiction interne
-La Réserve de Purge, seule porte de sortie, sert aussi à remplacer les grévistes et à relever les cadences. Un insolvable qui y entre prive un Bras ou un chauffeur de sa raison de tenir, et le sait. La solidarité des caches s'arrête à la liste des cinq places de la semaine : on ne vole pas le voisin, on passe devant lui. Ils ont raison de dire que la règle des 40 jours tue des vivants, et tort de croire que la chaleur des braises perdues ne coûte rien : elle use les cames de ceux qui dorment trop près.
+La Réserve de Purge, seule porte de sortie, sert aussi à remplacer les grévistes et à relever les cadences. Un insolvable qui y entre prive un Bras ou un chauffeur de sa raison de tenir, et le sait. La solidarité des caches s'arrête à la liste des cinq places de la cinquaine : on ne vole pas le voisin, on passe devant lui. Ils ont raison de dire que la règle des 40 jours tue des vivants, et tort de croire que la chaleur des braises perdues ne coûte rien : elle use les cames de ceux qui dorment trop près.
 
 ## Rapport au 0417
 La petite coulée que le 0417 protège n'a pas d'accumulateur : aucun poste ne peut donc l'injecter comme les autres, et au quatre centième jour sans rien rapporter la presse l'attend. Il est lui-même à un incident de rejoindre la classe : un corps amputé ne pellette plus, et un chauffeur qui ne pellette plus ne rapporte plus. Voir [Anselme](../personnages/anselme-0417.md), [la petite coulée](../personnages/la-petite-coulee.md) et [les chimères de ruelle](../../bestiaire/greffes-et-chimeres/chimeres-de-ruelle.md).

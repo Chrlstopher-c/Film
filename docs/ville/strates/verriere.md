@@ -14,7 +14,7 @@ Un mètre carré condense 3,5 kg de vapeur par jour, 3,5 th (K-A01). Pour 60 000
 | Sens | Ce qu'on perçoit |
 |---|---|
 | Lumière | Grand jour froid tombant du verre, or et émail ; la nuit, lampes basses et ciel |
-| Air | Sec, sans suie ; vue à 2 km (K-V05), mer de brume orangée dessous les jours d'inversion |
+| Air | Sec, sans suie ; vue à 3 km (K-V05), mer de brume orangée dessous les jours d'inversion |
 | Son | Balanciers, émail qui frotte, tasse à huile qu'on pose ; 30 dB (local) |
 | Température | 22 °C (local), sans un échappement |
 
@@ -49,7 +49,7 @@ Toits en dents de faible hauteur, colonnettes creuses qui descendent l'eau de fo
 | Son | Craquement net au choc thermique |
 | Défaillance | Carreau brisé : colonne d'air à −9 °C sur les porcelaines |
 
-La face extérieure reste à −5,5 °C et givre chaque nuit : sans les Laveuses, le jour disparaît en une semaine (local).
+La face extérieure reste à −5,5 °C et givre chaque nuit : sans les Laveuses, le jour disparaît en une cinquaine (local).
 
 ### VIL-STRATE-VER-03 Radiateur de plinthe
 | Champ | Valeur |
@@ -118,7 +118,7 @@ Un carreau brisé se bouche d'une tôle émaillée, que le voisinage lit comme u
 15. Une trace de semelle noire sur le sol clair, que trois serviteurs entourent sans savoir à qui elle sera comptée.
 
 ## La vue qui la résume
-Une nuit de vent : au premier plan une main de porcelaine sur une lunette, au milieu les pans de verre en dents jusqu'au manchon blanc d'une cheminée, au fond la brosse d'une Laveuse qui efface le givre et découvre, à 2 km, les cornes du Bigorne.
+Une nuit de vent : au premier plan une main de porcelaine sur une lunette, au milieu les pans de verre en dents jusqu'au manchon blanc d'une cheminée, au fond la brosse d'une Laveuse qui efface le givre et découvre, à 90 km, les cornes du [Bigorne](../../geographie/reliefs-et-mont-bigorne.md).
 
 ## Pour la 3D
 Comble en réseau paramétrique ([générateurs](../../production/pipeline/generateurs-parametriques.md), R-P04), givre en texture animée effacée sur le passage des brosses, double réflexion du verre, aucune vapeur à l'image (R-V04).

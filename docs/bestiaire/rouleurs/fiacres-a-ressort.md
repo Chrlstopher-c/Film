@@ -134,7 +134,7 @@ Il parle par volets et crans de cliquet, en phrases courtes, et argumente le tar
 
 ## 8. Trois individus
 
-- **Carillon** : il ramène depuis neuf ans le même vieux [veilleur](../gabarits/veilleurs-de-nuit.md) dont le compte-pas est faussé. La course n'est plus poinçonnée depuis la troisième année.
+- **Carillon** : il ramène depuis neuf ans le même vieux [veilleur](../gabarits/veilleurs-de-nuit.md) dont le compte-pas est faussé. Il la fait à perte : plus un poinçon depuis la troisième année.
 - **Troisième-Rue** : des disques effacés par une chute, il n'en sait plus qu'un. Quelle que soit la demande, il passe d'abord par cette rue, puis demande le chemin.
 - **Bec-de-Lampe** : son tambour vient d'un grand ascenseur et pousse bien plus fort que le corps ne supporte. Il démarre en se cabrant et les [Souffleurs](../../societe/factions/souffleurs.md) le louent pour cela.
 

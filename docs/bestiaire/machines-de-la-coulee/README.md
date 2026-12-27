@@ -43,7 +43,7 @@ flowchart LR
 | Norme | Architecture du cahier, barillet, mémoire | [Cames](../../automate/regulateur/cahier-de-cames.md), [barillet](../../automate/regulateur/barillet-et-remontage.md), [mémoire](../../automate/regulateur/memoire-et-double-esprit.md) |
 | Lieu | Halles de coulée des Presses | [Salle de coulée](../../ville/interieurs/salle-de-coulee.md) |
 
-**Débit (local).** 1,4 million d'Ouvrés (K-V01) renouvelés sur une trentaine d'années de 400 jours (K-G02) donnent environ 120 coulées par jour, et à peu près autant de refontes.
+**Débit (local).** 1,4 million d'Ouvrés (K-V01) renouvelés sur une trentaine d'années de 400 jours (K-G02) font environ 120 corps par jour pour la ville. La Fonderie en coule 130 : 120 à la salle de coulée, 10 grands corps à la fosse. 10 partent à l'export, 120 restent et 120 corps passent à la refonte : la ville ne grandit pas.
 
 ## Assemblages P3
 

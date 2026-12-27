@@ -40,7 +40,7 @@ La Fonderie a raison sur un point que les Souffleurs nient : un collier mal pos�
 
 ## Vu depuis Hautfourneau
 
-À l'Étage de Cendre, où l'on voit à 40 m (K-V05), une bande est un son : des clés qui tintent, puis plus rien. Les Ouvrés rentrent par deux, chacun la main sur la nuque de l'autre, geste que les visiteurs prennent pour de la tendresse. Aux Presses, des affiches émaillées promettent 20 th (local) pour un collier dénoncé. On les trouve souvent retournées.
+À l'Étage de Cendre, où l'on voit à 90 m, 40 en Purge (K-V05), une bande est un son : des clés qui tintent, puis plus rien. Les Ouvrés rentrent par deux, chacun la main sur la nuque de l'autre, geste que les visiteurs prennent pour de la tendresse. Aux Presses, des affiches émaillées promettent 20 th (local) pour un collier dénoncé. On les trouve souvent retournées.
 
 ## À l'image
 

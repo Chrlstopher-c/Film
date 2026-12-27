@@ -49,11 +49,11 @@ flowchart LR
 
 ## 5. Ce que l'on voit et entend
 
-- En travers de la poitrine, derrière le filet des portes, un balancier de 130 mm bat à 1,5 Hz en plein effort et s'arrête net dès que la charge est tenue. C'est la cadence sonore du 0417 : deux coups inégaux, gauche et droit.
+- En travers de la poitrine, derrière le filet des portes, un balancier de 130 mm bat à 0,5 Hz en travail courant, à 1,5 Hz à pleine force, et s'arrête net dès que la charge est tenue. C'est la cadence sonore du 0417 : deux coups inégaux, gauche et droit.
 - Chaque inversion lâche une bouffée dans un pot de fer ; derrière, la turbine monte en sifflement et redescend en plainte.
 - À l'injection, la cuve cogne comme un marteau sous l'eau, de plus en plus sourdement à mesure qu'elle chauffe.
 - Par -9 °C (K-V04) la neige fond sur son dos. Les Ouvrés à l'arrêt se mettent dos à dos.
-- Pendant l'échange, l'œil s'éteint et les doigts se figent : 90 s où seul le ressort veille.
+- Pendant l'échange, de la seconde 14 à la seconde 84 de l'arrêt, l'œil s'éteint et les doigts se figent : 70 s où seul le ressort veille.
 
 ## 6. Règles et constantes appliquées
 
@@ -72,9 +72,11 @@ Règles : R-M01, R-M02, R-M03, R-M04, R-M05, R-M06, R-M07, R-M08, R-M09, R-M10, 
 | Perdu à chaud | 140 W (K-E08) × 43 200 s | 6 048 kJ, soit 46 % |
 | Restant pour le travail | 13 198 − 6 048 | 7 150 kJ, soit 4,3 charges |
 | Travail mécanique | 4,3 × 26,6 Wh (K-E04) | 115 Wh |
-| Temps de pleine puissance | 4,3 × 160 s (K-E06) | 11 min 33 s |
+| Temps de pleine puissance, avec repos | 4,3 × 160 s (K-E06) | 11 min 33 s |
 
-Près d'une injection sur deux ne sert qu'à empêcher la cuve de refroidir. Sur les 8 th de vapeur (K-A04), 3,7 th chauffent l'air. Sans cette perte, le solde de −1,6 th (K-A07) deviendrait +2,1 th : c'est le froid qui maintient la dette. À -9 °C la perte monte à 173 W, à -25 °C à 188 W (local, proportionnelle à l'écart de température depuis 170 °C).
+Près d'une injection sur deux ne sert qu'à empêcher la cuve de refroidir. Sur les 8 th de vapeur (K-A04), 3,7 th chauffent l'air. Sans cette perte, le solde de −1,6 th (K-A07) deviendrait +2,1 th : c'est la perte de cuve qui maintient la dette.
+
+Ce compte prend les 140 W de l'atelier à +25 °C (K-E08), ceux d'une chaufferie. Douze heures dehors à −9 °C, à 173 W, coûteraient 7 474 kJ, soit 57 % de la vapeur achetée, et laisseraient 9 min 15 s de pleine force ; à −25 °C la perte atteint 188 W.
 
 ### Électricité
 
@@ -86,6 +88,6 @@ Près d'une injection sur deux ne sert qu'à empêcher la cuve de refroidir. Sur
 | Absorbé par les batteries échangées | 2,3 × 460 Wh (K-P05) | 1 058 Wh |
 | Prix | 2,3 × 2 th | 4,6 th |
 
-### Point à arbitrer
+### D'une traite ou en à-coups
 
-K-E06 compte toute la charge (16 à 4 bar) à 600 W. Or les 8 bar effectifs de K-H02 ne sont disponibles que tant que la cuve reste à 9 bar absolus ou plus : la pleine force (K-H05) ne dure que 77 s, puis le 0417 faiblit. La fiche [trois cadrans](trois-cadrans-et-modes-degrades.md) en tire ses modes.
+Tirée d'une traite, la pleine force (K-H05) dure 77 s : la cuve est alors à 9 bar absolus et le 0417 faiblit. S'il pose sa charge, l'eau chaude rebout et la pression revient ; en à-coups, une charge donne 160 s (K-E06). La fiche [trois cadrans](trois-cadrans-et-modes-degrades.md) en tire ses modes.

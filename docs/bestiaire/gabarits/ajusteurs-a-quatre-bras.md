@@ -18,9 +18,9 @@ Un trépied trapu au torse carré et plat, deux gros coudes en bas, deux longs b
 | Énergie | accumulateur, batterie, barillet (K-E01, K-E10, K-E13), plus une bouteille d'huile |
 | Membres, yeux | 4 bras, 3 jambes, 5 optiques sur un tambour |
 
-**Le silence d'huile.** Le multiplicateur bat jusqu'à 1,5 Hz et secoue tout. L'ajusteur remplit à 80 bar une bouteille à air d'un litre, gonflée à 50 bar, puis **arrête la pompe**. Gaz à température constante, pressions absolues : V utile = 1 × 51 × (1/61 − 1/81) = 0,206 L de 80 à 60 bar. Une flexion coûte 72 mL (K-H07) : **2,9 flexions** sans un battement, assez pour serrer et desserrer un étau.
+**Le silence d'huile.** Le multiplicateur bat jusqu'à 3 coups par seconde à pleine force et secoue tout. L'ajusteur remplit à 80 bar une bouteille à air d'un litre, gonflée à 50 bar, puis **arrête la pompe**. Gaz à température constante, pressions absolues : V utile = 1 × 51 × (1/61 − 1/81) = 0,206 L de 80 à 60 bar. Une flexion coûte 72 mL (K-H07) : **2,9 flexions** sans un battement, assez pour serrer et desserrer un étau.
 
-**Autonomie.** Sa consommation est électrique (moteurs fins, R-M06) : 57 W (K-E11), 5 h 15 (K-E12). La cuve, elle, ne fournit presque rien et se perd à 140 W (K-E08) : un ajusteur immobile est froid en 3 h 20 (K-E09) et achète de la vapeur qui ne sert qu'à le tenir en état de rentrer au poste.
+**Autonomie.** Sa consommation est électrique (moteurs fins, R-M06) : 57 W (K-E11), 5 h 15 (K-E12). La cuve, elle, ne fournit presque rien et se perd à 173 W dans la rue à −9 °C (K-E08) : un ajusteur immobile est froid en 2 h 40 (K-E09) et achète de la vapeur qui ne sert qu'à le tenir en état de rentrer au poste.
 
 **Dilatation.** Une pièce de laiton de 100 mm qui sort 20 K plus chaude mesure 19×10⁻⁶ × 100 × 20 = **38 µm** de trop ; un acier, 23 µm. Il la pose sur le marbre et attend. Qui presse un ajusteur presse une loi de physique.
 
@@ -83,8 +83,8 @@ Canaux : **tambour** (quel cran, à quelle vitesse), **bras-compas**, **aiguille
 Ils parlent en cotes. « Deux centièmes » est un compliment, « au jugé » une injure. Leurs clients se déshabillent de leur capotage sur le trottoir et restent ouverts, gênés ; l'ajusteur ne commente jamais ce qu'il voit, sinon à un autre ajusteur. Il est le premier témoin des greffes sans tampon et vit entre le [syndicat](../../societe/factions/syndicat-des-bras.md) et les [Souffleurs](../../societe/factions/souffleurs.md). La Fonderie paie mal ses relevés et très bien ses dénonciations.
 
 ## 8. Trois individus
-- **Vernier 3312** a un bras-compas de série VII et trois de série III, et jure que le neuf est le maladroit. Il a raison : il n'en a pas encore fini de graver la came.
-- **La Tierce**, ajusteuse aux cinq lentilles fêlées en étoile sur une seule, a limé ses propres dents de tambour pour ne plus voir par celle-là. Personne n'a su ce qu'elle y avait regardé.
+- **Vernier 3312** a un bras-compas de série VII, ses trois autres bras de série III, et jure que le neuf est le maladroit. Il a raison : il n'en a pas encore fini de graver la came.
+- **La Tierce**, ajusteuse dont une des cinq lentilles est fêlée en étoile, a limé ses propres dents de tambour pour ne plus voir par celle-là. Personne n'a su ce qu'elle y avait regardé.
 - **Cale-Fine** garde un marbre fendu et travaille quand même, en ajoutant de tête l'erreur du défaut, au centième. Il refuse d'en changer parce que la fonte neuve coûte 3 jours de solde, et parce que celui-là, il le connaît.
 
 ## 9. Pannes et mort

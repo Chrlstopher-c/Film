@@ -1,0 +1,33 @@
+{
+ "lieu": "Halle au Seau",
+ "unites": "prix en thermes, masses en kg, consommation par jour pour 230 habitants, valeurs (local) sauf repères du canon",
+ "facteur": {"plafond": 2, "plancher": 0.8, "coude": 0.2, "arrondi": 0.05, "arrondi_des_dix": 0.5, "seuil_refus": 1.5, "part_refus": 0.5},
+ "ouvertures": [[5, 6.75], [17.75, 19]],
+ "marchandises": [
+  {"id": "houille", "nom": "houille, seau de 5 kg", "repere": 1.5, "source": "K-A09", "kg": 5, "conso": 26, "cible": 78, "livraison": {"jours": 2, "quantite": 54, "par": "péniche"}, "rachat": 0.67},
+  {"id": "huile", "nom": "huile, burette de 100 mL", "repere": 0.4, "source": "K-A09", "kg": 0.1, "conso": 115, "cible": 345, "livraison": {"jours": 2, "quantite": 240, "par": "péniche"}},
+  {"id": "graisse", "nom": "graisse noire, pot de 250 g", "repere": 1, "source": "SOC-ECO", "kg": 0.35, "conso": 9, "cible": 27, "livraison": {"jours": 3, "quantite": 28, "par": "convoi"}},
+  {"id": "eau", "nom": "eau de tête, demi-litre", "repere": 0.1, "source": "local", "kg": 0.5, "conso": 66, "cible": 130, "livraison": {"jours": 1, "quantite": 68, "par": "conduite"}, "fixe": true},
+  {"id": "boulons", "nom": "boulons, chapelet de dix", "repere": 1, "source": "SOC-ECO-NOIR", "kg": 0.3, "conso": 7, "cible": 28, "livraison": {"jours": 2, "quantite": 14, "par": "convoi"}},
+  {"id": "fer", "nom": "fer de rebut, le kilo", "repere": 0.6, "source": "POL-IMP-06", "kg": 1, "conso": 194, "cible": 540, "livraison": {"jours": 1, "quantite": 185, "par": "habitants"}, "achete": true},
+  {"id": "cuivre", "nom": "cuivre de rebut, le kilo", "repere": 2.4, "source": "local", "kg": 1, "conso": 12, "cible": 36, "livraison": {"jours": 1, "quantite": 11, "par": "habitants"}, "achete": true},
+  {"id": "laine", "nom": "laine de laitier, sac de 10 kg", "repere": 3, "source": "local", "kg": 10, "conso": 5, "cible": 15, "livraison": {"jours": 3, "quantite": 16, "par": "convoi"}},
+  {"id": "cle", "nom": "clé carrée de 9 mm", "repere": 2, "source": "panneau de Gaude", "kg": 0.2, "conso": 2, "cible": 8, "livraison": {"jours": 4, "quantite": 8, "par": "convoi"}},
+  {"id": "genou", "nom": "genou de série VII au matricule", "repere": 18, "source": "marché noir", "kg": 2, "conso": 1, "cible": 4, "livraison": {"jours": 2, "quantite": 2, "par": "convoi"}}
+ ],
+ "hors_tableau": {"injection_sans_poincon": {"calme": 0.7, "purges": 1.5, "par_jour": 1}},
+ "evenements": {
+  "gel": {"par_nuit": 0.1, "effet": "la péniche attend deux jours"},
+  "vanne_fermee": {"par_jour": 0.08, "effet": "l'huile fige : une burette et demie demandée pour une"},
+  "saisie": {"par_jour": 0.12, "effet": "60 kg de fer, 6 de cuivre et un genou sur la bascule"}
+ },
+ "travaux": {
+  "portage": {"charge_kg": 100, "gain": 0.8, "depense_injection": 0.3, "part_du_joueur": 0.8, "max_par_jour": 4},
+  "rebut": {"kg_par_jour": 4, "marchandise": "fer"},
+  "colis_de_mahaut": {"gain": 4, "risque": 0.1667, "visite": 6, "par_nuit": 1},
+  "accapareur": {"achat_sous": 0.95, "vente_sur": 1.5, "seaux_sans_gage": 4, "seaux_avec_gage": 16}
+ },
+ "gages": {"doigt": 2, "caisse": 4, "optique": 13, "avant_bras": 30, "jours": 10, "interet_par_tranche_de_5": 0.1},
+ "livret_par_jour": {"quart_fait": -2.8, "quart_manque": -9.0},
+ "huissier": {"poche_visible": 5, "distance_m": 14, "visite": 6, "chance_par_jour": 0.15}
+}

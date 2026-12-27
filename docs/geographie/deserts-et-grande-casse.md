@@ -23,7 +23,7 @@ Sur 90 km, des centaines de chaudières de campagne éventrées. Les explosions 
 Une ville marcheuse impériale tombée en 64, restée sur ses genoux. Quarante étages de fourneaux penchés de 11°. À distance, on la confond avec le Tertre-Marchant, colosse couché depuis 63. Trente mille Ouvrés (local) y habitent les jointures, avec leur propre tarif de passage à chaque palier.
 
 ### GEO-DES-03 La Saunière
-À l'est des Crémaillères, lac salé asséché de 600 km, blanc et plat. Le sel ronge le fer en quelques semaines et la réverbération aveugle les lentilles. On le traverse de nuit, volets à fente, d'un mât de bornage à l'autre.
+À l'est des Crémaillères, lac salé asséché de 600 km, blanc et plat. Le sel ronge le fer en quelques cinquaines et la réverbération aveugle les lentilles. On le traverse de nuit, volets à fente, d'un mât de bornage à l'autre.
 
 ### GEO-DES-04 La Grenaille
 Désert de billes de fer du continent de la Fonte (voir [la Fonte](continent-de-la-fonte.md)). Les dunes chantent quand elles glissent, un grondement grave qui couvre tout échappement. Les voyageurs s'y perdent au son.
@@ -38,7 +38,7 @@ L'intérieur de l'Ambre et l'extrême sud : aucun relais, aucun relevé au sol. 
 La Casse n'a pas de gouvernement, et tous les gouvernements y ont des droits. Le Bassin réclame le matériel marqué de la mention « Propriété de la Fonderie » (R-S02) ; l'Empire réclame ses villes tombées et les cames qu'elles contiennent ; les habitants répondent que ce qui est à terre depuis une saison est à qui le porte. Il y a plus grave : des milliers de blessés de guerre n'ont jamais été refondus et continuent de vivre dans les greffes de leurs voisins. Pour les puissances, ce sont des insolvables ou des déserteurs ; pour la Casse, ce sont des anciens.
 
 ## Vu depuis Hautfourneau
-La Casse est la menace que la Fonderie brandit et l'échappatoire que les Souffleurs vendent. Un endetté en fuite doit franchir 2 700 km de postes surveillés, puis la Ligne Froide, avec au moins une chaudière d'appoint : le passage se négocie en mois de travail. Ce qui arrive en ville : de la ferraille à bas prix aux numéros limés, des greffes sans tampon, et des rumeurs sur des corps qui se souviennent. La couture du 0417 n'a rien d'exceptionnel là-bas.
+La Casse est la menace que la Fonderie brandit et l'échappatoire que les Souffleurs vendent. Un endetté en fuite doit franchir 2 700 km de postes surveillés, puis la Ligne Froide, avec au moins une chaudière d'appoint : le passage se négocie en fournées de travail. Ce qui arrive en ville : de la ferraille à bas prix aux numéros limés, des greffes sans tampon, et des rumeurs sur des corps qui se souviennent. La couture du 0417 n'a rien d'exceptionnel là-bas.
 
 ## À l'image
 1. **La Cité Agenouillée au soir** : une silhouette de fourneaux penchés, mille petits feux dans les jointures, au premier plan une chaudière à roues tirée par six chimères toutes différentes (R-B07).

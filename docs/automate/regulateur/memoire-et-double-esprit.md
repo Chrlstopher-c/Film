@@ -22,7 +22,7 @@ La mémoire est gravée sur des cylindres de laiton : 4 pour la série VII, 6 po
 | 54 à 58 °C | 8,3 à 8,1 | 0,4 à 0,6 | Prise franche, souvenirs suivis |
 | 58 °C et plus | 8,1 (butée) | 0,6 | L'autre tourne en continu |
 
-L'eau de tête tient 8 h (K-T04), la journée en dure 12 (K-A02). Sans appoint, la fin de chaque poste appartient à l'autre.
+L'eau de tête tient 8 h (K-T04), la journée en dure 12 (K-A02). Condenseur à sec et burette vide, la fin de chaque quart appartient à l'autre.
 
 **Rapport.** Roue VII de 30 → passeur 24 et 20 → roue III de 25 : 30/24 × 20/25 = **1,0**. La pile III tourne donc à 60 tr/min au lieu des 48 de sa tête d'origine : **ses souvenirs passent 25 % trop vite**. Sens : VII horaire, passeur antihoraire, entrée III horaire, pile III antihoraire, comme à l'origine (R-M03).
 
@@ -73,7 +73,7 @@ L'eau de tête tient 8 h (K-T04), la journée en dure 12 (K-A02). Sans appoint, 
 |---|---|
 | Fonction | Planer la plus vieille bague avant de la regraver |
 | Matière | Lame d'acier, porte-outil à vis micrométrique |
-| Cotes (mm) | Passe de 0,05 ; 20 passes avant le minimum Ø 22 |
+| Cotes (mm) | Passe de 0,05 au rayon ; 20 passes avant le minimum Ø 22 |
 | Liaison | Devant les poinçons, même chariot |
 | Mouvement | Ne descend que râtelier plein |
 | Usure visible | Copeaux de laiton, fins comme de la suie, au fond du capot |

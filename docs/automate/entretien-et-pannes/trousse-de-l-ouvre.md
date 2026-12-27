@@ -68,7 +68,7 @@ Les outils se rangent par ordre d'urgence, de l'avant vers l'arrière : clé car
 | Fonction | Déposer une goutte ou injecter 10 mL |
 | Matière | Fer-blanc, bec de cuivre coudé, fond souple en laiton ondulé |
 | Cotes (mm) | Ø 50 × 70, bec 120, contenance 100 mL |
-| Liaison | Poche haute, bec vers le ciel ; remplie à la burette de 0,25 L des fontaines |
+| Liaison | Poche haute, bec vers le ciel ; remplie aux fontaines, 0,4 th les 100 mL (K-A09) |
 | Mouvement | Le fond cède de 2 mm sous le mors, une goutte sort |
 | Usure visible | Fond bosselé, dépôt brun au bec |
 | Son | « Ploc » de tôle |

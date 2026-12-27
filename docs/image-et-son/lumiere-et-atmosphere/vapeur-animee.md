@@ -10,20 +10,20 @@ La vapeur sèche est invisible : il reste 5 à 30 mm (local) transparents au ras
 
 **Volume final d'une bouffée.** V = m / (ρ × Δq), avec m la masse d'eau émise, ρ la masse de l'air et Δq ce que 1 kg d'air peut encore prendre : (1 − HR) × w_sat(T). Rayon r_f = (3V / 4π)^(1/3).
 
-| Air (température et humidité locales) | Δq (g/kg) | Couronne 0,3 g | Piston 4,75 g | Purge 0,3 kg |
+| Air (température et humidité locales) | Δq (g/kg) | Couronne 0,3 g | Coup de piston 1,6 g | Purge 0,3 kg |
 |---|---|---|---|---|
-| −25 °C, 80 % | 0,10 | 0,8 m | 2,0 m | 8,0 m |
-| −9 °C, 80 % (K-V04) | 0,38 | 0,5 m | 1,3 m | 5,2 m |
-| Cendre, −5 °C, 95 % | 0,13 | 0,75 m | 1,9 m | 7,5 m |
-| Presses, +4 °C, 70 % | 1,5 | 0,33 m | 0,85 m | 3,3 m |
-| Verrière, 22 °C, 40 % | 10 | 0,18 m | 0,46 m | 1,8 m |
-| Devant un foyer, 40 °C, 20 % | 39 | 0,12 m | 0,30 m | 1,2 m |
+| −25 °C, 80 % | 0,10 | 0,8 m | 1,4 m | 8,0 m |
+| −9 °C, 80 % (K-V04) | 0,38 | 0,5 m | 0,9 m | 5,2 m |
+| Cendre, −5 °C, 95 % | 0,13 | 0,75 m | 1,3 m | 7,5 m |
+| Presses, +4 °C, 70 % | 1,5 | 0,33 m | 0,60 m | 3,3 m |
+| Verrière, 22 °C, 40 % | 10 | 0,18 m | 0,32 m | 1,8 m |
+| Devant un foyer, 40 °C, 20 % | 39 | 0,12 m | 0,21 m | 1,2 m |
 
 L'air saturé d'en bas garde les nuages : le brouillard s'entretient lui-même.
 
-**Durée.** T = r_f / (0,2 U), U étant le vent (local). Par 2 m/s : 3 s pour une bouffée de piston à −9 °C.
+**Durée.** T = r_f / (0,2 U), U étant le vent (local). Par 2 m/s : 2 s pour une bouffée de piston à −9 °C.
 
-**Loi d'animation.** r(t) = r_f × √(t/T). Eau encore condensée : m(1 − (r/r_f)³). Extinction : β = 1,5 × eau / (ρ_eau × 5 µm × volume). Pour la bouffée de piston : β = 2,6 par mètre à r = 0,5 m (blanc opaque), 0,1 à r = 1,1 m (voile). Le nuage se troue par les bords ; il ne fond pas uniformément.
+**Loi d'animation.** r(t) = r_f × √(t/T). Eau encore condensée : m(1 − (r/r_f)³). Extinction : β = 1,5 × eau / (ρ_eau × 5 µm × volume). Pour la bouffée de piston : β = 2,5 par mètre à r = 0,35 m (blanc opaque), 0,1 à r = 0,77 m (voile). Le nuage se troue par les bords ; il ne fond pas uniformément.
 
 **Jet.** Vitesse sur l'axe u = 6,2 × u₀ × d / x, d étant le diamètre corrigé de la densité. Le jet se couche quand u rejoint le vent.
 
@@ -33,15 +33,15 @@ L'air saturé d'en bas garde les nuages : le brouillard s'entretient lui-même.
 | Champ | Valeur |
 |---|---|
 | Fonction | Dire l'effort : cheminée de fer du 0417 (K-C06) |
-| Matière | 4,75 g par seconde à pleine force (K-E03, K-E06) |
-| Cotes | Orifice Ø 20 ; r_f 1,3 m à −9 °C |
+| Matière | 1,6 g par coup : un coup par seconde au travail, trois à pleine force, soit 4,75 g par seconde (K-E03, K-E06) |
+| Cotes | Orifice Ø 20 ; r_f 0,9 m à −9 °C |
 | Liaison | Clapet de [cheminée](../../automate/vapeur-et-echappement/cheminees-dorsales.md) |
 | Mouvement | 62 m/s à 20 cm, 12 m/s à 1 m en crête ; couché vers 1 m par 2 m/s de vent ; monte à 0,5 m/s tant qu'il est blanc |
 | Usure visible | Givre en collerette, traînée grasse sur le capot |
 | Son | Aboiement bref, puis chapeau qui retombe |
 | Défaillance | Segment fuyard : souffle continu et gris entre les coups |
 
-Trois à quatre bouffées restent visibles à la fois derrière lui : on compte ses coups de piston dans le dos.
+Deux bouffées restent visibles derrière lui au travail, six ou sept à pleine force : on compte ses coups de piston dans le dos.
 
 ### ART-LUM-VAP-02 Haleine de couronne
 | Champ | Valeur |

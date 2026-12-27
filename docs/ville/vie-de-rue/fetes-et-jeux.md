@@ -62,7 +62,7 @@ Le barillet bat juste, la purge non : elle avance avec le froid. Les joueurs reg
 | Mouvement | La tache saute de volet en volet ; la dernière glace doit viser un trou de Ø 50 |
 | Usure visible | Glaces fêlées en étoile, liées au fil de fer |
 | Son | Petits claquements de joie par les volets |
-| Défaillance | Brume : au-delà de 40 m, la tache n'existe plus |
+| Défaillance | Brume de Purge : au-delà de 40 m, la tache n'existe plus |
 
 Les petites coulées y apprennent à viser, et les Souffleurs à passer un message.
 

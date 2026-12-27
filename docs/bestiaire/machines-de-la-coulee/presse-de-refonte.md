@@ -47,7 +47,7 @@ Valeurs (local) sauf identifiant.
 - **Cotes** : couple de 0,8 N·m ; 40 tours (K-E14) à rebours.
 - **Mouvement** : lève le cliquet et accompagne le [barillet](../../automate/regulateur/barillet-et-remontage.md) jusqu'à vide. Les 134 J du ressort passent en chaleur dans les patins (R-M04).
 - **Son** : rochet inversé, régulier, puis plus rien. Le balancier s'arrête quelque part au milieu des quarante tours.
-- **Usure** : manche poli ; patins changés chaque semaine.
+- **Usure** : manche poli ; patins changés chaque cinquaine.
 - **Défaillance** : frein lâche, la clé fouette et casse le bras.
 
 Pour un corps froid, le geste est une formalité. Pour un insolvable saisi vivant, c'est lui qui le tue. La Fonderie le range sous la ligne « mise en sécurité ».
@@ -87,7 +87,7 @@ Le [fourgon](../ordre-et-police/fourgon-de-refonte.md) recule contre sa table ; 
 ## 8. Trois individus
 - **La Bielle** a cassé en 90 (local) une bielle de sa poussée latérale. La file s'est allongée, des corps sont repartis vers les ateliers sans passer par le banc, dont la Dix-Neuf de la [colonie de bras](../main-d-oeuvre/colonie-de-bras.md). On lui fait porter la faute ; elle n'a rien rectifié.
 - **La Seconde**, sa jumelle installée après elle, compte à voix de manomètre : l'aiguille monte d'une graduation par corps traité dans le poste, et elle refuse de la remettre à zéro devant un saisi.
-- **Trois-Coups**, la plus vieille, démolie en 88 (local), survit par sa porte d'Antichambre, remontée sur la Bielle, avec ses traits de craie.
+- **La Bègue**, la plus vieille, démolie en 88 (local), survit par sa porte d'Antichambre, remontée sur la Bielle, avec ses traits de craie.
 
 ## 9. Pannes et mort
 Joint soufflé, paroi en travers, tiroir collé. Réparation de fortune : faire revenir la paroi au palan, serrer le presse-étoupe à la masse. Elle meurt par morceaux et finit dans sa jumelle, qui fait le travail comme pour un autre : clé, banc, tri, trois coups.

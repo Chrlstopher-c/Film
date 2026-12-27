@@ -73,14 +73,14 @@ Double appui : images 23 à 25 et 1 à 4, sept en tout. Foulée 1,02 m, vitesse 
 
 | Champ | Valeur |
 |---|---|
-| Fonction | Porter en six pistes les gestes d'une foulée |
+| Fonction | Porter les gestes d'une foulée sur trois pistes : lent, courant, forcé |
 | Matière | Disques de laiton 70/30 à profils rivés, sur un même manchon (came 14) |
 | Cotes (mm) | Rayon de base 14, levée 6, soit Ø 40 au plus ; galets de bronze |
 | Liaison | Dans le [cahier de cames](../regulateur/cahier-de-cames.md), entraînée par friction |
 | Mouvement | Un tour en 1,6 s puis arrêt |
-| Usure | Pistes gauches d'un acier plus sombre, plus creusées |
+| Usure | Piste courante creusée, piste forcée presque neuve |
 | Son | Ronflement bref sous le capotage, puis silence |
-| Défaillance | Méplat sur une piste : le même geste manque à chaque pas |
+| Défaillance | Méplat sur une piste : le même geste manque à chaque pas de cette allure |
 
 ### AUT-JAMBE-CYCLE-02 Détente de talon
 
@@ -108,7 +108,7 @@ Double appui : images 23 à 25 et 1 à 4, sept en tout. Foulée 1,02 m, vitesse 
 | Son | Cliquetis en cascade au démarrage |
 | Défaillance | Tendeur déréglé d'un tour : la relance part tard, le pas raccourcit |
 
-### AUT-JAMBE-CYCLE-04 Piste gauche retouchée
+### AUT-JAMBE-CYCLE-04 Secteur de poussée gauche
 
 | Champ | Valeur |
 |---|---|

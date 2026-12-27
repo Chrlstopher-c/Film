@@ -8,7 +8,7 @@ Une légende géographique a une cause thermique. Au-delà de 16 km du dernier p
 Règle de rédaction : aucune de ces fiches ne donne l'explication d'un mystère d'origine. Elle dit ce qui se raconte, ce qui se mesure, et l'écart entre les deux.
 
 ## Comment ça marche
-Une rumeur de lieu circule par trois canaux : les carnets de Postiers, les marins et les affiches des marchands d'expéditions. Chaque lieu a un prix d'approche. Aller à 300 km au-delà du dernier poste demande une chaudière traînée et environ 60 t de charbon aller-retour (local), avec une équipe de dix. Soit au tarif de 1,5 th le seau de 12 kg (local ; prix K-A09) environ 7 500 th : près de deux corps neufs de série VII (K-A08). On ne part pas par curiosité.
+Une rumeur de lieu circule par trois canaux : les carnets de Postiers, les marins et les affiches des marchands d'expéditions. Chaque lieu a un prix d'approche. Aller à 300 km au-delà du dernier poste demande une chaudière traînée et environ 60 t de charbon aller-retour (local), avec une équipe de dix. Soit au tarif de 1,5 th le seau de 5 kg (K-A09) environ 18 000 th : plus de quatre corps neufs de série VII (K-A08). On ne part pas par curiosité.
 
 ## Éléments nommés
 

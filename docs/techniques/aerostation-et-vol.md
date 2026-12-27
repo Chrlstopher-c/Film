@@ -38,7 +38,7 @@ Volant de 40 cm et 200 g (K-B06), ailes de tôle mince, moteur à ressort, gouve
 Grande soupape au sommet, tirée par un câble qui traverse tout le gaz. L'ouvrir fait descendre et perdre la fortune du clan. Le code veut que seul le doyen de bord la tire. Des équipages sont morts en attendant son geste.
 
 ## Conflit
-Les Vents-Libres n'ont pas de territoire mais doivent remplir, et pour remplir il faut du fer, de l'acide, du feu ou des semaines de vent. Qui tient les usines à gaz tient ceux qui n'ont pas de frontière. La Fonderie vend l'hydrogène à crédit et garde la coque en gage ; plusieurs clans volent désormais sur des engins saisis d'avance. Haubane refuse son benzol, qui viendrait lui aussi du Bassin, et cherche un moteur que le vent remonterait. Son clan la traite de rêveuse et la [contrebande de chaleur](../frontieres/contrebande-de-chaleur.md), qui passe par les airs, finance ses essais.
+Les Vents-Libres n'ont pas de territoire mais doivent remplir, et pour remplir il faut du fer, de l'acide, du feu ou des cinquaines de vent. Qui tient les usines à gaz tient ceux qui n'ont pas de frontière. La Fonderie vend l'hydrogène à crédit et garde la coque en gage ; plusieurs clans volent désormais sur des engins saisis d'avance. Haubane refuse son benzol, qui viendrait lui aussi du Bassin, et cherche un moteur que le vent remonterait. Son clan la traite de rêveuse et la [contrebande de chaleur](../frontieres/contrebande-de-chaleur.md), qui passe par les airs, finance ses essais.
 
 ## Vu depuis Hautfourneau
 Un fuseau gris sombre amarré au-dessus des fumées, que les Galeries ne voient jamais. Aux Presses on lève la tête au grondement des hélices. Une toile tombée se découpe et se revend en tabliers, avec son numéro de clan encore peint.

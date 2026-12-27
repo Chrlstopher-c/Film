@@ -14,7 +14,7 @@ Le cahier contient ce que le 0417 sait faire. Une came est un mot : un geste él
 
 **Charge.** Quatre cames embrayées demandent 0,04 N·m (local), soit 0,25 W à 60 tr/min ; avec un moteur à 60 % et la vis à 45 % (K-M04), 0,93 W. Le moteur de 2,5 W garde la marge pour le cahier III.
 
-**Sélection.** Cinq barres crantées, chacune tirée ou non : 2⁵ = 32 codes. Un seul des leviers trouve les cinq crans alignés et tombe. Code 0 : repos ; 1 à 24 : les cames ; 25 à 28 : quatre timbres de l'anche de voix ; 29 à 31 : marques de gravure. Trois sources poussent les barres : les réflexes (toucher, chaleur, œil), la volonté, c'est-à-dire les rappels d'habitude tendus par l'usage, et la [mémoire](memoire-et-double-esprit.md).
+**Sélection.** Cinq barres crantées, chacune tirée ou non : 2⁵ = 32 codes. Un seul des leviers trouve les cinq crans alignés et tombe. Code 0 : repos ; 1 à 24 : les cames ; 25 à 28 : quatre mots de voix envoyés au sommier à seize anches ; 29 à 31 : marques de gravure. Trois sources poussent les barres : les réflexes (toucher, chaleur, œil), la volonté, c'est-à-dire les rappels d'habitude tendus par l'usage, et la [mémoire](memoire-et-double-esprit.md).
 
 ## Les 24 gestes VII
 | Feu | Atelier | Corps | Service |
@@ -43,8 +43,8 @@ Le cahier contient ce que le 0417 sait faire. Une came est un mot : un geste él
 ### AUT-REG-CAMES-02 Came de geste (24)
 | Champ | Valeur |
 |---|---|
-| Fonction | Dessiner un geste dans le temps sur trois pistes |
-| Matière | Laiton 70/30, trois profils rivés |
+| Fonction | Dessiner un geste dans le temps, à trois allures : lent, courant, forcé (24 cames, 72 profils) |
+| Matière | Laiton 70/30, trois pistes rivées |
 | Cotes (mm) | Rayon de base 14, levée 6 ; épaisseur 1,5 ; montée 90°, palier 150°, descente 90°, repos 30° |
 | Liaison | Folle sur l'arbre, solidaire de son embrayage |
 | Mouvement | Un tour par ordre ; un cran à 180° permet de tenir le geste |

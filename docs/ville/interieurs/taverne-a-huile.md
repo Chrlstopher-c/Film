@@ -19,12 +19,12 @@ Verser de l'huile tiède à la fin du quart et tenir ses clients au chaud assez 
 ```
 
 ## Chaleur et lumière
-- **Brasero** sous la plaque d'essai : un seau de 5 kg par jour, 1,5 th (K-A09), 2,5 kW sur seize heures.
-- **Les clients** : chacun cède 140 W par sa cuve (K-E08).
+- **Brasero** sous la plaque d'essai : un seau de 5 kg par jour, 1,5 th (K-A09), à 24 MJ/kg : 2,1 kW sur seize heures.
+- **Les clients** : chacun cède 146 W par sa cuve dans une salle tiède (K-E08).
 - **Fût** : serpentin sur le retour de condensats du quartier.
 - **Lumière** : une lampe de district sur le comptoir, la braise rouge sous la plaque, les points de rue entre les chaînes.
 
-**Calcul de salle.** Murs, toit et rideau perdent environ 150 W/K (local). Vide, brasero seul : 17 K, soit 8 °C par -9 °C (K-V04). Douze clients ajoutent 1,7 kW : 28 K, **19 °C**. La salle la plus chaude est la plus pleine, et un banc vide se voit au givre. Eulalie garde donc les bavards.
+**Calcul de salle.** Murs, toit et rideau perdent environ 150 W/K (local). Vide, brasero seul : 14 K, soit 5 °C par -9 °C (K-V04). Douze clients ajoutent 1,75 kW : 26 K, **17 °C**. La salle la plus chaude est la plus pleine, et un banc vide se voit au givre. Eulalie garde donc les bavards.
 
 **Calcul de caisse.** Marge de 0,1 th par burette, comme à la [fontaine](../../bestiaire/fixes/fontaines-a-huile.md) (local) : le seau de charbon se paie à la quinzième.
 

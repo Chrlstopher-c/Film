@@ -33,11 +33,7 @@ On part de la surface, on l'éclaire, on lui donne son mouvement et son bruit, p
 ## Cinq choses à retenir
 
 1. **La couleur dit qui a de l'énergie.** Toute lumière a un appareil, un combustible et un payeur (R-V02, R-V04, R-V05). Une seule balance à 3 400 K : le filament sort orange, la voûte du ciel sort bleue.
-2. **En bas, on voit peu.** La vue s'arrête à 40 m à l'Étage de Cendre (K-V05), et il ne reste que 38 % du contraste à 10 m. Les trois plans habités tiennent dans 30 m, alors qu'une lampe à filament se repère encore à 80 m.
+2. **En bas, on voit peu.** La vue s'arrête à 90 m à l'Étage de Cendre, 40 en Purge (K-V05) ; à 10 m il reste 65 % du contraste, 38 % en Purge. Les trois plans habités tiennent dans 30 m, alors qu'une lampe à filament se repère encore à 150 m.
 3. **Une usure a toujours une cause.** Chaque matière est donnée neuve et vieillie, avec ce qui fait passer de l'une à l'autre (R-V03). Le vert-de-gris ne pousse que là où un condensat tiède reste sur le cuivre.
 4. **Le tic d'Anselme ne se monte jamais à la main.** Cinq tics par seconde, audibles à 2,5 m (local). Pour l'entendre, on fait taire le monde avec une cause : une purge qui finit, une porte qui se ferme, la nuit.
 5. **Le plan obéit au balancier.** Les durées sont des multiples de 2 s, soit 48 images et cinq périodes. La coupe tombe sur un clapet, un marteau ou un verrou.
-
-## Ce qui n'est pas tranché ici
-
-La cadence du multiplicateur du 0417 : la fiche de la pompe donne trois coups par seconde, celle de la distribution environ un. La [signature sonore](son-et-mouvement/signature-sonore-du-0417.md) suit la pompe, la [vapeur animée](lumiere-et-atmosphere/vapeur-animee.md) dimensionne encore une bouffée pour 4,75 g, soit un coup par seconde. Tant que l'arbitrage manque, on ne filme pas en gros plan les coups et les bouffées dans le même cadre.

@@ -12,7 +12,7 @@ L'unité de comparaison est le travail. 0,76 kg utiles rendent 26,6 Wh (K-E03, K
 |---|---|---|---|---|---|
 | therme | 1 kg de vapeur facturé | 1 | 1 | 0 | poste voisin |
 | cran (Cantons) | 2,7 Wh levés | 0,078 | 0,111 (9 pour 1) | +43 % | le poids n'attend pas, il reste |
-| flot (Écluses) | 139 Wh | 3,97 | 3 (officiel) | −24 % | ne sert qu'aux bornes à 50 bar |
+| flot (Écluses) | 139 Wh | 3,97 | 3 (officiel) | −24 % | ne sert qu'aux bornes des Écluses |
 | charge (Voltar) | 24 Wh | 0,69 | 0,60 (local) | −13 % | se décharge |
 | cube (Vents-Libres) | 1 240 Wh | 35,4 | 22 (local) | −38 % | l'hydrogène fuit |
 | midi (Verre-Blanc) | 48 Wh | 1,37 | 1,0 (local) | −27 % | ne chauffe rien sans champ de miroirs |
@@ -29,7 +29,7 @@ Le change ne se fait pas à distance. Un changeur ne peut pas revendre un flot �
 Disque de laiton de 28 mm, 3 mm d'épaisseur, environ 16 g (local), né en 25 (local) pendant la [guerre des Vannes](../histoire/guerre-des-vannes.md). Il porte une cheminée, un numéro et une date de frappe. La Fonderie en a environ 6 millions en circulation (local), soit 6 000 t de vapeur : ce que la Chaudière-mère produit en 3 h 20 (K-N01). Les chanteurs de conduites l'ont remarqué.
 
 ### ECM-MON-02 La marque de strate
-Depuis la [Semaine des Jetons Froids](crises-et-faillites.md), chaque jeton frappé à neuf porte un poinçon de strate (K-V02). Présenté hors de sa strate, il perd un dixième (local). Un jeton des Cendres ne monte donc pas : la monnaie obéit à l'altitude (R-S04).
+Depuis la [Cinquaine des Jetons Froids](crises-et-faillites.md), chaque jeton frappé à neuf porte un poinçon de strate (K-V02). Présenté hors de sa strate, il perd un dixième (local). Un jeton des Cendres ne monte donc pas : la monnaie obéit à l'altitude (R-S04).
 
 ### ECM-MON-03 La Table des Neuf
 Comptoir de laiton aux Arcades, à gradins, où l'on échange 1 th contre 9 crans, alors que la parité est 12,8. La différence, 3,8 crans par therme, reste au changeur. La guilde des câbles prend une part (local). La table a neuf trous pour ranger les jetons du client, et un dixième, invisible sous le rebord, pour ceux de la maison.
