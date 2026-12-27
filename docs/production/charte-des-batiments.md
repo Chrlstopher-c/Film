@@ -5,12 +5,13 @@ Un bâtiment de Hautfourneau est une machine où l'on entre. Il chauffe, il resp
 ## Le test du bloc
 On regarde l'ombre chinoise et la vue de rue. La pièce est refusée si une seule réponse est « non ».
 1. En ombre chinoise, reconnaît-on le métier du lieu sans lire l'enseigne ?
-2. Le contour du toit est-il brisé par au moins cinq organes utiles de tailles différentes (cheminée, sheds, lanterneau, citerne, palan, ventilateur, treuil, horloge, colonne de détente) ?
-3. Le plan de façade bouge-t-il d'au moins 60 cm par endroits (pilastres, bow-window de fonte, coursive, conduit adossé, monte-charge en saillie, auvent) ?
-4. Voit-on, depuis la rue, une grande machine en marche ou son mouvement (volant, balancier, arbre de transmission, train d'engrenages, contrepoids, soufflet, godets) ?
-5. Peut-on suivre du doigt la vapeur, de l'arrivée à l'échappement ?
-6. L'ossature se lit-elle (colonnes de fonte, poutres rivetées, tirants à croix, arcs, consoles) et descend-elle jusqu'au sol ?
-7. À hauteur d'yeux, y a-t-il tous les deux mètres quelque chose qu'on touche, lit, contourne ou entretient ?
+2. **Le volume lui-même est-il composé ?** Trois corps au moins, de hauteurs, de largeurs et de toitures différentes (halle à pignon, tour, sheds, demi-rotonde, bâtiment-pont, encorbellement sur consoles), avec des retraits de plus d'un mètre. Une boîte à corniche continue avec des machines posées dessus est refusée, si belles soient-elles.
+3. Le contour du toit est-il brisé par au moins cinq organes utiles de tailles différentes (cheminée, sheds, lanterneau, citerne, palan, ventilateur, treuil, horloge, colonne de détente) ?
+4. Le plan de façade bouge-t-il d'au moins 60 cm par endroits (pilastres, bow-window de fonte, coursive, conduit adossé, monte-charge en saillie, auvent) ?
+5. Voit-on, depuis la rue, une grande machine en marche ou son mouvement (volant, balancier, arbre de transmission, train d'engrenages, contrepoids, soufflet, godets) ?
+6. Peut-on suivre du doigt la vapeur, de l'arrivée à l'échappement ?
+7. L'ossature se lit-elle (colonnes de fonte, poutres rivetées, tirants à croix, arcs, consoles) et descend-elle jusqu'au sol ?
+8. À hauteur d'yeux, y a-t-il tous les deux mètres quelque chose qu'on touche, lit, contourne ou entretient ?
 
 ## Vocabulaire
 - **Fonte moulée** : colonnes cannelées, consoles, garde-corps, encadrements de baies, écailles de bow-window. L'ornement est un renfort, un numéro de modèle ou un crochet.
