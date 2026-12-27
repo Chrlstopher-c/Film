@@ -7,6 +7,9 @@ _vis = meca.vis
 def _vis_leg(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
     """tête carrée en dix triangles"""
     F = repere(p, n, (p[0]*7+p[2]*13) % 3.1); h = r*1.1
+    if r < 1.7:                                        # petites têtes : quatre triangles
+        V = [F@V3((1.2*r*a, 1.2*r*b, -r*.2)) for a, b in ((1,1), (-1,1), (-1,-1), (1,-1))]+[F@V3((0, 0, h))]
+        maillage('Vis', [tuple(v) for v in V], [[j, (j+1) % 4, 4] for j in range(4)], mat, lisse=30.); return
     V = [F@V3((q*r*a, q*r*b, z)) for q, z in ((1.15, -r*.2), (.9, h)) for a, b in ((1,1), (-1,1), (-1,-1), (1,-1))]
     maillage('Vis', [tuple(v) for v in V], [[j, (j+1) % 4, 4+(j+1) % 4, 4+j] for j in range(4)]+[[4, 5, 6, 7]], mat, lisse=30.)
 meca.vis = _vis_leg; vis = _vis_leg
@@ -27,7 +30,7 @@ def rivets(P, N, r, mat='bronze', h=.6, nom='Rivets'):
         FF += [[k+j, k+(j+1) % 4, k+4] for j in range(4)]
     if VV: return maillage(nom, [tuple(v) for v in VV], FF, mat, lisse=80.)
 def ressort(p, q, rayon, r, n, mat='acier'):
-    p, q = V3(p), V3(q); F = repere(p, q-p); L = (q-p).length; k = int(n*7)
+    p, q = V3(p), V3(q); F = repere(p, q-p); L = (q-p).length; k = int(n*5)
     return tuyau('Ressort', [F@V3((rayon*math.cos(t), rayon*math.sin(t), L*t/(2*np.pi*n))) for t in np.linspace(0, 2*np.pi*n, k)], r, mat, lisse=False, n=4)
 def graisseur(p, n, r=.45):
     tour('Graisseur', [(r*.5,-.4), (r*.5,r*.6), (r,r*.8), (r,r*2.2), (0,r*2.8)], repere(p, n), 'laiton', 6)
@@ -82,7 +85,7 @@ cremaillere('Cremaillere', 2., 90, 6., 6., base3((0, -78, -6), UX, UY), 'acier')
 # traits de pesée entaillés près du butoir, groupés par cinq
 VT = [(-270+i*2.6+(i//5)*3+dx, -91.3-.08*dx/.45, 24+(i % 3)*.2+dz) for i in range(31) for dx, dz in ((-.45,-4.5), (.45,-4.5), (.45,4.5), (-.45,4.5))]
 maillage('Traits', VT, [[4*i, 4*i+1, 4*i+2, 4*i+3] for i in range(31)], 'acier_poli')
-plaque_id((-160, -91.32, 23), (0, -1, 0), [('NEF III  -  RAIL 7', 4.6), ('24 METRES', 3.6)], 52, 17)
+plaque_id((-160, -91.32, 23), (0, -1, 0), [('NEF III  -  RAIL 7', 4.6)], 52, 17)
 
 # ---------------- ancrage de la Veine et patte d'ancrage
 ANC = P(0, -22, 232)
@@ -187,8 +190,8 @@ with pris(CH):
     tour('Bouchon', arrondir([(6,0), (6,4), (3,6), (0,6)], .5), repere((92, 30, -3), UZ), 'laiton', 12)
     tour('Accumulateur', arrondir([(0,0), (13,2), (14,8), (14,52), (11,60), (4,63), (0,63)], 2), repere((64, -20, -50), UZ), 'cuivre', 16)
     for z in (-34, -2): tour('Sangle', [(14.2,-2), (15.4,-2), (15.4,2), (14.2,2)], repere((64, -20, z), UZ), 'fer_noir', 16)
-    conduite([(64, -20, 12), (64, -20, 22), (80, -10, 24), (92, -4, -3)], 2, 'cuivre', coude=6)
-    conduite([(q.x, 34, q.z), (q.x, 54, q.z), (20, 56, -30), (76, 40, -30)], 2.2, 'cuivre', coude=7)
+    conduite([(64, -20, 12), (64, -20, 22), (80, -10, 24), (92, -4, -3)], 2, 'cuivre', coude=6, ecrous=False)
+    conduite([(q.x, 34, q.z), (q.x, 54, q.z), (20, 56, -30), (76, 40, -30)], 2.2, 'cuivre', coude=7, ecrous=False)
     # échappement : la chaleur perdue part en cheminée, derrière
     conduite([(20, 6, -28), (24, 30, 10), (-92, 56, 16), (-100, 58, 30), (-100, 58, 96)], 4.4, 'tole', coude=12)
     cheminee((-100, 58, 86), 36, 8, 'tole', 1); bride((-100, 58, 87), (0, 0, 1), 7.6, n=4); boite('Appui_cheminee', (-100, 58, 20), (12, 12, 150), 'fer_noir', 1.5)
@@ -197,8 +200,8 @@ with pris(CH):
     conduite([(0, 116, -46), (0, 70, -30), (0, 48, 0), (8, 6, -4), (8, 6, -28)], 3.6, 'cuivre', coude=9)
     robinet((0, 59, -15), (0, -22, 30), (1, .3, .2), 3)
     cadran(repere((88, -115.5, -20), -UY), 11, 100, 82, 66); tour('Fond_cadran', [(0,0), (11.8,0), (11.8,1.5), (0,1.5)], repere((88, -115, -20), -UY), 'laiton', 14); boite('Support_cadran', (88, -108.5, -20), (8, 14, 8), 'fonte', 1)
-    conduite([(88, -104, -20), (80, -70, -20), (68, -26, -20)], 1.1, 'cuivre')
-    plaque_id((93, -113.75, -46), (0, -1, 0), [('III-2407', 7), ('PROPRIETE DE LA FONDERIE', 2.6)], 46, 22)
+    conduite([(88, -104, -20), (80, -70, -20), (68, -26, -20)], 1.1, 'cuivre', ecrous=False)
+    plaque_id((93, -113.75, -46), (0, -1, 0), [('III-2407', 7)], 46, 22)
     lampe_ampoule((116, -116, -69.5), (0, 0, -1), 4., cage=False, puissance=90, portee=10)
     boite('Potence_lampe', (116, -113, -66), (10, 8, 6), 'laiton_mat', 1)
 vapeur((-100, 58, 124), (0, 0, 1), .9, .22, 1.4, rythme=1.8, parent=CH)
@@ -218,7 +221,7 @@ with pris(CH):
 with pris(CH):
     tour('Moteur_azimut', arrondir([(0,0), (15,0), (16,3), (13,5), (13,24), (9,29), (0,30)], .8), repere((-112, 0, -50), UZ), 'bronze', 16)
     couronne_vis(repere((-112, 0, -48), UZ), 14, 6, 1, 1.2)
-    conduite([(-112, 0, -20), (-112, 0, -8), (-96, 30, -6), (-70, 48, -30)], 1.8, 'cuivre', coude=6)
+    conduite([(-112, 0, -20), (-112, 0, -8), (-96, 30, -6), (-70, 48, -30)], 1.8, 'cuivre', coude=6, ecrous=False)
 
 # ================================================================ AZIMUT
 ZC = -78.
@@ -255,14 +258,14 @@ with pris(AZ):
     boite('Bride_chape', (-30, 0, -99), (176, 92, 6), 'fer_noir', 1)
     tourillon((S.x, 0, S.z), (0, 1, 0), 24, 110, 'fonte', n=8, vr=2.2)
     barre('Axe_pied_verin', (AV1.x, -50, AV1.z), (AV1.x, 50, AV1.z), 7, 'acier', .8, 10)
-    plaque_id((-46, -46.55, -111), (0, -1, 0), [('CHARGE 3 t', 6.5), ('GRAISSER PAR HUITAINE', 3)], 56, 20)
+    plaque_id((-46, -46.55, -111), (0, -1, 0), [('CHARGE 3 t', 6.5)], 56, 20)
 with pris(AZ):
     graisseur((-92, -46.6, -214), (0, -1, 0), 3.)
 # treuil : tambour, réduction 14/70, rochet
 TB = pivot('tambour', (DR.x, 0, DR.z), AZ)
 with pris(TB):
     tour('Tambour', arrondir([(0,-38), (27,-38), (27,-33), (17,-32), (17,32), (27,33), (27,38), (0,38)], 1), repere((DR.x, 0, DR.z), UY), 'fonte', 20)
-    for i in range(14): y = -28+i*4.3; tour('Spire', [(17,-1.8), (19.6,0), (17,1.8)], repere((DR.x, y, DR.z), UY), 'acier', 20)
+    for i in range(9): y = -27+i*6.7; tour('Spire', [(17,-2.9), (19.6,0), (17,2.9)], repere((DR.x, y, DR.z), UY), 'acier', 20)
     barre('Arbre_tambour', (DR.x, -60, DR.z), (DR.x, 50, DR.z), 5.5, 'acier_poli', .5, 10)
     MT = base3((DR.x, -53, DR.z), UX, -UY); roue('Roue_treuil_70', .8, 70, 5., MT, 'laiton', trou=5.5, bras=5)
     couronne_vis(MT, 10, 5, 1.1, 2.6)
@@ -468,7 +471,7 @@ with pris(LO):
     def ax(r, x): return (r, x)
     F = repere(CG, UX)
     tour('Troncon', arrondir([(RP-5,-118), (RP,-118), (RP,118), (RP-5,118)], .6), F, 'tole', 24)
-    for x in (-112, 112): bride(tuple(CG+V3((x, 0, 0))), (1, 0, 0), RP, 'tole_rouillee', n=10)
+    for x in (-112, 112): bride(tuple(CG+V3((x, 0, 0))), (1, 0, 0), RP, 'tole_rouillee', n=7)
     for x in (-30, 30): tour('Cerclage', [(RP-.4,x-4), (RP+2,x-3), (RP+2,x+3), (RP-.4,x+4)], F, 'fer_noir', 24)
     rv(tuple(CG+V3((-104, -RP-.2, 0))), tuple(CG+V3((-42, -RP-.2, 0))), 12, (0, -1, 0), 1.2, 'fer_noir'); rv(tuple(CG+V3((42, -RP-.2, 0))), tuple(CG+V3((104, -RP-.2, 0))), 12, (0, -1, 0), 1.2, 'fer_noir')
     texte('Ø45  N° 118', base3(CG+V3((0, -RP-.05, 4)), UX, -UY), 11., 'email_blanc')
@@ -511,14 +514,14 @@ with pris(TE):
     cadran(repere(hq(-6, 33, -2), side), 9, 10, 8, 4, divisions=10); tour('Fond_cadran_tete', [(0,0), (9.8,0), (9.8,2.5), (0,2.5)], repere(hq(-7.5, 31.5, -2), side), 'laiton', 14)
     # la mise au point : roue de 24 et pignon de 14 sur la tempe, qui ne s'arrêtent jamais
     Mo = repere(hq(-2, -34.5, 3), -side)
-    roue('Roue_oeil_24', 1., 24, 3.4, Mo, 'laiton', tours=.25, parent=TE, trou=2.5, bras=5)
-    Mo2, pho = engrener(Mo, 1., 24, 14, rad(35))
-    roue('Pignon_oeil_14', 1., 14, 4.2, Mo2@Matrix.Rotation(pho, 4, 'Z'), 'acier', tours=-.25*24/14, parent=TE, trou=1.6)
+    roue('Roue_oeil_24', .8, 24, 3.4, Mo, 'laiton', tours=.25, parent=TE, trou=2.5, bras=5)
+    Mo2, pho = engrener(Mo, .8, 24, 14, rad(35))
+    roue('Pignon_oeil_14', .8, 14, 4.2, Mo2@Matrix.Rotation(pho, 4, 'Z'), 'acier', tours=-.25*24/14, parent=TE, trou=1.6)
     for M_ in (Mo, Mo2): barre('Axe_tempe', M_@V3((0, 0, -5)), M_@V3((0, 0, 3.4)), 2.2, 'acier_poli', .2, 8)
     rv(hq(-4, -32.6, -10), hq(12, -32.6, -10), 5, -side, 1.2, 'fer_noir')
 PUP = pivot('pupille', hq(26, 0, 0), TE)
 with pris(PUP):
-    tour('Iris', [(12.5,25), (11,27), (0,27.5)], F, 'lueur', 20)
+    tour('Iris', [(12.5,23.6), (12.5,25), (11,27), (0,27.5)], F, 'lueur', 20)
     tour('Iris_bague', [(12.4,24), (14.4,26), (13,28), (12,26.8)], F, 'laiton_mat', 20)
     tour('Pupille', [(4.6,27), (4,29), (0,29.6)], F, 'trou', 14)
 vapeur(tuple(hq(-12, 14, 50)), (0, 0, 1), .12, .05, .5, rythme=.5, parent=TE)
