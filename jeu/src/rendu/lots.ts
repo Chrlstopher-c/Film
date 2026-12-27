@@ -5,6 +5,8 @@ import * as D from './detail'
 import type { Piece, Cycle } from './piece'
 import type { Moteur, Source } from './moteur'
 const PAS = 24
+/** pièces de sol : leur matière varie en coordonnées du monde (nuanceur, variante SOL). Valeurs : la voie la plus passante, en repère de route (voir uVoie) */
+const SOLS: Record<string, number[]> = { sol_rue: [0, .62, .31, 0], sol_tram: [0, 1, 0, 1.3], sol_chaussee: [.62, 0, 0, 0], sol_carrefour: [0, 0, 0, 9], plancher_presses: [0, 0, 0, 9], quai_mur: [0, 0, 0, 9], bascule_publique: [.62, 0, 0, 0], sol_fond: [0, 0, 0, 9] }
 export class Exemplaire {
   m = new Float32Array(12); cx = 0; cy = 0; cz = 0; rayon = 1; temps = 0; cadence = 1; a: Cycle | null = null; ta = 0; b: Cycle | null = null; tb = 0; poids = 0; graine = Math.random(); suie = 0; charge = 1; teinte = 0; visible = true; fixe = true; echelle = 1; niveau = 0; /** dernière image où il a été envoyé à l'écran */ vu = 0
   constructor(public lot: Lot) { this.m[0] = this.m[5] = this.m[10] = 1; this.placer(0, 0, 0, 0) }
@@ -25,6 +27,7 @@ export class Lot {
   /** triangles d'un exemplaire, par niveau */ tris: number[]; opaques: number[]; grand: boolean
   constructor(public piece: Piece, private moteur: Moteur) {
     const defines: Record<string, any> = piece.mouvement ? { OS: 1 } : {}, u = { ...moteur.u, uMin: { value: new THREE.Vector3(...piece.min) }, uEtendue: { value: piece.etendue }, tOs: { value: piece.mouvement }, uGroupes: { value: [new THREE.Vector4(1, 1, 1, 1), new THREE.Vector4(1, 1, 1, 1)] } }
+    const voie = SOLS[piece.nom]; if (voie) { defines.SOL = 1; Object.assign(u, { uVoie: { value: new THREE.Vector4(...voie) } }) }
     this.mo = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, defines, uniforms: u, vertexShader: G.PIECE_V, fragmentShader: G.PIECE_F, side: THREE.DoubleSide }); this.mv = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, defines, uniforms: u, vertexShader: G.PIECE_V, fragmentShader: G.VERRE_F, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }); this.ms = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, defines, uniforms: { ...u, uGigue: { value: new THREE.Vector4() } }, vertexShader: G.OMBRE_V, fragmentShader: G.OMBRE_F, side: THREE.DoubleSide })
     this.grand = piece.genre === 'batiment' || piece.genre === 'structure' || piece.genre === 'colosse'; this.tris = piece.niveaux.map(n => (n.opaque + n.verre) / 3); this.opaques = piece.niveaux.map(n => n.opaque / 3)
   }
