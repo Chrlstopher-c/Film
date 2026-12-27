@@ -16,6 +16,7 @@ export class Jeu {
   constructor(public cv: HTMLCanvasElement, public r: Reglages) { this.moteur = new Moteur(cv, r.qualite); this.magasin = new Magasin(this.moteur); this.magasin.biais = r.qualite === 'haute' ? 1 : r.qualite === 'moyenne' ? 1.5 : 2.4; this.monde = new Monde(this.moteur, this.magasin, r.base); this.entrees = new Entrees(cv); this.moteur.u.uMouille.value = .55 }
   async charger(suivi: (x: number, quoi: string) => void) {
     const m = this.moteur; await Promise.all([chargerEnv(this.r.base + 'textures/env.webp').then(t => { m.u.tEnv.value = t }).catch(() => console.warn('env absent')), chargerTextures(this.r.base + 'textures', this.r.taille, this.r.auto ? 2 : 8).then(t => { m.u.tCoul.value = t.coul; m.u.tNorm.value = t.norm; m.u.uTextures.value = 1 }).catch(e => console.warn(String(e))), this.monde.charger((x, q) => suivi(x * .95, q))])
+    m.obstacle = (o, d, max) => this.monde.collisions.rayon(o, d, max)?.distance ?? null
     const p = await this.monde.piece('anselme'), ex = this.magasin.lot(p).ajouter(); ex.fixe = false; this.joueur = new Joueur(ex, this.monde.collisions); const j = plan.joueur; this.joueur.aller(j.x, j.y, j.z, j.cap); suivi(1, '')
   }
   brancher(m: Module) { this.modules.push(m) }

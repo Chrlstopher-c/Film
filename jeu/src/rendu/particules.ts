@@ -103,7 +103,8 @@ void main(){
   // l'air devant la bouffee n'est jamais plus sombre que celui de la passe de brume (lampes comprises) : sinon elle se decoupe en noir
   vec4 air=texture(tBrume,gl_FragCoord.xy*uT); c=c*vFog.a+max(vFog.rgb,air.rgb*min(1.,(1.-vFog.a)/max(1.-air.a,1e-3)));
   // fumee, suie, et toute volute peu eclairee : brun gris. L'etalonnage de nuit bleuit et sature les noirs, on le devance
-  float l=dot(c,vec3(.25,.6,.15)),noir=max(sale,1.-smoothstep(.1,.7,l)); c=mix(c,l*mix(vec3(1.15,.98,.8),vec3(1.05,1.,.93),smoothstep(1.,10.,uHorizon.g)),noir*.85); o0=vec4(c*a,a); }`
+  float l=dot(c,vec3(.25,.6,.15)),noir=max(sale,1.-smoothstep(.1,.7,l)); vec3 entour=air.rgb+vFog.rgb; entour=clamp(entour/max(dot(entour,vec3(.25,.6,.15)),1e-5),.5,1.9);       /* la teinte de l'air d'ici : orange sous la Nef, bleue dehors la nuit */
+  c=mix(c,l*mix(mix(vec3(1.15,.98,.8),entour*vec3(1.08,1.,.9),.7),vec3(1.05,1.,.93),smoothstep(1.,10.,uHorizon.g)),noir*.85); o0=vec4(c*a,a); }`
 const TRAIT_V = COMMUN + ENTETE + /* glsl */`
 out vec2 vC; out float vZ; flat out vec4 vCol; flat out float vSorte;
 // chute libre avec un rebond amorti sur le sol ; ensuite le grain reste pose
