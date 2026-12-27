@@ -11,7 +11,10 @@ export function distanceBoite(m: ArrayLike<number>, e: number, min: number[], ma
 
 // Les niveaux de l'atelier (outils/empaqueter.mjs) ont une erreur proportionnelle à la taille de la pièce : on juge donc sur le rayon
 // entier. Les ouvrages (batiment, structure, colosse) sont simplifiés au plus près : leurs niveaux servent plus tôt.
-const SEUILS = [[330, 110, 34], [500, 130, 40]]
+const SEUILS = [[330, 72, 30], [500, 95, 36]]
+/** un écart plus grand que ceci, en pixels, ne passe, à partir du niveau 2, que si la vue dépasse le double du budget : la forme s'effondre sous les yeux */
+export const ECART_MAX = 6
+const VISIBLE = 1e15
 /** niveau de détail voulu selon le rayon à l'écran t, en pixels. b (qualité) ne repousse que le niveau 0 : le niveau 1 se tient, le 2 effondre
  *  les silhouettes proches ; c'est au budget de le demander */
 export const niveauPour = (t: number, b: number, grand = false) => { const s = SEUILS[grand ? 1 : 0]; return t > s[0] * (grand ? Math.sqrt(b) : b) ? 0 : t > s[1] ? 1 : t > s[2] ? 2 : 3 }
@@ -28,7 +31,7 @@ const ECARTS = [[0, .008, .045, .11], [0, .0012, .04, .09]]
 export const ecartPixels = (n: number, t: number, grand: boolean) => n > 3 ? t * 2 : ECARTS[grand ? 1 : 0][n] * t * 1.7
 
 /** Quand la vue dépasse le budget, grossit d'abord ce qui rend le plus de triangles pour le moins de pixels déformés
- *  (prix = écart² / triangles gagnés). Un écart de plus de 8 pixels ne passe qu'en dernier recours. Les tableaux sont réutilisés. */
+ *  (prix = écart² / triangles gagnés). À partir du niveau 2, un écart de plus de ECART_MAX pixels n'est admis qu'au-delà du double du budget. Les tableaux sont réutilisés. */
 export class Repartiteur {
   private prix = new Float64Array(4096); private qui = new Int32Array(4096); private ordre: number[] = []
   /** niv : niveau voulu de chaque objet (0 à 4), modifié sur place. avant : niveau de l'image précédente. Rend le total de triangles. */
@@ -41,12 +44,12 @@ export class Repartiteur {
       const T = tris(i); let plancher = 0
       for (let l = niv[i] + 1; l <= 4; l++) {
         const gain = (T[l - 1] ?? 0) - (T[l] ?? 0), e = ecart(i, l)
-        let p = e * e / Math.max(1, gain) * (e > 8 ? 1e4 : 1) * (avant(i) >= l ? .7 : 1)                  // déjà grossi : il le reste, pas de clignotement
+        let p = e * e / Math.max(1, gain) * (avant(i) >= l ? .7 : 1) + (l >= 2 && e > ECART_MAX ? VISIBLE : 0)                  // déjà grossi : il le reste, pas de clignotement
         p = plancher = Math.max(plancher, p); this.prix[m] = p; this.qui[m] = i; O.push(m++)
       }
     }
     const P = this.prix; O.sort((a, b) => P[a] - P[b] || a - b)
-    for (const k of O) { if (total <= budget) break; const i = this.qui[k], T = tris(i), l = niv[i]; total -= (T[l] ?? 0) - (T[l + 1] ?? 0); niv[i] = l + 1 }
+    for (const k of O) { if (total <= (P[k] >= VISIBLE ? budget * 2 : budget)) break; const i = this.qui[k], T = tris(i), l = niv[i]; total -= (T[l] ?? 0) - (T[l + 1] ?? 0); niv[i] = l + 1 }
     return total
   }
 }

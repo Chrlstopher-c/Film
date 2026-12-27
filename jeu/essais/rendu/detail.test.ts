@@ -25,13 +25,14 @@ test('budget : le niveau 1 des grands ouvrages part avant le niveau 2 des petite
   const jouer = (budget: number) => { const niv = Int8Array.from([0, 1]); const total = R.repartir(2, niv, i => pieces[i].tris, (i, n) => ecartPixels(n, pieces[i].t, pieces[i].grand), () => 0, budget); return { total, niv: [...niv] } }
   assert.deepEqual(jouer(2e5), { total: 133200, niv: [0, 1] })
   assert.deepEqual(jouer(1e5), { total: 75200, niv: [1, 1] })
-  assert.ok(jouer(3000).total <= 3000)
+  // un effondrement visible n'est admis qu'au-delà du double du budget
+  assert.deepEqual(jouer(4e4).niv, [1, 1]); assert.ok(jouer(3000).total <= 6000)
 })
 
 test('budget : mille machines tiennent toujours', () => {
   const R = new Repartiteur(), n = 1000, niv = new Int8Array(n).fill(0), tris = [60000, 34000, 4500, 700]
   const total = R.repartir(n, niv, () => tris, (i, l) => ecartPixels(l, 20 + i, false), () => 0, 1.2e6)
-  assert.ok(total <= 1.2e6); assert.equal(total, [...niv].reduce((s, l) => s + (tris[l] ?? 0), 0))
+  assert.ok(total <= 2.4e6); assert.equal(total, [...niv].reduce((s, l) => s + (tris[l] ?? 0), 0))
   assert.ok(niv[999] <= niv[0], 'la plus grosse à l\'écran garde au moins autant de détail que la plus petite')
 })
 
