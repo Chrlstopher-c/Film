@@ -488,10 +488,73 @@ for z, x2 in ((200, 60), (430, 180), (560, 40)):
     Ec.boite(x2-32, x2+32, EY1-2, EY1+3, z-28, z+28, 'fonte'); Ec.rivets([(x2+a, EY1+3.2, z+b) for a in (-26, 26) for b in (-22, 22)], UY, 3, 'laiton_mat'); Ec.cyl((x2-7, EY1+7, z), (x2+7, EY1+7, z), 1.8, 'acier', 6); [Ec.boite(x2+a-1, x2+a+1, EY1+2, EY1+7, z-2, z+2, 'fer_noir') for a in (-6, 6)]; [Ec.boite(x2-36, x2-30, EY1+2, EY1+5, z+b-3, z+b+3, 'fer_noir') for b in (-18, 18)]
 for x2, z, w, h in ((230, 280, 48, 70), (120, 620, 80, 40)): Ec.boite(x2-w/2, x2+w/2, EY1-1, EY1+2, z-h/2, z+h/2, ('tole_rouillee', .7)); Ec.rivets([(x2+a*(w/2-5), EY1+2.2, z+b*(h/2-5)) for a in (-1, 1) for b in (-1, 1)], UY, 3, 'acier')
 Ec.tube(coudes([(EX0+18, EY1-2, 650), (EX0+18, EY1+16, 650), (EX0+18, EY1+16, 40), (EX0+18, EY1-2, 40)], 12), 5, 'cuivre', 8, bouts=True); Ec.fin()
+# ================= 8 bis. COURONNEMENT, RÉPÉTITEURS, VOLUMES ARRIÈRE =================
+# fronton en arc : ferme de tête à la façade, elle porte le répétiteur de pression et les trois sifflets
+# tête de ferme en avant des poulies de grille de la nef (x = +/-150, y de 40 à 100, z 1425 à 1485)
+Cr = Lot('Fronton'); zarc = lambda x: 1384+82*(1-(x/(HX+6))**2)
+xs = np.linspace(-(HX+6), HX+6, 25)
+for a, b in zip(xs[:-1], xs[1:]): Cr.barreau((a, 24, zarc(a)), (b, 24, zarc(b)), 16, 9, 'fer_noir', UY)
+for x in (-228, -152, -76, 76, 152, 228):
+    Cr.barreau((x, 24, 1381), (x, 24, zarc(x)), 7, 7, 'fer_noir', UY); Cr.rivets([(x, 16.6, zarc(x))], F, 3.4, 'fonte')
+for a, b in ((-228, -152), (-152, -76), (76, 152), (152, 228)): q = (a, b) if a > 0 else (b, a); Cr.cyl((q[0], 24, 1384), (q[1], 24, zarc(q[1])), 2.4, 'fer_noir', 5, False)
+Cr.boite(-HX-6, HX+6, 16, 32, 1376, 1386, 'fer_noir'); Cr.boite(-48, 48, 20, 32, 1380, 1464, 'fonte'); Cr.rivets([(x, 19.6, z) for x in (-42, 42) for z in (1388, 1456)], F, 3.4, 'laiton')
+for s in (-1, 1): Cr.rev([(9, 0), (9, 5), (4, 8), (3, 22), (7, 25), (1, 36)], (s*(HX+6), 24, 1382), UZ, 'laiton', 10)
+# trois sifflets de tailles différentes, un tuyau de prise qui les nourrit
+Cr.cyl((-42, 30, 1463), (42, 30, 1463), 4, 'cuivre', 8)
+for x, h, r in ((-26, 24, 5.5), (0, 32, 7.5), (27, 18, 4.5)):
+    Cr.rev([(2.4, 0), (2.4, 5), (r, 7), (r*.4, 9), (r*.95, 11), (r*.95, h-3), (r*.5, h), (1, h+1)], (x, 30, 1462), UZ, 'laiton', 12); Cr.cyl((x-r, 30, 1470), (x-r-6, 30, 1463), .8, 'acier', 4)
+Cr.tube(coudes([(56, 180, 1290), (56, 180, 1362), (56, 30, 1362), (56, 30, 1463), (38, 30, 1463)], 9), 3.4, 'cuivre', 7, bouts=True); Cr.fin()
+cad((0, 20.5, 1422), 37, 25, 16.5, 15.6, anim_=(.03, 3.))
+vapeur((0, 30, 1494), (0, -.3, 1), .5, .08, .7, 'vapeur', .3)
+# répétiteur à hauteur d'oeil, sur le poteau entre les portes : un capillaire le relie au collecteur
+rp = Lot('Repetiteur'); rp.boite(-117, -95, -15, -12, 158, 212, 'fonte'); rp.rivets([(x, -15.4, z) for x in (-113, -99) for z in (162, 208)], F, 1.8, 'laiton')
+rp.tube(coudes([(-106, -17, 208), (-106, -17, 505), (-106, -17, 620), (-106, 94, 620)], 12), 1.7, 'cuivre', 6, bouts=True)
+for z in (290, 380, 470): rp.boite(-109.5, -102.5, -19, -12, z-2, z+2, 'laiton')
+mc._volant(rp, (-106, -17, 252), F, 6, 'peinture_noire', 6); rp.fin()
+cad((-106, -14.5, 185), 22, 25, 16.5, 15.6, anim_=(.03, 3.))
+# colonne de détente debout sur l'économiseur, et sa cheminée de décharge : le dos descend en gradins
+co = Lot('Colonne_detente'); cx, cy = 222., 768.
+co.rev([(56, 0), (56, 8), (46, 12), (46, 300), (50, 302), (50, 312), (42, 330), (24, 350), (8, 360), (8, 374), (13, 378), (2, 388)], (cx, cy, EZ-2), UZ, ('tole', .8), 20)
+for z in (740, 830, 920): co.rev([(45.8, -5), (49, -4), (49, 4), (45.8, 5)], (cx, cy, z), UZ, 'fer_noir', 20, False); co.rivets([V3((cx+49.4*math.cos(a), cy+49.4*math.sin(a), z)) for a in (0, .5, 1.0, 1.5, 2.0, -.5)], (1, 1, 0), 2.6, 'fonte')
+co.tube(coudes([(cx, cy, 960), (cx-100, cy, 990), (cx-100, 650, 990), (cx-100, 600, 900)], 26), 12, ('laine_laitier', .75), 8, bouts=True); mc._bride(co, (cx-100, 690, 990), UY, 12)
+co.cyl((cx+52, cy-10, 760), (cx+52, cy-10, 940), 2.4, 'verre', 8, False); [co.boite(cx+42, cx+55, cy-13, cy-7, z-3, z+3, 'laiton') for z in (760, 940)]
+co.fin()
+ch = Lot('Cheminee_econo'); hx, hy = 16., 786.
+ch.rev([(38, 0), (38, 10), (27, 24), (27, 420), (31, 424), (31, 436), (23, 440), (23, 520), (30, 524), (30, 530), (21, 534)], (hx, hy, EZ-2), UZ, ('tole_rouillee', .85), 16)
+for z in (820, 960, 1100): ch.rev([(26.8, -4), (29.6, -3), (29.6, 3), (26.8, 4)], (hx, hy, z), UZ, 'fer_noir', 16, False)
+ch.rev([(3, 0), (40, 8), (38, 14), (4, 34)], (hx, hy, 1240), UZ, 'zinc', 16); [ch.cyl((hx+20*math.cos(a), hy+20*math.sin(a), 1228), (hx+28*math.cos(a), hy+28*math.sin(a), 1251), 1.4, 'fer_noir', 4) for a in np.arange(4)*math.pi/2]
+for a in (0.3, 2.84): ch.cyl((hx+28*math.cos(a), hy, 1100), (hx+200*math.cos(a), 660, 704), 1., 'acier', 4, False)
+ch.fin()
+vapeur((hx, hy, 1262), (0, 0, 1), .5, .16, 1.2, 'fumee', 1.5)
+# épingles de l'économiseur : au dos, les coudes de retour des tubes d'eau, dans leurs cadres
+ep = Lot('Epingles')
+for x0, x1, z0, n in ((92, 176, 262, 5), (196, 284, 470, 7), (-4, 100, 330, 6)):
+    zz = z0+n*26
+    for q in (x0-13, x1+13): ep.boite(q-3, q+3, EY1-2, EY1+4, z0-10, zz+2, 'fer_noir')
+    for k in range(n):
+        z = z0+k*26
+        for q, s in ((x0, -1), (x1, 1)): ep.tube([(q+s*9*math.sin(t), EY1+3.6, z+9-9*math.cos(t)) for t in np.linspace(0, math.pi, 8)], 4.6, ('fonte', .65), 7, bouts=True)
+        for dz in (0, 18): ep.cyl((x0, EY1+1, z+dz), (x1, EY1+1, z+dz), 4.6, ('fonte', .8), 7); [ep.rev([(6, -2), (6, 2)], (q, EY1+1.6, z+dz), UX, 'laiton_mat' if (k, dz) == (2, 0) else 'acier', 7) for q in (x0+6, x1-6)]
+# cornières de la trémie à suie
+for a, b in (((EX0, EY0, 96), (70, 700, 30)), ((EX1, EY0, 96), (170, 700, 30)), ((EX1, EY1, 96), (170, 800, 30)), ((EX0, EY1, 96), (70, 800, 30))): ep.cyl(a, b, 3.4, 'fer_noir', 6)
+ep.fin()
+# flancs : arcs de décharge en brique sur sommiers de pierre, portes de visite à nervures et mica
+for s in (-1, 1):
+    Mf = pan((s*HX, 310, 0), (s, 0, 0)); yl = lambda y: (y-310)*s; Ac = Lot('Arcs_flanc', Mf)
+    for yc, demi in ((140, 112), (412, 116)):
+        x = yl(yc); R_ = (demi**2+74**2)/(2*74.); a0 = math.asin(demi/R_); zc = 352+74-R_
+        T_ = np.linspace(-a0, a0, 18)
+        for k in range(17):
+            A_ = (x+R_*math.sin(T_[k]), -3.5, zc+R_*math.cos(T_[k])); B_ = (x+R_*math.sin(T_[k+1]-.006), -3.5, zc+R_*math.cos(T_[k+1]-.006))
+            Ac.barreau(A_, B_, 34 if k == 8 else 26, 11 if k == 8 else 8, 'pierre' if k == 8 else ('refractaire' if k % 2 else 'brique'), (0, -1, 0))
+        for q in (-1, 1): Ac.boite(x+q*demi-17, x+q*demi+17, -11, 2, 328, 356, 'pierre'); Ac.boite(x+q*demi-10, x+q*demi+10, -8, 2, 306, 328, 'pierre')
+    x = yl(455); Ac.rev([(46, 0), (46, 3), (40, 4)], (x, 1.5, 320), F, ('fonte', .7), 20)
+    for a in np.arange(8)*math.pi/4+.4: Ac.barreau((x+16*math.cos(a), -4, 320+16*math.sin(a)), (x+43*math.cos(a), -4, 320+43*math.sin(a)), 5, 5, 'fonte', (0, -1, 0)); Ac.boulon((x+41*math.cos(a+.39), -3, 320+41*math.sin(a+.39)), F, 2.4, 'acier')
+    Ac.rev([(8, 0), (8, 5)], (x, -7, 320), F, 'laiton', 12); Ac.rev([(5.4, 0), (5.4, 6)], (x, -7, 320), F, ('braise', .8), 12); Ac.fin()
 # ================= 9. POSTES ET COLLISIONS =================
 for x, k in ((0, 'axe'), (XD, 'droite')):
     ancre('poste', (x, -128, 0), (0, 1, 0), metier='chauffeur'); ancre('interaction', (x, -38, 112), (0, -1, 0), action='enfourner', porte=k)
-cb = Lot('Collisions'); cb.col(-HX-8, HX+8, -12, 0, 0, 24); cb.col(-104, 104, -58, 0, 224, 346); cb.col(-HX, HX, -36, 0, HS+2, HS+14); cb.col(228, 290, -22, 0, 0, 236); cb.col(-126, -90, -56, -20, 0, 32)
+cb = Lot('Collisions'); cb.col(-HX-8, HX+8, -12, 0, 0, 24); cb.col(-104, 104, -58, 0, 224, 346); cb.col(-HX, HX, -36, 0, HS+2, HS+14); cb.col(228, 290, -22, 0, 0, 236); cb.col(-126, -90, -56, -20, 0, 32); cb.col(-118, -84, -30, 0, 156, 214)
 for s in (-1, 1): cb.col(*sorted((s*(HX+2), s*(HX+32))), 320, 572, 0, 150)
 cb.fin()
 exporter(dict(titre='Chaudière multitubulaire de la nef II', resume='Une des dix chaudières : grille à chaîne, trémie, train de la grille, collecteur à tampons et deux ballons', fiche='docs/energie/chaudiere-mere/corps-de-chauffe.md'), taille=(620, 900, 1400),

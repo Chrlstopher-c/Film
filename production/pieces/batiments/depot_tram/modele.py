@@ -161,8 +161,21 @@ for b in fb:
     L = Lot('Grille_fond', FD); u = b['x']
     for x in np.arange(u-160, u+161, 20): L.boite(x-1.6, x+1.6, 6, 10, 0, 396-((x-u)/170)**2*60, 'fer_noir', '-z')
     for z in (40, 210, 340): L.boite(u-170, u+170, 4, 12, z-4, z+4, 'fer_noir')
-    L.add('trou', [(u-170, 24, 0), (u+170, 24, 0), (u+170, 24, 400), (u-170, 24, 400)], [(0, 1, 2, 3)]); L.fin()
+    L.fin()
 boite_col((HC, PF+15, 200), (HL, 30, 400))
+L = Lot('Chambre_reas'); L.boite(XT, X1-36, PF-4, PF+210, -6, -.5, 'plaque_sol'); L.boite(XT, X1-36, PF+200, PF+215, 0, 420, ('brique', .8)); L.boite(XT-2, X1-34, PF-2, PF+210, 412, 420, ('tole', .7))
+for c in (V1, V2):
+    for x, r, z in ((c-85, 78, 96), (c+80, 56, 190)):
+        L.boite(x-9, x+9, PF+108, PF+120, 0, z, 'fonte'); L.boite(x-30, x+30, PF+100, PF+130, 0, 10, 'fonte'); L.rev([(12, -8), (12, 8)], (x, PF+104, z), UY, 'bronze', 10)
+    L.tube([(c-163, PF+92, 0), (c-163, PF+92, 100), (c-140, PF+92, 165), (c-85, PF+92, 174), (c+80, PF+92, 246), (c+125, PF+92, 225), (c+136, PF+92, 190), (c+136, PF+92, 0)], 2.6, 'acier_poli', 5)
+    L.cyl((c-170, PF+150, 330), (c+170, PF+150, 330), 7, 'acier', 8); [L.boite(c+u-6, c+u+6, PF+142, PF+204, 322, 338, 'fonte') for u in (-150, 150)]; L.tube([(c-60, PF+180, 0), (c-60, PF+180, 300), (c+60, PF+180, 300), (c+60, PF+180, 412)], 11, ('laine_laitier', .5), 8)
+L.fin()
+for c in (V1, V2):
+    for k, (x, r, z, w) in enumerate(((c-85, 78, 96, .35), (c+80, 56, 190, -.5))):
+        L = Lot('Rea'); o = (x, PF+92, z); L.rev([(r-9, -7), (r+3, -7), (r-4, 0), (r+3, 7), (r-9, 7), (r-9, -7)], o, UY, 'fonte', 20, False); L.rev([(14, -10), (14, 10)], o, UY, 'laiton', 10)
+        for j in range(5): t = j*2*math.pi/5; u = V3((math.cos(t), 0, math.sin(t))); L.barreau(V3(o)+u*10, V3(o)+u*(r-6), 10, 7, 'peinture_rouge', UY, False)
+        anime(L.fin(), Matrix(), o, UY, 'tourne', w, nom='rea_%d_%d' % (k, c))
+    lampe((c, PF+45, 300), 38, (1., .55, .22), 4, groupe='atelier')
 L = Lot('Plafond'); L.boite(XT, X1-36, 628, PF, HR-10, HR-6, ('tole', .5)); [L.boite(x-6, x+6, 628, PF, HR-24, HR-10, 'fer_noir') for x in np.arange(XT+150, X1-60, 190)]; L.fin()
 for y in (610, 900, 1180): poutre_treillis((XT, y, HR-66), (X1-36, y, HR-66), 40, 18)
 for y in (150, 420): ferme((XT+4, y, HH-10), (X1-40, y, HH-10), 200, n=4)
@@ -175,16 +188,41 @@ compte('intérieur charpente')
 RY0, RY1 = 460., 1050.; L = Lot('Rame', Matrix.Translation((V1, 0, 0)))
 zc = 92.
 L.boite(-105, 105, RY0, RY1, zc, zc+14, 'fer_noir'); L.couture((-105, RY0+10, zc+7), (-105, RY1-10, zc+7), 40, 2., 'laiton_mat', (-1, 0, 0), True); L.couture((105, RY0+10, zc+7), (105, RY1-10, zc+7), 40, 2., 'laiton_mat', (1, 0, 0), True)
-for s in (-1, 1):
-    x0, x1 = sorted((s*105, s*110)); L.boite(x0, x1, RY0, RY1, zc+14, zc+112, 'peinture_rouge')
-    for y in np.arange(RY0+6, RY1-20, 96): L.boite(x0, x1, y, y+7, zc+112, zc+208, 'peinture_verte'); L.boite(x0+s*0, x1, y+7, y+96 if y+96 < RY1 else RY1, zc+112, zc+118, 'laiton_mat')
-    L.boite(x0, x1, RY1-8, RY1, zc+112, zc+208, 'peinture_verte'); L.boite(x0-.5, x1+.5, RY0, RY1, zc+208, zc+240, 'peinture_rouge')
-    L.boite(s*106-1, s*106+1, RY0+40, RY0+260, zc+30, zc+90, 'tole_rouillee') if s < 0 else None
-L.boite(-113, 113, RY0-8, RY1+8, zc+240, zc+248, 'zinc'); L.boite(-80, 80, RY0, RY1, zc+248, zc+262, 'peinture_rouge')
-for y in (RY0, RY1): L.boite(-105, -45, y-3, y+3, zc+14, zc+240, 'peinture_rouge'); L.boite(45, 105, y-3, y+3, zc+14, zc+240, 'peinture_rouge'); L.boite(-45, 45, y-3, y+3, zc+200, zc+240, 'peinture_rouge')
-for k in range(6):                                       # la taille à soufflet ouverte vers la porte
-    y = RY0-8-k*9; a = 92-(k % 2)*8; L.boite(-a, -a+8, y-6, y, zc+14, zc+232, 'bitume'); L.boite(a-8, a, y-6, y, zc+14, zc+232, 'bitume'); L.boite(-a, a, y-6, y, zc+226, zc+234, 'bitume')
-    L.tube([(-a-2, y-3, zc+14), (-a-2, y-3, zc+230), (-a+14, y-3, zc+240), (a-14, y-3, zc+240), (a+2, y-3, zc+230), (a+2, y-3, zc+14)], 1.4, 'fer_noir', 5) if k % 2 == 0 else None
+ZV, ZH, ZT = zc+108, zc+200, zc+236                     # appui de fenêtre, linteau, naissance du toit
+for s in (-1, 1):                                        # flancs : tôle rouge à nervures, baies à montants de laiton, frise crème
+    x0, x1 = sorted((s*103, s*109)); L.boite(x0, x1, RY0+4, RY1-4, zc+14, ZV, 'peinture_rouge'); L.boite(x0, x1, RY0+4, RY1-4, ZH, ZT, 'peinture_creme')
+    for z in (zc+30, ZV-4, ZH+4): L.boite(s*110-1.5, s*110+1.5, RY0, RY1, z-2.5, z+2.5, 'laiton_mat')
+    for y in np.arange(RY0+4, RY1, 97):
+        L.boite(s*109-4, s*109+4, y-5, y+5, zc+14, ZT, 'peinture_verte'); L.rivets([(s*113, y, z) for z in (zc+22, zc+60, ZV-14, ZH+18)], (s, 0, 0), 2.2, 'bronze', True)
+    for y in np.arange(RY0+4, RY1-60, 97):
+        q = s*105; L.boite(q-1, q+1, y+10, y+87, ZV+3, ZH-3, 'vitre_sale'); L.boite(q-3, q+3, y+47, y+50, ZV, ZH, 'laiton_mat'); L.boite(q-3, q+3, y+5, y+92, ZV+58, ZV+61, 'laiton_mat')
+    L.cyl((s*116, RY0+20, zc+84), (s*116, RY1-20, zc+84), 2., 'laiton', 8)
+    for y in np.arange(RY0+20, RY1, 190): L.boite(min(s*108, s*117), max(s*108, s*117), y-2, y+2, zc+81, zc+87, 'fonte')
+for y, n in ((RY0, -1), (RY1, 1)):                       # les deux bouts : tablier, trois vitres, frise à girouette de destination
+    L.boite(-107, 107, y-4, y+4, zc+14, ZV, 'peinture_rouge')
+    for u in (-58, 58): L.boite(u-38, u+38, y+n*4-1.5, y+n*4+1.5, zc+30, zc+36, 'laiton_mat'); L.boite(u-38, u+38, y+n*4-1.5, y+n*4+1.5, ZV-18, ZV-12, 'laiton_mat'); [L.boite(u+v-3, u+v+3, y+n*4-1.5, y+n*4+1.5, zc+36, ZV-18, 'laiton_mat') for v in (-35, 35)]
+    L.rivets([(u, y+n*4, zc+21) for u in np.arange(-96, 97, 24)], (0, n, 0), 2.6, 'bronze', True)
+    for u in (-105, -37, 37, 105): L.boite(u-6, u+6, y-6, y+6, zc+14, ZT, 'peinture_verte')
+    for u, w in ((-71, 28), (0, 31), (71, 28)):
+        L.boite(u-w, u+w, y-1, y+1, ZV+6, ZH-6, 'vitre_sale')
+        for z in (ZV+4, ZH-6, ZV+60): L.boite(u-w, u+w, y-4, y+4, z-2, z+2, 'laiton_mat')
+        for v in (-w+2, w-2): L.boite(u+v-2, u+v+2, y-4, y+4, ZV, ZH, 'laiton_mat')
+    L.boite(-107, 107, y-5, y+5, ZH, ZT, 'peinture_creme'); L.boite(-108, 108, y-7, y+7, ZV-4, ZV+3, 'laiton')
+    for u in (-70, 70): L.cyl((u, y+n*3, zc+6), (u, y+n*24, zc+6), 6, 'acier', 10); L.rev([(16, 0), (16, 4), (9, 8)], (u, y+n*23, zc+6), V3((0, n, 0)), 'fonte', 14)
+    L.tube([(0, y+n*3, zc+4), (0, y+n*20, zc+2), (0, y+n*26, zc-8), (0, y+n*20, zc-16), (0, y+n*12, zc-10)], 3.5, 'fer_noir', 6)
+    L.boite(-80, 80, y+n*2-9, y+n*2+9, zc-24, zc-20, 'plaque_sol'); [L.boite(u-2, u+2, y-3, y+3, zc-20, zc, 'fer_noir') for u in (-70, 70)]
+# toit cintré à débord, lanterneau, aérateurs et archet
+us = np.linspace(-116, 116, 9); zr = ZT+26*(1-(us/116)**2)
+V_ = [(u, yy, z) for yy in (RY0-12, RY1+12) for u, z in zip(us, zr)]+[(u, yy, ZT-3) for yy in (RY0-12, RY1+12) for u in (-116, 116)]
+L.add('zinc', V_, [(i, i+1, i+10, i+9) for i in range(8)]+[(0, 18, 19, 8), (9, 17, 21, 20), (0, 9, 20, 18), (8, 19, 21, 17), (18, 20, 21, 19)]+[])
+L.add('peinture_rouge', [(u, RY0-12.6, z) for u, z in zip(us, zr)]+[(-116, RY0-12.6, ZT-3), (116, RY0-12.6, ZT-3)], [(9, 10)+tuple(range(8, -1, -1))])
+L.boite(-52, 52, RY0+70, RY1-70, ZT+22, ZT+44, 'peinture_creme'); L.boite(-62, 62, RY0+60, RY1-60, ZT+44, ZT+50, 'zinc')
+for y in np.arange(RY0+90, RY1-100, 60): [L.boite(s*52-1.5, s*52+1.5, y, y+40, ZT+27, ZT+40, 'verre_ambre') for s in (-1, 1)]
+for y in (RY0+30, RY1-30): L.rev([(8, 0), (8, 14), (15, 18), (4, 24)], (0, y, ZT+24), UZ, 'cuivre', 10)
+# trappe de flanc ouverte sur la pince : volant de serrage et mâchoire qui descend à la fente du câble
+L.boite(108, 110, RY0+205, RY0+290, zc+38, zc+96, 'trou'); L.boite(108, 124, RY0+292, RY0+298, zc+36, zc+98, 'tole_rouillee')
+for k in range(2): L.rev([(17, 0), (17, 5), (5, 7)], (110, RY0+230+k*36, zc+66), UX, 'laiton' if k else 'acier', 14)
+L.boite(-3, 3, RY0+235, RY0+262, 8, zc, 'acier'); L.boite(-7, 7, RY0+228, RY0+268, 4, 14, 'bronze')
 # un bogie resté en place, l'autre ôté : essieux et roues
 for y in (RY0+90, RY0+170):
     L.cyl((-66, y, 36), (66, y, 36), 6, 'acier', 8)
@@ -193,8 +231,10 @@ for s in (-1, 1): L.boite(s*78-7, s*78+7, RY0+50, RY0+215, 46, 62, 'fonte'); L.b
 for y in (RY1-160, RY1-40):                             # vérins de levage
     for s in (-1, 1): x = s*122; L.boite(x-18, x+18, y-18, y+18, 0, 10, 'fonte', '-z'); L.rev([(10, 10), (10, 52), (7, 54), (7, zc-6)], (x, y, 0), UZ, 'acier_poli', 10); L.boite(x-s*22-6, x+6, y-8, y+8, zc-6, zc+2, 'fer_noir') if s > 0 else L.boite(x-6, x-s*22+6, y-8, y+8, zc-6, zc+2, 'fer_noir'); L.cyl((x, y-8, 34), (x, y-30, 34), 1.6, 'laiton', 6)
 L.col(-132, 132, RY0-60, RY1+8, 0, 345); L.fin()
-plaque_id((V1-110, RY0+130, zc+160), (-1, 0, 0), [('LIGNE 7', 14), ('N° 0417', 7)], 80, 34, 'laiton_mat')
-L = Lot('Lampe_rame'); L.rev([(30, 0), (30, 22), (24, 30), (4, 33)], (V1+56, RY0-4, zc+150), -UY, 'laiton', 16); L.rev([(26, 28), (.1, 28)], (V1+56, RY0-4, zc+150), -UY, 'vitre_sale', 16); L.fin()
+plaque_id((V1, RY0-8, zc+218), (0, -1, 0), [('LIGNE 7', 15), ('N° 0417', 7)], 90, 32, 'laiton_mat')
+L = Lot('Lampe_rame', Matrix.Translation((V1, 0, 0))); o = (0, RY0-2.5, zc+62)
+L.rev([(17, 0), (21, 6), (21, 12), (15, 14)], o, -UY, 'laiton', 18, False); L.rev([(21.6, 7), (.1, 7)], o, -UY, ('lueur', .45), 18, False); L.boite(-30, 30, RY0-22, RY0-4, zc+90, zc+94, 'fonte')
+L.fin()
 compte('rame')
 
 # --- banc d'ajusteur, forge à pinces, rateliers
@@ -381,6 +421,79 @@ for x, w_ in (((V1+V2)/2, 150), (680, 150)):                 # tableau des rampe
 L.fin()
 ancre('interaction', ((V1+V2)/2, PF-12, 250), (0, -1, 0), action='lire_tableau_des_rampes'); ancre('assise', (XT+30, 270, 50), (1, 0, 0))
 
+# ================================ 9 bis. LES DEUX GRANDS MURS DE LA HALLE
+EX = X1-36
+L = Lot('Mur_est')
+L.boite(EX-3, EX+1, 20, PF-4, 0, 118, 'peinture_verte', '+x'); L.boite(EX-5, EX+1, 20, PF-4, 118, 126, 'laiton_mat', '+x')
+for y in (190, 690, 1150): L.boite(EX-20, EX+1, y-26, y+26, 0, HR-12, BR, '+x'); L.boite(EX-24, EX+1, y-30, y+30, 0, 30, 'pierre', '+x'); L.boite(EX-24, EX+1, y-32, y+32, 455, 472, 'pierre', '+x'); L.boite(EX-23, EX+1, y-28, y+28, 126, 134, 'fer_noir', '+x')
+for y in (690, 1150): boite_col((EX-10, y, 100), (20, 52, 200))
+# tableau d'outils au-dessus de l'établi : pinces, clés et calibres à leur silhouette
+L.boite(EX-7, EX+1, 262, 612, 140, 300, 'peinture_noire', '+x'); [L.boite(EX-9, EX+1, 258, 616, z, z+7, 'laiton_mat', '+x') for z in (136, 298)]
+for k, y in enumerate(np.arange(290, 600, 44)):
+    x = EX-12; L.cyl((EX-7, y, 280), (x, y, 280), 2.6, 'laiton', 6); h = (92, 112, 76)[k % 3]; m = 'tole_rouillee' if k == 4 else 'acier'
+    L.barreau((x, y, 278), (x, y-9, 278-h), 6, 5, m, UX, False); L.barreau((x, y, 278), (x, y+9, 278-h), 6, 5, m, UX, False); L.rev([(7, -3), (7, 3)], (x, y, 248), UX, 'bronze', 10); L.rev([(10, -2.5), (13, 0), (10, 2.5)], (x, y, 270-h), UX, 'fonte', 10) if k % 2 == 0 else None
+# essieux de rechange sur corbeaux, au-dessus du rayonnage
+for k, y in enumerate((790, 915, 1070)):
+    z = 350; L.boite(EX-44, EX+1, y-7, y+7, z-5, z+5, 'fer_noir', '+x'); L.barreau((EX, y, z-60), (EX-34, y, z-4), 7, 7, 'fer_noir', UY, False)
+    L.rev([(58, -7), (58, 4), (66, 5), (66, 8), (48, 9), (48, -7), (58, -7)], (EX-34, y, z), -UX, 'tole_rouillee' if k == 1 else 'fonte', 16, False); L.rev([(15, -12), (15, 14), (8, 18)], (EX-34, y, z), -UX, 'bronze', 10)
+    for j in range(5): t = j*2*math.pi/5+k*.4; u = V3((0, math.cos(t), math.sin(t))); L.barreau(V3((EX-34, y, z))+u*12, V3((EX-34, y, z))+u*50, 9, 6, 'fer_noir', UX, False)
+# câble en couronne à son crochet, paliers de l'arbre, meule de l'établi
+for k in range(3): L.tube([(EX-10-k*4.5, 110+(48-k*2)*math.cos(t), 230+(48-k*2)*math.sin(t)) for t in np.arange(10)*np.pi/5], 2.6, 'acier', 4, True)
+L.boite(EX-22, EX+1, 104, 116, 276, 286, 'fer_noir', '+x')
+for y in (90, 330, 560, 760, 1010): L.boite(EX-34, EX+1, y-5, y+5, 418, 424, 'fonte', '+x'); L.rev([(10, -7), (10, 7)], (EX-34, y, 410), UY, 'bronze', 10); L.barreau((EX, y, 380), (EX-30, y, 416), 6, 6, 'fonte', UY, False)
+L.boite(EX-44, EX-24, 424, 432, 90, 128, 'fonte'); L.boite(EX-44, EX-24, 468, 476, 90, 128, 'fonte'); L.cyl((EX-34, 420, 126), (EX-34, 482, 126), 3, 'acier', 8)
+for x in (EX-34-13, EX-34+13): L.boite(x-1.2, x+1.2, 444, 456, 126, 410, 'toile')
+L.fin()
+L = Lot('Arbre_atelier'); L.cyl((EX-34, 70, 410), (EX-34, 1040, 410), 4.5, 'acier_poli', 8)
+for y, r in ((250, 26), (450, 34), (640, 22), (860, 30)):
+    L.rev([(r-4, -9), (r, -9), (r+1.5, 0), (r, 9), (r-4, 9), (r-4, -9)], (EX-34, y, 410), UY, 'fonte', 16, False)
+    for j in range(4): t = j*math.pi/2; u = V3((math.cos(t), 0, math.sin(t))); L.barreau(V3((EX-34, y, 410)), V3((EX-34, y, 410))+u*(r-3), 6, 5, 'peinture_rouge', UY, False)
+anime(L.fin(), Matrix(), (EX-34, 450, 410), UY, 'tourne', .7, nom='arbre_atelier')
+M = Lot('Meule'); M.rev([(20, -7), (22, -5), (22, 5), (20, 7)], (EX-34, 450, 126), UY, 'pierre', 18); M.rev([(9, -10), (9, -8)], (EX-34, 450, 126), UY, 'laiton', 8); M.boite(EX-36, EX-32, 448, 452, 140, 147, 'laiton'); anime(M.fin(), Matrix(), (EX-34, 450, 126), UY, 'tourne', 1.1, nom='meule')
+# mur de la tour, côté halle : soubassement, rack de mâchoires, ardoise des rames, galets de rechange
+L = Lot('Mur_tour')
+for y0, y1 in ((34, 455), (668, 752)): L.boite(XT-1, XT+4, y0, y1, 0, 118, 'peinture_verte', '-x'); L.boite(XT-1, XT+6, y0, y1, 118, 126, 'laiton_mat', '-x')
+L.boite(XT-1, XT+6, 40, 190, 262, 274, 'fer_noir', '-x')
+for k, y in enumerate((58, 86, 114, 142, 170)): L.boite(XT+4, XT+8, y-3, y+3, 168, 262, 'acier' if k != 2 else 'tole_rouillee'); L.boite(XT+3, XT+13, y-10, y+10, 146, 170, 'bronze'); L.rev([(4, 0), (4, 4)], (XT+8, y, 268), UX, 'laiton', 8)
+L.boite(XT-1, XT+5, 228, 440, 160, 300, 'peinture_noire', '-x'); [L.boite(XT-1, XT+8, 222, 446, z, z+8, 'laiton_mat', '-x') for z in (154, 298)]; [L.boite(XT-1, XT+8, y-4, y+4, 162, 298, 'laiton_mat', '-x') for y in (226, 442)]
+for k, z in enumerate((184, 214, 244, 274)):
+    L.boite(XT+5, XT+7, 242, 428, z-1.2, z+1.2, 'laiton'); [L.boite(XT+5, XT+9, y, y+16, z-9, z+9, ('email_blanc', 'peinture_rouge', 'fer_blanc')[(j+k) % 3]) for j, y in enumerate((250+(k*47) % 60, 350+(k*29) % 50))]
+for k, (y, r) in enumerate(((100, 46), (240, 34), (362, 52), (500, 30), (700, 40))):
+    z = 385+(k % 2)*26; o = (XT+16, y, z); L.cyl((XT, y, z), (XT+20, y, z), 5, 'fer_noir', 8); L.rev([(r-10, -6), (r, -6), (r-5, 0), (r, 6), (r-10, 6), (r-10, -6)], o, UX, 'fonte' if k != 3 else 'tole_rouillee', 18, False); L.rev([(9, -8), (9, 8)], o, UX, 'bronze', 8)
+    for j in range(4): t = j*math.pi/2+k; u = V3((0, math.cos(t), math.sin(t))); L.barreau(V3(o)+u*7, V3(o)+u*(r-9), 7, 5, 'peinture_rouge', UX, False)
+L.tube(coudes([(XT+12, 6, 330), (XT+12, 462, 330), (XT+12, 462, 470), (XT+12, 752, 470)], 16), 6, 'cuivre', 8, bouts=True)
+for y in (60, 200, 330, 440, 540, 660): z = 330 if y < 462 else 470; L.boite(XT-1, XT+14, y-3, y+3, z-9, z-5, 'fer_noir', '-x')
+L.fin()
+compte('grands murs')
+
+# ================================ 9 ter. POTENCE À TOURETS sur le toit bas : la réserve de câble, visible de toute la rue
+L = Lot('Potence'); gx, gy = 620., 690.
+for s in (-1, 1): L.barreau((gx+s*70, gy, HR-4), (gx+s*14, gy, 1262), 14, 14, 'fer_noir', UY, False); L.boite(gx+s*70-18, gx+s*70+18, gy-18, gy+18, HR-4, HR+8, 'fonte')
+for z0, z1 in ((HR+20, 780), (780, 950), (950, 1110)):
+    w = lambda z: 70-56*(z-HR)/(1262-HR); L.barreau((gx-w(z0), gy, z0), (gx+w(z1), gy, z1), 6, 6, 'fer_noir', UY, False); L.barreau((gx+w(z0), gy, z0), (gx-w(z1), gy, z1), 6, 6, 'fer_noir', UY, False); L.barreau((gx-w(z1), gy, z1), (gx+w(z1), gy, z1), 8, 8, 'fer_noir', UY, False)
+L.boite(gx-18, gx+18, 250, gy+70, 1250, 1278, 'peinture_rouge'); L.couture((gx-18, 260, 1264), (gx-18, gy+60, 1264), 24, 2.6, 'laiton_mat', (-1, 0, 0), True)
+L.barreau((gx, gy, 1030), (gx, 390, 1250), 11, 11, 'fer_noir', UX, False); L.barreau((gx, gy, 1390), (gx, 285, 1278), 4, 4, 'acier', UX, False); L.barreau((gx, gy, 1390), (gx, gy+66, 1278), 4, 4, 'acier', UX, False); L.barreau((gx, gy, 1262), (gx, gy, 1394), 12, 12, 'fer_noir', UX, False)
+L.boite(gx-34, gx+34, gy+48, gy+92, 1196, 1250, 'fonte'); L.rivets([(gx+u, gy+92, 1222) for u in (-20, 0, 20)], (0, 1, 0), 3, 'laiton_mat', True)
+L.rev([(30, -8), (24, 0), (30, 8)], (gx, 285, 1236), UX, 'laiton', 16); [L.boite(gx+s*12-2, gx+s*12+2, 272, 298, 1230, 1252, 'fer_noir') for s in (-1, 1)]
+# le touret suspendu : deux joues de tôle à rais, spires de câble, élingue en V
+TZ = 1010.; o = (gx, 285, TZ)
+for s in (-1, 1):
+    q = (gx+s*52, 285, TZ); L.rev([(84, -5), (100, -5), (100, 5), (84, 5), (84, -5)], q, UX, 'tole_rouillee', 18, False); L.rev([(18, -8), (18, 8)], q, UX, 'bronze', 12)
+    for j in range(6): t = j*math.pi/3+.3; u = V3((0, math.cos(t), math.sin(t))); L.barreau(V3(q)+u*14, V3(q)+u*88, 17, 7, 'peinture_rouge', UX, False)
+L.cyl((gx-72, 285, TZ), (gx+72, 285, TZ), 8, 'acier', 10); L.cyl((gx-47, 285, TZ), (gx+47, 285, TZ), 52, 'fer_noir', 18)
+for k in range(8): L.rev([(56, -5.5), (66, 0), (56, 5.5)], (gx-42+k*12, 285, TZ), UX, 'acier' if k % 4 else 'acier_poli', 16, False)
+L.tube([(gx-70, 285, TZ), (gx, 285, 1170), (gx+70, 285, TZ)], 2.6, 'acier', 5); L.tube([(gx, 285, 1170), (gx, 285, 1206)], 3., 'acier', 5); L.tube([(gx, 315, 1236), (gx, 660, 1244), (gx, gy, 660)], 2.2, 'acier', 5)
+L.cyl((gx-40, gy-16, 640), (gx+40, gy-16, 640), 24, 'fonte', 14); [L.boite(gx+s*44-4, gx+s*44+4, gy-28, gy-2, HR-4, 660, 'fer_noir') for s in (-1, 1)]
+L.fin()
+garde_corps([(X0+22, 22, HT-2), (XT-22, 22, HT-2), (XT-22, YT-22, HT-2), (X0+22, YT-22, HT-2)], 78, 150, ferme=True, col=False)
+# seuil de raccord au bout des voies : plaque de fonte striée et boîte d'aiguille à levier
+L = Lot('Seuil')
+for c in (V1, V2):
+    L.boite(c-92, c+92, -92, -76, -3, 2.2, 'fonte', '-z'); L.rivets([(c+u, -84, 2.2) for u in (-80, -40, 40, 80)], (0, 0, 1), 2.6, 'laiton_mat', True)
+L.boite(V1+92, V1+132, -88, -58, -2, 16, 'fonte', '-z'); L.cyl((V1+112, -73, 14), (V1+126, -73, 84), 3, 'fer_noir', 8); L.rev([(4, 0), (8, 4), (4, 12)], (V1+125.6, -73, 82), V3((.2, 0, 1)), 'laiton', 10); L.rev([(13, -4), (13, 4)], (V1+104, -73, 28), UX, 'peinture_rouge', 12)
+L.fin()
+compte('potence')
+
 # ================================ 12. USURE : reprises de brique, plaques boulonnées, cendre sur les corniches et toits
 rapiecage(TF, -190, 620, 70, 55, 'refractaire', graine=3); rapiecage(TB, 120, 250, 55, 70, 'tole_rouillee', graine=4); rapiecage(HF, X1-90-HC, 250, 55, 80, 'tole_rouillee', graine=6); rapiecage(AG, -270, 330, 90, 60, 'refractaire', graine=7); rapiecage(ARB, -515, 350, 70, 90, 'tole_rouillee', graine=8)
 depot(X0+10, XT-10, -30, 20, HT+1, 6, 'cendre', 1); depot(XT+10, X1-60, 628, 700, HR-1, 7, 'cendre', 2); depot(X0+20, XT-20, YT-70, YT-10, HT-7, 8, 'cendre', 3); depot(V1-60, V1+60, -74, -10, .6, 2.2, 'cendre', 4)
@@ -393,7 +506,7 @@ affiche(TF, 40, 135, 'tarif_tram', 46, y=-16)
 affiche(TF, -105, 640, 'cons_tram_cheminee', 110, y=-6)
 compteur(TF, -215, 130, .55, graine=3)
 boite_livrets(HF, 690-HC+18, 122)
-applique(TF, 40, 320, 'gaz', 90, 8); applique(HF, XT+40-HC, 340, 'col', 90, 8); applique(dec(HF, y=-17), 672-HC, 285, 'hublot', 80, 7); applique(TG, -345, 270, 'gaz', 70, 7)
+applique(TF, 40, 320, 'gaz', 90, 8); applique(HF, XT+40-HC, 340, 'col', 90, 8); applique(dec(HF, y=-15), 672-HC, 285, 'hublot', 80, 7); applique(TG, -345, 270, 'gaz', 70, 7)
 applique(AG, 278, 300, 'gaz', 70, 7)
 bouche_purge(TG, 150, 22)
 chasse_roue((V1-210, -20, 0)); chasse_roue((V1+210, -20, 0)); chasse_roue((V2+210, -20, 0)); chasse_roue((V2-210, -20, 0))

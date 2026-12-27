@@ -8,8 +8,10 @@ import type { Piece } from '../rendu/piece'
 import type { Exemplaire } from '../rendu/lots'
 import type { Jet, Pancarte, Pose, Repere } from './chargeur'
 import { volume } from './trafic-volumes'
-import { GABARITS, Gels, ROULEURS, quartier, type Evenement, type Gabarits, type Mobile, type Reseau, type Zone } from './trafic'
+import { GABARITS, Gels, ROULEURS, quartier, type Evenement, type Gabarits, type Mobile, type P2, type Reseau, type Zone } from './trafic'
 
+/** vitesse a laquelle un corps glisse le long d'une caisse contre laquelle il marche */
+const GLISSE = 1
 // vitesse a laquelle les rotors d'une piece sont regles quand sa fiche ne le dit pas
 const VNOM: Record<string, number> = { tramway: 4, convoi_locomotive: 1.2, convoi_wagon: 1.2, fiacre: 3, porteur: 1.2, fourgon_de_refonte: 1.5, rame_aerienne: 4.8, peniche: 1.2, aerostat: 5, porteuse_de_vapeur: 1.8, triporteur: 2.5, citerne: 1.5, chevre_a_vapeur: 1, colmateuse: 5, roue_de_pli: 4, dameur: 1, porte_corps: .6, draisine: 3, berline: 1.2 }
 /** les rouleurs qui ont une chaudiere : eux seuls soufflent au depart */
@@ -167,6 +169,30 @@ const definition: Definition = {
       for (const s of e.pose.lampes) s.niveau = eteint ? 0 : sol && m.bord ? Math.max(0, Math.min(1, (79 - Math.abs(s.pos.x)) / 6)) : 1
     }
 
+    /** le joueur qui marche contre une caisse glisse le long d'elle, vers le bout le plus proche ; sans progres, de l'autre cote ;
+     *  au bout de six secondes le vehicule arrete klaxonne et recule (trafic.ts, « ceder ») */
+    const pousse = { e: null as Element | null, face: 0, sens: 1, temps: 0, depuis: 0, repere: 0, vu: -9, wx: 1, wz: 0 }
+    function glisser(m: Mobile, e: Element, dt: number, lx: number, lz: number, px: number, pz: number) {
+      const J = jeu.joueur, c = Math.cos(e.cap), s = Math.sin(e.cap), E = jeu.entrees
+      if (Math.abs(E.avance) + Math.abs(E.cote) < .2 || J.bloque) return
+      // ce que le joueur veut, dans le repere de la caisse : il faut que cela aille contre la face touchee
+      const dx = Math.sin(J.lacet) * E.avance - Math.cos(J.lacet) * E.cote, dz = Math.cos(J.lacet) * E.avance + Math.sin(J.lacet) * E.cote
+      const flanc = Math.abs(px) < Math.abs(pz), contre = flanc ? -(dx * c - dz * s) * Math.sign(px) : -(dx * s + dz * c) * Math.sign(pz)
+      // qui marche le long de la caisse se debrouille seul
+      if (contre < .25) return
+      const face = flanc ? 1 : 2, u = flanc ? lz : lx, long = flanc ? dx * s + dz * c : dx * c - dz * s, tx = flanc ? s : c, tz = flanc ? c : -s
+      if ((pousse.e !== e || pousse.face !== face) && jeu.temps - pousse.vu < .3 && Math.abs(tx * pousse.wx + tz * pousse.wz) > .7) {
+        // d'une caisse a l'autre (entre deux voies, entre deux bennes) on garde le meme sens dans la rue
+        pousse.e = e; pousse.face = face; pousse.sens = tx * pousse.wx + tz * pousse.wz >= 0 ? 1 : -1; pousse.repere = u
+      } else if (pousse.e !== e || pousse.face !== face || jeu.temps - pousse.vu > 3) { pousse.e = e; pousse.face = face; pousse.sens = Math.abs(long) > .3 ? Math.sign(long) : u >= (flanc ? (e.piece.min[2] + e.piece.max[2]) / 2 : 0) ? 1 : -1; pousse.temps = pousse.depuis = 0; pousse.repere = u }
+      pousse.temps += dt; pousse.vu = jeu.temps; pousse.wx = tx * pousse.sens; pousse.wz = tz * pousse.sens
+      // le cote choisi est tenu jusqu'au bout : on n'en change que sans progres
+      if ((pousse.depuis += dt) > 1.2) { if (Math.abs(u - pousse.repere) < .3) { pousse.sens = -pousse.sens; pousse.wx = -pousse.wx; pousse.wz = -pousse.wz } pousse.depuis = 0; pousse.repere = u }
+      // son propre pas vers l'autre bout est annule, sinon il defait la glissade
+      const g = (pousse.sens * GLISSE - pousse.sens * Math.min(0, pousse.sens * (flanc ? J.v.x * s + J.v.z * c : J.v.x * c - J.v.z * s))) * dt, ox = flanc ? 0 : g, oz = flanc ? g : 0
+      J.pos.x += ox * c + oz * s; J.pos.z += -ox * s + oz * c
+      if (pousse.temps > 6 && R.ceder(m)) pousse.temps = 0
+    }
     /** la tole ne traverse pas : le joueur est repousse par le plus court cote */
     function ecarter(m: Mobile, e: Element, dt: number) {
       const J = jeu.joueur, p = e.piece, dx = J.pos.x - e.pos.x, dz = J.pos.z - e.pos.z
@@ -176,7 +202,7 @@ const definition: Definition = {
       if (g1 <= 0 || d1 <= 0 || g2 <= 0 || d2 <= 0) return
       const px = g1 < d1 ? -g1 : d1, pz = g2 < d2 ? -g2 : d2, pas = (m.v + 1.8) * dt
       let ox = 0, oz = 0; if (Math.abs(px) < Math.abs(pz)) ox = Math.sign(px) * Math.min(Math.abs(px), pas); else oz = Math.sign(pz) * Math.min(Math.abs(pz), pas)
-      J.pos.x += ox * c + oz * s; J.pos.z += -ox * s + oz * c; monde.collisions.pousser(J.pos, r, J.hauteur)
+      J.pos.x += ox * c + oz * s; J.pos.z += -ox * s + oz * c; glisser(m, e, dt, lx, lz, px, pz); monde.collisions.pousser(J.pos, r, J.hauteur)
     }
 
     const son = (nom: string, p: THREE.Vector3, v = 1) => jeu.services.son?.jouer(nom, p, v)
@@ -276,9 +302,41 @@ const definition: Definition = {
     // ouverture du jeu : les tournees commencees avant cette heure sont deja en route
     for (const m of R.mobiles) if (m.heures) for (const h of m.heures) { const fait = (heure - h + 24) % 24; if (fait < 6) R.enRoute(m, fait * 3600 / (jeu.allure || 30)) }
     synchroniser(0)
+    /** le crochet du rouleur appele : parcours en largeur depuis le devant de la borne jusqu'a sa file, a travers ce qu'un
+     *  corps de sa largeur franchit, sans jamais toucher les rails des tramways ni ceux du convoi */
+    function crochet(bx: number, bz: number): P2[] | undefined {
+      const PAS = .5, R_ = .8, col = monde.collisions, q = new THREE.Vector3(), cle = (i: number, j: number) => i * 4096 + j
+      const libre = (x: number, z: number) => {
+        if (Math.abs(z) < 2.41 + R_ || (Math.abs(x) < 1.2 + R_ && z > -60 && z < 60) || col.sol(x, .7, z, 1.6) === null) return false
+        q.set(x, .03, z); col.pousser(q, R_, 1.8); return Math.hypot(q.x - x, q.z - z) < .08 && Math.abs(q.y) < .4
+      }
+      // sa file : le circuit interieur, hors des carrefours
+      const enFile = (x: number, z: number) => (Math.abs(Math.abs(z) - 27) < .3 && Math.abs(x) < 67.3) || (Math.abs(Math.abs(x) - 67.3) < .3 && Math.abs(z) < 27)
+      const venu = new Map<number, number>(), cases: [number, number][] = [], i0 = Math.round(bx / PAS), j0 = Math.round(bz / PAS)
+      // on part de toutes les places a moins de 4 m que rien ne separe de la borne, les plus proches d'abord
+      const o = new THREE.Vector3(), d = new THREE.Vector3(), voit = (x: number, z: number) => { d.set(bx - x, 0, bz - z); const l = d.length(); return l < 1.2 || !col.rayon(o.set(x, 1, z), d.divideScalar(l), l - 1.1) }
+      for (let r = 0; r <= 8; r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (Math.max(Math.abs(i), Math.abs(j)) === r && libre((i0 + i) * PAS, (j0 + j) * PAS) && voit((i0 + i) * PAS, (j0 + j) * PAS)) { cases.push([i0 + i, j0 + j]); venu.set(cle(i0 + i, j0 + j), -1) }
+      for (let n = 0; n < cases.length && n < 12000; n++) {
+        const [i, j] = cases[n]
+        if (enFile(i * PAS, j * PAS)) {
+          const pts: P2[] = []; for (let k = n; k >= 0; k = venu.get(cle(cases[k][0], cases[k][1]))!) pts.push({ x: cases[k][0] * PAS, z: cases[k][1] * PAS })
+          // on ne garde que les coins
+          return pts.filter((p, k) => k === 0 || k === pts.length - 1 || Math.abs((p.x - pts[k - 1].x) * (pts[k + 1].z - p.z) - (p.z - pts[k - 1].z) * (pts[k + 1].x - p.x)) > 1e-6)
+        }
+        for (const [di, dj] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const k = cle(i + di, j + dj); if (venu.has(k) || Math.abs(i + di - i0) > 80 || Math.abs(j + dj - j0) > 80 || !libre((i + di) * PAS, (j + dj) * PAS)) continue; venu.set(k, n); cases.push([i + di, j + dj]) }
+      }
+    }
+    /** vrai la ou le joueur ne voit pas un rouleur se poser : loin, ou derriere un mur, pour l'oeil comme pour la camera */
+    function cache(x: number, z: number): boolean {
+      const J = jeu.joueur, d = Math.hypot(x - J.pos.x, z - J.pos.z)
+      if (d < 14) return false
+      if (d > 75) return true
+      const vers = new THREE.Vector3(), cam = jeu.moteur.camera.position
+      return [new THREE.Vector3(J.pos.x, J.pos.y + J.oeil, J.pos.z), cam].every((o, k) => [.6, 2].every(h => { if (k && cam.lengthSq() < 1e-6) return true; vers.set(x - o.x, h - o.y, z - o.z); const l = vers.length(); return !!monde.collisions.rayon(o, vers.divideScalar(l), l - 1) }))
+    }
     const service: Trafic = {
       vehicules, ligne(nom, marche) { const n = nom === 'trams' ? 'tramway' : nom; if (marche) R.arretees.delete(n); else R.arretees.add(n) },
-      appeler(nom, p) { return R.appeler(nom, p.x, p.z) },
+      appeler(nom, p) { return R.appeler(nom, p.x, p.z, 40, { crochet: nom.startsWith('porteuse') ? crochet(p.x, p.z) : undefined, cache }) },
     }
     jeu.services.trafic = service
     ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; gels.vider(); heure = NaN; synchroniser(0) } }

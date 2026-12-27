@@ -8,11 +8,19 @@
  },
  "lieux": {
   "poste_nef": {
-   "pos": [-13.2, 0, -30],
+   "pos": [
+    -13.2,
+    0,
+    -30
+   ],
    "cap": 0
   },
   "bassin": {
-   "pos": [4.4, 0, -54.3],
+   "pos": [
+    4.4,
+    0,
+    -54.3
+   ],
    "cap": 90
   },
   "depart": {
@@ -25,7 +33,7 @@
   },
   "facade3": {
    "pos": [
-    -1.8,
+    -5.3,
     0,
     -74.2
    ],
@@ -33,7 +41,7 @@
   },
   "facade4": {
    "pos": [
-    -1.8,
+    -5.3,
     0,
     -82.3
    ],
@@ -48,7 +56,7 @@
   },
   "tisonne": {
    "pos": [
-    -1.7,
+    -4.7,
     0,
     -76.4
    ],
@@ -56,7 +64,7 @@
   },
   "tisonne4": {
    "pos": [
-    -1.7,
+    -4.7,
     0,
     -79.6
    ],
@@ -80,7 +88,7 @@
   },
   "recule": {
    "pos": [
-    -1.6,
+    -4.5,
     0,
     -85
    ],
@@ -622,7 +630,11 @@
   ]
  },
  "postes": {
-  "eulalie": ["eulalie", "eulalie", 0]
+  "eulalie": [
+   "eulalie",
+   "eulalie",
+   0
+  ]
  },
  "raccourcis": [
   {
@@ -683,7 +695,13 @@
      "decor": {
       "heure": 5.67
      },
-     "entree": [{"recharger": [1, "poste"]},
+     "entree": [
+      {
+       "recharger": [
+        1,
+        "poste"
+       ]
+      },
       {
        "sequence": "ouverture",
        "sinon": [
@@ -848,8 +866,18 @@
       "La couronne chauffe. Le bassin est à l’entrée de la nef."
      ],
      "lieu": "bassin",
-     "fin": { "agir": { "lieu": "bassin", "nom": "Remplir la couronne", "geste": "bassin" } },
-     "entree": [{ "dire": "soif" }]
+     "fin": {
+      "agir": {
+       "lieu": "bassin",
+       "nom": "Remplir la couronne",
+       "geste": "bassin"
+      }
+     },
+     "entree": [
+      {
+       "dire": "soif"
+      }
+     ]
     },
     {
      "id": "1.libre",
@@ -886,7 +914,8 @@
      "fin": {
       "agir": {
        "lieu": "poste",
-       "nom": "Se brancher (vapeur 1 th, caisse 2 th)", "geste": "recharge"
+       "nom": "Se brancher (vapeur 1 th, caisse 2 th)",
+       "geste": "recharge"
       }
      },
      "decor": {
@@ -1243,7 +1272,26 @@
       }
      ]
     },
-    {"id": "4.poste_route", "objectif": ["Le poste du nord", "Passe au poste du nord, puis remonte à la nef II."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_nef"}]},
+    {
+     "id": "4.poste_route",
+     "objectif": [
+      "Le poste du nord",
+      "Passe au poste du nord, puis remonte à la nef II."
+     ],
+     "lieu": "poste_nef",
+     "fin": {
+      "agir": {
+       "lieu": "poste_nef",
+       "nom": "Se brancher",
+       "geste": "recharge"
+      }
+     },
+     "entree": [
+      {
+       "dire": "avant_nef"
+      }
+     ]
+    },
     {
      "id": "4.nef",
      "objectif": [
@@ -1344,7 +1392,26 @@
       }
      ]
     },
-    {"id": "4.poste_nef", "objectif": ["Le poste du nord", "Recharge-toi. La venelle est à soixante mètres."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_venelle"}]},
+    {
+     "id": "4.poste_nef",
+     "objectif": [
+      "Le poste du nord",
+      "Recharge-toi. La venelle est à soixante mètres."
+     ],
+     "lieu": "poste_nef",
+     "fin": {
+      "agir": {
+       "lieu": "poste_nef",
+       "nom": "Se brancher",
+       "geste": "recharge"
+      }
+     },
+     "entree": [
+      {
+       "dire": "avant_venelle"
+      }
+     ]
+    },
     {
      "id": "4.venelle",
      "objectif": [
@@ -1511,7 +1578,26 @@
       }
      ]
     },
-    {"id": "4.poste_quart", "objectif": ["Le poste du nord", "Redescends au quart par le poste du nord. Branche-toi."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_quart"}]},
+    {
+     "id": "4.poste_quart",
+     "objectif": [
+      "Le poste du nord",
+      "Redescends au quart par le poste du nord. Branche-toi."
+     ],
+     "lieu": "poste_nef",
+     "fin": {
+      "agir": {
+       "lieu": "poste_nef",
+       "nom": "Se brancher",
+       "geste": "recharge"
+      }
+     },
+     "entree": [
+      {
+       "dire": "avant_quart"
+      }
+     ]
+    },
     {
      "id": "4.plomb",
      "objectif": [
@@ -1571,7 +1657,26 @@
       }
      ]
     },
-    {"id": "4.poste_soir", "objectif": ["Le poste du nord", "Recharge-toi avant la nuit. Le gel tombe."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_nuit"}]},
+    {
+     "id": "4.poste_soir",
+     "objectif": [
+      "Le poste du nord",
+      "Recharge-toi avant la nuit. Le gel tombe."
+     ],
+     "lieu": "poste_nef",
+     "fin": {
+      "agir": {
+       "lieu": "poste_nef",
+       "nom": "Se brancher",
+       "geste": "recharge"
+      }
+     },
+     "entree": [
+      {
+       "dire": "avant_nuit"
+      }
+     ]
+    },
     {
      "id": "4.libre",
      "objectif": [
@@ -4081,7 +4186,7 @@
   {
    "id": "porte_foyer",
    "pos": [
-    -2.2,
+    -5.4,
     0,
     -72.2
    ]
@@ -4089,7 +4194,7 @@
   {
    "id": "grille",
    "pos": [
-    -2.2,
+    -3.2,
     0,
     -78
    ]
@@ -4097,7 +4202,7 @@
   {
    "id": "goulotte",
    "pos": [
-    -2.1,
+    -3.2,
     0,
     -70.4
    ]
@@ -4129,7 +4234,7 @@
   {
    "id": "mano_nef",
    "pos": [
-    2.2,
+    5.4,
     0,
     -74
    ]
@@ -4137,7 +4242,7 @@
   {
    "id": "charbon_mur",
    "pos": [
-    2.2,
+    5.4,
     0,
     -80
    ]
@@ -4153,7 +4258,7 @@
   {
    "id": "burette_bord",
    "pos": [
-    -2.2,
+    -5.4,
     0,
     -76.1
    ]
@@ -4593,7 +4698,7 @@
   {
    "id": "pastille",
    "pos": [
-    -1.6,
+    -5.4,
     0,
     -72.8
    ],

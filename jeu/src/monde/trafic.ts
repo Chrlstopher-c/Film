@@ -22,6 +22,11 @@ export function circuit(X: number, Z: number, sens: 1 | -1, y = 0): Chemin {
 }
 export const cercle = (x: number, z: number, r: number, y: number): Chemin => { const L = 2 * Math.PI * r; return { tour: L, y, de: 0, a: L, point(s, o) { o.x = x + r * Math.cos(s / r); o.z = z + r * Math.sin(s / r); return o } } }
 
+/** ligne brisee, arretee a ses bouts : le crochet qu'un rouleur fait hors de sa file */
+export function polyligne(pts: P2[], y = 0): Chemin {
+  const l = [0]; for (let i = 1; i < pts.length; i++) l.push(l[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z))
+  const L = l[l.length - 1]; return { tour: 0, y, de: 0, a: L, point(s, o) { const t = s < 0 ? 0 : s > L ? L : s; let i = 1; while (i < pts.length - 1 && l[i] < t) i++; const a = pts[i - 1], b = pts[i], k = (t - l[i - 1]) / (l[i] - l[i - 1] || 1); o.x = a.x + (b.x - a.x) * k; o.z = a.z + (b.z - a.z) * k; return o } }
+}
 export interface Zone { nom: string; x0: number; x1: number; z0: number; z1: number; tenants: Map<Mobile, 'x' | 'z'>; annonce: Mobile | null; avant: Mobile | null }
 /** les croisements ou deux flux peuvent se toucher */
 export const croisements = (): Zone[] => ([['carrefour', -2.2, 2.2, -2.7, 2.7], ['rivets', -1.8, 1.8, -29.7, -25.1], ['cornues', -1.8, 1.8, 25.1, 29.7], ['gel', -70, -66, -2.7, 2.7], ['puisard', 66, 70, -2.7, 2.7]] as const).map(([nom, x0, x1, z0, z1]) => ({ nom, x0, x1, z0, z1, tenants: new Map(), annonce: null, avant: null }))
@@ -45,6 +50,9 @@ export class Mobile {
     this.arrets = o.arrets ?? []; this.bord = o.bord ?? 0; this.intervalle = o.intervalle ?? 60; this.alterne = !!o.alterne; this.navette = !!o.navette; this.priorite = !!o.priorite; this.cable = !!o.cable; this.actif = o.actif ?? true; this.delai = o.delai ?? 0; this.jeu = o.jeu ?? 1.2
     this.garde = o.garde ?? GARDE_JOUEUR; this.muet = !!o.muet; this.sonnant = !!o.sonnant; this.heures = o.heures ?? null; this.aQuai = !!o.aQuai; this.depart = o.s
   }
+  /** appel hors de la file : le trajet a faire, puis la file a reprendre */ crochet: { pts: P2[]; duree: number; retour?: { chemin: Chemin; s: number; reste: number; passages: Passage[]; arrets: Arret[] } } | null = null; cale = 0
+  /** metres encore a reculer pour laisser passer un corps qui pousse contre la caisse */ recul = 0
+  /** recul d'un appel : la tournee a reprendre si quelqu'un arrive derriere et l'oblige a renoncer */ renonce = 0
   garde: number; muet: boolean; sonnant: boolean; heures: number[] | null; aQuai: boolean
   /** abscisse de rangement ; distance encore a rouler avant de se ranger ; depart en attente d'une place */ depart: number; reste = Infinity; du = 0
   /** encombrement vers l'avant et vers l'arriere, dans le sens de marche */
@@ -105,6 +113,12 @@ export class Reseau {
   private file(m: Mobile): number {
     let d = 1e9; for (const o of this.mobiles) { if (o === m || !o.actif || o.chemin !== m.chemin) continue; let c = m.dir * (o.s - m.s); if (m.chemin.tour) c = mod(c, m.chemin.tour); else if (c <= 0) continue; const k = c - m.av - (m.dir > 0 ? o.arriere : o.avant) - m.jeu; if (k < d) d = k } return d
   }
+  /** place libre derriere le mobile, sur la meme voie */
+  private derriere(m: Mobile): number {
+    let d = 1e9; for (const o of this.mobiles) { if (o === m || !o.actif || o.chemin !== m.chemin) continue; let c = m.dir * (m.s - o.s); if (m.chemin.tour) c = mod(c, m.chemin.tour); else if (c <= 0) continue; d = Math.min(d, c - m.ar - (m.dir > 0 ? o.avant : o.arriere) - .5) } return d
+  }
+  /** le joueur pousse contre un mobile arrete sans pouvoir le contourner : un coup de klaxon, puis il recule au pas */
+  ceder(m: Mobile, metres = 8) { if (m.recul > 0 || m.v > .1 || this.derriere(m) < .5) return false; m.recul = metres; m.renonce = 0; this.signal('sonne', m); return true }
   /** position d'un passage : de l'avant a son entree (negatif : deja dedans) ; null : depasse */
   private rel(m: Mobile, p: Passage): number | null {
     const L = m.chemin.tour, len = p.b - p.a, front = m.dir * m.s + m.av, za = m.dir > 0 ? p.a : -p.b
@@ -135,8 +149,30 @@ export class Reseau {
     for (const o of this.mobiles) if (o !== m && o.actif && o.chemin === m.chemin && Math.abs(o.s - s) < o.avant + o.arriere + m.avant + m.arriere + m.vmax * m.vmax / (2 * m.frein) + 4) return
     m.dir = dir; m.s = s; if (m.heures) m.du = 0; m.v = m.vmax; m.a = 0; m.attente = 0; m.servi = null; m.actif = true; this.signal('entree', m)
   }
+  /** au point de sortie de sa file, le rouleur appele la quitte pour aller jusqu'a la borne, puis revient par le meme chemin */
+  private quitter(m: Mobile) {
+    const c = m.crochet!; for (const p of [...m.tenues]) this.lacher(m, p)
+    c.retour = { chemin: m.chemin, s: m.s, reste: m.reste, passages: m.passages, arrets: m.arrets }
+    m.chemin = polyligne(c.pts); m.passages = []; m.reste = Infinity; m.navette = true; m.s = 0; m.dir = 1; m.v = 0; m.attente = 0; m.servi = m.ici = null; m.cale = 0
+    m.arrets = [{ s: m.chemin.a, duree: c.duree, dir: 1, nom: 'appel' }, { s: 0, duree: .05, dir: -1, nom: 'rentree' }]
+  }
+  private reprendreFile(m: Mobile) {
+    const r = m.crochet!.retour!; m.chemin = r.chemin; m.s = r.s; m.reste = r.reste; m.passages = r.passages; m.arrets = r.arrets; m.navette = false; m.dir = 1; m.attente = 0; m.servi = m.ici = null; m.crochet = null
+  }
   private conduire(m: Mobile, dt: number) {
+    if (m.crochet?.retour) {
+      // rentree au point de depart du crochet : elle y est deja, il suffit que personne de sa file ne l'occupe
+      if (m.ici?.nom === 'rentree') { m.v = m.a = 0; m.cause = 'file'; const r = m.crochet.retour; if (!this.mobiles.some(o => { if (o === m || !o.actif || o.chemin !== r.chemin) return false; const L = r.chemin.tour, d = mod(o.s - r.s, L); return d < m.avant + o.arriere + .3 || L - d < m.arriere + o.avant + .3 })) this.reprendreFile(m); return }
+      // un corps lui barre le passage a l'aller : elle sert la ou elle est ; au retour elle attend
+      m.cale = m.v < .05 && m.attente <= 0 && (m.cause === 'joueur' || m.cause === 'corps') ? m.cale + dt : 0
+      if (m.cale > 12 && m.dir > 0) { m.cale = 0; m.attente = m.crochet.duree; m.ici = m.servi = m.arrets[0]; this.signal('arret', m); return }
+    }
     const C = m.chemin, v0 = m.v, eteint = this.eteint(m)
+    if (m.recul > 0 && !eteint) {
+      const pas = Math.min(m.recul, .7 * dt)
+      if (this.derriere(m) <= pas) { m.recul = 0; if (m.renonce) { m.reste = m.renonce; m.renonce = 0 } }
+      else { m.s -= m.dir * pas; if (C.tour) m.s = mod(m.s, C.tour); if (m.reste !== Infinity) m.reste += pas; m.recul -= pas; m.v = m.a = 0; m.cause = 'joueur'; return }
+    }
     if (m.attente > 0) { m.a = 0; m.v = 0; m.cause = 'arret'; if (!eteint) m.attente -= dt; if (m.attente <= 0) { m.attente = 0; if (m.navette) m.dir = -m.dir as 1 | -1; m.ici = null; if (m.servi?.unique) m.servi = null; this.signal('depart', m) } return }
     let libre = 1e9, dur = 1e9, cause: Cause = '', cible: Arret | null = null, reste = 0
     for (const a of m.arrets) { if (a === m.servi || (a.dir && a.dir !== m.dir)) continue; const d = this.ecart(m, a.s); if (d > -.3 && d < libre) { libre = Math.max(0, d); dur = Math.min(dur, libre + .02); cause = 'arret'; cible = a; reste = d } }
@@ -145,6 +181,8 @@ export class Reseau {
     if (m.reste < libre) { libre = Math.max(0, m.reste); dur = Math.min(dur, libre + .02); cause = 'arret'; cible = null }
     let j = this.distanceJoueur(m), corps = false
     for (let i = 0; i < this.n; i++) { const c = this.corps[i], d = this.distance(m, c.x, c.y, c.z, c.r, 24); if (d >= 0 && (j < 0 || d < j)) { j = d; corps = true } }
+    // un rouleur sorti de sa file pour servir reste, pour les autres, un corps sur la voie
+    for (const o of this.mobiles) { if (o === m || !o.actif || !o.crochet?.retour) continue; const q = o.chemin.point(o.s, this.r), d = this.distance(m, q.x, o.chemin.y, q.z, o.demi, 24); if (d >= 0 && (j < 0 || d < j)) { j = d; corps = true } }
     let dedans = false
     for (const p of m.passages) {
       const d = this.rel(m, p)
@@ -164,7 +202,7 @@ export class Reseau {
     if (m.v > vt) { let b = m.frein; if (cause === 'joueur' || cause === 'corps') b = Math.min(m.urgence, Math.max(b, m.v * m.v / (2 * Math.max(.2, libre + 2.5)))); m.v = Math.max(vt, m.v - b * dt) } else m.v = Math.min(vt, m.v + m.acc * dt)
     let ds = m.v * dt; if (ds > dur) { ds = dur; m.v = ds / dt }
     m.s += m.dir * ds; if (C.tour) m.s = mod(m.s, C.tour); m.a = (m.v - v0) / dt; m.cause = cause
-    if (cible && reste - ds < .12 && m.v < .25 && !eteint) { m.v = 0; m.attente = cible.duree; m.servi = m.ici = cible; if (cible.unique) m.arrets = m.arrets.filter(a => a !== cible); this.signal('arret', m) }
+    if (cible && reste - ds < .12 && m.v < .25 && !eteint) { m.v = 0; m.attente = cible.duree; m.servi = m.ici = cible; if (cible.unique) m.arrets = m.arrets.filter(a => a !== cible); if (cible.nom === 'crochet' && m.crochet) this.quitter(m); else this.signal('arret', m) }
     if ((m.priorite || m.sonnant) && m.v > .1 && (m.cloche -= dt) <= 0) { m.cloche = 1.5; this.signal('cloche', m) }
     if (m.reste !== Infinity && (m.reste -= ds) <= .12 && m.v < .25) { this.ranger(m); return }
     if (m.bord && m.dir * m.s >= m.bord) { for (const p of [...m.tenues]) this.lacher(m, p); m.actif = false; m.v = 0; m.delai = m.intervalle; this.signal('sortie', m) }
@@ -172,13 +210,13 @@ export class Reseau {
   private ranger(m: Mobile) { for (const p of [...m.tenues]) this.lacher(m, p); m.actif = false; m.v = m.a = m.attente = 0; m.reste = Infinity; m.s = m.depart; m.servi = m.ici = null; this.signal('sortie', m) }
   /** une place libre dans la file, devant comme derriere, sans personne dessus */
   private place(m: Mobile, s: number): boolean {
-    const L = m.chemin.tour
+    const C = m.chemin, L = C.tour
     for (const o of this.mobiles) {
-      if (o === m || !o.actif || o.chemin !== m.chemin) continue
+      if (o === m || !o.actif || o.chemin !== C) continue
       const d = mod(o.s - s, L)
       if (d - m.avant - o.arriere < 1.5 || L - d - m.arriere - o.avant < o.vmax * o.vmax / (2 * o.frein) + 2) return false
     }
-    const p = m.chemin.point(s, this.q), J = this.joueur, l = m.avant + m.arriere + 2
+    const p = C.point(s, this.q), J = this.joueur, l = m.avant + m.arriere + 2
     if (J.la && J.y < 3 && Math.hypot(J.x - p.x, J.z - p.z) < l) return false
     for (let i = 0; i < this.n; i++) if (this.corps[i].y < 3 && Math.hypot(this.corps[i].x - p.x, this.corps[i].z - p.z) < l) return false
     return true
@@ -200,25 +238,38 @@ export class Reseau {
     for (const m of this.mobiles) if (m.heures && !this.fermee(m) && !(m.aQuai && this.coupure)) for (const h of m.heures) { const e = mod(h - avant, 24); if (e > 0 && e <= d) { this.partir(m); break } }
   }
   /** fait venir un rouleur de circuit au point de sa file le plus proche ; false s'il n'en a pas ou si le point est trop loin */
-  appeler(nom: string, x: number, z: number, duree = 40): boolean {
-    const m = this.mobiles.find(m => (m.nom === nom || m.nom.startsWith(nom + '_')) && m.heures !== null && m.chemin.tour > 0); if (!m || this.fermee(m)) return false
-    const C = m.chemin, L = C.tour; let s = 0, d = 1e9
-    for (let u = 0; u < L; u += .25) { const p = C.point(u, this.q), e = Math.hypot(p.x - x, p.z - z); if (e < d) { d = e; s = u } }
+  /** « crochet » : de la file jusqu'a la borne, hors des rails. « cache » : vrai la ou le joueur ne voit pas ; le rouleur y
+   *  est alors avance le long de sa file, a une trentaine de metres en amont, au lieu de faire tout le tour */
+  appeler(nom: string, x: number, z: number, duree = 40, o: { crochet?: P2[]; cache?: (x: number, z: number) => boolean } = {}): boolean {
+    const m = this.mobiles.find(m => (m.nom === nom || m.nom.startsWith(nom + '_')) && m.heures !== null && (m.crochet?.retour?.chemin ?? m.chemin).tour > 0); if (!m || this.fermee(m) || m.crochet?.retour) return false
+    const C = m.chemin, L = C.tour, crochet = o.crochet && o.crochet.length > 1 ? o.crochet : null, vise = crochet ? crochet[0] : { x, z }; let s = 0, d = 1e9
+    for (let u = 0; u < L; u += .25) { const p = C.point(u, this.q), e = Math.hypot(p.x - vise.x, p.z - vise.z); if (e < d) { d = e; s = u } }
     if (d > 40) return false
-    m.arrets = [...m.arrets.filter(a => !a.unique), { s, duree, nom: 'appel', unique: true }]
+    m.crochet = crochet ? { pts: crochet, duree } : null
+    m.arrets = [...m.arrets.filter(a => !a.unique), { s, duree: crochet ? .05 : duree, nom: crochet ? 'crochet' : 'appel', unique: true }]
     // elle va au point, puis rentre a son depart par la file
-    const de = m.actif ? m.s : m.depart, aller = mod(s - de, L)
+    let de = m.actif ? m.s : m.depart
+    if (o.cache && mod(s - de, L) > 45 && (!m.actif || o.cache(C.point(m.s, this.q).x, this.q.z))) for (let k = 24; k <= 160; k += 4) {
+      const u = mod(s - k, L), p = C.point(u, this.q)
+      if (!o.cache(p.x, p.z) || !this.place(m, u)) continue
+      for (const q of [...m.tenues]) this.lacher(m, q)
+      m.s = de = u; m.v = m.a = m.attente = m.du = 0; m.servi = m.ici = null; if (!m.actif) { m.actif = true; this.signal('entree', m) } break
+    }
+    const aller = mod(s - de, L), passe = mod(de - s, L)
     m.reste = aller + mod(m.depart - s, L); if (m.reste < aller + .5) m.reste += L
+    // sous les yeux du joueur et a peine depassee, elle revient sur ses pas plutot que de refaire le tour
+    if (m.actif && passe > .5 && passe < 40 && this.derriere(m) > passe + 1) { m.renonce = m.reste; m.recul = passe + 1; m.attente = 0; m.ici = null; let au = 1 + mod(m.depart - s, L); if (au < 1.5) au += L; m.reste = au - m.recul }
     if (!m.actif) m.du = 1
     else if (m.attente > 0 && m.ici?.unique) m.attente = 0
     return true
   }
   /** pour la sauvegarde */
-  etat() { return { v: 1, ferme: [...this.arretees], m: this.mobiles.map(m => [m.s, m.dir, m.v, m.attente, +m.actif, m.delai, m.reste === Infinity ? -1 : m.reste, m.du, m.servi ? m.servi.s : null, m.arrets.find(a => a.unique)?.s ?? null]) } }
+  etat() { return { v: 1, ferme: [...this.arretees], m: this.mobiles.map(m => { const r = m.crochet?.retour; if (r) return [r.s, 1, 0, 0, 1, m.delai, r.reste, 0, null, null]; return [m.s, m.dir, m.v, m.attente, +m.actif, m.delai, m.reste === Infinity ? -1 : m.reste, m.du, m.servi ? m.servi.s : null, m.arrets.find(a => a.unique)?.s ?? null] }) } }
   reprendre(e: any) {
     if (e?.v !== 1 || e.m?.length !== this.mobiles.length) return
     this.arretees = new Set(e.ferme); for (const z of this.zones) { z.tenants.clear(); z.annonce = z.avant = null }
     this.mobiles.forEach((m, i) => {
+      if (m.crochet?.retour) this.reprendreFile(m); m.crochet = null; m.recul = m.renonce = 0
       const [s, dir, v, attente, actif, delai, reste, du, servi, appel] = e.m[i]
       m.s = s; m.dir = dir; m.v = v; m.a = 0; m.attente = attente; m.actif = !!actif; m.delai = delai; m.reste = reste < 0 ? Infinity : reste; m.du = du; m.tenues.clear(); m.sonnerie = m.coups = 0
       m.arrets = m.arrets.filter(a => !a.unique); if (appel !== null) m.arrets = [...m.arrets, { s: appel, duree: 40, nom: 'appel', unique: true }]
