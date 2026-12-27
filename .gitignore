@@ -7,3 +7,4 @@ __pycache__/
 *.brut
 *.so
 .vite/
+jeu/sortie/

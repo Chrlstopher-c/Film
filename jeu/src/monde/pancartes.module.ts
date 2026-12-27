@@ -26,7 +26,7 @@ async function installer(jeu: Jeu): Promise<Module> {
   }
   const utiles = new Set<string>([...places.map(e => e.id), ...quartier.reserve, ...monde.pancartes.map(p => p.id), ...Object.values(variantes).flatMap(o => Object.values(o).flat())])
   for (const p of monde.pieces.values()) for (const a of p.ancres) if (a.genre === 'panneau') utiles.add((a as AncrePanneau).id)
-  const atlas = await composerAtlas(defs, utiles, { leger, densite: leger ? .7 : jeu.r.qualite === 'haute' ? .8 : .72, anisotropie: leger ? 2 : Math.min(8, jeu.moteur.rendu.capabilities.getMaxAnisotropy()), polices: jeu.r.base + 'polices/' })
+  const atlas = await composerAtlas(defs, utiles, { leger, densite: leger ? .7 : jeu.r.qualite === 'haute' || jeu.r.qualite === 'ultra' ? .8 : .72, anisotropie: leger ? 2 : Math.min(8, jeu.moteur.rendu.capabilities.getMaxAnisotropy()), polices: jeu.r.base + 'polices/' })
   const tAtlas = performance.now() - t0, aff = new Affichage(jeu.moteur.opaques, jeu.moteur.u, atlas, leger)
 
   // un cadre ou une platine du plan recoit le texte prevu a cet endroit

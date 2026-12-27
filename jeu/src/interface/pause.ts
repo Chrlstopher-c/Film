@@ -2,6 +2,17 @@
 import type { Jeu } from '../noyau/jeu'
 import { creer, type Ecran, type Pile, type Prise } from './pile'
 import { poserChoix } from './dialogues'
+import { garderImage, LIMITES } from '../noyau/image'
+import type { Carte } from '../noyau/carte'
+
+/** ce que l'application de bureau offre à la page (bureau/pont.cjs) ; absent dans un navigateur */
+const bureau = () => (window as unknown as { bureau?: { quitter(): void } }).bureau
+/** une phrase sous le nom de la carte quand elle n'est pas à la hauteur */
+function reproche(c: Carte): string {
+  if (c.genre === 'logicielle') return 'Rendu logiciel : la carte graphique ne sert pas. Mettez son pilote à jour, puis relancez.'
+  if (c.genre === 'integree') return 'Puce intégrée. S’il y a une carte dédiée : Windows, Paramètres, Système, Affichage, Graphiques, Performances élevées.'
+  return ''
+}
 
 export interface Reglages { volume: number; sensibilite: number; soustitres: 'grands' | 'normaux' | 'aucun'; inversion: boolean }
 const CLE = 'hautfourneau.reglages', SAUVE = 'hautfourneau.sauvegarde', REPRISE = 'hautfourneau.reprendre', QUALITE = 'hautfourneau.qualite'
@@ -35,9 +46,10 @@ export function ouvrirPause(jeu: Jeu, pile: Pile, r: Reglages, suites: Suites): 
   const fermer = () => { if (fait) return; fait = true; pile.retirer(ecran); if (!dejaEnPause) { jeu.pause = false; jeu.bus.dire('pause', false) } }
   const ecran: Ecran = { el, prises, i: 0, retour: fermer, pause: true }
   const dire = (nom: string, valeur: number | string | boolean) => { ecrire(CLE, JSON.stringify(r)); appliquer(jeu, r); suites.change(); jeu.bus.dire('reglage', { nom, valeur }) }
-  const rang = (nom: string, classe = '') => { const l = creer('div', 'ih-rang ' + classe); l.tabIndex = 0; l.setAttribute('aria-label', nom); const v = creer('div', 'ih-valeur'); l.append(creer('span', 'ih-nom', nom), v); corps.append(l); return { l, v } }
+  const image = creer('div', 'ih-reglages ih-image'); let ou = corps
+  const rang = (nom: string, classe = '') => { const l = creer('div', 'ih-rang ' + classe); l.tabIndex = 0; l.setAttribute('aria-label', nom); const v = creer('div', 'ih-valeur'); l.append(creer('span', 'ih-nom', nom), v); ou.append(l); return { l, v } }
   /** quelques crans : on clique un cran, ou gauche et droite */
-  const crans = <T extends string | boolean>(nom: string, choix: [T, string][], lit: () => T, met: (x: T) => void) => {
+  const crans = <T extends string | boolean | number>(nom: string, choix: [T, string][], lit: () => T, met: (x: T) => void) => {
     const { l, v } = rang(nom), B = choix.map(([x, t]) => { const b = creer('button', 'ih-cran', t); b.type = 'button'; b.tabIndex = -1; b.onclick = e => { e.stopPropagation(); met(x); montrer() }; v.append(b); return b })
     const montrer = () => B.forEach((b, i) => b.setAttribute('aria-pressed', String(choix[i][0] === lit())))
     const k = () => Math.max(0, choix.findIndex(c => c[0] === lit()))
@@ -53,8 +65,9 @@ export function ouvrirPause(jeu: Jeu, pile: Pile, r: Reglages, suites: Suites): 
   reglette('Sensibilité', .3, 2.5, .1, () => r.sensibilite, x => { r.sensibilite = x; dire('sensibilite', x) }, x => x.toFixed(1).replace('.', ','))
   crans('Sous-titres', [['aucun', 'Aucun'], ['normaux', 'Normaux'], ['grands', 'Grands']], () => r.soustitres, x => { r.soustitres = x; dire('soustitres', x) })
   crans('Regard vertical', [[false, 'Droit'], [true, 'Inversé']], () => r.inversion, x => { r.inversion = x; dire('inversion', x) })
+  ou = image; image.append(creer('h3', 'ih-nom', 'Image'))
   const qualite = () => jeu.r.qualite
-  crans('Qualité', [['legere', 'Légère'], ['moyenne', 'Moyenne'], ['haute', 'Haute']], qualite, x => {
+  crans('Qualité', [['legere', 'Légère'], ['moyenne', 'Moyenne'], ['haute', 'Haute'], ['ultra', 'Ultra']], qualite, x => {
     if (x === jeu.r.qualite) return
     poserChoix(pile, 'Changer la qualité recharge le quartier.', ['Recharger maintenant'], 'Revenir').then(k => {
       if (k !== 0) return
@@ -64,6 +77,19 @@ export function ouvrirPause(jeu: Jeu, pile: Pile, r: Reglages, suites: Suites): 
       if (u.href === location.href) location.reload(); else location.href = u.href
     })
   })
+  const I = jeu.image, note = (nom: string, valeur: number | boolean) => { garderImage(I); jeu.bus.dire('reglage', { nom, valeur }); suivre() }
+  reglette('Échelle de rendu', 50, 200, 5, () => Math.round(I.echelle * 100), x => { if (x / 100 === I.echelle) return; I.echelle = x / 100; note('echelle', I.echelle) }, x => x + '\u00a0%')
+  crans('Résolution dynamique', [[true, 'Oui'], [false, 'Non']], () => I.dynamique, x => { I.dynamique = x; note('dynamique', x) })
+  crans('Images par seconde', LIMITES.map(n => [n, n ? String(n) : 'Sans limite'] as [number, string]), () => I.limite, x => { I.limite = x; note('limite', x) })
+  reglette('Champ de vision', 45, 90, 1, () => I.champ, x => { I.champ = x; note('champ', x) }, x => x + '°')
+  // la carte vraiment utilisée, et la taille d'image qu'elle calcule en ce moment
+  const fiche = creer('div', 'ih-carte'), taille = creer('p'); let suivre = () => { }
+  if (jeu.carte) {
+    fiche.append(creer('p', '', 'Carte graphique : ' + jeu.carte.nom), taille); const mal = reproche(jeu.carte); if (mal) { const p = creer('p', 'ih-reproche', mal); p.setAttribute('role', 'alert'); fiche.append(p) }
+    image.append(fiche)
+  }
+  suivre = () => { const m = jeu.moteur; taille.textContent = `Image calculée : ${m.L} × ${m.H}` + (jeu.resolution && jeu.resolution.cran ? ` (dynamique : ${Math.round(jeu.resolution.facteur * 100)}\u00a0%)` : '') }
+  suivre()
   const actions = creer('div', 'ih-actions')
   const bouton = (texte: string, f: () => void, classe = '') => { const b = creer('button', 'ih-bouton ' + classe, texte); b.type = 'button'; actions.append(b); boutons.push({ el: b, activer: f }); return b }
   bouton('Reprendre', fermer, 'ih-principal')
@@ -74,10 +100,13 @@ export function ouvrirPause(jeu: Jeu, pile: Pile, r: Reglages, suites: Suites): 
   const reprise = bouton('Reprendre la dernière sauvegarde', () => { jeu.services.sequences?.passer(); if (charger(jeu)) { suites.reprise(); fermer() } })
   if (!jeu.services.recit || !lire(SAUVE)) { reprise.disabled = true; boutons.pop() }
   bouton('Recommencer à 5 h 40', () => { poserChoix(pile, 'La sauvegarde sera effacée.', ['Recommencer à 5 h 40'], 'Revenir').then(k => { if (k !== 0) return; effacee = true; ecrire(SAUVE, null); location.reload() }) })
+  if (bureau()) bouton('Quitter le jeu', () => { sauvegarder(jeu); bureau()!.quitter() })
   prises.unshift(...boutons)
   tole.append(creer('h2', '', 'Arrêt'))
   if (o) { const p = creer('p', 'ih-bon'); p.append(creer('b', '', o.titre), ' ', o.texte); tole.append(p) }
-  tole.append(actions, corps, creer('p', 'ih-pied ih-touches', 'ZQSD ou WASD\u00a0marcher · Maj\u00a0courir · E\u00a0agir · V\u00a0vue · Tab\u00a0ou\u00a0L\u00a0livret · P\u00a0arrêt'))
+  const colonnes = creer('div', 'ih-colonnes'), gauche = creer('div'); gauche.append(actions, corps); colonnes.append(gauche, image)
+  tole.classList.add('ih-large')
+  tole.append(colonnes, creer('p', 'ih-pied ih-touches', 'ZQSD ou WASD\u00a0marcher · Maj\u00a0courir · E\u00a0agir · V\u00a0vue · Tab\u00a0ou\u00a0L\u00a0livret · P\u00a0arrêt'))
   el.append(tole)
   if (!dejaEnPause) { jeu.pause = true; jeu.bus.dire('pause', true) }
   pile.ouvrir(ecran)

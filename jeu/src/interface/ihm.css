@@ -119,6 +119,16 @@
 .ih-pied{margin:.8em 0 0;padding:0 1.2em;text-align:center;font:500 .85em IhCondense,'Arial Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .ih-fermer{align-self:center;flex:none;margin-top:.9em;padding:.4em 1.8em;font:700 1.05em IhCondenseGras,sans-serif!important;letter-spacing:.14em;text-transform:uppercase}
 .ih-menu{width:min(100%,32em);overflow:auto}
+.ih-menu.ih-large>*{flex:none}
+.ih-image h3{margin:.6em 0 0;padding:0 .5em .15em;border-bottom:.14em solid #3f2c10}
+.ih-carte{margin-top:.5em;padding:.45em .7em;font:500 .9em/1.3 IhCondense,'Arial Narrow',sans-serif;letter-spacing:.04em;color:#f0e1ba;background:linear-gradient(#2e251a,#1a140d);box-shadow:inset 0 0 0 .1em #8d6c30}
+.ih-carte p{margin:0;overflow-wrap:anywhere}
+.ih-carte .ih-reproche{margin-top:.35em;padding:.3em .5em;color:#fff0e8;background:#7a1d0c}
+@media (min-width:920px){
+.ih-menu.ih-large{width:min(100%,58em)}
+.ih-colonnes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 1.6em;align-items:start}
+.ih-image h3{margin-top:0}
+}
 .ih-bon{margin:0 0 .8em;text-align:center;line-height:1.3}
 .ih-actions{display:flex;flex-direction:column;gap:.5em;margin-bottom:.9em}
 .ih-bouton{padding:.45em 1em;font:700 1.05em IhCondenseGras,'Arial Narrow',sans-serif!important;letter-spacing:.1em;text-transform:uppercase;flex:none}
@@ -156,10 +166,10 @@
 .ih-doigt.ih-couche .ih-avis{max-width:30vw}
 .ih-doigt .ih-touches{display:none}
 @media (max-height:540px) and (min-width:620px){
-.ih-menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 1.2em;align-content:start;width:min(100%,46em);padding-top:1em;padding-bottom:1em}
-.ih-menu h2,.ih-menu .ih-bon,.ih-menu .ih-pied{grid-column:1/-1}
+.ih-menu{padding-top:1em;padding-bottom:1em}
 .ih-menu h2{font-size:1.5em;margin-bottom:.2em}
-.ih-menu .ih-actions{margin:0;justify-content:center}
+.ih-colonnes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 1.2em;align-items:start}
+.ih-menu.ih-large{width:min(100%,54em)}
 }
 /* telephone debout : l'ordre de travail cede la place a l'invite */
 .ih-doigt.ih-etroit:not(.ih-couche) .ih-invite.ih-vu~.ih-ordre{opacity:0;visibility:hidden}

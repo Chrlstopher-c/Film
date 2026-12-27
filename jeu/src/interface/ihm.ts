@@ -226,6 +226,8 @@ export class Interface implements Ihm {
   }
   avancer(dt: number) {
     const jeu = this.jeu, maintenant = performance.now(), reel = Math.min(.1, (maintenant - this.dernierPouls) / 1000); this.dernierPouls = maintenant
+    // le champ de vision choisi ; une séquence garde sa focale
+    const k = jeu.moteur.camera; if (!jeu.r.auto && !jeu.cameraTenue && !jeu.services.sequences?.enCours && k.fov !== jeu.image.champ) { k.fov = jeu.image.champ; k.updateProjectionMatrix() }
     if (!this.pretFait && !jeu.r.auto) this.pret()
     // les textes attendent pendant l'arret ; en essai pilote, le temps simule fait foi
     const arrete = this.pile.ecrans.some(e => e.pause), pas = arrete || !this.commence && !jeu.r.auto ? 0 : dt > 0 ? dt : reel
