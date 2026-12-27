@@ -319,6 +319,8 @@ export default {
 
     // ---------------- les gestes du 0417
     const corps = () => jeu.services.corps
+    /** jetons de la main a la main : par le corps s'il sait le faire, sinon directement dans la poche */
+    const encaisser = (jetons: number, motif: string) => { const C = corps(); if (!C) return; if (C.crediter) C.crediter(jetons, motif); else C.jetons += jetons }
     const avis = (texte: string, genre: 'info' | 'dette' | 'gain' | 'danger' = 'info') => jeu.bus.dire('avis', { texte, genre })
     const son = (nom: string, p: THREE.Vector3, volume = 1) => jeu.services.son?.jouer(nom, p, volume)
     const dist = (x: number, z: number) => Math.hypot(x - jeu.joueur.pos.x, z - jeu.joueur.pos.z)
@@ -363,9 +365,10 @@ export default {
         else if (c.action === 'eco_tiroir') {
           if (!eco.ouvrirTiroir(i)) return
           son('choc_tole', jeu.joueur.pos, .6)
-          const C = corps(); if (C) C.jetons += 2
+          encaisser(2, 'laiton d’un moule-nid')
+          const C = corps()
           if (vuParLHuissier()) { C?.payer(3, 'tiroir de nid forcé'); avis('L’Huissier a vu le tiroir ouvert : 3 th d’amende.', 'dette') } else avis('Un kilo de laiton trié : 2 th. Aucun rat neuf avant demain.', 'gain')
-        } else if (c.action === 'eco_caisse') { jourCaisse.j = eco.jour; corps()?.payer(2, 'caisse à la scolopendre'); eco.troncons++; arret = 20; son('verin_course', posScolo); avis('La scolopendre prend la caisse. Un tronçon de l’Artère rhabillé de laine.', 'dette') }
+        } else if (c.action === 'eco_caisse') { if (corps()?.peutPayer?.(2) === false) { avis('Une caisse coûte 2 th. Ni jeton ni crédit.', 'danger'); return } jourCaisse.j = eco.jour; corps()?.payer(2, 'caisse à la scolopendre'); eco.troncons++; arret = 20; son('verin_course', posScolo); avis('La scolopendre prend la caisse. Un tronçon de l’Artère rhabillé de laine.', 'dette') }
       }),
     ]
     function tenirLeGeste(dt: number) {
@@ -381,7 +384,8 @@ export default {
       else {
         const mm = eco.gratter(f); if (!mm) return
         jeu.services.particules?.bouffee(v.set(f.x, f.y - .3, f.z), 'suie', 1, N[g.i])
-        const C = corps(); if (C) C.jetons += .2
+        encaisser(.2, 'sel gratté')
+        const C = corps()
         if (vuParLHuissier()) { C?.payer(600, 'croûte grattée'); avis('L’Huissier a vu la raclette : 600 th au livret.', 'dette') } else avis('Un seau de sel : 0,2 th. La paroi est amincie.', 'gain')
       }
     }
@@ -413,6 +417,20 @@ export default {
       sauver: () => eco.sauver(), charger: s => eco.charger(s),
     }
     jeu.services.ecosysteme = service
+    ;(jeu.services.sauvables ??= {}).ecosysteme = {
+      etat: () => ({ eco: eco.sauver(), caisse: jourCaisse.j, vues: [...vues], repare: [...repare].filter(([, ex]) => ex.visible).map(([i, ex]) => [i, ex.lot.piece === pieceRep ? 1 : 0]) }),
+      reprendre(e: any) {
+        if (!e?.eco) return
+        eco.charger(e.eco); jourCaisse.j = e.caisse ?? -1; vues.clear(); for (const i of e.vues ?? []) vues.add(i)
+        // ce que l'etat ne garde pas est refait : traces de reparation, sorties en cours, jets, croutes, places des phalenes
+        for (const ex of repare.values()) ex.lot.retirer(ex)
+        repare.clear(); for (const [i, c] of e.repare ?? []) marquer(i, !!c)
+        for (const s of sorties.values()) { s.ex.visible = false; s.ex.lot.retirer(s.ex) }
+        sorties.clear(); if (geste) { geste = null; jeu.services.ihm?.invite(null) }
+        for (const b of phalenes) { b.cible = -9; b.chemin.length = 0; b.i = 0 }
+        tailles.fill(-1); tic = 0; souffler(); croutes(); proposer()
+      },
+    }
     souffler(); croutes(); proposer()
 
     return {

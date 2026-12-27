@@ -57,7 +57,7 @@ export function accueil(base = './'): Accueil {
   try { const d = JSON.parse(localStorage.getItem('hautfourneau.sauvegarde') ?? '{}')?.corps?.doit / 1000; if (d >= 0) du = d } catch { /* pas de partie gardee */ }
   const doigt = matchMedia('(pointer: coarse)').matches, el = document.createElement('div')
   el.id = 'hf-accueil'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Hautfourneau')
-  el.innerHTML = `<h1>HAUTFOURNEAU</h1><p class="compte">Matricule 0417. Dû : ${du.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} th.</p><div class="conduite"></div>${cadran()}<p class="quoi" aria-live="polite">La pression monte.</p><div class="socle"><button type="button">Entrer</button></div><p class="aide">${doigt ? 'Pouce gauche : marcher. Pouce droit : regarder.' : 'ZQSD ou WASD : marcher. Maj : courir. E : agir. V : vue. Tab : livret. P : arrêt.'}</p>`
+  el.innerHTML = `<h1>HAUTFOURNEAU</h1><p class="compte">Matricule 0417. Dû : ${du.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} th.</p><div class="conduite"></div>${cadran()}<p class="quoi" aria-live="polite">La pression monte.</p><div class="socle"><button type="button">Entrer</button></div><p class="aide">${doigt ? 'Pouce gauche : marcher. Pouce droit : regarder.' : 'ZQSD ou WASD : marcher. Maj : courir. E : agir. V : vue. Tab ou L : livret. P : arrêt.'}</p>`
   document.body.appendChild(el)
   const aiguille = el.querySelector('.aiguille') as SVGGElement, quoiEl = el.querySelector('.quoi') as HTMLElement, bouton = el.querySelector('button') as HTMLButtonElement
   let ouvert = true, haut = 0, promesse: Promise<void> | null = null, fini: (() => void) | null = null

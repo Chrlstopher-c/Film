@@ -7,8 +7,8 @@ import type { CorpsJoueur } from './lois.ts'
 
 /** sous ce seuil, le poste injecte : la règle de tous (vie/poste.ts) */
 export const SEUIL_VAPEUR = 0.8
-/** on ne rend une caisse que presque vide ; le soir, de quoi tenir la nuit à 12 W (K-E11) */
-export const seuilCaisse = (heure: number) => heure >= 18 || heure < 4 ? 0.4 : 0.15
+/** on ne rend une caisse que presque vide ; au retour du quart, de quoi tenir la veille à 12 W (K-E11) */
+export const seuilCaisse = (heure: number) => heure >= 5 && heure < 12 ? 0.5 : 0.15
 const muet = () => { }
 export const creerRue = (): Rue => ({ id: 0, nom: '', vanneOuverte: true, veine: 10, capillaire: 4, tension: 110, lumiere: 1, temperatureAlcove: 20 })
 export const ETAPES: Record<string, string> = { adossement: 'dos à la borne', livret: 'livret dans la tirette', lecture_cadrans: 'le postier lit vos cadrans', saisie_caisse: 'prise de la caisse', deverrouillage: 'verrou de batterie', extraction: 'caisse sortie', noria: 'le râtelier tourne', brossage: 'cornes brossées', epreuve: 'caisse éprouvée', amenee: 'caisse amenée', engagement: 'caisse engagée', lance: 'la lance descend', temps_bas: 'la pression monte', contact: 'couteau enclenché', graissage_cornes: 'graissage', temps_haut: 'dernier temps', fermeture: 'lance relevée', poincon: 'poinçon', purge: 'purge', retrait: 'retrait', depart: 'décrochez' }

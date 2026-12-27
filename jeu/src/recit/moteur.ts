@@ -1,7 +1,7 @@
 // Moteur du récit : des étapes, une file d'effets, des histoires de rue. Aucun accès direct au jeu : tout passe par l'hôte.
 import type { ActeurVoulu, Chapitre, CibleRecit, Cond, Effet, Etape, Histoire, Hote, LigneDoc, Objectif, P3, Scenario, Textes, Val } from './types.ts'
 
-export interface Etat { v: 1; chapitre: string; etape: string; drapeaux: Record<string, Val>; compte: { dette: number; avoir: number }; faites: string[]; chaleur: number; corps?: unknown }
+export interface Etat { v: 1; chapitre: string; etape: string; drapeaux: Record<string, Val>; compte: { dette: number; avoir: number }; faites: string[]; chaleur: number; corps?: unknown; autres?: Record<string, unknown>; /** posés par la sauvegarde : entrée d’étape déjà jouée, compte en cours, heure, place [x, y, z, cap°] */ joue?: boolean; n?: number; heure?: number; pos?: number[] }
 interface Attente { t?: number; limite?: number; promesse?: boolean; fini?: boolean; valeur?: number; suite?: (v?: number) => void; rappel?: () => void }
 type Phase = 'entree' | 'jeu' | 'sortie'
 
@@ -15,7 +15,8 @@ export class Recit {
   private sc: Scenario; private tx: Textes; private hote: Hote
   private ici!: [Chapitre, Etape]; private file: Effet[] = []; private attente: Attente | null = null; private phase: Phase = 'entree'; private tour = 0
   private fond: string[][] = []; private fondT = 0
-  private m = { t: 0, n: 0, agi: false, charge: false, ouvert: false, cycle: -1, lance: -1, ratees: 0, dernier: -9, tenu: 0 }
+  private m = { t: 0, n: 0, agi: false, charge: false, ouvert: false, cycle: -1, lance: -1, ratees: 0, dernier: -9, tenu: 0, haut: 0 }
+  /** un effet de l’étape a déjà été exécuté ; dernière sauvegarde prise à un moment rejouable */ private entame = false; private repere = ''
   private coupe = false; private brume = 0; private enHistoire = false; private enScene = new Map<string, ActeurVoulu>(); private veille = 0; private paliersFroid = 1
 
   constructor(sc: Scenario, tx: Textes, hote: Hote) { this.sc = sc; this.tx = tx; this.hote = hote; this.etat = this.neuf() }
@@ -38,12 +39,21 @@ export class Recit {
     while (e.si && !this.vrai(e.si)) { const n = c.etapes[c.etapes.indexOf(e) + 1]; if (!n) break; e = n }
     this.entrer(e.id, true)
   }
-  sauver() { return JSON.stringify({ ...this.etat, corps: this.hote.corpsEtat() }) }
+  /** jamais au milieu d’une file d’effets : la rejouer ferait payer deux fois. On rend alors le dernier repère. '' avant le départ */
+  sauver() {
+    if (!this.demarre) return ''
+    const joue = this.phase === 'jeu' && !this.attente && !this.file.length && !this.enHistoire
+    if (!joue && !(this.phase === 'entree' && !this.entame)) return this.repere
+    const p = this.hote.pos()
+    return this.repere = JSON.stringify({ ...this.etat, ...(joue ? { joue, n: this.m.n, pos: [p[0], p[1], p[2], this.hote.cap()] } : {}), heure: this.hote.heure(), corps: this.hote.corpsEtat(), autres: this.hote.autresEtat() })
+  }
   charger(s: string) {
     try {
       const e = JSON.parse(s) as Etat; if (e?.v !== 1 || !this.trouver(e.etape)) return
-      const { corps, ...reste } = e; this.etat = { ...this.neuf(), ...reste }; if (corps) this.hote.corpsReprendre(corps)
-      this.demarre = true; this.entrer(e.etape, true)
+      const { corps, autres, joue, n, heure, pos, ...reste } = e; this.etat = { ...this.neuf(), ...reste }; if (corps) this.hote.corpsReprendre(corps)
+      // avant d'entrer : l'entrée de l'étape sauve aussitôt
+      this.hote.autresReprendre(autres ?? {})
+      this.demarre = true; this.entrer(e.etape, true, { joue, n, heure, pos })
     } catch (x) { console.warn('récit : sauvegarde illisible', x) }
   }
   nouveau() { this.etat = this.neuf(); this.demarre = true; this.entrer(this.etat.etape, false) }
@@ -56,26 +66,26 @@ export class Recit {
   private lieu(n: string): P3 { const l = this.sc.lieux[n]; if (!l) { console.warn('récit : lieu inconnu', n); return [0, 0, 0] } return l.pos as P3 }
   private distance(n: string) { const a = this.hote.pos(), b = this.lieu(n); return Math.abs(a[1] - b[1]) > 3 ? 1e9 : Math.hypot(a[0] - b[0], a[2] - b[2]) }
 
-  private entrer(id: string, reprise: boolean) {
+  private entrer(id: string, reprise: boolean, r: Pick<Etat, 'joue' | 'n' | 'heure' | 'pos'> = {}) {
     let t = this.trouver(id); if (!t) return
     for (let i = 0; i < 90 && t[1].si && !this.vrai(t[1].si); i++) t = this.trouver(this.suivante(t[1].id))!
     const [c, e] = t; this.ici = t; this.etat.chapitre = c.id; this.etat.etape = e.id; this.etat.drapeaux.jours = c.jours; this.tour++
-    this.file = []; this.fond = []; this.fondT = 0; this.attente = null; this.enHistoire = false; this.enScene.clear(); this.phase = 'entree'
-    this.m = { t: 0, n: 0, agi: false, charge: false, ouvert: false, cycle: -1, lance: -1, ratees: 0, dernier: -9, tenu: 0 }
-    const h = this.hote; let heure = e.decor?.heure
+    this.file = []; this.fond = []; this.fondT = 0; this.attente = null; this.enHistoire = false; this.enScene.clear(); this.phase = r.joue ? 'jeu' : 'entree'; this.entame = false
+    this.m = { t: 0, n: r.joue ? r.n ?? 0 : 0, agi: false, charge: false, ouvert: false, cycle: -1, lance: -1, ratees: 0, dernier: -9, tenu: 0, haut: 0 }
+    const h = this.hote; let heure = r.heure ?? e.decor?.heure
     if (reprise) {
       const k = c.etapes.indexOf(e); for (let i = k; i >= 0 && heure === undefined; i--) heure = c.etapes[i].decor?.heure
       heure ??= this.sc.depart.heure
       // on repose le joueur au lieu de l'étape d'avant, pour qu'un « atteindre » reste à faire
       const avant = c.etapes.slice(0, k).reverse().find(x => !x.si || this.vrai(x.si)), nom = e.fin.atteindre ? avant?.lieu ?? (c === this.sc.chapitres[0] ? 'depart' : 'carrefour') : e.lieu
-      h.teleporter(this.lieu(nom), this.sc.lieux[nom]?.cap ?? 0)
+      if (r.pos) h.teleporter([r.pos[0], r.pos[1], r.pos[2]], r.pos[3] ?? 0); else h.teleporter(this.lieu(nom), this.sc.lieux[nom]?.cap ?? 0)
     }
     if (heure !== undefined) h.fixerHeure(heure)
     const coupure = e.decor?.coupure ?? c.decor.coupure ?? false, purge = e.decor?.purge ?? c.decor.purge ?? 0
     if (coupure !== this.coupe) { this.coupe = coupure; h.coupure(coupure) }
     if (purge !== this.brume) { this.brume = purge; h.purge(purge) }
     this.regler()
-    this.file.push(...(e.entree ?? []))
+    if (!r.joue) this.file.push(...(e.entree ?? []))
     this.compterCaisses(); this.publier(); this.cibler(); this.peupler(); h.sauver(this.sauver()); h.etape(e.id)
   }
   private regler() { const e = this.courant()[1]; this.hote.allure((this.etat.drapeaux.boiteux ? .68 : 1) * (this.m.charge ? e.fin.porter?.allure ?? 1 : 1)) }
@@ -85,7 +95,14 @@ export class Recit {
     if (f.porter) lieu = this.m.charge || this.hote.vrais() ? f.porter.vers : f.porter.de
     if (f.rythme) lieu = f.rythme.lieux[this.hote.vrais() ? this.visee(f.rythme) : Math.max(0, this.m.cycle) % f.rythme.lieux.length]
     const p = this.lieu(lieu), compte = f.rythme ?? f.porter ?? f.repeter
-    this.objectif = { titre: e.objectif[0], texte: e.objectif[1] + (compte && this.phase === 'jeu' ? ` (${this.m.n} sur ${compte.n})` : ''), pos: { x: p[0], y: p[1], z: p[2] } }
+    let suite = ''
+    if (this.phase === 'jeu') {
+      // ce qui se compte se voit : sinon on attend ou l’on gèle sans le savoir
+      if (compte) suite = ` (${this.m.n} sur ${compte.n})`
+      else if (f.immobile) suite = ` (${Math.floor(this.m.tenu)} s sur ${f.immobile.duree})`
+      if (e.froid) suite += ` Joints : ${Math.ceil(this.etat.chaleur * 10) * 10} %.`
+    }
+    this.objectif = { titre: e.objectif[0], texte: e.objectif[1] + suite, pos: { x: p[0], y: p[1], z: p[2] } }
     this.hote.objectif(this.objectif)
   }
 
@@ -247,7 +264,10 @@ export class Recit {
     if (f.porter) return m.n >= f.porter.n
     if (f.immobile) {
       const i = f.immobile, tient = this.distance(i.lieu) < (i.rayon ?? 2.4) && this.hote.vitesse() < .15, avant = Math.floor(m.tenu)
-      m.tenu = tient ? m.tenu + dt : Math.max(0, m.tenu - dt * 2); const n = Math.floor(m.tenu); if (n > avant) this.palier(n)
+      m.tenu = tient ? m.tenu + dt : Math.max(0, m.tenu - dt * 2); const n = Math.floor(m.tenu)
+      // une réplique déjà dite ne se redit pas quand on a bougé puis repris
+      if (n > m.haut) { m.haut = n; this.palier(n) }
+      if (n !== avant) this.publier()
       return m.tenu >= i.duree
     }
     if (f.temps !== undefined) return m.t >= f.temps
@@ -274,6 +294,7 @@ export class Recit {
     if (pres && c > .8) this.paliersFroid = 1
     if (c <= 0) { this.payer(f.cout, f.motif); c = .5; this.paliersFroid = 1 }
     this.etat.chaleur = c
+    if (Math.ceil(c * 10) !== Math.ceil(avant * 10)) this.publier()
   }
 
   private possible(h: Histoire) { return !this.etat.faites.includes(h.id) && (!h.si || this.vrai(h.si)) && (!h.heure || dansHeures(this.hote.heure(), h.heure)) }
@@ -303,7 +324,7 @@ export class Recit {
       else { a.t! -= dt; if (a.t! > 0) return; this.attente = null }
       if (this.attente) return
     }
-    for (let i = 0; i < 200 && this.file.length && !this.attente; i++) this.executer(this.file.shift()!)
+    for (let i = 0; i < 200 && this.file.length && !this.attente; i++) { this.entame = true; this.executer(this.file.shift()!) }
     if (this.attente || this.file.length) return
     const e = this.ici[1]
     if (this.enHistoire) { this.enHistoire = false; this.hote.sauver(this.sauver()); this.peupler() }

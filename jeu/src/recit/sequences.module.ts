@@ -40,7 +40,8 @@ class Lecteur {
   private cam: THREE.Vector3[] = []; private vise: THREE.Vector3[] = []; private c = new THREE.Vector3(); private v = new THREE.Vector3(); private w = new THREE.Vector3(); private bruit = new THREE.Vector3(); private secousse = 0
   private zones: number[][] = []; private vol: { lampes: Uint8Array; fumee: Uint8Array } | null = null; private charges = new Map<Exemplaire, number>(); private veilles = new Map<any, any>()
   private braises: Etincelle[] = []; private ib = 0; private volets: { blancs: Exemplaire[]; noirs: Exemplaire[]; images: string[][]; lampe: Source } | null = null
-  private bouton: HTMLButtonElement | null = null; private touche = (e: KeyboardEvent) => { if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); this.passer() } }
+  private bouton: HTMLButtonElement | null = null; private touche = (e: KeyboardEvent) => { if (e.code === 'Escape' && !this.jeu.pause) { e.preventDefault(); e.stopImmediatePropagation(); this.passer() } }
+  private invitation = false
   constructor(private jeu: Jeu) { }
 
   liste() { return Object.entries(DEF.sequences).map(([id, s]) => ({ id, titre: s.titre, duree: dureeDe(s) })) }
@@ -131,7 +132,10 @@ class Lecteur {
     for (const [n, d] of Object.entries(s.acteurs ?? {})) if (this.utile(d)) this.creer(n, d, pieces.get(n))
     this.lampesSeq = this.allumer(s.lampes)
     const ihm = jeu.services.ihm; if (ihm) ihm.cinema(true)
-    this.bouton = document.createElement('button'); this.bouton.textContent = 'Passer (Échap)'; this.bouton.style.cssText = 'position:fixed;right:18px;bottom:16px;z-index:50;pointer-events:auto;background:#140f0bcc;color:#d9cba8;border:1px solid #8a6a34;padding:7px 14px;font:13px serif;cursor:pointer'; this.bouton.onclick = () => this.passer(); (ihm?.racine ?? document.body).appendChild(this.bouton)
+    // l'interface porte l'invite « Passer » ; sans elle, un bouton à nous
+    this.invitation = !!ihm
+    if (ihm) this.inviter()
+    else { this.bouton = document.createElement('button'); this.bouton.textContent = 'Passer (Échap)'; this.bouton.style.cssText = 'position:fixed;right:18px;bottom:16px;z-index:50;pointer-events:auto;background:#140f0bcc;color:#d9cba8;border:1px solid #8a6a34;padding:7px 14px;font:13px serif;cursor:pointer'; this.bouton.onclick = () => this.passer(); document.body.appendChild(this.bouton) }
     addEventListener('keydown', this.touche, true)
     jeu.bus.dire('sequence', { id, debut: true })
     this.i = 0; this.t = 0; this.total = 0; this.ouvrir(0); this.appliquer(0)
@@ -149,7 +153,14 @@ class Lecteur {
     jeu.cameraTenue = a.tenue; jeu.joueur.bloque = a.bloque; jeu.joueur.ex.visible = a.visible
     jeu.magasin.loin = a.loin; this.porteeBrume(a.porteeBrume); m.exposition = a.expo; m.expoAuto = a.auto; m.cle = a.cle; m.halo = a.halo; m.voile = a.voile; m.bande = a.bande
     c.fov = a.fov; c.position.copy(a.pos); c.quaternion.copy(a.quat); c.up.copy(a.haut); c.updateProjectionMatrix(); m.couper()
+    if (this.invitation) { jeu.services.ihm?.invite(null); this.invitation = false }
     jeu.services.ihm?.cinema(false)
+  }
+
+  /** redite à chaque image : un autre module peut avoir effacé l'invite */
+  private inviter() {
+    const ihm = this.jeu.services.ihm; if (!ihm) return
+    ihm.invite('Passer', ihm.racine.dataset.mode === 'manette' ? 'Start' : 'Échap')
   }
 
   /** éclaire comme à l'heure demandée, sans la changer pour le reste du monde : la simulation n'a pas à rejouer sa journée */
@@ -234,7 +245,8 @@ class Lecteur {
     if (c) { f.ta += dt * k; f.ta = c.boucle ? f.ta % c.duree : Math.min(f.ta, c.duree - 1e-3); f.ex.ta = f.ta }
     if (f.foule) {
       // le figurant de la foule est tenu à la même place, pour ses lampes comme pour son corps
-      const a = f.foule as any; a.pos.copy(f.pos); a.cap = f.cap; a.bx = a.cx = f.pos.x; a.by = a.cy = f.pos.y; a.bz = a.cz = f.pos.z; a.taille = f.echelle.y
+      if (f.foule.placer) f.foule.placer(f.pos, f.cap, f.echelle.y)
+      else { const a = f.foule as any; a.pos.copy(f.pos); a.cap = f.cap; a.bx = a.cx = f.pos.x; a.by = a.cy = f.pos.y; a.bz = a.cz = f.pos.z; a.taille = f.echelle.y }
     }
     this.placer(f)
   }
@@ -434,7 +446,10 @@ class Lecteur {
 
   avancer(dt: number) {
     if (!this.enCours || !this.av || !this.plan) return
-    if (this.jeu.entrees.presse('Escape')) { this.passer(); return }
+    const e = this.jeu.entrees
+    // au doigt, toucher l'invite de l'interface vaut un appui sur E
+    if (!this.jeu.pause && (e.presse('Escape') || this.invitation && this.jeu.services.ihm?.racine.dataset.mode === 'doigt' && e.presse('KeyE'))) { this.passer(); return }
+    if (this.invitation) this.inviter()
     this.t += dt; this.secousse = Math.max(0, this.secousse - dt * 2.2)
     let change = false
     while (this.t >= this.plan.duree) {
@@ -450,7 +465,7 @@ class Lecteur {
 const module_: Definition = {
   nom: 'sequences', ordre: 90,
   installer(jeu) {
-    const L = new Lecteur(jeu); ;(window as any).__lec = L
+    const L = new Lecteur(jeu)
     const service: LecteurSequences = { get enCours() { return L.enCours }, jouer: id => L.jouer(id), passer: () => L.passer(), liste: () => L.liste(), verifier: id => L.verifier(id), etat: () => L.etat() }
     jeu.services.sequences = service
     return { nom: 'sequences', avancer: dt => L.avancer(dt), fermer: () => L.passer() }

@@ -59,6 +59,16 @@ export default {
     jeu.services.vie = vie
     jeu.services.foule = foule
     foule.tenirPostes()
+    // la sauvegarde du recit emporte la simulation entiere : reserves, livrets, files, vannes
+    ;(jeu.services.sauvables ??= {}).foule = {
+      etat: () => ({ v: 1, vie: vie.sauver() }),
+      reprendre(e: any) {
+        if (e?.v !== 1) return
+        vie.charger(e.vie)
+        heure = jeu.jour.heure = vie.horloge.heure
+        foule.replacer()
+      },
+    }
     // chacun est a sa place des la premiere image
     foule.avancer(0)
 
@@ -85,7 +95,7 @@ export default {
         foule.avancer(dt)
         betes.avancer(dt)
       },
-      fermer() { foule.retablir() },
+      fermer() { foule.retablir(); delete jeu.services.sauvables?.foule },
     }
   },
 } satisfies Definition

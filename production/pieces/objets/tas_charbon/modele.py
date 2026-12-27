@@ -16,13 +16,15 @@ PICS = ((-54., 58., 85., .80), (28., 48., 54., .95), (-66., 10., 34., 1.0))   # 
 def pente(x, y):
     h = max(H-.64*math.hypot((x-px)/ax, y-py) for px, py, H, ax in PICS)
     h += 5.0*math.sin(x*.071+1.3)*math.sin(y*.093+.4)+2.6*math.sin(x*.19+y*.11)+1.6*math.sin(y*.27-x*.13+2.)
-    return min(h, (x+122)*.95, (108-x)*.85, (y+60)*.9)
+    # le pied du tas ondule : des coulées et des rentrées, jamais un bord tiré au cordeau
+    return min(h, (x+117+7*math.sin(y*.11+2.)+4*math.sin(y*.29))*.95, (106-x+6*math.sin(y*.13)+3*math.sin(y*.37+1.))*.85, (y+55+11*math.sin(x*.064+2.4)+6*math.sin(x*.17))*.9)
 def saignee(x, y):
     """plancher de la pelletée : plat devant, taillé raide au fond et sur les bords"""
     return 3.5+max(0., y-6)*1.55+max(0., abs(x-BX-(y-6)*.08)-20)*1.5
 def haut(x, y):
     h = pente(x, y)
     if y < 40: h = min(h, saignee(x, y))
+    if x > -4: h = min(h, 43.+max(0., 64-y)*.6)          # le soutier dégage le pied de la plaque et de la toise
     return max(0., h)
 def fraiche(x, y): return y < 40 and pente(x, y) > saignee(x, y)+2 and y > -6
 
@@ -40,22 +42,27 @@ def gabarit(pts):
         if n@(V[f[0]]-c) < 0: f.reverse()
     return np.array(V), F
 def boitu(n_sup):
-    P = [(sx*U(.62, 1.12), sy*U(.55, .98), sz*U(.4, .86)) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
-    P += [(U(-.7, .7), U(-.5, .5), U(.72, 1.0)) for _ in range(n_sup)]; return gabarit(P)
-def eclat(n):
+    """bloc de clivage : la houille casse en pavés de travers, à coins sautés, jamais en pointes"""
     P = []
-    for k in range(n):
-        z = 1-2*(k+.5)/n+U(-.2, .2); z = max(-1, min(1, z)); a = k*2.4+U(-.5, .5); q = math.sqrt(1-z*z); r = U(.72, 1.25)
-        P.append((r*q*math.cos(a)*1.08, r*q*math.sin(a)*.92, r*z*.8))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for sz in (-1, 1): P.append((sx*U(.74, 1.04), sy*U(.66, .94), sz*U(.56, .8)))
+    for _ in range(n_sup):                       # un coin sauté : le sommet devient une facette
+        k = int(rg.integers(8)); c = np.array(P[k]); P[k] = tuple(c*np.array((U(.3, .55), 1, 1))); P.append(tuple(c*np.array((1, U(.3, .55), 1)))); P.append(tuple(c*np.array((1, 1, U(.2, .5)))))
     return gabarit(P)
-GROS = [boitu(2) for _ in range(3)]+[eclat(10) for _ in range(5)]; MOYENS = [boitu(k % 2) for k in range(4)]+[eclat(8) for _ in range(7)]
-PETITS = [gabarit([(U(.6, 1), U(-.3, .3), 0), (-U(.6, 1), U(-.3, .3), U(-.3, .2)), (U(-.3, .3), U(.6, 1), 0), (U(-.3, .3), -U(.6, 1), 0), (U(-.3, .3), U(-.3, .3), U(.5, .8)), (0, 0, -U(.4, .7))]) for _ in range(5)]
+def coin(): 
+    """petit éclat en biseau : un prisme de travers"""
+    P = [(sx*U(.75, 1.1), y, z) for sx in (-1, 1) for y, z in ((U(-.9, -.6), U(-.55, -.4)), (U(.6, .9), U(-.55, -.4)), (U(-.4, .4), U(.45, .8)))]
+    return gabarit(P)
+GROS = [boitu(1+k % 2) for k in range(7)]; MOYENS = [boitu(int(k % 3 == 0)) for k in range(9)]+[coin() for _ in range(2)]
+PETITS = [coin() for _ in range(6)]
 MIETTE = [gabarit([(1, 0, 0), (-.6, .8, 0), (-.5, -.8, 0), (U(-.2, .2), U(-.2, .2), U(.6, 1.0))]) for _ in range(3)]
 def morceau(gab, p, r, n=UZ, brillant=.02, tilt=.6):
     V, F = gab[int(rg.integers(len(gab)))]
     n = (V3(n)+V3((U(-tilt, tilt), U(-tilt, tilt), U(-tilt, tilt)))).normalized()
     M = np.array(repere(p, n, U(0, 6.28)))
-    Q = V*np.array((r*U(.9, 1.28), r*U(.76, 1.08), r*U(.62, 1.05)))@M[:3,:3].T+M[:3,3]
+    S_ = np.array(((1., U(-.28, .28), U(-.2, .2)), (0., 1., U(-.2, .2)), (0., 0., 1.)))     # clivage oblique : aucun cube d'équerre
+    Q = V@S_.T*np.array((r*U(.9, 1.34), r*U(.72, 1.08), r*U(.55, 1.05)))@M[:3,:3].T+M[:3,3]
     Q[:,2] = np.maximum(Q[:,2], 0.); Q[:,1] = np.minimum(Q[:,1], 87.6)
     lisse = [f for f in F if rg.random() < brillant]; mate = [f for f in F if f not in lisse]
     for mat, G in (('charbon', mate), ('fer_noir', lisse)):
@@ -101,6 +108,7 @@ def semer(n, rmin, rmax, gab, ok, ecart, brillant, leve=.28):
         if y > 86-r*.8: y = 86-r*.8; h = haut(x, y)
         if any((x-a)**2+(y-b)**2 < (ecart*(r+c))**2 for a, b, c in poses): continue
         if not degage(x, y, h+r*leve, r): continue
+        if x > -4 and y > 56 and h+r*(leve+.85) > 57: continue
         poses.append((x, y, r)); b = brillant
         if fraiche(x, y): b = .07                      # cassures fraîches de la saignée
         elif x < -70: b = .05                           # flanc humide
@@ -109,7 +117,7 @@ def semer(n, rmin, rmax, gab, ok, ecart, brillant, leve=.28):
 # les gros ont roulé au pied, les moyens couvrent, le menu reste en haut
 semer(22, 9., 13.5, GROS, lambda x, y, h: h < 22 and not (abs(x-BX) < 30 and y < 8), .82, .02, .34)
 semer(8, 8., 10.5, GROS, lambda x, y, h: 22 < h < 55 and not fraiche(x, y), 1.1, .02, .1)
-semer(126, 6., 9.4, MOYENS, lambda x, y, h: not (abs(x-BX) < 22 and y < 14), .66, .03)
+semer(116, 6., 9.4, MOYENS, lambda x, y, h: not (abs(x-BX) < 22 and y < 14), .66, .03)
 semer(82, 3.8, 5.8, PETITS, lambda x, y, h: not (abs(x-BX) < 19 and y < 8), .52, .04, .6)
 semer(26, 3.2, 5.4, MOYENS, lambda x, y, h: fraiche(x, y) and not (abs(x-BX+4) < 13 and y < 14), .55, .05, .25)
 semer(14, 4.5, 6.5, MOYENS, lambda x, y, h: h > 50 and y < 68, .62, .03, .45)      # la crête, que la nappe ne montre pas lisse
@@ -223,22 +231,23 @@ for i, (u, v) in enumerate(((-7.4, -9.4), (7, -9), (7.8, 8.4), (-6.6, 9.4))):
 # ---------------------------------------------------------------- la pelle, plantée dans la saignée
                       # X : le long de la pelle, depuis le tranchant ; Z : dessus de la lame
 def loc(x, y, z): return P@V3((x, y, z))
-def coque(nom, V, F, mat, lisse=30.): return maillage(nom, [tuple(loc(*v)) for v in V], F, mat, lisse=lisse)
+def coque(nom, V, F, mat, lisse=30., suie=.75):
+    o = maillage(nom, [tuple(loc(*v)) for v in V], F, mat, lisse=lisse); o['suie'] = suie; return o
 # lame : fond embouti, joues relevées, dosseret. Le coin droit est mangé : on attaque toujours du même côté
 C = [(3.5, -13.5), (0, -6), (.4, 3), (4.5, 9), (10.5, 14.6), (38, 16), (38, -16), (10, -15.6)]
 def lame(z0, nom, mat, inv):
-    V = [(x, y, z0+(.0 if x > 3 else -.1)) for x, y in C]; coque(nom, V, [list(range(len(C)))[::-1] if not inv else list(range(len(C)))], mat)
-lame(.45, 'Lame_dessus', 'acier', True); lame(-.45, 'Lame_dessous', 'tole', False)
-coque('Lame_chant', [(x, y, z) for x, y in C for z in (-.45, .45)], [[2*i, 2*((i+1) % len(C)), 2*((i+1) % len(C))+1, 2*i+1] for i in range(len(C))], 'acier')
+    V = [(x, y, z0+(.0 if x > 3 else -.1)) for x, y in C]; coque(nom, V, [list(range(len(C)))[::-1] if not inv else list(range(len(C)))], mat, suie=.55)
+lame(.45, 'Lame_dessus', 'tole', True); lame(-.45, 'Lame_dessous', 'tole', False)
+coque('Lame_chant', [(x, y, z) for x, y in C for z in (-.45, .45)], [[2*i, 2*((i+1) % len(C)), 2*((i+1) % len(C))+1, 2*i+1] for i in range(len(C))], 'acier', suie=.3)
 # tranchant poli par la houille
 coque('Tranchant', [(3.7, -13.3, .52), (.25, -6, .52), (.65, 3, .52), (4.7, 8.8, .52), (10.4, 14.2, .52), (11.6, 12.8, .52), (7.0, 7.6, .52), (3.0, 2.2, .52), (2.6, -5.4, .52), (5.4, -12.2, .52)],
-      [[0, 1, 8, 9], [1, 2, 7, 8], [2, 3, 6, 7], [3, 4, 5, 6]], 'acier_poli')
+      [[0, 1, 8, 9], [1, 2, 7, 8], [2, 3, 6, 7], [3, 4, 5, 6]], 'acier_poli', suie=.1)
 for s in (1, -1):                            # joues
     prof = [(11, 0), (18, 4.6), (28, 7.4), (38, 8.2)]
     V = []
     for x, h in prof: V += [(x, s*(15.6+(x-11)*.015), 0), (x, s*(17.4+(x-11)*.015), h), (x, s*(16.4+(x-11)*.015), h), (x, s*(14.8+(x-11)*.015), .2)]
     F = [[i*4+j, i*4+(j+1) % 4, i*4+4+(j+1) % 4, i*4+4+j] for i in range(3) for j in range(4)]+[[0, 3, 2, 1], [12, 13, 14, 15]]
-    coque('Joue', V, F, 'acier')
+    coque('Joue', V, F, 'tole', suie=.5)
 coque('Dosseret', [(x, y, z) for x, z in ((37.2, -.45), (39, -.45), (39.4, 8.2), (37.8, 8.2)) for y in (-17, 17)], [[0, 1, 3, 2], [2, 3, 5, 4], [4, 5, 7, 6], [6, 7, 1, 0], [0, 2, 4, 6], [1, 7, 5, 3]], 'tole')
 # douille rivée, manche de tube, deux places polies, manchon de réparation, poignée en D
 def axe(x): return (x, 0., 3.6+(x-38)*.085)
@@ -267,7 +276,7 @@ def bord():
     pts = []
     for k in range(60):
         a = 2*math.pi*k/60; c, s = math.cos(a), math.sin(a)
-        r = 1.+.08*math.sin(a*5+1.)+.06*math.sin(a*11+2.)+(U(0, .13) if k % 2 else U(-.12, .0))
+        r = .9+.08*math.sin(a*5+1.)+.06*math.sin(a*11+2.)+(U(0, .13) if k % 2 else U(-.12, .0))
         x = -10+c*112*r; y = 14+s*70*r
         y -= 12*max(0, 1-abs(a-math.radians(302))/.45)          # traînée de la pelle
         pts.append((max(-129.6, min(129.6, x)), max(-89.8, min(86.5, y))))
@@ -276,12 +285,12 @@ from mathutils.geometry import tessellate_polygon
 Q = [V3((x, y, .35)) for x, y in bord()]; F = [list(t) for t in tessellate_polygon([Q])]
 for f in F:
     if (Q[f[1]]-Q[f[0]]).cross(Q[f[2]]-Q[f[0]]).z < 0: f.reverse()
-maillage('Poussiere', [tuple(v) for v in Q], F, 'charbon', lisse=8.)['suie'] = 1.
+maillage('Poussiere', [tuple(v) for v in Q], F, 'bitume', lisse=8.)['suie'] = 1.
 def semelle(x, y, a):
     """trois patins d'un porteur, un talon et deux doigts : il a marché dans la poussière et l'emporte"""
     R_ = lambda u, v: (x+u*math.cos(a)-v*math.sin(a), y+u*math.sin(a)+v*math.cos(a), .5)
-    for q in ([(-6, -8), (6, -8), (7, -2), (-7, -2)], [(-8, 1), (-1.5, 1), (-2, 11), (-6.5, 10)], [(1.5, 1), (8, 1), (6.5, 10), (2, 11)]):
-        verser('charbon', [(*R_(u+U(-.6, .6), v+U(-.6, .6)),) for u, v in q], [[0, 1, 2, 3]])
+    for q in ([(-3, -9), (3, -9), (5, -6), (3.6, -2.4), (-3.6, -2.4), (-5, -6)], [(-4.6, 0), (-2.6, .6), (-2.8, 8), (-4.6, 10.5), (-6, 7.5), (-6.2, 2)], [(4.6, 0), (6.2, 2), (6, 7.5), (4.6, 10.5), (2.8, 8), (2.6, .6)]):
+        verser('charbon', [(*R_(u+U(-.5, .5), v+U(-.5, .5)),) for u, v in q], [list(range(6))])
 semelle(74, -58, -1.9); semelle(100, -73, -2.05); semelle(117, -50, -1.75)
 # grains et éclats : serrés au pied du tas et sous le chemin de la pelle, rares au loin
 def grain(x, y, r):
@@ -295,9 +304,10 @@ while n < 36:
 for _ in range(28):
     t = U(0, 1); grain(BX+14+t*52+U(-9, 9)*(1-t*.5), -34-t*50+U(-7, 7), U(.8, 2.8)*(1-t*.6))
 n = 0                                       # paillettes à plat : un triangle chacune, elles mouchettent la nappe et débordent
-while n < 175:
-    x, y = U(-128, 128), U(-89, 30)
-    if libre(x, y) and ((x+8)/134)**2+((y-12)/102)**2 < 1.0:
+while n < 225:
+    t = U(0, 6.28); d = U(.82, 1.0)**1 if rg.random() < .6 else U(.9, 1.2)      # serrées sur le bord de la nappe, puis en semis
+    x, y = -10+math.cos(t)*112*d, 14+math.sin(t)*70*d
+    if libre(x, y) and -129 < x < 129 and -89 < y < 30:
         a = U(0, 6.28); r = U(.8, 2.6); verser('charbon', [(x+r*math.cos(a+k*2.1+U(-.5, .5)), y+r*math.sin(a+k*2.1), .5) for k in range(3)], [[0, 1, 2]]); n += 1
 
 for i, (mat, (V, F, _)) in enumerate(LOTS.items()):

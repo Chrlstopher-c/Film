@@ -228,7 +228,136 @@ function aerostat(A: Atelier) {
   A.lampe(0, -9, 11.2, 1500, 45, 50); A.lampe(0, -9.6, -9, 80, 12, 160, -1, true)
 }
 
-const DESSINS: Record<string, (A: Atelier) => void> = { convoi_locomotive: motrice, convoi_wagon: benne, fiacre, fourgon_de_refonte: fourgon, rame_aerienne: rame, peniche, aerostat }
+// ----- les rouleurs des files (bestiaire/rouleurs) : largeurs de production/domaines/vehicules/jeu.md -----
+
+/** porteuse de vapeur : une gelule rivee, museau bas, lance repliee en trois, cadran large au flanc */
+function porteuse(A: Atelier) {
+  const v = 1.8
+  A.boite(0, .5, 0, 1.1, .14, 3, FER, { suie: .5 })
+  A.tube([0, 1.12, -1.35], [0, .98, 1.3], .52, VERT, { suie: .4, usure: .5 }, .46, 18)
+  A.tube([0, 1.12, -1.55], [0, 1.12, -1.35], .28, VERT, {}, .52, 18); A.tube([0, .98, 1.3], [0, .96, 1.62], .46, VERT, {}, .16, 18)
+  for (const z of [-1.1, -.35, .4, 1.1]) A.tube([0, 1.05 - z * .053, z - .04], [0, 1.05 - z * .053, z + .04], .545, LAITON, { suie: .5 }, .545, 18, false)
+  A.tube([0, 1.6, -1.1], [0, 2.22, -.6], .07, CUIVRE); A.tube([0, 2.22, -.6], [0, 1.76, .35], .06, CUIVRE); A.tube([0, 1.76, .35], [0, 2.26, 1.1], .05, CUIVRE); A.tube([0, 2.26, 1.1], [0, 2.3, 1.45], .06, LAITON, {}, .02)
+  A.tube([.5, 1.15, -.1], [.6, 1.15, -.1], .34, LAITON); A.tube([.6, 1.15, -.1], [.615, 1.15, -.1], .29, CREME); A.boite(.63, 1.12, -.02, .015, .06, .2, TROU)
+  for (const x of [-.66, .66]) for (const z of [-1, 1]) A.roue(x, .36, z, .36, v, FONTE, 8)
+  A.lampe(0, .8, 1.55, 90, 10); A.jet('vapeur', [-.4, .5, -1.2], [-.6, -.3, -.4], .5, .2, 1.4, .7)
+}
+
+/** triporteur : huit caisses basses entre les deux roues avant, un buste penche dessus */
+function triporteur(A: Atelier) {
+  const v = 2.5
+  A.boite(0, .25, .35, .84, .08, 1.1, FER)
+  for (let k = 0; k < 8; k++) { const x = (k % 2 ? .2 : -.2), z = .02 + Math.floor(k / 2) * .24; A.boite(x, .33, z, .34, .3, .2, k % 3 ? TOLE : ROUILLE, { usure: .7, suie: .3 }); A.boite(x, .63, z, .1, .04, .05, LAITON) }
+  for (const x of [-.5, .5]) A.roue(x, .34, .45, .34, v, FER, 8)
+  A.roue(0, .3, -.82, .3, v, FER, 6); A.tube([0, .3, -.82], [0, .95, -.55], .05, FER); A.tube([0, .9, -.55], [0, 1.45, -.2], .2, LAITON, { suie: .4, usure: .5 }, .16)
+  A.tube([0, 1.55, -.2], [0, 1.78, .02], .12, BRONZE); A.tube([0, 1.68, .08], [0, 1.68, .15], .05, AMBRE)
+  for (const x of [-.24, .24]) { A.tube([x, 1.4, -.22], [x * 1.3, 1.05, .14], .035, POLI); A.tube([x * 1.3, 1.05, .14], [x * .9, .7, .38], .03, POLI) }
+  A.lampe(0, .5, 1, 20, 5)
+}
+
+/** citerne : trois cuves bout a bout, la pompe a bras, les robinets au flanc */
+function citerne(A: Atelier) {
+  const v = 1.5
+  A.boite(0, .52, 0, 1.2, .18, 3.7, FER, { suie: .5 })
+  for (const [z0, z1, r] of [[-1.8, -.72, .52], [-.66, .36, .57], [.42, 1.55, .5]]) { A.tube([0, 1.3, z0], [0, 1.3, z1], r, ZINC, { suie: .35, usure: .5 }, r, 18); for (const z of [z0 + .08, z1 - .08]) A.tube([0, 1.3, z - .03], [0, 1.3, z + .03], r + .02, LAITON, {}, r + .02, 18, false) }
+  for (const z of [-1.3, -.15, .95]) { A.tube([.5, 1, z], [.72, 1, z], .03, CUIVRE); A.tube([.72, 1, z], [.72, .86, z], .025, CUIVRE) }
+  A.tube([0, 1.84, -.15], [0, 2.3, -.15], .08, FONTE); A.tube([0, 2.3, -.15], [0, 2.36, .7], .03, POLI)
+  A.tube([0, 1.2, 1.55], [0, 1.2, 1.9], .22, FONTE, { suie: .6 }); A.tube([0, 1.42, 1.75], [0, 1.98, 1.75], .07, NOIR, { suie: .8 })
+  for (const x of [-.68, .68]) for (const z of [-1.35, 1.2]) A.roue(x, .4, z, .4, v)
+  A.lampe(0, .9, 1.95, 60, 8); A.jet('fumee', [0, 2, 1.75], [0, 1, 0], .3, .1, 1.2, 1)
+}
+
+/** chevre a vapeur : chaudiere et tambour, la fleche couchee sur le dos */
+function chevre(A: Atelier) {
+  const v = 1
+  A.boite(0, .7, 0, 1.3, .26, 5, FER, { suie: .6 })
+  A.tube([0, .96, -1.6], [0, 2.1, -1.6], .55, NOIR, { suie: .6, usure: .5 }, .55, 18); for (const y of [1.2, 1.85]) A.tube([0, y - .04, -1.6], [0, y + .04, -1.6], .57, LAITON, {}, .57, 18, false)
+  A.tube([0, 2.1, -1.6], [0, 2.75, -1.6], .14, NOIR, { suie: .9 }); A.boite(0, .96, -2.3, 1.1, .7, .5, TOLE, { suie: .7 })
+  A.tube([-.45, 1.4, -.35], [.45, 1.4, -.35], .3, FONTE, { usure: .6 }, .3, 16); for (const x of [-.5, .5]) A.boite(x, .96, -.35, .08, .5, .3, FER)
+  for (const x of [-.34, .34]) { A.tube([x, 2.9, -2.45], [x * .6, 2.7, 2.45], .09, ROUILLE, { usure: .7 }, .08, 8); A.tube([x * 1.6, .96, .2], [x, 2.82, .2], .07, FER) }
+  for (let k = 0; k < 9; k++) { const z = -2.1 + k * .52, y = 2.89 - (z + 2.45) * .041; A.tube([-.32, y, z], [.32, y, z + .26], .03, FER, {}, .03, 5) }
+  A.tube([0, 2.7, 2.45], [0, 1.9, 2.5], .015, POLI); A.tube([0, 1.9, 2.5], [0, 1.72, 2.4], .06, FONTE)
+  for (const x of [-.72, .72]) for (const z of [-1.9, 1.9]) A.roue(x, .52, z, .52, v, FONTE, 8)
+  A.lampe(0, 1.2, 2.55, 80, 10); A.jet('fumee', [0, 2.8, -1.6], [0, 1, 0], .8, .25, 1.6, 1.1)
+}
+
+/** colmateuse : chaudiere debout au milieu, deux eventails de colliers, l'echelle couchee a deux mains, le cornet */
+function colmateuse(A: Atelier) {
+  const v = 5
+  A.boite(0, .56, 0, 1.1, .18, 4.2, FER, { suie: .4 })
+  A.tube([0, .74, 0], [0, 2.1, 0], .5, ROUGE, { suie: .4, usure: .4 }, .5, 18); for (const y of [.95, 1.8]) A.tube([0, y - .04, 0], [0, y + .04, 0], .52, LAITON, {}, .52, 18, false)
+  A.tube([0, 2.1, 0], [0, 2.45, 0], .13, NOIR, { suie: .9 }, .19); A.boite(0, .9, .5, .36, .36, .04, AMBRE)
+  for (const x of [-.62, .62]) for (let k = 0; k < 7; k++) { const z = -1.75 + k * .2, r = .12 + k * .028; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, b = (i + 1) / 8 * Math.PI * 2; A.tube([x, 1.15 + Math.cos(a) * r, z + Math.sin(a) * r], [x, 1.15 + Math.cos(b) * r, z + Math.sin(b) * r], .025, FER, { usure: .6 }, .025, 4) } }
+  for (const x of [-.24, .24]) A.tube([x, 2.5, -2.05], [x, 2.62, 2], .04, POLI, {}, .04, 6); for (let k = 0; k <= 12; k++) { const z = -2.05 + k * 4.05 / 12; A.tube([-.24, 2.5 + (z + 2.05) * .03, z], [.24, 2.5 + (z + 2.05) * .03, z], .022, FER, {}, .022, 5) }
+  for (const x of [-.24, .24]) for (const d of [-.07, 0, .07]) A.tube([x, 2.62, 2], [x + d, 2.55, 2.18], .016, LAITON)
+  for (const z of [-1.9, 1.7]) A.boite(0, .74, z, .1, 1.8, .1, FER)
+  A.boite(0, .6, 2.14, 1.4, 1, .06, TOLE, { usure: .7 }); for (let i = -2; i <= 2; i++) for (let k = 0; k < 3; k++) A.boite(i * .22, .9 + k * .2, 2.172, .06, .06, .004, TROU)
+  A.tube([.45, 1.75, 1.7], [.45, 1.75, 2.2], .05, LAITON, {}, .2)
+  for (const x of [-.66, .66]) for (const z of [-1.4, 1.4]) A.roue(x, .46, z, .46, v, FONTE, 8)
+  A.lampe(0, 1.75, 2.18, 300, 16); A.jet('fumee', [0, 2.5, 0], [0, 1, 0], .7, .2, 1.8, 1.4); A.jet('vapeur', [-.5, .7, -.6], [-.8, -.2, 0], .4, .2, 1.6, 1)
+}
+
+/** roue de pli : une seule roue, son volant sous grille, deux sacoches a fentes et une tete */
+function rouePli(A: Atelier) {
+  const v = 4
+  A.roue(.001, .72, 0, .72, v, FER, 10)
+  A.os({ pos: [0, .72, 0], axe: [1, 0, 0], genre: 1, v: 6, a: 0, f: 0 }, () => { A.tube([-.14, .72, 0], [-.1, .72, 0], .35, FONTE, { usure: .4 }, .35, 20); A.tube([-.15, .72, -.3], [-.15, .72, .3], .02, POLI) })
+  for (const x of [-.27, .27]) { A.boite(x, .55, -.05, .2, .42, .7, BRONZE, { usure: .7, suie: .3 }); for (let k = 0; k < 4; k++) A.boite(x * 1.38, .68 + k * .06, -.05, .01, .022, .5, TROU); A.tube([x, .72, 0], [x * .5, 1.55, 0], .035, FER) }
+  A.tube([0, 1.52, 0], [0, 1.72, 0], .11, LAITON); A.tube([0, 1.72, 0], [0, 1.8, 0], .11, LAITON, {}, .04); A.tube([0, 1.63, .08], [0, 1.63, .13], .05, AMBRE)
+  A.lampe(0, 1.45, .12, 25, 7)
+}
+
+/** dameur : le cylindre de fonte a l'avant, la chaudiere couchee, la soute */
+function dameur(A: Atelier) {
+  const v = 1
+  A.os({ pos: [0, .75, 1.3], axe: [1, 0, 0], genre: 1, v: v / (2 * Math.PI * .75), a: 0, f: 0 }, () => { A.tube([-.85, .75, 1.3], [.85, .75, 1.3], .75, FONTE, { usure: .7, suie: .3 }, .75, 24); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; A.tube([-.87, .75 + Math.cos(a) * .5, 1.3 + Math.sin(a) * .5], [.87, .75 + Math.cos(a) * .5, 1.3 + Math.sin(a) * .5], .06, ROUILLE, {}, .06, 6) } })
+  for (const x of [-.9, .9]) A.boite(x, .65, .9, .08, .24, 1.5, FER)
+  A.boite(0, .85, -.4, 1.5, .22, 2.6, FER, { suie: .6 })
+  A.tube([0, 1.55, -.6], [0, 1.55, .75], .48, NOIR, { suie: .6, usure: .5 }, .48, 18); for (const z of [-.4, .5]) A.tube([0, 1.55, z - .04], [0, 1.55, z + .04], .5, LAITON, {}, .5, 18, false)
+  A.tube([0, 2, .5], [0, 3, .5], .12, NOIR, { suie: .9 }); A.tube([0, 3, .5], [0, 3.1, .5], .18, FER)
+  A.boite(0, 1.07, -1.45, 1.6, 1.1, .9, TOLE, { suie: .7, usure: .6 }); A.boite(0, 2.17, -1.45, 1.3, .12, .7, CHARBON)
+  for (const x of [-.82, .82]) A.roue(x, .6, -1.2, .6, v, FONTE, 8)
+  A.lampe(0, 2.1, .9, 250, 14); A.jet('fumee', [0, 3.12, .5], [0, 1, 0], 1, .25, 1.6, 1)
+}
+
+/** porte-corps : le tapis de lames qui mene les roues, garde-corps et optique de tete */
+function porteCorps(A: Atelier) {
+  const v = .6
+  A.boite(0, .5, 0, 1.2, .14, 3.5, FER, { suie: .4 })
+  for (let k = 0; k < 22; k++) A.boite(0, .72 + k * .007, -1.6 + k * .15, 1.1, .04, .12, k % 2 ? TOLE : ZINC, { usure: .8 })
+  for (const x of [-.62, .62]) { for (const z of [-1.6, -.5, .6, 1.7]) A.tube([x, .64, z], [x, 1.7, z], .035, FER); A.tube([x, 1.7, -1.6], [x, 1.7, 1.7], .03, LAITON) }
+  A.boite(0, 1.45, 1.72, .5, .42, .04, LAITON); A.tube([0, 1.7, 1.72], [0, 1.7, 1.8], .07, AMBRE)
+  for (const x of [-.64, .64]) for (const z of [-1.2, 1.2]) A.roue(x, .36, z, .36, v, FER, 8)
+  A.lampe(0, 2.1, 1.7, 60, 8)
+}
+
+/** draisine a balancier : deux demi-corps boulonnes de part et d'autre, la lanterne d'inspection */
+function draisine(A: Atelier) {
+  const v = 3
+  A.boite(0, .34, 0, 1.3, .12, 2.2, FER, { suie: .5 })
+  A.boite(0, .46, 0, .18, .8, .24, FONTE)
+  A.os({ pos: [0, 1.28, 0], axe: [0, 1, 0], genre: 2, v: .8, a: .14, f: 0 }, () => { A.tube([0, 1.28, -.75], [0, 1.28, .75], .035, POLI); for (const z of [-.75, .75]) A.tube([-.3, 1.28, z], [.3, 1.28, z], .03, BRONZE) })
+  for (const s of [-1, 1]) { A.boite(0, .46, s * .9, .36, .18, .3, ROUILLE, { usure: .7 }); A.tube([0, .64, s * .9], [0, 1.3, s * .9], .19, LAITON, { suie: .5, usure: .6 }, .15); A.tube([0, 1.42, s * .9], [0, 1.62, s * .9], .11, BRONZE); A.tube([0, 1.52, s * .8], [0, 1.52, s * .74], .045, AMBRE); for (const x of [-.22, .22]) A.tube([x, 1.22, s * .9], [x, 1.28, s * .75], .035, POLI) }
+  for (const x of [-.6, .6]) for (const z of [-.75, .75]) A.roue(x, .25, z, .25, v, FONTE, 5)
+  A.lampe(0, .62, 1.18, 120, 9, 110)
+}
+
+/** berline de la Verriere : une cabine haute et vernie sur ses lames, sans cloche */
+function berline(A: Atelier) {
+  const v = 1.2
+  A.boite(0, .34, 0, 1.2, .1, 3, FER)
+  for (const x of [-.55, .55]) for (const z of [-.7, .7]) for (let k = 0; k < 3; k++) A.boite(x, .48 + k * .05, z, .08, .025, .9 - k * .2, POLI)
+  A.boite(0, .66, -.15, 1.42, .8, 2, BLEU, { usure: .2 }); for (const x of [-.7, .7]) for (const z of [-1.13, -.15, .83]) A.boite(x, 1.46, z, .06, .9, .06, BLEU)
+  for (const x of [-.7, .7]) { A.boite(x, 1.46, -.15, .02, .86, 1.9, VITRE); A.boite(x * 1.02, 1.42, -.15, .02, .05, 2, LAITON) }
+  A.boite(0, 1.46, -1.14, 1.4, .9, .04, BLEU); A.boite(0, 1.46, .84, 1.36, .86, .02, VITRE)
+  A.boite(0, 2.36, -.15, 1.5, .1, 2.1, LAITON); A.tube([0, 2.46, -.15], [0, 2.7, -.15], .2, LAITON, {}, .06)
+  A.tube([0, 1.8, -.15], [0, 1.86, -.15], .26, POLI)
+  A.boite(0, .46, 1.2, 1, .6, .55, FONTE, { suie: .3 }); for (const x of [-.6, .6]) A.tube([x, .46, 1.2], [x, 1, 1.2], .09, LAITON)
+  for (const x of [-.72, .72]) for (const z of [-1.05, 1.05]) A.roue(x, .3, z, .3, v, BRONZE, 10)
+  A.lampe(0, .9, 1.5, 60, 9); A.lampe(0, 1.2, -1.2, 15, 5, 130, -1, true)
+}
+
+const DESSINS: Record<string, (A: Atelier) => void> = { porteuse_de_vapeur: porteuse, triporteur, citerne, chevre_a_vapeur: chevre, colmateuse, roue_de_pli: rouePli, dameur, porte_corps: porteCorps, draisine, berline, convoi_locomotive: motrice, convoi_wagon: benne, fiacre, fourgon_de_refonte: fourgon, rame_aerienne: rame, peniche, aerostat }
 
 /** la piece tenue par le module, ou null s'il n'a pas de dessin pour ce nom */
 export function volume(nom: string): Piece | null { const d = DESSINS[nom]; if (!d) return null; const A = new Atelier(); d(A); return A.finir(nom) }

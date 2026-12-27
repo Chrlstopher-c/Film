@@ -10,7 +10,7 @@ export interface Services { sauvables?: Record<string, Sauvable>; vie?: Vie; cor
 export interface Corps {
   /** 0 à 1 : pression de cuve, charge de batterie, ressort, eau, huile */ vapeur: number; batterie: number; ressort: number; eau: number; huile: number
   /** thermes dus à la Fonderie */ dette: number; /** thermes en poche */ jetons: number; /** 0.25 à 1 : vitesse propre, affichage et gestes ralentissent avec elle */ cadence: number; /** °C */ temperature: number
-  payer(thermes: number, motif: string): void; gagner(thermes: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; boire(part: number): void; depenser(joules: number): void; lignes: { jour: number; heure: number; motif: string; montant: number }[]
+  payer(thermes: number, motif: string): void; gagner(thermes: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours' | 'collier'): number; boire(part: number): void; depenser(joules: number): void; lignes: { jour: number; heure: number; motif: string; montant: number }[]
   /** jetons de la main à la main, hors livret (négatif : il paie comptant, false s'il n'a pas de quoi) */ crediter?(jetons: number, motif: string): boolean
   /** true si le corps peut payer, à crédit ou comptant */ peutPayer?(thermes: number): boolean
   /** kg qu'une main lève à cette pression */ readonly capaciteMain?: number
@@ -29,7 +29,7 @@ export interface Ihm {
 }
 export interface Acteur { id: number; nom: string; espece: string; piece: string; pose: Pose; pos: THREE.Vector3; cap: number; libre: boolean; dire(texte: string, voix?: string): void; regarder(p: THREE.Vector3 | null): void; jouer(cycle: string): void; /** marche jusqu'à un point, true si arrivé */ aller(p: THREE.Vector3, vitesse?: number): Promise<boolean>; /** rend l'acteur à sa vie */ relacher(): void; /** pose sans marcher (séquences) */ placer?(p: THREE.Vector3, cap: number, echelle?: number): void }
 export interface Foule { acteurs: Acteur[]; proche(p: THREE.Vector3, rayon: number): Acteur[]; /** crée un acteur hors simulation */ creer(piece: string, nom: string, p: THREE.Vector3, cap: number): Acteur; retirer(a: Acteur): void; /** prend la main sur l'habitant le plus proche de cette pièce */ emprunter(piece: string, p: THREE.Vector3): Acteur | null }
-export interface Trafic { vehicules: { nom: string; pose: Pose; pos: THREE.Vector3; vitesse: number }[]; /** arrête ou relance une ligne */ ligne(nom: string, marche: boolean): void }
+export interface Trafic { vehicules: { nom: string; pose: Pose; pos: THREE.Vector3; vitesse: number }[]; /** arrête ou relance une ligne */ ligne(nom: string, marche: boolean): void; /** fait venir un rouleur (porteuse_de_vapeur, colmateuse) au plus près d'un point ; false s'il ne peut pas venir */ appeler?(nom: string, position: THREE.Vector3): boolean }
 export interface Particules { bouffee(p: THREE.Vector3, genre: string, force?: number, d?: THREE.Vector3): void; chute: 'cendre' | 'neige' | 'rien'; densite: number }
 export interface Pancartes { id(p: THREE.Vector3, d: THREE.Vector3, max?: number): string | null; montrer(id: string, p: THREE.Vector3, d: THREE.Vector3, largeur: number): void; /** le texte d'une pancarte, pour l'interface */ texte?(id: string): { g: string; d?: string }[] | null }
 export interface Sonorisation { jouer(nom: string, p?: THREE.Vector3 | null, volume?: number): void; demarrer(): Promise<void>; volume(v: number): void }

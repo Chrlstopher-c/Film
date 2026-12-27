@@ -17,7 +17,7 @@ export function poserChoix(pile: Pile, titre: string, options: string[], laisser
 }
 
 export interface Ligne { g: string; d?: string; ton?: 'dette' | 'gain' | 'note' }
-export function lireDocument(pile: Pile, titre: string, lignes: Ligne[], pied?: string): Promise<void> {
+export function lireDocument(pile: Pile, titre: string, lignes: Ligne[], pied?: string, ferme?: string[]): Promise<void> {
   return new Promise(ok => {
     const sorte = /livret|compte|dette/i.test(titre) ? 'cuivre' : /plaque|bon |convocation|arr[eê]t/i.test(titre) ? 'laiton' : 'email'
     const el = creer('div', 'ih-ecran ih-ecran-lire'), tole = creer('div', `ih-tole ih-document ih-${sorte}`), corps = creer('div', 'ih-lignes')
@@ -32,7 +32,7 @@ export function lireDocument(pile: Pile, titre: string, lignes: Ligne[], pied?: 
     tole.append(creer('h2', '', titre), corps); if (pied) tole.append(creer('p', 'ih-pied', pied)); tole.append(b); el.append(tole)
     let fait = false
     const finir = () => { if (fait) return; fait = true; pile.retirer(ecran); ok() }
-    const ecran: Ecran = { el, prises: [{ el: b, activer: finir }], i: 0, retour: finir, defile: corps }
+    const ecran: Ecran = { el, prises: [{ el: b, activer: finir }], i: 0, retour: finir, defile: corps, ferme }
     pile.ouvrir(ecran)
   })
 }

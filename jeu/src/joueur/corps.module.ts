@@ -18,7 +18,7 @@ export default {
     jeu.services.corps = corps
     corps.surDette(v => jeu.bus.dire('dette', v))
     const amb: Ambiance = { temperature: -9, couvert: false, foyer: false, lieu: '' }
-    let feux: Foyer[] | null = null, px = jeu.joueur.pos.x, pz = jeu.joueur.pos.z
+    let feux: Foyer[] = [], vuPoses: unknown = null, nPoses = -1, px = jeu.joueur.pos.x, pz = jeu.joueur.pos.z
     const alertes: Record<string, boolean> = {}
     const avis = (texte: string, genre: 'info' | 'danger' = 'danger') => jeu.bus.dire('avis', { texte, genre })
     /** prévient une fois au passage d'un seuil, se réarme quand on remonte */
@@ -80,7 +80,8 @@ export default {
         if (chute && !corps.arret) relever()
         if (chute) { tenirChute(dt); return }
         if (corps.agit.suspendu) return
-        feux ??= trouverFoyers(jeu)
+        // un brasero posé ou ôté en cours de partie change les foyers
+        if (jeu.monde.poses !== vuPoses || jeu.monde.poses.length !== nPoses) { vuPoses = jeu.monde.poses; nPoses = jeu.monde.poses.length; feux = trouverFoyers(jeu) }
         // un saut de plus de 3 m est un déplacement de scène, pas un pas
         let metres = Math.hypot(dx, dz); if (metres > 3) metres = 0
         const marche = metres > dt * 0.15, court = marche && j.vitesse > (j.marche + j.course) * 0.52 * j.cadence

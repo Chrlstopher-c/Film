@@ -11,7 +11,9 @@ export class Tactile {
   constructor(private jeu: Jeu, arret: () => void) {
     this.manche.append(this.boule)
     const bouton = (texte: string, classe: string, f: () => void) => { const b = creer('button', 'ih-poussoir ' + classe, texte); b.type = 'button'; b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); f() }); this.el.append(b); return b }
-    this.agir = bouton('Agir', 'ih-agir', () => jeu.entrees.appuyer('KeyE'))
+    // tenu tant que le doigt reste : la pelle et la vanne se manient comme au clavier
+    this.agir = bouton('Agir', 'ih-agir', () => jeu.entrees.maintenir('KeyE', true))
+    for (const fin of ['pointerup', 'pointercancel', 'lostpointercapture']) this.agir.addEventListener(fin, () => jeu.entrees.maintenir('KeyE', false))
     const courir = bouton('Courir', 'ih-courir', () => { this.court = !this.court; courir.setAttribute('aria-pressed', String(this.court)) })
     courir.setAttribute('aria-pressed', 'false')
     bouton('Vue', 'ih-vue', () => jeu.entrees.appuyer('KeyV'))

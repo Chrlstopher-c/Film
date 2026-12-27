@@ -79,6 +79,7 @@ export class Figurant implements Acteur {
   }
   rompre(ok: boolean) { const f = this.fini; this.fini = null; this.but = null; f?.(ok) }
   relacher() { this.foule.relacher(this) }
+  placer(p: THREE.Vector3, cap: number, echelle?: number) { this.foule.poser(this, p, cap, echelle) }
 }
 
 interface Borne { client: THREE.Vector3; capClient: number; rangs: THREE.Vector3[]; capFile: number; pose: Pose; anime: boolean }
@@ -204,6 +205,14 @@ export class FouleVivante implements Foule {
     h.immobile = true; h.tMaj = 1e15
     if (a.cache) { a.cache = false; a.ex.visible = true }
     a.mode = 'recit'; a.libre = false; a.force = null; a.cx = a.bx = a.pos.x; a.cy = a.by = a.pos.y; a.cz = a.bz = a.pos.z; a.ox = a.oz = 0; a.neuf = false
+  }
+  /** pose sans marcher : l'habitant est pris a sa vie, tout pas en cours est abandonne */
+  poser(a: Figurant, p: THREE.Vector3, cap: number, echelle?: number) {
+    this.prendre(a); a.rompre(false)
+    a.bx = a.cx = p.x; a.by = a.cy = p.y; a.bz = a.cz = p.z; a.pos.set(p.x, p.y, p.z); a.cap = cap
+    a.ox = a.oz = a.v = 0; a.marche = false; a.neuf = false
+    if (echelle) a.taille = a.pose.p.e = echelle
+    this.placer(a)
   }
   relacher(a: Figurant) {
     const h = a.h

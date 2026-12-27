@@ -8,11 +8,15 @@ import type { Piece } from '../rendu/piece'
 import type { Exemplaire } from '../rendu/lots'
 import type { Jet, Pancarte, Pose, Repere } from './chargeur'
 import { volume } from './trafic-volumes'
-import { GABARITS, quartier, type Evenement, type Gabarits, type Mobile, type Reseau, type Zone } from './trafic'
+import { GABARITS, ROULEURS, quartier, type Evenement, type Gabarits, type Mobile, type Reseau, type Zone } from './trafic'
 
 // vitesse a laquelle les rotors d'une piece sont regles quand sa fiche ne le dit pas
-const VNOM: Record<string, number> = { tramway: 4, convoi_locomotive: 1.2, convoi_wagon: 1.2, fiacre: 3, porteur: 1.2, fourgon_de_refonte: 1.5, rame_aerienne: 4.8, peniche: 1.2, aerostat: 5 }
-const PIECES: Record<keyof Gabarits, string[]> = { tramway: ['tramway'], convoi: ['convoi_locomotive', 'convoi_wagon', 'convoi_wagon', 'convoi_wagon'], fiacre: ['fiacre'], porteur: ['porteur'], fourgon: ['fourgon_de_refonte'], rame: ['rame_aerienne'], peniche: ['peniche'], aerostat: ['aerostat'] }
+const VNOM: Record<string, number> = { tramway: 4, convoi_locomotive: 1.2, convoi_wagon: 1.2, fiacre: 3, porteur: 1.2, fourgon_de_refonte: 1.5, rame_aerienne: 4.8, peniche: 1.2, aerostat: 5, porteuse_de_vapeur: 1.8, triporteur: 2.5, citerne: 1.5, chevre_a_vapeur: 1, colmateuse: 5, roue_de_pli: 4, dameur: 1, porte_corps: .6, draisine: 3, berline: 1.2 }
+/** les rouleurs qui ont une chaudiere : eux seuls soufflent au depart */
+const A_VAPEUR = new Set(['tramway', 'convoi', 'fiacre', 'fourgon', 'rame', 'peniche', 'aerostat', 'porteuse_de_vapeur', 'citerne', 'chevre_a_vapeur', 'colmateuse', 'dameur'])
+/** ce qu'on lit sur la plaque du rouleur appele, a son arrivee (bestiaire/rouleurs) */
+const PLAQUES: Record<string, string> = { porteuse_de_vapeur: '1 th le kilo. 0,4 le déplacement.', colmateuse: 'Fuite : place. Corps froid : veilleur.' }
+const PIECES: Record<keyof Gabarits, string[]> = { tramway: ['tramway'], convoi: ['convoi_locomotive', 'convoi_wagon', 'convoi_wagon', 'convoi_wagon'], fiacre: ['fiacre'], porteur: ['porteur'], fourgon: ['fourgon_de_refonte'], rame: ['rame_aerienne'], peniche: ['peniche'], aerostat: ['aerostat'], ...(Object.fromEntries(ROULEURS.map(n => [n, [n]])) as Record<typeof ROULEURS[number], string[]>) }
 const genreDe = (m: Mobile) => (m.ligne === 'tramway' ? 'tramway' : m.ligne) as keyof Gabarits
 
 interface Element { nom: string; piece: Piece; dz: number; pose: Pose; pos: THREE.Vector3; cap: number; incl: number; fiche: { nom: string; pose: Pose; pos: THREE.Vector3; vitesse: number }; ancres: Repere[]; panneaux: Pancarte[]; jets: Jet[]; offert: boolean; passagers: Passager[] }
@@ -58,7 +62,7 @@ const definition: Definition = {
       if (L.length > 1) { g[k] = [h, h, demi]; chaines[k] = PIECES[k].map((nom, i) => ({ nom, dz: dz[i] - c })) }
       else { const t = k === 'tramway' || k === 'rame' || k === 'fourgon' ? Math.max(av, ar) : 0; g[k] = [t || av, t || ar, demi]; chaines[k] = [{ nom: PIECES[k][0], dz: 0 }] }
     }
-    const R: Reseau = quartier(g), vehicules: Trafic['vehicules'] = []
+    const R: Reseau = quartier(g, monde.poses.filter(o => o.p.p === 'poste_mathurine' && o.p.y < 2).map(o => [o.p.x, o.p.z] as [number, number])), vehicules: Trafic['vehicules'] = []
     const corps = new Map<Mobile, Element[]>(R.mobiles.map(m => [m, chaines[genreDe(m)].map(c => ({ nom: c.nom, piece: pieces.get(c.nom)!, dz: c.dz, pos: new THREE.Vector3(), cap: 0, incl: 0 }) as unknown as Element)]))
 
     const P = { x: 0, z: 0 }, Q = { x: 0, z: 0 }, v3 = new THREE.Vector3(), v4 = new THREE.Vector3(), w3 = new THREE.Vector3(), tmp = [0, 0, 0]
@@ -150,7 +154,7 @@ const definition: Definition = {
 
     function animer(m: Mobile, e: Element, dt: number) {
       const ex = e.pose.ex, C = e.piece.clips, a = (n: string) => C.some(c => c.nom === n), roule = m.v > .03
-      const geste = m.ici?.nom === 'nef' && m.attente > 15 && m.attente < 55 ? 'travail' : m.ici && (m.ligne === 'fourgon' || m.ligne === 'fiacre') ? 'travail' : m.ici && m.ligne === 'tramway' && m.attente < 9 ? 'ouvre' : null
+      const geste = m.ici?.nom === 'nef' && m.attente > 15 && m.attente < 55 ? 'travail' : m.ici && (m.ligne === 'fourgon' || m.ligne === 'fiacre' || m.heures) ? 'travail' : m.ici && m.ligne === 'tramway' && m.attente < 9 ? 'ouvre' : null
       const veut = roule && a('marche') ? 'marche' : geste && a(geste) ? geste : 'repos'; if (ex.a?.nom !== veut) ex.jouer(veut, .4)
       // les roues (rotors) suivent la vitesse ; en poussant, elles tournent a l'envers
       const sens = m.navette ? m.dir : 1, vn = +e.piece.fiche.vitesse_nominale || VNOM[e.nom] || 1, c = ex.a
@@ -179,7 +183,7 @@ const definition: Definition = {
     const devant = (m: Mobile, h: number) => { m.chemin.point(m.s + m.dir * m.av, P); return w3.set(P.x, m.chemin.y + h, P.z) }
     /** la vapeur de depart sort des purgeurs de la piece, a defaut du bas de caisse */
     function souffler(m: Mobile, force: number) {
-      const e = corps.get(m)![0], vap = jeu.services.particules; if (!vap || !e.pose.ex.visible) return
+      const e = corps.get(m)![0], vap = jeu.services.particules; if (!vap || !e.pose.ex.visible || !A_VAPEUR.has(m.ligne)) return
       let n = 0; for (const k of e.piece.emetteurs) if (k.genre === 'vapeur') { direction(e, k.pos, k.dir, k.os, v4, w3); vap.bouffee(v4, 'vapeur', force, w3); n++ }
       if (!n) for (const x of [-1, 1]) { const c = Math.cos(e.cap), s = Math.sin(e.cap), lx = x * e.piece.max[0] * .9, lz = e.piece.max[2] * .5; v4.set(e.pos.x + lx * c + lz * s, e.pos.y + .45, e.pos.z - lx * s + lz * c); vap.bouffee(v4, 'vapeur', force, w3.set(x * c, -.1, -x * s)) }
     }
@@ -190,7 +194,8 @@ const definition: Definition = {
       else if (e === 'sonne') son('cloche_tram', devant(m, 2), 1)
       else if (e === 'cloche') son('cloche_tram', devant(m, 2.4), .6)
       else if (e === 'gong' && z) { const p = z.nom === 'carrefour' ? new THREE.Vector3(8.9, 4, -5.6) : new THREE.Vector3((z.x0 + z.x1) / 2, 4, (z.z0 + z.z1) / 2); for (const dans of [0, .6, 1.2]) gongs.push({ dans, p }) }
-      else if (e === 'depart' && m.ligne !== 'porteur') { souffler(m, 1.6); son('jet_vapeur_bref', devant(m, .8), .8) }
+      else if (e === 'depart' && A_VAPEUR.has(m.ligne)) { souffler(m, 1.6); son('jet_vapeur_bref', devant(m, .8), .8) }
+      else if (e === 'arret' && m.ici?.nom === 'appel') { souffler(m, 2); son('soupape', devant(m, 1), .8); if (PLAQUES[m.ligne]) jeu.bus.dire('avis', { texte: PLAQUES[m.ligne], genre: 'info' }) }
       else if (e === 'arret' && (m.ligne === 'tramway' || m.ligne === 'convoi')) son('soupape', devant(m, 1), .6)
     }
 
@@ -212,19 +217,50 @@ const definition: Definition = {
         if (J && m.chemin.y < 2 && dt) ecarter(m, e, dt)
       }
     }
+    /** ce qui ferme une file sans etre le joueur : un corps arrete, les peignes de la Haie */
+    function corpsSurLaVoie() {
+      let n = 0
+      const noter = (x: number, y: number, z: number, r: number) => { const c = R.corps[n] ??= { x: 0, y: 0, z: 0, r: 0 }; c.x = x; c.y = y; c.z = z; c.r = r; n++ }
+      const F = jeu.services.foule as any
+      if (F) {
+        for (const a of F.acteurs) { const h = a.h; if (h && !a.cache && (h.cadence <= 0 || h.etat === 'gele' || h.etat === 'saisi')) noter(a.pos.x, a.pos.y, a.pos.z, .35) }
+        // les obstacles etroits de la foule sont les membres de la Haie (y loin sous terre en stalle) ; la balayeuse, large, s'ecarte seule
+        if (F.obstacles) for (const o of F.obstacles) if (o.r < 1 && o.y > -100) noter(o.x, o.y, o.z, o.r)
+      }
+      R.n = n
+    }
+    // le porte-corps ne sort que le lendemain d'une refonte
+    let refonte = false, ecoute: (() => void) | undefined
+    const porteCorps = R.mobiles.find(m => m.ligne === 'porte_corps')!, citerne = R.mobiles.find(m => m.ligne === 'citerne')!
+    let coupe = false
     function avancer(dt: number) {
       if (dt <= 0) return
       const J = jeu.joueur, h = jeu.jour.heure; if (J) { R.joueur.x = J.pos.x; R.joueur.y = J.pos.y; R.joueur.z = J.pos.z; R.joueur.r = J.rayon; R.joueur.la = true }
+      // la simulation arrive avec la foule, installee apres ce module
+      ecoute ??= jeu.services.vie?.abonner(e => { if (e.type === 'refonte') refonte = true })
       R.coupure = coupeRue || jeu.jour.courant < .5
+      // les bornes gelent : la citerne sort une fois de plus
+      if (R.coupure && !coupe && !R.arretees.has('citerne')) R.partir(citerne)
+      coupe = R.coupure
+      R.heures(heure, h)
+      if (refonte && (5 + 10 / 60 - heure + 24) % 24 <= (h - heure + 24) % 24 && h !== heure) { R.partir(porteCorps); refonte = false }
+      corpsSurLaVoie()
       if (heure < 16.7 && h >= 16.7 && h < 19 && !fourgon.actif) fourgon.delai = 0
       heure = h
       R.avancer(dt); synchroniser(dt); degager(dt)
       for (let i = gongs.length - 1; i >= 0; i--) if ((gongs[i].dans -= dt) <= 0) son('cloche_tram', gongs.splice(i, 1)[0].p, 1)
     }
     for (const [m, L] of corps) for (const e of L) poser(m, e)
+    // ouverture du jeu : les tournees commencees avant cette heure sont deja en route
+    for (const m of R.mobiles) if (m.heures) for (const h of m.heures) { const fait = (heure - h + 24) % 24; if (fait < 6) R.enRoute(m, fait * 3600 / (jeu.allure || 30)) }
     synchroniser(0)
-    jeu.services.trafic = { vehicules, ligne(nom, marche) { const n = nom === 'trams' ? 'tramway' : nom; if (marche) R.arretees.delete(n); else R.arretees.add(n) } }
-    const module: Module & { reseau: Reseau } = { nom: 'trafic', avancer, fermer: fini, reseau: R }
+    const service: Trafic = {
+      vehicules, ligne(nom, marche) { const n = nom === 'trams' ? 'tramway' : nom; if (marche) R.arretees.delete(n); else R.arretees.add(n) },
+      appeler(nom, p) { return R.appeler(nom, p.x, p.z) },
+    }
+    jeu.services.trafic = service
+    ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; heure = jeu.jour.heure; synchroniser(0) } }
+    const module: Module & { reseau: Reseau } = { nom: 'trafic', avancer, fermer() { fini(); ecoute?.(); if (jeu.services.trafic === service) delete jeu.services.trafic }, reseau: R }
     return module
   }
 }

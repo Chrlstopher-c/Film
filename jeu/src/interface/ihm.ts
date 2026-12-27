@@ -32,6 +32,7 @@ export class Interface implements Ihm {
   private dernierPouls = performance.now(); private commence = false; private avisDette: { t: number; genre: string }[] = []
   private desabonner: (() => void)[] = []; private restaurer: () => void = () => { }
   private surRedim = () => this.redimensionner()
+  private surDepart = () => { if (!this.jeu.r.auto) sauvegarder(this.jeu) }
   private surTouche = () => this.changerMode('clavier')
   private surPointeur = (e: PointerEvent) => this.changerMode(e.pointerType === 'mouse' ? 'clavier' : 'doigt')
 
@@ -54,7 +55,7 @@ export class Interface implements Ihm {
     for (const m of ['laiton', 'email', 'cuivre', 'fer'] as const) R.style.setProperty(`--ih-${m}`, `url(${texture(m)})`)
     chargerPolices(base).then(() => this.instrument.dessinerFonds())
 
-    addEventListener('resize', this.surRedim); addEventListener('keydown', this.surTouche); addEventListener('pointerdown', this.surPointeur, true)
+    addEventListener('resize', this.surRedim); addEventListener('pagehide', this.surDepart); addEventListener('keydown', this.surTouche); addEventListener('pointerdown', this.surPointeur, true)
     this.redimensionner()
 
     // l'inversion verticale et la course au doigt se posent apres la lecture des entrees du coeur
@@ -112,7 +113,7 @@ export class Interface implements Ihm {
     if (!this.jeu.r.auto) { const a = accueil(this.jeu.r.base); if (a.ouvert) a.entrer() }
     const o = this.jeu.services.recit?.objectif; if (o && !this.bonTitre.textContent) this.ordre(o)
   }
-  ouvrirPause() { ouvrirPause(this.jeu, this.pile, this.reglages, { change: () => this.redimensionner(), livret: this.jeu.services.corps && (() => this.livret()), reprise: () => this.oublier() }) }
+  ouvrirPause() { ouvrirPause(this.jeu, this.pile, this.reglages, { change: () => this.redimensionner(), livret: this.jeu.services.corps || this.jeu.services.recit ? () => this.livret() : undefined, reprise: () => this.oublier() }) }
   /** efface ce qui parlait de la partie qu'on quitte */
   private oublier() {
     this.sousReste = 0; this.sous.classList.remove('ih-vu'); for (const j of this.jetons.splice(0)) j.el.remove(); this.avisDette.length = 0
@@ -167,15 +168,33 @@ export class Interface implements Ihm {
   private ordre(o: Messages['objectif']) {
     this.bonPos = o?.pos ?? null
     if (!o) { this.bonReste = 0; this.bonTitre.textContent = ''; this.bon.classList.remove('ih-vu'); return }
-    this.bonTitre.textContent = o.titre; this.bonTexte.textContent = o.texte; this.bonDist.textContent = ''; this.bonReste = 9; this.bonTic = 0
+    // le meme ordre dont le compte avance garde sa distance a l'ecran
+    if (this.bonTitre.textContent !== o.titre) this.bonDist.textContent = ''
+    this.bonTitre.textContent = o.titre; this.bonTexte.textContent = o.texte; this.bonReste = 9; this.bonTic = 0
   }
 
   // ------------------------------------------------------------ livret
+  /** le seul livret du jeu : Tab ou L, ou le bouton de l'arret. Sans corps, les comptes du recit suffisent */
   private livret() {
-    const c = this.jeu.services.corps; if (!c) return
+    const c = this.jeu.services.corps, compte = (this.jeu.services.recit as { compte?: { dette: number; avoir: number } } | undefined)?.compte
+    if (!c && !compte) return
     const n = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 })
-    const L: Ligne[] = c.lignes.slice(-40).reverse().map(l => ({ g: `Jour ${l.jour}, ${String(Math.floor(l.heure)).padStart(2, '0')} h ${String(Math.floor(l.heure % 1 * 60)).padStart(2, '0')} · ${majuscule(l.motif)}`, d: (l.montant > 0 ? '+' : '−') + n(Math.abs(l.montant)), ton: l.montant > 0 ? 'dette' : 'gain' }))
-    this.lire('Livret du 0417', [{ g: 'Dû à la Fonderie', d: n(c.dette) + ' th', ton: 'dette' }, { g: 'En poche', d: n(c.jetons) + ' th' }, ...L], 'Propriété de la Fonderie.')
+    const L: Ligne[] = [{ g: 'Dû à la Fonderie', d: n(c?.dette ?? compte!.dette) + ' th', ton: 'dette' }]
+    if (c) L.push({ g: 'En poche', d: n(c.jetons) + ' th' })
+    if (compte?.avoir) L.push({ g: 'Avoir au Magasin', d: n(compte.avoir) + ' th', ton: 'gain' })
+    // du plus recent au plus ancien, chaque jour coiffe de son total
+    const lignes = c?.lignes ?? [], aujourdhui = (c as { jour?: number } | undefined)?.jour
+    let jour: number | null = null, tete = 0, somme = 0
+    const clore = () => { if (jour !== null) L[tete] = { g: jour === aujourdhui ? 'Aujourd’hui, jusqu’ici' : `Jour ${jour}, au total`, d: `${n(Math.abs(somme))} th de ${somme > 0 ? 'plus' : 'moins'}`, ton: somme > 0 ? 'dette' : 'gain' } }
+    for (let i = lignes.length - 1; i >= 0 && i >= lignes.length - 40; i--) {
+      const l = lignes[i], m = Math.floor(l.heure * 60)
+      if (l.jour !== jour) { clore(); jour = l.jour; somme = 0; tete = L.push({ g: '' }) - 1 }
+      somme += l.montant
+      L.push({ g: `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} · ${majuscule(l.motif)}`, d: (l.montant > 0 ? '+' : '−') + n(Math.abs(l.montant)), ton: l.montant > 0 ? 'dette' : 'gain' })
+    }
+    clore()
+    if (!lignes.length) L.push({ g: 'Aucune ligne neuve. L’ancien solde court toujours.', ton: 'note' })
+    void lireDocument(this.pile, 'Livret du 0417', L, 'Propriété de la Fonderie. Rature : interdite.', ['Tab', 'KeyL'])
   }
 
   // ------------------------------------------------------------ boucle
@@ -209,7 +228,7 @@ export class Interface implements Ihm {
     if (!this.pile.ecrans.length && jeu.entrees.actif && this.commence) {
       // pendant une sequence, Echap la passe : seul P arrete
       if (jeu.entrees.presse('KeyP') || !jeu.services.sequences?.enCours && jeu.entrees.presse('Escape')) this.ouvrirPause()
-      else if (jeu.entrees.presse('Tab') && !this.enCinema && !jeu.services.sequences?.enCours) this.livret()
+      else if (jeu.entrees.presse('Tab', 'KeyL') && !this.enCinema && !jeu.services.sequences?.enCours) this.livret()
     }
 
     const vit = jeu.joueur?.vitesse ?? 0
@@ -236,6 +255,6 @@ export class Interface implements Ihm {
   }
   fermer() {
     for (const f of this.desabonner) f(); this.restaurer(); this.pile.fermer(); this.tactile?.fermer(); this.racine.remove()
-    removeEventListener('resize', this.surRedim); removeEventListener('keydown', this.surTouche); removeEventListener('pointerdown', this.surPointeur, true)
+    removeEventListener('resize', this.surRedim); removeEventListener('pagehide', this.surDepart); removeEventListener('keydown', this.surTouche); removeEventListener('pointerdown', this.surPointeur, true)
   }
 }

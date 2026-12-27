@@ -196,7 +196,7 @@ for th, z, a, b in ((D(-39.5), 73.0, 1.1, .45), (D(140), 14.2, 1.8, .5)):
     eclat(th, z, a, b, 'acier', .11, 'Eclat_vif')
 
 # ---------------- plaque de consigne, cintrée sur la tôle, quatre vis
-TP = D(54)
+TP = D(70)
 def cintre(nom, th0, w_, z0, z1, mat, w, n=8):
     V = []
     for i in range(n+1):
@@ -303,11 +303,12 @@ for i in range(1, 18):
 for mat_, (V_, T_) in GV.items():
     V_.append(tuple(C(TJ, RJ, sum(v[2] for v in V_[:4])/4))); T_.append([0, 1, len(V_)-1])
     maillage('Graduation', V_, T_, mat_)
-for z in (30.0, 58.0):
-    r = rayon(0, z)+1.9
+# trois brides : sur le jable du haut et sur les deux cercles ; l'huile finit en goutte au bas de la règle
+for z, r in ((82.8, 26.9), (58.0, rayon(0, 58)+1.9), (30.0, rayon(0, 30)+1.9)):
     pts = [C(TJ, r, z)-u*2.6, C(TJ, RJ+.55, z)-u*1.6, C(TJ, RJ+.55, z)+u*1.6, C(TJ, r, z)+u*2.6]
     balayage('Bride_jauge', [tuple(p) for p in pts], [(-.3,-1.0), (.3,-1.0), (.3,1.0), (-.3,1.0)], 'fer_noir', haut=UZ, ferme=False)
     for p in (pts[0], pts[-1]): tetes([(p+n*.2, n)], .7)
+marque(tour('Goutte_jauge', [(0,-1.3), (.55,-.85), (.6,-.35), (0,.6)], Matrix.Translation(C(TJ, RJ, 9.3)), 'bitume', 6), 0., 1.)
 
 # ---------------- coulures : l'huile brune descend, s'arrête au cercle, repart dessous, finit en perle
 def coulure(th, z0, z1, l0, l1, w=.1, mat='bitume', perle=True, derive=.6, nom='Coulure', halo=True):
@@ -375,6 +376,6 @@ cycle('travail', 4.0, tirer)
 vapeur((0, Y0-13.1, ZR-5.0), (0, 0, -1), debit=.25, taille=.02, vitesse=.7, genre='goutte', rythme=.3)
 ancre('interaction', (0, Y0-9.0, ZR+5.0), (0,-1,0), action='tirer')
 ancre('poignee', C(TJ, RJ, 89.0), tuple(n), usage='jauge')
-ancre('accroche', (0, 0, 85.5), (0,0,1), sorte_='dessus')
+ancre('accroche', (0, 0, 85.5), (0,0,1), sorte='dessus')
 collision(tour('Col_fut', [(0,0), (29,0), (29,85.5), (0,85.5)], I, 'tole', 6), seul=True)
 exporter(dict(titre="Fût d'huile", resume="Fût de 180 L cerclé, robinet à boisseau et godet de reprise : 1 800 burettes dues à la Fonderie, versées ou perdues"), taille=(58, 0, 88))

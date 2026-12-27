@@ -71,15 +71,37 @@ test('sans crédit ni jetons, l’achat est refusé ; les jetons passent d’abo
   c.gagner(14, 'journée'); assert.equal(c.dette, 12508)
 })
 
-test('la frappe de 18 h inscrit la journée au prorata, une seule fois ; minuit perce les intérêts', () => {
-  const c = new CorpsJoueur(undefined, 6); let h = 6
+test('la sirène de 6 h inscrit la journée au prorata, une seule fois ; minuit perce les intérêts', () => {
+  const c = new CorpsJoueur(undefined, 18); c.presence = 0; let h = 18
   const pas = (service: boolean) => { h = (h + 1 / 120) % 24; c.horloge(h); c.vapeur = 1; c.batterie = 1; c.avancer(30, { effort: service ? TRAVAIL : REPOS, temperature: 12, service }) }
-  while (h < 11.5) pas(true)
-  while (h < 19) pas(false)
+  while (h > 12 || h < 0.01) pas(true)
+  while (h < 0.5) pas(true)
+  while (h < 5) pas(false)
+  assert.equal(c.lignes.filter(l => l.motif.startsWith('journée')).length, 0)
+  while (h < 9) pas(false)
   const j = c.lignes.filter(l => l.motif.startsWith('journée'))
-  assert.equal(j.length, 1); pres(j[0].montant, -14 * 5.5 / 11, 0.03)
-  while (h > 1) pas(false)
-  assert.equal(c.jour, 2); assert.equal(c.lignes.filter(l => l.motif === 'intérêts du corps').length, 1)
+  assert.equal(j.length, 1); pres(j[0].montant, -14 * 6.5 / 11, 0.03); assert.equal(c.jour, 2); assert.equal(c.lignes.filter(l => l.motif === 'intérêts du corps').length, 1)
+})
+
+test('une partie neuve a sa veille derrière elle : la sirène de 6 h inscrit 14 th', () => {
+  const c = new CorpsJoueur(undefined, 5.67); c.horloge(6.01)
+  assert.deepEqual(c.lignes.map(l => [l.motif, l.montant]), [['journée', -14]])
+})
+
+test('une journée pointée par le récit n’est pas inscrite deux fois', () => {
+  const c = new CorpsJoueur(undefined, 2); c.gagner(14, 'journée pointée'); c.presence = 3600 * 5; c.horloge(8)
+  assert.equal(c.lignes.length, 1); assert.equal(c.dette, 12506)
+})
+
+test('crediter : des jetons hors livret, et pas de découvert', () => {
+  const c = new CorpsJoueur()
+  assert.equal(c.crediter(3, 'seau revendu'), true); assert.equal(c.jetons, 3); assert.equal(c.dette, 12520); assert.equal(c.lignes[0].montant, -3); assert.equal(c.lignes[0].poche, true)
+  assert.equal(c.crediter(-4, 'x'), false); assert.equal(c.crediter(NaN, 'x'), false); assert.equal(c.crediter(0, 'x'), false); assert.equal(c.jetons, 3); assert.equal(c.lignes.length, 1)
+  assert.equal(c.crediter(-3, 'x'), true); assert.equal(c.jetons, 0)
+})
+
+test('la vapeur d’un collier entre dans la cuve sans rien inscrire', () => {
+  const c = new CorpsJoueur(); c.vapeur = 0.2; pres(c.recharger(0.5, 'collier'), 0.5, 0.001); pres(c.vapeur, 0.7, 0.001); assert.equal(c.lignes.length, 0); assert.equal(c.recharger(NaN, 'collier'), 0)
 })
 
 test('un arrêté repart contre une dette ; l’Huissier ajoute sa visite de 6 th', () => {

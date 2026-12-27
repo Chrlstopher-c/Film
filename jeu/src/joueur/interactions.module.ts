@@ -35,11 +35,16 @@ export default {
       const y = jeu.monde.collisions.sol(x, 3, z, 6) ?? 0, pose = jeu.monde.poser({ p: 'caisse_fer', x, y, z, l }); miennes.add(pose); pose.ex.fixe = false; caisses.push(but('porter', new THREE.Vector3(x, y, z), 1.5, -0.2, pose))
     }
     depot.y = jeu.monde.collisions.sol(depot.x, 3, depot.z, 6) ?? 0
+    const toutes = [...caisses]
     let porte: But | null = null, livrees = 0
 
-    let vuAncres = -1
+    // le trafic ôte et remet des ancres : la liste peut changer sans changer de longueur
+    let vuAncres: unknown = null, nAncres = -1, vuPancartes: unknown = null, nPancartes = -1
+    // les lieux tirés du plan coûtent des rayons : refaits seulement quand des pièces arrivent ou partent
+    let fixes: ReturnType<typeof lieux> = [], vuPoses: unknown = null, nPoses = -1
+    const perime = () => jeu.monde.ancres !== vuAncres || jeu.monde.ancres.length !== nAncres || jeu.monde.pancartes !== vuPancartes || jeu.monde.pancartes.length !== nPancartes
     const indexer = () => {
-      vuAncres = jeu.monde.ancres.length; grille.vider()
+      vuAncres = jeu.monde.ancres; nAncres = jeu.monde.ancres.length; vuPancartes = jeu.monde.pancartes; nPancartes = jeu.monde.pancartes.length; grille.vider()
       const chauffes = new Set<Pose>()
       for (const a of jeu.monde.ancres) {
         if (miennes.has(a.pose)) continue
@@ -53,7 +58,8 @@ export default {
           grille.ajouter(but(m[0], a.pos, m[1], m[2], a.pose, info))
         }
       }
-      for (const l of lieux(jeu)) grille.ajouter(but(l.action, l.pos, l.rayon, l.poids, l.pose, l.info))
+      if (jeu.monde.poses !== vuPoses || jeu.monde.poses.length !== nPoses) { vuPoses = jeu.monde.poses; nPoses = jeu.monde.poses.length; fixes = lieux(jeu) }
+      for (const l of fixes) grille.ajouter(but(l.action, l.pos, l.rayon, l.poids, l.pose, l.info))
       for (const p of jeu.monde.pancartes) grille.ajouter(but('lire', p.pos, 2.6, 0.7, p.pose, { id: p.id, face: p as Pancarte }))
     }
 
@@ -85,7 +91,7 @@ export default {
         case 'pelleter': return 'Prendre la pelle'
         case 'porter': return `Soulever la caisse · ${MASSE_CAISSE} kg`
         case 'vanne': { const du = A.plombDu(corps.jour); return jeu.jour.courant > 0.5 ? `Fermer la vanne du quartier${du ? ` · plomb ${du} th` : ''}` : 'Rouvrir la vanne du quartier' }
-        case 'dormir': return `${b.info.niche === 14 ? 'Alcôve 14' : 'Louer une niche'} · ${nf(PRIX.alcove)} th la nuit`
+        case 'dormir': return `${b.info.niche === 14 ? 'Alcôve 14' : 'Louer une niche'} · ${nf(PRIX.alcove)} th`
         default: return b.nom ?? b.action
       }
     }
@@ -144,12 +150,12 @@ export default {
       const L: { g: string; d?: string; ton?: 'dette' | 'gain' | 'note' }[] = [{ g: 'Dû à la Fonderie', d: `${nf(corps.dette)} th`, ton: 'dette' }, { g: 'En poche', d: `${nf(corps.jetons)} th` }]
       // du plus récent au plus ancien, un compte par jour : ce que la dette a pris depuis la veille
       let jour = -1, tete = 0, somme = 0
-      const clore = () => { if (jour >= 0) L[tete] = { g: jour === corps.jour ? 'Aujourd’hui, jusqu’ici' : `Jour ${jour}, au total`, d: `${nf(Math.abs(somme))} th de ${somme > 0 ? 'plus' : 'moins'}`, ton: somme > 0 ? 'dette' : 'gain' } }
+      const clore = () => { if (jour >= 0) L[tete] = { g: jour === corps.jour ? 'Aujourd’hui, jusqu’ici' : `Jour ${jour}, au total`, d: Math.abs(somme) < 0.05 ? 'dette inchangée' : `${nf(Math.abs(somme))} th de ${somme > 0 ? 'plus' : 'moins'}`, ton: somme > 0 ? 'dette' : 'gain' } }
       for (let i = corps.lignes.length - 1, n = 0; i >= 0 && n < 30; i--, n++) {
         const l = corps.lignes[i]
         if (l.jour !== jour) { clore(); jour = l.jour; somme = 0; tete = L.push({ g: '' }) - 1 }
-        somme += l.montant
-        L.push({ g: `${heure(l.heure)} · ${l.motif.charAt(0).toUpperCase()}${l.motif.slice(1)}`, d: signe(l.montant), ton: l.montant > 0 ? 'dette' : 'gain' })
+        if (!l.poche) somme += l.montant
+        L.push({ g: `${heure(l.heure)} · ${l.motif.charAt(0).toUpperCase()}${l.motif.slice(1)}${l.poche ? ' · en jetons' : ''}`, d: signe(l.montant), ton: l.montant > 0 ? 'dette' : 'gain' })
       }
       clore()
       if (!corps.lignes.length) L.push({ g: 'Corps série VII, coulé en l’an 81', d: '4 200 th à la coulée', ton: 'note' })
@@ -169,7 +175,7 @@ export default {
       const emporte = Math.hypot(j.pos.x - px, j.pos.z - pz) > 1.5, ox = emporte ? px : j.pos.x, oy = emporte ? py : j.pos.y, oz = emporte ? pz : j.pos.z
       const sx = Math.sin(j.cap), cz = Math.cos(j.cap), mur = jeu.monde.collisions.rayon(oeil.set(ox, oy + 0.4, oz), d.set(sx, 0, cz), 1.2)
       const loin = Math.max(0, Math.min(0.75, (mur?.distance ?? 9) - 0.4)), x = ox + sx * loin, z = oz + cz * loin, y = jeu.monde.collisions.sol(x, oy + 1.2, z, 4) ?? oy
-      b.pos.set(x, y, z); b.x = x; b.y = y; b.z = z; b.pose!.ex.placer(x, y, z, j.cap); caisses.push(b); porte = null
+      b.pos.set(x, y, z); b.x = x; b.y = y; b.z = z; b.pose!.ex.placer(x, y, z, j.cap); b.info.cap = j.cap; caisses.push(b); porte = null
       corps.agit.lest = 1; corps.agit.effort = null; corps.agit.service = false; G.son('choc_tole', b.pos); G.invite(null)
       if (Math.hypot(x - depot.x, z - depot.z) < 2.4 && !b.info.livree) {
         b.info.livree = true; livrees++; G.avis(`Caisse à la porte de l’entrepôt. ${livrees} sur 3.`)
@@ -240,6 +246,25 @@ export default {
     }
     jeu.services.interactions = service
 
+    // ----- sauvegarde : les caisses, les livraisons, le volant -----
+    ;(jeu.services.sauvables ??= {}).interactions = {
+      etat: () => ({
+        v: 1, livrees, volant: A.etatVolant(),
+        // une caisse sur le dos est rangée là où se tient le porteur
+        caisses: toutes.map(b => { const p = b === porte ? jeu.joueur.pos : b.pos; return [p.x, p.y, p.z, b === porte ? jeu.joueur.cap : b.info.cap ?? b.pose!.p.l! * Math.PI / 180, b.info.livree ? 1 : 0] }),
+      }),
+      reprendre(o: any) {
+        if (!o || o.v !== 1) return
+        // le geste en cours appartenait à l'ancienne partie
+        annuler(); reprises = corps.reprises
+        livrees = o.livrees ?? 0; A.reprendreVolant(o.volant); caisses.length = 0
+        toutes.forEach((b, i) => {
+          const c = o.caisses?.[i]; if (c && c.every(Number.isFinite)) { b.pos.set(c[0], c[1], c[2]); b.x = c[0]; b.y = c[1]; b.z = c[2]; b.info.cap = c[3]; b.info.livree = !!c[4]; b.pose!.ex.placer(c[0], c[1], c[2], c[3]) }
+          caisses.push(b)
+        })
+      },
+    }
+
     return {
       nom: 'interactions',
       avancer(dt: number) {
@@ -260,7 +285,7 @@ export default {
         else if (porte) porter()
         else {
           if (jeu.entrees.presse('KeyL')) { G.geste(); livret() }
-          if (jeu.monde.ancres.length !== vuAncres) indexer()
+          if (perime()) { indexer(); tic = 0 }
           if ((tic -= dt) <= 0) {
             tic = 0.06; const b = chercher(), k = b ? `${b.action}:${b.info.acteur?.id ?? b.info.id ?? ''}:${Math.round(b.x * 4)},${Math.round(b.z * 4)}` : ''
             const nom = b ? b.nom ?? libelle(b) : ''
@@ -272,7 +297,7 @@ export default {
         }
         px = j.pos.x; py = j.pos.y; pz = j.pos.z
       },
-      fermer() { annuler() },
+      fermer() { annuler(); delete jeu.services.sauvables?.interactions },
     }
   },
 } satisfies Definition

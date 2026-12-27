@@ -39,10 +39,10 @@ def fondre(piece, gravures):
 V = Lot('Veine')
 # calorifuge de tôle : quatre viroles à recouvrement, la dernière refaite en tôle de récupération
 for x0, x1, m, r in ((-60, -29, 'tole', RL), (-29.6, 3, 'tole', RL+.18), (2.4, 35, 'tole', RL), (34.4, 66, 'tole_rouillee', RL+.22)):
-    V.rev([(r, 0), (r, 1.6), (r-.12, 1.9), (r-.12, x1-x0)], (x0, CY, CZ), UX, m, 16, False)
+    V.rev([(r, 0), (r, 1.6), (r-.12, 1.9), (r-.12, x1-x0)], (x0, CY, CZ), UX, m, 14, False)
 for x in (-29.3, 2.7, 34.7):
-    for phi in (-52, -26, 0, 26, 52): V.rivets([surV(x+.9, phi, RL+.2)], norV(phi), .65, 'bronze', True)
-for x in np.arange(-55, 63, 8.6): V.rivets([surV(float(x), -16, RL+.1)], norV(-16), .6, 'bronze', True)
+    for phi in (-52, -26, 0, 26, 52): tete(V, surV(x+.9, phi, RL+.15), norV(phi), .6, 'tole_rouillee')
+for x in np.arange(-55, 63, 8.6): tete(V, surV(float(x), -16, RL+.1), norV(-16), .5, 'tole_rouillee')
 V.barreau(surV(-60, -20, RL+.05), surV(66, -20, RL+.05), 1.3, .3, 'tole', norV(-20))
 # coude à secteurs vers le mur, rosace boulonnée
 ARC = [V3((-60-15*math.sin(a), CY+15-15*math.cos(a), CZ)) for a in np.radians((0, 22.5, 45, 67.5, 90))]+[V3((-75, 22, CZ))]
@@ -78,7 +78,7 @@ V.fin()
 # volant du robinet, peinture usée là où on le prend
 W = Lot('Volant')
 C = V3((77, -12.4, CZ)); Rv = 6.4
-P = [C+V3((Rv*math.cos(a), 0, Rv*math.sin(a))) for a in np.arange(14)*2*math.pi/14]
+P = [C+V3((Rv*math.cos(a), 0, Rv*math.sin(a))) for a in np.arange(12)*2*math.pi/12]
 W.tube(P, .8, 'peinture_rouge', 5, ferme=True)
 W.tube(P[1:5], .86, 'acier', 5)
 for a in (math.pi/4+k*math.pi/2 for k in range(4)): W.cyl(C, C+V3((Rv*math.cos(a), 0, Rv*math.sin(a))), .55, 'peinture_rouge', 5, False)
@@ -118,14 +118,14 @@ for k, x in enumerate(XB):
     B.barreau((x, 17.9, 50), (x, yF(haut)+3.3, haut-.6), 4.2, .9, 'fonte')
     if k != 1:                                                                     # pommeaux des montants d'about, polis par les mains
         c = V3((x, yF(haut)+1.6, haut-.4))
-        B.rev([(1.3, 0), (1.0, .9), (2.1, 2.2), (1.5, 3.3), (.3, 3.75)], c+V3((0, 0, .65)), UZ, 'laiton', 7)
+        B.rev([(1.3, 0), (1.0, .9), (2.1, 2.2), (1.5, 3.3), (.3, 3.75)], c+V3((0, 0, .65)), UZ, 'laiton', 6)
 B.fin()
 
 # ---------------------------------------------------------------- colliers à vis carrées, sans percer (le dernier a cédé)
 K = Lot('Colliers')
 for k, x in enumerate(XB):
     for x0, x1 in ((x-2.4, x+2.4),):
-        K.rev([(RL+.75, x0-x), (RL+.75, x1-x)], (x, CY, CZ), UX, 'fer_noir', 16, False)
+        K.rev([(RL+.75, x0-x), (RL+.75, x1-x)], (x, CY, CZ), UX, 'fer_noir', 14, False)
     # oreilles serrées en bas devant : deux talons et la vis qui les tire
     ecart = 2.1 if k == 2 else .35
     for s in (-1, 1):
@@ -141,7 +141,7 @@ for k, x in enumerate(XB):
             ph = [-56, -48, -38, -28, -20]
             K.tube([surV(x+dx+(j % 2)*.5, p, RL+(3.6 if 0 < j < 4 else 1.0)) for j, p in enumerate(ph)], .3, 'acier' if i != 1 else 'cuivre', 4, bouts=True)
     # trace de glissement : la tôle lustrée par le collier qui va et vient
-    if k < 2: K.rev([(RL+.3, 2.55), (RL+.32, 3.5)], (x, CY, CZ), UX, 'acier_poli', 16, False)
+    if k < 2: K.rev([(RL+.3, 2.55), (RL+.32, 3.5)], (x, CY, CZ), UX, 'acier_poli', 14, False)
 # témoin de dilatation : l'index du berceau central sur la réglette rivée à la Veine
 n = norV(8)
 K.barreau(surV(5.6, 8, RL+.45), surV(16, 8, RL+.45), 2.6, .4, 'laiton', n)
@@ -192,7 +192,7 @@ Y_LAMES = (-18.2, -9.3, -.4, 8.5); AMPL = (3.1, 3.3, 2.7, 1.7)
 for j, (y, A) in enumerate(zip(Y_LAMES, AMPL)):
     dec_ = 0 if j % 2 == 0 else 8.5
     fentes = [(c-6.5, c+6.5) for c in (-74+dec_*1.4+i*25.0 for i in range(7)) if c+6.5 < 82 and all(abs(c-x) > 9 for x in XB) and j < 3]
-    echant = [c+d for c in CREUX for d in (-19, -13, -6, 0, 6, 13, 19)]+([63.0] if j == 0 else [])
+    echant = [c+d for c in CREUX for d in (-19, -12, -5, 5, 12, 19)]+([63.0] if j == 0 else [])
     def matf(x, i, j=j, A=A):
         d = max((1-abs(x-c-(j-1.5)*1.3*(1 if c < 0 else -1))/LC for c in CREUX if abs(x-c) < LC+3), default=0)
         dessus = i in ((2, 3, 4) if j == 0 else (1, 2, 3))
@@ -222,23 +222,22 @@ A_.tube([(x-.9, -3.9, 50.5), (x+.6, -1.5, 50.62), (x-.4, .6, 50.62), (x+.8, 3.2,
 # ---------------------------------------------------------------- dossier : deux lames penchées, lustrées à hauteur d'épaule
 a = math.atan(.165); NF = V3((0, -math.cos(a), math.sin(a))); HAUT = V3((0, math.sin(a), math.cos(a)))
 def Md(z): return base3((0, yF(z), z), UX, NF)@Matrix.Translation((0, 0, 1.9))
+# la cuve dorsale d'un série VII lustre une bande verticale à chaque place ; chaque bord est mangé autrement
+LUSTRE = (((CREUX[0]-4.2, CREUX[0]+3.4), (CREUX[1]-4.0, CREUX[1]+1.6)), ((CREUX[0]-3.0, CREUX[0]+4.4), (CREUX[1]-3.4, CREUX[1]+2.6)))
 for i, (z, w) in enumerate(((63.0, 8.2), (76.0, 8.8))):
     dec_ = 0 if i else 9.5
     fentes = [(c-7.5, c+7.5) for c in (-72+dec_*1.4+k*26.0 for k in range(7)) if c+7.5 < 82 and all(abs(c-x) > 10 for x in XB) and not (i == 1 and abs(c+1) < 16)]
-    lame('Dossier', Md(z), -87.5+i*.6, 87.5-(1-i)*.8, w, 2.0, 2.4, fentes, lambda x: 0.0, lambda x, k: 'fonte', 0.)
+    def matd(x, k, B_=LUSTRE[i]):
+        for a_, b_ in B_:
+            if k == 2 and a_+1.8 < x < b_: return 'acier_poli'
+            if k == 2 and a_ < x < b_: return 'acier'
+            if k == 1 and a_+1.8 < x < b_: return 'acier'
+            if k == 3 and a_ < x < a_+1.8: return 'acier'
+        return 'fonte'
+    lame('Dossier', Md(z), -87.5+i*.6, 87.5-(1-i)*.8, w, 2.0, 2.4, fentes, lambda x: 0.0, matd, 0., [v for a_, b_ in LUSTRE[i] for v in (a_, a_+1.8, b_)])
 def surD(x, z, s=0.):
     """point sur la face avant du dossier"""
     return V3((x, yF(z), z))+NF*(1.9+s)
-# la cuve dorsale d'un série VII frotte en bande verticale ; un autre moule a fait la sienne à côté
-def frotte(x, z0, z1, w, pente, mat):
-    P = [(x-w*.35, z0), (x+w*.3, z0+.15), (x+w*.5, (z0+z1)/2-1.2), (x+w*.38, z1-.1), (x-w*.3, z1), (x-w*.5, (z0+z1)/2+.8)]
-    h = .05 if mat == 'acier' else .09                                               # lame mince, à peine saillante
-    V = [surD(px+pente*(pz-70), pz, d) for d in (-.08, h) for px, pz in P]
-    maillage('Frotte', V, [(6, 7, 8, 9, 10, 11)]+[(i, (i+1) % 6, (i+1) % 6+6, i+6) for i in range(6)], mat, lisse=20.)
-for x, w, pente, deux in ((CREUX[0], 7.0, 0, True), (CREUX[1]-1, 6.0, .04, True), (CREUX[0]+10.5, 2.6, -.1, False)):
-    for z0, z1 in ((59.3, 66.6), (72.0, 79.9) if deux else (72.0, 77.0)):
-        frotte(x, z0, z1, w, pente, 'acier')
-        if deux: frotte(x+.4, z0+.1, z1-.1, w*.42, pente, 'acier_poli')
 for x in XB:
     for z in ((63.0,) if x == XB[1] else (63.0, 76.0)): tete(A_, surD(x, z, 0), NF, .75, 'acier' if (x, z) != (54.0, 63.0) else 'laiton_mat')
 for x in (-85.0, 84.0):                                                              # feuillards verticaux d'about
@@ -302,9 +301,12 @@ vapeur((-28, -6, 50), UZ, debit=.3, taille=.35, vitesse=.25, genre='chaleur')
 vapeur((26, -6, 50), UZ, debit=.3, taille=.35, vitesse=.25, genre='chaleur')
 vapeur((76.5, -2.4, 9.8), -UZ, debit=.4, taille=.03, vitesse=.6, genre='goutte', rythme=.4)
 vapeur((77, -5, CZ+1), (0, -.3, 1), debit=.25, taille=.1, vitesse=.5, rythme=.12)
-rz = [(79.5+r*math.cos(t), -.3+r*.75*math.sin(t)) for t, r in zip(np.arange(9)*2*math.pi/9, (6, 4.4, 5.6, 3.8, 5.0, 4.2, 5.8, 3.6, 4.8))]
-maillage('Glace', [(px, py, 0) for px, py in rz]+[(79.5+(px-79.5)*.6, -.3+(py+.3)*.6, .7) for px, py in rz]+[(79.5, -.3, .95)],
-         [(i, (i+1) % 9, (i+1) % 9+9, i+9) for i in range(9)]+[(9+i, 9+(i+1) % 9, 18) for i in range(9)], 'porcelaine', lisse=30.)
+rz = [(77.8+r*math.cos(t), -1.6+r*.8*math.sin(t), h) for t, r, h in zip(np.arange(9)*2*math.pi/9, (6, 3.6, 5.6, 3.2, 5.2, 3.4, 5.8, 3.0, 4.6), (.5, .9, .4, 1.1, .5, .8, .35, 1.0, .6))]
+maillage('Glace', [(px, py, 0) for px, py, h in rz]+[(77.8+(px-77.8)*.6, -1.6+(py+1.6)*.6, h) for px, py, h in rz]+[(76.8, -2.3, 2.3)],
+         [(i, (i+1) % 9, (i+1) % 9+9, i+9) for i in range(9)]+[(9+i, 9+(i+1) % 9, 18) for i in range(9)], 'verre', lisse=20.)
+Lc = Lot('Chandelle')
+for dx, l in ((0, 3.6),): Lc.rev([(.42, 0), (.06, l)], (76.5+dx*.6, -2.0, 10.0), -UZ, 'verre', 5)
+Lc.fin()
 for x, z in ((CREUX[0], 47.4), (CREUX[1], 47.4), (71.0, 50.0)): ancre('assise', (x, -10, z), (0, -1, 0), dossier=True, chaleur=35)
 ancre('interaction', (77, -14, CZ), (0, -1, 0), action='fermer_veine')
 boite_col((0, -2, 25), (176, 40, 50)); boite_col((0, 17, 68), (176, 7, 34))

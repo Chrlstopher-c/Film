@@ -2,7 +2,7 @@
 import type { Jeu } from '../noyau/jeu'
 
 export interface Prise { el: HTMLElement; activer?: () => void; /** reglage : -1 ou +1 */ ajuster?: (sens: number) => void }
-export interface Ecran { el: HTMLElement; prises: Prise[]; /** prise choisie */ i: number; retour: () => void; /** defilement au lieu de navigation */ defile?: HTMLElement; /** menu de pause : la touche P referme */ pause?: boolean; /** les touches 1 a 9 repondent */ numeros?: boolean }
+export interface Ecran { el: HTMLElement; prises: Prise[]; /** prise choisie */ i: number; retour: () => void; /** defilement au lieu de navigation */ defile?: HTMLElement; /** menu de pause : la touche P referme */ pause?: boolean; /** les touches 1 a 9 repondent */ numeros?: boolean; /** codes de touches qui referment aussi */ ferme?: string[] }
 
 export class Pile {
   ecrans: Ecran[] = []; private ne = 0; private rendre = false; private reprendreSouris = false; private lachee = false; private prec: boolean[] = []; private axe = 0; private attente = 0; private hote: HTMLElement
@@ -54,7 +54,9 @@ export class Pile {
   }
   private touche(ev: KeyboardEvent) {
     const e = this.haut; if (!e || accueilOuvert()) return
-    const c = ev.code, chiffre = /^(Digit|Numpad)([1-9])$/.exec(c)
+    const c = ev.code
+    if (e.ferme?.includes(c)) { ev.preventDefault(); ev.stopImmediatePropagation(); if (!ev.repeat) this.agir('retour'); return }
+    const chiffre = /^(Digit|Numpad)([1-9])$/.exec(c)
     const quoi = c === 'ArrowUp' || c === 'KeyW' || c === 'KeyZ' ? 'haut' : c === 'ArrowDown' || c === 'KeyS' ? 'bas' : c === 'ArrowLeft' || c === 'KeyA' || c === 'KeyQ' ? 'gauche' : c === 'ArrowRight' || c === 'KeyD' ? 'droite' : c === 'Enter' || c === 'NumpadEnter' || c === 'Space' || c === 'KeyE' ? 'valider' : c === 'Escape' || c === 'Backspace' || e.pause && c === 'KeyP' ? 'retour' : null
     // tant qu'un ecran tient la main, ses touches ne vont pas plus loin : Echap ne doit pas aussi passer la sequence
     if (quoi || c === 'Tab') ev.stopImmediatePropagation()

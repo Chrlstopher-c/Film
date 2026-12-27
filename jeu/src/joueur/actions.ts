@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import type { Pose } from '../monde/chargeur'
 import { BORNE, REPOS, TRAVAIL, VEILLE } from '../vie/energie.ts'
-import { BURETTE_ML, HUILE_ML, PRIX } from './lois.ts'
+import { ALCOVE_DEBUT, ALCOVE_FIN, BURETTE_ML, HUILE_ML, NICHE_CHAUDE, NICHE_FROIDE, PRIX } from './lois.ts'
 import { Arret, ETAPES, creerRue, offre, posteDuJoueur } from './recharge.ts'
 import { Pelle } from './pelle.ts'
 import type { Action, Gestes } from './gestes.ts'
@@ -100,8 +100,8 @@ function durer(G: Gestes, nom: string, secondes: number, texte: string, fin: () 
 
 export function boire(G: Gestes, s: Sujet): Action | null {
   const c = G.corps, lieu = s.info.lieu ?? 'fontaine', part = BURETTE_ML / HUILE_ML
-  // huile froide : la burette met plus de cinq minutes à couler (BES-FIX-FONT)
-  const coule = (G.jeu.jour.courant > 0.5 ? 13 : 300) / G.jeu.allure
+  // bec haut : 5 s à chaud, 2 minutes cuve froide (BES-FIX-FONT)
+  const coule = (G.jeu.jour.courant > 0.5 ? 5 : 120) / G.jeu.allure
   const boit = (n: number, prix: number, motif: string) => {
     if (prix && !c.peutPayer(prix)) { G.avis(`${nf(prix)} th. Ni jeton ni crédit.`, 'danger'); return null }
     G.geste('boire'); G.son('goutte', s.pos)
@@ -113,7 +113,7 @@ export function boire(G: Gestes, s: Sujet): Action | null {
   }
   const taverne = lieu === 'taverne'
   if (taverne && !c.peutPayer(PRIX.burette)) { G.avis('Eulalie ne sert pas à crédit. Elle pousse la burette des fonds.', 'danger'); return boit(part / 2, 0, '') }
-  const huilePleine = c.huile > 0.97
+  const huilePleine = c.huile > 1 - part / 2
   const options = [huilePleine ? 'Huile au plein' : `Burette d’huile · ${nf(PRIX.burette)} th`, `Louche d’eau de tête · ${nf(PRIX.louche)} th`]
   return question(G, taverne ? 'Aux Sept Cheminées' : 'La Jarre', options, i => {
     if (i === 0 && huilePleine) { G.avis('Réservoir plein : 1,4 L.', 'danger'); return null }
@@ -205,6 +205,9 @@ export function pelleter(G: Gestes, s: Sujet): Action | null {
 export const TOURS = 36, COUPLE = 56, TOUR_S = 2 // ENE-VAP-VAN : 36 tours en 72 s, 56 N·m
 export const PLOMB = 12                          // plomb rompu, barème
 const volant = { tours: 0, plombJour: -1 }
+/** pour la sauvegarde : tours déjà donnés au volant et jour du dernier plomb rompu */
+export const etatVolant = () => ({ tours: volant.tours, plombJour: volant.plombJour })
+export function reprendreVolant(o: any) { volant.tours = Number.isFinite(o?.tours) ? o.tours : 0; volant.plombJour = Number.isFinite(o?.plombJour) ? o.plombJour : -1 }
 /** le plomb se paie une fois par jour, à la première fermeture */
 export const plombDu = (jour: number) => volant.plombJour !== jour ? PLOMB : 0
 export function couper(G: Gestes, fermee: boolean) {
@@ -251,26 +254,29 @@ export function tournerVanne(G: Gestes, s: Sujet, scellee = false): Action | nul
 // ----- dormir -----
 export function dormir(G: Gestes, s: Sujet): Action | null {
   const c = G.corps, h = c.heure, prix = PRIX.alcove, niche = s.info.niche === 14
-  if (niche && h >= 7 && h < 17) { G.avis('La 14 est à Lucienne de 7 h à 17 h.', 'danger'); return null }
+  if (niche && (h < ALCOVE_DEBUT || h >= ALCOVE_FIN)) { G.avis(h >= 19 || h < 5 ? 'La 14 est à Lucienne de 19 h à 5 h.' : 'La 14 : la tienne de 7 h à 17 h, pas avant.', 'danger'); return null }
   if (!c.peutPayer(prix)) { G.avis(`Demi-loyer : ${nf(prix)} th. Ni jeton ni crédit.`, 'danger'); return null }
   const jusque = (v: number) => (v - h + 24) % 24
   const L: [string, number][] = []
-  const ajouter = (texte: string, heures: number) => { if (heures > 0.5 && (!niche || heures <= jusque(7) + 1e-6)) L.push([texte, heures]) }
-  ajouter('5 h, avant le quart', jusque(5)); ajouter('Quatre heures', 4); if (niche) ajouter('7 h, quand Lucienne rentre', jusque(7)); else { ajouter('Huit heures', 8); ajouter('17 h', jusque(17)) }
-  if (!L.length) { G.avis('Lucienne rentre dans un instant.', 'danger'); return null }
-  const court = c.vapeur < 0.5 ? ' · cuve basse pour une nuit' : ''
-  return question(G, `${niche ? 'Alcôve 14' : 'Chambrée'} · ${nf(prix)} th${court}`, L.map(l => l[0]), i => sommeil(G, L[i][1], prix))
+  const ajouter = (texte: string, heures: number) => { if (heures > 0.5 && (!niche || heures <= jusque(ALCOVE_FIN) + 1e-6)) L.push([texte, heures]) }
+  ajouter('17 h, avant le quart', jusque(ALCOVE_FIN)); ajouter('Quatre heures', 4); ajouter('Huit heures', 8)
+  if (!L.length) { G.avis('La place se libère à 17 h. Trop court.', 'danger'); return null }
+  // la règle se lit avant de payer : ce qu'il restera dans la cuve au réveil, et ce qu'il advient à 4 bar
+  const t = G.jeu.jour.courant > 0.5 ? NICHE_CHAUDE : NICHE_FROIDE
+  return question(G, `${niche ? 'Alcôve 14' : 'Chambrée'} · ${nf(prix)} th · à 4 bar, arrêt`, L.map(l => `${l[0]} · réveil à ${nf(Math.floor(c.barApresVeille(l[1], t)))} bar`), i => sommeil(G, L[i][1], prix))
 }
 function sommeil(G: Gestes, heures: number, prix: number): Action | null {
   const c = G.corps, jeu = G.jeu, ihm = jeu.services.ihm
   if (!c.payer(prix, 'alcôve')) return null
-  const minuterie = jeu.minuterie
+  const minuterie = jeu.minuterie, partie = c.reprises
   let noir = !ihm, reste = heures * 3600, fini = false
   jeu.minuterie = false; c.agit.suspendu = true; G.tenir(true); G.geste('veille', 'froid', 'repos'); G.son('porte_fonte', null, 0.5)
   ihm?.fondu(1, 1).then(() => { noir = true })
   const reveil = () => {
     if (fini) return; fini = true
     jeu.minuterie = minuterie; c.agit.suspendu = false; G.lacher(); ihm?.fondu(0, 1.5)
+    // une partie reprise pendant la veille : ce réveil n'est pas le sien
+    if (c.reprises !== partie) return
     // le voisin donne ses tours de clé avant le lever, l'eau vient du bassin de palier (vie/monde.ts)
     const tours = Math.min(20, Math.floor((1 - c.ressort) * 40)); if (tours > 0) c.remonter(tours)
     c.remplirEau(); G.son('cliquet', null, 0.7)
@@ -287,7 +293,7 @@ function sommeil(G: Gestes, heures: number, prix: number): Action | null {
       while (tranche > 0 && !c.arret) {
         const d = Math.min(60, tranche); tranche -= d; reste -= d
         const h = (c.heure + d / 3600) % 24; c.horloge(h); jeu.jour.heure = h
-        c.avancer(d, { effort: VEILLE, temperature: chaud ? 20 : -2, couvert: true })
+        c.avancer(d, { effort: VEILLE, temperature: chaud ? NICHE_CHAUDE : NICHE_FROIDE, couvert: true })
       }
       G.invite(`Veille · ${Math.floor(c.heure)} h`)
       if (reste > 0.5 && !c.arret) return false

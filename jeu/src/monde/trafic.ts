@@ -9,7 +9,9 @@
 //   rame     4,8 m/s, 0,23 au depart, 0,32 au frein, un depart toutes les 120 s (lignes-de-rail-aerien.md)
 //   peniche  1,2 m/s, 0,05 (nageurs/peniche-vivante.md) ; marche dans les deux sens (barbotin reversible)
 //   aerostat 5 m/s au travail (volants/aerostat-vivant.md)
-//   joueur   tout mobile au sol s'arrete a 4 m et sonne : trois coups rapproches, puis un toutes les 6 s (local)
+//   joueur   tout mobile au sol s'arrete a 4 m et sonne : trois coups rapproches, puis un toutes les 6 s (local) ; la berline a 10 m, sans sonner
+//   corps    un corps immobile ou la Haie ferment la file comme le joueur (production/domaines/vehicules/jeu.md, regle 1)
+//   rouleurs vitesses, heures et files : production/domaines/vehicules/jeu.md et « mobiles » de donnees/quartier.json ; longueurs : bestiaire/rouleurs
 //   (local) durees d'arret : tramway 10 s, convoi 70 s a la Nef et 120 s au quai, fiacre 9 s, porteur 14 s, rame 20 s, peniche 90 s ; un tramway revient 25 s apres sa sortie
 export interface P2 { x: number; z: number }
 export interface Chemin { /** longueur d'un tour, 0 pour une voie ouverte */ tour: number; y: number; de: number; a: number; point(s: number, o: P2): P2 }
@@ -22,16 +24,18 @@ export const cercle = (x: number, z: number, r: number, y: number): Chemin => { 
 
 export interface Zone { nom: string; x0: number; x1: number; z0: number; z1: number; tenants: Map<Mobile, 'x' | 'z'>; annonce: Mobile | null; avant: Mobile | null }
 /** les croisements ou deux flux peuvent se toucher */
-export const croisements = (): Zone[] => ([['carrefour', -2.2, 2.2, -2.7, 2.7], ['rivets', -1.8, 1.8, -29.7, -25.1], ['cornues', -1.8, 1.8, 25.1, 29.7], ['puisard', -70, -66, -2.7, 2.7], ['gel', 66, 70, -2.7, 2.7]] as const).map(([nom, x0, x1, z0, z1]) => ({ nom, x0, x1, z0, z1, tenants: new Map(), annonce: null, avant: null }))
+export const croisements = (): Zone[] => ([['carrefour', -2.2, 2.2, -2.7, 2.7], ['rivets', -1.8, 1.8, -29.7, -25.1], ['cornues', -1.8, 1.8, 25.1, 29.7], ['gel', -70, -66, -2.7, 2.7], ['puisard', 66, 70, -2.7, 2.7]] as const).map(([nom, x0, x1, z0, z1]) => ({ nom, x0, x1, z0, z1, tenants: new Map(), annonce: null, avant: null }))
 
-export interface Arret { s: number; duree: number; dir?: 1 | -1; nom: string }
+export interface Arret { s: number; duree: number; dir?: 1 | -1; nom: string; /** un seul passage (appel paye) */ unique?: boolean }
 export interface Options {
   nom: string; ligne: string; chemin: Chemin; s: number; dir?: 1 | -1; vmax: number; acc: number; frein: number; urgence?: number
   /** encombrement depuis le centre vers les s croissants, vers les s decroissants, demi-largeur */ avant: number; arriere: number; demi: number
   arrets?: Arret[]; /** voie ouverte : entre et sort a cette distance de l'origine */ bord?: number; intervalle?: number; alterne?: boolean; navette?: boolean; priorite?: boolean; cable?: boolean; actif?: boolean; delai?: number; jeu?: number
+  /** distance d'arret devant un corps */ garde?: number; muet?: boolean; sonnant?: boolean
+  /** rouleur a horaire : heures de depart ; hors tournee il est range, hors de la file */ heures?: number[]; /** ne part pas sans courant */ aQuai?: boolean
 }
 interface Passage { z: Zone; a: number; b: number; axe: 'x' | 'z' }
-export type Cause = '' | 'arret' | 'file' | 'timbre' | 'joueur' | 'coupure'
+export type Cause = '' | 'arret' | 'file' | 'timbre' | 'joueur' | 'corps' | 'coupure'
 export type Evenement = 'entree' | 'sortie' | 'arret' | 'depart' | 'sonne' | 'cloche' | 'gong'
 export class Mobile {
   nom: string; ligne: string; chemin: Chemin; s: number; dir: 1 | -1; vmax: number; acc: number; frein: number; urgence: number; avant: number; arriere: number; demi: number; arrets: Arret[]; bord: number; intervalle: number; alterne: boolean; navette: boolean; priorite: boolean; cable: boolean; actif: boolean; delai: number; jeu: number
@@ -39,7 +43,10 @@ export class Mobile {
   constructor(o: Options) {
     this.nom = o.nom; this.ligne = o.ligne; this.chemin = o.chemin; this.s = o.s; this.dir = o.dir ?? 1; this.vmax = o.vmax; this.acc = o.acc; this.frein = o.frein; this.urgence = o.urgence ?? Math.max(o.frein, 2.5); this.avant = o.avant; this.arriere = o.arriere; this.demi = o.demi
     this.arrets = o.arrets ?? []; this.bord = o.bord ?? 0; this.intervalle = o.intervalle ?? 60; this.alterne = !!o.alterne; this.navette = !!o.navette; this.priorite = !!o.priorite; this.cable = !!o.cable; this.actif = o.actif ?? true; this.delai = o.delai ?? 0; this.jeu = o.jeu ?? 1.2
+    this.garde = o.garde ?? GARDE_JOUEUR; this.muet = !!o.muet; this.sonnant = !!o.sonnant; this.heures = o.heures ?? null; this.aQuai = !!o.aQuai; this.depart = o.s
   }
+  garde: number; muet: boolean; sonnant: boolean; heures: number[] | null; aQuai: boolean
+  /** abscisse de rangement ; distance encore a rouler avant de se ranger ; depart en attente d'une place */ depart: number; reste = Infinity; du = 0
   /** encombrement vers l'avant et vers l'arriere, dans le sens de marche */
   get av() { return this.dir > 0 ? this.avant : this.arriere }
   get ar() { return this.dir > 0 ? this.arriere : this.avant }
@@ -48,7 +55,7 @@ const mod = (x: number, L: number) => ((x % L) + L) % L
 const GARDE_JOUEUR = 4, DALLE = 40
 
 export class Reseau {
-  mobiles: Mobile[] = []; zones = croisements(); joueur = { x: 0, y: 0, z: 0, r: .35, la: false }; coupure = false; arretees = new Set<string>(); signal: (e: Evenement, m: Mobile, z?: Zone) => void = () => { }
+  mobiles: Mobile[] = []; zones = croisements(); joueur = { x: 0, y: 0, z: 0, r: .35, la: false }; /** corps immobiles et peignes de la Haie : seuls les n premiers comptent */ corps: { x: number; y: number; z: number; r: number }[] = []; n = 0; coupure = false; arretees = new Set<string>(); signal: (e: Evenement, m: Mobile, z?: Zone) => void = () => { }
   private q: P2 = { x: 0, z: 0 }; private r: P2 = { x: 0, z: 0 }; private ordre: Mobile[] = []
   ajouter(o: Options): Mobile {
     const m = new Mobile(o), C = m.chemin
@@ -60,14 +67,15 @@ export class Reseau {
   private fermee(m: Mobile) { return this.arretees.has(m.ligne) || this.arretees.has(m.nom) }
   private eteint(m: Mobile) { return this.fermee(m) || (m.cable && this.coupure) }
   /** distance le long de la voie, de l'avant du mobile au corps du joueur, ou -1 */
-  distanceJoueur(m: Mobile, portee = 24): number {
-    const J = this.joueur, C = m.chemin; if (!J.la || C.y > 2 || J.y > 3 || J.y < -1) return -1
-    C.point(m.s, this.q); if (Math.abs(this.q.x - J.x) + Math.abs(this.q.z - J.z) > portee + m.av + 8) return -1
-    const l = m.demi + J.r + .15, s0 = m.s + m.dir * m.av
+  distanceJoueur(m: Mobile, portee = 24): number { const J = this.joueur; return J.la ? this.distance(m, J.x, J.y, J.z, J.r, portee) : -1 }
+  private distance(m: Mobile, jx: number, jy: number, jz: number, r: number, portee: number): number {
+    const C = m.chemin; if (C.y > 2 || jy > 3 || jy < -1) return -1
+    C.point(m.s, this.q); if (Math.abs(this.q.x - jx) + Math.abs(this.q.z - jz) > portee + m.av + 8) return -1
+    const l = m.demi + r + .15, s0 = m.s + m.dir * m.av
     for (let k = 0; k <= portee; k += .25) {
-      const p = C.point(s0 + m.dir * k, this.q), x = J.x - p.x, z = J.z - p.z; if (x * x + z * z >= l * l) continue
-      // le joueur a hauteur de flanc, derriere le nez, n'est pas devant : la tole seule le repousse
-      const t = C.point(s0 + m.dir * (k + .2), this.r), ecart = k + ((t.x - p.x) * x + (t.z - p.z) * z) / (Math.hypot(t.x - p.x, t.z - p.z) || 1); if (ecart < -.3) continue; return Math.max(0, ecart - J.r)
+      const p = C.point(s0 + m.dir * k, this.q), x = jx - p.x, z = jz - p.z; if (x * x + z * z >= l * l) continue
+      // le corps a hauteur de flanc, derriere le nez, n'est pas devant : la tole seule le repousse
+      const t = C.point(s0 + m.dir * (k + .2), this.r), ecart = k + ((t.x - p.x) * x + (t.z - p.z) * z) / (Math.hypot(t.x - p.x, t.z - p.z) || 1); if (ecart < -.3) continue; return Math.max(0, ecart - r)
     }
     return -1
   }
@@ -87,7 +95,7 @@ export class Reseau {
     const z = p.z; if (z.annonce && z.annonce !== m && !m.priorite) return false
     for (const [t, axe] of z.tenants) if (t !== m && axe !== p.axe) return false
     if (!m.priorite) { // on ne s'engage que si l'on peut ressortir
-      const sortie = d + (p.b - p.a) + m.av + m.ar; if (this.file(m) < sortie + .3) return false; if (joueur >= 0 && joueur - GARDE_JOUEUR < sortie) return false
+      const sortie = d + (p.b - p.a) + m.av + m.ar; if (this.file(m) < sortie + .3) return false; if (joueur >= 0 && joueur - m.garde < sortie) return false
     }
     z.tenants.set(m, p.axe); m.tenues.add(p); return true
   }
@@ -105,15 +113,18 @@ export class Reseau {
   private entrer(m: Mobile) {
     const dir = (m.alterne ? -m.dir : m.dir) as 1 | -1, s = -dir * m.bord
     for (const o of this.mobiles) if (o !== m && o.actif && o.chemin === m.chemin && Math.abs(o.s - s) < o.avant + o.arriere + m.avant + m.arriere + m.vmax * m.vmax / (2 * m.frein) + 4) return
-    m.dir = dir; m.s = s; m.v = m.vmax; m.a = 0; m.attente = 0; m.servi = null; m.actif = true; this.signal('entree', m)
+    m.dir = dir; m.s = s; if (m.heures) m.du = 0; m.v = m.vmax; m.a = 0; m.attente = 0; m.servi = null; m.actif = true; this.signal('entree', m)
   }
   private conduire(m: Mobile, dt: number) {
     const C = m.chemin, v0 = m.v, eteint = this.eteint(m)
-    if (m.attente > 0) { m.a = 0; m.v = 0; m.cause = 'arret'; if (!eteint) m.attente -= dt; if (m.attente <= 0) { m.attente = 0; if (m.navette) m.dir = -m.dir as 1 | -1; m.ici = null; this.signal('depart', m) } return }
+    if (m.attente > 0) { m.a = 0; m.v = 0; m.cause = 'arret'; if (!eteint) m.attente -= dt; if (m.attente <= 0) { m.attente = 0; if (m.navette) m.dir = -m.dir as 1 | -1; m.ici = null; if (m.servi?.unique) m.servi = null; this.signal('depart', m) } return }
     let libre = 1e9, dur = 1e9, cause: Cause = '', cible: Arret | null = null, reste = 0
     for (const a of m.arrets) { if (a === m.servi || (a.dir && a.dir !== m.dir)) continue; const d = this.ecart(m, a.s); if (d > -.3 && d < libre) { libre = Math.max(0, d); dur = Math.min(dur, libre + .02); cause = 'arret'; cible = a; reste = d } }
     const f = this.file(m); if (f < libre) { libre = Math.max(0, f); cause = 'file' } if (f < dur) dur = Math.max(0, f)
-    const j = this.distanceJoueur(m)
+    // fin de tournee : il se range a son point de depart
+    if (m.reste < libre) { libre = Math.max(0, m.reste); dur = Math.min(dur, libre + .02); cause = 'arret'; cible = null }
+    let j = this.distanceJoueur(m), corps = false
+    for (let i = 0; i < this.n; i++) { const c = this.corps[i], d = this.distance(m, c.x, c.y, c.z, c.r, 24); if (d >= 0 && (j < 0 || d < j)) { j = d; corps = true } }
     let dedans = false
     for (const p of m.passages) {
       const d = this.rel(m, p)
@@ -124,22 +135,85 @@ export class Reseau {
       if (m.tenues.has(p)) { if (((p.z.annonce && p.z.annonce !== m && !m.priorite) || eteint) && peutStopper) this.lacher(m, p); else continue }
       if (d - .6 <= m.v * m.v / (2 * m.frein) + 3) { if (!eteint && this.demander(m, p, d, j)) continue; const k = Math.max(0, d - .6); if (k < libre) { libre = k; cause = 'timbre' } dur = Math.min(dur, Math.max(0, d - .25)) }
     }
-    if (j >= 0) { const k = Math.max(0, j - GARDE_JOUEUR); if (k < libre) { libre = k; cause = 'joueur' } dur = Math.min(dur, Math.max(0, j - .9)); if (j < m.v * m.v / (2 * m.frein) + GARDE_JOUEUR + 4 && (m.sonnerie -= dt) <= 0) { m.sonnerie = ++m.coups < 3 ? 1.6 : 6; this.signal('sonne', m) } } else m.sonnerie = m.coups = 0
+    if (j >= 0) { const k = Math.max(0, j - m.garde); if (k < libre) { libre = k; cause = corps ? 'corps' : 'joueur' } dur = Math.min(dur, Math.max(0, j - .9)); if (!m.muet && j < m.v * m.v / (2 * m.frein) + m.garde + 4 && (m.sonnerie -= dt) <= 0) { m.sonnerie = ++m.coups < 3 ? 1.6 : 6; this.signal('sonne', m) } } else m.sonnerie = m.coups = 0
+    // appelee aupres d'un corps arrete : elle est rendue, le corps la separe des derniers metres
+    if (corps && cause === 'corps' && m.v < .1 && !eteint) { const u = m.arrets.find(a => a.unique); if (u && u !== m.servi) { const d = this.ecart(m, u.s); if (d > -.3 && d < m.garde + 3) { m.v = m.a = 0; m.attente = u.duree; m.servi = m.ici = u; m.arrets = m.arrets.filter(a => a !== u); this.signal('arret', m); return } } }
     let vt = Math.min(m.vmax, Math.sqrt(2 * m.frein * libre)); if (libre > .03 && vt < .15) vt = .15; else if (libre <= .03) vt = 0
     // coupure : arret sur place, sauf a finir un croisement sur son elan (« lache ici », VIL-TRANS-CABLE-06) ; ligne fermee : arret sur place
     if (this.fermee(m) || (eteint && !dedans)) { vt = 0; cause = 'coupure' }
-    if (m.v > vt) { let b = m.frein; if (cause === 'joueur') b = Math.min(m.urgence, Math.max(b, m.v * m.v / (2 * Math.max(.2, libre + 2.5)))); m.v = Math.max(vt, m.v - b * dt) } else m.v = Math.min(vt, m.v + m.acc * dt)
+    if (m.v > vt) { let b = m.frein; if (cause === 'joueur' || cause === 'corps') b = Math.min(m.urgence, Math.max(b, m.v * m.v / (2 * Math.max(.2, libre + 2.5)))); m.v = Math.max(vt, m.v - b * dt) } else m.v = Math.min(vt, m.v + m.acc * dt)
     let ds = m.v * dt; if (ds > dur) { ds = dur; m.v = ds / dt }
     m.s += m.dir * ds; if (C.tour) m.s = mod(m.s, C.tour); m.a = (m.v - v0) / dt; m.cause = cause
-    if (cible && reste - ds < .12 && m.v < .25 && !eteint) { m.v = 0; m.attente = cible.duree; m.servi = m.ici = cible; this.signal('arret', m) }
-    if (m.priorite && m.v > .1 && (m.cloche -= dt) <= 0) { m.cloche = 1.5; this.signal('cloche', m) }
+    if (cible && reste - ds < .12 && m.v < .25 && !eteint) { m.v = 0; m.attente = cible.duree; m.servi = m.ici = cible; if (cible.unique) m.arrets = m.arrets.filter(a => a !== cible); this.signal('arret', m) }
+    if ((m.priorite || m.sonnant) && m.v > .1 && (m.cloche -= dt) <= 0) { m.cloche = 1.5; this.signal('cloche', m) }
+    if (m.reste !== Infinity && (m.reste -= ds) <= .12 && m.v < .25) { this.ranger(m); return }
     if (m.bord && m.dir * m.s >= m.bord) { for (const p of [...m.tenues]) this.lacher(m, p); m.actif = false; m.v = 0; m.delai = m.intervalle; this.signal('sortie', m) }
+  }
+  private ranger(m: Mobile) { for (const p of [...m.tenues]) this.lacher(m, p); m.actif = false; m.v = m.a = m.attente = 0; m.reste = Infinity; m.s = m.depart; m.servi = m.ici = null; this.signal('sortie', m) }
+  /** une place libre dans la file, devant comme derriere, sans personne dessus */
+  private place(m: Mobile, s: number): boolean {
+    const L = m.chemin.tour
+    for (const o of this.mobiles) {
+      if (o === m || !o.actif || o.chemin !== m.chemin) continue
+      const d = mod(o.s - s, L)
+      if (d - m.avant - o.arriere < 1.5 || L - d - m.arriere - o.avant < o.vmax * o.vmax / (2 * o.frein) + 2) return false
+    }
+    const p = m.chemin.point(s, this.q), J = this.joueur, l = m.avant + m.arriere + 2
+    if (J.la && J.y < 3 && Math.hypot(J.x - p.x, J.z - p.z) < l) return false
+    for (let i = 0; i < this.n; i++) if (this.corps[i].y < 3 && Math.hypot(this.corps[i].x - p.x, this.corps[i].z - p.z) < l) return false
+    return true
+  }
+  /** un depart de tournee : des que la place est libre */
+  partir(m: Mobile) { if (m.actif) return; if (m.bord) m.delai = 0; else m.du = 1 }
+  /** « fait » secondes apres l'heure d'un depart : le rouleur est deja en route (ouverture du jeu) */
+  enRoute(m: Mobile, fait: number) {
+    if (m.actif || fait <= 0) return
+    const d = fait * m.vmax * .8, L = m.chemin.tour
+    if (!L) { const s = -m.dir * m.bord + m.dir * d; if (d < 2 * m.bord && !this.mobiles.some(o => o.actif && o.chemin === m.chemin && Math.abs(o.s - s) < 16)) { m.s = s; m.v = m.vmax * .6; m.actif = true; m.delai = m.intervalle } return }
+    if (d >= L) return
+    const s = mod(m.depart + d, L)
+    if (this.place(m, s)) { m.s = s; m.reste = L - d; m.v = m.vmax * .6; m.actif = true }
+  }
+  /** l'heure du quartier passe de « avant » a « apres » : les departs franchis sont dus (un recul ne fait rien) */
+  heures(avant: number, apres: number) {
+    const d = mod(apres - avant, 24); if (!d || d > 20) return
+    for (const m of this.mobiles) if (m.heures && !this.fermee(m) && !(m.aQuai && this.coupure)) for (const h of m.heures) { const e = mod(h - avant, 24); if (e > 0 && e <= d) { this.partir(m); break } }
+  }
+  /** fait venir un rouleur de circuit au point de sa file le plus proche ; false s'il n'en a pas ou si le point est trop loin */
+  appeler(nom: string, x: number, z: number, duree = 40): boolean {
+    const m = this.mobiles.find(m => (m.nom === nom || m.nom.startsWith(nom + '_')) && m.heures !== null && m.chemin.tour > 0); if (!m || this.fermee(m)) return false
+    const C = m.chemin, L = C.tour; let s = 0, d = 1e9
+    for (let u = 0; u < L; u += .25) { const p = C.point(u, this.q), e = Math.hypot(p.x - x, p.z - z); if (e < d) { d = e; s = u } }
+    if (d > 40) return false
+    m.arrets = [...m.arrets.filter(a => !a.unique), { s, duree, nom: 'appel', unique: true }]
+    // elle va au point, puis rentre a son depart par la file
+    const de = m.actif ? m.s : m.depart, aller = mod(s - de, L)
+    m.reste = aller + mod(m.depart - s, L); if (m.reste < aller + .5) m.reste += L
+    if (!m.actif) m.du = 1
+    else if (m.attente > 0 && m.ici?.unique) m.attente = 0
+    return true
+  }
+  /** pour la sauvegarde */
+  etat() { return { v: 1, ferme: [...this.arretees], m: this.mobiles.map(m => [m.s, m.dir, m.v, m.attente, +m.actif, m.delai, m.reste === Infinity ? -1 : m.reste, m.du, m.servi ? m.servi.s : null, m.arrets.find(a => a.unique)?.s ?? null]) } }
+  reprendre(e: any) {
+    if (e?.v !== 1 || e.m?.length !== this.mobiles.length) return
+    this.arretees = new Set(e.ferme); for (const z of this.zones) { z.tenants.clear(); z.annonce = z.avant = null }
+    this.mobiles.forEach((m, i) => {
+      const [s, dir, v, attente, actif, delai, reste, du, servi, appel] = e.m[i]
+      m.s = s; m.dir = dir; m.v = v; m.a = 0; m.attente = attente; m.actif = !!actif; m.delai = delai; m.reste = reste < 0 ? Infinity : reste; m.du = du; m.tenues.clear(); m.sonnerie = m.coups = 0
+      m.arrets = m.arrets.filter(a => !a.unique); if (appel !== null) m.arrets = [...m.arrets, { s: appel, duree: 40, nom: 'appel', unique: true }]
+      m.servi = m.ici = m.arrets.find(a => a.s === servi) ?? null; if (!m.attente) m.ici = null
+    })
   }
   avancer(dt: number) {
     if (dt <= 0) return
     const n = Math.ceil(dt / .05), h = dt / n
     for (let i = 0; i < n; i++) {
-      for (const m of this.mobiles) if (!m.actif && m.bord && !this.eteint(m) && (m.delai -= h) <= 0) this.entrer(m)
+      for (const m of this.mobiles) {
+        if (m.actif) continue
+        if (m.bord) { if (!this.eteint(m) && (m.delai -= h) <= 0) this.entrer(m) }
+        else if (m.du && !this.fermee(m) && this.place(m, m.depart)) { m.du = 0; m.actif = true; m.s = m.depart; m.v = 0; if (m.reste === Infinity) m.reste = m.chemin.tour; m.servi = null; this.signal('entree', m) }
+      }
       this.annoncer()
       for (const m of this.ordre) if (m.actif) this.conduire(m, h)
     }
@@ -147,11 +221,13 @@ export class Reseau {
 }
 
 /** les longueurs viennent des pieces posees ; chaque entree : [vers l'avant, vers l'arriere, demi-largeur] */
-export type Gabarits = Record<'tramway' | 'convoi' | 'fiacre' | 'porteur' | 'fourgon' | 'rame' | 'peniche' | 'aerostat', [number, number, number]>
-export const GABARITS: Gabarits = { tramway: [7, 7, 1.11], convoi: [15, 15, 1.2], fiacre: [1.3, 1.3, .65], porteur: [.45, 1, .65], fourgon: [3.2, 3.2, 1.05], rame: [13, 13, 1.4], peniche: [16, 16, 2.5], aerostat: [30, 30, 7] }
+export const ROULEURS = ['porteuse_de_vapeur', 'triporteur', 'citerne', 'chevre_a_vapeur', 'colmateuse', 'roue_de_pli', 'dameur', 'porte_corps', 'draisine', 'berline'] as const
+export type Gabarits = Record<'tramway' | 'convoi' | 'fiacre' | 'porteur' | 'fourgon' | 'rame' | 'peniche' | 'aerostat' | typeof ROULEURS[number], [number, number, number]>
+export const GABARITS: Gabarits = { tramway: [7, 7, 1.11], convoi: [15, 15, 1.2], fiacre: [1.3, 1.3, .65], porteur: [.45, 1, .65], fourgon: [3.2, 3.2, 1.05], rame: [13, 13, 1.4], peniche: [16, 16, 2.5], aerostat: [30, 30, 7],
+  porteuse_de_vapeur: [1.7, 1.7, .75], triporteur: [1.1, 1.1, .55], citerne: [1.95, 1.95, .75], chevre_a_vapeur: [2.6, 2.6, .85], colmateuse: [2.2, 2.2, .75], roue_de_pli: [.75, .75, .4], dameur: [2.1, 2.1, .95], porte_corps: [1.8, 1.8, .7], draisine: [1.2, 1.2, .75], berline: [1.6, 1.6, .75] }
 
 /** le quartier : toutes les voies et tous les mobiles */
-export function quartier(g: Gabarits = GABARITS): Reseau {
+export function quartier(g: Gabarits = GABARITS, postes: [number, number][] = []): Reseau {
   const R = new Reseau(), G = (k: keyof Gabarits) => ({ avant: g[k][0], arriere: g[k][1], demi: g[k][2] })
   // tramways : on tient sa droite, arrets devant les abris apres le carrefour
   const ouest = droite('x', -1.3), est = droite('x', 1.3), tram = { ...G('tramway'), vmax: 4, acc: .5, frein: 1, cable: true, bord: 92, intervalle: 25, jeu: 3 }
@@ -165,8 +241,8 @@ export function quartier(g: Gabarits = GABARITS): Reseau {
   R.ajouter({ ...G('convoi'), nom: 'convoi', ligne: 'convoi', chemin: droite('z', 0), s: nord, dir: -1, vmax: 1.2, acc: .4, frein: .4, urgence: 1, navette: true, priorite: true, arrets: [{ s: nord, duree: 70, dir: -1, nom: 'nef' }, { s: sud, duree: 120, dir: 1, nom: 'quai' }] }).attente = 25
   R.mobiles[R.mobiles.length - 1].servi = R.mobiles[R.mobiles.length - 1].arrets[0]
   // fiacres sur les files interieures, porteurs sur les files exterieures : personne ne se croise de face
-  // les files evitent les reverberes plantes dans les rues du Gel, du Puisard, des Rivets et des Cornues
-  const ci = circuit(66.9, 25.9, 1), ce = circuit(68.9, 28.65, -1)
+  // files arretees avec le plan (production/domaines/README.md, « Accord des voies ») : largeur admise 1,7 m dedans, 1,9 m dehors
+  const ci = circuit(67.3, 27, 1), ce = circuit(69.3, 28.7, -1)
   const af: Arret[] = [{ s: 40, duree: 9, nom: 'porte des Rivets' }, { s: ci.tour / 2 + 40, duree: 9, nom: 'porte des Cornues' }]
   for (const s of [20, ci.tour / 2 + 10]) R.ajouter({ ...G('fiacre'), nom: 'fiacre', ligne: 'fiacre', chemin: ci, s, vmax: 3, acc: 1, frein: 1.5, arrets: af })
   const ap: Arret[] = [{ s: 90, duree: 14, nom: 'charge' }, { s: ce.tour / 2 + 90, duree: 14, nom: 'depose' }]
@@ -176,5 +252,35 @@ export function quartier(g: Gabarits = GABARITS): Reseau {
   R.ajouter({ ...G('peniche'), nom: 'peniche', ligne: 'peniche', chemin: droite('x', 66, -1.6), s: -30, dir: 1, vmax: 1.2, acc: .05, frein: .08, navette: true, arrets: [{ s: 30, duree: 90, dir: 1, nom: 'grue est' }, { s: -44, duree: 90, dir: -1, nom: 'grue ouest' }] })
   R.ajouter({ ...G('aerostat'), nom: 'aerostat', ligne: 'aerostat', chemin: cercle(8, -20, 62, 92), s: 120, vmax: 5, acc: .2, frein: .2 })
   for (const m of R.mobiles) if (m.actif && m.attente === 0) m.v = m.vmax * .6
+  rouleurs(R, g, ci, ce, est, ouest, postes)
   return R
+}
+/** abscisse du point de la voie le plus proche */
+export function abscisse(C: Chemin, x: number, z: number): number {
+  const o = { x: 0, z: 0 }; let s = 0, d = 1e9
+  for (let u = C.de; u < C.a; u += .25) { C.point(u, o); const e = Math.hypot(o.x - x, o.z - z); if (e < d) { d = e; s = u } }
+  return s
+}
+/** les dix rouleurs de « mobiles » : ranges hors de leurs tournees */
+function rouleurs(R: Reseau, g: Gabarits, ci: Chemin, ce: Chemin, est: Chemin, ouest: Chemin, postes: [number, number][]) {
+  const G = (k: typeof ROULEURS[number]) => ({ avant: g[k][0], arriere: g[k][1], demi: g[k][2], nom: k, ligne: k, actif: false })
+  const rond = (k: typeof ROULEURS[number], C: Chemin, x: number, z: number, vmax: number, heures: number[], o: Partial<Options> = {}) => R.ajouter({ ...G(k), chemin: C, s: abscisse(C, x, z), vmax, acc: .5, frein: 1, heures, ...o })
+  const halte = (C: Chemin, x: number, z: number, duree: number, nom: string): Arret => ({ s: abscisse(C, x, z), duree, nom })
+  // les postes au bord du circuit : la ou le triporteur echange ses caisses
+  const P = postes.filter(([x, z]) => { const s = abscisse(ci, x, z), p = ci.point(s, { x: 0, z: 0 }); return Math.hypot(p.x - x, p.z - z) < 7 }).map(([x, z]) => halte(ci, x, z, 12, 'poste'))
+  rond('porteuse_de_vapeur', ci, 6.6, -27, 1.8, [5.5, 17.5])
+  rond('triporteur', ci, 44, -27, 2.5, [5, 9, 13, 17, 21], { arrets: P, aQuai: true })
+  rond('citerne', ci, 58, -27, 1.5, [9, 15], { arrets: [halte(ci, 63.5, -27, 40, 'bains')] })
+  rond('chevre_a_vapeur', ci, 58, 27, 1, [9], { arrets: [halte(ci, 52, 27, 120, 'levee')] })
+  rond('colmateuse', ci, 67.3, 14, 5, [], { acc: 1.2, frein: 1.8, sonnant: true })
+  rond('roue_de_pli', ci, -20, 27, 4, [6, 9, 12, 15, 18], { acc: 1, frein: 2, aQuai: true })
+  rond('dameur', ce, -30, -28.7, 1, [22, 1.5])
+  // le porte-corps : de la coulerie a l'ecole de cames, puis le grand tour ; part le lendemain d'une refonte (module)
+  rond('porte_corps', ce, 20, -28.7, .6, [], { arrets: [halte(ce, -18, -28.7, 40, 'ecole')] })
+  const ligne = (k: 'draisine' | 'berline', chemin: Chemin, dir: 1 | -1, vmax: number, heures: number[], o: Partial<Options>) => R.ajouter({ ...G(k), chemin, dir, s: -dir * 92, vmax, acc: .5, frein: 1, bord: 92, intervalle: 1e9, delai: 1e9, jeu: 2, heures, ...o })
+  ligne('draisine', est, 1, 3, [2], { arrets: [-40, 16, 44].map(s => ({ s, duree: 6, nom: 'galet' })) })
+  // la berline : 0,086 m/s2, sans cloche, arretee par toute presence a moins de 10 m ; aller par la voie est, retour par l'ouest
+  const b = { acc: .086, frein: .086, urgence: .5, garde: 10, muet: true }
+  ligne('berline', est, 1, 1.2, [10 + 40 / 60], { ...b, arrets: [{ s: -20, duree: 40, nom: 'guichet' }] })
+  ligne('berline', ouest, -1, 1.2, [16.5], { ...b, arrets: [{ s: -20, duree: 40, nom: 'guichet' }] })
 }

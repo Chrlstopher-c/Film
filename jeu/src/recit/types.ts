@@ -44,7 +44,7 @@ export interface ActeurVoulu { piece: string; pos: P3; cap: number }
 export interface CorpsRecit { dette: number; payer(th: number, motif: string): void; gagner(th: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; boire(part: number): void; depenser(joules: number): void }
 /** tout ce que le moteur demande au jeu ; une promesse nulle veut dire « service absent » */
 export interface Hote {
-  pos(): P3; vitesse(): number; heure(): number; corps(): CorpsRecit | null
+  pos(): P3; /** cap du joueur en degrés */ cap(): number; vitesse(): number; heure(): number; corps(): CorpsRecit | null
   parole(qui: string, nom: string, voix: string, texte: string, duree: number): void
   /** ce qu'on voit ou entend, sans personne pour le dire */
   legende(texte: string, duree: number): void
@@ -53,6 +53,9 @@ export interface Hote {
   poserPelle(): void
   corpsEtat(): unknown
   corpsReprendre(o: unknown): void
+  /** ce que les autres modules inscrits veulent sauver, par nom */
+  autresEtat(): Record<string, unknown> | undefined
+  autresReprendre(o: Record<string, unknown>): void
   avis(texte: string, genre?: 'info' | 'dette' | 'gain' | 'danger' | 'objectif'): void
   dette(montant: number, motif: string, solde: number): void
   objectif(o: Objectif | null): void

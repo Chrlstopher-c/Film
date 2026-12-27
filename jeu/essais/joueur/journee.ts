@@ -7,7 +7,8 @@ import { Arret, avancerPoste, creerPoste, creerRue, seuilCaisse } from '../../sr
 export const PAS = 30 // secondes de jeu : une seconde réelle
 const DEHORS = -9    // K-V04
 
-export function monde(c = new CorpsJoueur(undefined, 4.75)) {
+export function monde(c = new CorpsJoueur(undefined, 17)) {
+  c.presence = 0
   const poste = creerPoste(0, 0, 0), rue = creerRue()
   const b = { injections: 0, echanges: 0, secours: 0, ralenti: 0 }
   c.surDette(v => { if (v.motif === 'injection') b.injections++; if (v.motif === 'caisse') b.echanges++ })
@@ -25,23 +26,25 @@ export function monde(c = new CorpsJoueur(undefined, 4.75)) {
   const jusqua = (h: number, f: () => void) => { while (((h - c.heure + 24) % 24) > PAS / 3600 && ((h - c.heure + 24) % 24) < 20) f() }
   const nuit = () => {
     c.inscrire('alcove'); let cles = false
-    jusqua(4.75, () => { tic(VEILLE, 20, { couvert: true }); c.remplirEau(); if (!cles && c.heure > 3 && c.heure < 12) { cles = true; c.remonter(Math.min(20, Math.floor((1 - c.ressort) * 40))) } })
+    jusqua(17, () => { tic(VEILLE, 26, { couvert: true }); c.remplirEau(); if (!cles && c.heure > 15 && c.heure < 17) { cles = true; c.remonter(Math.min(20, Math.floor((1 - c.ressort) * 40))) } })
   }
   const travail = () => tic(TRAVAIL, 12, { service: true })
   const buvette = () => tic(REPOS, 18)
 
   /** la journée d'un 0417 prudent : il va au poste aux seuils des habitants, puis fait le plein pour la nuit */
   const journee = (bar = BAR_AU_POSTE, loin = 30) => {
-    marcher(70); arret(); marcher(60)
+    // au réveil la cuve est au plus bas : la borne d'abord, la plus proche
+    marcher(30); arret(); marcher(60)
     let pause = false
-    jusqua(17.75, () => {
+    // quart de nuit, 18 h à 6 h (arbitrage 24)
+    jusqua(5.75, () => {
       travail()
       const s = c.seuils(40)
-      if ((c.pression < bar || c.batterie < s.batterie) && (c.heure < 16.75 || c.vapeur < 0.15 || c.batterie < 0.08)) { marcher(loin); arret(); marcher(loin) }
-      if (!pause && c.heure >= 12) { pause = true; c.remplirEau() }
+      if ((c.pression < bar || c.batterie < s.batterie) && (c.heure < 4.75 || c.heure >= 17 || c.vapeur < 0.15 || c.batterie < 0.08)) { marcher(loin); arret(); marcher(loin) }
+      if (!pause && c.heure < 12) { pause = true; c.remplirEau() }
     })
-    marcher(30); if (c.vapeur < 0.45) arret(); marcher(50) // le retour
-    jusqua(19.3, buvette); c.remplirEau()
+    marcher(30); if (c.vapeur < 0.3) arret(); marcher(50) // le retour
+    jusqua(6.5, buvette); c.remplirEau()
     marcher(40); arret(); marcher(40); nuit()
   }
   return { c, journee, bilan: b }

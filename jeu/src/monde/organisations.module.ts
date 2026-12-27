@@ -117,7 +117,7 @@ export default {
     // les goupilles de la règle
     const pTige = lot('tige', F => { F.boite(0, 0, 0, .008, .05, .008, M.laiton); F.boite(0, .05, 0, .013, .014, .013, M.laiton) })
     const tiges: Exemplaire[] = org.etat.regle.map(() => ex(pTige))
-    const goupiller = () => org.etat.regle.forEach((g, i) => { const e = tiges[i] ??= ex(pTige); e.visible = true; e.placer(73.91 + g.trou * .0148, 1.45 + (i % 3) * .03, -10.14, 0) })
+    const goupiller = () => { org.etat.regle.forEach((g, i) => { const e = tiges[i] ??= ex(pTige); e.visible = true; e.placer(73.91 + g.trou * .0148, 1.45 + (i % 3) * .03, -10.14, 0) }); for (let i = org.etat.regle.length; i < tiges.length; i++) tiges[i].visible = false }
 
     // ----- acteurs -----
     const foule = S.foule
@@ -145,7 +145,7 @@ export default {
       let best: Acteur | undefined, d = Infinity
       for (const id of aff.souffleurs) { const a = disponible(id); if (a) { const k = dist(a.pos, L.collier); if (k < d) { d = k; best = a } } }
       if (!best) return
-      guetteur = best; void marcher(best, V(L.collier.x - 2.4, L.collier.y, L.collier.z + 1.6))
+      lacher(); guetteur = best; void marcher(best, V(L.collier.x - 2.4, L.collier.y, L.collier.z + 1.6))
     }
     const lacher = () => { guetteur?.relacher(); guetteur = null }
     /** le témoin rentre au local : la marque change à son arrivée */
@@ -155,7 +155,8 @@ export default {
         const a = guetteur?.id === n.habitant ? guetteur : disponible(n.habitant)
         if (!a) continue
         n.marche = true; if (a === guetteur) guetteur = null
-        void marcher(a, L.soufflerie).then(ok => { if (ok) { org.arrivee(n.n); son('cliquet', J.pos) } else { n.marche = false; n.reste = 20 } a.relacher() })
+        // marche interrompue : un autre module tient ce corps, on ne le lui arrache pas
+        void marcher(a, L.soufflerie).then(ok => { if (ok) { org.arrivee(n.n); son('cliquet', J.pos); a.relacher() } else { n.marche = false; n.reste = 20 } })
       }
     }
 
@@ -325,7 +326,7 @@ export default {
       if (g === 'cle_prendre' || g === 'cle_rendre') son('cliquet', J.pos)
       if (g === 'balle_prendre') { son('choc_tole', J.pos, .5); appelerGuetteur() }
       if (g === 'balle_rendre') lacher()
-      if (g === 'balle_monter') { hisse = .01; son('verin_course', L.collier); guetteur?.regarder(J.pos); org.hisse(temoins()); vider(); porterNouvelles() }
+      if (g === 'balle_monter') { hisse = .01; son('verin_course', L.collier); guetteur?.regarder(J.pos); org.hisse(temoins()); vider(); porterNouvelles(); lacher() }
       if (g === 'devisser' || g === 'revisser') son('cliquet', J.pos)
       if (g === 'dent_sceller') { son('tampon', L.maison); lirePlan() }
     }
@@ -349,8 +350,9 @@ export default {
     }
     const congedier = () => { for (const a of fideles) a.relacher(); fideles.length = 0 }
 
-    // ----- sauvegarde dans les drapeaux du récit -----
-    let dernier = ''
+    // ----- sauvegarde : jeu.services.sauvables, et une copie dans les drapeaux du récit -----
+    /** après une reprise, l'horloge des règles se recale sur le monde sans rejouer les heures sautées */
+    let dernier = '', recaler = false
     const ranger = () => {
       const d = S.recit?.drapeaux; if (!d) return
       const s = d['org.etat']
@@ -366,7 +368,7 @@ export default {
       if (!org.charger(s)) return false
       if (ancien) rangs(ancien.habitant, false)
       if (org.etat.cede) rangs(org.etat.cede.habitant, true)
-      lacher(); congedier(); tourne = mesure = 0; file.length = 0; porterNouvelles()
+      lacher(); congedier(); tourne = mesure = 0; file.length = 0; recaler = true; porterNouvelles()
       return true
     }
 
@@ -379,6 +381,7 @@ export default {
       if (e.porte === 'cle' || e.porte === 'balle') { org.regard(temoins()); vider() }
       if (e.marques.moule > 0 && huissierVoit() && org.saisirPoche()) vider()
       porterNouvelles()
+      if (guetteur && e.porte !== 'balle') lacher()
       for (const p of tabliers) p.ex.visible = !org.tourPleine
       if (org.tourPleine && !couche && foule) { couche = foule.creer('demi_corps', 'Un corps sans niche', V(70.4, sol(70.4, -8.4), -8.4), -Math.PI / 2); couche.jouer('froid'); dire('lucien', 'plein') }
       else if (!org.tourPleine && couche) { foule?.retirer(couche); couche = null }
@@ -411,6 +414,8 @@ export default {
       charger(s) { if (reprendre(s)) { dernier = ''; const d = S.recit?.drapeaux; if (d) delete d['org.etat']; ranger() } },
     }
     S.organisations = service
+    const sauvable = { etat: () => JSON.parse(org.sauver()), reprendre: (o: unknown) => { if (o) service.charger(typeof o === 'string' ? o : JSON.stringify(o)) } }
+    ;(S.sauvables ??= {}).organisations = sauvable
     ranger()
 
     const nbRues = ((plan.vie as any).rues ?? []).length || 6
@@ -419,6 +424,7 @@ export default {
       avancer(dt: number) {
         const e = org.etat, h = jeu.jour.heure
         if (dt > 0) {
+          if (recaler) { recaler = false; org.etat.heure = hPrec = h }
           org.avancer(h, dt, nbRues); vider()
           // la Haie à 8 h et 20 h, la grille à 7 h
           if (h > hPrec && h - hPrec < 2) {
@@ -474,7 +480,15 @@ export default {
         habiller()
         if (dentDelegue && delegue) { const a = delegue; dentDelegue.visible = e.porte !== 'dent'; dentDelegue.placer(a.pos.x + Math.sin(a.cap) * .22, a.pos.y + 1.2, a.pos.z + Math.cos(a.cap) * .22, a.cap) }
       },
-      fermer() { for (const f of desabonner) f(); for (const f of retraits) f(); congedier(); lacher() },
+      fermer() {
+        for (const f of desabonner) f(); for (const f of retraits) f(); congedier(); lacher()
+        const obstacles = (foule as unknown as { obstacles?: object[] } | undefined)?.obstacles
+        if (obstacles) for (const o of haie.obstacles) { const i = obstacles.indexOf(o); if (i >= 0) obstacles.splice(i, 1) }
+        for (const a of [tierce, delegue, couche, haie.passant]) if (a) foule?.retirer(a)
+        for (const l of lots.values()) { l.liberer(); jeu.magasin.lots.delete(l.piece.nom) }
+        if (S.organisations === service) delete S.organisations
+        if (S.sauvables?.organisations === sauvable) delete S.sauvables.organisations
+      },
     }
   },
 } satisfies Definition

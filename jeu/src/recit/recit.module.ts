@@ -2,8 +2,8 @@
 import * as THREE from 'three'
 import type { Jeu } from '../noyau/jeu'
 import type { Acteur, Recit as ServiceRecit } from '../noyau/services'
-import scenario from '../../donnees/recit.json'
-import textes from '../../donnees/dialogues.json'
+import scenario from '../../donnees/recit.json' with { type: 'json' }
+import textes from '../../donnees/dialogues.json' with { type: 'json' }
 import { Recit } from './moteur.ts'
 import type { ActeurVoulu, CibleRecit, Hote, P3, Scenario, Textes } from './types.ts'
 
@@ -12,7 +12,7 @@ const SAUVE = 'hautfourneau.sauvegarde'
 /** voix qui ne sortent pas d'un acteur placé par le récit */
 const FIXES: Record<string, string> = { mathurine: 'poste', magasin: 'magasin', guichet: 'guichet', porte: 'porte_avis', forge: 'forge' }
 
-export interface ServiceRecitEtendu extends ServiceRecit { chapitres: { id: string; titre: string }[]; chaleur: number; allerA(etape: string, drapeaux?: Record<string, number | string | boolean>): void; nouveau(): void; passer(): void; moteur: Recit }
+export interface ServiceRecitEtendu extends ServiceRecit { chapitres: { id: string; titre: string }[]; chaleur: number; /** tenu par le récit : dette sans module du corps, avoir au Magasin */ compte: { dette: number; avoir: number }; allerA(etape: string, drapeaux?: Record<string, number | string | boolean>): void; nouveau(): void; passer(): void; moteur: Recit }
 
 export default {
   nom: 'recit', ordre: 80,
@@ -52,10 +52,22 @@ export default {
     /** les portes de chauffe des façades 3 et 4, si la pièce sait s'ouvrir */
     const porteDe = (lieu: string) => jeu.monde.poses.find(p => p.p.p === 'chaudiere' && p.p.o?.rang === (lieu === 'facade4' ? 4 : 3))
 
+    /** l'état lu et pas encore repris : on le garde, il ne doit pas se perdre à la sauvegarde suivante */
+    let enAttente: Record<string, unknown> = {}
+    const autresEtat = () => {
+      const o: Record<string, unknown> = { ...enAttente }
+      for (const [nom, s] of Object.entries(jeu.services.sauvables ?? {})) try { const e = s.etat(); if (e !== undefined) o[nom] = e } catch (x) { console.warn('récit : état de', nom, x) }
+      return Object.keys(o).length ? o : undefined
+    }
+    const autresReprendre = (o: Record<string, unknown>) => { enAttente = { ...o }; rendreAutres() }
+    const rendreAutres = () => {
+      for (const nom in enAttente) { const s = jeu.services.sauvables?.[nom]; if (!s) continue; const e = enAttente[nom]; delete enAttente[nom]; try { s.reprendre(e) } catch (x) { console.warn('récit : reprise de', nom, x) } }
+    }
+
     // relu à chaque image, sans rien allouer
     const ici: P3 = [0, 0, 0]
     const hote: Hote = {
-      pos: () => { const p = jeu.joueur.pos; ici[0] = p.x; ici[1] = p.y; ici[2] = p.z; return ici }, vitesse: () => jeu.joueur.vitesse, heure: () => jeu.jour.heure,
+      pos: () => { const p = jeu.joueur.pos; ici[0] = p.x; ici[1] = p.y; ici[2] = p.z; return ici }, cap: () => (jeu.joueur.cap ?? 0) * 180 / Math.PI, vitesse: () => jeu.joueur.vitesse, heure: () => jeu.jour.heure,
       corps: () => jeu.services.corps ?? null,
       parole(qui, nom, voix, texte, duree) {
         const a = acteurDe(qui), f = FIXES[qui], p = a?.pos ?? (f ? V(sc.lieux[f].pos as P3).setY(1.6) : undefined)
@@ -66,8 +78,9 @@ export default {
       legende(texte, duree) { if (jeu.services.ihm) jeu.services.ihm.soustitre('', texte, duree); else { jeu.bus.dire('avis', { texte }); dire(texte, duree) } },
       vrais: () => !!jeu.services.interactions,
       poserPelle: () => (jeu.services.interactions as unknown as { annuler?: () => void } | undefined)?.annuler?.(),
-      corpsEtat: () => (jeu.services.corps as unknown as { etat?: () => unknown } | undefined)?.etat?.(),
-      corpsReprendre: o => (jeu.services.corps as unknown as { reprendre?: (o: unknown) => void } | undefined)?.reprendre?.(o),
+      corpsEtat: () => jeu.services.corps?.etat?.(),
+      corpsReprendre: o => jeu.services.corps?.reprendre?.(o),
+      autresEtat, autresReprendre,
       avis(texte, genre) { jeu.bus.dire('avis', { texte, genre }); if (genre !== 'dette' && genre !== 'gain') dire(texte, Math.min(7, 2 + texte.length * .05)) },
       dette: (montant, motif, solde) => jeu.bus.dire('dette', { montant, motif, solde }),
       objectif(o) { jeu.bus.dire('objectif', o); montrer('objectif', o ? `${o.titre} : ${o.texte}` : '') },
@@ -98,9 +111,9 @@ export default {
       get etape() { return moteur.etape }, set etape(v) { moteur.allerA(v) },
       get objectif() { return moteur.objectif }, set objectif(_) { /* lecture seule */ },
       get drapeaux() { return moteur.drapeaux }, set drapeaux(_) { /* lecture seule */ },
-      get chapitres() { return moteur.chapitres }, get chaleur() { return moteur.chaleur },
+      get chapitres() { return moteur.chapitres }, get chaleur() { return moteur.chaleur }, get compte() { return moteur.etat.compte },
       allerA: (e, d) => { lancee = true; moteur.allerA(e, d) }, sauver: () => moteur.sauver(), charger: s => { lancee = true; moteur.charger(s) },
-      nouveau: () => { lancee = true; moteur.nouveau() }, passer: () => moteur.passer(), moteur
+      nouveau: () => { lancee = true; enAttente = {}; moteur.nouveau() }, passer: () => moteur.passer(), moteur
     }
     jeu.services.recit = service
     jeu.bus.sur('agir', c => { const id = c.info?.recit; if (typeof id === 'string') moteur.agir(id); else moteur.evenement(c.action, c.pos, c.info ?? {}) })
@@ -122,6 +135,8 @@ export default {
         if (!lancee && !jeu.r.auto) { lancee = true; let s: string | null = null; try { s = localStorage.getItem(SAUVE) } catch { /* rien */ } if (s) moteur.charger(s); if (!moteur.demarre) moteur.demarrer() }
         if (!moteur.demarre) return
         if (!posees && jeu.services.interactions) poserCibles()
+        // un module inscrit après la reprise reçoit son état dès qu'il se présente
+        for (const _ in enAttente) { rendreAutres(); break }
         if (aPlacer) placerActeurs()
         if (jeu.entrees.presse('Space', 'Enter')) moteur.passer()
         if (gesteT > 0 && (gesteT -= dt) <= 0) jeu.joueur.geste = null
