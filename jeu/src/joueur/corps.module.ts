@@ -98,8 +98,10 @@ export default {
         const marche = metres > dt * 0.15, court = marche && j.vitesse > (j.marche + j.course) * 0.52 * j.cadence
         const dehors = dehorsA(corps.jour, corps.heure)
         ambiance(amb, p.x, p.y, p.z, dehors, feux, !marche, jeu.jour.courant > 0.5)
+        // tôle contre tôle, chacun couvre l'autre : la perte de cuve tombe comme sous une couverture
+        const abrite = j.geste === 'abriter' || j.geste === 'abrite'
         const effort = corps.agit.effort ?? (court ? TRAVAIL : marche ? MARCHE : REPOS)
-        corps.avancer(dt * jeu.allure, { effort, temperature: amb.temperature, dehors, couvert: amb.couvert, foyer: amb.foyer && effort === TRAVAIL, metres: marche ? metres : 0, marche: marche ? dt : 0, service: corps.agit.service || amb.lieu === 'nef' })
+        corps.avancer(dt * jeu.allure, { effort, temperature: amb.temperature, dehors, couvert: amb.couvert || abrite, foyer: amb.foyer && effort === TRAVAIL, metres: marche ? metres : 0, marche: marche ? dt : 0, service: corps.agit.service || amb.lieu === 'nef' })
         const cible = corps.cadence * corps.agit.lest
         j.cadence += (cible - j.cadence) * Math.min(1, dt * 2)
         const bar = corps.pression

@@ -42,7 +42,7 @@ export interface Objectif { titre: string; texte: string; pos?: { x: number; y: 
 export interface CibleRecit { id: string; action: string; nom: string; pos: P3; rayon: number; actif: () => boolean }
 export interface ActeurVoulu { piece: string; pos: P3; cap: number }
 /** la part du corps dont le récit se sert, absente tant que le module du corps n'est pas là */
-export interface CorpsRecit { dette: number; payer(th: number, motif: string): void; gagner(th: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; /** 0 à 1 */ vapeur?: number; boire(part: number): void; depenser(joules: number): void; remplirEau?(): void }
+export interface CorpsRecit { dette: number; payer(th: number, motif: string): void; gagner(th: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; /** 0 à 1 */ vapeur?: number; boire(part: number): void; depenser(joules: number, garde?: number): void; remplirEau?(): void }
 /** tout ce que le moteur demande au jeu ; une promesse nulle veut dire « service absent » */
 export interface Hote {
   pos(): P3; /** cap du joueur en degrés */ cap(): number; vitesse(): number; heure(): number; corps(): CorpsRecit | null

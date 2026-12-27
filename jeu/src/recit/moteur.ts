@@ -262,7 +262,7 @@ export class Recit {
     else if (e.recharger) { const c = h.corps(); if (c) { if (!(c.vapeur! >= .8)) c.recharger(+e.recharger[0], e.recharger[1] as 'poste') } else if (+e.recharger[2] > 0) this.payer(+e.recharger[2], 'recharge') }
     else if (e.boire !== undefined) h.corps()?.boire(e.boire)
     else if (e.eau) h.corps()?.remplirEau?.()
-    else if (e.depenser !== undefined) h.corps()?.depenser(e.depenser)
+    else if (e.depenser !== undefined) h.corps()?.depenser(e.depenser, .08)
     else if (e.avis !== undefined) h.avis(e.avis, 'info')
     else if (e.attendre !== undefined) this.attente = { t: e.attendre }
   }

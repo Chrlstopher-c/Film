@@ -144,7 +144,8 @@ export class CorpsJoueur implements ServiceCorps {
   boire(part: number) { this.huile = borne(this.huile + part) }
   remplirEau() { remplirEau(this.reserves) }
   remonter(tours: number) { remonter(this.reserves, tours) }
-  depenser(joules: number) { const j = Math.max(0, Math.min(joules, this.reserves.vapeur)); this.reserves.vapeur -= j; this.reserves.travailTire += j }
+  /** garde : part de la cuve qu'une dépense racontée laisse toujours, pour qu'une scène ne couche pas le corps qu'elle fait parler */
+  depenser(joules: number, garde = 0) { const j = Math.max(0, Math.min(joules, this.reserves.vapeur - garde * GABARIT.capaciteVapeur)); this.reserves.vapeur -= j; this.reserves.travailTire += j }
   /** un couple tourné à la main : joules pris à la cuve */
   effortVolant(coupleNm: number, tours: number) { return coupleNm * 2 * Math.PI * tours * RAPPORT_CUVE_TRAVAIL }
 
