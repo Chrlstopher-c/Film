@@ -56,11 +56,13 @@ export default {
       if (c.fait < 0 && c.t > ATTENTE && (c.arrive >= 0 || !c.acteur || c.t > ATTENTE + ARRIVEE_MAX)) {
         c.fait = c.t
         const huissier = c.par === 'huissier'
-        parole(huissier ? 'Visite de suspension. Six thermes.' : corps.arret === 'ressort' ? 'Levez la nuque. Je remonte. Une burette.' : 'Prenez. Ça part sur votre livret.', huissier ? 'L’Huissier' : 'Un passant')
+        // une seule visite par jour : les organisations la comptent et l'inscrivent quand elles sont là
+        const orgs = huissier ? (jeu.services as { organisations?: { visiteHuissier(): boolean } }).organisations : undefined, due = orgs ? orgs.visiteHuissier() : huissier
+        parole(huissier ? due ? 'Visite de suspension. Six thermes.' : 'Visite déjà inscrite. Levez-vous.' : corps.arret === 'ressort' ? 'Levez la nuque. Je remonte. Une burette.' : 'Prenez. Ça part sur votre livret.', huissier ? 'L’Huissier' : 'Un passant')
         jeu.services.son?.jouer(huissier ? 'tampon' : 'cliquet', j.pos, 1)
       }
       if (c.fait >= 0 && c.t > c.fait + GESTE) {
-        const avant = corps.dette; corps.secourir(c.par)
+        const avant = corps.dette; corps.secourir(c.par, !(jeu.services as { organisations?: unknown }).organisations)
         avis(`Reparti. ${(corps.dette - avant).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} th au livret.`, 'info')
         relever()
       }

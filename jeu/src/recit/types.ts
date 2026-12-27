@@ -19,7 +19,7 @@ export interface Effet {
   sinon?: Effet[]; si?: Cond; alors?: Effet[]
   heure?: number; plus?: number; fondu?: number; s?: number; joueur?: string; son?: string; lieu?: string; avis?: string
   payer?: (number | string)[]; gagner?: (number | string)[]; avoir?: number; drapeau?: (string | boolean | number)[]
-  recharger?: (number | string)[]; boire?: number; depenser?: number; attendre?: number
+  recharger?: (number | string)[]; boire?: number; /** remplit l'eau de la couronne */ eau?: boolean; depenser?: number; attendre?: number
 }
 export interface Decor { heure?: number; coupure?: boolean; purge?: number; acteurs?: Record<string, (string | number)[] | null> }
 export interface Etape { id: string; objectif: string[]; lieu: string; si?: Cond; decor?: Decor; entree?: Effet[]; fin: Cond; sortie?: Effet[]; paliers?: Record<string, string>; froid?: boolean; libre?: boolean }
@@ -41,7 +41,7 @@ export interface Objectif { titre: string; texte: string; pos?: { x: number; y: 
 export interface CibleRecit { id: string; action: string; nom: string; pos: P3; rayon: number; actif: () => boolean }
 export interface ActeurVoulu { piece: string; pos: P3; cap: number }
 /** la part du corps dont le récit se sert, absente tant que le module du corps n'est pas là */
-export interface CorpsRecit { dette: number; payer(th: number, motif: string): void; gagner(th: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; boire(part: number): void; depenser(joules: number): void }
+export interface CorpsRecit { dette: number; payer(th: number, motif: string): void; gagner(th: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; boire(part: number): void; depenser(joules: number): void; remplirEau?(): void }
 /** tout ce que le moteur demande au jeu ; une promesse nulle veut dire « service absent » */
 export interface Hote {
   pos(): P3; /** cap du joueur en degrés */ cap(): number; vitesse(): number; heure(): number; corps(): CorpsRecit | null

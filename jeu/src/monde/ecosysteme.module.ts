@@ -327,6 +327,8 @@ export default {
     const oeil = new THREE.Vector3(), rayon = new THREE.Vector3()
     /** pas de temoin, pas de suite : un Huissier a moins de 14 m, sans mur entre les deux */
     function vuParLHuissier(): boolean {
+      // la règle des témoins est tenue par les organisations (œil de rue, Huissier, Haie) ; sans elles, l'Huissier seul
+      const O = jeu.services.organisations; if (O) return O.temoin()
       const j = jeu.joueur.pos
       for (const a of jeu.services.foule?.proche(j, 14) ?? []) {
         if (a.espece !== 'huissier' && a.piece !== 'huissier') continue
@@ -336,6 +338,11 @@ export default {
       }
       return false
     }
+    /** amende : au livret, jamais sur les jetons */
+    const amende = (th: number, motif: string) => {
+      const C = corps() as (import('../noyau/services').Corps & { inscrire?: (m: 'saisie', mth: number, l: string) => void }) | undefined
+      if (C?.inscrire) C.inscrire('saisie', th * 1000, motif); else C?.payer(th, motif)
+    }
     let geste: { genre: 'serrer' | 'gratter'; i: number; reste: number; x: number; z: number; tic: number } | null = null
     const vues = new Set<number>()
     const aSignaler = () => { let m = -1; for (const i of vues) { const f = eco.fuites[i]; if (ouverte(f) && f.signalee < 0 && f.tuyau !== 'artere' && (m < 0 || eco.debit(f) > eco.debit(eco.fuites[m]))) m = i } return m }
@@ -344,7 +351,7 @@ export default {
     function proposer() {
       const I = jeu.services.interactions; if (!I) return
       for (let i = 0; i < prises.length; i++) {
-        const f = eco.fuites[i], p = prises[i], nom = f.tuyau !== 'lierre' ? '' : eco.crache(f) ? 'Serrer le collier · 20 s' : f.croute >= .5 ? 'Gratter la croûte · sel 0,2 th, amende 600 th' : ''
+        const f = eco.fuites[i], p = prises[i], nom = f.tuyau !== 'lierre' ? '' : eco.crache(f) ? 'Serrer le collier · 20 s' : f.croute >= .5 ? 'Gratter la croûte · +0,2 th, vu : −600 th' : ''
         if (dist(f.x, f.z) < 8) vues.add(i)
         if (nom === p.nom) continue
         p.oter?.(); p.oter = null; p.nom = nom
@@ -352,10 +359,11 @@ export default {
       }
     }
     const I = jeu.services.interactions
-    const jourCaisse = { j: -1 }
-    I?.ajouter({ action: 'eco_signaler', nom: 'Signaler une fuite · 0,2 th au livret', pos: new THREE.Vector3(D.guichet[0], 1.3, D.guichet[1]), rayon: 1.9, actif: () => aSignaler() >= 0 })
-    eco.nids.forEach((q, i) => I?.ajouter({ action: 'eco_tiroir', nom: 'Ouvrir le tiroir du moule-nid · laiton 2 th', pos: new THREE.Vector3(q.x - .65, 1, q.z), rayon: 1.7, info: { eco: i }, actif: () => eco.t >= eco.nids[i].tiroir }))
-    if (scolo) I?.ajouter({ action: 'eco_caisse', nom: 'Donner une caisse à la scolopendre · 2 th', pos: posScolo, rayon: 2.2, actif: () => jourCaisse.j !== eco.jour })
+    const jourCaisse = { j: -1 }, fixes: (() => void)[] = []
+    const fixe = (c: Parameters<NonNullable<typeof I>['ajouter']>[0]) => { if (I) fixes.push(I.ajouter(c)) }
+    fixe({ action: 'eco_signaler', nom: 'Signaler une fuite · +0,2 th au livret', pos: new THREE.Vector3(D.guichet[0], 1.3, D.guichet[1]), rayon: 1.9, actif: () => aSignaler() >= 0 })
+    eco.nids.forEach((q, i) => fixe({ action: 'eco_tiroir', nom: 'Ouvrir le tiroir du moule-nid · +2 th, vu : −3 th', pos: new THREE.Vector3(q.x - .65, 1, q.z), rayon: 1.7, info: { eco: i }, actif: () => eco.t >= eco.nids[i].tiroir }))
+    if (scolo) fixe({ action: 'eco_caisse', nom: 'Donner une caisse à la scolopendre · 2 th', pos: posScolo, rayon: 2.2, actif: () => jourCaisse.j !== eco.jour })
     const sourdine = [
       jeu.bus.sur('agir', c => {
         const i = Number(c.info?.eco)
@@ -366,8 +374,7 @@ export default {
           if (!eco.ouvrirTiroir(i)) return
           son('choc_tole', jeu.joueur.pos, .6)
           encaisser(2, 'laiton d’un moule-nid')
-          const C = corps()
-          if (vuParLHuissier()) { C?.payer(3, 'tiroir de nid forcé'); avis('L’Huissier a vu le tiroir ouvert : 3 th d’amende.', 'dette') } else avis('Un kilo de laiton trié : 2 th. Aucun rat neuf avant demain.', 'gain')
+          if (vuParLHuissier()) { amende(3, 'tiroir de nid forcé'); avis('Tiroir ouvert vu : 3 th d’amende au livret.', 'dette') } else avis('Un kilo de laiton trié : 2 th. Aucun rat neuf avant demain.', 'gain')
         } else if (c.action === 'eco_caisse') { if (corps()?.peutPayer?.(2) === false) { avis('Une caisse coûte 2 th. Ni jeton ni crédit.', 'danger'); return } jourCaisse.j = eco.jour; corps()?.payer(2, 'caisse à la scolopendre'); eco.troncons++; arret = 20; son('verin_course', posScolo); avis('La scolopendre prend la caisse. Un tronçon de l’Artère rhabillé de laine.', 'dette') }
       }),
     ]
@@ -385,14 +392,15 @@ export default {
         const mm = eco.gratter(f); if (!mm) return
         jeu.services.particules?.bouffee(v.set(f.x, f.y - .3, f.z), 'suie', 1, N[g.i])
         encaisser(.2, 'sel gratté')
-        const C = corps()
-        if (vuParLHuissier()) { C?.payer(600, 'croûte grattée'); avis('L’Huissier a vu la raclette : 600 th au livret.', 'dette') } else avis('Un seau de sel : 0,2 th. La paroi est amincie.', 'gain')
+        if (vuParLHuissier()) { amende(600, 'croûte grattée'); avis('Raclette vue : 600 th au livret.', 'dette') } else avis('Un seau de sel : 0,2 th. La paroi est amincie.', 'gain')
       }
     }
 
     // ---------------- ce que les faits montrent et font entendre
     function dire(x: Fait) {
       const i = eco.fuites.findIndex(f => f.id === x.id), f = eco.fuites[i]
+      // un film ne se couvre pas de messages du quartier
+      if (jeu.services.sequences?.enCours && x.type !== 'fermee') return
       if (x.type === 'purges') silence = 3
       else if (x.type === 'rat_ne' || x.type === 'rat_vide') {
         const k = eco.nids.findIndex(q => q.id === x.id); if (k < 0) return
@@ -438,17 +446,31 @@ export default {
       avancer(dt: number) {
         if (!(dt > 0)) return
         const debut = performance.now(), V = jeu.services.vie, cam = jeu.moteur.camera.position, courant = jeu.jour.courant > .5
-        for (let i = 0; i < ctx.chaud.length; i++) { const r = V?.reseau.rues[i]; ctx.chaud[i] = courant && (!r || r.capillaire >= 3) }
-        ctx.artere = courant && (!V || V.reseau.artere >= 8)
+        // une scène coupe la dynamo pour l'image : le réseau, lui, garde son état (sinon coups de bélier après chaque film)
+        if (!jeu.services.sequences?.enCours) {
+          for (let i = 0; i < ctx.chaud.length; i++) { const r = V?.reseau.rues[i]; ctx.chaud[i] = courant && (!r || r.capillaire >= 3) }
+          ctx.artere = courant && (!V || V.reseau.artere >= 8)
+        }
         const t = maintenant()
         eco.aller(t, ctx)
         if (eco.journal.length) { for (const x of eco.journal) dire(x); eco.journal.length = 0; tic = 0 }
         if ((tic -= dt) <= 0) { tic = .25; souffler(); croutes(); proposer() }
         silence = Math.max(0, silence - dt); cuveChaude = Math.max(0, cuveChaude - dt)
+        // les rats qui courent sont ceux des nids : la foule en anime jusqu'à quatorze, on cache le surplus
+        const lot = magasin.lots.get('rat_de_laiton')
+        if (lot) { const n = eco.rats; let k = 0; for (let i = 0; i < lot.ex.length; i++) { const r = lot.ex[i]; if (r.visible && ++k > n) r.visible = false } }
         voler(dt, cam); rouler(dt); guetter(dt); nager(dt, cam); ramper(dt); depecher(dt, t); tenirLeGeste(dt)
         const ms = performance.now() - debut; mesure.images++; mesure.ms += (ms - mesure.ms) / Math.min(mesure.images, 300); if (mesure.images > 10) mesure.max = Math.max(mesure.max, ms)
       },
-      fermer() { for (const f of sourdine) f(); for (const p of prises) p.oter?.(); monde.jets = monde.jets.filter(j => !miens.has(j)) },
+      fermer() {
+        for (const f of sourdine) f(); for (const p of prises) p.oter?.(); for (const f of fixes) f(); monde.jets = monde.jets.filter(j => !miens.has(j))
+        for (const o of mousses) monde.retirer(o)
+        for (const b of phalenes) b.ex.lot.retirer(b.ex)
+        for (const ex of repare.values()) ex.lot.retirer(ex)
+        for (const s of sorties.values()) s.ex.lot.retirer(s.ex)
+        if (jeu.services.ecosysteme === service) delete jeu.services.ecosysteme
+        delete jeu.services.sauvables?.ecosysteme
+      },
     }
   },
 } satisfies Definition

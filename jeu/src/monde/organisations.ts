@@ -280,7 +280,7 @@ export class Organisations {
   saisirPoche(): boolean {
     const e = this.etat
     if (e.marques.moule < 1 || e.fait.saisiePoche === e.jour) return false
-    e.fait.saisiePoche = e.jour; this.marquer('moule', -1); this.dire({ t: 'payer', th: this.R('poche'), motif: 'poche saisie' }); this.dire({ t: 'avis', cle: 'poche_saisie', genre: 'dette' }); this.dire({ t: 'dire', qui: 'cyprien', cle: 'saisie' })
+    e.fait.saisiePoche = e.jour; this.marquer('moule', -1); this.dire({ t: 'payer', th: this.R('poche'), motif: 'poche rivée saisie' }); this.dire({ t: 'avis', cle: 'poche_saisie', genre: 'dette' }); this.dire({ t: 'dire', qui: 'cyprien', cle: 'saisie' })
     return true
   }
   /** une journée inscrite au livret referme une encoche */

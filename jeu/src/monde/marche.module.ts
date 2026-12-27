@@ -214,6 +214,7 @@ export default {
     }
     const chiffrer = () => {
       D.marchandises.forEach((m, i) => C.ecrire(i, ...texteCours(m.id)))
+      for (let i = 0; i < invites.length; i++) invites[i] = invite(points[i])
       for (let i = 0; i < tringles.length; i++) { const m = D.marchandises[i]; tringles[i].cible = tringles[i].y + (1 - Math.min(1, M.stock[m.id] / m.cible)) * 4.3 }
     }
     const montrer = (o: Pose, oui: boolean) => { if (o.ex.visible !== oui) o.ex.visible = oui }
@@ -237,7 +238,7 @@ export default {
     // ----- l'argent -----
     /** les jetons d'abord, le reste au livret (production/domaines : « deux bourses ») */
     const payer = (p: number, motif: string): boolean => {
-      const c = corps() as (Corps & { peutPayer?: (x: number) => boolean }) | undefined; if (!c) return false
+      const c = corps(); if (!c) return false
       if (c.peutPayer && !c.peutPayer(p)) return false
       const poche = r3(c.jetons)
       if (poche > 0 && poche < p) { c.payer(poche, motif); c.payer(r3(p - poche), motif) } else c.payer(p, motif)
@@ -245,11 +246,18 @@ export default {
     }
     /** la rue paie en jetons : corps.gagner, lui, réduirait la dette */
     const crediter = (th: number, motif: string) => {
-      const c = corps() as (Corps & { jour?: number }) | undefined; if (!c || !(th > 0)) return
-      c.jetons = r3(c.jetons + th); c.lignes.push({ jour: c.jour ?? 1, heure: jeu.jour.heure, motif, montant: -th })
-      if (c.lignes.length > 200) c.lignes.shift()
-      dire(`${motif} : ${virgule(th)} th en jetons.`, 'gain'); jeu.bus.dire('dette', { montant: -th, motif, solde: c.dette }); son('cliquet')
+      const c = corps(); if (!c || !(th > 0)) return
+      // le corps du 0417 tient la poche et publie lui-même le mouvement
+      if (c.crediter) c.crediter(th, motif)
+      else { c.jetons = r3(c.jetons + th); jeu.bus.dire('dette', { montant: -th, motif, solde: c.dette }) }
+      dire(`${motif.charAt(0).toUpperCase()}${motif.slice(1)} : ${virgule(th)} th en jetons.`, 'gain'); son('cliquet')
       if (c.jetons > D.huissier.poche_visible) dire(`Poche au-dessus de ${D.huissier.poche_visible} th. L’Huissier l’entend à ${D.huissier.distance_m} m.`, 'danger')
+    }
+
+    /** une visite ou une amende se paie au livret, jamais en jetons */
+    const inscrire = (th: number, motif: string) => {
+      const c = corps() as (Corps & { inscrire?: (m: 'saisie', mth: number, l: string) => void }) | undefined
+      if (c?.inscrire) c.inscrire('saisie', Math.round(th * 1000), motif); else c?.payer(th, motif)
     }
 
     const seaux = () => L.seaux_alcove
@@ -353,10 +361,10 @@ export default {
     /** il prend la poche et inscrit la visite */
     const saisir = (motif: string) => {
       const c = corps(); if (!c) return
-      const pris = c.jetons; c.jetons = 0
-      if (pris > 0) c.lignes.push({ jour: (c as any).jour ?? 1, heure: jeu.jour.heure, motif: 'poche saisie', montant: pris })
+      const pris = c.jetons
+      if (pris > 0 && !c.crediter?.(-pris, 'jetons saisis')) c.jetons = 0
       // « une visite par jour au plus, quel que soit le motif » : les organisations tiennent le compte quand elles sont là
-      if (faits.visite < M.jour) { faits.visite = M.jour; const O = (jeu.services as { organisations?: { visiteHuissier(): boolean } }).organisations; if (O) O.visiteHuissier(); else payer(D.huissier.visite, 'visite de l’Huissier') }
+      if (faits.visite < M.jour) { faits.visite = M.jour; const O = (jeu.services as { organisations?: { visiteHuissier(): boolean } }).organisations; if (O) O.visiteHuissier(); else inscrire(D.huissier.visite, 'visite de l’Huissier') }
       dire(motif, 'danger'); son('tampon')
     }
     const prendreColis = () => {
@@ -418,11 +426,14 @@ export default {
     // ----- les prises -----
     const actions = new Map<string, () => void>(), prises: { cle: string; pos: THREE.Vector3; rayon: number; actif?: () => boolean }[] = []
     const I = jeu.services.interactions, retraits: (() => void)[] = []
-    const prise = (cle: string, nom: string, pos: THREE.Vector3, fait: () => void, actif?: () => boolean, rayon = 1.8) => {
+    const prise = (cle: string, nom: string | (() => string), pos: THREE.Vector3, fait: () => void, actif?: () => boolean, rayon = 1.8) => {
       actions.set(cle, fait); prises.push({ cle, pos, rayon, actif })
       if (I) retraits.push(I.ajouter({ action: cle, nom, pos, rayon, actif }))
     }
-    points.forEach((p, i) => prise(`marche_etal_${i}`, p.genre === 'presse' ? 'Presse : trier, vendre' : `${TITRES[p.genre]} : voir les prix`, p.pos, () => { void guichet(p) }, () => !charge && !tache && (p.genre !== 'mahaut' || nuit())))
+    // l'invite dit le prix du premier article ; le texte n'est refait qu'avec les tambours
+    const invite = (p: Point) => p.genre === 'presse' ? 'Presse : trier, vendre' : p.genre === 'mahaut' ? `${TITRES[p.genre]} : voir les prix` : `${TITRES[p.genre]} · ${texteCours(p.biens[0])[0].toLowerCase()} ${texteCours(p.biens[0])[1]}`
+    const invites = points.map(invite)
+    points.forEach((p, i) => prise(`marche_etal_${i}`, () => invites[i], p.pos, () => { void guichet(p) }, () => !charge && !tache && (p.genre !== 'mahaut' || nuit())))
     prise('marche_cours', 'Lire les cours', degager(D.lieux.cours.x, D.lieux.cours.z), lireCours, undefined, 2.4)
     prise('marche_charger', `Charger ${T.portage.charge_kg} kg · ${virgule(T.portage.gain)} th`, quai, charger, () => M.quai >= 20 && !mainsPrises())
     // un quai vide se dit : sans cela la prise disparaît et rien ne l'explique
@@ -543,39 +554,34 @@ export default {
     recenser(); chiffrer(); garnir()
 
     // la charge portée n'est pas sauvée : ses kilos retournent au tas
-    const sauve = () => { const e = M.etat(); if (charge) e.quai += charge.kg; return JSON.stringify({ v: 1, marche: e, sac, faits }) }
-    const reprendre = (s: string) => {
-      let o: any; try { o = JSON.parse(s) } catch (x) { console.warn('marche : sauvegarde illisible', x); return }
+    const etat = () => { const e = M.etat(); if (charge?.genre === 'portage') e.quai += charge.kg; return { v: 1, marche: e, sac: { ...sac }, faits: { ...faits } } }
+    /** après une reprise, le marché se recale sur l'heure retrouvée sans rejouer les heures sautées */
+    let recaler = false
+    const reprendre = (o: any) => {
       if (o?.v !== 1) return
       finTache(true); lacher(false); vider(); attente.length = 0
-      M.reprendre(o.marche); Object.assign(sac, o.sac); Object.assign(faits, o.faits); rafraichir()
-    }
-    let dernier = ''
-    const ranger = () => {
-      const d = jeu.services.recit?.drapeaux; if (!d) return
-      const s = d['marche.etat']
-      if (typeof s === 'string' && s !== dernier) { dernier = s; reprendre(s); return }
-      d['marche.etat'] = dernier = sauve()
+      M.reprendre(o.marche); Object.assign(sac, o.sac); Object.assign(faits, o.faits); M.relever(); recaler = true; chiffrer(); garnir()
     }
     jeu.services.marche = {
       sac, modele: M, acheter, vendre,
       prix: id => M.prix(id),
       cours: () => D.marchandises.map(m => ({ id: m.id, nom: m.nom, prix: M.prix(m.id), reste: M.reste(m.id) })),
-      etat: sauve,
-      charger: reprendre,
+      etat: () => JSON.stringify(etat()),
+      charger(s) { let o: unknown; try { o = JSON.parse(s) } catch (x) { console.warn('marche : sauvegarde illisible', x); return } reprendre(o) },
     }
+    const service = jeu.services.marche, sauvable = { etat, reprendre }
+    ;(jeu.services.sauvables ??= {}).marche = sauvable
     // pour les essais : où sont les étals et les prises
     ;Object.assign(jeu.services.marche, { points, prises })
 
     let lent = 0, saisieVue = false, enScene = false
+    // abonné : une saisie tombée pendant un sommeil n'est plus dans vie.evenements à l'image suivante
+    const desabonnerSaisie = jeu.services.vie?.abonner(e => { if (e.type === 'saisie') saisieVue = true })
     return {
       nom: 'marche',
       avancer(dt: number) {
         if (!(dt > 0)) return
         const j = jeu.joueur, p = j.pos, c = corps()
-        // la simulation publie la saisie pendant son pas : on la prend à l'image même
-        const ev = jeu.services.vie?.evenements
-        if (ev) for (let i = 0; i < ev.length; i++) if (ev[i].type === 'saisie') saisieVue = true
         for (let i = 0; i < tringles.length; i++) { const t = tringles[i], o = t.poids.ex, y = t.poids.p.y; if (Math.abs(t.cible - y) > .004) { const v = y + (t.cible - y) * Math.min(1, dt * 1.5); t.poids.p.y = v; o.placer(t.x, v, t.z, cap) } }
 
         // une scène tient le monde et y met son heure à elle : le marché attend, rien ne crie, rien ne se perd
@@ -614,21 +620,23 @@ export default {
 
         if ((lent -= dt) > 0) return
         lent = .5
+        if (recaler) { recaler = false; M.t = Math.floor(M.t / 24) * 24 + jeu.jour.heure }
         recenser()
         if (saisieVue) { saisieVue = false; M.saisie() }
         const f = M.avancerA(jeu.jour.heure, contexte)
         if (f.length) entendre(f)
         chiffrer(); garnir()
-        ranger()
         crier(.5)
         tenirFiles(.5)
         if (c && c.jetons > D.huissier.poche_visible && faits.visite < M.jour && !jeu.services.sequences?.enCours && huissierVoit()) saisir(`L’Huissier entend ${virgule(c.jetons)} th. Poche prise.`)
       },
       fermer() {
         finTache(true); lacher(true); vider(); for (const r of retraits) r(); for (const d of desabonner) d()
+        desabonnerSaisie?.()
+        if (jeu.services.sauvables?.marche === sauvable) delete jeu.services.sauvables.marche
         for (const o of miennes) monde.retirer(o)
         for (const m of maillages) { m.removeFromParent(); m.geometry.dispose() }
-        C.jeter(); delete jeu.services.marche
+        C.jeter(); if (jeu.services.marche === service) delete jeu.services.marche
       },
     }
   },

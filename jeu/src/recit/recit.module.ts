@@ -73,7 +73,7 @@ export default {
         const a = acteurDe(qui), f = FIXES[qui], p = a?.pos ?? (f ? V(sc.lieux[f].pos as P3).setY(1.6) : undefined)
         a?.regarder(jeu.joueur.pos)
         // une réplique du récit s'entend toujours : la position n'est donnée que de près
-        jeu.bus.dire('parole', { qui: nom, texte, voix, ...(p && p.distanceTo(jeu.joueur.pos) < 20 ? { pos: { x: p.x, y: p.y, z: p.z } } : {}), duree }); dire(`${nom} : ${texte}`, duree)
+        jeu.bus.dire('parole', { qui: nom, texte, voix, recit: true, ...(p && p.distanceTo(jeu.joueur.pos) < 20 ? { pos: { x: p.x, y: p.y, z: p.z } } : {}), duree }); dire(`${nom} : ${texte}`, duree)
       },
       legende(texte, duree) { if (jeu.services.ihm) jeu.services.ihm.soustitre('', texte, duree); else { jeu.bus.dire('avis', { texte }); dire(texte, duree) } },
       vrais: () => !!jeu.services.interactions,

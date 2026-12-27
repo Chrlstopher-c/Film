@@ -285,9 +285,11 @@ class Couche {
 }
 
 // ------------------------------------------------------------------------------------------------ le service
+type Demandee = [string, number, number, number, number, number, number, number]
 /** dos : centre de la face arriere ; suivi : exemplaire qui porte la plaque */
 export interface Plaque {
   v: Vignette; dos: THREE.Vector3; n: THREE.Vector3; droite: THREE.Vector3; haut: THREE.Vector3; l: number; h: number; e: number; peint: boolean; graine: number; couche: Couche; debut: number; local: Float32Array
+  /** ce que montrer() a recu */ demande?: Demandee
   suivi?: { ex: Exemplaire; mobile: boolean; pos: number[]; dir: number[]; droite: number[]; os: number; cle: Float32Array; visible: boolean }
 }
 const BORD = [0, .14]
@@ -350,7 +352,15 @@ export class Affichage implements Pancartes {
     const n = d.clone().normalize(), droite = new THREE.Vector3().crossVectors(HAUT, n); if (droite.lengthSq() < 1e-4) droite.set(1, 0, 0)
     const dos = p.clone().addScaledVector(n, v.peint ? .006 : .001), avant = this.ajoutees.find(q => q.dos.distanceTo(dos) < .05 && q.n.dot(n) > .99)
     if (avant) this.retirer(avant)
-    this.ajoutees.push(this.poser(v, dos, n, droite.normalize(), largeur))
+    const q = this.poser(v, dos, n, droite.normalize(), largeur); q.demande = [id, p.x, p.y, p.z, n.x, n.y, n.z, largeur]; this.ajoutees.push(q)
+  }
+  /** les plaques vissees en cours de partie, pour la sauvegarde */
+  etat(): Demandee[] { return this.ajoutees.map(q => q.demande!) }
+  reprendre(etat: unknown) {
+    if (!Array.isArray(etat)) return
+    for (let i = this.ajoutees.length - 1; i >= 0; i--) this.retirer(this.ajoutees[i])
+    const p = new THREE.Vector3(), d = new THREE.Vector3()
+    for (const e of etat) if (Array.isArray(e)) this.montrer(String(e[0]), p.set(e[1], e[2], e[3]), d.set(e[4], e[5], e[6]), e[7])
   }
   private ajoutees: Plaque[] = []
   retirer(p: Plaque) {
@@ -374,7 +384,7 @@ export class Affichage implements Pancartes {
   }
   id(p: THREE.Vector3, d: THREE.Vector3, max = 4): string | null { return this.viser(p, d, max)?.v.id ?? null }
   /** titre et lignes d'une pancarte, pour la lire en grand */
-  texte(id: string): { g: string; d?: string }[] { return (this.atlas.vignettes.get(id)?.def.lignes ?? []).filter(l => l.texte).map(l => l.droite ? { g: l.texte, d: l.droite } : { g: l.texte }) }
+  texte(id: string): { g: string; d?: string }[] | null { const L = this.atlas.vignettes.get(id)?.def.lignes.filter(l => l.texte); return L?.length ? L.map(l => l.droite ? { g: l.texte, d: l.droite } : { g: l.texte }) : null }
   /** les plaques portees suivent leur piece, seulement quand elle a bouge ; une piece retiree emporte les siennes */
   suivre() {
     for (let j = this.plaques.length - 1; j >= 0; j--) {

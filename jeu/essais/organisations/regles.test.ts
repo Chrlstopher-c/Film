@@ -65,7 +65,7 @@ test('Moule : à froid seulement ; la poche saisie coûte 5 th', () => {
   assert.equal(o.etat.marques.moule, 1)
   o.signaux(); assert.equal(o.saisirPoche(), true)
   assert.equal(o.etat.marques.moule, 0)
-  assert.deepEqual(o.signaux().filter(x => x.t === 'payer'), [{ t: 'payer', th: 5, motif: 'poche saisie' }])
+  assert.deepEqual(o.signaux().filter(x => x.t === 'payer'), [{ t: 'payer', th: 5, motif: 'poche rivée saisie' }])
   assert.equal(o.saisirPoche(), false)
 })
 

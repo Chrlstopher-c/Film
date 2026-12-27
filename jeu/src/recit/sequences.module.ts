@@ -386,7 +386,7 @@ class Lecteur {
       const [t0, genre, ...a] = this.evts[this.k++]
       const f = typeof a[0] === 'string' ? this.acteurs.get(a[0]) : undefined, ou = (q: Point) => this.lieu(q, new THREE.Vector3())
       switch (genre) {
-        case 'dit': { const [qui, texte, voix, de] = a, h = de ? this.acteurs.get(de) : undefined, duree = Math.max(2, texte.length * .065); bus.dire('parole', { qui, texte, voix, pos: h ? { x: h.pos.x, y: h.pos.y + 1.6, z: h.pos.z } : undefined, duree }); if (h && !h.vise && !h.plis.length) { this.cycleDe(h, 'parle'); h.parle = duree } break }
+        case 'dit': { const [qui, texte, voix, de] = a, h = de ? this.acteurs.get(de) : undefined, suivante = this.evts.slice(this.k).find(e => e[1] === 'dit'), duree = Math.min(Math.max(2, texte.length * .065), (suivante ? suivante[0] : this.plan!.duree + .8) - t0); bus.dire('parole', { qui, texte, voix, recit: true, pos: h ? { x: h.pos.x, y: h.pos.y + 1.6, z: h.pos.z } : undefined, duree }); if (h && !h.vise && !h.plis.length) { this.cycleDe(h, 'parle'); h.parle = duree } break }
         case 'son': S.son?.jouer(a[0], a[1] ? ou(a[1]) : null, a[2] ?? 1); break
         case 'carton': void S.ihm?.carton(a[0], a[1], a[2]); break
         case 'vapeur': { const p = ou(a[0]); this.jets.push({ t: t0, fin: a[4] ?? t0, pas: a[3] ?? .2, fais: () => S.particules?.bouffee(p, a[1], a[2] ?? 1, HAUT) }); break }

@@ -161,8 +161,17 @@ function premiers(a: Suivi[], k: number) {
 }
 
 // ---------------- emetteurs suivis
+/** une machine fume selon son effort : champ « effort » si la foule le pose un jour, sinon son cycle et sa cadence */
+const EFFORTS: Record<string, number> = { travail: 1.5, pelleter: 1.5, porter: 1.4, marche: 1.2, recharge: 1, chauffer: 1, repos: .65, parle: .65, assis: .65, veille: .5, froid: .3 }
+export function effortDe(ex: Exemplaire): number {
+  const x = (ex as Exemplaire & { effort?: number }).effort; if (x !== undefined && Number.isFinite(x)) return borne(x, 0, 2)
+  const nom = ex.a?.nom ?? '', k = EFFORTS[nom] ?? 1
+  // cadence nulle : la foule fige ainsi un corps vide (cycle froid) ; le trafic anime ses roulants a la main, sans cadence
+  if (!(ex.cadence > 0)) return nom === 'froid' ? 0 : k
+  return k * Math.min(1, .4 + .6 * ex.cadence)
+}
 interface Trajet { p: Float32Array; t: number; pas: number; avant: THREE.Vector3; tAvant: number }
-interface Suivi { /** taille, vie et rayon englobant gardes tant que la taille ne change pas */ t: number; vie: number; rayon: number; traj: Trajet | null; jet: Jet; g: Genre; place: number; poids: number; voulu: boolean; note: number; d: number; pos: THREE.Vector3; dir: THREE.Vector3; sol: number; vu: number; neuf: boolean; mobile: boolean; graine: number; n: number }
+interface Suivi { /** taille, vie et rayon englobant gardes tant que la taille ne change pas */ t: number; vie: number; rayon: number; traj: Trajet | null; jet: Jet; g: Genre; place: number; poids: number; voulu: boolean; note: number; d: number; pos: THREE.Vector3; dir: THREE.Vector3; sol: number; vu: number; neuf: boolean; mobile: boolean; graine: number; n: number; /** 0 a 1,5 : allure de la machine mobile qui porte le jet */ effort: number }
 interface Coup { fin: number; g: Genre; pos: THREE.Vector3; n: number }
 interface Flux { maille: THREE.Mesh; geo: THREE.InstancedBufferGeometry; tampon: THREE.InstancedBufferAttribute; n: number; max: number; /** empreinte de la liste deja envoyee */ cle: number }
 
@@ -210,6 +219,9 @@ export class SystemeParticules implements Particules {
     const t = this.temps, cap = 1.15 + .7 * Math.sin(t * .011) + .35 * Math.sin(t * .029 + 2), force = .55 + .25 * Math.sin(t * .017 + 1) + .12 * Math.sin(t * .09)
     this.vent.set(Math.sin(cap) * force, 0, Math.cos(cap) * force); this.derive.addScaledVector(this.vent, dt * .45)
   }
+
+  /** phase d'un jet rythme que l'on dessine : une bouffee sort a chaque entier franchi. NaN s'il n'est pas dessine */
+  phase(jet: Jet): number { const s = this.suivis.get(jet); return s && s.place >= 0 && jet.e.rythme > 0 ? this.temps * jet.e.rythme - s.graine : NaN }
 
   private solSous(p: THREE.Vector3): number { return this.jeu.monde.collisions?.sol(p.x, p.y + .05, p.z, 40) ?? p.y - 30 }
 
@@ -259,7 +271,7 @@ export class SystemeParticules implements Particules {
     const anime = !jet.pose.fixe || jet.e.os > 0, x = anime ? ex.cx : jet.pos.x, y = anime ? ex.cy : jet.pos.y, z = anime ? ex.cz : jet.pos.z, t = jet.e.taille * jet.echelle
     const dx = x - cam.x, dy = y - cam.y, dz = z - cam.z, d2 = dx * dx + dy * dy + dz * dz, portee = g.portee(t); if (d2 > portee * portee) return
     let s = this.suivis.get(jet)
-    if (!s) { const h = Math.sin(jet.pos.x * 12.9898 + jet.pos.z * 78.233 + jet.pos.y * 37.719 + jet.e.pos[0] * 91.1 + jet.e.pos[1] * 17.3 + this.suivis.size * .137) * 43758.5453; s = { t: NaN, vie: 0, rayon: 0, jet, g, place: -1, poids: 0, voulu: false, note: 0, d: 0, pos: jet.pos.clone(), dir: jet.dir.clone(), traj: null, sol: NaN, vu: 0, neuf: true, mobile: !jet.pose.fixe, graine: h - Math.floor(h), n: 0 }; this.suivis.set(jet, s) }
+    if (!s) { const h = Math.sin(jet.pos.x * 12.9898 + jet.pos.z * 78.233 + jet.pos.y * 37.719 + jet.e.pos[0] * 91.1 + jet.e.pos[1] * 17.3 + this.suivis.size * .137) * 43758.5453; s = { t: NaN, vie: 0, rayon: 0, jet, g, place: -1, poids: 0, voulu: false, note: 0, d: 0, pos: jet.pos.clone(), dir: jet.dir.clone(), traj: null, sol: NaN, vu: 0, neuf: true, mobile: !jet.pose.fixe, graine: h - Math.floor(h), n: 0, effort: jet.pose.fixe ? 1 : effortDe(ex) }; this.suivis.set(jet, s) }
     s.vu = image
     const d = Math.sqrt(d2); s.d = d
     if (s.t !== t) { s.t = t; s.vie = g.vie(t); s.rayon = Math.min(t > 4 ? 220 : 40, jet.e.vitesse * Math.min(s.vie, 4) + g.croissance(t) * s.vie + 1) }
@@ -335,9 +347,11 @@ export class SystemeParticules implements Particules {
       let nb = g.code === 6 ? g.n : g.n * borne(Math.sqrt(jet.e.debit), .55, 1.35)
       if (periode > 0 && g.code !== 6) { const M = Math.max(1, Math.ceil((vie + dur) / periode)); nb = Math.min(90, Math.max(nb, M * (g.trait ? 6 : 4))) }
       s.n = Math.max(1, Math.round(nb * (g.code === 6 ? 1 : this.part)))
+      // une machine arretee ne fume plus, au travail elle fume plus epais ; le nombre de volutes ne change pas, rien ne saute
+      if (s.mobile && present) s.effort = coupe ? effortDe(jet.pose.ex) : s.effort + (effortDe(jet.pose.ex) - s.effort) * Math.min(1, dt * 2)
       if (s.mobile || jet.e.os > 0) this.relever(s, borne(vie / (PAS_TRAJET - 1), .15, 1.4))
       s.neuf = false
-      this.ecrire(s.place, g, s.pos, s.sol, s.dir, jet.e.vitesse * ec, taille, jet.e.debit, periode, s.poids, s.graine, 0, vie, s.traj, s.n, dur)
+      this.ecrire(s.place, g, s.pos, s.sol, s.dir, jet.e.vitesse * ec, taille, jet.e.debit * s.effort, periode, s.poids * Math.min(1, s.effort), s.graine, 0, vie, s.traj, s.n, dur)
       this.ajouter(n++, s.place, pos.distanceToSquared(s.pos), s.n, g.trait)
     }
     let bouffees = 0

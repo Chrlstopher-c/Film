@@ -86,6 +86,8 @@ interface Machine { def: Def; b: Boucle; rayon: number; retard: number; note: nu
 const POIDS: Record<string, number> = { chauffeur: 170, soutier: 130, porteur: 250, ajusteur: 100, coursier: 90, veilleur: 190, grand_corps: 260, huissier: 200, vannier: 220, grosse_tete: 70, soixante_deux: 60, commun: 145, demi_corps: 80, chimere: 180 }
 const VOIX_ESPECE: Record<string, NomVoix> = { chauffeur: 'chauffeur', soutier: 'chauffeur', tisonne: 'chauffeur', porteur: 'jarre', grand_corps: 'colosse', coursier: 'coursier', veilleur: 'veilleur', huissier: 'huissier', soixante_deux: 'enfant', grosse_tete: 'enfant', vannier: 'porte', crieur: 'crieur', commun: 'jarre', ajusteur: 'porte', eulalie: 'jarre', octavie: 'porte' }
 const AU_HASARD: NomVoix[] = ['jarre', 'chauffeur', 'porte', 'coursier', 'veilleur', 'postier']
+/** voix simultanees admises pour un meme son (les pas de la foule et les cloches de tram se marchaient dessus) */
+export const PLAFONDS: Record<string, number> = { cloche_tram: 2, pas_pave: 4, pas_tole: 4, pas_grille: 4, pas_escalier: 4, defaut: 6 }
 /** la voix vient du recit, sinon de l'espece de celui qui parle, sinon de son nom (toujours la meme) */
 export function voixDe(qui: string, voix?: string, espece?: string): NomVoix {
   if (voix && voix in VOIX) return voix as NomVoix
@@ -135,8 +137,24 @@ export class Sonorisateur implements Sonorisation {
   private paroles = new Map<string, number>(); private derniereDette = -9
   private attentes: { a: number; f: () => void }[] = []
   private suivi: Boucle[] = []
+  private tenus = new Map<string, { h: Poignee; d: number }[]>()
 
   constructor(private jeu: Jeu) { }
+
+  /** un son bref sous plafond : plein, le plus lointain (a egalite le plus ancien) cede sa place, sinon le nouveau se tait */
+  private emettre(nom: NomSon, o: OptionsSon) {
+    const p = o.position as { x?: number; y?: number; z?: number } | undefined, d = p && p.x !== undefined ? this.cam.distanceTo(p as THREE.Vector3) : 0
+    let L = this.tenus.get(nom); if (!L) this.tenus.set(nom, L = [])
+    for (let i = L.length - 1; i >= 0; i--) if (!L[i].h.actif) L.splice(i, 1)
+    if (L.length >= (PLAFONDS[nom] ?? PLAFONDS.defaut)) {
+      let k = 0; for (let i = 1; i < L.length; i++) if (L[i].d > L[k].d) k = i
+      if (d > L[k].d) return
+      L[k].h.arreter(.05); L.splice(k, 1)
+    }
+    const h = Son.jouer(nom, o); if (h.actif) L.push({ h, d })
+  }
+  /** pour les essais : voix brèves tenues par nom */
+  comptes() { const o: Record<string, number> = {}; for (const [n, L] of this.tenus) { const k = L.filter(x => x.h.actif).length; if (k) o[n] = k } return o }
 
   // ----- service -----
   demarrer(contexte?: BaseAudioContext): Promise<void> {
@@ -145,14 +163,14 @@ export class Sonorisateur implements Sonorisation {
   }
   volume(v: number) { this.vol = borne(v); Son.volume(this.vol * .9) }
   jouer(nom: string, p?: THREE.Vector3 | null, volume = 1) {
-    if (!Son.pret || !CONNUS.has(nom)) return
+    if (!Son.pret || !CONNUS.has(nom) || !Number.isFinite(volume) || (p && !Number.isFinite(p.x + p.y + p.z))) return
     // le recit et le monde sonnent la meme releve : son sifflet tient lieu de celui de l'Etage de Cendre
     if (nom === 'sirene_equipe') { if (this.t - this.tSirene < 12) return; this.tSiffle = this.t }
-    Son.jouer(nom as NomSon, { volume, ...(p && { position: p, occlusion: this.occlusion(p) }) })
+    this.emettre(nom as NomSon, { volume, ...(p && { position: p, occlusion: this.occlusion(p) }) })
   }
   /** tout ce qui tenait un son est a refaire (nouveau contexte) */
   private oublier() {
-    this.machines = null; this.actives.length = 0; this.voisins.clear(); this.choisis.length = 0; this.roulants.clear(); this.proches.length = 0; this.vapeurs.clear(); this.fuites.clear(); this.drone.length = 0; this.attentes.length = 0
+    this.machines = null; this.actives.length = 0; this.voisins.clear(); this.choisis.length = 0; this.roulants.clear(); this.proches.length = 0; this.vapeurs.clear(); this.fuites.clear(); this.drone.length = 0; this.attentes.length = 0; this.tenus.clear()
     for (const b of [this.bourdon, this.cable, this.tic]) b.couper()
     this.coupe = null; this.lieu = null; this.volAmbEnvoye = -1; this.camPrec.set(1e9, 0, 0); this.tMachines = this.tVoisins = this.tVehicules = this.tVapeurs = this.tAmbiance = 0; this.heure = -1
   }
@@ -195,7 +213,7 @@ export class Sonorisateur implements Sonorisation {
   }
   sequenceDite(m: Messages['sequence']) { this.sequence = m.debut }
   /** un son differe n'est cree qu'a son heure : le moteur ne compte que les voix commencees (48 au plus) */
-  private son(dans: number, nom: NomSon, o: OptionsSon) { if (dans <= 0) Son.jouer(nom, o); else this.attentes.push({ a: this.t + dans, f: () => Son.jouer(nom, o) }) }
+  private son(dans: number, nom: NomSon, o: OptionsSon) { if (dans <= 0) this.emettre(nom, o); else this.attentes.push({ a: this.t + dans, f: () => this.emettre(nom, o) }) }
 
   // ----- le pas du joueur : son poids, et la matiere sous ses pieds -----
   matiere(x: number, y: number, z: number): 'pave' | 'tole' | 'grille' | 'escalier' {
@@ -266,7 +284,7 @@ export class Sonorisateur implements Sonorisation {
     else if (coupe !== this.coupe) {
       this.coupe = coupe; this.tc = 0; this.tMachines = 0
       const D = this.machines!.filter(m => m.def.son === 'dynamo').map(m => m.b.pos!)
-      if (coupe) { for (const p of D) Son.jouer('porte_fonte_claque', { position: p, hauteur: .8, volume: .8, portee: 14 }); Son.jouer('arc_bref', { volume: .35, hauteur: .7 }) }
+      if (coupe) { for (const p of D) this.emettre('porte_fonte_claque', { position: p, hauteur: .8, volume: .8, portee: 14 }); this.emettre('arc_bref', { volume: .35, hauteur: .7 }) }
       else {
         // la tension revient par a-coups
         for (const s of [0, .45, 1.15, 1.6]) this.son(s, 'arc_bref', { volume: .25 + s * .1, hauteur: .8 + s * .2 })
@@ -282,7 +300,7 @@ export class Sonorisateur implements Sonorisation {
     const devant = coupe ? .25 + .55 * borne(this.tc / .4) : .2
     S.veut = r > .02; S.vol = devant * Math.sqrt(r) * (1 - .6 * this.interieur); S.descente = .3
     if (S.h && this.tc < 6) S.regler(.1 + .9 * r, undefined, .5 + .5 * r)
-    if (coupe && this.tc - dt < REGLAGES.descente && this.tc >= REGLAGES.descente) Son.jouer('contraction', { volume: .9, hauteur: .8 })
+    if (coupe && this.tc - dt < REGLAGES.descente && this.tc >= REGLAGES.descente) this.emettre('contraction', { volume: .9, hauteur: .8 })
     // l'ambiance se retire pour le silence, puis revient a moitie : vent, gouttes, tole qui refroidit
     const veut = !coupe ? 1 : this.tc < REGLAGES.descente ? 1 - .75 * (this.tc / REGLAGES.descente) : this.tc < REGLAGES.silence ? .25 : .25 + .35 * borne((this.tc - REGLAGES.silence) / 10)
     this.volAmb += (veut - this.volAmb) * Math.min(1, dt * 3)
@@ -316,11 +334,11 @@ export class Sonorisateur implements Sonorisation {
     const allure = borne(j.vitesse / j.course)
     if (allure > .12 && (this.tPompe -= dt) <= 0) {
       const cad = .8 + 2.2 * allure; this.tPompe = 1 / cad * (this.tour++ % 2 ? .85 : 1.15)
-      this.tmp.set(p.x, p.y + 1.1, p.z); Son.jouer('coup_piston', { position: this.tmp, volume: .08 + .3 * allure * allure, hauteur: 1.15, portee: 2.2 })
+      this.tmp.set(p.x, p.y + 1.1, p.z); this.emettre('coup_piston', { position: this.tmp, volume: .08 + .3 * allure * allure, hauteur: 1.15, portee: 2.2 })
     }
     if ((this.tCouronne -= dt) <= 0) {
       this.tCouronne = 6.5 - 4.5 * allure
-      this.tmp.set(p.x, p.y + 1.85, p.z); Son.jouer('jet_vapeur_bref', { position: this.tmp, volume: .08 + .2 * allure, hauteur: 2.1, portee: 1.6 })
+      this.tmp.set(p.x, p.y + 1.85, p.z); this.emettre('jet_vapeur_bref', { position: this.tmp, volume: .08 + .2 * allure, hauteur: 2.1, portee: 1.6 })
     }
   }
 
@@ -353,19 +371,19 @@ export class Sonorisateur implements Sonorisation {
         // au loin, un pas sur deux suffit : les voix vont a ce qui est proche
         if (v.foulees % 2 === 0 || a.pos.distanceToSquared(this.moi) < 64) {
           const o = this.viser(a.pos); if (o >= 0) v.occl = o
-          Son.jouer(('pas_' + this.matiere(a.pos.x, a.pos.y, a.pos.z)) as NomSon, { position: a.pos, poids, hauteur: v.hauteur, volume: this.coupe ? .45 : .7, occlusion: v.occl })
+          this.emettre(('pas_' + this.matiere(a.pos.x, a.pos.y, a.pos.z)) as NomSon, { position: a.pos, poids, hauteur: v.hauteur, volume: this.coupe ? .45 : .7, occlusion: v.occl })
         }
       }
       if ((v.souffle -= dt) <= 0) {
         v.souffle = (v.v > .3 ? 3 : 5) + Math.random() * 5
-        if (!this.coupe) Son.jouer('jet_vapeur_bref', { position: v.tete, volume: .14, hauteur: 1.9 * v.hauteur, portee: 1.3, occlusion: v.occl, priorite: 2 })
+        if (!this.coupe) this.emettre('jet_vapeur_bref', { position: v.tete, volume: .14, hauteur: 1.9 * v.hauteur, portee: 1.3, occlusion: v.occl, priorite: 2 })
       }
       if ((v.outil -= dt) <= 0) {
         // on se remonte le ressort quand la rue n'a plus de courant
         v.outil = this.coupe ? 1.5 + Math.random() * 4 : 5 + Math.random() * 9
         if (v.v < .2) {
           const pelle = !this.coupe && (a.espece === 'chauffeur' || a.espece === 'soutier') && this.dansNef(a.pos.x, a.pos.y, a.pos.z)
-          if (pelle) { v.outil = 2.2 + Math.random() * 2; Son.jouer('pelletage', { position: a.pos, volume: .6, hauteur: v.hauteur, occlusion: v.occl }) }
+          if (pelle) { v.outil = 2.2 + Math.random() * 2; this.emettre('pelletage', { position: a.pos, volume: .6, hauteur: v.hauteur, occlusion: v.occl }) }
           else { const nom: NomSon = this.coupe || Math.random() < .5 ? 'cliquet' : Math.random() < .5 ? 'dent' : 'verin_course', coups = nom === 'verin_course' ? 1 : 3 + Math.floor(Math.random() * 4); for (let i = 0; i < coups; i++) this.son(i * .16, nom, { position: v.tete, volume: this.coupe ? .45 : .22, hauteur: v.hauteur, portee: 1.4, occlusion: v.occl, priorite: 2 }) }
         }
       }
@@ -426,8 +444,8 @@ export class Sonorisateur implements Sonorisation {
       const b = r.boucles[0], allure = Math.abs(v.vitesse), roule = allure > .05
       b.veut = true; b.vol = M.vol * (roule ? borne(.45 + allure / 4) : M.son === 'piston' ? .22 : 0); b.h?.position(r.tete)
       if (regle) { b.regler(M.cad(allure), borne(.3 + allure / 5)); const o = this.viser(r.tete); if (o >= 0) b.occl = r.occl = o }
-      if (M.joint && roule) { r.acc += allure * dt; if (r.acc >= M.joint[1]) { r.acc %= M.joint[1]; Son.jouer(M.joint[0], { position: r.tete, volume: M.joint[2], portee: M.portee, occlusion: r.occl, ...(M.joint[0] === 'pas_pave' && { poids: 320 }) }); if (v.pose.piece.nom !== 'porteur' && v.pose.piece.nom !== 'fiacre') this.son(.16, M.joint[0], { position: r.tete, volume: M.joint[2] * .7, portee: M.portee, occlusion: r.occl }) } }
-      if (v.pose.piece.nom === 'peniche' && roule && (r.cor -= dt) <= 0) { r.cor = 90 + Math.random() * 60; Son.jouer('cor_colosse', { position: r.tete, volume: .5, hauteur: 1.3 }) }
+      if (M.joint && roule) { r.acc += allure * dt; if (r.acc >= M.joint[1]) { r.acc %= M.joint[1]; this.emettre(M.joint[0], { position: r.tete, volume: M.joint[2], portee: M.portee, occlusion: r.occl, ...(M.joint[0] === 'pas_pave' && { poids: 320 }) }); if (v.pose.piece.nom !== 'porteur' && v.pose.piece.nom !== 'fiacre') this.son(.16, M.joint[0], { position: r.tete, volume: M.joint[2] * .7, portee: M.portee, occlusion: r.occl }) } }
+      if (v.pose.piece.nom === 'peniche' && roule && (r.cor -= dt) <= 0) { r.cor = 90 + Math.random() * 60; this.emettre('cor_colosse', { position: r.tete, volume: .5, hauteur: 1.3 }) }
     }
     for (const [v, r] of R) if (this.t - r.vu > .05) { r.boucles[0].veut = false; if (!r.boucles[0].h) R.delete(v) }
   }
@@ -451,13 +469,12 @@ export class Sonorisateur implements Sonorisation {
       for (const [j, b] of this.fuites) { b.veut = garde.has(j); if (!b.veut && !b.h) this.fuites.delete(j) }
     }
     for (const b of this.fuites.values()) b.vol = .5 * (.3 + .7 * this.reseau)
-    // le module des particules donne sa propre horloge et la graine de chaque jet : on les lit pour tomber juste
-    const P = this.jeu.services.particules as unknown as { temps?: number; suivis?: Map<Jet, { graine: number }> } | undefined
+    // le module des particules dit ou en est chaque jet qu'il dessine (phase) : on souffle a l'instant ou il sort
+    const P = this.jeu.services.particules as unknown as { phase?: (j: Jet) => number } | undefined
     this.jetons = Math.min(2, this.jetons + dt * REGLAGES.jets)
     for (const v of V.values()) {
-      const j = v.jet, s = P?.suivis?.get(j), periode = 1 / j.e.rythme
-      const temps = s && P!.temps !== undefined ? P!.temps : this.jeu.temps, graine = s ? s.graine : (hache(j.pos.x.toFixed(2) + j.pos.z.toFixed(2) + j.pos.y.toFixed(2)) % 997) / 997
-      const k = Math.floor(temps / periode - graine), par = s ? 1 : 2
+      const j = v.jet, periode = 1 / j.e.rythme, vu = P?.phase?.(j) ?? NaN, suivi = !Number.isNaN(vu)
+      const k = Math.floor(suivi ? vu : this.jeu.temps / periode - (hache(j.pos.x.toFixed(2) + j.pos.z.toFixed(2) + j.pos.y.toFixed(2)) % 997) / 997), par = suivi ? 1 : 2
       const nouveau = v.par === par && k === v.k + 1; v.k = k; v.par = par
       if (!nouveau) continue
       // au-dela du debit admis, seuls les jets tout proches passent
@@ -465,10 +482,10 @@ export class Sonorisateur implements Sonorisation {
       if (!long && this.jetons < (v.d < 5 ? .5 : 1)) continue
       if (!long) this.jetons = Math.max(0, this.jetons - 1)
       const duree = Math.min(periode * .4, periode > 20 ? 3 : .6), force = v.force * (j.pose.p.p === 'brasero' ? .4 : .4 + .6 * this.reseau)
-      if (j.e.genre === 'goutte') Son.jouer('goutte', { position: j.pos, volume: .8, occlusion: v.occl })
-      else if (periode > 20) Son.jouer('purge', { position: j.pos, volume: force, occlusion: v.occl, portee: 9 })
-      else if (duree > 1.2) Son.jouer('jet_vapeur', { position: j.pos, volume: force, duree, occlusion: v.occl, portee: 3, intensite: force })
-      else Son.jouer('jet_vapeur_bref', { position: j.pos, volume: force, hauteur: borne(1.3 - .3 * j.e.taille * j.echelle, .8, 1.6), occlusion: v.occl, portee: 2.5, priorite: 3 })
+      if (j.e.genre === 'goutte') this.emettre('goutte', { position: j.pos, volume: .8, occlusion: v.occl })
+      else if (periode > 20) this.emettre('purge', { position: j.pos, volume: force, occlusion: v.occl, portee: 9 })
+      else if (duree > 1.2) this.emettre('jet_vapeur', { position: j.pos, volume: force, duree, occlusion: v.occl, portee: 3, intensite: force })
+      else this.emettre('jet_vapeur_bref', { position: j.pos, volume: force, hauteur: borne(1.3 - .3 * j.e.taille * j.echelle, .8, 1.6), occlusion: v.occl, portee: 2.5, priorite: 3 })
     }
   }
 
@@ -507,7 +524,7 @@ export class Sonorisateur implements Sonorisation {
       this.tDrone = 6
     }
     for (const b of this.drone) b.veut = veut
-    if (veut && (this.tDrone -= dt) <= 0) { this.tDrone = 11 + Math.random() * 6; Son.jouer('cloche_tram', { hauteur: .25, volume: .22 }) }
+    if (veut && (this.tDrone -= dt) <= 0) { this.tDrone = 11 + Math.random() * 6; this.emettre('cloche_tram', { hauteur: .25, volume: .22 }) }
     if (!veut && this.drone.length && this.drone.every(b => !b.h)) this.drone.length = 0
   }
 

@@ -80,7 +80,7 @@ export default {
     const libelle = (b: But): string => {
       switch (b.action) {
         case 'recharge': { const o = offre(corps, A.posteDe(G, b), A.rueDe(G, b.pos)); return !o.refus ? `Se recharger · ${o.texte}` : /^Cuve/.test(o.refus) ? `Poste · cuve ${Math.round(corps.vapeur * 100)} %, rien à acheter` : o.refus }
-        case 'boire': return b.info.lieu === 'taverne' ? `Aux Sept Cheminées · burette ${nf(PRIX.burette)} th` : `Boire à la Jarre · ${nf(PRIX.burette)} th`
+        case 'boire': return b.info.lieu === 'taverne' ? `Aux Sept Cheminées · burette ${nf(PRIX.burette)} th` : `Boire à la Jarre · ${nf(PRIX.burette)} th${jeu.jour.courant > 0.5 ? '' : ' · huile figée, 2 min'}`
         case 'bassin': return 'Remplir la couronne · gratuit'
         case 'asseoir': return 'S’asseoir'
         case 'chauffer': return 'Se réchauffer au brasero'
@@ -284,7 +284,8 @@ export default {
         if (action) { if (action.avancer(dt)) { action = null; corps.agit.effort = null; corps.agit.service = false } }
         else if (porte) porter()
         else {
-          if (jeu.entrees.presse('KeyL')) { G.geste(); livret() }
+          // le livret de secours ne sert que sans interface : avec elle, Tab et L ouvrent le sien
+          if (!jeu.services.ihm && jeu.entrees.presse('KeyL')) { G.geste(); livret() }
           if (perime()) { indexer(); tic = 0 }
           if ((tic -= dt) <= 0) {
             tic = 0.06; const b = chercher(), k = b ? `${b.action}:${b.info.acteur?.id ?? b.info.id ?? ''}:${Math.round(b.x * 4)},${Math.round(b.z * 4)}` : ''

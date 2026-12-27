@@ -21,7 +21,7 @@ export class Interface implements Ihm {
   racine = creer('div', 'ih'); reglages: Reglages = chargerReglages(); pile: Pile; instrument: Instrument; mode: Mode = matchMedia('(pointer: coarse)').matches ? 'doigt' : 'clavier'
   private reduit = matchMedia('(prefers-reduced-motion: reduce)').matches
   private hud = creer('div', 'ih-hud'); private inviteEl = creer('div', 'ih-invite'); private toucheEl = creer('span', 'ih-touche'); private inviteTexte = creer('span', 'ih-action')
-  private sous = creer('div', 'ih-sous'); private sousQui = creer('b'); private sousTexte = creer('span'); private sousReste = 0; private sousCle = ''
+  private sous = creer('div', 'ih-sous'); private sousQui = creer('b'); private sousTexte = creer('span'); private sousReste = 0; private sousCle = ''; /** une réplique de l'histoire tient la ligne */ private tenue = 0
   private pileAvis = creer('div', 'ih-avis'); private jetons: Jeton[] = []
   private bon = creer('div', 'ih-ordre'); private bonTitre = creer('h3'); private bonTexte = creer('p'); private bonDist = creer('span'); private bonReste = 0; private bonPos: { x: number; y: number; z: number } | null = null; private bonTic = 0; private immobile = 0
   private bandes = creer('div', 'ih-bandes'); private enCinema = false
@@ -66,7 +66,7 @@ export class Interface implements Ihm {
 
     const sur = <K extends keyof Messages>(k: K, f: (m: Messages[K]) => void) => this.desabonner.push(jeu.bus.sur(k, f))
     sur('viser', c => { this.visee = c; this.montrerInvite() })
-    sur('parole', p => { const j = jeu.joueur?.pos; if (p.pos && j && Math.hypot(p.pos.x - j.x, p.pos.y - j.y, p.pos.z - j.z) > 28) return; this.soustitre(p.qui, p.texte, p.duree ?? 1.4 + p.texte.length * .06) })
+    sur('parole', p => { const j = jeu.joueur?.pos; if (p.pos && j && Math.hypot(p.pos.x - j.x, p.pos.y - j.y, p.pos.z - j.z) > 28) return; const s = p.duree ?? 1.4 + p.texte.length * .06; if (p.recit) this.soustitre(p.qui, p.texte, s); else if (this.tenue <= 0 && !jeu.services.sequences?.enCours) this.ecrire(p.qui, p.texte, s) })
     sur('avis', a => this.avis(a.texte, a.genre))
     // montant > 0 : paye, < 0 : credite. Un changement sans avis donne tout de meme son jeton ; si le module a deja parle, on se tait.
     sur('dette', d => {
@@ -79,7 +79,6 @@ export class Interface implements Ihm {
       }, 60)
     })
     sur('objectif', o => { this.ordre(o) })
-    sur('etape', () => setTimeout(() => sauvegarder(jeu), 0))
     sur('pret', () => this.pret())
 
     if (!jeu.r.auto) this.titre()
@@ -116,7 +115,7 @@ export class Interface implements Ihm {
   ouvrirPause() { ouvrirPause(this.jeu, this.pile, this.reglages, { change: () => this.redimensionner(), livret: this.jeu.services.corps || this.jeu.services.recit ? () => this.livret() : undefined, reprise: () => this.oublier() }) }
   /** efface ce qui parlait de la partie qu'on quitte */
   private oublier() {
-    this.sousReste = 0; this.sous.classList.remove('ih-vu'); for (const j of this.jetons.splice(0)) j.el.remove(); this.avisDette.length = 0
+    this.sousReste = 0; this.tenue = 0; this.sous.classList.remove('ih-vu'); for (const j of this.jetons.splice(0)) j.el.remove(); this.avisDette.length = 0
     for (const d of this.delais.splice(0)) d.fin(); void this.fondu(0, 0); this.visee = null; this.explicite = null; this.montrerInvite(); this.instrument.oublier()
   }
 
@@ -131,7 +130,9 @@ export class Interface implements Ihm {
     if (t) { this.inviteTexte.textContent = t; this.toucheEl.textContent = touche; this.toucheEl.hidden = this.mode === 'doigt' || /(\d %|^Veille · \d+ h)$/.test(t) }
     this.inviteEl.classList.toggle('ih-vu', !!t); this.inviteEl.classList.toggle('ih-explicite', !!this.explicite); this.tactile?.agir.classList.toggle('ih-offert', !!t)
   }
-  soustitre(qui: string, texte: string, secondes: number) {
+  /** appelé par le service : la ligne est tenue pour toute sa durée */
+  soustitre(qui: string, texte: string, secondes: number) { this.tenue = texte ? secondes : 0; this.ecrire(qui, texte, secondes) }
+  private ecrire(qui: string, texte: string, secondes: number) {
     const cle = qui + '|' + texte
     if (cle === this.sousCle && this.sousReste > 0) { this.sousReste = Math.max(this.sousReste, secondes); return }
     this.sousCle = cle; this.sousQui.textContent = qui; this.sousTexte.textContent = texte; this.sousQui.hidden = !qui; this.sousReste = secondes
@@ -234,6 +235,7 @@ export class Interface implements Ihm {
     const vit = jeu.joueur?.vitesse ?? 0
     this.instrument.avancer(dt, jeu.services.corps, vit < .06 && !jeu.cameraTenue, this.enCinema || !this.commence && !jeu.r.auto)
 
+    if (this.tenue > 0) this.tenue -= pas
     if (this.sousReste > 0 && (this.sousReste -= pas) <= 0) this.sous.classList.remove('ih-vu')
     const cache = this.enCinema ? 0 : pas
     for (let i = this.jetons.length - 1; i >= 0; i--) { const j = this.jetons[i]; if ((j.reste -= cache) <= 0) { this.jetons.splice(i, 1); j.el.classList.add('ih-parti'); setTimeout(() => j.el.remove(), 320) } }

@@ -12,13 +12,14 @@ import { plan } from './chargeur'
 import type { Pose } from './chargeur'
 import { TRAVAIL, RAPPORT_CUVE_TRAVAIL, CAPACITE_VAPEUR } from '../vie/energie.ts'
 import donnees from '../../donnees/organisations.json'
-import { Organisations, tirerAffilies, voit, GESTES, type Ctx, type Donnees, type Geste, type Marquee, type Signal, type Temoin } from './organisations.ts'
+import { Organisations, tirerAffilies, voit, GESTES, type Ctx, type Donnees, type Geste, type Marquee, type Signal, type Temoin, MARQUEES } from './organisations.ts'
 
 export interface ServiceOrganisations {
   /** nombre de marques visibles d'une organisation sur le 0417 (0 à 3) */ marque(o: Marquee): number
   readonly encoches: number
   /** plaque de la Fonderie vissée à la poitrine */ readonly plastron: boolean
   /** une visite de l'Huissier par jour au plus, quel qu'en soit le motif : false si elle est déjà facturée */ visiteHuissier(): boolean
+  /** un œil de rue, l'Huissier ou la Haie voit le 0417 (moins de 14 m, sans mur) */ temoin(): boolean
   sauver(): string; charger(s: string): void
 }
 declare module '../noyau/services' { interface Services { organisations?: ServiceOrganisations } }
@@ -31,8 +32,10 @@ export default {
   async installer(jeu: Jeu) {
     const S = jeu.services, org = new Organisations(D, jeu.jour.heure, 1), J = jeu.joueur, mondeJ = jeu.monde
     const vie = S.vie, corps = S.corps as (Corps & { capaciteMain?: number; presence?: number; agit?: any; inscrire?: (m: string, mth: number, l: string) => void }) | undefined
-    const aff = vie ? tirerAffilies(vie.habitants, vie.graine, D) : { moule: [] as number[], souffleurs: [] as number[], insolvables: [] as number[] }
-    if (vie) org.garnirRegle(vie.habitants)
+    // l'Huissier et le Vannier ont leur métier : ni sans-numéro, ni fidèles, ni goupille à la règle
+    const civils = vie ? vie.habitants.filter(h => h !== vie.huissier && h !== vie.vannier) : []
+    const aff = vie ? tirerAffilies(civils, vie.graine, D) : { moule: [] as number[], souffleurs: [] as number[], insolvables: [] as number[] }
+    if (vie) org.garnirRegle(civils)
     const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
     const sol = (x: number, z: number) => mondeJ.collisions.sol(x, 3, z, 6) ?? 0
     const L: Record<string, THREE.Vector3> = {}
@@ -262,7 +265,8 @@ export default {
       switch (s.t) {
         case 'avis': avis(s.cle, s.genre); break
         case 'dire': dire(s.qui, s.cle, s.habitant); break
-        case 'payer': corps?.payer(s.th, s.motif); break
+        // visite et saisie : au livret (domaines : tableau des prix communs), jamais sur les jetons
+        case 'payer': if (corps?.inscrire) corps.inscrire('saisie', Math.round(s.th * 1000), s.motif); else corps?.payer(s.th, s.motif); break
         case 'gagner': corps?.gagner(s.th, s.motif); son('tampon', J.pos); break
         case 'recharger': if (corps) corps.vapeur = Math.min(1, corps.vapeur + s.part); son('jet_vapeur_bref', L.collier); S.particules?.bouffee(V(L.collier.x, L.collier.y + 3.8, L.collier.z), 'vapeur', 2); break
         case 'perte': {
@@ -295,7 +299,7 @@ export default {
     const interactions = S.interactions as (typeof S.interactions & { occupe?: string | null }) | undefined
     const sansNumero: number[] = [], C: Ctx = { cuve: 1, force: 100, sansNumero }
     const contexte = () => { C.cuve = corps?.vapeur ?? 1; C.force = corps?.capaciteMain ?? 100; C.encombre = interactions?.occupe === 'porter'; return C }
-    const recenser = () => { sansNumero.length = 0; for (const h of vie?.habitants ?? []) if (h.travail < 0 && h.equipe === 0 && h.etat !== 'saisi' && h.etat !== 'refondu' && h.etat !== 'gele') sansNumero.push(h.id) }
+    const recenser = () => { sansNumero.length = 0; for (const h of civils) if (h.travail < 0 && h.equipe === 0 && h.etat !== 'saisi' && h.etat !== 'refondu' && h.etat !== 'gele') sansNumero.push(h.id) }
     recenser()
     /** décalages pour que deux gestes d'un même lieu ne se couvrent pas */
     const DECALES: Partial<Record<Geste | 'lire_regle', number[]>> = { devisser: [-1.6, 0, 0], revisser: [0, 0, 1.6], cle_rendre: [0, 0, 0], lire_regle: [2.4, 0, 2.6] }
@@ -339,7 +343,7 @@ export default {
           else if (c.info.acteur === delegue) dire('targette', org.etat.porte === 'dent' ? 'donne' : 'scelle')
         }
       }),
-      jeu.bus.sur('dette', m => { if (m.motif.startsWith('journée')) { org.journee(); vider() } }),
+      jeu.bus.sur('dette', m => { if (m.montant < 0 && m.motif.startsWith('journée')) { org.journee(); vider() } }),
     ]
 
     // ----- fidèles du soir de mesure -----
@@ -350,18 +354,13 @@ export default {
     }
     const congedier = () => { for (const a of fideles) a.relacher(); fideles.length = 0 }
 
-    // ----- sauvegarde : jeu.services.sauvables, et une copie dans les drapeaux du récit -----
+    // ----- sauvegarde : jeu.services.sauvables ; les marques sont aussi recopiées dans les drapeaux du récit -----
     /** après une reprise, l'horloge des règles se recale sur le monde sans rejouer les heures sautées */
-    let dernier = '', recaler = false
+    let recaler = false
     const ranger = () => {
       const d = S.recit?.drapeaux; if (!d) return
-      const s = d['org.etat']
-      if (typeof s === 'string' && s !== dernier) { if (reprendre(s)) { dernier = s; return } }
-      const n = org.sauver()
-      if (n === dernier && s !== undefined) return
-      d['org.etat'] = dernier = n
-      for (const k of ['bras', 'moule', 'fonderie', 'insolvables', 'souffleurs', 'commune'] as Marquee[]) d['org.' + k] = org.portees(k)
-      d['org.encoches'] = org.etat.encoches
+      for (const k of MARQUEES) { const v = org.portees(k), cle = 'org.' + k; if (d[cle] !== v) d[cle] = v }
+      if (d['org.encoches'] !== org.etat.encoches) d['org.encoches'] = org.etat.encoches
     }
     const reprendre = (s: string) => {
       const ancien = org.etat.cede
@@ -371,6 +370,8 @@ export default {
       lacher(); congedier(); tourne = mesure = 0; file.length = 0; recaler = true; porterNouvelles()
       return true
     }
+    // une scène tient le monde : la Haie lâche le 0417 avant qu'elle ne retienne « bloqué »
+    desabonner.push(jeu.bus.sur('sequence', s => { if (s.debut && haie.peigne > 0) { J.bloque = haie.bloquait; haie.peigne = 0; haie.libre = true } }))
 
     // ----- la boucle -----
     let tic = 0, hPrec = jeu.jour.heure, soir = false, coups = 0, tCoup = 0, salue = 0, alerte = 0, dHuissier = 0, porteLest = false, px = J.pos.x, pz = J.pos.z
@@ -410,8 +411,9 @@ export default {
       get encoches() { return org.etat.encoches },
       get plastron() { return org.etat.plastron },
       visiteHuissier() { const r = org.visite(); vider(); return r },
+      temoin: () => temoins().some(t => t.genre !== 'affilie'),
       sauver: () => org.sauver(),
-      charger(s) { if (reprendre(s)) { dernier = ''; const d = S.recit?.drapeaux; if (d) delete d['org.etat']; ranger() } },
+      charger(s) { if (reprendre(s)) ranger() },
     }
     S.organisations = service
     const sauvable = { etat: () => JSON.parse(org.sauver()), reprendre: (o: unknown) => { if (o) service.charger(typeof o === 'string' ? o : JSON.stringify(o)) } }
@@ -423,7 +425,8 @@ export default {
       nom: 'organisations',
       avancer(dt: number) {
         const e = org.etat, h = jeu.jour.heure
-        if (dt > 0) {
+        // pendant une scène, l'heure et la dynamo sont celles du film : rien n'est compté
+        if (dt > 0 && !S.sequences?.enCours) {
           if (recaler) { recaler = false; org.etat.heure = hPrec = h }
           org.avancer(h, dt, nbRues); vider()
           // la Haie à 8 h et 20 h, la grille à 7 h

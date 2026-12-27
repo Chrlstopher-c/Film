@@ -80,6 +80,7 @@ async function installer(jeu: Jeu): Promise<Module> {
   })
   aff.obstacle = (p, d, max) => monde.collisions.rayon(p, d, max)?.distance ?? null
   jeu.services.pancartes = aff
+  ;(jeu.services.sauvables ??= {}).pancartes = { etat: () => aff.etat(), reprendre: e => aff.reprendre(e) }
   const bilan = { textes: atlas.vignettes.size, pages: atlas.pages, taille: atlas.taille, plaques: aff.plaques.length, portees: occupes.length, imposees: impose.size, ecartees, deplacees, inconnus: [...inconnus], msAtlas: Math.round(tAtlas), msTotal: Math.round(performance.now() - t0) }
   ;(aff as any).bilan = bilan
 

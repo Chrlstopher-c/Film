@@ -177,14 +177,14 @@ export class CorpsJoueur implements ServiceCorps {
   }
 
   /** ce que coûte d'être tombé : mêmes quantités et mêmes prix que pour un habitant (vie/monde.ts) */
-  secourir(par: 'passant' | 'huissier') {
+  secourir(par: 'passant' | 'huissier', facturer = true) {
     const c = this.reserves
     this.percerInterets()
     if (c.vapeur < 0.2 * GABARIT.capaciteVapeur) { const j = injecter(c, GABARIT, PART_SECOURS * GABARIT.capaciteVapeur); this.inscrire('secours', Math.round(INJECTION * j / CAPACITE_VAPEUR), 'secours : vapeur') }
     if (c.batterie < 0.2 * GABARIT.capaciteBatterie) { c.elecRecue += GABARIT.capaciteBatterie - c.batterie; c.batterie = GABARIT.capaciteBatterie; this.inscrire('secours', ECHANGE, 'secours : caisse') }
     // le remontage d'un inconnu se paie une burette (local)
     if (c.ressort < 0.2 * RESSORT_S) { remonter(c, TOURS_SECOURS); this.inscrire('secours', BURETTE, 'secours : remontage') }
-    if (par === 'huissier') this.inscrire('saisie')
+    if (par === 'huissier' && facturer) this.inscrire('saisie')
     remplirEau(c); this.arret = ''
   }
 

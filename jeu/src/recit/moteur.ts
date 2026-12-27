@@ -15,6 +15,7 @@ export class Recit {
   private sc: Scenario; private tx: Textes; private hote: Hote
   private ici!: [Chapitre, Etape]; private file: Effet[] = []; private attente: Attente | null = null; private phase: Phase = 'entree'; private tour = 0
   private fond: string[][] = []; private fondT = 0
+  /** secondes qui restent à la réplique en cours : une seule bouche à la fois, file et paliers confondus */ private voix = 0
   private m = { t: 0, n: 0, agi: false, charge: false, ouvert: false, cycle: -1, lance: -1, ratees: 0, dernier: -9, tenu: 0, haut: 0 }
   /** un effet de l’étape a déjà été exécuté ; dernière sauvegarde prise à un moment rejouable */ private entame = false; private repere = ''
   private coupe = false; private brume = 0; private enHistoire = false; private enScene = new Map<string, ActeurVoulu>(); private veille = 0; private paliersFroid = 1
@@ -50,7 +51,7 @@ export class Recit {
   charger(s: string) {
     try {
       const e = JSON.parse(s) as Etat; if (e?.v !== 1 || !this.trouver(e.etape)) return
-      const { corps, autres, joue, n, heure, pos, ...reste } = e; this.etat = { ...this.neuf(), ...reste }; if (corps) this.hote.corpsReprendre(corps)
+      const { corps, autres, joue, n, heure, pos, ...reste } = e; this.voix = 0; this.etat = { ...this.neuf(), ...reste }; if (corps) this.hote.corpsReprendre(corps)
       // avant d'entrer : l'entrée de l'étape sauve aussitôt
       this.hote.autresReprendre(autres ?? {})
       this.demarre = true; this.entrer(e.etape, true, { joue, n, heure, pos })
@@ -184,10 +185,10 @@ export class Recit {
   private palier(n: number) { const id = this.courant()[1].paliers?.[String(n)]; if (id) this.fond.push(...(this.tx.dialogues[id] ?? [])) }
 
   /** passe la réplique en cours */
-  passer() { if (this.attente?.t !== undefined && !this.attente.promesse) this.attente.t = 0; else this.fondT = 0 }
+  passer() { this.voix = 0; if (this.attente?.t !== undefined && !this.attente.promesse) this.attente.t = 0; else this.fondT = 0 }
 
   private dire(l: string[]): number {
-    const [q, brut] = l, texte = this.remplir(brut), d = duree(texte)
+    const [q, brut] = l, texte = this.remplir(brut), d = duree(texte); this.voix = d
     if (!q) this.hote.legende(texte, d); else { const w = this.tx.qui[q]; this.hote.parole(q, w?.nom ?? q, w?.voix ?? 'postier', texte, d) }
     return d
   }
@@ -228,7 +229,7 @@ export class Recit {
 
   private executer(e: Effet) {
     const h = this.hote
-    if (e.ligne) this.attente = { t: this.dire(e.ligne) }
+    if (e.ligne) { if (this.voix > 1e-6) { this.file.unshift(e); this.attente = { t: this.voix } } else this.attente = { t: this.dire(e.ligne) } }
     else if (e.dire !== undefined) { const L = this.tx.dialogues[e.dire]; if (!L) console.warn('récit : dialogue inconnu', e.dire); else this.file.unshift(...L.map(ligne => ({ ligne }))) }
     else if (e.choix !== undefined) this.choisir(e)
     else if (e.doc !== undefined) {
@@ -250,6 +251,7 @@ export class Recit {
     else if (e.drapeau) { this.etat.drapeaux[String(e.drapeau[0])] = e.drapeau[1] as Val; this.regler() }
     else if (e.recharger) { const c = h.corps(); if (c) { c.recharger(+e.recharger[0], e.recharger[1] as 'poste') } else if (+e.recharger[2] > 0) this.payer(+e.recharger[2], 'recharge') }
     else if (e.boire !== undefined) h.corps()?.boire(e.boire)
+    else if (e.eau) h.corps()?.remplirEau?.()
     else if (e.depenser !== undefined) h.corps()?.depenser(e.depenser)
     else if (e.avis !== undefined) h.avis(e.avis, 'info')
     else if (e.attendre !== undefined) this.attente = { t: e.attendre }
@@ -316,7 +318,8 @@ export class Recit {
 
   avancer(dt: number) {
     if (!this.demarre || dt <= 0) return
-    if (this.fond.length || this.fondT > 0) { this.fondT -= dt; if (this.fondT <= 0 && this.fond.length) this.fondT = this.dire(this.fond.shift()!) }
+    this.voix -= dt
+    if (this.fond.length || this.fondT > 0) { this.fondT -= dt; if (this.fondT <= 0 && this.voix <= 1e-6 && this.fond.length) this.fondT = this.dire(this.fond.shift()!) }
     const a = this.attente
     if (a) {
       if (a.rappel) return

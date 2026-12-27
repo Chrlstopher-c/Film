@@ -6,7 +6,7 @@ export interface Messages {
   /** le joueur a agi sur une cible */
   agir: Cible
   /** texte d'un habitant ou de la rue, affiché en sous-titre et vocalisé */
-  parole: { qui: string; texte: string; voix?: string; pos?: { x: number; y: number; z: number }; duree?: number }
+  parole: { qui: string; texte: string; voix?: string; pos?: { x: number; y: number; z: number }; duree?: number; /** réplique de l'histoire ou d'une séquence : un passant ne la recouvre pas */ recit?: boolean }
   /** message bref en coin d'écran : gain, perte, objectif */
   avis: { texte: string; genre?: 'info' | 'dette' | 'gain' | 'danger' | 'objectif' }
   dette: { montant: number; motif: string; solde: number }

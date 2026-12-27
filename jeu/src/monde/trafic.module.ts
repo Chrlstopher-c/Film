@@ -235,7 +235,7 @@ const definition: Definition = {
     let coupe = false
     function avancer(dt: number) {
       if (dt <= 0) return
-      const J = jeu.joueur, h = jeu.jour.heure; if (J) { R.joueur.x = J.pos.x; R.joueur.y = J.pos.y; R.joueur.z = J.pos.z; R.joueur.r = J.rayon; R.joueur.la = true }
+      const J = jeu.joueur, h = jeu.jour.heure; if (Number.isNaN(heure)) heure = h; if (J) { R.joueur.x = J.pos.x; R.joueur.y = J.pos.y; R.joueur.z = J.pos.z; R.joueur.r = J.rayon; R.joueur.la = true }
       // la simulation arrive avec la foule, installee apres ce module
       ecoute ??= jeu.services.vie?.abonner(e => { if (e.type === 'refonte') refonte = true })
       R.coupure = coupeRue || jeu.jour.courant < .5
@@ -259,7 +259,7 @@ const definition: Definition = {
       appeler(nom, p) { return R.appeler(nom, p.x, p.z) },
     }
     jeu.services.trafic = service
-    ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; heure = jeu.jour.heure; synchroniser(0) } }
+    ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; heure = NaN; synchroniser(0) } }
     const module: Module & { reseau: Reseau } = { nom: 'trafic', avancer, fermer() { fini(); ecoute?.(); if (jeu.services.trafic === service) delete jeu.services.trafic }, reseau: R }
     return module
   }

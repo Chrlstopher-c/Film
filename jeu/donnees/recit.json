@@ -788,7 +788,7 @@
            ]
           },
           {
-           "boire": 0.3
+           "boire": 0.0714
           },
           {
            "dire": "burette_oui"
@@ -1417,7 +1417,7 @@
            ]
           },
           {
-           "boire": 0.3
+           "boire": 0.0714
           },
           {
            "dire": "burette_paye"
@@ -3632,7 +3632,7 @@
            ]
           },
           {
-           "boire": 0.2
+           "boire": 0.0714
           }
          ],
          "drapeau": [
@@ -3748,7 +3748,7 @@
          "dire": "coups_seaux"
         },
         {
-         "boire": 0.5
+         "eau": true
         }
        ],
        "drapeau": [
