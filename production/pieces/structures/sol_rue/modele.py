@@ -19,14 +19,16 @@ def plat(y):
     if y <= RIG: return -.2-.015*abs(y-CRETE)
     return float(np.interp(y, [RIG, 279, 290, 300], [-3.14, -4.6, -3.4, -2.6]))
 def relief(x, y):
-    z = plat(y)+per(x, y, .02, 1.3, 4)*1.2
+    """cendre : bombement, grandes ondes, quatre traces de roues qui serpentent et se comblent par endroits (jamais deux lignes nettes)"""
+    z = plat(y)+per(x, y, .011, 1.3, 3)*1.3
     for k, o in enumerate(ORN):
-        c = o+9*per(x, k*50., .006, 7.+k, 2); d = y-c; pr = 2.6+1.8*per(x, k*31., .012, 2.+k, 2)
-        z += -pr*math.exp(-(d/7.)**4)+.9*math.exp(-((abs(d)-12)/4.5)**2)
+        d = y-voie(k, x); pr = max(0., min(1.6, .55+2.6*per(x, k*31., .0065, 2.+k, 2)))
+        z += -pr*math.exp(-(d/10.)**2)+.25*pr*math.exp(-((abs(d)-17)/6.)**2)
     q = math.hypot(x-NID[0], (y-NID[1])*1.35)
-    if q < 70: z -= 2.2*(1-(q/70)**2)**2
+    if q < 75: z -= 1.3*(1-(q/75)**2)**2
     if y <= CH+.1: z = plat(CH)
     return z
+def voie(k, x): return ORN[k]+17*per(x, k*50., .0048, 7.+k, 2)
 
 # ---------------- outils
 def ext(L, mat, sec, xs):
@@ -49,59 +51,69 @@ def vis_sol(L, pts, r=1.5, mat='acier'):
         L.add('trou', [(x+c-s*w, y+s+c*w, z+r*.7), (x-c-s*w, y-s+c*w, z+r*.7), (x-c+s*w, y-s-c*w, z+r*.7), (x+c+s*w, y+s-c*w, z+r*.7)], [(0, 1, 2, 3)])
 
 # ================ 1. CENDRE DAMÉE : deux files d'ornières gelées, bombement, nid-de-poule
-C = Lot('Cendre'); xs = np.linspace(-X, X, 17)
-ys = [CH]
-for o in ORN: ys += [o-18, o-9, o-4, o+4, o+9, o+18]
-ys += [CRETE, -60, 62, 184, RIG, 279, 290, 300]; ys = sorted(set(ys))
-ys = [y for i, y in enumerate(ys) if i == 0 or y-ys[i-1] > 3.5]
-V = [(x, y, relief(x, y)) for x in xs for y in ys]; m = len(ys)
-for j in range(m-1):                                             # trois cendres : le creux des ornières est tassé et sombre, la rive grise de suie
-    ym = (ys[j]+ys[j+1])/2; su = .55 if min(abs(ym-o) for o in ORN) < 8 else (.7 if ym > RIG-20 or ym < CH+25 else .2)
+C = Lot('Cendre'); xs = np.linspace(-X, X, 13)
+ys = [CH, -138]
+for o in ORN: ys += [o-13, o, o+13]
+ys += [-60, 62, 184, 205, RIG, 279, 290, 300]; ys = sorted(set(ys))
+ys = [y for i, y in enumerate(ys) if i == 0 or y-ys[i-1] > 6 or y > RIG]
+ZG = np.array([[relief(x, y) for y in ys] for x in xs])
+def zsol(x, y):
+    """cote de la cendre maillée (et non de la fonction) : un pavé posé dessus n'est jamais percé par une facette"""
+    i = min(max(int(np.searchsorted(xs, x))-1, 0), len(xs)-2); j = min(max(int(np.searchsorted(ys, y))-1, 0), len(ys)-2)
+    u = (x-xs[i])/(xs[i+1]-xs[i]); v = (y-ys[j])/(ys[j+1]-ys[j]); a, b, c, d = ZG[i, j], ZG[i+1, j], ZG[i+1, j+1], ZG[i, j+1]
+    return float(max(a+(b-a)*u+(c-b)*v if v <= u else a+(c-d)*u+(d-a)*v, a+(b-a)*u+(d-a)*v if u+v <= 1 else c+(d-c)*(1-u)+(b-c)*(1-v)))
+V = [(x, y, ZG[i, j]) for i, x in enumerate(xs) for j, y in enumerate(ys)]; m = len(ys)
+for j in range(m-1):
+    ym = (ys[j]+ys[j+1])/2; su = .6 if ym > RIG-20 or ym < CH+25 else .3
     C.add(('cendre', su), V, [(i*m+j, i*m+m+j, i*m+m+j+1, i*m+j+1) for i in range(len(xs)-1)], [(x*.01, y*.01) for x, y, z in V])
 C.fin()
 
 # ================ 2. PAVÉS DE BASALTE à six pans, 250 entre plats : ce qui reste du pavage, par nappes
-P = Lot('Pave'); R = 13.87-.7; W = 12.
+P = Lot('Pave'); PU = Lot('Pave_use'); R = 13.87-.55; W = 12.25
 HEX = [(0, -R), (W, -R/2), (W, R/2), (0, R), (-W, R/2), (-W, -R/2)]
-TEINTES = [('bitume', .1), ('bitume', .35), ('bitume', .35), ('bitume', .6), ('bitume', .1), ('beton', .8), ('fonte', .9)]     # basalte noir ; deux pavés de réemploi
-TROUS = [(REGARD[0], REGARD[1], 46), (NID[0], NID[1], 44)]
-REPRISE = (-108., 4., 154., 240.)                                # tranchée refermée : pavés neufs, noirs
-def pose(x, y, mat, etat, dz, t, uv0, jit):
+REPRISE = (-108., 4., 154., 240.)                                # tranchée refermée : pavés plus noirs, plus serrés
+TROUS = [(REGARD[0], REGARD[1], 40)]
+def pose(L, x, y, mat, bombe, dz, t, uv0, jit):
     S = [(a+jit[i][0], b+jit[i][1]) for i, (a, b) in enumerate(HEX)]
-    h = lambda a, b: relief(x+a, y+b)*.35+.65*relief(x, y)+dz+a*t[0]+b*t[1]
-    uv = lambda a, b: (uv0[0]+a*.011, uv0[1]+b*.011)
-    if etat == 'taille':                                         # arêtes franches : chanfrein et flancs
-        q = [(a*.84, b*.84) for a, b in S]
-        P.add(mat, [(x+a, y+b, h(a, b)-1.7) for a, b in S]+[(x+a, y+b, h(a, b)+.35) for a, b in q], [(i, (i+1) % 6, 6+(i+1) % 6, 6+i) for i in range(6)]+[tuple(range(6, 12))], [uv(a, b) for a, b in S+q])
-    elif etat == 'bombe':                                        # arrondi par les sabots : six facettes
-        P.add(mat, [(x+a, y+b, h(a, b)-.5) for a, b in S]+[(x, y, h(0, 0)+1.5)], [(i, (i+1) % 6, 6) for i in range(6)], [uv(a, b) for a, b in S]+[uv(0, 0)])
-    else: P.add(mat, [(x+a, y+b, h(a, b)+.15) for a, b in S], [tuple(range(6))], [uv(a, b) for a, b in S])
-nrow = int((RIG-12-(CH+16))/(1.5*R+1.1))
+    z0 = zsol(x, y)+dz; h = lambda a, b: z0+a*t[0]+b*t[1]; uv = lambda a, b: (uv0[0]+a*.011, uv0[1]+b*.011)
+    V = [(x+a, y+b, max(h(a, b), zsol(x+a, y+b)-(.9 if dz < 0 else .2))) for a, b in S]
+    if bombe: L.add(mat, V+[(x, y, max(v[2] for v in V)+1.1)], [(i, (i+1) % 6, 6) for i in range(6)], [uv(a, b) for a, b in S]+[uv(0, 0)])
+    else: L.add(mat, V, [(0, 1, 2, 3), (0, 3, 4, 5)], [uv(a, b) for a, b in S])
+nrow = int((RIG-4-(CH+15))/(1.5*R+1.))
 for j in range(nrow+1):
-    y = CH+16+j*(1.5*R+1.1); pair = j % 2 == 0
+    y = CH+15+j*(1.5*R+1.); pair = j % 2 == 0
     for k in range(48):
         x = -X+25*k+(0 if pair else 12.5)
         neuf = REPRISE[0] < x < REPRISE[1] and REPRISE[2] < y < REPRISE[3]
-        masque = per(x, y*1.5, .0075, 11.4, 3)+.55*per(x, y, .03, 3.3, 2)
-        if not neuf and (masque < (.27 if y > -100 else .15)): continue
+        # plaques où la cendre a tout repris (périodiques) ; aux rives le bord s'effrange
+        masque = per(x, y*1.3, .0062, 11.4, 3)+.5*per(x, y, .028, 3.3, 2)
+        rive = max(0., (CH+70-y)/70, (y-(RIG-75))/75)
+        if not neuf and masque < -.11+.34*rive: continue
         if any(math.hypot(x-a, y-b) < r for a, b, r in TROUS): continue
-        if not neuf and rg.random() < .07: continue              # pavé arraché
-        jit = rg.normal(0, .35, (6, 2)); t = rg.normal(0, .022, 2); uv0 = rg.uniform(0, 3, 2)
-        mat = ('bitume', 0.) if neuf else TEINTES[rg.integers(len(TEINTES))]
-        usure = min(abs(y-o) for o in ORN)
-        etat = 'taille' if neuf and rg.random() < .35 else 'plat' if usure < 14 else ('taille' if rg.random() < .08 else 'bombe' if rg.random() < .18 else 'plat')
-        dz = .25+rg.normal(0, .2)-(.9 if masque < .325 and not neuf else 0)   # au bord des nappes la cendre les avale
+        if not neuf and rg.random() < .025: continue              # pavé arraché
+        jit = rg.normal(0, .3, (6, 2)); uv0 = rg.uniform(0, 3, 2); t = rg.normal(0, .034, 2)
+        d_orn = min(abs(y-voie(q, x)) for q in range(4)); use = d_orn < 15
+        teinte = per(x, y*1.6, .0045, 21.7, 2)+rg.normal(0, .07)
+        if neuf: mat = ('bitume', 0.)
+        elif use: mat = ('bitume', .15)
+        elif teinte < -.12: mat = ('bitume', .1)
+        elif teinte < .09: mat = ('bitume', .45)
+        elif rg.random() < .86: mat = ('bitume', .65)
+        else: mat = ('beton', .8)                                 # réemploi clair, par poignées
+        dz = .34+rg.normal(0, .18)-(1.35 if not neuf and masque < -.05+.34*rive else 0)   # au bord des plaques la cendre les avale
+        L = PU if use else P
         if k == 0 and pair:                                      # demi-pavé aux deux bouts : le même des deux côtés du raccord
-            for s, xx in ((1, -X), (-1, X)):
-                S = [(0, -R), (s*W, -R/2), (s*W, R/2), (0, R)]; S = S if s > 0 else S[::-1]
-                P.add(mat, [(xx+a, y+b, relief(xx, y)+dz+.15) for a, b in S], [(0, 1, 2, 3)], [((xx+a)*.011, (y+b)*.011) for a, b in S])
+            for s_, xx in ((1, -X), (-1, X)):
+                S = [(0, -R), (s_*W, -R/2), (s_*W, R/2), (0, R)]; S = S if s_ > 0 else S[::-1]
+                L.add(mat, [(xx+a, y+b, zsol(xx, y)+.42) for a, b in S], [(0, 1, 2, 3)], [((xx+a)*.011, (y+b)*.011) for a, b in S])
             continue
-        pose(x, y, mat, etat, dz, t, uv0, jit)
-# deux pavés descellés, posés de travers sur la cendre
+        pose(L, x, y, mat, not use and not neuf and rg.random() < .07, dz, t, uv0, jit)
+# deux pavés descellés, posés de travers
 for x, y, a in ((-196., -122., .5), (452., 190., 1.9)):
-    M = Matrix.Translation((x, y, relief(x, y)+.3))@Matrix.Rotation(a, 4, 'Z')@Matrix.Rotation(.11, 4, 'X')
-    P.prisme([(p*.97, q*.97) for p, q in HEX], 3.5, ('bitume', .2), T=M@Matrix.Translation((0, 0, -2.6)))
+    M = Matrix.Translation((x, y, zsol(x, y)+1.4))@Matrix.Rotation(a, 4, 'Z')@Matrix.Rotation(.09, 4, 'X')
+    P.prisme([(p*.95, q*.95) for p, q in HEX], 3., ('bitume', .2), T=M@Matrix.Translation((0, 0, -2.4)))
 P.fin()
+for o_ in PU.fin(): o_['huile'] = .3                             # le bandage des roues lustre le basalte
 
 # ================ 3. RIGOLE DE RIVE : un rang de pavés en creux contre l'autre mur
 RG = Lot('Rigole')
@@ -127,12 +139,12 @@ for y0, y1, haut in ((LIS+.1, A0+.1, 1.0), (A1-.1, CH, .9)):     # deux bordures
     ext(A, ('trou', 1.), [(y0, -3), (y1, -3)], (-X, X))       # fond sombre des joints
 def grille(x0, lg=60., tord=None, manque=()):
     for y in (A0-.3, A1-2.1): trait(A, ('fer_noir', .25), x0, x0+lg, y, y+2.4, .45, 2.6)
-    n = int(lg/6)
+    n = int(lg/8.5)
     for k in range(n):
         if k in manque: continue
         u = x0+1.4+k*(lg-2.4)/(n-.5); q = 0 if tord != k else 2.6
-        trait(A, ('fer_noir', .25), u+q, u+2.4+q, A0+2, A1-2, .15-q*.6, 2.4, False)
-for x0, lg, kw in ((-574, 60, {}), (-440, 75, dict(tord=5)), (-300, 60, {}), (-112, 45, {}), (40, 90, dict(manque=(8, 9))), (268, 60, {}), (356, 60, dict(tord=3)), (528, 50, {})):
+        trait(A, ('fer_noir', .25), u+q, u+3.2+q, A0+2, A1-2, .15-q*.6, 2.4, False)
+for x0, lg, kw in ((-574, 60, {}), (-440, 75, dict(tord=4)), (-112, 45, {}), (40, 90, dict(manque=(6, 7))), (356, 60, dict(tord=3)), (528, 50, {})):
     grille(x0, lg, **kw)
 def pont(x0, x1, mat):
     """tôle larmée qui franchit l'auge devant une porte, bouts rabattus sur les bordures"""
@@ -145,7 +157,7 @@ for x0, x1, y0, y1 in ((-512, -446, A0+.5, A1-.5), (-60, 36, A0+.5, A1-.5), (150
     A.add(('zinc', .35), [(x, y, -23) for x, y in ((x0, (y0+y1)/2), (x0+14, y0), (x1-20, y0), (x1, (y0+y1)/2), (x1-9, y1), (x0+22, y1))], [tuple(range(6))])
 A.add(('acier', .5), [(-365, A0+1, -27), (-338, A0+1, -27), (-333, A1-1, -27), (-371, A1-1, -27), (-352, (A0+A1)/2, -13)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)])
 for i in range(22):                                              # copeaux que les rats n'ont pas encore ramassés
-    x = rg.uniform(-575, 575); y = rg.uniform(A0+4, A1-4) if i < 9 else rg.uniform(CH+3, CH+40); z = -27.4 if i < 9 else relief(x, y)+.45; a = rg.uniform(0, 6.3); l = rg.uniform(1.5, 4)
+    x = rg.uniform(-575, 575); y = rg.uniform(A0+4, A1-4) if i < 9 else rg.uniform(CH+3, CH+40); z = -27.4 if i < 9 else zsol(x, y)+.05; a = rg.uniform(0, 6.3); l = rg.uniform(1.5, 4)
     A.add(rg.choice(['acier_poli', 'laiton_mat', 'acier']), [(x+l*math.cos(a), y+l*math.sin(a), z), (x+.6*math.cos(a+1.6), y+.6*math.sin(a+1.6), z+.5), (x-l*math.cos(a), y-l*math.sin(a), z), (x+.6*math.cos(a-1.6), y+.6*math.sin(a-1.6), z)], [(0, 1, 2, 3)])
 A.fin()
 
@@ -215,51 +227,33 @@ ancre('interaction', (a+68, -240, 2), (0, 0, 1), action='purger')
 
 # ================ 7. TAMPON, REPRISE, NID-DE-POULE, CHUTES
 G = Lot('Tampon'); ex, ey = REGARD; zt = plat(ey)+.9
-G.rev([(36, -3), (35, .1), (31, .25), (30.4, -.8)], (ex, ey, zt), UZ, ('fonte', .4), 12, False)
-G.rev([(30.6, -.9), (29, .2), (25.6, .25), (25, -.4), (7.6, -.4), (6.8, .4), (.1, .55)], (ex, ey, zt), UZ, ('fonte', .1), 12, False)
+G.rev([(36, -3), (35, .1), (31, .25), (30.4, -.8)], (ex, ey, zt), UZ, ('fonte', .7), 12, False)
+G.rev([(30.6, -.9), (29, .2), (7.6, -.3), (.1, .4)], (ex, ey, zt), UZ, ('fonte', .55), 12, False)
 for k in range(8): G.boite(7.2, 25.4, -1.3, 1.3, -.6, .3, ('fonte', .1), '-z-x+x', Matrix.Translation((ex, ey, zt))@Matrix.Rotation(k*math.pi/4+.17, 4, 'Z'))
-for ang in (.55, .55+math.pi): G.boite(19, 23.8, -1.7, 1.7, -.8, -.33, 'trou', '-z', Matrix.Translation((ex, ey, zt))@Matrix.Rotation(ang, 4, 'Z'))
-G.rev([(3.6, .3), (3.2, 1.3), (2, 1.2)], (ex+12, ey-13, zt), UZ, 'laiton', 8)                        # bouchon de sonde
-# boue chaude au fond du nid-de-poule, éclats de fonte du vieux tuyau
-nx, ny = NID; z0 = relief(nx, ny)
-ang = np.linspace(0, 2*math.pi, 13)[:-1]; r1 = rg.uniform(19, 33, 12); r2 = r1*rg.uniform(1.25, 1.5, 12)
-ring = lambda rr, dz: [(nx+r*math.cos(t), ny+r*math.sin(t)*.7, (relief(nx+r*math.cos(t), ny+r*math.sin(t)*.7) if dz is None else z0)+(0 if dz is None else dz)) for t, r in zip(ang, rr)]
-V = ring(r1, 1.1)+[(x, y, z+.1) for x, y, z in ring(r2, None)]+ring(r1*.82, 2.9)
-F_ = lambda u, v: [(u+i, u+(i+1) % 12, v+(i+1) % 12, v+i) for i in range(12)]
-G.add(('cendre', .85), V, F_(12, 24)); G.add(('cendre', .6), V, F_(24, 0))
-G.add(('bitume', 0.), ring(r1, 1.1), [tuple(range(12))])
-for dx, dy, l, m_ in ((-20, -3, 17, 'tole_rouillee'), (8, 5, 19, 'tole_rouillee')):                  # la conduite crevée : deux lèvres
-    G.cyl((nx+dx, ny+dy, z0-3.6), (nx+dx+l, ny+dy+l*.22, z0-1.4), 4.4, m_, 8, False)
-G.cyl((nx+25, ny+12, z0-2.2), (nx+27.2, ny+12.5, z0-1.9), 5.0, 'fonte', 8)
-for i in range(11):                                              # mottes et pavés crevés rejetés autour
-    t = rg.uniform(0, 6.3); d = rg.uniform(34, 62); x, y = nx+d*math.cos(t), ny+d*math.sin(t)*.75; z = relief(x, y); q = rg.uniform(2.5, 7, 4); w = rg.uniform(0, 3)
-    G.add(('bitume', .4) if i % 3 == 0 else ('cendre', .55), [(x+q[k]*math.cos(w+k*2.1), y+q[k]*math.sin(w+k*2.1), z-.4) for k in range(3)]+[(x, y, z+q[3]*.35)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)])
+for ang in (.55, .55+math.pi): G.boite(19, 23.8, -1.7, 1.7, -.8, .12, 'trou', '-z', Matrix.Translation((ex, ey, zt))@Matrix.Rotation(ang, 4, 'Z'))
+# affaissement sans forme : quelques éclats de pavé dans la cendre, là où la conduite suinte dessous
+nx, ny = NID
+for i in range(9):
+    t = rg.uniform(0, 6.3); d = rg.uniform(4, 62); x, y = nx+d*math.cos(t), ny+d*math.sin(t)*.7; z = zsol(x, y); q = rg.uniform(3, 8, 4); w = rg.uniform(0, 3)
+    G.add(('bitume', .45), [(x+q[k]*math.cos(w+k*2.1), y+q[k]*math.sin(w+k*2.1), z-.2) for k in range(3)]+[(x, y, z+q[3]*.3+.4)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)])
 # traces des semelles de fer : deux files de gabarits à contresens ; chaque pas laisse le talon et la pointe à crampons
 for y0, x0, sens in ((-62., -560., 1), (184., -545., -1)):
     k = 0; x = x0
     while x < 565:
         yy = y0+14*math.sin(2*math.pi*x/600)+(8 if k % 2 else -8)
-        if math.hypot(x-NID[0], yy-NID[1]) > 60 and math.hypot(x-REGARD[0], yy-REGARD[1]) > 45 and not (abs(x) > 250 and y0 > 0 and x < 330):
+        if math.hypot(x-NID[0], yy-NID[1]) > 60 and math.hypot(x-REGARD[0], yy-REGARD[1]) > 45 and not (abs(x) > 250 and y0 > 0 and x < 330) and rg.random() < .7:
             for u0, u1, w in ((-8, -2.5, 4.6), (1., 9, 5.4)):        # talon, pointe
-                q = [(u0, -w), (u1, -w*.8), (u1, w*.8), (u0, w)]; V = [(x+sens*u, yy+sens*v, relief(x+sens*u, yy+sens*v)+.3) for u, v in q]
+                q = [(u0, -w), (u1, -w*.8), (u1, w*.8), (u0, w)]; V = [(x+sens*u, yy+sens*v, zsol(x+sens*u, yy+sens*v)+.66) for u, v in q]
                 G.add(('cendre', 1.), V, [(0, 1, 2, 3)])
         x += rg.uniform(27, 33); k += 1
 for i in range(13):                                              # gaillettes tombées des porteurs, surtout dans les ornières
-    o = ORN[rg.integers(4)]; x = rg.uniform(-560, 560); y = o+rg.uniform(-22, 22); r = rg.uniform(1.2, 2.6); q = rg.uniform(.7, 1.3, 5)*r; t = rg.uniform(0, 6); z = relief(x, y)
+    o = ORN[rg.integers(4)]; x = rg.uniform(-560, 560); y = o+rg.uniform(-35, 35); r = rg.uniform(1.2, 2.6); q = rg.uniform(.7, 1.3, 5)*r; t = rg.uniform(0, 6); z = zsol(x, y)+.5
     G.add('charbon', [(x+q[k]*math.cos(t+k*1.571), y+q[k]*math.sin(t+k*1.571), z+r*.3*(k % 2)-.3) for k in range(4)]+[(x+.3*r, y, z+q[4]*.95)], [(k, (k+1) % 4, 4) for k in range(4)])
 # un boulon perdu, un écrou, une clavette
 for x, y, mm in ((74, -88, 'acier'), (-402, -36, 'laiton_mat')):
-    z = relief(x, y); G.cyl((x, y, z+.9), (x+7, y+3, z+1.0), 1.1, mm, 6); G.cyl((x, y, z+.9), (x-1.8, y-.8, z+.9), 2.3, mm, 6)
-# flaques gelées au creux des ornières : la glace est plate, la cendre en dessine le rivage
-for k, x0, x1 in ((0, -470, -250), (1, 40, 250), (2, 190, 430), (3, -560, -360), (1, 380, 500), (0, 90, 190)):
-    o = ORN[k]; V = []
-    xx = np.linspace(x0, x1, 7)
-    for i, x in enumerate(xx):
-        c_ = o+9*per(x, k*50., .006, 7.+k, 2); w = 6.5*math.sin(math.pi*(i+.25)/6.5); zz = relief(x, c_)+.55
-        V += [(x, c_-w, zz), (x, c_+w, zz)]
-    G.add(('zinc', .25), V, [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(6)], [(v[1]*.02, v[0]*.008) for v in V])
+    z = zsol(x, y)+.5; G.cyl((x, y, z+.9), (x+7, y+3, z+1.0), 1.1, mm, 6); G.cyl((x, y, z+.9), (x-1.8, y-.8, z+.9), 2.3, mm, 6)
 G.fin()
-vapeur((nx+8, ny+2, relief(nx, ny)+3), (0, 0, 1), .45, .2, .45, 'vapeur', .15)
+vapeur((nx+8, ny+2, zsol(nx, ny)+3), (0, 0, 1), .45, .2, .45, 'vapeur', .15)
 vapeur((ex+20, ey+13, zt), (0, 0, 1), .2, .1, .35, 'vapeur', .1)
 
 # ================ 8. MARQUES ET PLAQUES
@@ -268,8 +262,8 @@ T.boite(-206-30, -206+30, -270, -224, -.8, 1.3, ('fonte', .2), '-z')
 vis_sol(T, [(x, y, 1.2) for x in (-231, -181) for y in (-266, -228)], 1.6, 'laiton')
 T.fin()
 panneau('prop_capillaire', (-206, -247, 1.4), UZ, 34, UY)
-for x, y, s in ((66, -247, '4'), (-540, -247, '4')):
-    t = texte(s, Matrix.Translation((x, y, 1.0)), 34, 'email_blanc', 0); t.data.resolution_u = 1; t.data.fill_mode = 'FRONT'
+for x, y, s in ((66, -247, '4'),):                               # un seul chiffre par tronçon, à demi effacé par les semelles
+    t = texte(s, Matrix.Translation((x, y, 1.0)), 30, 'email_blanc', 0); t.data.resolution_u = 1; t.data.fill_mode = 'FRONT'; t['suie'] = .8
 t = texte('4-B', Matrix.Translation((ex, ey-16, zt+.62)), 7, 'encre', 0); t.data.resolution_u = 1; t.data.fill_mode = 'FRONT'
 
 # ================ 9. SOL PORTEUR : un seul solide, sans joint entre tronçons

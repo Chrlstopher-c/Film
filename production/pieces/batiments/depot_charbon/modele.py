@@ -6,6 +6,10 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 from base import *; from meca import *; from anim import *; from archi import *; from machines import *; from export import exporter
 demarrer('depot_charbon', 'batiment')
 rng = np.random.default_rng(407); U = lambda a, b: float(rng.uniform(a, b))
+_riv = Lot.rivets                                       # budget : un rivet sur deux dans les longues files
+def _rivets_espaces(self, pts, *a, **k):
+    P = list(pts); return _riv(self, P[::2] if len(P) >= 6 else P, *a, **k)
+Lot.rivets = _rivets_espaces
 W = pan((0, 0, 0))                                   # repère monde = repère de la façade sur rue
 
 # =============== 0. SOL
@@ -18,13 +22,13 @@ for i in range(70):                                                             
 S.fin()
 
 # =============== 1. TOUR DU COMPTE (angle est)
-tourelle((795, 165, 0), r=140, h=880, genre='carree', toit='cone', niveaux=3, style='presses', allumee=.5, graine=4)
+tourelle((795, 165, 0), r=140, h=780, genre='carree', toit='plat', niveaux=3, style='presses', allumee=.5, graine=4)
 T = pan((795, 25, 0))
 horloge_tambours(T, 0, 590, valeur=4172, rangs=4, r=27, l=26, tours=.02)
 plaque_id((795, 20.5, 290), (0, -1, 0), [('DÉPÔT 4-07', 8), ('PROPRIÉTÉ DE LA FONDERIE', 3.6)], 84, 22)
 compteur(T, -98, 150, .7, graine=5); compteur(T, 98, 138, .3, genre='courant', graine=6)
 affiche(T, 98, 205, 'cons_seau_porte', 44); boite_livrets(T, -100, 205)
-descente(T, 156, 0, 870, r=6, y=-6)
+descente(T, 156, 0, 770, r=6, y=-6)
 
 # =============== 2. GUÉRITE DU PESEUR (pignon sur rue, intérieur visitable)
 gx0, gx1, gy0, gy1, gh = 330, 655, 40, 420, 330; gcx, gcy = (gx0+gx1)/2, (gy0+gy1)/2
@@ -143,7 +147,7 @@ C.cyl((-220, 40, 90), (-220, 40, 196), 2, 'acier', 6); [C.cyl((-220+s*21, 40, 0)
 
 # =============== 4. MAISON DE LA MACHINE (ouest) : volant visible, toit à pignon
 def poteaux(L, pts, h, r=11):
-    for x, y in pts: colonne((x, y, 0), h, r, 'fonte', 2, 38, n=12)
+    for x, y in pts: colonne((x, y, 0), h, r, 'fonte', 2, 38, n=8)
 mx0, mx1, my0, my1, mh = -932, -270, 56, 530, 405
 poteaux(None, [(mx0, my0), (mx1, my0), (mx0, my1), (mx1, my1)], mh, 12)
 mcx = (mx0+mx1)/2
@@ -212,7 +216,7 @@ def godets(nom, k, sens):
         L.barreau(P(19, 0, 958), P(19, 0, 1042), 7, 5, 'fonte', u)                                 # attache aux chaînes
         L.rivets([P(0, 27.4, y) for y in (976, 1000, 1024)], -u, 2.2, 'bronze', True)
         if sens > 0:
-            top = [(U(16, 25), U(21, 34), y) for y in (978, 1000, 1022)]
+            top = [(U(16, 25), U(33, 47), y) for y in (978, 1000, 1022)]
             Q = [P(6, 8, 970), P(6, 8, 1030)]+[P(a, b, y) for a, b, y in top]+[P(34, 4, 972), P(34, 4, 1028)]
             L.add('charbon', [tuple(q) for q in Q], [(0, 2, 3), (0, 3, 1), (1, 3, 4), (0, 5, 2), (2, 5, 3), (3, 5, 6), (3, 6, 4), (4, 6, 1)])
     O = L.fin(); e = pivot(nom.lower(), Fp); attacher(O, e); return e
@@ -253,7 +257,7 @@ C.col(-712, -688, 420, 1096, 0, 190); C.fin()
 # chaîne de commande (brins tendus d'une roue à l'autre)
 c0, c1 = V3((-700, 1085, 175)), V3((Hp.x, 1085, Hp.z)); d_ = (c1-c0).normalized(); nn = V3((d_.z, 0, -d_.x))
 ch = [c0+nn*24]+[c1+nn*52]+[c1+(nn*math.cos(a)+d_*math.sin(a))*52 for a in np.linspace(.5, math.pi-.5, 5)]+[c1-nn*52, c0-nn*24]+[c0+(-nn*math.cos(a)-d_*math.sin(a))*24 for a in np.linspace(.6, math.pi-.6, 4)]
-chaine([tuple(v) for v in ch], pas=17, w=5.5, ferme=True, mat='acier')
+chaine([tuple(v) for v in ch], pas=24, w=6.5, ferme=True, mat='acier')
 garde_corps([(-664, 540, 0), (-664, 1060, 0)], 105, 170, 'fer_noir', 'tube')
 boite_col((76, 1000, 225), (72, 110, 150)); boite_col((10, 1000, 330), (70, 110, 110))   # brins bas : on ne passe pas la tête dans les godets
 # chevalets
@@ -282,7 +286,7 @@ vapeur((200, 1000, 90), (.2, 0, 1), .35, .25, .35, 'suie')
 def jambe(x, y, z0, z1, c=13, pied=True, col=True):
     L = Lot('Jambe'); L.boite(x-c, x+c, y-3, y+3, z0, z1, 'fer_noir', '-z')
     for s in (-1, 1): L.boite(x+s*c-3, x+s*c+3, y-c, y+c, z0, z1, 'fer_noir', '-z')
-    L.rivets([(x+s*(c+3.5), y+t*7, z) for s in (-1, 1) for t in (-1, 1) for z in np.arange(z0+35, min(z1, 320), 52)], (1, 0, 0), 2.2, 'bronze', True)
+    L.rivets([(x+s*(c+3.5), y+t*7, z) for s in (-1, 1) for t in (-1, 1) for z in np.arange(z0+35, min(z1, 320), 104)], (1, 0, 0), 2.2, 'bronze', True)
     if pied:
         L.boite(x-24, x+24, y-24, y+24, z0-1, z0+10, 'fonte', '-z'); L.boite(x-34, x+34, y-34, y+34, -1, 3, 'pierre', '-z')
         for a in (-1, 1):
@@ -400,7 +404,7 @@ def tas(nom, x0, x1, y0, y1, H, sommets, nx=26, ny=26, blocs=300):
     xs = np.linspace(x0, x1, nx); ys = np.linspace(y0, y1, ny); Z = np.zeros((ny, nx))
     for j, y in enumerate(ys):
         for i, x in enumerate(xs):
-            h = hauteur(x, y, x0, x1, y0, y1, H, sommets); Z[j, i] = h+(U(-9, 9) if h > 6 else 0)
+            h = hauteur(x, y, x0, x1, y0, y1, H, sommets); Z[j, i] = h+(U(-17, 17) if h > 6 else 0)
     V = [(x+U(-7, 7)*(0 < i < nx-1), y+U(-7, 7)*(0 < j < ny-1), max(.6, Z[j, i])) for j, y in enumerate(ys) for i, x in enumerate(xs)]
     F = []
     for j in range(ny-1):
@@ -413,7 +417,7 @@ def tas(nom, x0, x1, y0, y1, H, sommets, nx=26, ny=26, blocs=300):
         for essai in range(8):
             x, y = U(x0+10, x1-10), U(y0+10, y1-10); h = hauteur(x, y, x0, x1, y0, y1, H, sommets)
             if h > 2 or rng.random() < .12: break
-        r = U(4, 11) if h > 40 else U(5, 16); p = np.array((x, y, max(r*.45, h+r*.25)))
+        r = U(17, 27) if k % 13 == 0 else U(4, 10) if h > 40 else U(5, 14); p = np.array((x, y, max(r*.45, h+r*.1)))
         O = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], float)*r*rng.uniform(.55, 1.25, (6, 1))+rng.uniform(-r*.3, r*.3, (6, 3))+p
         L.add('charbon', O, [(0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5)])
     for o in L.fin(): pass
@@ -421,9 +425,9 @@ def tas(nom, x0, x1, y0, y1, H, sommets, nx=26, ny=26, blocs=300):
         for k, f in enumerate((.75, .45)):
             r = min(sh, H)*(1-f*.7)/pe*.62
             boite_col((sx, sy, min(sh, H)*f*.5), (min(2*r, x1-x0), min(2*r, y1-y0), min(sh, H)*f))
-tas('Tas_gros', 268, 936, 742, 1295, 370, [(700, 1040, 420, .9), (520, 920, 250, .78), (880, 1180, 340, .9), (360, 1060, 140, .7)], 26, 22, 330)
-tas('Tas_pois', 268, 936, 1325, 1892, 300, [(660, 1640, 330, .95), (820, 1430, 230, .9), (430, 1760, 170, .8)], 22, 20, 200)
-tas('Tas_epars', 150, 420, 620, 920, 46, [(300, 800, 52, .42), (220, 900, 44, .5)], 12, 12, 90)
+tas('Tas_gros', 268, 936, 742, 1295, 370, [(700, 1040, 420, .9), (520, 920, 250, .78), (880, 1180, 340, .9), (360, 1060, 140, .7)], 26, 22, 200)
+tas('Tas_pois', 268, 936, 1325, 1892, 300, [(660, 1640, 330, .95), (820, 1430, 230, .9), (430, 1760, 170, .8)], 22, 20, 120)
+tas('Tas_epars', 150, 420, 620, 920, 46, [(300, 800, 52, .42), (220, 900, 44, .5)], 12, 12, 60)
 # cloisons de la case : plaques entre vieux rails
 def cloison_fer(a, b, h, graine):
     a, b = V3(a), V3(b); d = (b-a).normalized(); nrm = V3((-d.y, d.x, 0)); L = Lot('Cloison_tas'); l = (b-a).length; k = max(2, int(round(l/130)))
@@ -441,7 +445,7 @@ cloison_fer((600, 733, 0), (946, 733, 0), 120, 4)
 # auvent : colonnes, fermes, pans de tôle dépareillés
 ax0, ax1, ah, af = 262, 915, 560, 210
 for y in (720, 1310, 1900):
-    colonne((ax0, y, 0), ah, 12, 'fonte', 4, 44, n=12); colonne((ax1-4, y, 0), ah, 12, 'fonte', 2, 44, n=12)
+    colonne((ax0, y, 0), ah, 12, 'fonte', 4, 44, n=8); colonne((ax1-4, y, 0), ah, 12, 'fonte', 2, 44, n=8)
     ferme((ax0-10, y, ah), (ax1+6, y, ah), af, 'fer_noir', 5)
 L = Lot('Pannes')
 acx = (ax0+ax1)/2; demi = (ax1-ax0)/2
@@ -588,6 +592,107 @@ pelle((258, 1150, 24), (262, 1133, 150)); pelle((380, 728, 24), (392, 722, 150))
 lanterne((-420, 1105, 420), 280, 100, 10) if False else None
 applique(pan((-416, 1505, 0), (1, 0, 0)), 0, 268, 'abat', 90, 9, 30)
 applique(pan((-417, 1093, 0), (0, -1, 0)), 0, 262, 'abat', 60, 7, 26)
+
+
+# =============== 9. GRUE À BENNE sur la tour du compte : la roue de câble dit « charbon » de la rue
+TB, TT = V3((795, 165, 0)), V3((250, 640, 0)); ud = (TT-TB).normalized(); ax_ = V3((-ud.y, ud.x, 0))
+def PG(s, z, k=0.): return TB+ud*s+ax_*k+UZ*z
+lg_ = (TT-TB).length
+L = Lot('Plateforme_grue'); L.boite(655, 935, 25, 305, 782, 802, 'plaque_sol'); L.boite(660, 930, 30, 300, 770, 784, 'fonte')
+for k in (-30, 30):
+    L.barreau(PG(-30, 800, k), PG(0, 1140, k*.25), 11, 11, 'peinture_rouge', ax_); L.barreau(PG(55, 800, k), PG(0, 1140, k*.25), 8, 8, 'fer_noir', ax_)
+L.cyl(PG(0, 1140, -22), PG(0, 1140, 22), 6, 'acier_poli', 8); L.fin()
+L = Lot('Fleche_grue')
+for k in (-22, 22):
+    a, b, c, d = PG(20, 815, k), PG(lg_+15, 965, k*.4), PG(20, 885, k), PG(lg_+15, 990, k*.4)
+    L.barreau(a, b, 10, 10, 'peinture_rouge', ax_); L.barreau(c, d, 8, 8, 'peinture_rouge', ax_)
+    for i in range(8):
+        t, t2, tm = i/8, (i+1)/8, (i+.5)/8
+        L.barreau(a.lerp(b, t), c.lerp(d, tm), 4, 3, 'fer_noir', ax_); L.barreau(c.lerp(d, tm), a.lerp(b, t2), 4, 3, 'fer_noir', ax_)
+for i in range(1, 5):
+    t = i/4.1; L.barreau(PG(20, 815, -22).lerp(PG(lg_+15, 965, -9), t), PG(20, 815, 22).lerp(PG(lg_+15, 965, 9), t), 5, 5, 'fer_noir', UZ)
+L.cyl(PG(0, 1140), PG(lg_-20, 978), 2.2, 'acier', 5); L.cyl(PG(0, 1140), PG(-165, 870), 2.2, 'acier', 5)         # haubans
+L.barreau(PG(20, 830), PG(-175, 860), 12, 12, 'fer_noir', ax_)
+for i in range(3): L.boite(-27, 27, -30, 30, i*19, i*19+17, 'fonte', T=base3(PG(-165, 800), ud, UZ))
+L.cyl(PG(-165, 855), PG(-165, 875), 3, 'fer_noir', 6)
+L.fin()
+def roue_cable(nom, c, r, mat):
+    L = Lot(nom)
+    L.rev([(r-12, -8), (r+3, -8), (r-5, -3), (r-5, 3), (r+3, 8), (r-12, 8), (r-12, -8)], c, ax_, mat, 28, False)
+    for i in range(8):
+        a = i*math.pi/4; L.barreau(c, c+(ud*math.cos(a)+UZ*math.sin(a))*(r-10), 8, 5, mat, ax_)
+    L.rev([(14, -14), (14, 14)], c, ax_, 'bronze', 12); L.rev([(5, -28), (5, 28)], c, ax_, 'acier_poli', 8); return L.fin()
+W1, W2 = PG(0, 1140), PG(lg_+15, 965)
+roue_cable('Roue_tete_grue', W1, 100, 'fonte'); roue_cable('Roue_bec_grue', W2, 52, 'laiton_mat')
+# treuil : tambour sur le toit, vérin à vapeur alimenté par la conduite de la façade
+D = PG(60, 842)
+L = Lot('Treuil_grue'); L.rev([(34, -30), (34, -26), (22, -24), (22, 24), (34, 26), (34, 30)], D, ax_, 'fer_noir', 16)
+L.rev([(25, -20), (25, 20)], D, ax_, 'acier', 16, False)
+for k in (-40, 40): L.barreau(PG(60, 800, k), PG(60, 842, k), 22, 8, 'fonte', ax_)
+L.cyl(PG(60, 842, -44), PG(60, 842, 44), 5, 'acier_poli', 8); L.fin()
+L = Lot('Verin_treuil'); L.cyl((892, 120, 800), (892, 120, 880), 24, 'laiton_mat', 14); L.cyl((892, 120, 876), (892, 120, 886), 29, 'fonte', 14)
+L.cyl((892, 120, 880), (892, 120, 925), 4, 'acier_poli', 8); L.barreau((892, 120, 922), tuple(PG(60, 842, -40)), 6, 4, 'acier', UZ); L.fin()
+conduite([(915, 24, 330), (915, -12, 350), (918, -12, 770), (918, 30, 830), (892, 100, 840)], 6, 'cuivre', coude=14)
+vapeur((892, 120, 930), (0, 0, 1), .3, .3, .6, 'vapeur')
+L = Lot('Cable_grue'); L.cyl(PG(60, 876), PG(0, 1240), 1.8, 'acier', 5); L.cyl(PG(0, 1240), PG(lg_+15, 1017), 1.8, 'acier', 5); L.fin()
+# benne preneuse : deux coquilles entrouvertes, pleines, qui se balancent au bout du câble
+H0 = PG(lg_+67, 0); zc = 648.
+L = Lot('Benne'); L.cyl((H0.x, H0.y, 965), (H0.x, H0.y, zc+28), 3.2, 'acier', 6)
+L.rev([(9, zc+18), (16, zc+24), (16, zc+38), (6, zc+46)], (H0.x, H0.y, 0), UZ, 'fonte', 10)
+for sg in (-1, 1):
+    prof = [(8, -18), (62, -22), (76, -55), (70, -92), (42, -122), (5, -140)]
+    V = [tuple(H0+ud*(sg*a)+ax_*k+UZ*(zc+b)) for k in (-48, 48) for a, b in prof]; n = len(prof)
+    L.add('tole_rouillee', V, [(i, i+1, n+i+1, n+i) for i in range(n-1)]+[(n+i, n+i+1, i+1, i) for i in range(n-1)])
+    for k in (-48, 48):
+        Q = [H0+ud*(sg*a)+ax_*k+UZ*(zc+b) for a, b in prof]
+        L.add('tole', [tuple(q) for q in Q], [tuple(range(n)), tuple(range(n-1, -1, -1))])
+        for a_, b_ in zip(Q, Q[1:]): L.barreau(a_, b_, 7, 7, 'fer_noir', ax_)
+        L.barreau(H0+ax_*(k*.3)+UZ*(zc+30), Q[1], 7, 5, 'fer_noir', ax_); L.barreau(H0+ax_*(k*.3)+UZ*(zc+22), H0+ax_*k+UZ*(zc-18)+ud*(sg*10), 5, 4, 'fer_noir', ax_)
+    for j in range(5):
+        c_ = H0+ud*(sg*U(14, 48))+ax_*U(-32, 32)+UZ*(zc-U(20, 40)); rr = U(14, 24)
+        O = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], float)*rr+np.array(c_)
+        L.add('charbon', O, [(0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5)])
+L.cyl(H0+ax_*-50+UZ*(zc-18), H0+ax_*50+UZ*(zc-18), 4.5, 'acier', 8)
+O = L.fin(); anime(O, Matrix(), (H0.x, H0.y, 965), tuple(ax_), 'bat', .11, .028, nom='benne')
+
+# =============== 10. SOL DE COUR : ornières noires, houille répandue, brouettes
+def orniere(pts, w, z=.9):
+    for a, b in zip(pts, pts[1:]):
+        a, b = V3((*a, z)), V3((*b, z)); d = (b-a); n = max(2, int(d.length//60)); nn = V3((-d.y, d.x, 0)).normalized()
+        P_ = [a.lerp(b, i/n)+nn*U(-6, 6) for i in range(n+1)]
+        for i in range(n):
+            w0, w1 = w*U(.6, 1.2), w*U(.6, 1.2)
+            S2.add('charbon', [tuple(P_[i]-nn*w0), tuple(P_[i+1]-nn*w1), tuple(P_[i+1]+nn*w1), tuple(P_[i]+nn*w0)], [(0, 1, 2, 3)])
+S2 = Lot('Ornieres')
+for dx in (-34, 34):
+    orniere([(70+dx, 480), (60+dx, 820), (20+dx, 1140), (-100+dx, 1270)], 9, .9+dx*.002)
+    orniere([(70+dx, 500), (160+dx, 700), (150+dx, 1000+dx)], 8, 1.1+dx*.002)
+orniere([(-300, 1270), (-560, 1190)], 30, 1.3); orniere([(-280, 1340), (-330, 1750)], 22, 1.5); orniere([(320, 690), (500, 700)], 40, 1.7)
+S2.fin()
+tas('Repandu_grille', -925, -760, 640, 1000, 34, [(-900, 800, 40, .5), (-880, 930, 28, .4)], 7, 12, 30)
+tas('Repandu_fond', -330, 60, 1800, 1885, 40, [(-200, 1880, 48, .55), (-20, 1890, 36, .5)], 12, 6, 26)
+tas('Repandu_guerite', 560, 920, 440, 560, 26, [(760, 450, 34, .5)], 10, 6, 18)
+def brouette(x, y, cap, plein=True):
+    T = Matrix.Translation((x, y, 0))@R1(math.radians(cap), 4, 'Z'); P = lambda a, b, z: tuple(T@V3((a, b, z)))
+    L = Lot('Brouette')
+    V = [P(a, b, z) for z, lx, ly in ((36, 34, 22), (72, 50, 34)) for a, b in ((-lx, -ly), (lx, -ly), (lx, ly), (-lx, ly))]
+    L.add('tole_rouillee', V, [(0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]); L.add('tole', V, [(4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3)])
+    for i in range(4): L.barreau(V[4+i], V[4+(i+1) % 4], 4, 4, 'fer_noir', UZ)
+    if plein: L.add('charbon', [V[4], V[5], V[6], V[7], P(-12, -6, 90), P(14, 8, 96)], [(0, 1, 5, 4), (1, 2, 5), (2, 3, 4, 5), (3, 0, 4)])
+    for b in (-20, 20):
+        L.barreau(P(72, b*.6, 20), P(-82, b*1.4, 62), 5, 5, 'fer_noir', UZ); L.barreau(P(-30, b, 0), P(-30, b, 46), 5, 5, 'fer_noir', UX)
+        L.cyl(P(-72, b*1.35, 59), P(-92, b*1.45, 65), 3.4, 'laiton', 6)
+    L.rev([(20, -5), (20, 5), (6, 6)], P(72, 0, 20), T.to_3x3()@UY, 'fonte', 14); L.cyl(P(72, -16, 20), P(72, 16, 20), 3, 'acier', 6); L.fin()
+    boite_col((x, y, 40), (100, 70, 80), Matrix.Rotation(0, 4, 'Z')) if False else None
+    q = [V3(P(a, 0, 0)) for a in (-60, 70)]; Lc = Lot('Col_brouette'); Lc.col(min(q[0].x, q[1].x)-22, max(q[0].x, q[1].x)+22, min(q[0].y, q[1].y)-22, max(q[0].y, q[1].y)+22, 0, 80); Lc.fin()
+brouette(-190, 850, 70); brouette(150, 1500, 100); brouette(-330, 1800, -15, False)
+# face arrière : contreforts de rail et conduite de purge à hauteur d'oeil
+L = Lot('Contreforts_arriere')
+for x in np.arange(-900, 940, 230):
+    L.barreau((x, 1958, 0), (x, 1913, 170), 14, 12, 'fer_noir', UX); L.boite(x-13, x+13, 1944, 1972, -1, 9, 'fonte', '-z'); L.boulon((x, 1963, 9), UZ, 3.4)
+L.fin()
+conduite([(-920, 1925, 92), (900, 1925, 92)], 5, 'cuivre', coude=10)
+for x in (-560, 120, 620): robinet((x, 1925, 92), (1, 0, 0), (0, 1, 0), 5)
 
 cycle('repos', pas_g/(2*math.pi*Rp*t_t), pose)
 exporter(dict(titre='Dépôt de charbon', resume='Trémies sur pieds, élévateur à godets, pont-bascule, tas sous auvent et guérite du peseur', metier='peseur', fiche='docs/energie/charbon-eau-cendres/arrivee-du-charbon.md'), taille=(1940, 1940, 1440),

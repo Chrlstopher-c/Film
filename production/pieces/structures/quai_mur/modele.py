@@ -77,7 +77,7 @@ for yr in RAILS:
         while x < X-1:
             x1 = min(x+300, X); R_.boite(x+.5, x1-.5, yr+s*5.5 if s > 0 else yr-19, yr+19 if s > 0 else yr-5.5, -1.2, 1.1, 'fonte', '-z'); x = x1
     extr(R_, 'acier', [(yr-5.5, -.8), (yr-5.5, 1.6), (yr-1.8, 2.8), (yr-1.8, 6.8), (yr-3.6, 8), (yr-3.6, 10.6), (yr-2.2, 11.6), (yr+2.2, 11.6), (yr+3.6, 10.6), (yr+3.6, 8), (yr+1.8, 6.8), (yr+1.8, 2.8), (yr+5.5, 1.6), (yr+5.5, -.8)], -X, X, False)
-    for x in np.arange(-X+100, X, 200.):
+    for x in np.arange(-X+100, X, 300.):
         for s in (-1, 1): R_.boite(x-5, x+5, yr+s*4.5-3.5, yr+s*4.5+3.5, .8, 3.6, 'fer_noir', '-z+y-y' if False else '-z'); R_.rivets([(x, yr+s*11, 1.1)], UZ, 2., 'acier', True)
     for x in np.arange(-X+300, X, 600.): R_.boite(x-16, x+16, yr-4.6, yr-3.2, 2.5, 9, 'fer_noir'); R_.boite(x-16, x+16, yr+3.2, yr+4.6, 2.5, 9, 'fer_noir')   # éclisses
 R_.fin()
@@ -198,7 +198,7 @@ for x in (-750, 690):
 def bitte(x, y, h, r, mat='fonte'):
     tour('Bollard', [(r*1.55, -1), (r*1.55, 4), (r*1.3, 7), (r, 12), (r*.82, h*.5), (r*.9, h-20), (r*1.45, h-11), (r*1.5, h-5), (r*1.05, h), (0, h+2)], Matrix.Translation((x, y, 0)), mat, 8)
     L = Lot('Semelle'); L.boite(x-r*2, x+r*2, y-r*1.8, y+r*1.8, -1, 2.2, 'fer_noir', '-z'); [L.boulon((x+a*r*1.65, y+a*r*1.45, 2.2), UZ, 2.3, 'acier') for a in (-1, 1)] if h > 60 else None
-    L.tube([(x+r*.92*math.cos(t), y+r*.92*math.sin(t), h*.42+2.5*math.sin(2*t)) for t in np.linspace(0, 2*math.pi, 7)[:-1]], 1.1, 'acier_poli', 4, True); L.col(x-r*1.3, x+r*1.3, y-r*1.3, y+r*1.3, 0, h); L.fin()
+    L.tube([(x+r*.92*math.cos(t), y+r*.92*math.sin(t), h*.42+2.5*math.sin(2*t)) for t in np.linspace(0, 2*math.pi, 6)[:-1]], 1.1, 'acier_poli', 3, True); L.col(x-r*1.3, x+r*1.3, y-r*1.3, y+r*1.3, 0, h); L.fin()
 bitte(-1075, -628, 62, 17); bitte(-610, -632, 74, 20); bitte(60, -626, 62, 17); bitte(1085, -630, 70, 19, 'fer_noir')
 # bitte double à traverse : on s'y assied, on y amarre en huit
 bitte(815, -628, 58, 11); bitte(880, -628, 58, 11)
@@ -221,10 +221,10 @@ g1 = roue('Roue_cabestan', 2., 24, 8., Matrix.Translation((cx, cy, 28)), 'bronze
 gx = cx+36
 roue('Pignon_cabestan', 2., 12, 10., Matrix.Translation((gx, cy, 28))@Matrix.Rotation(math.pi/12, 4, 'Z'), 'acier', tours=-.32, trou=3.5)
 barre('Arbre_pignon', (gx, cy, 0), (gx, cy, 74), 3.6, 'acier_poli')
-tambour = tour('Tambour', [(0, 33), (33, 33), (35, 37), (33, 41), (27, 48), (25, 68), (27, 88), (34, 93), (36, 98), (30, 102), (14, 104), (14, 112), (0, 113)], Matrix.Translation((cx, cy, 0)), 'fonte', 20)
+tambour = tour('Tambour', [(0, 33), (33, 33), (35, 37), (33, 41), (27, 48), (25, 68), (27, 88), (34, 93), (36, 98), (30, 102), (14, 104), (14, 112), (0, 113)], Matrix.Translation((cx, cy, 0)), 'fonte', 14)
 rt = rotor(tambour, .16)
 L = Lot('Spires')
-for k, z in enumerate((52, 57.5, 63, 68.5, 74)):
+for k, z in enumerate((53, 63, 73)):
     r = 27.+abs(z-68)*.12; L.tube([(cx+r*math.cos(t), cy+r*math.sin(t), z) for t in np.linspace(0, 2*math.pi, 13)[:-1]], 2.6, 'acier', 4, True)
 for i in range(6): a = i*math.pi/3; L.boite(cx+8*math.cos(a)-2, cx+8*math.cos(a)+2, cy+8*math.sin(a)-2, cy+8*math.sin(a)+2, 112, 118, 'laiton', '-z')
 attacher(L.fin(), rt)
@@ -324,18 +324,45 @@ U.fin()
 
 # ================ 15. CE QUI TRAÎNE : câble lové, gaffes, charbon répandu, cendre
 D = Lot('Lovage')
-pts = [(245+(34-7*(i//24)+i*-.02)*math.cos(i*math.pi/12), -615+(34-7*(i//24)-i*.02)*math.sin(i*math.pi/12)*.92, 1.4+(i//24)*3.4+i*.03) for i in range(56)]
+pts = [(245+(34-7*(i//24)+i*-.02)*math.cos(i*math.pi/12), -615+(34-7*(i//24)-i*.02)*math.sin(i*math.pi/12)*.92, 1.4+(i//24)*3.4+i*.03) for i in range(0, 56, 2)]
 D.tube([(188, -672, 16), (205, -640, 3)]+pts, 2.6, 'acier', 4)
 for j, y in enumerate((-384, -372)):
     D.cyl((-1150, y, 1.4+j*2.4), (-840, y-18, 1.4+j*2.4), 2.6, 'fer_noir', 6); D.tube([(-840, y-18, 1.4+j*2.4), (-826, y-19, 1.4+j*2.4), (-822, y-27, 1.4+j*2.4), (-832, y-30, 1.4+j*2.4)], 1.6, 'acier', 5)
 def morceau(x, y, z, r):
     V = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, .8), (0, 0, -.5)], float)*r*rg.uniform(.6, 1.3, (6, 1)); a = rg.uniform(0, 6.3); c, s = math.cos(a), math.sin(a); V = V@np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
     D.add('charbon', V+(x, y, z), [(0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5)])
-for cx_, cy_, n, sp in ((-260, -250, 30, 55), (-330, -420, 6, 80), (380, -640, 6, 25), (760, -310, 8, 90)):
+for cx_, cy_, n, sp in ((-260, -250, 9, 55), (760, -310, 3, 90)):
     for i in range(n):
         a = rg.uniform(0, 6.3); q = abs(rg.normal(0, .5)); morceau(cx_+math.cos(a)*q*sp*1.6, cy_+math.sin(a)*q*sp, max(0, 1-q)*9+.5, rg.uniform(3, 8))
 D.fin()
 depot(-330, -190, -300, -200, -.5, 9, 'cendre', 3)
 for x0, x1, y0, y1, e, g in ((-1190, -720, -30, -6, 6, 1), (-60, 420, -34, -4, 5, 2), (640, 1180, -28, -5, 7, 4), (-560, -420, -684, -650, 3, 5), (1000, 1160, -600, -572, 3, 6)): depot(x0, x1, y0, y1, -.6, e, 'cendre', g)
+
+# ================ 16. AU RAS DE L'EAU : défenses de chaîne pendues au nez, laisse de suie et de glace
+Ch = Lot('Defenses'); YC = -724.
+def maillon(a, b, plat_):
+    a, b = V3(a), V3(b); d = b-a; l = d.length; d.normalize(); n = V3((-d.z, 0, d.x)); m = (a+b)/2
+    Mx = Matrix(((d.x, 0, n.x, m.x), (d.y, 1, n.y, m.y), (d.z, 0, n.z, m.z), (0, 0, 0, 1)))
+    w, e = (5.2, 1.6) if plat_ else (1.6, 4.6)          # un maillon de face, le suivant de chant
+    Ch.boite(-l*.64, l*.64, -e, e, -w, w, ('fer_noir', .25) if plat_ else ('fonte', .3), '-x+x', Mx)
+for x0, x1, fond in ((-1160, -985, -122), (-570, -395, -132), (548, 668, -104), (752, 878, -128), (1085, 1190, -112)):
+    for x in (x0, x1): Ch.boite(x-6, x+6, YC-4, -698, -30, -17, 'fonte')
+    n = int((x1-x0+1.5*(-24-fond))/15); P_ = [(x0+(x1-x0)*t, YC, -26+(fond+26)*(1-(2*t-1)**2)) for t in np.linspace(0, 1, n+1)]
+    for i, (a, b) in enumerate(zip(P_, P_[1:])): maillon(a, b, i % 2 == 0)
+Ch.fin()
+Gl = Lot('Laisse')
+def lese(mat, y, z0, dz0, z1, dz1, pas=44.):
+    """bande irrégulière contre le mur : la marque que l'eau laisse en montant et en baissant"""
+    xs_ = np.linspace(-X, X, int(2*X/pas)+1); n = len(xs_); b = z0+rg.normal(0, dz0, n); h = z1+rg.normal(0, dz1, n); b[[0, -1]] = z0; h[[0, -1]] = z1
+    Gl.add(mat, [(x, y, v) for x, v in zip(xs_, b)]+[(x, y, v) for x, v in zip(xs_, h)], [(i, i+1, n+i+1, n+i) for i in range(n-1)], [(x*.01, v*.01) for x, v in zip(xs_, b)]+[(x*.01, v*.01) for x, v in zip(xs_, h)])
+lese(('bitume', .9), -691.9, -172, 3, -134, 9, 70.)     # suie et huile du canal
+lese(('beton', .0), -692.6, -163, 2, -143, 5.5, 60.)    # bourrelet de glace à la flottaison
+for x, w, s_, h in ((-985, 36, 22, -38), (-505, 30, 16, -92), (330, 40, 26, -36), (830, 30, 18, -70), (1115, 24, 12, -96)):
+    Gl.boite(x-w-5, x+w+5, -697-s_, -690, -166, -148, ('beton', .0), '+y')
+for x0, z, n in ((-862, -36, 5), (-640, -149, 6), (347, -36, 4), (900, -140, 5), (-1040, -20, 6), (610, -20, 5), (-240, -20, 4), (1150, -20, 4)):   # glaçons aux gargouilles et sous le nez
+    for i in range(n):
+        x = x0+i*rg.uniform(4, 8); y = -712. if z == -20 else (-744. if z == -36 else -702.); l = rg.uniform(6, 26); r = rg.uniform(1.4, 3.)
+        Gl.add(('zinc', .2), [(x-r, y-r*.6, z+1), (x+r, y-r*.6, z+1), (x, y+r, z+1), (x, y, z-l)], [(0, 3, 1), (1, 3, 2), (2, 3, 0)])
+Gl.fin()
 
 exporter(dict(titre='Quai de la Grise', resume='Vingt-quatre mètres de quai : nez de fonte, cabestan de passe, bossoir, péage de la chaîne, escalier vers l\'eau', fiche='docs/ville/transports/canaux-et-aeroport.md'), taille=(2400, 900, 0), au_sol=False, tolerer=('Graduation',))

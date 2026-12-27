@@ -28,7 +28,7 @@ def dalle(L, P, z, mat, ch=1.3, prof=4.4, inc=(0,0)):
     L.add(mat, [(*a, f(*a)) for a in q]+[(*a, f(*a)-prof) for a in P], [tuple(range(k))]+[(i+k, (i+1) % k+k, (i+1) % k, i) for i in range(k)])
     return f
 SEG = {'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abfgcd'}
-def nombre(L, t, x, y, f, a=0, h=16., mat=('acier_poli', .15), barre_=False):
+def nombre(L, t, x, y, f, a=0, h=11., mat=('fonte', 0.), barre_=False):
     """chiffres venus de fonte, segments en relief, dessus poli ; centre (x, y), lus en regardant vers +Y après rotation a"""
     w, e, pas = h*.5, h*.15, h*.8; c, s = cos(a), sin(a)
     def q(u0, u1, v0, v1):
@@ -73,7 +73,7 @@ def dalle_striee(L, x0, x1, y0, y1, num=None, sens=1, casse=None, inc=(0,0), z=N
             L.add('trou', [(*p, f(*p, .15)) for p in rect(x-4, x+4, y1-17, y1-13)], [(0,1,2,3)])
             L.add('trou', [(x+a_, y1-13, f(x+a_, y1-13, h_)) for a_, h_ in ((-4, .15), (-4, -2), (4, -2), (4, .15))], [(0,1,2,3)])   # paroi du trou
     if num:
-        cx = (x0+x1)/2+(22 if vieux else 0); nombre(L, num, cx, y1-15, f, 0, 16.)
+        cx = (x0+x1)/2+(22 if vieux else 0); nombre(L, num, cx, y1-15, f, 0, 11.)
         if vieux: nombre(L, vieux, cx-62, y1-15, f, 0, 13., ('fonte', .1), True)
     return f
 
@@ -125,9 +125,8 @@ for s in (1, -1):
     for j in range(8):
         y0 = -Y+150*j; dalle_striee(G, x0, x1, y0, y0+150, sens=1 if (j*3+s) % 7 else 0, style='losange' if (s, j) == (-1, 5) else 'stries')
 COLS = [(83.5, 242), (242, 392), (392, 542)]
-NUM = {(1,0,0):'1098', (1,0,2):'1099', (1,0,5):'1102', (1,0,7):'1104', (1,1,1):'1112', (1,1,4):'1115', (1,2,0):'1124', (1,2,3):'1127', (1,2,6):'1130',
-       (-1,0,1):'1131', (-1,0,4):'1134', (-1,0,6):'1136', (-1,1,0):'1143', (-1,1,3):'1146', (-1,1,7):'1150', (-1,2,2):'1158', (-1,2,5):'1161'}
-VIEUX = {(1,1,4):'0946'}
+NUM = {(1,0,2):'1099', (-1,1,3):'1146'}          # les autres sont rabotés par les roues
+VIEUX = {}
 CASSE = {(1,2,6), (-1,0,4)}
 REPRISE = {(1,1,3), (-1,1,5)}                  # une dalle remplacée par des pavés, une autre par une tôle
 for s in (1, -1):
@@ -159,8 +158,8 @@ reprise_paves(242, 392, -600+150*3-75, -600+150*4-75)
 y0, y1 = -600+150*5-75, -600+150*6-75
 plat(G, ('trou'), -392+1, -242-1, y0+1, y1-1, -2.2)
 T = Matrix.Translation((-317, (y0+y1)/2, -.7))@Matrix.Rotation(math.radians(3.5), 4, 'Z')
-G.boite(-76, 76, -72, 72, -3.2, 1.5, ('plaque_sol', .35), '-z', T)
-G.boite(-64, 30, -18, -8, 1.5, 2.2, ('tole_rouillee', .2), '-z', T)
+G.boite(-76, 76, -72, 72, -3.2, 1.5, ('plaque_sol', .75), '-z', T)
+G.boite(-64, 30, -18, -8, 1.5, 2.2, ('tole_rouillee', .7), '-z', T)
 G.rivets([T@V3((x, y, 1.5)) for x in (-68, -23, 23, 68) for y in (-64, 64)]+[T@V3((x, 0, 1.5)) for x in (-68, 68)], UZ, 2.4, 'acier', True)
 
 # ================ 4. LA DALLE QUI BASCULE : lit vidé ; elle plonge sous la roue, se cale d'une tôle pliée
@@ -302,6 +301,13 @@ def congere(pts, l, h, n, mat=('cendre', .2)):
 for pts, l, h, n in ((((566, -600), (562, -380), (568, -250)), 17, 4.1, 8), (((563, 40), (558, 260), (565, 420)), 15, 4.1, 8), (((-562, -200), (-567, 90)), 16, 4.1, 6), (((-560, 300), (-566, 470), (-562, 600)), 14, 4.1, 6), (((-30, 150), (-36, 330)), 8, 3.4, 5), (((-665, -600), (-672, -470)), 12, 4, 4)): congere(pts, l, h, n)
 for _ in range(34):
     s = A.choice((1, -1)); morceau(s*A.choice((A.uniform(10, 60), A.uniform(92, 140), A.uniform(540, 578))), A.uniform(-570, 570), A.uniform(1.6, 3.4), -1.2)
+# cendre que ni les roues ni les semelles n'emportent : nappes déchiquetées à cheval sur les joints
+def nappe_(x, y, a, b, su):
+    n = 13; P = [(x+a*k*cos(t), y+b*k*sin(t)) for t, k in zip(np.linspace(0, 2*pi, n, endpoint=False), A.uniform(.45, 1.3, n))]
+    G.add(('cendre', su), [(u, v, .7) for u, v in P], [tuple(range(n))])
+for x, y, a, b in ((112, -455, 24, 62), (262, 118, 17, 85), (-262, -205, 20, 70), (-115, 505, 30, 40), (492, -60, 34, 75), (-505, -430, 30, 90), (-45, 75, 14, 55), (44, -330, 13, 48), (525, 430, 22, 66), (-530, 60, 24, 58)):
+    nappe_(x, y, a, b, float(A.choice((.75, .9))))
+    for _ in range(3): nappe_(x+A.uniform(-1.6, 1.6)*a, y+A.uniform(-1.3, 1.3)*b, A.uniform(3, 9), A.uniform(4, 14), .8)
 # un boulon et un bout de semelle de frein perdus
 T = Matrix.Translation((205, -430, -4.))@Matrix.Rotation(.9, 4, 'Z')
 G.boite(-19, 19, -4, 4, 0, 4, ('fonte', .1), '-z', T); G.boite(-9, -4, -5, 5, 4, 6.5, ('acier', .1), '-z', T)
