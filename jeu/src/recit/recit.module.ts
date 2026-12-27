@@ -5,6 +5,7 @@ import type { Acteur, Recit as ServiceRecit } from '../noyau/services'
 import scenario from '../../donnees/recit.json' with { type: 'json' }
 import textes from '../../donnees/dialogues.json' with { type: 'json' }
 import { Recit } from './moteur.ts'
+import type { OutilsMain } from '../joueur/outils-main.module.ts'
 import type { ActeurVoulu, CibleRecit, Hote, P3, Scenario, Textes } from './types.ts'
 
 // la clé de l'interface : « recommencer » l'efface pour tout le monde
@@ -95,7 +96,11 @@ export default {
         const o = porteDe(lieu), clip = o?.piece.clips.find(c => c.nom.includes(ouverte ? 'ouvr' : 'ferm') || c.nom === 'porte'); if (o && clip) o.ex.jouer(clip.nom, .2)
         const s = jeu.services; s.son?.jouer(ouverte ? 'porte_fonte' : 'porte_fonte_claque', V(p).setY(1.3), ouverte ? .8 : .5); if (ouverte) s.particules?.bouffee(new THREE.Vector3(p[0] - 1.8, 1.2, p[2]), 'etincelles', 1, new THREE.Vector3(1, .4, 0))
       },
-      geste(nom) { if (jeu.joueur.ex.lot.piece.clips.some(c => c.nom === nom)) { jeu.joueur.geste = nom; gesteT = .9 } },
+      geste(nom) {
+        // « lancer » : une pelletée au foyer, la pelle dans la main le temps du geste
+        if (nom === 'lancer') { (jeu.services as { outilsMain?: OutilsMain }).outilsMain?.tenir('pelle_charbon'); gesteT = .9; return }
+        if (jeu.joueur.ex.lot.piece.clips.some(c => c.nom === nom)) { jeu.joueur.geste = nom; gesteT = .9 }
+      },
       fixerHeure: h => { jeu.jour.heure = h },
       ellipse() { const fait = (jeu.services.corps as { ellipse?(): string } | undefined)?.ellipse?.(); if (fait) jeu.bus.dire('avis', { texte: fait, genre: 'info' }) },
       coupure(oui) { jeu.jour.courant = oui ? 0 : 1; jeu.bus.dire('coupure', { rue: 0, ouverte: !oui }) },
@@ -141,7 +146,7 @@ export default {
         for (const _ in enAttente) { rendreAutres(); break }
         if (aPlacer) placerActeurs()
         if (jeu.entrees.presse('Space', 'Enter')) moteur.passer()
-        if (gesteT > 0 && (gesteT -= dt) <= 0) jeu.joueur.geste = null
+        if (gesteT > 0 && (gesteT -= dt) <= 0) { jeu.joueur.geste = null; (jeu.services as { outilsMain?: OutilsMain }).outilsMain?.tenir('') }
         if (finTexte > 0 && (finTexte -= dt) <= 0) montrer('parole', '')
         moteur.avancer(dt)
         if (!jeu.services.interactions) viser()

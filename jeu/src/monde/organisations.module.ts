@@ -5,6 +5,8 @@ import type { Jeu } from '../noyau/jeu'
 import type { Definition } from '../noyau/modules'
 import type { Acteur, Corps } from '../noyau/services'
 import type { Cible } from '../noyau/bus'
+import { branche, osNomme, partie, vraie } from './pieces-outils'
+import { GOUPILLES, INSIGNES } from './pieces-citees'
 import type { Exemplaire, Lot } from '../rendu/lots'
 import { Fabrique } from '../rendu/fabrique'
 import { idMatiere } from '../rendu/matieres'
@@ -70,14 +72,52 @@ export default {
       commune: [pDent, [[-.12, 1.4, .236], [-.07, 1.4, .222], [-.02, 1.4, .216]]],
     }
     /** os : l'os du sommet le plus proche, pour que la marque suive le corps ; -1 : tenu devant soi */
-    interface Porte { e: Exemplaire; o: number[]; org: Marquee | 'fiche' | 'cran' | 'cle' | 'balle' | 'dent'; k: number; os: number }
+    interface Porte { e: Exemplaire; /** la vraie pièce : de sa fixation à la surface du corps */ loc?: THREE.Matrix4; o: number[]; org: Marquee | 'fiche' | 'cran' | 'cle' | 'balle' | 'dent'; k: number; os: number }
     const corpsP = J.ex.lot.piece, sommets = corpsP.attributs.aPos.array, pas = corpsP.etendue / 65535
     const osDe = (o: number[]) => { let os = 0, d = Infinity; for (let i = 0; i < sommets.length; i += 4) { const x = sommets[i] * pas + corpsP.min[0] - o[0], y = sommets[i + 1] * pas + corpsP.min[1] - o[1], z = sommets[i + 2] * pas + corpsP.min[2] - o[2], k = x * x + y * y + z * z; if (k < d) { d = k; os = sommets[i + 3] } } return os }
     const portes: Porte[] = []
-    const accrocher = (l: Lot, o: number[], org: Porte['org'], k: number, tenu = false) => portes.push({ e: ex(l), o, org, k, os: tenu ? -1 : osDe(o) })
+    // les vraies insignes, un sous-objet par marque, l'origine ramenée à sa fixation ; sans le .bin, les volumes ci-dessus
+    const insignes = await vraie(mondeJ, 'insignes_de_corps')
+    const insigne = (m: keyof typeof INSIGNES): [Lot, THREE.Vector3] | null => {
+      const os = insignes ? osNomme(insignes, INSIGNES[m]) : -1; if (os < 0) return null
+      const nom = 'insigne_' + m; let l = lots.get(nom); if (!l) lots.set(nom, l = jeu.magasin.lot(partie(insignes!, 'org_' + nom, branche(insignes!, os))))
+      return [l, new THREE.Vector3(...insignes!.os[os].pos)]
+    }
+    /** faces du corps : la marque regarde devant (0), à sa gauche, à sa droite ou derrière */
+    const LACET = { devant: 0, gauche: Math.PI / 2, droite: -Math.PI / 2, dos: Math.PI }
+    const FACES: Record<keyof typeof INSIGNES, number> = { bras: LACET.gauche, moule: LACET.droite, fonderie: LACET.devant, insolvables: LACET.droite, souffleurs: LACET.devant, commune: LACET.devant, fiche: LACET.dos }
+    const poseur = (m: keyof typeof INSIGNES, pivot: THREE.Vector3) => new THREE.Matrix4().makeRotationY(FACES[m]).multiply(new THREE.Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z))
+    /** la vraie marque est plate : sa fixation est posée sur la tôle, le long de la face où elle regarde. Des rayons
+     *  sous son emprise, sur les triangles du corps : la tôle bombée a trop peu de sommets pour s'y fier */
+    const surLaTole = (o: number[], lacet: number) => {
+      const nx = Math.round(Math.sin(lacet)), nz = Math.round(Math.cos(lacet)), ix = corpsP.indices.array, n0 = corpsP.niveaux[0]
+      const u0 = o[0] * nz - o[2] * nx, ici = o[0] * nx + o[2] * nz, u = [0, 0, 0], v = [0, 0, 0], d = [0, 0, 0]; let loin = -Infinity
+      for (let t = n0.debut; t < n0.debut + n0.opaque; t += 3) {
+        for (let c = 0; c < 3; c++) { const i = ix[t + c] * 4, x = sommets[i] * pas + corpsP.min[0], y = sommets[i + 1] * pas + corpsP.min[1], z = sommets[i + 2] * pas + corpsP.min[2]; u[c] = x * nz - z * nx; v[c] = y; d[c] = x * nx + z * nz }
+        const det = (v[1] - v[2]) * (u[0] - u[2]) + (u[2] - u[1]) * (v[0] - v[2]); if (Math.abs(det) < 1e-9) continue
+        for (const [du, dv] of [[0, -.015], [-.03, 0], [.03, 0], [-.03, -.035], [.03, -.035]]) {
+          const pu = u0 + du - u[2], pv = o[1] + dv - v[2], a = ((v[1] - v[2]) * pu + (u[2] - u[1]) * pv) / det, b = ((v[2] - v[0]) * pu + (u[0] - u[2]) * pv) / det
+          if (a < 0 || b < 0 || a + b > 1) continue
+          const h = a * d[0] + b * d[1] + (1 - a - b) * d[2]; if (h > loin && h < ici + .12) loin = h
+        }
+      }
+      const e = loin > -Infinity ? loin - ici : 0
+      return [o[0] + nx * e, o[1], o[2] + nz * e]
+    }
+    const accrocher = (l: Lot, o: number[], org: Porte['org'], k: number, tenu = false) => {
+      const vrai = org in INSIGNES ? insigne(org as keyof typeof INSIGNES) : null
+      if (vrai && !tenu) o = surLaTole(o, FACES[org as keyof typeof INSIGNES])
+      portes.push({ e: ex(vrai?.[0] ?? l), loc: vrai ? poseur(org as keyof typeof INSIGNES, vrai[1]) : undefined, o, org, k, os: tenu ? -1 : osDe(o) })
+      if (vrai) portes[portes.length - 1].e.jouer('repos', 0)
+    }
     for (const [o, [l, places]] of Object.entries(POSTES) as [Marquee, [Lot, number[][]]][]) places.forEach((p, k) => accrocher(l, p, o, k))
-    accrocher(pFiche, [.1, 1.2, -.335], 'fiche', 0)
-    for (let k = 0; k < D.regles.encochesMax; k++) accrocher(pCran, [.145, 1.275 - k * .017, -.337], 'cran', k)
+    // la vraie fiche est couchée (180 x 80 mm) : les encoches du jeu s'alignent sur sa carte
+    const fiche = !!insigne('fiche')
+    accrocher(pFiche, fiche ? [.1, 1.17, -.335] : [.1, 1.2, -.335], 'fiche', 0)
+    // sur la carte, l'encoche est une fente étroite au bord bas, posée contre la face de la fiche
+    const dosFiche = portes[portes.length - 1].o[2]
+    const pFente = fiche ? lot('fente', F => { F.boite(0, -.007, 0, .005, .014, .004, M.trou) }) : pCran
+    for (let k = 0; k < D.regles.encochesMax; k++) accrocher(pFente, fiche ? [.172 - k * .011, 1.176, dosFiche - .015] : [.145, 1.275 - k * .017, -.337], 'cran', k)
     accrocher(pCle, [.36, .95, .17], 'cle', 0, true); accrocher(pBalle, [0, .86, .5], 'balle', 0, true); accrocher(pDent, [.33, .9, .2], 'dent', 0, true)
     const corpsM = new THREE.Matrix4(), osM = new THREE.Matrix4(), decal = new THREE.Matrix4(), monte = new THREE.Matrix4()
     const habiller = () => {
@@ -90,7 +130,7 @@ export default {
         const la = p.org === 'fiche' ? e.encoches > 0 : p.org === 'cran' ? p.k < e.encoches : p.org === 'cle' || p.org === 'balle' || p.org === 'dent' ? e.porte === p.org : p.k < org.portees(p.org)
         p.e.visible = vu && la
         if (!p.e.visible) continue
-        decal.makeTranslation(p.o[0], p.o[1], p.o[2])
+        decal.makeTranslation(p.o[0], p.o[1], p.o[2]); if (p.loc) decal.multiply(p.loc)
         if (p.os > 0 && image >= 0) { const k = image + p.os * 12, f = F!; osM.set(f[k], f[k + 1], f[k + 2], f[k + 3], f[k + 4], f[k + 5], f[k + 6], f[k + 7], f[k + 8], f[k + 9], f[k + 10], f[k + 11], 0, 0, 0, 1); monte.multiplyMatrices(corpsM, osM).multiply(decal) }
         else monte.multiplyMatrices(corpsM, decal)
         p.e.matrice(monte)
@@ -100,6 +140,21 @@ export default {
     // ----- ce que le quartier montre -----
     const poses = (nom: string): Pose[] => mondeJ.poses.filter(p => p.p.p === nom)
     const tabliers = poses('tablier_manometre'), hampes = poses('hampe_trois_points'), colliers = poses('collier_a_vis'), yeux = poses('oeil_de_rue'), membres = poses('haie_membre').slice(0, 6)
+    // le collier : ses cycles suivent la règle, sa vapeur ne sort que trappe ouverte (« quand=ouvert »)
+    const jetsOuverts = mondeJ.jets.filter(j => colliers.includes(j.pose) && (j.e as { quand?: string }).quand === 'ouvert')
+    let collierVu: boolean | null = null, jetsPoses = true
+    const regler = () => {
+      const ouvert = org.collierOuvert
+      if (ouvert !== collierVu) {
+        for (const p of colliers) { if (collierVu === null) { if (ouvert) { p.ex.jouer('ouvre', 0); p.ex.ta = p.ex.a?.duree ?? 0 } } else p.ex.jouer(ouvert ? 'ouvre' : 'ferme') }
+        collierVu = ouvert
+      }
+      const jets = ouvert && !org.scelle
+      if (jets !== jetsPoses) { jetsPoses = jets; if (jets) mondeJ.jets.push(...jetsOuverts); else mondeJ.jets = mondeJ.jets.filter(j => !jetsOuverts.includes(j)) }
+    }
+    // le sceau attend sa dent, immobile ; claveté, il descend une fois
+    const sceaux = poses('sceau_des_trente_et_un').filter(p => p.piece.clips.some(c => c.nom === 'scelle'))
+    for (const p of sceaux) { p.ex.jouer('scelle', 0); const fait = org.etat.planLu === org.etat.jour; p.ex.cadence = fait ? 1 : 0; p.ex.ta = fait ? p.ex.a!.duree - 1e-3 : 0 }
     // le volet rouge du poste, sous la tour-lanterne
     const voletEx = ex(lot('volet', F => { F.boite(0, -.55, 0, .1, 1.1, 1.5, M.peinture_rouge, { usure: .35 }); for (const y of [-.57, .55]) F.boite(0, y, 0, .14, .05, 1.6, M.fer_noir) }), 71.9, 6.6, -24.4)
     voletEx.visible = true
@@ -109,7 +164,10 @@ export default {
     const volets = Array.from({ length: 6 }, (_, i) => { const e = ex(pHublot, -54.7 + i * 1.4, 2.7, 48.09); e.visible = true; return { e, y: 2.7 } })
     // les mâchoires de la pince ouverte : écartées, la demi-nuit ; serrées, on travaille
     const pMors = lot('mors', F => { F.boite(0, -1.1, 0, .14, 1.1, .2, M.fer_noir, { usure: .5 }); F.boite(.06, -1.2, 0, .24, .12, .2, M.laiton) })
-    const mors = [0, 1].map(i => { const e = ex(pMors); e.visible = true; return { e, s: i ? -1 : 1 } })
+    // la vraie pince ouvre et ferme ses mors ; les deux volumes ne servent que sans elle
+    await vraie(mondeJ, 'pince_ouverte')
+    const pince = mondeJ.poses.find(p => p.p.p === 'pince_ouverte' && !mondeJ.absentes.includes('pince_ouverte') && Math.abs(p.p.x - 35) < 1)
+    const mors = pince ? [] : [0, 1].map(i => { const e = ex(pMors); e.visible = true; return { e, s: i ? -1 : 1 } })
     let ouverture = .06
     // trois regards allumés de la modelerie, les soirs de mesure
     const pRegard = lot('regard', F => { F.boite(0, -.19, 0, .06, .38, .38, M.lampe) })
@@ -119,8 +177,27 @@ export default {
     let yLocal = 0, hisse = 0
     // les goupilles de la règle
     const pTige = lot('tige', F => { F.boite(0, 0, 0, .008, .05, .008, M.laiton); F.boite(0, .05, 0, .013, .014, .013, M.laiton) })
-    const tiges: Exemplaire[] = org.etat.regle.map(() => ex(pTige))
-    const goupiller = () => { org.etat.regle.forEach((g, i) => { const e = tiges[i] ??= ex(pTige); e.visible = true; e.placer(73.91 + g.trou * .0148, 1.45 + (i % 3) * .03, -10.14, 0) }); for (let i = org.etat.regle.length; i < tiges.length; i++) tiges[i].visible = false }
+    // sur la vraie règle, le jeu déplace les goupilles elles-mêmes (trou i : x = −27,3 + 1,4·i cm) ; les tiges sinon
+    const regle = await vraie(mondeJ, 'regle_des_quarante')
+    const pivots = regle ? GOUPILLES.map(n => osNomme(regle, n)).filter(i => i > 0) : []
+    const rail = regle?.matrices && pivots.length ? regle.matrices : null, neuf = rail?.slice()
+    const tiges: Exemplaire[] = []
+    const goupiller = () => {
+      const R = org.etat.regle
+      if (rail) {
+        rail.set(neuf!)
+        const ligne = regle!.os.length * 12, lignes = rail.length / ligne, pris = new Map<number, number>()
+        for (let i = 0; i < pivots.length; i++) {
+          const os = pivots[i], g = R[i], rang = g ? pris.get(g.trou) ?? 0 : 0; if (g) pris.set(g.trou, rang + 1)
+          // côte à côte dans un même trou, comme à l'atelier ; une goupille sans porteur est retirée
+          const dx = g ? (-27.3 + 1.4 * g.trou + (rang % 3 - 1) * .2) / 100 - regle!.os[os].pos[0] : 0
+          for (let l = 1; l < lignes; l++) { const k = l * ligne + os * 12; if (g) rail[k + 3] += dx; else rail.fill(0, k, k + 12) }
+        }
+        regle!.mouvement!.needsUpdate = true
+        return
+      }
+      R.forEach((g, i) => { const e = tiges[i] ??= ex(pTige); e.visible = true; e.placer(73.91 + g.trou * .0148, 1.45 + (i % 3) * .03, -10.14, 0) }); for (let i = R.length; i < tiges.length; i++) tiges[i].visible = false
+    }
 
     // ----- acteurs -----
     const foule = S.foule
@@ -128,7 +205,10 @@ export default {
     const tierce = foule?.creer('bras_de_forge', D.qui.tierce.nom, V(28.4, sol(28.4, -3.6), -3.6), -Math.PI / 2)
     const delegue = foule?.creer('ouvre_serie_vii', D.qui.targette.nom, L.delegue, Math.PI)
     // le délégué porte sa dent à la sangle tant qu'il ne l'a pas confiée
-    const dentDelegue = delegue ? ex(pDent) : null
+    const vraieDent = insigne('commune')
+    const dentDelegue = delegue ? ex(vraieDent?.[0] ?? pDent) : null
+    // le sous-objet garde sa place dans la planche : la retirer avant de poser la dent sur la sangle
+    const calDent = vraieDent ? poseur('commune', vraieDent[1]) : null, dentM = new THREE.Matrix4()
     let couche: Acteur | null = null, clipTierce = ''
     const parId = (id: number): Acteur | undefined => foule?.acteurs.find(a => a.id === id)
     const disponible = (id: number) => { const h = vie?.habitants[id], a = parId(id); return a && h && h.etat !== 'saisi' && h.etat !== 'gele' && h.etat !== 'refondu' && a.libre ? a : undefined }
@@ -211,7 +291,7 @@ export default {
       sortir() { if (!membres.length || this.dehors) return; this.etat = 'sortie'; this.centre.x = HAIE_DEPART; son('verin_course', this.centre); son('choc_grille', this.centre) },
       placer(i: number, x: number, z: number, cap: number, marche: boolean) {
         const p = membres[i]; this.lieux[i].set(x, this.stalles[i].y, z); p.ex.placer(x, this.stalles[i].y, z, cap)
-        if (p.piece.clips.length) p.ex.jouer(marche ? 'marche' : 'repos')
+        if (p.piece.clips.length) p.ex.jouer(marche ? 'marche' : (this.peigne > 0 || this.halte > 0) && p.piece.clips.some(c => c.nom === 'controle') ? 'controle' : 'repos')
         const o = this.obstacles[i]; o.x = x; o.z = z; o.y = this.dehors ? this.stalles[i].y : -999
       },
       avancer(dt: number) {
@@ -332,7 +412,7 @@ export default {
       if (g === 'balle_rendre') lacher()
       if (g === 'balle_monter') { hisse = .01; son('verin_course', L.collier); guetteur?.regarder(J.pos); org.hisse(temoins()); vider(); porterNouvelles(); lacher() }
       if (g === 'devisser' || g === 'revisser') son('cliquet', J.pos)
-      if (g === 'dent_sceller') { son('tampon', L.maison); lirePlan() }
+      if (g === 'dent_sceller') { son('tampon', L.maison); lirePlan(); for (const p of sceaux) { p.ex.cadence = 1; p.ex.ta = 0 } }
     }
     const desabonner = [
       jeu.bus.sur('agir', (c: Cible) => {
@@ -391,6 +471,7 @@ export default {
       if (org.mesure !== soir) { soir = org.mesure; if (soir) convoquer(); else congedier() }
       if (soir && jeu.jour.heure >= 22 && fideles.length) congedier()
       for (const c of colliers) c.ex.visible = !org.scelle
+      regler()
       const clip = e.brasArrete ? 'froid' : org.demiNuit ? 'repos' : tourne > 0 ? 'parle' : 'travail'
       if (tierce && clip !== clipTierce) { clipTierce = clip; tierce.jouer(clip) }
       // la loge salue d'un coup mat ; une plaque à la poitrine la fait taire
@@ -472,6 +553,7 @@ export default {
           for (let i = 0; i < volets.length; i++) { const v = volets[i]; v.y += ((basses ? 1.45 : 2.7) - v.y) * Math.min(1, dt * (6 - i * .6)); v.e.placer(-54.7 + i * 1.4, v.y, 48.09, 0) }
           ouverture += ((org.demiNuit ? .55 : .06) - ouverture) * Math.min(1, dt * 1.5)
           for (const m of mors) { decal.makeRotationZ(m.s * ouverture); decal.setPosition(35 + m.s * .12, 6.45, -30.35); m.e.matrice(decal) }
+          pince?.ex.jouer(org.demiNuit ? 'ouvre' : 'ferme')
           // à la soufflerie, la balle haute dit que le collier est ouvert
           yLocal += ((org.collierOuvert ? 3 : L.soufflerie.y) - yLocal) * Math.min(1, dt * .8)
           balleLocal.visible = e.porte !== 'balle'; balleLocal.placer(-69.9, yLocal, 42.6, Math.PI / 2)
@@ -480,10 +562,15 @@ export default {
           balleCollier.visible = org.scelle || hisse > 0
           if (balleCollier.visible) balleCollier.placer(L.collier.x + .5, L.collier.y + (org.scelle ? 0 : hisse * 4.3), L.collier.z, 0)
         }
+        for (const p of portes) if (p.loc && p.e.visible) p.e.avancer(dt)
         habiller()
-        if (dentDelegue && delegue) { const a = delegue; dentDelegue.visible = e.porte !== 'dent'; dentDelegue.placer(a.pos.x + Math.sin(a.cap) * .22, a.pos.y + 1.2, a.pos.z + Math.cos(a.cap) * .22, a.cap) }
+        if (dentDelegue && delegue) { const a = delegue; dentDelegue.visible = e.porte !== 'dent'; const dx = a.pos.x + Math.sin(a.cap) * .22, dz = a.pos.z + Math.cos(a.cap) * .22; if (calDent) { dentM.makeRotationY(a.cap).setPosition(dx, a.pos.y + 1.2, dz).multiply(calDent); dentDelegue.matrice(dentM) } else dentDelegue.placer(dx, a.pos.y + 1.2, dz, a.cap) }
       },
       fermer() {
+        // la règle et le collier retrouvent leur état de pièce
+        if (rail) { rail.set(neuf!); regle!.mouvement!.needsUpdate = true }
+        if (!jetsPoses) mondeJ.jets.push(...jetsOuverts)
+        for (const p of sceaux) p.ex.cadence = 1
         for (const f of desabonner) f(); for (const f of retraits) f(); congedier(); lacher()
         const obstacles = (foule as unknown as { obstacles?: object[] } | undefined)?.obstacles
         if (obstacles) for (const o of haie.obstacles) { const i = obstacles.indexOf(o); if (i >= 0) obstacles.splice(i, 1) }

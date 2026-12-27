@@ -7,6 +7,8 @@ import type { Acteur, Sequences } from '../noyau/services'
 import type { Piece } from '../rendu/piece'
 import type { Exemplaire } from '../rendu/lots'
 import type { Source } from '../rendu/moteur'
+import { creerPrise, main, type Cote } from '../monde/pieces-outils'
+import { PELLE_AU_BRAS } from '../monde/pieces-citees'
 import { Fabrique } from '../rendu/fabrique'
 import { FOYERS, point } from '../monde/plan'
 import { plan as quartier } from '../monde/chargeur'
@@ -83,6 +85,8 @@ class Lecteur {
     const m = new Map<string, { piece: Piece; echelle: number }>()
     for (const [n, d] of Object.entries(s.acteurs ?? {})) {
       for (const x of [d.si_absent, (d.pos as any)?.p]) if (x) await this.piece(x)
+      // un accessoire à la fois « piece » et « boites » : la pièce si son .bin est là, les boîtes sinon
+      if (d.boites && d.piece) { const p = await this.piece(d.piece); if (!this.absente(d.piece)) { m.set(n, { piece: p, echelle: d.echelle ?? 1 }); continue } }
       if (d.boites || d.texte) { m.set(n, { piece: this.fabriquer(`seq:${id}:${n}`, d.boites ?? lettres(d.texte!, d.corps ?? .1, d.mat ?? 40, d.relief)), echelle: d.echelle ?? 1 }); continue }
       if ((d as any).volets || !d.piece) continue
       let p = await this.piece(d.piece), echelle = d.echelle ?? 1
@@ -215,6 +219,12 @@ class Lecteur {
     const M = this.mat, T = this.mat2
     if (f.def.tenu) {
       const h = this.acteurs.get(f.def.tenu[0]); if (!h) return
+      // une vraie pièce se tient par sa prise, à la main du porteur ; sa pelle au bras suffit à qui en a une
+      if (f.def.piece && f.piece.nom === f.def.piece) {
+        if (f.def.piece === 'pelle_charbon' && h.piece.os.some(o => PELLE_AU_BRAS.includes(o.nom))) { f.ex.visible = false; return }
+        const cote: Cote | null = /main_-1|poignet_D/.test(f.def.tenu[1]) ? 'droite' : /main_1|poignet_G/.test(f.def.tenu[1]) ? 'gauche' : null
+        if (cote && main(h.piece, cote)) { this.matriceDe(h, M); this.prendre(f.ex, h.ex, M, cote, f.def.piece === 'pelle_charbon'); f.pos.set(f.ex.cx, f.ex.cy, f.ex.cz); return }
+      }
       const p = h.piece, b = p.os.findIndex(o => new RegExp(`^(${f.def.tenu![1]})$`).test(o.nom)), c = h.ex.a
       this.matriceDe(h, M)
       if (b >= 0 && p.matrices && c) { this.m4(p.matrices, (1 + c.debut + Math.min(c.images - 1, Math.floor(h.ex.ta * c.ips))) * p.os.length * 12 + b * 12, T); M.multiply(T).multiply(T.makeTranslation(p.os[b].pos[0], p.os[b].pos[1], p.os[b].pos[2])) }
@@ -224,6 +234,7 @@ class Lecteur {
     if (f.angle) M.multiply(T.makeRotationAxis(AXE[f.axe], f.angle))
     f.ex.matrice(M)
   }
+  private prendre = creerPrise()
   private mat = new THREE.Matrix4(); private mat2 = new THREE.Matrix4(); private q = new THREE.Quaternion()
   private matriceDe(f: Figurant, M: THREE.Matrix4) { return M.compose(f.pos, this.q.setFromAxisAngle(HAUT, f.cap), f.echelle) }
 

@@ -6,6 +6,8 @@ import type { Jeu } from '../noyau/jeu'
 import type { Definition } from '../noyau/modules'
 import type { Acteur, Corps } from '../noyau/services'
 import type { Pose } from './chargeur'
+import { deco, vraie } from './pieces-outils.ts'
+import type { OutilsMain } from '../joueur/outils-main.module.ts'
 import { Fabrique } from '../rendu/fabrique.ts'
 import { idMatiere } from '../rendu/matieres.ts'
 import { Affichage, type Atlas, type Vignette } from './pancartes.ts'
@@ -113,8 +115,13 @@ export default {
     const V = (x: number, z: number) => new THREE.Vector3(x, sol(x, z), z)
 
     for (const p of pieces()) monde.pieces.set(p.nom, p)
+    // les vraies pièces à la place des volumes, à l'échelle du volume remplacé ; sans leur .bin, le volume reste.
+    // Posées sans leurs ancres : ces marchandises sont un décor, l'étal et le dépôt portent les gestes.
+    const REELLES: Record<string, [string, number]> = { marche_houille: ['seau_charbon', 1], marche_huile: ['burette', .6], marche_caisse: ['caisse_fer', .68], marche_colis: ['caisse_fer', .4] }
+    const vraies = new Map<string, [string, number]>()
+    for (const [volume, [nom, e]] of Object.entries(REELLES)) { const p = await vraie(monde, nom); if (p) vraies.set(volume, [deco(monde, p), e]) }
     const miennes: Pose[] = []
-    const poser = (p: string, x: number, y: number, z: number, l = 0, e = 1) => { const o = monde.poser({ p, x, y, z, l, e }); o.ex.fixe = false; miennes.push(o); return o }
+    const poser = (p: string, x: number, y: number, z: number, l = 0, e = 1) => { const v = vraies.get(p); if (v) { p = v[0]; e *= v[1] } const o = monde.poser({ p, x, y, z, l, e }); o.ex.fixe = false; miennes.push(o); return o }
 
     // ----- où se tiennent les étals -----
     // un bâtiment encore en volume de secours est plein : un étal placé dedans ne se rejoint pas
@@ -161,7 +168,7 @@ export default {
         for (let i = 0; i < parBien; i++) {
           const u = p.biens.length > 1 ? -.56 + rang * (1.12 / Math.max(1, n - 1)) + (i % 2) * .1 - .05 : -.54 + (i % 4) * .36
           const w = (p.biens.length > 1 ? Math.floor(i / 2) * .2 - .1 : Math.floor(i / 4) * .26 - .13) - etage * .18
-          const o = poser(`marche_${id}`, p.etal.x + p.t.x * u + p.f.x * w, p.etal.y + .79, p.etal.z + p.t.z * u + p.f.z * w, cap + ((i * 37 + k * 11) % 21) - 10)
+          const o = poser(`marche_${id}`, p.etal.x + p.t.x * u + p.f.x * w, p.etal.y + .79, p.etal.z + p.t.z * u + p.f.z * w, cap + ((i * 37 + k * 11) % 21) - 10, id === 'houille' && vraies.has('marche_houille') ? .6 : 1)
           p.articles.push(o)
         }
       })
@@ -172,7 +179,8 @@ export default {
     const quai = V(lq.x, lq.z), pelle = V(lq.x + 2.6, lq.z), depot = V(ld.x, ld.z), livraison = V(lc.x, lc.z)
     const tas: Pose[] = [], colisQuai: Pose[] = []
     for (let i = 0; i < 30; i++) { const e = i < 18 ? 0 : i < 26 ? 1 : 2, k = i - [0, 18, 26][e], large = [6, 4, 2][e]; tas.push(poser('marche_houille', quai.x + 1.4 + (k % large) * .3 + e * .15, quai.y + e * .3, quai.z + .55 + Math.floor(k / large) * .3 + e * .1, (i * 47) % 90)) }
-    for (let i = 0; i < 10; i++) colisQuai.push(poser('marche_caisse', quai.x - 1.1 - (i % 3) * .68 - (i >= 6 ? .34 : 0), quai.y + (i < 6 ? Math.floor(i / 3) * .43 : .86), quai.z + .7, ((i * 29) % 13) - 6))
+    const haut = vraies.has('marche_caisse') ? .55 * .68 : .43
+    for (let i = 0; i < 10; i++) colisQuai.push(poser('marche_caisse', quai.x - 1.1 - (i % 3) * .68 - (i >= 6 ? .34 : 0), quai.y + (i < 6 ? Math.floor(i / 3) : 2) * haut, quai.z + .7, ((i * 29) % 13) - 6))
 
     // ----- le tableau des cours -----
     await chargerPolices(jeu.r.base + 'polices/').catch(() => console.warn('polices des cours absentes'))
@@ -322,11 +330,12 @@ export default {
       const j = jeu.joueur, libre = j.bloque
       j.bloque = true; j.vitesse = 0
       const g = ['pelleter', 'travail'].find(k => j.ex.lot.piece.clips.some(c => c.nom === k)); j.geste = g ?? null
+      if (nom === 'Pelleter') (jeu.services as { outilsMain?: OutilsMain }).outilsMain?.tenir('pelle_charbon')
       tache = { nom, reste: s, duree: s, depart: j.pos.clone(), fin, son: bruit, tic: 0, libre }; pct = -1
     }
     const finTache = (abandon: boolean) => {
       const t = tache; if (!t) return
-      tache = null; const j = jeu.joueur; j.bloque = t.libre; j.geste = null; jeu.services.ihm?.invite(null)
+      tache = null; (jeu.services as { outilsMain?: OutilsMain }).outilsMain?.tenir(''); const j = jeu.joueur; j.bloque = t.libre; j.geste = null; jeu.services.ihm?.invite(null)
       if (!abandon) t.fin()
     }
     const pelleter = () => {
@@ -600,7 +609,7 @@ export default {
         if (charge?.pose) {
           // la caisse tient sur le dos, et la porter se paie à la distance
           const sx = Math.sin(j.cap), cz = Math.cos(j.cap), m = Math.hypot(p.x - charge.pose.p.x - sx * .38, p.z - charge.pose.p.z - cz * .38)
-          charge.pose.ex.placer(p.x - sx * .38, p.y + .95, p.z - cz * .38, j.cap)
+          charge.pose.ex.placer(p.x - sx * .38, p.y + .95, p.z - cz * .38, j.cap, charge.pose.p.e)
           if (m > 0 && m < 1 && c) { const total = T.portage.depense_injection * charge.kg / 100, q = Math.min(total - charge.paye, total * m / charge.dist); if (q > 0) { charge.paye += q; c.vapeur = Math.max(0, c.vapeur - q) } }
           charge.pose.p.x = p.x - sx * .38; charge.pose.p.z = p.z - cz * .38
         }
