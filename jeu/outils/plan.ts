@@ -9,7 +9,7 @@ interface P { p: string; x: number; y: number; z: number; l?: number; e?: number
 const L: P[] = [], met = (p: string, x: number, y: number, z: number, l = 0, o: Partial<P> = {}) => { L.push({ p, x: +x.toFixed(3), y: +y.toFixed(3), z: +z.toFixed(3), l, ...o }) }
 let gr = 417; const al = () => (gr = (gr * 16807) % 2147483647) / 2147483647, S = [-1, 1], N = 0, SUD = 0, NORD = 180, EST = 90, OUEST = -90, H = 25.2
 // un poste pour 18 inscrits (K-P06) : treize en tout, celui de Mathurine compris
-const POSTES: [number, number, number, number, number, string][] = [[30.4, 0, -30.55, SUD, 2, 'poste de la coulerie'], [-65.45, 0, -8, OUEST, 0, 'poste du Gel'], [12, 0, 47.9, SUD, 4, 'poste du quai'], [12, H, -29.9, SUD, 5, 'poste du belvédère'], [-50, 0, 4.75, NORD, 0, 'poste du dépôt'], [63.5, 0, -4.75, SUD, 0, 'poste des bains'], [-8.05, 0, -44, EST, 1, 'poste de la Gueuse'], [-8.05, 0, 19.5, EST, 1, 'poste des Cornues'], [-13.2, 0, -30.55, SUD, 2, 'poste des Cames'], [-26, 0, 30.55, NORD, 3, 'poste des entrepôts'], [52, 0, 30.55, NORD, 3, 'poste du Puisard'], [-46, H, 27.9, NORD, 5, 'poste du Midi']]
+const POSTES: [number, number, number, number, number, string][] = [[30.4, 0, -30.55, SUD, 2, 'poste de la coulerie'], [-65.45, 0, -8, OUEST, 0, 'poste du Gel'], [12, 0, 47.9, SUD, 4, 'poste du quai'], [12, H, -29.9, SUD, 5, 'poste du belvédère'], [-50, 0, 4.75, NORD, 0, 'poste du dépôt'], [63.5, 0, -4.75, SUD, 0, 'poste des bains'], [-8.05, 0, -44, EST, 1, 'poste de la Gueuse'], [-8.05, 0, 19.5, EST, 1, 'poste des Cornues'], [-13.2, 0, -30.55, SUD, 2, 'poste des Cames'], [-26, 0, 30.55, NORD, 3, 'poste des entrepôts'], [52, 0, 30.55, NORD, 3, 'poste du Puisard'], [-40.2, H, 27.9, NORD, 5, 'poste du Midi']]
 // --- sols
 met('sol_carrefour', 0, 0, 0); for (const s of S) for (let k = 0; k < 6; k++) met('sol_tram', s * (14 + 12 * k), 0, 0, k % 2 ? 180 : 0)
 for (const s of S) for (let k = 0; k < 4; k++) met('sol_chaussee', 0, 0, s * (10.8 + 12 * k), k % 2 ? 180 : 0)
@@ -23,17 +23,19 @@ gab.sol_fond = { genre: 'structure', dims: [360, 180, .3] }; met('sol_fond', 0, 
 // le quai se poursuit au-delà des viaducs, son parapet avec lui
 for (const s of S) for (const k of [4, 5, 6]) met('quai_mur', s * (k * 24 - 4), 0, 52.8, SUD)
 // --- bâtiments
-const B: [string, number, number, number][] = [['magasin_pieces', -20, -4.8, SUD], ['taverne', -41.6, -4.8, SUD], ['depot_tram', -57.4, -4.8, SUD], ['forge', 20, -4.8, SUD], ['dynamo', 44, -4.8, SUD], ['bains', 59.8, -4.8, SUD], ['guichet', -20, 4.8, NORD], ['greffeur', -41.6, 4.8, NORD], ['immeuble_a', -57.4, 4.8, NORD], ['montee', 20, 4.8, NORD], ['poste_vannes', 41.6, 4.8, NORD], ['immeuble_b', 57.4, 4.8, NORD], ['ecole_cames', -17.6, -30.6, SUD], ['immeuble_c', -36.9, -30.7, SUD], ['depot_charbon', -56.3, -30.6, SUD], ['coulerie', 20, -30.6, SUD], ['immeuble_a', 40.6, -30.6, SUD], ['immeuble_b', 57.8, -30.6, SUD], ['entrepot_quai', -22.4, 48, SUD], ['entrepot_quai', -51.2, 48, SUD], ['entrepot_quai', 22.4, 48, SUD], ['entrepot_quai', 51.2, 48, SUD], ['nef_coque', 0, -52.8, SUD]]
+// cinquième valeur : échelle. Les rangées sont bloquées (files des rues de bout à un bout, venelle de l'autre) : le voisin du bout
+// de rangée est réduit de 1,5 à 4 % plutôt que laissé à travers le mur d'à côté
+const B: [string, number, number, number, number?][] = [['magasin_pieces', -20, -4.8, SUD], ['taverne', -41.6, -4.8, SUD], ['depot_tram', -57.4, -4.8, SUD, .965], ['forge', 20, -4.8, SUD], ['dynamo', 43.79, -4.8, SUD, .979], ['bains', 59.8, -4.8, SUD], ['guichet', -20, 4.8, NORD], ['greffeur', -41.6, 4.8, NORD], ['immeuble_a', -57.4, 4.8, NORD, .96], ['montee', 20, 4.8, NORD], ['poste_vannes', 41.05, 4.8, NORD], ['immeuble_b', 57.4, 4.8, NORD], ['ecole_cames', -17.6, -30.6, SUD], ['immeuble_c', -36.95, -30.7, SUD, .985], ['depot_charbon', -56.3, -30.6, SUD], ['coulerie', 19.85, -30.6, SUD], ['immeuble_a', 40.6, -30.6, SUD], ['immeuble_b', 57.8, -30.6, SUD], ['entrepot_quai', -22.4, 48, SUD], ['entrepot_quai', -51.2, 48, SUD], ['entrepot_quai', 22.4, 48, SUD], ['entrepot_quai', 51.2, 48, SUD], ['nef_coque', 0, -52.8, SUD]]
 // les files des rues de bout passent à |x| = 67,3 (monde/trafic.ts) : aucun bâtiment ne dépasse 66,4, mesuré sur la pièce fabriquée
 const emprise = (p: string): [number, number] => { const f = R + `jeu/public/pieces/${p}.bin`; if (!fs.existsSync(f)) return [-gab[p].dims[0] / 2, gab[p].dims[0] / 2]; const b = zlib.inflateRawSync(fs.readFileSync(f)), j = JSON.parse(b.subarray(4, 4 + b.readUInt32LE(0)).toString()); return [j.min[0], j.max[0]] }
-for (const [p, x, z, l] of B) { const [a, b] = emprise(p), [g, d] = l === NORD ? [-b, -a] : [a, b]; met(p, Math.max(-66.4 - g, Math.min(66.4 - d, x)), 0, z, l) }
+for (const [p, x, z, l, e = 1] of B) { const [a, b] = emprise(p).map(v => v * e), [g, d] = l === NORD ? [-b, -a] : [a, b]; met(p, Math.max(-66.4 - g, Math.min(66.4 - d, x)), 0, z, l, e === 1 ? {} : { e }) }
 for (const s of S) for (let k = 0; k < 5; k++) met('chaudiere', s * 7, 0, -52.8 - 5.2 - 8.1 * k, s > 0 ? OUEST : EST, { o: { rang: (s > 0 ? 6 : 1) + k } })
 for (const s of S) { met('viaduc_arche', s * 76, 0, 0, s > 0 ? OUEST : EST); for (const z of [-15, -29, -43, 15, 29, 43]) met(z % 2 && Math.abs(z) < 40 ? 'immeuble_c' : 'immeuble_b', s * 72, 0, z * (Math.abs(z) === 29 ? 1.36 : Math.abs(z) === 43 ? 1.345 : 1.32), s > 0 ? OUEST : EST) }
 // --- Presses
 for (const s of S) for (const t of S) for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) { if (s > 0 && t < 0 && j < 2) continue; if (s > 0 && t > 0 && i < 2 && j < 2) continue; met('plancher_presses', s * (14 + 12 * i), H, t * (10.8 + 12 * j), 90 * ((i + j) % 4)) }
 met('belvedere', 37, H, -4.8, SUD); met('presses_alcoves', 26, H, -30.2, SUD); met('presses_atelier', 54, H, -30.2, SUD); met('presses_atelier', -54, H, 28, NORD); met('presses_logis', -52, H, -30.5, SUD); met('presses_logis', -24, H, -34, SUD); met('presses_logis', 50, H, 30, NORD); met('presses_logis', -22, H, 30, NORD); met('gare_aerienne', -30, H, -8.4, SUD)
-for (const z of [-20, -40, 20, 40]) met('passerelle_large', 0, H, z, 0); for (const x of [-33.2, -56, 38, 60]) met('passerelle_rue', x, H, 0, EST); for (const x of [33.2, -49]) met('passerelle_rue', x, 7.2, 0, EST)
-for (const [x, z] of [[-6.4, -20], [6.4, -40], [6.4, 20], [-6.4, 40]]) met('pilier_quatre_pieux', x, 0, z, 0)
+for (const z of [-21.05, -40, 20, 40]) met('passerelle_large', 0, H, z, 0); for (const x of [-33.2, -56, 38, 60]) met('passerelle_rue', x, H, 0, EST); for (const x of [33.2, -49]) met('passerelle_rue', x, 7.2, 0, EST)
+for (const [x, z] of [[-6.4, -19.6], [6.4, -40], [6.4, 20], [-6.4, 40]]) met('pilier_quatre_pieux', x, 0, z, 0)
 for (let k = -6; k <= 6; k++) met('rail_aerien', k * 12, H, -17, 0)
 // --- vapeur
 // les jambes des portiques restent hors des files des rues transversales (z = ±27 et ±28,7) : les tronçons qui les
@@ -72,11 +74,28 @@ const RETOUCHES: [string, number, number, Partial<P> | null][] = [
   ['coffre_cendre', 24.2, -4.2, { z: -4.45 }], ['coffre_cendre', -52, 4.2, { z: 4.45 }], ['chariot', -38, -4, { x: -39.8, z: -4.55, l: 0 }], ['wagonnet', 4, -48, { x: 6.6 }], ['tas_charbon', -63, 49.3, { z: 51.3 }],
   ['reverbere', -7.35, -19, { x: -6.75, z: -17.4 }], ['reverbere', 7.35, -11, null], ['reverbere', 7.35, 17, { x: 8.35 }], ['reverbere', 7.35, 35, { x: 8.35, z: 30.3 }], ['reverbere', 7.35, -30.9, null], ['tuyaux_empiles', -40, 31.4, { z: 30.4 }], ['lanterne_du_seuil', 53.4, -30.55, { x: 53.2, z: -30.6 }],
   // hors du gabarit des véhicules (rouleurs sur la ceinture, péniche, rame)
-  ['bascule_publique', 0, 34.8, { z: 35.6 }], ['lierre_montant', -8, -40.8, { z: -41.6 }], ['borne_garde', 53.4, -4.55, { x: 52.4 }], ['filtreur', 16.8, 62.8, { z: 62.45 }], ['citerne_toit', -60, -20, { z: -20.45 }],
+  ['bascule_publique', 0, 34.8, { z: 35.6 }], ['borne_garde', 53.4, -4.55, { x: 52.4 }], ['filtreur', 16.8, 62.8, { z: 62.45 }], ['citerne_toit', -60, -20, { z: -21.35 }],
   ['reverbere', -14, 7, { z: 8.1 }], ['reverbere', -40, 7, { z: 8.1 }], ['reverbere', 40, 7, { z: 8.1 }], ['reverbere', 60, 7, { z: 8.1 }], ['reverbere', -14, -7, { z: -8.1 }], ['reverbere', -48, -7, { z: -8.1 }],
   ['borne_remontage', 35.6, -4.4, { x: 38.4 }], ['borne_garde', 35.6, -4.55, { x: 39.8 }], ['poste_commun', 12, 47.9, { x: 10.4, z: 48.5 }], ['seau_charbon', -63.92, -25.1, null], ['caisse_fer', -35.92, -25.13, null], ['etal_huile', 44, 25.3, { x: 40.2 }],
-  // derrière le viaduc : sorties des volumes d'attente qui les enfermaient
-  ['sceau_des_trente_et_un', -75.2, 15.6, { x: -70.7, z: 17.6 }], ['plaque_sans_visage', -79, 32.4, { x: -71.4, y: 0 }],
+  // derrière le viaduc : sortie du volume d'attente qui l'enfermait (le sceau, lui, est chez lui dans la salle de la Grille)
+  ['plaque_sans_visage', -79, 32.4, { x: -71.4, y: 0 }],
+  // la presse à paquets : devant le mur de l'entrepôt, plus dedans (marche.json place son guichet en conséquence)
+  ['presse_a_paquets', 11, 53, { z: 54.5 }],
+  // cuves hors des logis ; la modelerie serrée par ses deux voisines : elles s'écartent (organisations.json suit)
+  ['citerne_toit', -14, -44, { x: -11.7 }], ['citerne_toit', 40, 40, { x: 37.6 }],
+  ['maison_de_la_grille', -72, 15.6, { z: 15.48 }], ['sceau_des_trente_et_un', -75.2, 15.6, { z: 15.48 }], ['soufflerie_de_laitier', -72, 41, { z: 41.2 }], ['damase_contretemps', -75, 38.2, { z: 38.4 }],
+  // loge et agence poussées à l'est avec la coulerie retirée d'autant ; l'agence reste en deçà de la file de bout
+  ['loge_des_bras', 40.6, -30.6, { x: 40.65 }], ['ernestine_la_goutte', 40.6, -36.2, { x: 40.65 }], ['bras_de_forge', 37.3, -36.2, { x: 37.35 }], ['bras_de_forge', 43.9, -36.2, { x: 43.95 }],
+  ['agence_matricules', 57.8, -30.6, { x: 57.56 }], ['guichetier_a_tiroirs', 60.7, -30.6, { x: 60.46 }], ['lanterne_du_seuil', 53.2, -30.6, { x: 52.96 }],
+  ['lanterne_du_seuil', 9.4, -30.6, { x: 9.25 }], ['cadre_affiche', 8.05, -44, { x: 7.9 }],
+  // fond de décor derrière les viaducs : les quatre immeubles d'angle ne se rentrent plus dedans
+  ['immeuble_b', -72, -57.835, { z: -58.95 }], ['immeuble_b', 72, -57.835, { z: -58.95 }], ['immeuble_c', 72, 39.44, { z: 38.8 }],
+  // ce qui était sur les façades déplacées ou réduites suit ; les portes réduites sont dégagées
+  ['cadre_affiche', 37.2, 4.76, { x: 36.65 }], ['cadre_affiche', 48.2, -4.74, { x: 47.9 }], ['borne_garde', -53.4, -4.55, { x: -51.6 }], ['coffre_cendre', -52, 4.45, { x: -51.3 }],
+  // les phalènes livrées sont plaquées, dos au mur : chacune sur la surface qui la porte, avec sa mousse
+  ['phalene_a_chaleur', -34.36, 11.1, { x: -34.397, z: 8.2 }], ['phalene_a_chaleur', -34.36, 11.6, { x: -34.397, z: 8.65 }], ['phalene_a_chaleur', -7.96, -36.2, { x: -8.297 }], ['phalene_a_chaleur', -7.96, -36.7, { x: -8.062 }], ['phalene_a_chaleur', -7.96, -37.1, { x: -8.157 }], ['phalene_a_chaleur', 34.36, -12.4, { x: 34.389 }],
+  // hors de la porte latérale de l'école ; le lierre rejoint son courant (z -40.2)
+  ['lierre_montant', -8, -40.8, { z: -40.9 }],
 ]
 for (const [p, x, z, n] of RETOUCHES) { const t = L.filter(w => w.p === p && Math.abs(w.x - x) < .3 && Math.abs(w.z - z) < .3); if (!t.length) console.log('retouche sans objet :', p, x, z); for (const w of t) { if (n) Object.assign(w, n); else L.splice(L.indexOf(w), 1) } }
 // --- pièces livrées qu'aucun module ne pose : chacune à son métier
@@ -86,6 +105,31 @@ met('enseigne_potence', -44.8, 3.2, -4.66, SUD); met('enseigne_potence', -44, 3,
 met('escalier_u', -61.47, H, -31.8, OUEST); met('escalier_u', 59.47, H, 31.3, EST)
 met('batterie', -4, 0, 47.6, SUD); met('batterie', -66, 0, -6.4, OUEST); met('batterie', 48, 0, -4.3, SUD)
 met('ramoneur', -30, H, -32, EST); for (const x of [9.2, 14, 18.8]) met('main_courante', x, 0, 57.6, SUD)
+// --- pièces posées sur l'ancre que leur voisin livré leur réserve : elles suivent la façade si elle est refaite
+const tete = (p: string) => { const b = zlib.inflateRawSync(fs.readFileSync(R + `jeu/public/pieces/${p}.bin`)); return JSON.parse(b.subarray(4, 4 + b.readUInt32LE(0)).toString()) }
+const ancres = (p: string, f: (a: any) => boolean) => { const w = L.find(w => w.p === p)!, a = (w.l ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), e = w.e ?? 1; return (tete(p).ancres as any[]).filter(f).map(k => ({ x: w.x + e * (c * k.pos[0] + s * k.pos[2]), y: w.y + e * k.pos[1], z: w.z + e * (c * k.pos[2] - s * k.pos[0]), l: w.l ?? 0, a: k })) }
+// les deux cabines de la Montée : l'une attend en bas, l'autre en haut
+for (const c of ancres('montee', a => a.genre === 'ascenseur' && a.depart)) met('ascenseur', c.x, c.y, c.z, c.l)
+// la pince du syndicat, sous le bout de la poutre de la loge (celle des Presses, plus haut, reste en façade)
+{ const [k] = ancres('loge_des_bras', a => a.genre === 'accroche' && a.sorte === 'pince'), i = L.findIndex(w => w.p === 'pince_ouverte' && w.y < 10); if (k) Object.assign(L[i], { x: +k.x.toFixed(3), y: +k.y.toFixed(3), z: +k.z.toFixed(3) }) }
+// la Dame-pendule en visite : au garde-corps du belvédère, face au puits du carrefour
+met('dame_pendule', 23.6, H, -5.7, SUD)
+// le Bras de poutre de la Nef II : sa travée de rail sous la traverse de la coque (13,9 m à z = -70,4) ; il dépose côté
+// est, le tronçon de conduite pend au-dessus du cheminement, hors de la voie du convoi (|x| < 1,3)
+met('bras_de_poutre', .6, +(13.9 - .52).toFixed(2), -70.4, SUD)
+// le Chœur des têtes : hors du chemin, au bout de la rue du Gel, contre le dernier immeuble derrière le viaduc
+met('choeur_des_tetes', -69.4, 0, -52, EST)
+// deux araignées tireuses de fil au pied des bocaux de la dynamo : là où les bobinages grillés se ramassent
+met('araignee', 47.25, 0, -3.55, 70); met('araignee', 48.8, 0, -3.6, -40)
+// un petit tas de charbon à la gauche de chaque chauffeur de la Nef II (deux par façade), là où la pelle plonge
+for (const s of S) for (let k = 0; k < 5; k++) for (const d of [0, s > 0 ? 1.7 : -1.7]) met('tas_charbon', s * 6.22, 0, +(-58 - 8.1 * k + d - s * .92).toFixed(2), s > 0 ? 295 : 115, { e: .4 })
+// le lierre et ce qui le suit se règlent sur les murs : venelles, et dos de l'immeuble du Gel (sa porte reste libre)
+for (const w of L) {
+  const venelle = /^(lierre_|mousse_|nichoir_|phalene_)/.test(w.p)
+  if (venelle && w.x > 33.9 && w.x < 34.6 && w.z > 0) w.x = +(w.x - .55).toFixed(3)
+  if (venelle && Math.abs(w.z - 24.6) < .1 && w.x < -55) Object.assign(w, { x: +(w.x + 1.35).toFixed(3), z: +(w.z - .79).toFixed(3) })
+  if (w.p === 'banc_veine' && Math.abs(w.x - 38.2) < .1) w.x = 37.65
+}
 // --- lointains
 for (let i = 0; i < 7; i++) { const a = (-90 + (i - 3) * 27) * Math.PI / 180, d = 150; met('cheminee_mere', d * Math.cos(a) * 1.15, -2, -250 + d * Math.sin(a) * .9, i * 51) }
 for (let i = 0; i < 26; i++) { const a = i / 26 * 2 * Math.PI + .1, d = 165 + 95 * al(); const x = d * Math.cos(a), z = d * Math.sin(a); if (z < -90 && Math.abs(x) < 120) continue; met('silhouette_quartier', x, -4 - 14 * al(), z, 90 * Math.floor(al() * 4) + 20 * al(), { e: .8 + .7 * al() }) }
@@ -104,7 +148,7 @@ ligne([[-V, 0, -46], [-2.6, 0, -53], [-2.6, 0, -98]], 7, 'chaussee', 3); ligne([
 { // Presses
   const Q = 10.31
   ligne([[Q, H, -7], [64, H, -7]], 6); ligne([[Q, H, -26], [64, H, -26]], 6); for (const x of [Q, 38, 64]) ligne([[x, H, -7], [x, H, -26]], 6); ligne([[38, H, -26], [39.8, H, -30], [39.8, H, -46]], 6); ligne([[-Q, H, -26], [-64, H, -26]], 6); ligne([[-Q, H, -7.35], [-64, H, -7.35]], 6); for (const x of [-Q, -46, -64]) ligne([[x, H, -7.35], [x, H, -26]], 6); ligne([[-Q, H, 7.35], [-64, H, 7.35]], 6); ligne([[-Q, H, 26], [-64, H, 26]], 6); for (const x of [-Q, -36, -64]) ligne([[x, H, 7.35], [x, H, 26]], 6); ligne([[34.5, H, 7], [64, H, 7]], 6); ligne([[Q, H, 29.5], [34.5, H, 29.5], [40, H, 28.6], [64, H, 27]], 6); ligne([[34.5, H, 7], [34.5, H, 29.5]], 6)
-  for (const z of [-20, 20]) ligne([[-Q, H, z], [z > 0 ? 9 : Q, H, z]], 10, 'passerelle', 2.6); for (const x of [-33.2, -56, 38, 60]) ligne([[x, H, x < 0 ? -7.35 : -7], [x, H, x < 0 ? 7.35 : 7]], 7, 'passerelle', 1.2)
+  for (const z of [-21.05, 20]) ligne([[-Q, H, z], [z > 0 ? 9 : Q, H, z]], 10, 'passerelle', 2.6); for (const x of [-33.2, -56, 38, 60]) ligne([[x, H, x < 0 ? -7.35 : -7], [x, H, x < 0 ? 7.35 : 7]], 7, 'passerelle', 1.2)
   for (const y of [0]) void y; let a = proche(20, 0, 3.75); for (let k = 1; k <= 7; k++) { const b = noeud(k % 2 ? 14 : 26, 3.6 * k, k % 2 ? 9 : 9.5), c = noeud(k % 2 ? 26 : 14, 3.6 * k - 1.8, 14); lier(a, c, 'escalier', 2.2); lier(c, b, 'escalier', 2.2); a = b } lier(a, proche(34.5, H, 9), 'passerelle', 2)
   // raccords des lignes voisines
   nd.forEach((p, i) => nd.forEach((q, j) => { if (j > i && Math.abs(p.y - q.y) < .3 && ![p, q].some(n => n.y < 1 && Math.abs(n.z) > 2.5 && Math.abs(n.z) < 3.2) && Math.hypot(p.x - q.x, p.z - q.z) < 3.4) lier(i, j, 'trottoir', 1.6) })) }

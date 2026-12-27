@@ -1871,6 +1871,7 @@
      "lieu": "petite_poste",
      "fin": {
       "immobile": {
+       "abriter": "petite",
        "lieu": "petite_poste",
        "duree": 18,
        "rayon": 2.4

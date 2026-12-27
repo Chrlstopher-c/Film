@@ -722,7 +722,7 @@
      "pourquoi": "Purge de saison, six heures coupées (VIE-LOGIS) ; loyer non rendu.",
      "lignes": [
       {"texte": "AVIS DE COUPURE", "taille": 0.07, "police": "gothique", "couleur": "#9e2a1f"},
-      {"texte": "Capillaire 4-B, rue Basse", "taille": 0.03, "police": "condense_gras", "couleur": "#17130f"},
+      {"texte": "Capillaire 4-B, Trois-Marteaux", "taille": 0.03, "police": "condense_gras", "couleur": "#17130f"},
       {"texte": "", "taille": 0.01, "police": "gothique", "couleur": "#17130f", "filet": "simple"},
       {"texte": "an 94, fournée 8, jour 14", "taille": 0.03, "police": "serif", "couleur": "#17130f"},
       {"texte": "de 23 h à 5 h", "taille": 0.046, "police": "serif_gras", "couleur": "#17130f"},

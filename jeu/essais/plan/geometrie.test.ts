@@ -20,7 +20,10 @@ test('rien ne flotte ni ne s’enfonce', () => {
     if ((Math.abs(o.p.y) < .3 || Math.abs(o.p.y - 25.2) < .3) && s && s.y - bas > .09) R.push('enfoncé ' + nommer(o))
     if ((!s || bas - s.y > .05) && !touche(o, .08)) R.push('flottant ' + nommer(o))
   }
-  seulement(R, [[/flottant (peniche|filtreur)\(/, 'à l’eau']])
+  seulement(R, [
+    [/flottant (peniche|filtreur)\(/, 'à l’eau'],
+    [/enfoncé ascenseur\(/, 'la sous-caisse (42 cm) descend dans la fosse de la cage, sous le plancher de la cabine'],
+  ])
 })
 
 test('les pièces accrochées ont leur mur dans le dos', () => {
@@ -41,15 +44,15 @@ test('aucun objet ne disparaît dans un bâtiment', () => {
     [/^bras_de_forge\(.* dans loge_des_bras/, 'les bras travaillent dans la loge ouverte'],
     [/^haie_membre\(.* dans poste_de_la_haie/, 'les membres de la haie se rangent dans leur poste (volume d’attente)'],
     [/^poste_mathurine\(.* dans guichet/, 'le poste de la Mathurine est pris dans la façade du guichet'],
-    [/^phalene_a_chaleur\(.* dans dynamo/, 'collée à la façade chaude'],
     [/^damase_contretemps\(.* dans soufflerie_de_laitier/, 'à son poste dans la soufflerie'],
+    [/^sceau_des_trente_et_un\(.* dans maison_de_la_grille/, 'le sceau est dans la salle, derrière l’ancre « dent » de la pièce, et se voit par la porte'],
   ])
 })
 
 test('les objets ne se traversent pas', () => {
   const petits = poses.filter(o => !estSol(o.nom) && !estTendu(o.nom) && !bati(o) && o.piece.genre !== 'structure')
   seulement(chocs(petits, petits, .12).map(c => `${c.a.nom} × ${c.b.nom}`), [
-    [/^haie_membre × haie_membre$/, 'la haie est tressée'], [/^phalene_a_chaleur × phalene_a_chaleur$/, 'en essaim'],
+    [/^haie_membre × haie_membre$/, 'la haie est tressée'], 
   ])
 })
 
@@ -61,11 +64,7 @@ test('les portes s’ouvrent', () => {
     for (const b of dansBoite(c, new THREE.Vector3(.55, .8, .5), Math.atan2(d.x, d.z), b => b !== o && !estSol(b.nom))) R.push(`porte de ${o.nom}(${+o.p.x.toFixed(1)};${+o.p.z.toFixed(1)}) : ${b.nom}`)
   }
   seulement(R, [
-    [/magasin_pieces.* : pilier_quatre_pieux/, 'porte latérale à 17 cm du pilier : la pièce du Magasin est à revoir'],
-    [/immeuble_a.* : greffeur/, 'les deux façades se recouvrent de 1,1 m (porte haute)'],
-    [/immeuble_b\(-72;.* : immeuble_c/, 'fond de décor derrière le viaduc'],
     [/tour_tiede.* : lucien_trente_neuf/, 'Lucien attend à la porte'],
-    [/maison_de_la_grille.* : sceau/, 'le sceau est posé sur la porte'],
   ].filter(([r]) => livree('lucien_trente_neuf') || R.some(t => (r as RegExp).test(t))) as [RegExp, string][])
 })
 

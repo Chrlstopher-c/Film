@@ -166,14 +166,14 @@ export default {
     const pMors = lot('mors', F => { F.boite(0, -1.1, 0, .14, 1.1, .2, M.fer_noir, { usure: .5 }); F.boite(.06, -1.2, 0, .24, .12, .2, M.laiton) })
     // la vraie pince ouvre et ferme ses mors ; les deux volumes ne servent que sans elle
     await vraie(mondeJ, 'pince_ouverte')
-    const pince = mondeJ.poses.find(p => p.p.p === 'pince_ouverte' && !mondeJ.absentes.includes('pince_ouverte') && Math.abs(p.p.x - 35) < 1)
+    const pince = mondeJ.poses.find(p => p.p.p === 'pince_ouverte' && !mondeJ.absentes.includes('pince_ouverte') && p.p.y < 10)
     const mors = pince ? [] : [0, 1].map(i => { const e = ex(pMors); e.visible = true; return { e, s: i ? -1 : 1 } })
     let ouverture = .06
     // trois regards allumés de la modelerie, les soirs de mesure
     const pRegard = lot('regard', F => { F.boite(0, -.19, 0, .06, .38, .38, M.lampe) })
     const regards = [-1.6, 0, 1.6].map(z => ex(pRegard, -71.93, 3.6, D.lieux.modelerie[2] + z))
     // la balle de la soufflerie (haute : le collier est ouvert) et celle du collier
-    const balleLocal = ex(pBalle, -69.9, 3, 42.6, Math.PI / 2), balleCollier = ex(pBalle, L.collier.x, L.collier.y, L.collier.z)
+    const balleLocal = ex(pBalle, -69.9, 3, 42.8, Math.PI / 2), balleCollier = ex(pBalle, L.collier.x, L.collier.y, L.collier.z)
     let yLocal = 0, hisse = 0
     // les goupilles de la règle
     const pTige = lot('tige', F => { F.boite(0, 0, 0, .008, .05, .008, M.laiton); F.boite(0, .05, 0, .013, .014, .013, M.laiton) })
