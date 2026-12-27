@@ -13,7 +13,7 @@ def _crochet(L, T, h=16., plomb=True):
     if plomb: L.boite(3, 3.5, -3.6, 3.6, -h-13, -h-2, 'fer_blanc', T=T); _cy(L, T, (0,0,-h+4), (3.2,0,-h-2.5), .25, 'acier', 3); _r(L, [(1.5, 0), (1.5, .9)], (3.4, 0, -h-14), UX, 'fonte', 6, True, T)
 def _loin(L, T, g, k, pend=True):
     """bras, jambe ou tête des fonds de salle : mêmes articulations, deux fois moins de facettes"""
-    m, m2 = [str(x) for x in g.choice(PEAUX, 2, replace=False)]; O = (0,0,0); _cy(L, T, (0,0,2 if pend else -11), (0,0,-17), .9, 'acier', 3, bouts=False)
+    m, m2 = [str(x) for x in g.choice(PEAUX, 2, replace=False)]; O = (0,0,0); _cy(L, T, (0,0,2 if pend else -11), (0,0,-17), 2.2 if k == 't' else .9, 'acier', 3, bouts=False)
     if k != 't' and g.random() < .7: L.boite(.4, 1.2, -3.8, 3.8, -13.5, -2, 'fer_blanc', T=T)
     if k == 'b':
         q = V3((0, 0, -58)); d = V3((g.uniform(.05, .3), 0, -1)).normalized(); _r(L, [(4, -15), (10, -23), (5, -34)], O, UZ, m, 6, True, T); _r(L, [(5, -33), (7.2, -42), (4.4, -56)], O, UZ, m, 5, False, T); _cy(L, T, (0, -6, -58), (0, 6, -58), 5.2, 'bronze', 6); _r(L, [(3.6, 3), (5.6, 11), (3.2, 29)], q, d, m2, 5, False, T); _cy(L, T, (-7, 0, -40), q+d*22-UX*4, 1.4, 'acier_poli', 3, bouts=False)
@@ -75,7 +75,7 @@ def colosse(L, h=560.):
     I = Matrix(); B = lambda *a, **k: L.boite(*a, **k); R = lambda *a, **k: _r(L, *a, **k); O = (0,0,0)
     B(-9, 9, -26, 26, -34, 0, 'fer_noir'); R([(9, -34), (9, 34)], (0, 0, -20), UY, 'acier_poli', 10); R([(20, -46), (36, -52), (44, -74), (38, -98), (26, -104)], O, UZ, 'fonte', 16); R([(24, -50), (30, -47), (30, 47), (24, 50)], (0, 0, -78), UY, 'bronze', 16); R([(11, -56), (11, 56)], (0, 0, -78), UY, 'acier_poli', 10)
     R([(28, -104), (44, -122), (47, -150), (41, -205), (30, -252)], O, UZ, 'peinture_creme', 18); [R([(r, z-4), (r+2.4, z-3.4), (r+2.4, z+3.4), (r, z+4)], O, UZ, 'fer_noir', 18, False) for r, z in ((45.4, -128), (45.2, -166), (39.4, -212))]
-    for t in np.arange(10)*math.pi/5: d = V3((math.cos(t), math.sin(t), 0)); [L.rivets([d*r+UZ*z], d, 2.6, 'laiton_mat') for r, z in ((47.4, -128), (47.2, -166), (41.4, -212))]
+    for t in np.arange(8)*math.pi/4: d = V3((math.cos(t), math.sin(t), 0)); [L.rivets([d*r+UZ*z], d, 2.6, 'laiton_mat') for r, z in ((47.4, -128), (47.2, -166), (41.4, -212))]
     B(-20, 20, -49, -36, -158, -134, 'peinture_rouge'); R([(17, 0), (17, 5), (12, 6)], (0, -47, -146), -UY, 'laiton', 14); R([(13, 4.5), (.1, 6.2)], (0, -47, -146), -UY, 'verre_ambre', 12, False); L.boite(-26, 24, -44.6, -41, -200, -178, 'tole_rouillee', T=I)
     for s in (-1, 1): R([(9, 0), (9, 86), (6, 90)], (s*36, 22, -250), UZ, 'laiton_mat', 10); R([(4.4, -70), (4.4, 0)], (s*36, 22, -250), UZ, 'acier_poli', 8); R([(6, -7), (6, 7)], (s*36, 22, -322), UX, 'bronze', 8); B(s*36-9, s*36+9, 16, 34, -166, -156, 'fonte')
     R([(30, -34), (38, -31), (38, 31), (30, 34)], (0, 0, -278), UX, 'fonte', 18); [R([(26, 0), (26, 5), (14, 7), (14, 11)], (s*33, 0, -278), UX*s, 'laiton_mat', 16) for s in (-1, 1)]; [L.boulon((s*39, 20*math.cos(t), -278+20*math.sin(t)), UX*s, 3, 'acier') for s in (-1, 1) for t in np.arange(6)*math.pi/3]

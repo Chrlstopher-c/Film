@@ -58,13 +58,13 @@ for k, (x, y) in enumerate(PX):
 
 # ================= 2. ENTRETOISES : moises en U, colliers, diagonales
 def collier_(z, k, h=16.): 
-    S.rev([(RP-.5, -h/2), (33, -h/2), (33, h/2), (RP-.5, h/2)], (PX[k][0], PX[k][1], z), UZ, 'fer_noir', 14 if z < 300 else 11 if z < 700 else 8, False)
+    S.rev([(RP-.5, -h/2), (33, -h/2), (33, h/2), (RP-.5, h/2)], (PX[k][0], PX[k][1], z), UZ, 'fer_noir', 12 if z < 300 else 10 if z < 700 else 7, False)
     if z > 700: return
     a = DIAG[k]+pi; S.boite(-7, 7, -34.5, -29, -h/2+1, h/2-1, 'fer_noir', '+y', Matrix.Translation(Pz(k, 0, 0, z))@Matrix.Rotation(a+pi/2, 4, 'Z')); S.rivets([Pz(k, a, 34.4, z)+rad(a+pi/2)*q for q in (-4, 4)], rad(a), 1.6, 'acier', True)
 def moise(z, f, h=20., mat='fer_noir', x0=-66., x1=66.):
     """fer en U d'un pieu à l'autre sur la face f, âme vers l'intérieur"""
     s = [(-3, -h/2), (5, -h/2), (5, -h/2+1.6), (-1.4, -h/2+1.6), (-1.4, h/2-1.6), (5, h/2-1.6), (5, h/2), (-3, h/2)]; V = [(x, -o, z+q) for x in (x0, x1) for o, q in s]; S.add(mat, V, [(j, 8+j, 8+(j+1) % 8, (j+1) % 8) for j in range(8)], T=F4[f])
-    if z < 700: S.rivets([F4[f]@V3((t*58, 1.2, z+g)) for t in (-1, 1) for g in (-5, 5)], F4[f].to_3x3()@V3((0,-1,0)), 1.5, 'fer_noir', True)
+    if z < 700: S.rivets([F4[f]@V3((t*58, 1.2, z+g)) for t in (-1, 1) for g in ((-5, 5) if z == Z2 else (0,))], F4[f].to_3x3()@V3((0,-1,0)), 1.5, 'fer_noir', True)
 def fer(f, a, b, w=9., y=0., mat='fer_noir'):
     """cornière diagonale dans le plan de la face f"""
     a, b = V3((a[0], y, a[1])), V3((b[0], y, b[1])); d = b-a; s = [(-w/2, 0), (w/2, 0), (w/2, -w*.75), (w/2-1.3, -w*.75), (w/2-1.3, -1.3), (-w/2, -1.3)]; T = F4[f]@base3(a, d, V3((0,-1,0))); S.add(mat, [(x, u, v) for x in (0, d.length) for u, v in s], [(j, 6+j, 6+(j+1) % 6, (j+1) % 6)[::1] for j in range(6)], T=T)
@@ -227,7 +227,7 @@ G.fin()
 # ================= 9. ÉCHELLE dans le fût, bas coulissant à contrepoids, palier du caleur
 E_ = Lot('Echelle'); xe = -86.5
 for y in (-20, 20): E_.boite(xe-1, xe+1, y-2.4, y+2.4, 440, 2214, 'fer_noir'); E_.boite(xe+3, xe+5, y-2, y+2, 236, 474, 'acier')
-for z in np.arange(454, 2200, 33): E_.cyl((xe, -20, z), (xe, 20, z), 1.3, 'acier', 3, False)
+for z in np.arange(454, 2200, 39): E_.cyl((xe, -20, z), (xe, 20, z), 1.3, 'acier', 3, False)
 for z in np.arange(246, 474, 30): E_.cyl((xe+4, -20, z), (xe+4, 20, z), 1.2, 'acier_poli', 5, False)
 for z in (Z2, Z3, Z4, Z5, Z6, Z7): [E_.boite(-92, xe+.5, y-1.2, y+1.2, z-3, z+3, 'fer_noir', '-x+x') for y in (-20, 20)]
 E_.boite(-91, xe+6, 30, 33, 484, 489, 'fer_noir'); E_.rev([(7, -1.6), (5.6, 0), (7, 1.6)], (xe+3, 29, 478), UY, 'laiton_mat', 12); E_.tube([(xe+4, 21, 470), (xe+4, 24, 484), (xe+4, 29, 485.5), (xe+4, 35, 478), (xe+4, 36, 330)], .7, 'acier', 4); E_.boite(xe-3, xe+11, 30, 42, 288, 330, 'fonte'); E_.tube([(xe+4, 0, 246), (xe+4, 0, 203)], .8, 'laiton', 5); E_.rev([(2.6, -1), (2.6, 1)], (xe+4, 0, 201), UX, 'laiton', 8)
@@ -267,7 +267,7 @@ for i, u in enumerate((-8, 0, 8)):
         lache = i == 2 and j == 3                            # un isolateur manque : le câble bat
         pts += [(u, -12, z)] if not lache else []
         if j < len(Zi)-1: pts += [(u+(5 if i == 2 and j in (2, 3) else A.uniform(-2, 2)), -12-A.uniform(1, 4)-(9 if i == 2 and j in (2, 3) else 0), (z+Zi[j+1])/2)]
-        if not lache: J.rev([(2.6, -5), (4.4, 0), (2.6, 5)], (u, -9.6, z), UZ, 'porcelaine', 5)
+        if not lache: J.rev([(2.6, -5), (4.4, 0), (2.6, 5)], (u, -9.6, z), UZ, 'porcelaine', 4)
     J.tube(pts+[(u, -10, 2270), (u*.8, 12, 2336), (u*.8, 14, 2345)], 1.4, 'toile', 3)
 for j, z in enumerate(Zi): J.boite(-12, 12, -7.6, 1, z-2, z+2, 'fer_noir', '+y')
 J.fin(); tolep(Tj@V3((0, -15.4, 182)), rad(aj), 'cons_cable_110', 25, 1); Tq = Lot('Patte', Tj); Tq.boite(-3, 3, -16, -11, 160, 200, 'fer_noir'); Tq.fin(); ancre('prise_courant', Tj@V3((0, -16, 135)), rad(aj)); ancre('accroche', Tj@V3((0, -14, 262)), rad(aj), sorte='cable')

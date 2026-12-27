@@ -1,7 +1,7 @@
 """Passerelle de rue (VIL-ARCHI-STRU-05, 07) : un tablier de 9,1 m pendu par quatre suspentes à deux potences de fonte, comme un plateau de balance.
 Effort : tablier -> leviers sous les bouts -> suspentes -> potences -> sommiers des culées ; les haubans arrière retiennent les potences.
 Pesée : les quatre leviers tirent un même arbre sous le tablier -> bras -> tringle -> fléau de laiton -> crémaillère -> engrenages -> aiguille. Même arbre, second cadran à l'autre bout.
-Vapeur : capillaire calorifugé sous la tôle (dégivrage), lyres aux deux joints, purgeur au bout est. Pluie : voûte -> chéneaux -> descente (+Y) et chaîne de pluie (-Y) -> rue.
+Vapeur : capillaire calorifugé sous la tôle (dégivrage), lyres aux deux joints, purgeur au bout est, champignon de tirage au faîte. Pluie : voûte -> chéneaux -> descente (+Y) et chaîne de pluie (-Y) -> rue.
 Repère : X franchit la rue (façades à x = ±480), dessus du tablier à z = 0, moitié couverte vers -X, peson principal vers +X, côté -Y. Écran de vitres côté +Y."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from archi import *; from archi import _ga, _ampoule; from machines import anime, _roue_dentee; from export import exporter
@@ -65,7 +65,7 @@ for x in np.arange(-446, 450, 11):
     if 65 <= x <= 196: continue
     for y in np.arange(-30, 31, 10):
         y_ = y+4*sin(x*.013)+(5 if round(x/11) % 2 else 0)
-        if rg.random() > .95-(abs(y)/36)**1.5: continue
+        if rg.random() > .7-(abs(y)/36)**1.5: continue
         a = .785 if round(y/10+x/11) % 2 else -.785; u, v = V3((cos(a), sin(a), 0))*2.9, V3((-sin(a), cos(a), 0))*.85; k = len(LV); c = V3((x, y_, .27)); LV += [tuple(c-u), tuple(c-v), tuple(c+u), tuple(c+v)]; LF.append((k, k+1, k+2, k+3))
 L.add('acier', LV, LF)
 L.fin()
@@ -170,6 +170,9 @@ for x, k in ((XA, -1), (XB, 1)):                                                
         if (i, k) in ((4, 1), (11, -1)): continue
         p = [((RV-r)*sin(t), ZC+(RV-r)*cos(t)) for r, t in ((8.8, a+.004), (8.8, b-.004), (14, b-.012), (17.5, (a+b)/2), (14, a+.012))]; L.prisme(p[::-1], .6, V, YZ(x-.3), k < 0)
 L.boite(XA+20, XB-20, -5, 5, ZC+RV-.4, ZC+RV+2.6, 'zinc'); [L.boite(x-.6, x+.6, -10, 10, ZC+RV-1.5, ZC+RV+7, 'zinc') for x in J[1:-1:2]]; L.boite(XA+12, XB-12, -10, 10, ZC+RV+6.4, ZC+RV+7.6, 'zinc')              # faîtière à fente d'aération
+# champignon de tirage : la fente du faîtage ne suffisait pas, la vapeur du capillaire givrait les vitres par dedans
+xc, zf = -372., ZC+RV+7; L.rev([(9, -1), (6, 3), (6, 13), (7.5, 14)], (xc, 0, zf), UZ, 'zinc', 8, False); L.cyl((xc, 0, zf), (xc, 0, zf+27), 1, 'fer_noir', 5); L.fin()
+Lc = Lot('Champignon'); Lc.rev([(17, 17), (4, 23), (2.4, 27), (.4, 29)], (xc, 0, zf), UZ, 'cuivre', 10, False); [Lc.barreau((xc+6.6*cos(a), 6.6*sin(a), zf+15), (xc+15.5*cos(a+.5), 15.5*sin(a+.5), zf+19), .7, 6, 'laiton_mat', haut=(0, 0, 1), bouts=False) for a in np.arange(6)*pi/3]; Lc.rev([(1, 15), (7, 15), (7, 16), (1, 16)], (xc, 0, zf), UZ, 'fer_noir', 8, False); anime(Lc.fin(), Matrix(), (xc, 0, zf+20), (0, 0, 1), 'tourne', .35, nom='champignon'); L = Lot('Abri_rives')
 # chéneaux : ils s'arrêtent avant les suspentes ; descente à droite, chaîne de pluie à gauche
 for s in (-1, 1):
     A = np.linspace(pi, 2*pi, 6); S = [(4.4*cos(t), 193.5+4.4*sin(t)) for t in A]; S2 = [(3.8*cos(t), 193.7+3.8*sin(t)) for t in A[::-1]]; T = Matrix.Translation((0, s*86.8, 0)); xg = -414
@@ -235,7 +238,7 @@ lt = pivot('lanterne_vent', (516, 0, 277), None, (0, 1, 0))
 with pris(lt): lanterne((516, 0, 278.6), 3., 95, 10.)
 lt['libre'] = [3., .42, .035, .2]
 L = Lot('Lampes')
-q = V3((-196+65, 0, 243)); L.rev([(5, 3), (5, 0), (8, -2), (15, -8), (15.4, -9.4), (14, -8.6), (4, -2)], q, UZ, 'email_blanc', 12, False); L.cyl(q, q+UZ*4, 2, 'fonte', 7); _ampoule(L, q-UZ*2.6, -UZ, 3.); lampe(q-UZ*13, 95, portee=9, d=(0, 0, -1), angle=165)
+q = V3((-196+65, 0, 243)); L.rev([(1.2, 3), (5, 3), (5, 0), (8, -2), (15, -8), (15.4, -9.4), (14, -8.6), (4, -2)], q, UZ, 'email_blanc', 12, False); L.cyl(q-UZ*2.4, q+UZ*7.5, 2, 'fonte', 7); _ampoule(L, q-UZ*2.6, -UZ, 3.); lampe(q-UZ*13, 95, portee=9, d=(0, 0, -1), angle=165)
 A = [(497, -89.5, 204), (490, -88, 212), (478, -84, 213), (470, -81.5, 206)]; L.tube(lissage(A, 7), 1.1, 'fer_noir', 6); d = V3((-.45, .1, -1)).normalized(); o = V3((470, -81.5, 206)); L.rev([(.8, -1.4), (2.6, -1), (5, 3), (9.4, 8), (9.8, 9.2), (8.8, 8.4), (3, 3)], o, d, 'peinture_verte', 10, False); _ampoule(L, o+d*3.4, d, 2.3); lampe(o+d*11, 34, portee=4, d=tuple(d), angle=120)
 L.fin()
 # trois gueuses de tare de 100 kg enchaînées à la culée est : le régleur contrôle le peson avec
@@ -245,7 +248,7 @@ for i, x in enumerate((556, 584, 612)):
 L.tube([(540, 77, 40), (550, 70, 30), (556, 63.5, 28), (570, 66, 25), (584, 65, 28), (598, 66, 25), (612, 63.5, 28), (626, 71, 32), (634, 77, 42)], .8, 'acier', 4); L.fin()
 L = Lot('Cendre')
 for x0, x1, s_, w, h in ((-440, -330, 1, 17, 4), (-318, -240, 1, 9, 2.4), (-185, -70, 1, 14, 3.4), (-60, 60, -1, 8, 2), (205, 330, 1, 13, 3), (340, 450, 1, 19, 4.4), (210, 320, -1, 11, 3), (520, 650, -1, 16, 4), (-640, -520, 1, 13, 3)):   # congère de cendre contre la plinthe, bord mangé par les pas
-    n = 7; P = []
+    n = 5; P = []
     for i in range(n+1): t = i/n; q = (sin(pi*t)**.6)*(.55+.45*sin(5.1*t+x0)*sin(9.7*t+w))+.02; x = x0+(x1-x0)*t; z0 = .9 if abs(x) > 480 else .25; P += [(x, s_*76.5, z0+h*q), (x, s_*(75-w*q*.45), z0+h*q*.55), (x, s_*(75-w*q), z0-.1)]
     L.add('cendre', P, [(3*i+j, 3*i+3+j, 3*i+4+j, 3*i+1+j)[::s_] for i in range(n) for j in (0, 1)])
 L.fin()

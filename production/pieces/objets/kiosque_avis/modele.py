@@ -1,7 +1,7 @@
 # Kiosque d'avis : colonne d'avis émaillés tournante, six panneaux, listes des quarante jours, croix de Malte au pied.
 # Énergie : vapeur du Capillaire (petit cylindre). Transformation : bielle et manivelle, pignon 12 dents sur roue 24 dents, m 20 mm.
 # Mouvement : un doigt porté par la roue pousse la croix à six fentes, un sixième de tour par face ; la came de verrouillage la bloque le reste du temps.
-# Chaleur perdue : purge et échappement au sol. Entretien : graisseurs, robinet, plaque de propriété, clé pendue.
+# Chaleur perdue : purge et échappement au sol. Entretien : graisseurs, robinet, trappe de graissage, plaque de matricule.
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from export import exporter
 demarrer('kiosque_avis', 'objet')
@@ -204,13 +204,15 @@ with pris(pd):
     for k in range(6):
         plat('Ardoise', k, rect(46, 44), -2.6, 1.4, 'peinture_noire', 104)
         for u in (-23.5, 23.5): peint('Rive', k, rect(2.2, 45), -1.1, 'laiton_mat', 104, u)
-        for i in range(6):
-            z = 121-6.6*i; du = float(rg.uniform(-.8, .8))
+        for i in range(5):
+            z = 120-7.8*i; du = float(rg.uniform(-.8, .8))
             if (k, i) in ((0, 3), (3, 1)): continue      # réglette retirée : quelqu'un a payé
             peint('Reglette', k, rect(42, 5.4), -1.6, 'email_blanc' if (k+i) % 7 else 'peinture_creme', z, du)
-            encre(k, du-7, z, float(rg.uniform(13, 19)), 2.6)
+            x = du-18                               # matricule : série, tiret, numéro
+            for w in (float(rg.uniform(3, 6)), 1.2, float(rg.uniform(7, 9))):
+                encre(k, x+w/2, z, w, .8 if w < 2 else 2.4); x += w+1.6
             encre(k, du+13, z, float(rg.uniform(5, 9)), 1.2)
-    peint('Raye', 1, trait(-18, 1.6, 17, -1.0, .8), -1.35, 'encre_rouge', 107.8)
+    peint('Raye', 1, trait(-18, 1.6, 17, -1.0, .8), -1.35, 'encre_rouge', 104.4)
     # plaque « rayure » vissée sur la liste (SOC-LOI-AFF-20)
     plat('Plaque_rayure', 2, rect(33, 17), -1.0, 1.8, 'fonte', 112)
     for u in (-14.5, 14.5): M, n = fm(2, u, 112, -.1); boulon(M.translation, n, 1.0, 'acier')
@@ -253,23 +255,16 @@ lampe((0, 0, 302), 130.0, portee=11.0)
 # réflecteurs sous le larmier : éclairent les avis de face et de côté
 for a in (-pi/2,):
     tige('Potence', pol(50, a, 252), pol(62, a, 246), .9, 'laiton_mat', 4)
-    tour('Abat', [(1.6, 3), (5.2, -3), (4.6, -3), (1.2, 2)], repere(pol(62, a, 245), pol(-.5, a, .86)), 'peinture_verte', 10)
-    tour('Ampoule', [(0, -3.4), (2.0, -2), (1.4, 1), (0, 1.5)], repere(pol(62, a, 245), UZ), 'lampe', 8)
+    tour('Abat', [(1.6, 3), (5.2, -3), (4.6, -3), (1.2, 2)], repere(pol(62, a, 245), pol(-.5, a, .86)), 'peinture_verte', 7)
+    tour('Ampoule', [(0, -3.4), (2.0, -2), (1.4, 1), (0, 1.5)], repere(pol(62, a, 245), UZ), 'lampe', 5)
     lampe(pol(61, a, 242), 45.0, portee=5.0, d=pol(-.5, a, -1), angle=110.0)
 
 # ---------------------------------------------------------------- détails du pied
 plaque_id((0, -64.9, 2.4), -UY, [('4-0031', 2.6)], 16, 4.4)
 boite('Trappe_graissage', (0, 0, 0), (9, 1.6, 8), 'laiton_mat', .3, base3(pol(52.4, 11*pi/6, 46), pol(1, 11*pi/6+pi/2, 0), UZ))
-# clé carrée pendue à sa chaînette sur la jambe gauche (usée, polie à la poignée)
-h = pol(54, 7*pi/6, 52)
-tige('Crochet', pol(50, 7*pi/6, 52), h, .6, 'fer_noir')
-tige('Lien', h, h+V3((-.6, -.4, -10)), .4, 'fer_noir', 4)
-e = h+V3((-.6, -.4, -10))
-tige('Cle_tige', e, e+V3((0, 0, -14)), .7, 'acier'); tige('Cle_poignee', e+V3((-3.5, 0, 0)), e+V3((3.5, 0, 0)), .9, 'acier_poli')
-boite('Cle_carre', e+V3((0, 0, -14)), (2.2, 2.2, 3), 'acier', .3)
 # traînée d'huile du doigt et chiure de limaille devant la came
 for x, y, r in ((5, -54, 5.5), (-7, -50, 3.0)):
-    tour('Huile', [(r, 9.9), (r*.7, 10.15), (0, 10.2)], repere((x, y, 0), UZ), 'bitume', 6)
+    tour('Huile', [(r, 9.9), (r*.7, 10.15), (0, 10.2)], repere((x, y, 0), UZ), 'bitume', 5)
 
 # ---------------------------------------------------------------- mouvement : six faces par tour, quatre secondes d'arrêt chacune
 def pose(t):
@@ -289,14 +284,8 @@ cycle('repos', 36.0, pose)
 
 boite_col((0, 0, 40), (100, 100, 80)); boite_col((0, 0, 165), (98, 98, 180))
 ancre('interaction', (0, -48, 140), (0, -1, 0), action='lire_avis')
-ancre('interaction', pol(56, 7*pi/6, 40), pol(1, 7*pi/6, 0), action='remonter')
+ancre('interaction', pol(56, 7*pi/6, 40), pol(1, 7*pi/6, 0), action='graisser')
 ancre('file', (0, -120, 0), (0, 1, 0), rang=0)
-from collections import Counter
-_dg=bpy.context.evaluated_depsgraph_get(); _c=Counter(); _n=Counter()
-for o in bpy.context.scene.objects:
-    if o.type in ('MESH','CURVE','FONT') and not o.get('col'):
-        m=o.evaluated_get(_dg).to_mesh(); _c[o.name.split('.')[0]]+=sum(len(p.vertices)-2 for p in m.polygons); _n[o.name.split('.')[0]]+=1
-open('/tmp/claude-0/s/438679989165/scratchpad/tri.txt','w').write('\n'.join(f'{k} {v} {_n[k]}' for k,v in _c.most_common(45))+f'\nTOTAL {sum(_c.values())}')
 exporter(dict(titre="Kiosque d'avis", resume="Colonne tournante de six avis émaillés et de listes d'éteints, menée au pied par un doigt et une croix à six fentes.",
               fiche='docs/societe/lois-et-propagande/affiches-emaillees-et-slogans.md'), taille=(130, 130, 320),
          tolerer=('Champ', 'Image', 'Reglette', 'Encre', 'Rive', 'Eclat', 'Coulure', 'Raye', 'Cote'))   # peints ou émaillés à 0,5 mm du support
