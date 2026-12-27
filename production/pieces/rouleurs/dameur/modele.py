@@ -1,5 +1,5 @@
 """Tassard, Dameur (BES-ROUL-VOIR) : rouleau de voirie vivant, tout le poids devant.
-Énergie : houille (soute arrière gauche, vis de soute) -> foyer (porte rouge) -> chaudière debout 16 bar -> moteur vertical à deux
+Énergie : houille (soute arrière gauche, vis de soute menée par le vilebrequin, 18/45 puis 18/60, et cardan) -> foyer (porte rouge) -> chaudière debout 16 bar -> moteur vertical à deux
 cylindres (flanc gauche) -> train droit module 8 (14/42, 14/48) -> essieu des roues arrière striées ; le cylindre de 4,5 t est poussé.
 Direction : moteur à huile -> vis -> roue z36 -> pignon z12 module 20 -> secteur z60 boulonné à la chape.
 Chaleur perdue : cheminée à chapeau, soupape, échappement du moteur, cendrier. Entretien : graisseurs, trappes, rampe, racloirs.
@@ -73,10 +73,15 @@ def breche(a, k):
     return d
 Fd = base3((0, YD, ZD), UY, UX)
 prof = [(70,-XD), (73.6,-XD), (75,-83.2), (75,-60), (74.6,-59.4), (75,-58.8), (75,58.8), (75,83.2), (73.6,XD), (70,XD), (66,XD-1.6), (66,-XD+1.6), (70,-XD)]
-vir = tour('Virole', prof, Fd, 'acier_poli', 64, mod=breche)
+vir = tour('Virole', prof, Fd, 'acier', 64, mod=breche)
 virole_rot = rotor(vir, WD, parent=ROUL)
 with pris(virole_rot):
     for s in (1, -1):
+        # rives : là où la rue ne polit plus, la fonte rouille ; une rangée de rivets noyés tient le fond
+        tour('Rive_rouillee', [(75.04, s*70.0), (75.1, s*72.0), (75.1, s*82.6), (74.0, s*84.6)][::s], Fd, 'tole_rouillee', 64, mod=breche)
+        tour('Filet_rive', [(75.0, s*68.4), (75.18, s*69.2), (75.0, s*70.2)][::s], Fd, 'fonte', 64)
+        rivets([V((s*77.5, YD+74.75*math.cos(a), ZD+74.75*math.sin(a))) for a in np.linspace(0, 2*math.pi, 37)[:-1]],
+               [V((0, math.cos(a), math.sin(a))) for a in np.linspace(0, 2*math.pi, 37)[:-1]], 1.7, 'fonte', .22, 'Rivets_noyes')
         disque('Fond_cylindre', (s*76, YD, ZD), UX, 67, 4, 'fonte', .8, 48)
         anneau('Cercle_fond', (s*79, YD, ZD), UX, 56, 65, 4, 'fer_noir', 48)
         anneau_riv((s*81.2, YD, ZD), (s, 0, 0), 60.5, 30, 1.7, 'acier')
@@ -105,6 +110,13 @@ with pris(virole_rot):
     uu = np.linspace(0, 1, 21)[:-1]; VV = [bosse(uu, np.full(20, v)) for v in (1., .8, .55, .3, .08)]
     Ff = [[i*20+j, i*20+(j+1) % 20, (i+1)*20+(j+1) % 20, (i+1)*20+j] for i in range(4) for j in range(20)]+[[80+j for j in range(20)]]
     maillage('Bosse', np.concatenate(VV), Ff, 'laiton_mat', lisse=70.)
+    def surf(x, d, h): a = -AB+d/RD; return V((x, YD+(RD+h)*math.sin(a), ZD-(RD+h)*math.cos(a)))
+    ct = [(-19, -13), (-13, -18), (14, -17), (19, -9), (18, 14), (9, 19), (-15, 17), (-20, 8)]      # plaque de réparation, de travers
+    bord = [V((ct[i][0], ct[i][1], 0)).lerp(V((ct[(i+1) % 8][0], ct[(i+1) % 8][1], 0)), j/4) for i in range(8) for j in range(4)]
+    VP = [surf(BX+q.x*f, q.y*f, .45) for f in (1.0, .72, .45) for q in bord]+[surf(BX, 0, .45)]
+    m_ = len(bord); FP = [[i*m_+j, i*m_+(j+1) % m_, (i+1)*m_+(j+1) % m_, (i+1)*m_+j] for i in range(2) for j in range(m_)]+[[2*m_+j, 2*m_+(j+1) % m_, 3*m_] for j in range(m_)]
+    maillage('Piece_bosse', VP, FP, 'tole_rouillee', lisse=60.)
+    rivets([surf(BX+q.x*.86, q.y*.86, .4) for q in bord[::4]+bord[2::4]], [(surf(BX+q.x*.86, q.y*.86, 1)-surf(BX+q.x*.86, q.y*.86, 0)) for q in bord[::4]+bord[2::4]], 1.7, 'acier', .55, 'Rivets_bosse')
     a = np.linspace(0, 2*np.pi, 29)
     tuyau('Cordon_bosse', [V((BX+8.2*math.cos(t), YD+(RD+.1)*math.sin(-AB+10.8*math.sin(t)/RD), ZD-(RD+.1)*math.cos(-AB+10.8*math.sin(t)/RD))) for t in a], 1.7, 'fer_noir', lisse=False, n=6, bouts=False)
 
@@ -313,7 +325,13 @@ LEV = pivot('levier_sifflet', (-31, YB-15, 277), CAISSE, axe=(1, 0, 0), x=(0, 1,
 with pris(LEV):
     cyl((-31, YB-15, 277), (-31, YB-31, 271), 1.3, 'acier', 8, 'Levier'); disque('Pommeau', (-31, YB-31, 271), UY, 2.8, 5, 'peinture_rouge', 1, 10)
     disque('Moyeu_levier', (-31, YB-15, 277), UX, 2.6, 5, 'bronze', .6, 10)
-with pris(CAISSE): tube([(-31, YB-31, 271), (-37, YB-38, 240), (-44, YB-32, 190), (-48, YB-10, 150)], .45, 'acier', 5, 'Tringle_sifflet')
+with pris(CAISSE):
+    pts_ = [V((-31, YB-31, 271)), V((-35, YB-35, 240)), V((-37, YB-31, 205)), V((-40, YB-27, 170))]
+    tuyau('Tringle_sifflet', pts_, .8, 'laiton_mat', lisse=False, n=5)
+    for q in pts_[1:]:
+        u_ = V((q.x, q.y-YB, 0)).normalized()
+        cyl(V((0, YB, q.z))+u_*43, q+u_*.8, 1.3, 'fer_noir', 6, 'Guide_tringle_sifflet'); disque('Oeil_guide', q, UZ, 2.0, 3, 'bronze', .4, 8)
+    u_ = V((-40, -27, 0)).normalized(); disque('Renvoi_sifflet', V((0, YB, 170))+u_*47, u_, 4.6, 3, 'laiton', .6, 12)
 
 # ---- porte de foyer rouge, à l'arrière
 YF = YB+45.4
@@ -376,7 +394,9 @@ for s in (1, -1):
         anneau('Bandage', (s*XR, YA, ZA), UX, 49.6, 50.8, 14.6, 'fer_noir', 44, .3)
         for i in range(32):
             a = 2*math.pi*i/32; u = V((0, math.cos(a), math.sin(a)))
-            boite('Strie', (0,0,0), (15.0, 2.0, 4.0), 'acier', .0, base3(V((s*XR, YA, ZA))+u*50.99, UX, u.cross(UX)))
+            for c_ in (1, -1):      # deux demi-barrettes en chevron
+                F_ = base3(V((s*XR, YA, ZA))+u*50.95, UX, u.cross(UX))
+                boite('Strie', (0,0,0), (8.0, 2.0, 2.8), 'fonte', .0, F_@Matrix.Translation((c_*3.7, 0, 0))@Matrix.Rotation(c_*math.radians(30), 4, 'Y'))
         for i in range(8):
             a = 2*math.pi*i/8; u = V((0, math.cos(a), math.sin(a))); t = UX.cross(u)
             plaque('Rais', [[(9,-4.4), (43,-2.6), (43,2.6), (9,4.4)]], 4.6, base3((s*(XR+1), YA, ZA), u, UX), 'peinture_rouge' if i != 3 or s < 0 else 'acier', 1.0)
@@ -432,9 +452,31 @@ with pris(CAISSE):
     robinet((-48, 94, 185.4), (-.9, .5, -.25), (0, 0, 1), 2.8)
     bride((-39, 89, 188), (-.8, .5, -.2), 2.8, 'fonte', 6)
     tube([(-76, c.y+6, c.z+26), (-76, c.y+14, c.z+34), (-70, c.y+18, 176), (-52, 96, 215), (-33, 88, 234)], 3.2, 'fer_noir', 7, 'Echappement_moteur')
-    tube([(-59.5, c.y+6, c.z+26), (-66, c.y+13, c.z+32), (-70, c.y+17, 150)], 2.4, 'fer_noir', 7, 'Echappement_moteur')
+    tube([(-59.5, c.y+6, c.z+26), (-59.5, c.y+12, 140), (-62, c.y+16, 160), (-73, c.y+17, 166)], 2.4, 'fer_noir', 7, 'Echappement_moteur')
     cyl((-76, c.y-6, c.z+26), (-76, c.y-14, c.z+16), 1.4, 'laiton', 8, 'Purgeur'); vapeur((-77, c.y-16, c.z+14), (-.6, -.5, -.3), .4, .1, 1.2, 'vapeur', 1.6)
     flexible([V((-59.5, c.y-6, c.z+45)), V((-52, c.y-22, 150)), V((-45, 62, 168)), V((-41, 60, 182))], .9, 'mailles', pas=3.5)
+
+# ---- train de distribution à découvert, au-dessus de la roue gauche : vilebrequin -> vis de soute (18/45, 18/60 : 1/8,3)
+XD1, XD2 = -66., -70.5
+E0 = FX(XD1, c.y, c.z)
+E1, pe1 = engrener(E0, M8, 18, 45, math.radians(6), 0.)
+e1 = V(E1.translation); E1b = FX(XD2, e1.y, e1.z)
+E2, pe2 = engrener(E1b, M8, 18, 60, math.radians(74), 0.)
+e2 = V(E2.translation)
+WD1 = -WC*18/45; WD2 = -WD1*18/60
+G_D1 = pivot('g_distrib_1', (XD1, e1.y, e1.z), CAISSE, axe=(1,0,0), x=(0,1,0)); G_D2 = pivot('g_distrib_2', (XD2, e2.y, e2.z), CAISSE, axe=(1,0,0), x=(0,1,0))
+roue('Pignon_18_vilo', M8, 18, 3.8, E0, 'acier', WC, parent=G_C, trou=2.0, k=2)
+roue('Roue_45_distrib', M8, 45, 3.2, E1@Matrix.Rotation(pe1, 4, 'Z'), 'laiton', WD1, parent=G_D1, trou=2.2, bras=5, moyeu=5, k=2)
+roue('Pignon_18_distrib', M8, 18, 3.8, E1b, 'acier', WD1, parent=G_D1, trou=2.2, k=2)
+roue('Roue_60_vis', M8, 60, 3.4, E2@Matrix.Rotation(pe2, 4, 'Z'), 'laiton', WD2, parent=G_D2, trou=2.4, bras=6, moyeu=6, k=2)
+with pris(CAISSE):
+    cyl((-44, e1.y, e1.z), (-73.5, e1.y, e1.z), 2.0, 'acier_poli', 10, 'Arbre_distrib'); cyl((-58, e2.y, e2.z), (-74, e2.y, e2.z), 2.2, 'acier_poli', 10, 'Arbre_distrib')
+    disque('Bout_arbre', (-73.6, e1.y, e1.z), UX, 3.2, 2, 'bronze', .5, 6); disque('Bout_arbre', (-73.8, e2.y, e2.z), UX, 4.0, 2.4, 'laiton', .6, 6)
+    # platine ajourée derrière les roues, reprise sur le longeron
+    u12 = (e2-e1).normalized(); n12 = UX.cross(u12)
+    for q in (e1, e2): anneau('Palier_distrib', (-60.5, q.y, q.z), UX, 2.0, 6.4, 5, 'bronze', 14); anneau_riv((-58, q.y, q.z), (-1,0,0), 4.8, 4, .9, 'acier')
+    cyl((-58.5, e1.y, e1.z), (-58.5, e2.y, e2.z), 3.2, 'fonte', 8, 'Flasque_distrib')
+    for q in (e1, e2): cyl((-58.5, q.y, q.z), (-36, q.y-6, 80), 2.6, 'fonte', 8, 'Bras_distrib'); boite('Semelle_distrib', (-37.5, q.y-6, 80), (5, 10, 10), 'fer_noir', .8)
 
 # ================= 8. FLANC DROIT : caisse à eau, potence et bras de prêt
 with pris(CAISSE):
@@ -481,7 +523,7 @@ with pris(POT):
 with pris(CAISSE):
     boite('Fond_soute', (-64, 176, 64), (42, 56, 4), 'fer_noir', 1)
     boite('Paroi_soute', (-84, 176, 92), (3, 58, 56), 'tole', .8); boite('Paroi_soute', (-44, 182, 88), (3, 46, 48), 'tole', .8)
-    boite('Paroi_soute', (-64, 204, 89), (42, 3, 50), 'tole_rouillee', .8); boite('Paroi_soute', (-64, 148, 92), (42, 3, 56), 'tole', .8)
+    boite('Paroi_soute', (-64, 204, 89), (42, 3, 50), 'tole_rouillee', .8); boite('Paroi_soute', (-64, 148, 88), (42, 3, 48), 'tole', .8)
     for y in (148, 204):
         boite('Corniere_soute', (-85, y, 92), (4.5, 4.5, 58), 'fer_noir', .8)
         L((-82, y+(1.8 if y > 170 else -1.8), 70), (-82, y+(1.8 if y > 170 else -1.8), 112), 4, (0, 1 if y > 170 else -1, 0), 1.2)
@@ -504,7 +546,16 @@ with pris(CAISSE):
 Lv = (B_-A_).length
 ame = cyl(A_-d*4, B_, 1.8, 'acier_poli', 8, 'Ame_vis_soute')
 ame.matrix_world = repere(A_-d*4, d)
-rv = rotor(ame, .5, parent=CAISSE)
+rv = rotor(ame, abs(WD2), parent=CAISSE)
+J0, J1 = V((-61, e2.y, e2.z)), A_-d*8; dj = (J1-J0).normalized()
+arbre_j = cyl(J0, J1, 1.7, 'acier', 8, 'Arbre_cardan'); arbre_j.matrix_world = repere(J0, dj)
+rj = rotor(arbre_j, abs(WD2), parent=CAISSE)
+with pris(rj):
+    for q in (J0, J1):
+        disque('Noix_cardan', q, dj, 3.6, 5, 'bronze', 1., 8)
+        boite('Croisillon', (0,0,0), (9, 2.2, 2.2), 'fer_noir', .5, repere(q, dj)); boite('Croisillon', (0,0,0), (2.2, 9, 2.2), 'fer_noir', .5, repere(q, dj))
+with pris(CAISSE):
+    t_ = (148-J0.y)/(J1.y-J0.y); disque('Traversee_soute', J0.lerp(J1, t_)+V((0, -2, 0)), UY, 5.5, 2.4, 'laiton', .6, 12)
 with pris(rv):
     Fv = repere(A_, d); n_ = 60
     Pa = [Fv@V((r*math.cos(i/n_*5*2*math.pi), r*math.sin(i/n_*5*2*math.pi), Lv*i/n_)) for r in (1.6, 5.8) for i in range(n_+1)]
@@ -564,7 +615,7 @@ for o in bpy.data.objects:
     nm = o.name.split('.')[0]
     if nm in ('Virole', 'Bosse', 'Lame_racloir', 'Strie'): o['suie'] = .02
     if nm in ('Cheminee', 'Chapeau', 'Dome', 'Cadre_foyer', 'Fond_cheminee'): o['suie'] = 1.
-    if nm.startswith(('Palier', 'Secteur', 'Pignon', 'Roue', 'Arbre', 'Vilebrequin', 'Tige', 'Essieu', 'Cheville', 'Moyeu')): o['huile'] = .6
+    if nm.startswith(('Palier', 'Secteur', 'Pignon', 'Roue', 'Arbre', 'Vilebrequin', 'Noix', 'Tige', 'Essieu', 'Cheville', 'Moyeu')): o['huile'] = .6
     if nm.startswith(('Secteur', 'Pignon_12', 'Roue_de_vis', 'Filet_vis')): o['suie'] = .08      # dents graissées, frottées à chaque braquage : le métal reste lisible
 
 # ================= 10. CYCLES

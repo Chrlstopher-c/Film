@@ -148,11 +148,11 @@ with pris(r):
     for i in range(48):
         a = rg.uniform(0, 2*math.pi); n = V((0, math.cos(a), math.sin(a))); Pp.append(V((87+i*.31, yb, ZA))+n*4.05); Nn.append(n)
     rivets(Pp, Nn, .42, 'acier_poli', 1.6, 'Picots')
-boite('Sommier_peigne', (95.5, yb-12, ZA), (21, 5, 6), 'bronze', .8)
-for i in range(18): boite('Lame', (87+i*.98, yb-6.8, ZA+.6), (.7, 6.2, .5), 'acier_poli' if i not in (5, 6, 13) else 'fer_blanc', .06)
-ligne((88, yb-12, ZA+3.1), (103, yb-12, ZA+3.1), UZ, 5, .9, 'laiton')
+boite('Sommier_peigne', (95.5, yb-11.4, ZA-4), (21, 5, 4), 'bronze', .8)
+for i in range(18): boite('Lame', (87+i*.98, yb-6.2, ZA-2.6), (.7, 6.2, .5), 'acier_poli' if i not in (5, 6, 13) else 'fer_blanc', .06)
+ligne((88, yb-11.4, ZA-1.9), (103, yb-11.4, ZA-1.9), UZ, 5, .9, 'laiton')
 boite('Flasque', (107, yb-6, ZA+2), (2, 19, 13), 'fer_noir', .5); vis((108.2, yb, ZA), UX, 1.4, 'laiton')
-jonc([(107, yb-12, ZA+6), (100, yb-12, ZA+22), (83, yb-12, 66)], 1.6, 'fer_noir', 6, 'Potence_peigne')
+jonc([(107, yb-12, ZA+5), (102, yb-12, ZA+22), (83, yb-12, 66)], 1.6, 'fer_noir', 6, 'Potence_peigne')
 
 # ================================================================ châssis suspendu
 with pris(CAISSE):
@@ -200,7 +200,7 @@ def peau(y0, y1, e, mat, dedans=False, nom='Coque'):
 with pris(CAISSE):
     peau(Y0, Y1, 0, 'fer_noir'); peau(-10, Y1, 4.5, 'tole', True, 'Doublage')
     plaque('Fond_avant', [profil(0)], 3, XZ(Y0+1), 'fer_noir', .8)
-    boite('Cloison', (0, -10, 135), (158, 2, 146), 'tole', .2)
+    plaque('Cloison', [profil(2.5)], 2, XZ(-10), 'tole', 0.)   # au gabarit de la voûte
     OUV = [(-72,66), (72,66), (72,192), (64,201), (-64,201), (-72,192)]
     plaque('Cadre_bouche', [profil(-.6), OUV], 5, XZ(Y1), 'fer_noir', 1.0)
     jonc([(x*1.03, Y1+3, z+(2.4 if z > 100 else -1.6)) for x, z in OUV+OUV[:1]], 1.5, 'laiton', 6)
