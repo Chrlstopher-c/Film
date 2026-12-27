@@ -177,7 +177,10 @@ void main(){
 }`
 export const VERRE_F = COMMUN + ECLAIRAGE + /* glsl */`
 in vec3 vP,vN,vL; in vec2 vUv; in vec4 vC; flat in vec3 vM; flat in vec4 vV; in float vZ; uniform sampler2D tMat,tZ; uniform vec2 uT; layout(location=0) out vec4 o0;
-void main(){ float zz=texture(tZ,gl_FragCoord.xy*uT).r; if(gl_FragCoord.z>zz) discard; vec3 V=normalize(uCam-vP),N=normalize(vN); if(dot(N,V)<0.) N=-N; int id=int(vM.x); vec3 t=texelFetch(tMat,ivec2(0,id),0).rgb; float g=grain(gl_FragCoord.xy),b=bruit(vL*13.+vV.x*9.),f=pow(1.-max(dot(N,V),0.),5.)*.96+.04; Surf s; s.P=vP; s.N=N; s.V=V; s.alb=vec3(.02,.018,.015)*b; s.F0=vec3(.04); s.r=.06+.10*b; s.occ=1.; s.emi=0.; vec3 c=eclairer(s,g,false); float sal=.05+.10*smoothstep(.45,.8,b)+.12*(1.-vC.r); vec3 em=id==26?t*(.10+.8*vV.z)*.35:vec3(0.); float T=exp(-epaisseur(uCam,vP)); c=c*T+em*T+lueurBrume(vP,-V)*(1.-T)*.35; o0=vec4(c,clamp(f*.75+sal+(id==26?.22:0.),0.,1.)); }`
+void main(){ float zz=texture(tZ,gl_FragCoord.xy*uT).r; if(gl_FragCoord.z>zz) discard; vec3 V=normalize(uCam-vP),N=normalize(vN); if(dot(N,V)<0.) N=-N; int id=int(vM.x); vec3 t=texelFetch(tMat,ivec2(0,id),0).rgb; float g=grain(gl_FragCoord.xy),b=bruit(vL*13.+vV.x*9.),f=pow(1.-max(dot(N,V),0.),5.)*.96+.04; Surf s; s.P=vP; s.N=N; s.V=V; s.alb=vec3(.02,.018,.015)*b; s.F0=vec3(.04); s.r=.06+.10*b; s.occ=1.; s.emi=0.; vec3 c=eclairer(s,g,false); float sal=.05+.10*smoothstep(.45,.8,b)+.12*(1.-vC.r); vec3 em=id==26?t*(.10+.8*vV.z)*.35:vec3(0.); float T=exp(-epaisseur(uCam,vP)); float al=clamp(f*.75+sal+(id==26?.22:0.),0.,1.);
+  if(vC.b>.9){ float c1=bruit(vec3(vL.x*8.,vL.y*.9,vL.z*8.)),c2=bruit(vL*1.9+4.),k=smoothstep(.26,.66,c1*.55+c2*.45+(b-.5)*.25);   // verrière (suie > 0,9) : crasse en coulées, le ciel passe brun et inégal, de jour comme de nuit
+    float a2=mix(id==26?.66:.52,.93,k); c=c*.5+uHorizon*mix(vec3(.24,.17,.10),vec3(.022,.017,.012),k)*(id==26?vec3(1.15,.82,.5):vec3(1.))*a2; al=a2; }
+  c=c*T+em*T+lueurBrume(vP,-V)*(1.-T)*.35; o0=vec4(c,al); }`
 export const PLEIN_V = `out vec2 vU; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); vU=p*.5+.5; gl_Position=vec4(p,0.,1.); }`
 export const BRUME_F = COMMUN + /* glsl */`
 in vec2 vU; uniform sampler2D tZ; uniform mat4 uInv; uniform int uPas; uniform float uLoin; layout(location=0) out vec4 o0;

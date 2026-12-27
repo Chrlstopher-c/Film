@@ -24,6 +24,15 @@ def _collecte():
         if uv: a = np.empty(len(li)*2, 'f4'); uv.data.foreach_get('uv', a); q = a.reshape(-1, 2)
         UVc.append(q); nv += len(w); bpy.data.meshes.remove(me)
     return dict(P=np.concatenate(P), n=np.concatenate(pol_n), v=np.concatenate(pol_v), o=np.concatenate(pol_o), m=np.concatenate(pol_m), uv=np.concatenate(UVc), loc=np.concatenate(loc), objs=objs, cols=np.concatenate(cols) if cols else np.zeros((0, 9)))
+def _recentrer(uv, mat, fl, deb):
+    """le .bin borne les UV à ±32 m : une facette qui dépasse est ramenée près de zéro d'un nombre entier de répétitions de sa matière. Les autres ne bougent pas.
+    Une facette de plus de 64 m reste bornée ; le jeu la reprojette à plat"""
+    mn = np.minimum.reduceat(uv, deb, 0); mx = np.maximum.reduceat(uv, deb, 0); trop = np.maximum(np.abs(mn), np.abs(mx)) > 31.8
+    if not trop.any(): return uv
+    T = np.array([m['taille_m'] for m in MATIERES], 'f8')[mat[deb]][:,None]
+    # 13 répétitions quand la place le permet : la seconde couche du jeu (échelle 0,31) retombe alors presque juste d'une facette à l'autre
+    pas = np.where(13*T/2+(mx-mn)/2 <= 31.9, 13*T, T); dec = np.where(trop, np.round((mn+mx)/2/pas)*pas, 0.)
+    return (uv-dec[fl]).astype(uv.dtype)
 def _uniques(A):
     """np.unique par ligne, rapide"""
     A = np.ascontiguousarray(A); v = A.view(np.dtype((np.void, A.dtype.itemsize*A.shape[1]))).ravel(); _, i, inv = np.unique(v, return_index=True, return_inverse=True); return i, inv.ravel()
@@ -42,7 +51,7 @@ def exporter(fiche=None, genre=None, ao_dist=None, dossier=None, au_sol=True, ta
     if gros.any(): S2 = np.stack([np.bincount(g, aire[fl[o2]]*Np[fl[o2],c], len(db)) for c in range(3)], 1); S[gros] = S2[g[gros]]; mv = (S[gros]*Np[fl[o2[gros]]]).sum(1) < .6*np.linalg.norm(S[gros], axis=1); q = np.flatnonzero(gros)[mv]; S[q] = Np[fl[o2[q]]]
     ln = np.linalg.norm(S, axis=1); bon = ln > 1e-12; Nc[o2[bon]] = S[bon]/ln[bon][:,None]
     # coordonnées de texture en mètres
-    uv = C['uv'].copy(); sans = np.isnan(uv[:,0]); lo = C['loc']; la = lo[suiv]; nlc = np.cross(lo, la); Nl = np.abs(np.stack([np.bincount(fl, nlc[:,c], len(nl)) for c in range(3)], 1))[fl]; d = Nl.argmax(1); uv[sans] = np.where((d == 0)[:,None], lo[:,[1,2]], np.where((d == 1)[:,None], lo[:,[0,2]], lo[:,[0,1]]))[sans]; rg = np.random.default_rng(len(objs)); dec = rg.uniform(0, 1, (len(objs), 2)) if genre not in ('batiment', 'structure') else np.zeros((len(objs), 2)); uv = uv+dec[C['o'][fl]]; uv = np.clip(uv, -31.9, 31.9)
+    uv = C['uv'].copy(); sans = np.isnan(uv[:,0]); lo = C['loc']; la = lo[suiv]; nlc = np.cross(lo, la); Nl = np.abs(np.stack([np.bincount(fl, nlc[:,c], len(nl)) for c in range(3)], 1))[fl]; d = Nl.argmax(1); uv[sans] = np.where((d == 0)[:,None], lo[:,[1,2]], np.where((d == 1)[:,None], lo[:,[0,2]], lo[:,[0,1]]))[sans]; rg = np.random.default_rng(len(objs)); dec = rg.uniform(0, 1, (len(objs), 2)) if genre not in ('batiment', 'structure') else np.zeros((len(objs), 2)); uv = uv+dec[C['o'][fl]]; uv = np.clip(_recentrer(uv, C['m'][fl], fl, deb), -31.9, 31.9)
     # os
     os_l = []; ix = {}; oid = np.zeros(len(objs), 'i4')
     for i, o in enumerate(objs):

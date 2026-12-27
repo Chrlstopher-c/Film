@@ -74,7 +74,7 @@ const RETOUCHES: [string, number, number, Partial<P> | null][] = [
   ['coffre_cendre', 24.2, -4.2, { z: -4.45 }], ['coffre_cendre', -52, 4.2, { z: 4.45 }], ['chariot', -38, -4, { x: -39.8, z: -4.55, l: 0 }], ['wagonnet', 4, -48, { x: 6.6 }], ['tas_charbon', -63, 49.3, { z: 51.3 }],
   ['reverbere', -7.35, -19, { x: -6.75, z: -17.4 }], ['reverbere', 7.35, -11, null], ['reverbere', 7.35, 17, { x: 8.35 }], ['reverbere', 7.35, 35, { x: 8.35, z: 30.3 }], ['reverbere', 7.35, -30.9, null], ['tuyaux_empiles', -40, 31.4, { z: 30.4 }], ['lanterne_du_seuil', 53.4, -30.55, { x: 53.2, z: -30.6 }],
   // hors du gabarit des véhicules (rouleurs sur la ceinture, péniche, rame)
-  ['bascule_publique', 0, 34.8, { z: 35.6 }], ['borne_garde', 53.4, -4.55, { x: 52.4 }], ['filtreur', 16.8, 62.8, { z: 62.45 }], ['citerne_toit', -60, -20, { z: -21.35 }],
+  ['bascule_publique', 0, 34.8, { z: 35.6 }], ['borne_garde', 53.4, -4.55, { x: 52.4 }], ['filtreur', 16.8, 62.8, { x: 15.8, z: 62.45 }], ['citerne_toit', -60, -20, { z: -21.35 }],
   ['reverbere', -14, 7, { z: 8.1 }], ['reverbere', -40, 7, { z: 8.1 }], ['reverbere', 40, 7, { z: 8.1 }], ['reverbere', 60, 7, { z: 8.1 }], ['reverbere', -14, -7, { z: -8.1 }], ['reverbere', -48, -7, { z: -8.1 }],
   ['borne_remontage', 35.6, -4.4, { x: 38.4 }], ['borne_garde', 35.6, -4.55, { x: 39.8 }], ['poste_commun', 12, 47.9, { x: 10.4, z: 48.5 }], ['seau_charbon', -63.92, -25.1, null], ['caisse_fer', -35.92, -25.13, null], ['etal_huile', 44, 25.3, { x: 40.2 }],
   // derrière le viaduc : sortie du volume d'attente qui l'enfermait (le sceau, lui, est chez lui dans la salle de la Grille)
