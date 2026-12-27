@@ -1,5 +1,5 @@
 """Phalène à chaleur (BES-VOL-PHAL), limier de la Fonderie. 20 cm d'envergure, corps de 5 cm, 22 g.
-Parti de forme : quatre lames de laiton en éventail, bord dentelé, qui se recouvrent ; corps court et dense portant sur le dos le mouvement
+Parti de forme : quatre éventails de laiton plissé au marteau, bord dentelé, séparés par un jour où passe la griffe du milieu ; corps court et dense portant sur le dos le mouvement
 à nu (roue de 60, pignon de 12, deux bielles) ; deux antennes plates en crosse, l'une tordue ; une lame de queue debout.
 Énergie : l'air chaud des fuites porte le plané, un ressort de 6 g fait le saut. Geste : posée tête en bas, les ailes respirent et les antennes cherchent.
 Origine au plan des griffes : le mur est le plan y = 0. En vol le pivot 'corps' bascule de 90° (tête vers -Y, dos en haut).
@@ -77,7 +77,7 @@ with pris(corps):
     feuille('Platine', [[(-.34,-1.35), (.34,-1.35), (.62,-.55), (.62,.75), (.4,1.3), (-.4,1.3), (-.62,.75), (-.62,-.55)]], base3((0,-1.82,0), (1,0,0), (0,-1,0)), 'bronze', .08)
     for s in (1, -1):
         for z in (.8,): fil('Entretoise', [(.52*s,YC-.1,z), (.52*s,-1.82,z)], .065, 'laiton_mat', 3)
-        for z in (-.55, .75): rivet((.5*s,-1.86,z), (0,-1,0), .08, 'acier')
+        for z in (.75,): rivet((.5*s,-1.86,z), (0,-1,0), .08, 'acier')
     # ---- barillet sous la grande roue : virole, lame du ressort visible par les bras
     B = base3((0,-1.82,ZW), (1,0,0), (0,-1,0))
     tour('Barillet', [(.8,0), (.8,.3)], B, 'fer_noir', n=12)
@@ -91,10 +91,10 @@ with pris(corps):
     feuille('Cloison', [[(-.05,.0), (.95,-.12), (1.3,.14), (1.05,.42), (.5,.48), (0,.22)]], base3((0,YC-.82,-2.0), (0,-.2,-1), (1,0,0)), 'fer_blanc', .06)
     for s in (1, -1):
         d = V3((.36*s,-.88,-.3)).normalized(); p = V3((.5*s,YC-.9,-2.22)); g = 1.0 if s > 0 else .93     # verre gauche remplacé, plus petit
-        tour('Lunette', [(.38*g,-.4), (.47*g,.08), (.33*g,.14)], repere(p, d), 'laiton' if s > 0 else 'cuivre', n=7)
-        tour('Verre', [(.42*g,.1), (.24*g,.23), (0,.28)], repere(p, d), 'verre_ambre', n=7)
-        tour('Pupille', [(.11,.25), (0,.31)], repere(p, d), 'encre', n=5)
-        fil('Paupiere', [p+d*.14+V3((-.4*s,0,.22)), p+d*.2+V3((0,0,.5*g)), p+d*.1+V3((.45*s,.05,.34))], .09, 'fer_noir', 3)
+        tour('Lunette', [(.43*g,-.4), (.55*g,.08), (.38*g,.15)], repere(p, d), 'laiton' if s > 0 else 'cuivre', n=7)
+        tour('Verre', [(.46*g,.09), (.26*g,.25), (0,.3)], repere(p, d), 'peinture_noire', n=7)
+        v = V3((-.12,0,.15*g)); rivet(p+d*.25+(v-d*v.dot(d)), d, .11, 'email_blanc')       # reflet : une goutte d'email sur le verre
+        fil('Paupiere', [p+d*.14+V3((-.46*s,0,.26)), p+d*.22+V3((0,0,.56*g)), p+d*.1+V3((.52*s,.05,.4))], .09, 'fer_noir', 3)
         tour('Douille', [(.17,-.1), (.12,.22)], repere((.5*s,YC-.14,-2.3), (.6*s,0,-1)), 'cuivre', n=5)
     # ---- abdomen : trois viroles à claire-voie, ressort et lest à découvert
     for k, (z, r) in enumerate(((1.3, .66), (1.72, .54), (2.1, .4))):
@@ -103,7 +103,7 @@ with pris(corps):
     fil('Quille', [(0,YC-.08,.95), (0,YC-.08,2.55)], .07, 'fer_noir', 3)
     # fourreau de cuivre de la bille de plomb, sous l'abdomen
     fil('Fourreau', [(0,YC-.52,1.05), (0,YC-.45,2.2)], .1, 'cuivre', 5, True)
-    tour('Bille', [(0,-.18), (.17,-.08), (.17,.08), (0,.18)], repere((0,YC-.51,1.4), (0,.06,1)), 'fonte', n=5)
+    tour('Bille', [(0,-.18), (.17,-.08), (.17,.08), (0,.18)], repere((0,YC-.51,1.4), (0,.06,1)), 'fonte', n=4)
     # ---- arbres et paliers
     fil('Arbre_barillet', [(0,-1.82,ZW), (0,YG-.14,ZW)], .075, 'acier_poli', 5, True)
     fil('Arbre_manivelle', [(0,-1.82,ZP), (0,YG-.2,ZP)], .055, 'acier_poli', 4, True)
@@ -158,7 +158,7 @@ def aile(nom, s, E, a0, a1, R, mord=(), piece=False):
         a = a0+i*da; k = i/(n-1); r = R*(.86+.14*math.sin(math.pi*min(1, k*1.25+.12)))
         if i in mord: r *= .84
         bord.append((a, r))
-    pli = [.34 if i % 2 == 0 else -.08 for i in range(n)]
+    pli = [.24 if i % 2 == 0 else -.03 for i in range(n)]
     O = (0., 0., .02)
     M1 = [W(a, r*.42, h*.55) for (a, r), h in zip(bord, pli)]
     M2 = [W(a, r*.73, h) for (a, r), h in zip(bord, pli)]
@@ -166,7 +166,7 @@ def aile(nom, s, E, a0, a1, R, mord=(), piece=False):
     haut = []; bas = []
     for i in range(n-1):
         a, r = bord[i]; rr = min(r, bord[i+1][1])
-        Fe = W(a+da*.5, rr*.86, (pli[i]+pli[i+1])*.35)                  # feston du bord
+        Fe = W(a+da*.5, rr*.91, (pli[i]+pli[i+1])*.35)                  # feston du bord
         cuit = (nom == 'aile_avd' and i == 3) or (nom == 'aile_arg' and i == 1)     # laiton bleui où l'air chaud stagne
         ecaille = (i+len(nom)*(s+2)) % 7 == 3                          # émail parti, le métal reparaît
         int_ = (O, M1[i], M1[i+1])
@@ -202,8 +202,8 @@ def aile(nom, s, E, a0, a1, R, mord=(), piece=False):
 # avant (vers la tête, en bas quand elle est posée) et arrière, séparées par un jour où passe la griffe du milieu
 AILES = []
 for s in (1, -1):
-    av = aile('aile_av'+('d' if s > 0 else 'g'), s, (.72*s, -1.86, -.42), -43, 4, 10.0 if s > 0 else 9.85, mord=(4,) if s < 0 else ())
-    ar = aile('aile_ar'+('d' if s > 0 else 'g'), s, (.72*s, -1.6, .42), 14, 58, 8.8, mord=(2,) if s > 0 else (), piece=s < 0)
+    av = aile('aile_av'+('d' if s > 0 else 'g'), s, (.72*s, -1.86, -.42), -43, 4, 10.5 if s > 0 else 10.35, mord=(4,) if s < 0 else ())
+    ar = aile('aile_ar'+('d' if s > 0 else 'g'), s, (.72*s, -1.6, .42), 14, 58, 9.25, mord=(2,) if s > 0 else (), piece=s < 0)
     AILES += [(av, s, 1), (ar, s, 0)]
 
 # ---------------- bielles : du maneton aux cornes des ailes avant ; une biellette lie avant et arrière
@@ -255,8 +255,7 @@ with pris(queue):
     fil('Axe_derive', [(.0,YC-.36,2.45), (.0,YC+.2,2.45)], .065, 'acier_poli', 4, True)
 # levier du bilame vers le gouvernail
 with pris(corps):
-    fil('Tirant', [(.3,YC-.55,-1.2), (.36,YC-.6,1.0), (.14,YC-.3,2.45)], .03, 'cuivre', 3)
-    fil('Guide', [(.36,YC-.6,1.0), (.4,YC-.1,.95)], .04, 'bronze', 3)
+    fil('Tirant', [(.3,YC-.55,-1.2), (.4,YC-.1,1.0), (.14,YC-.3,2.45)], .03, 'cuivre', 3)
 
 # ---------------- six griffes d'acier à ressort, jusqu'au mur : elles débordent la voilure ou passent dans ses jours
 GRIF = []
@@ -306,8 +305,3 @@ exporter(dict(titre='Phalène à chaleur', espece='Phalène à chaleur (BES-VOL-
     fiche='docs/bestiaire/volants/nuee-de-phalenes.md'),
     au_sol=False, tolerer=('Numero', 'Rustine'))
 
-import collections
-_c = collections.Counter()
-for o in bpy.data.objects:
-    if o.type == 'MESH': _c[o.name.split('.')[0]] += sum(len(f.vertices)-2 for f in o.data.polygons)
-print('DECOMPTE', dict(_c.most_common()))

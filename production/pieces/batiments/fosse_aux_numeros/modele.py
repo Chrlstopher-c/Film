@@ -424,7 +424,7 @@ with pris(chariot):
     # auvent de tôle, cul de nacelle et loupe à manomètres tendue vers les poitrines
     Q.rev([(68, 0), (68, 7), (46, 28), (8, 38), (.5, 39)], (CX0, Y0, 318+DZ), UZ, 'cuivre', 10, False); Q.rev([(68, 0), (.5, 0)], (CX0, Y0, 318+DZ), UZ, 'fer_noir', 10, False)
     for sx in (-1, 1): Q.cyl((CX0+sx*43, Y0+43, 250+DZ), (CX0+sx*43, Y0+43, 319+DZ), 3, 'fer_noir', 6)
-    Q.rev([(46, 140+DZ), (30, 112+DZ), (8, 100+DZ), (.5, 96+DZ)], (CX0, Y0, 0), UZ, 'tole', 10, False)
+    Q.rev([(46, 140+DZ), (30, 132+DZ), (8, 127+DZ), (.5, 126+DZ)], (CX0, Y0, 0), UZ, 'tole', 10, False)
     Q.tube([(CX0+40, Y0-44, 214+DZ), (CX0+66, Y0-70, 236+DZ), (CX0+52, Y0-96, 196+DZ)], 4, 'laiton', 6)
     Q.rev([(20, -5), (27, -3), (27, 3), (20, 5), (20, -5)], (CX0+52, Y0-96, 170+DZ), V3((0, -.8, -.6)), 'laiton', 14, False); Q.rev([(20, 0), (.5, 2)], (CX0+52, Y0-96, 170+DZ), V3((0, -.8, -.6)), 'verre_ambre', 14, False)
     # siège et graisseur

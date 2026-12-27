@@ -1,6 +1,6 @@
 """Pince-nez (BES-MEN-CHAIN-02), chasseuse de rats : une pince posée debout, presque sans corps.
 Devant, deux mâchoires d'acier noir de 5 cm autour d'un carré mâle de 5 mm ; derrière, un barillet couché et vitré (à gauche),
-et le train 12/36 à nu (à droite) ; puis deux lames pliées et deux patins. Carré, renvoi d'angle, pignon 12, roue 36, barillet :
+et le train 12/36 à nu, les secteurs de synchronisation des mâchoires et le frein à ailettes (à droite) ; puis deux lames pliées et deux patins. Carré, renvoi d'angle, pignon 12, roue 36, barillet :
 25 tours volés au rat en font 8 chez elle. Elle n'a ni queue ni oreille."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from export import exporter
@@ -80,7 +80,8 @@ for s in (1, -1):
         for x in (-.72, .72):
             o = [jr(s, *q) for q in PROF]; t = [jr(s, *q) for q in JOUR]
             if s < 0: o, t = o[::-1], t[::-1]
-            plaque('Machoire', [o, t], .3, base3((x, YJ, H), -UY, -UX), 'fer_noir', .05)
+            plaque('Machoire', [o, t], .3, base3((x, YJ, H), -UY, -UX), 'fer_noir', 0)
+            ruban('Chant', [W3(s, x, u, v+.03) for u, v in PROF[1:6]], .36, .11, 'acier')
         # mors : barre en travers au bout des deux flasques, tranchant poli par les nez de rats
         a, b = W3(s, -.95, 4.74, .28), W3(s, .95, 4.74, .28); baton('Mors', a, b, .26, 'fer_noir', 6)
         baton('Entretoise', W3(s, -.9, 2.1, 1.98), W3(s, .9, 2.1, 1.98), .11, 'acier', 5)
@@ -92,8 +93,9 @@ for s in (1, -1):
             maillage('Dent', [tuple(q) for q in p], F if s > 0 else [f[::-1] for f in F], 'acier_poli', lisse=10.)
         # ergots de traction et moyeu
         baton('Axe_machoire', (-1.02, YJ, H+s*DJ), (1.02, YJ, H+s*DJ), .2, 'acier_poli', 8)
-        for x in (-1.0, 1.0): tour('Rondelle_axe', [(.18, 0), (.42, 0), (.3, .17), (0, .17)], repere((x-.08*np.sign(x), YJ, H+s*DJ), (np.sign(x), 0, 0)), 'bronze', 5); tete_vis((x+.08*np.sign(x), YJ, H+s*DJ), (np.sign(x), 0, 0), .15, a=.5*s)
-for x in (-.95, .95): huileur((x*.95, YJ+.02, H+DJ+.16), (x*.3, .15, 1), .14)
+        for x in (-1.0,): tour('Rondelle_axe', [(.18, 0), (.42, 0), (.3, .17), (0, .17)], repere((x-.08*np.sign(x), YJ, H+s*DJ), (np.sign(x), 0, 0)), 'bronze', 5); tete_vis((x+.08*np.sign(x), YJ, H+s*DJ), (np.sign(x), 0, 0), .15, a=.5*s)
+with pris(PJ[1]):
+    for x in (-.95, .95): huileur((x*.95, YJ+.02, H+DJ+.16), (x*.3, .15, 1), .14)
 # rustine sur la mâchoire haute : une fêlure bridée par deux vis
 with pris(PJ[1]):
     ruban('Attelle', [W3(1, .9, 2.55, 2.14), W3(1, .9, 3.2, 1.98), W3(1, .9, 3.75, 1.7)], .06, .3, 'laiton', haut=X_)
@@ -104,10 +106,31 @@ with pris(PJ[-1]):
 
 # ---------------- ressorts de fermeture : un de chaque côté, entre les talons des mâchoires et la platine
 for s in (1, -1):
-    a = W3(s, -.18, -.0, 1.38); a.x = .98; b = V3((.98, -.62, H+s*.25))
-    av = set(bpy.data.objects); helice(a, b, .14, .048, 4, 'acier_poli'); baton('Ergot', (.72, a.y, a.z), (1.08, a.y, a.z), .07, 'acier', 5)
+    a = W3(s, -.18, -.0, 1.38); a.x = 1.42; b = V3((1.42, -1.0, H+s*.25))
+    av = set(bpy.data.objects); helice(a, b, .14, .055, 3, 'acier_poli'); baton('Ergot', (.72, a.y, a.z), (1.52, a.y, a.z), .07, 'acier', 5)
     viser(set(bpy.data.objects)-av, PJ[s], a, C, b)
-    with pris(C): baton('Plot_ressort', (.6, b.y, b.z), (1.08, b.y, b.z), .08, 'bronze', 5)
+    with pris(C): baton('Plot_ressort', (.3, b.y, b.z), (1.52, b.y, b.z), .08, 'bronze', 5)
+
+# ---------------- synchronisation : deux secteurs de 42 dents, module 0,5, sur les axes des mâchoires (entraxe 21 mm)
+XS = 1.07
+for s in (1, -1):
+    pas = 2*math.pi/42; rp = DJ; prof = [(.3*math.cos(a), .3*math.sin(a)) for a in (s*rad(30), s*rad(90), s*rad(150))]
+    centre = -s*math.pi/2+(0 if s > 0 else pas/2)
+    for k in (range(-4, 5) if s > 0 else range(-5, 4)):
+        for rr, da in ((rp-.058, -.3), (rp+.05, -.13), (rp+.05, .13), (rp-.058, .3)):
+            a = centre+(k+da)*pas; prof.append((rr*math.cos(a), rr*math.sin(a)))
+    with pris(PJ[s]):
+        a, da = -s*math.pi/2, .5
+        jour = [(rr*math.cos(a+t), rr*math.sin(a+t)) for rr, t in ((.48, -da), (.82, -da), (.82, da), (.48, da))]
+        plaque('Secteur', [prof, jour if s > 0 else jour[::-1]], .18, base3((XS, YJ, H+s*DJ), UY, X_), 'laiton', 0)
+        tete_vis((XS+.12, YJ, H+s*DJ), X_, .2, 'acier', .4)
+        tete_vis((XS+.09, YJ+.3, H+s*(DJ-.3)), X_, .09, 'acier_poli', .2)
+# gâchette d'armement : elle retient la mâchoire haute ouverte, la morsure la soulève
+PG = pivot('gachette', (XS, -.7, H+1.5), C)
+with pris(PG):
+    ruban('Gachette', [(XS, -.7, H+1.5), (XS, -.9, H+1.08), (XS, -1.02, H+.5), (XS, -1.2, H+.44)], .14, .15, 'acier_poli')
+    tete_vis((XS+.08, -.7, H+1.5), X_, .14, 'bronze')
+with pris(C): baton('Plot_gachette', (.3, -.7, H+1.5), (XS, -.7, H+1.5), .09, 'acier', 5)
 
 # ---------------- nez : palier du carré, carré mâle, renvoi d'angle
 with pris(C):
@@ -119,12 +142,18 @@ with pris(C):
 with pris(PC):
     baton('Arbre_carre', (0, YP-.1, H), (0, -3.15, H), .2, 'acier_poli', 8)
     tour('Collet_carre', [(.2, 0), (.42, .02), (.42, .2), (.3, .3), (0, .3)], repere((0, -2.9, H), (0, -1, 0)), 'bronze', 9)
-    boite('Carre', (0, -3.62, H), (.5, .92, .5), 'acier_poli', .06)
+    boite('Carre', (0, -3.62, H), (.5, .92, .5), 'acier_poli', 0)
     tour('Pointe_carre', [(.3, 0), (.14, .22), (0, .25)], repere((0, -4.03, H), (0, -1, 0), rad(45)), 'acier_poli', 4)
     conique('Conique_menant', (0, -.95, H), (0, -.68, H), .36, .2, 'bronze')
 with pris(PP):
     conique('Conique_mene', (.42, YP, H), (.17, YP, H), .36, .2, 'bronze')
-    baton('Arbre_renvoi', (-.3, YP, H), (1.5, YP, H), .11, 'acier_poli', 6)
+    baton('Arbre_renvoi', (-.3, YP, H), (2.12, YP, H), .11, 'acier_poli', 6)
+    # frein à ailettes : la succion s'y perd en air chaud au lieu de casser les dents
+    tour('Moyeu_frein', [(.2, 0), (.2, .24), (0, .3)], repere((1.82, YP, H), X_), 'bronze', 7)
+    for i in range(3):
+        a = i*2*math.pi/3+.5; u = V3((0, math.cos(a), math.sin(a))); o = V3((1.94, YP, H))
+        baton('Rayon_frein', o, o+u*.45, .05, 'acier', 4)
+        ruban('Ailette', [o+u*.38, o+u*.82], .42, .06, 'laiton', haut=(X_+u.cross(X_)*.8).normalized())
 M12 = base3((XT, YP, H), UY, X_); M36, ph = engrener(M12, .05, 12, 36, AW)
 with pris(PP):
     rouage('Pignon_12', .05, 12, .34, M12, 'acier')
@@ -161,16 +190,16 @@ with pris(C):
 FB = base3((0, YW, ZW), UY, X_)                 # repère du barillet : Z local = +X
 with pris(C):
     for x0, x1 in ((-2.55, -2.05), (-.95, -.46)):
-        tour('Virole', [(RB-.14, x0), (RB+.08, x0+.08), (RB+.08, x1-.08), (RB-.14, x1)], FB, 'laiton', 16)
-        for k in range(3):
-            a = k*2*math.pi/3+(.3 if x0 < -2 else .9); tete_vis((np.clip((x0+x1)/2, -2.4, -.6), YW+(RB+.05)*math.cos(a), ZW+(RB+.05)*math.sin(a)), (0, math.cos(a), math.sin(a)), .085, 'bronze', a)
-    tour('Verre', [(RB-.05, -2.08), (RB+.015, -1.5), (RB-.05, -.92)], FB, 'verre', 16)
+        tour('Virole', [(RB-.14, x0), (RB+.08, x0+.08), (RB+.08, x1-.08), (RB-.14, x1)], FB, 'laiton', 12)
+        for k in range(2):
+            a = k*2*math.pi/2+(.3 if x0 < -2 else .9); tete_vis((np.clip((x0+x1)/2, -2.4, -.6), YW+(RB+.05)*math.cos(a), ZW+(RB+.05)*math.sin(a)), (0, math.cos(a), math.sin(a)), .085, 'bronze', a)
+    tour('Verre', [(RB-.05, -2.08), (RB+.015, -1.5), (RB-.05, -.92)], FB, 'verre', 12)
     for a in (rad(8), rad(128), rad(250)):
         u = V3((0, math.cos(a), math.sin(a))); baton('Barrette', V3((-2.15, YW, ZW))+u*(RB+.04), V3((-.85, YW, ZW))+u*(RB+.04), .07, 'laiton_mat', 5)
     # joue extérieure ajourée : quatre bras, on voit la lame
-    T = [cercle(0, 0, RB-.1, 16)]
+    T = [cercle(0, 0, RB-.1, 14)]
     for i in range(4):
-        a = i*math.pi/2+.55; T.append([(.6*math.cos(a+t), .6*math.sin(a+t)) for t in (.3, 1.27)]+[((RB-.36)*math.cos(a+t), (RB-.36)*math.sin(a+t)) for t in (1.42, .95, .5, .15)])
+        a = i*math.pi/2+.55; T.append([(.6*math.cos(a+t), .6*math.sin(a+t)) for t in (.3, 1.27)]+[((RB-.36)*math.cos(a+t), (RB-.36)*math.sin(a+t)) for t in (1.42, .72, .15)])
     plaque('Joue_barillet', T, .13, base3((-2.52, YW, ZW), UY, X_), 'laiton_mat', 0)
     tour('Fond_barillet', [(RB-.1, 0), (0, 0)], base3((-.5, YW, ZW), UY, X_), 'fer_noir', 18)
     tour('Chapeau', [(.5, 0), (.46, .14), (.28, .22), (.2, .22)], repere((-2.58, YW, ZW), -X_), 'bronze', 12)
@@ -179,26 +208,31 @@ with pris(C):
     a = rad(62); n = V3((0, math.cos(a), math.sin(a))); F = base3(V3((-.71, YW, ZW))+n*(RB+.07), n.cross(X_), n)
     plaque('Poincon', [[(-.52, -.2), (.5, -.24), (.56, .19), (-.5, .24)]], .06, F, 'cuivre', 0)
     maillage('Frappe', [tuple(F@V3((-.3+.2*k+dx, dy*h, .03))) for k, h in enumerate((.13, .13, .06, .13)) for dx, dy in ((-.03, -1), (.03, -1), (.03, 1), (-.03, 1))], np.arange(16).reshape(-1, 4), 'trou')
+PT = pivot('temoin', (-2.84, YW, ZW), C)
+with pris(PT):
+    ruban('Temoin', [(-2.84, YW+.35, ZW+.2), (-2.84, YW, ZW), (-2.84, YW-1.0, ZW-.58), (-2.84, YW-1.45, ZW-.84)], [.3, .42, .16, .04], .07, 'peinture_rouge', haut=UY)
+with pris(C):
+    for k in range(3):
+        a = rad(210-k*110); tete_vis((-2.6, YW+1.68*math.cos(a), ZW+1.68*math.sin(a)), -X_, .09, 'acier_poli', a)
 with pris(PW):
-    sp = [(.24+1.44*(i/36)**.85, i/36*2*math.pi*3.5) for i in range(37)]
+    sp = [(.24+1.44*(i/26)**.85, i/26*2*math.pi*3.5) for i in range(27)]
     ruban('Lame_spirale', [(0, YW+r*math.cos(a), ZW+r*math.sin(a)) for r, a in sp], 1.0, .085, 'acier_poli', haut=X_).location.x = -1.55
     baton('Bonde', (-2.1, YW, ZW), (-1.0, YW, ZW), .25, 'bronze', 8, 1)
 
-# ---------------- œil de guet : une seule lentille, haute, décentrée, sous un volet
-EO = V3((.34, -1.12, H+2.62)); EN = V3((.12, -1, -.12)).normalized()
-PV = pivot('volet', EO+V3((0, .02, .08)), C); PO = pivot('oeil', EO, C)
-with pris(C):
-    ruban('Col_oeil', [(-.3, -.2, H+1.4), (-.02, -.3, H+2.25), EO-EN*.5], .26, .16, 'fer_noir')
-    tete_vis((-.13, -.3, H+1.75), (.3, -1, .2), .08)
+# ---------------- œil de guet : une grosse lentille unique plantée sur la mâchoire haute, sous un volet-paupière
+EO = W3(1, .06, 1.55, 2.78); EN = V3((.22, -1, -.14)).normalized(); K_ = 1.5
+PV = pivot('volet', EO+V3((0, .02, .1)), PJ[1]); PO = pivot('oeil', EO, PJ[1])
+with pris(PJ[1]):
+    ruban('Col_oeil', [W3(1, 0, 2.15, 1.98), W3(1, 0, 1.85, 2.3), EO-EN*.6], .5, .24, 'laiton_mat')
 with pris(PO):
-    F = repere(EO, EN); tour('Lunette', [(.22, -.55), (.4, -.45), (.4, -.05), (.5, .0), (.5, .16), (.38, .2)], F, 'laiton', 10)
-    tour('Iris', [(.42, .1), (.2, .12)], F, 'braise', 10)['intensite'] = .5; tour('Pupille', [(.26, .07), (0, .15)], F, 'peinture_noire', 10)
-    tour('Lentille', [(.36, .14), (.45, .2), (.28, .27), (0, .3)], F, 'verre', 10)
+    F = repere(EO, EN); Q_ = lambda l: [(a*K_, b*K_) for a, b in l]
+    tour('Lunette', Q_([(.22, -.55), (.4, -.45), (.4, -.05), (.52, 0), (.52, .17), (.38, .2)]), F, 'laiton', 10)
+    tour('Iris', Q_([(.4, .1), (.17, .13)]), F, 'braise', 10)['intensite'] = .6; tour('Pupille', Q_([(.19, .08), (0, .16)]), F, 'peinture_noire', 8)
+    tour('Lentille', Q_([(.38, .14), (.42, .2), (.28, .27), (0, .3)]), F, 'verre', 8)
 with pris(PV):
-    F = base3(EO, X_, EN); V = [F@V3((.57*math.cos(a), .57*math.sin(a), h)) for h in (-.05, .38) for a in np.radians(np.linspace(12, 168, 8))]
-    V = [EO+V3((.57*math.cos(a), 0, .57*math.sin(a)))+EN*h for h in (-.05, .36) for a in np.radians(np.linspace(5, 175, 8))]
+    V = [EO+V3((.86*math.cos(a), 0, .86*math.sin(a)))+EN*h for h in (-.1, .52) for a in np.radians(np.linspace(12, 168, 8))]
     maillage('Volet', [tuple(v) for v in V], [(i, i+1, i+9, i+8) for i in range(7)], 'fer_noir', lisse=50.)
-    baton('Axe_volet', EO+V3((-.66, 0, .06)), EO+V3((.66, 0, .06)), .07, 'acier', 5)
+    baton('Axe_volet', EO+V3((-.95, 0, .14)), EO+V3((.95, 0, .14)), .08, 'acier', 5)
 
 # ---------------- poussoir sous le menton : le champignon qui libère le cliquet de la proie
 with pris(C):
@@ -235,10 +269,10 @@ for s, x in ((-1, -2.82), (1, .55)):
     with pris(F_):
         baton('Axe_talon', (x-.26, FY, FZ), (x+.26, FY, FZ), .09, 'acier', 6)
         sole = [(FY-.85, 0), (FY+.5, 0), (FY+.62, .2), (FY+.2, FZ+.14), (FY-.3, FZ), (FY-1.05, .16)]
-        plaque('Patin', [[(y, z) for y, z in sole]], .5 if s < 0 else .42, base3((x, 0, 0), UY, X_), 'bronze' if s < 0 else 'cuivre', .05)
+        plaque('Patin', [[(y, z) for y, z in sole]], .5 if s < 0 else .42, base3((x, 0, 0), UY, X_), 'bronze' if s < 0 else 'cuivre', 0)
 
 # ---------------- patins avant : deux béquilles sous le barillet et le train ; la droite est un cuilleron de rat greffé
-PF = {}
+PF = {}; SEM = {}
 for s, x in ((-1, -1.85), (1, .72)):
     top = V3((x, -.25, H-1.15 if s < 0 else H-1.05)); Q = pivot('bequille_'+('droite' if s > 0 else 'gauche'), top, C); PF[s] = (Q, top)
     with pris(C):
@@ -249,6 +283,9 @@ for s, x in ((-1, -1.85), (1, .72)):
         ruban('Bequille', [top, (x, -1.0, 1.75), (x, -1.45, .16)], [.34, .28, .22], .17, 'fer_noir')
         baton('Gaine_bequille', (x, -.85, 2.0), (x, -1.14, 1.23), .19, 'laiton', 7)
         tete_vis((x+.3*s, top.y, top.z), (s, 0, 0), .11)
+    SEM[s] = pivot('semelle_'+('droite' if s > 0 else 'gauche'), (x, -1.45, .18), Q)
+    with pris(SEM[s]):
+        tete_vis((x+.2*s, -1.45, .2), (s, 0, 0), .1)
         if s < 0: tour('Semelle', [(0, 0), (.4, 0), (.46, .08), (.24, .22), (.12, .24)], repere((x, -1.47, 0), UZ), 'bronze', 8)
         else:
             tour('Semelle_greffee', [(0, 0), (.3, 0), (.55, .1), (.52, .16), (.18, .12), (.1, .2)], repere((x, -1.5, 0), UZ), 'laiton', 8)
@@ -266,6 +303,9 @@ def lerp(t, *k):
     for (a, va), (b, vb) in zip(k, k[1:]):
         if t <= b: u = (t-a)/(b-a); u = u*u*(3-2*u); return va+(vb-va)*u
     return k[-1][1]
+def jauge(w=0., g=0.):
+    """w : remontage de 0 à 1 (aiguille) ; g : levée de la gâchette en degrés"""
+    tourner(PT, x=-235*w); tourner(PG, x=g)
 def machoires(o):
     """o : demi-ouverture en degrés (0 = closes)"""
     for s in (1, -1): tourner(PJ[s], x=-s*(o-A0))
@@ -281,22 +321,22 @@ def pattes(dy=0., dz=0., rx=0., pieds=None):
         a = V3((x, HY, HZ)); k0 = V3((x, KY, KZ)); f0 = V3((x, FY, FZ)); k = cinematique2(a, T, L1, L2, (0, 1, .55)); d = (T-a); f = k+(T-k).normalized()*L2
         a1 = ang(k-a)-ang(k0-a); a2 = ang(f-k)-ang(f0-k0); tourner(P, x=math.degrees(a1)); tourner(K, x=math.degrees(a2-a1)); tourner(F_, x=-math.degrees(a2)-rx)
 def bequilles(a=0.):
-    for s in (1, -1): tourner(PF[s][0], x=a)
+    for s in (1, -1): tourner(PF[s][0], x=a); tourner(SEM[s], x=-a)
 
 def appuis(dz, rx):
     """béquilles au sol : chacune pivote pour que sa semelle reste à z = 0 quand le corps plonge"""
     Mc = Matrix.Translation((0, -1.3, dz))@Matrix.Rotation(rad(rx), 4, 'X')@Matrix.Translation((0, 1.3, 0))
     for s, (Q, top) in PF.items():
         v = V3((0, (-1.47 if s < 0 else -1.5)-top.y, -top.z)); h = (Mc@top).z
-        phi = -math.pi/2-math.acos(min(h/v.length, 1.)); tourner(Q, x=math.degrees(phi-math.atan2(v.z, v.y))-rx)
+        phi = -math.pi/2-math.acos(min(h/v.length, 1.)); q = math.degrees(phi-math.atan2(v.z, v.y))-rx; tourner(Q, x=q); tourner(SEM[s], x=-q-rx)
 def repos(t):
     # affût : immobile, mâchoires ouvertes ; la lame gauche tremble par à-coups, l'œil guette
     tr = max(0, math.sin(2*math.pi*t*2+.4))**3 if t < .5 else 0.
     pattes(dz=.04*onde(t)); machoires(A0+1.2*onde(t, 1, .2)+2.5*lerp(t, (.6, 0), (.66, 1), (.8, 1), (.86, 0))); train_()
     x, P, K, F_ = LEGS[-1]; v = 3.2*tr*math.sin(2*math.pi*t*30); tourner(K, x=math.degrees(0)+v+_k(K)); tourner(F_, x=_k(F_)-v)
     tourner(PO, z=lerp(t, (0, 0), (.2, 0), (.28, 20), (.52, 20), (.58, -16), (.8, -16), (.9, 0), (1, 0)))
-    tourner(PV, x=lerp(t, (0, 0), (.3, 0), (.36, -14), (.5, -14), (.56, 0), (.9, 0), (.92, 34), (.95, 0), (1, 0)))
-    appuis(.04*onde(t), 0); placer(PS)
+    tourner(PV, x=lerp(t, (0, 16), (.3, 16), (.36, -6), (.5, -6), (.56, 16), (.9, 16), (.92, 50), (.95, 16), (1, 16)))
+    appuis(.04*onde(t), 0); placer(PS); jauge(.04*onde(t, 3))
 def _k(p):
     """angle x courant d'un pivot, en degrés"""
     M_ = Matrix([list(r) for r in p['repos']]).inverted()@p.matrix_local; return math.degrees(math.atan2(M_[2][1], M_[1][1]))
@@ -317,7 +357,7 @@ def marche(t):
     machoires(lerp(t, (0, A0), (.2, 6), (.36, 10), (.66, A0+7), (.8, 9), (1, A0))); 
     if t <= .24 or t >= .74: appuis(dz, rx)
     else: bequilles(lerp(t, (.24, 0), (.3, 4), (.45, 28), (.62, -10), (.74, 0)))
-    tourner(PO); tourner(PV, x=lerp(t, (0, 0), (.2, 28), (.66, 28), (.9, 0), (1, 0))); placer(PS)
+    jauge(0, lerp(t, (0, 0), (.1, 0), (.2, 22), (.9, 22), (1, 0))); tourner(PO); tourner(PV, x=lerp(t, (0, 0), (.2, 28), (.66, 28), (.9, 0), (1, 0))); placer(PS)
 def travail(t):
     # 10 s : coup de reins, morsure, poussoir enfoncé du menton, 8 s de succion, lâcher
     dy = lerp(t, (0, 0), (.03, .35), (.07, -1.25), (.1, -.9), (.9, -.9), (.95, .2), (1, 0))
@@ -327,14 +367,14 @@ def travail(t):
     pattes(dy=dy+.07*pulse, dz=dz, rx=rx)
     machoires(lerp(t, (0, A0), (.04, A0+6), (.075, 9.5), (.9, 9.5), (.95, A0+4), (1, A0)))
     placer(PS, dy=lerp(t, (0, 0), (.07, 0), (.1, .42), (.89, .42), (.93, 0), (1, 0)))
-    train_(w); appuis(dz, rx)
+    train_(w); appuis(dz, rx); jauge(min(w/2, 1)*lerp(t, (.93, 1), (1, 0)), lerp(t, (0, 0), (.035, 24), (.93, 24), (.97, 0)))
     tourner(PO, z=lerp(t, (0, 0), (.3, 0), (.36, 30), (.52, 30), (.6, -28), (.74, -28), (.82, 0), (1, 0)))
     tourner(PV, x=lerp(t, (0, 0), (.08, 30), (.2, 14), (.88, 14), (.96, 0), (1, 0)))
 def froid(t):
     # mâchoires closes, à plat : lames repliées, béquilles couchées, volet tombé
     r = .03*onde(t)
     pattes(dz=-1.78+r, pieds=(FY+1.0, FZ)); machoires(0); train_(); bequilles(-52.5)
-    tourner(PO, z=-8); tourner(PV, x=54+2*onde(t, 1, .1)); placer(PS)
+    jauge(0, 24); tourner(PO, z=-8); tourner(PV, x=54+2*onde(t, 1, .1)); placer(PS)
 cycle('repos', 4., repos); cycle('marche', 1.3, marche, avance=.4); cycle('travail', 10., travail); cycle('froid', 6., froid)
 
 exporter(dict(titre='Pince-nez', resume="Chasseuse de rats : elle mord le nez d'un rat arrêté et remonte son barillet sur la lame d'autrui, 8 tours pour 25 volés.", espece='BES-MEN-CHAIN-02', metier='voler le remontage', fiche='docs/bestiaire/menuaille/chaine-alimentaire.md'), taille=(0, 12, 0))
