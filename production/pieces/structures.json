@@ -329,5 +329,136 @@
    "docs/energie/poste-de-recharge/rituel-des-quatre-minutes.md"
   ],
   "brief": "Poste de recharge ordinaire, vivant, encastré au coin d'une façade (fond au plan y = 0, rue vers −Y). Douze autres que Mathurine tiennent le quartier : même fonction, mêmes cotes utiles (dalle, lance d'injection, râtelier de 12 batteries, caisse à livrets), autre individu, autre fonte. Plus étroit, plus vieux, réparé avec des pièces de trois séries ; un seul bras d'injection, un bras changeur, un visage de cadrans et de volets sans aucun trait d'homme ni de femme. Grand train d'engrenages en laiton visible qui monte la lance, manomètre lisible à 10 m, lampe d'appel, purge au sol. Mêmes ancres et mêmes noms de cycles que poste_mathurine (lis production/pieces/fixes/poste_mathurine/modele.py ; ses fonctions peuvent être reprises, sa silhouette non). 60 000 triangles au plus."
+ },
+ {
+  "nom": "tableau_des_cours",
+  "genre": "structure",
+  "dims": [
+   720,
+   160,
+   880
+  ],
+  "fiches": [
+   "docs/ville/interieurs/tableau-des-cours.md"
+  ],
+  "brief": "Tableau des prix qui se calcule seul, haut de 8,8 m, planté dans le pignon de la halle. Deux colonnes de fonte, un fronton de tôle, dix lignes. Chaque ligne : une plaque gravée du nom de la marchandise, deux tambours de chiffres Ø 40, un voyant de laiton. Derrière, à découvert côté halle : un fil d'acier monte du plateau de pesée, tire un secteur denté de module 4, tourne une came d'escargot Ø 50 ; un palpeur lit la came et pousse les tambours. Dix contrepoids de fonte coulissent sur tringles entre 0,6 et 5 m : poids haut, réserve vide. Le tambour de l'eau est soudé, sa came manque. Énergie : le poids des réserves, aucune conduite. Usure : cames limées puis poinçonnées, givre sur les fils. Ancres : panneau par ligne, interaction action=lire_cours. Cycles : saut d'un cran par ligne (non bouclé), balancement des poids. 48 000 triangles.",
+  "domaine": "economie"
+ },
+ {
+  "nom": "bascule_publique",
+  "genre": "structure",
+  "dims": [
+   1600,
+   1200,
+   460
+  ],
+  "fiches": [
+   "docs/ville/interieurs/bascule-publique.md"
+  ],
+  "brief": "Tronçon de chaussée lourde, variante exacte de sol_chaussee, avec une bascule encastrée. Au centre, tablier de fonte striée de 300 x 400, coupé par la voie du convoi, joint de 2 autour, qui s'enfonce de 0,8 sous un essieu. Une dalle vitrée de regard montre le grand fléau couché dans la fosse et ses couteaux. Tringle sous grille jusqu'au trottoir ouest. Là, entre x = −800 et −620, y = 360 à 480, cabine étroite du peseur, haute de 420, coiffée d'un cadran de Ø 160 gradué en tonnes, aiguille de 75 ; dessous, un cadran de Ø 50 gradué jusqu'à 300 kg, relié à une dalle de 80 x 80 posée au sud de la cabine. Amortisseur à huile, donc aiguille lente. Laisser libres x −620 à −420 et 580 à 740. Ancres poste metier=peseur, interaction action=se_peser, panneau, regard. Cycles : aiguille, tablier (non bouclés). 40 000 triangles.",
+  "domaine": "economie"
+ },
+ {
+  "nom": "presse_a_paquets",
+  "genre": "structure",
+  "dims": [
+   520,
+   360,
+   640
+  ],
+  "fiches": [
+   "docs/ville/interieurs/presse-a-paquets.md"
+  ],
+  "brief": "Presse à ferraille du quai, qui bute le rail des grues. Silhouette : deux colonnes d'acier Ø 28 hautes de 6,4 m, traverse de fonte en ventre, vérin vertical debout, trémie penchée à gauche. Chambre de 120 x 60 à trois parois mobiles : la première pousse, la deuxième serre, la troisième descend. Vapeur de Veine à 10 bar, multiplicateur Ø 56 sur Ø 12,5 couché en pied, 180 bar d'eau huileuse, tuyaux d'acier cintrés suivis de l'entrée à l'échappement. Un paquet de 30 kg toutes les 3 min, 30 x 30 x 5,7 pour le laiton, plus épais pour un rebut mêlé, éjecté sur une glissière de rouleaux. À droite, plateau de pesée de 100 x 100 et cadran de Ø 60. Bras-trieur de service, soupape, volant de sécurité, fuites gelées en stalactites. Ancres poste metier=presseur, interaction action=vendre_rebut, prise_vapeur, file. Cycles : pressage complet, attente. 85 000 triangles.",
+  "domaine": "economie"
+ },
+ {
+  "nom": "col_de_recharge",
+  "genre": "structure",
+  "dims": [
+   110,
+   110,
+   500
+  ],
+  "fiches": [
+   "docs/ville/transports/col-de-recharge.md"
+  ],
+  "brief": "Colonne de plein pour rouleurs, piquée sous l'Artère, dont l'axe passe à 5,4 m. Fût de fonte cannelé de 45 cm sur socle de 110, deux cols superposés qui pivotent de 90° au-dessus de la chaussée, portée 2,6 m, jamais sous 2,5 m : l'un de cuivre calorifugé pour la vapeur, l'autre de tôle pour l'eau adoucie, terminé par une manche de mailles et une chaînette. Au pied, le surpresseur derrière une grille : cylindres Ø 260 et Ø 160, course 250, volant Ø 700, roue 120 et pignon 30 module 4 ; il porte la vapeur de l'Artère à 20 bar et bat une fois par seconde pendant 5 min 30 pour une porteuse vide. Manomètre double, compteur à tambours, soupape, purge à langue de glace. Chocs de garde-boue à 60 cm. Cols en pivots, rabattus au repos. Cycles repos, travail, ouvre (cols, 5 s). Ancres prise, interaction action='vanne', poste metier='pompiste'. 30 000 triangles au plus.",
+  "domaine": "vehicules"
+ },
+ {
+  "nom": "arbre_a_soupapes",
+  "genre": "structure",
+  "dims": [
+   150,
+   150,
+   560
+  ],
+  "fiches": [
+   "docs/bestiaire/flore-mecanique/arbre-a-soupapes.md",
+   "docs/energie/reseau-vapeur/veines-et-capillaires.md"
+  ],
+  "brief": "Collecteur de décharge des Presses, debout sur un massif de brique. Tronc d'acier riveté Ø 20 cm, haut de 5,2 m ; six branches Ø 4 à deux coudes, portée 60, calées tous les 120° sur deux couronnes à 3,3 et 4,7 m, brides d'âges différents. Au bout de chacune : soupape de bronze, levier de 30 cm, boule de fonte Ø 6 plombée, chapeau de cuivre Ø 15. Six tringles descendent au coffret : rochet de 100 dents, report 12 vers 120, module 0,5, entraxe 33 mm, cadran émaillé. Pot de purge au pied, auréole verte, flaque gelée. Énergie : trop-plein ouvert à 4,5 bar, 4,3 kg de vapeur par levée de 30 s. Pivots levier_1 à levier_6. Cycles repos (purgeur, boules qui frémissent), travail (levées en décalage), peur (six jets, tronc qui vibre). Ancres : file sous les jets (quatre), interaction 'lester' sur la chaînette d'essai du levier bas, 'lire_compteur', panneau du tarif. 35 000 triangles au plus.",
+  "domaine": "ecosysteme"
+ },
+ {
+  "nom": "lierre_courant",
+  "genre": "structure",
+  "dims": [
+   360,
+   42,
+   110
+  ],
+  "fiches": [
+   "docs/bestiaire/flore-mecanique/lierre-de-tuyaux.md",
+   "docs/energie/reseau-vapeur/purges-fuites-et-dilatation.md"
+  ],
+  "brief": "Module horizontal du lierre : 3,6 m de réparations empilées contre un mur. Dos en y = 0, origine au milieu du faisceau (au_sol=False). Trois tubes Ø 4,2 cm sortent à chaque bout sur des brides identiques, à z = −30, 0 et 30, pour se raccorder bout à bout. Entre les brides, trois âges se lisent : tube brun au ras du mur, tube calorifugé de laine rapiécée, contournement d'acier clair de 1,4 m à deux coudes de rayon 10 par-dessus. Un quatrième tube, coupé, finit en bras mort givré sous bouchon vissé. Suspentes toutes différentes : bielle, chaîne, feuillard, tige filetée. Énergie : vapeur à 4 bar, 242 W perdus par mètre nu. Pivot 'dilatation' : le contournement glisse de 0,6 cm. Cycles repos (buée, gouttes), peur (coup de bélier, secousse de six images), froid (jets éteints). Ancres : trois accroche sorte='mousse' aux colliers, interaction 'serrer_collier', chemin pour rampants. 8 000 triangles au plus, répété dix fois.",
+  "domaine": "ecosysteme"
+ },
+ {
+  "nom": "lierre_montant",
+  "genre": "structure",
+  "dims": [
+   120,
+   45,
+   390
+  ],
+  "fiches": [
+   "docs/bestiaire/flore-mecanique/lierre-de-tuyaux.md",
+   "docs/energie/reseau-vapeur/vannes.md"
+  ],
+  "brief": "Module vertical du lierre, départ et fin de faisceau. Dos en y = 0, posé au sol. Un tube Ø 4,2 sort d'une plaque de caniveau, monte au nœud à brides (fonte, 40 x 30 x 18 cm, centre à 130) et se partage en cinq départs, chacun son volant de laiton Ø 11 ; trois rejoignent les brides latérales à z = 290, 320 et 350, deux entrent dans le mur. Leur face pleine sert de joint ou de bras mort. Purgeur à flotteur sous le nœud, seau dessous, numéros de clients à la craie de métal, plombs coupés, un volant remplacé par une clé à demeure. Énergie : Capillaire 4 bar. Usure : laiton nu aux prises, tartre au purgeur. Pivots volant_1 à volant_5. Cycles repos (glouglou, goutte), travail (un volant fait deux tours et demi), peur (bélier), froid. Ancres : interaction 'tourner_volant', accroche mousse, panneau. Rien ne dépasse 45 cm. 14 000 triangles au plus.",
+  "domaine": "ecosysteme"
+ },
+ {
+  "nom": "champignons_de_cendre",
+  "genre": "structure",
+  "dims": [
+   130,
+   180,
+   165
+  ],
+  "fiches": [
+   "docs/bestiaire/flore-mecanique/champignons-de-cendre.md",
+   "docs/energie/charbon-eau-cendres/evacuation-des-cendres.md"
+  ],
+  "brief": "Colonie d'entre-chaudières, sur la cendre que personne ne pelle. Quatre colonnes grises de 40 à 150 cm, taille pincée à 8 cm, strates claires et noires d'un épisode de cendre à l'autre ; chacune porte un chapeau de mâchefer vitrifié noir de 25 à 45 cm, incliné, tranchant au bord. Derrière, un dôme lisse de 105 cm de large, croûte craquelée, évent Ø 4 à lèvres jaunes, fentes en braise. Au sol : un chapeau tombé, traces de chenille, tôle plantée par un dormeur contre la chaleur. Énergie : charbon imbrûlé, environ 50 W. Mouvement : lueur entre 0,05 et 0,2 Hz, bouffée d'évent, filet de grains. Pivot chapeau_bascule sur la plus haute colonne. Cycles repos, peur (évent qui siffle, fentes élargies), travail (boucle=False : le chapeau tombe, poussière). Ancres : assise dos au dôme, interaction 'casser_chapeau', émetteurs fumee et chaleur, lampe braise de 6 cd. Origine au centre du sol. Matières cendre, refractaire, braise. 12 000 triangles au plus.",
+  "domaine": "ecosysteme"
+ },
+ {
+  "nom": "moule_nid",
+  "genre": "structure",
+  "dims": [
+   50,
+   42,
+   540
+  ],
+  "fiches": [
+   "docs/bestiaire/menuaille/chaine-alimentaire.md",
+   "docs/energie/reseau-vapeur/arteres.md"
+  ],
+  "brief": "Atelier clandestin de la menuaille : boîte de tôle rivée de 40 x 30 x 25 cm collée par sa selle à une bride nue de l'Artère, axe à z = 540, et reliée au sol par un monte-limaille étroit. Dos en y = 0, posée au sol, face de la selle à y = −34. En haut : tambour à cames, quatre poinçons, plateau d'étamage, coulures d'étain. En bas, gaine ouverte de 22 cm : chaînette sans fin à dix-huit godets de fer-blanc, bout d'arbre carré de 5 mm à 4 cm du sol où boivent les rats, chatière polie, tiroir à laiton, balance pliée. Énergie : barillet remonté par une soupape voisine, bride à 190 °C. Usure : tôle bleuie, clé attachée par un fil. Cycles repos, travail (un cran, « clonk », deux godets montent, un rat neuf descend), froid (étain figé). Ancres : interaction 'ouvrir_tiroir', 'remonter_nid', accroche sorte='rat'. 22 000 triangles au plus.",
+  "domaine": "ecosysteme"
  }
 ]

@@ -1,29 +1,549 @@
 [
- {"nom": "magasin_pieces", "genre": "batiment", "dims": [2400, 1980, 2160], "fiches": ["docs/ville/interieurs/README.md", "docs/societe/economie/therme-et-prix.md", "docs/societe/fonderie/procedure-de-refonte.md", "docs/recits/les-trois-actes-en-sequences.md"], "brief": "Le Magasin des Pièces de la Fonderie, à l'angle du carrefour. On y rachète les membres des autres. Façade principale sur la rue (−Y), façade d'angle +X tout aussi soignée sur la chaussée lourde, −X sur une venelle, arrière sur une rue de 6 m. Rez-de-chaussée en grandes vitrines de fer où pendent bras, jambes et têtes éclairés ; pan coupé à l'angle. Intérieur VISITABLE au rez : salle de 14,4 x 12 x 4,8 m, rails de membres pendus en rangs qui coulissent, comptoir à barreaux, cuve de 1,5 kg plombée sous cloche étiquetée 180 th (interaction action='cuve'), balance, rayonnages. Six niveaux de 3,6 m, étages de réserves à palans."},
- {"nom": "taverne", "genre": "batiment", "dims": [1440, 1980, 1440], "fiches": ["docs/ville/interieurs/taverne-a-huile.md", "docs/vie-quotidienne/huiles-charbons-et-repas.md", "docs/ville/architecture/toits-et-cheminees.md"], "brief": "Aux Sept Cheminées, la cantine à huile. Façade basse et chaude coincée entre plus haut qu'elle, sept conduits de hauteurs inégales sur un toit de zinc visible d'en haut, enseigne en potence, rideau de chaînes, buée. Intérieur VISITABLE exactement selon le plan coté de la fiche (8 000 x 4 200 x 2 800, comptoir à gouttière, rail de burettes, brasero à plaque d'essai, fût tiédi, bancs-perchoirs, ardoise, renfoncement de jeu). C'est l'intérieur le plus accueillant du jeu : lumière basse, laiton poli par les coudes. Ancres : poste metier='taverniere', 9 assises, file, interactions 'boire' et 'parler'."},
- {"nom": "depot_tram", "genre": "batiment", "dims": [1720, 1980, 1680], "fiches": ["docs/ville/transports/tramways-a-cable.md", "docs/bestiaire/rouleurs/tramways.md"], "brief": "Le dépôt des tramways à câble : deux portes P5 (une levée, une à moitié), rails qui entrent (écartement et entraxe de la fiche), fosse de visite, grande poulie de renvoi du câble avec son train réducteur visible par une verrière latérale, sheds vitrés. Intérieur visible depuis la rue, praticable sur les 12 premiers mètres."},
- {"nom": "forge", "genre": "batiment", "dims": [2400, 1980, 1680], "fiches": ["docs/bestiaire/main-d-oeuvre/bras-de-forge.md", "docs/ville/strates/presses.md", "docs/techniques/metallurgie.md"], "brief": "La forge des Trois-Marteaux, ouverte sur la rue par trois grandes baies à rideaux levés, angle −X sur la chaussée lourde aussi ouvert. TOUT se voit du dehors : foyer rougeoyant à hotte, trois marteaux-pilons à vapeur (ceux du nom) avec leur distribution, arbre de transmission au plafond avec poulies, courroies de mailles et un grand train d'engrenages, enclumes, cuves de trempe qui fument, rails de levage. Emplacements libres pour deux Bras de forge (ancres poste metier='bras_de_forge', socles prêts) et un ajusteur. Marteaux en piston, décalés. Lumière orange (groupe='forge')."},
- {"nom": "dynamo", "genre": "batiment", "dims": [1920, 1980, 1800], "fiches": ["docs/energie/reseau-electrique/dynamos-de-district.md", "docs/energie/reseau-electrique/cables-et-tableaux.md"], "brief": "La dynamo du quartier : halle à hautes verrières cintrées derrière lesquelles tournent deux machines à vapeur horizontales, volants de 4 à 5 m, bielles, régulateurs à boules, dynamos à balais (arc bleu léger), tableau de marbre noir à couteaux. Intérieur VISITABLE par une passerelle. C'est le coeur lisible du quartier : mécanique exacte, laiton et engrenages en majesté. Moyeux des volants dans des pivots nommés 'volant_1' et 'volant_2'. Interaction action='tableau'."},
- {"nom": "bains", "genre": "batiment", "dims": [1240, 1980, 1440], "fiches": ["docs/soins/README.md", "docs/soins/prevention-et-remedes-populaires.md", "docs/ville/architecture/facades-modulaires.md"], "brief": "Les bains de détartrage : on y vient dissoudre le calcaire de sa cuve. Façade de brique vernissée crème jaunie, lanternes, buée par toutes les fentes, grande cuve de cuivre visible derrière la verrière, cheminée. Intérieur non visitable mais vestibule profond de 3 m, éclairé, avec crochets et bancs."},
- {"nom": "guichet", "genre": "batiment", "dims": [2400, 1980, 2160], "fiches": ["docs/societe/fonderie/hierarchie-et-services.md", "docs/societe/economie/livret-et-calcul-de-la-dette.md", "docs/ville/interieurs/bureau-de-l-huissier.md", "docs/societe/fonderie/symboles-et-livrees.md"], "brief": "Le Guichet de la Fonderie et l'étude des Huissiers : pierre noircie, brique crème, fronton au moule, pesante et bien tenue, la seule façade propre de la rue. Côté chaussée lourde : +X quand on regarde la façade depuis la rue ? Attention : la façade regarde −Y dans Blender, l'angle du carrefour est du côté −X. Intérieur VISITABLE : salle des guichets 14,4 x 12 x 6,5 m, cinq guichets à barreaux, tubes pneumatiques au plafond, compteurs géants à tambours qui additionnent la dette du quartier, file entre deux rails (8 ancres file), pesée. Porte latérale vers le bureau de l'Huissier selon sa fiche (banc de 4 m haut de 650, bascule, alvéoles à membres saisis)."},
- {"nom": "greffeur", "genre": "batiment", "dims": [1440, 1980, 1440], "fiches": ["docs/soins/README.md", "docs/soins/mecaniciens-et-dispensaires.md", "docs/bestiaire/greffes-et-chimeres/README.md"], "brief": "L'atelier du greffeur : vitrine de mains en éventail, enseigne à pince, établi sous une lampe à bras multiples, potence de levage, rayon de pièces triées. Intérieur VISITABLE de 8 x 7 x 3,2 m. Ni hôpital ni boutique : un endroit où l'on compte ce que l'on garde."},
- {"nom": "immeuble_a", "genre": "batiment", "dims": [1720, 1980, 2160], "fiches": ["docs/ville/architecture/README.md", "docs/vie-quotidienne/logis-et-voisinage.md"], "brief": "Immeuble de logis d'ouvriers, six niveaux, brique sombre, coursives de fer en façade avec escaliers, linge de mailles, conduites, ateliers en rez (rideaux P4). Les quatre faces sont vues. Servira plusieurs fois dans le quartier : pas de détail unique trop reconnaissable, mais du caractère."},
- {"nom": "immeuble_b", "genre": "batiment", "dims": [1720, 1980, 2160], "fiches": ["docs/ville/architecture/README.md", "docs/vie-quotidienne/logis-et-voisinage.md"], "brief": "Deuxième immeuble de logis, tout autre parti : ossature de fonte apparente, panneaux de tôle rivetée et peinte par bandes, bow-windows métalliques, gaines verticales énormes, un étage entier refait après incendie. Quatre faces vues."},
- {"nom": "immeuble_c", "genre": "batiment", "dims": [1940, 1940, 2160], "fiches": ["docs/ville/architecture/README.md", "docs/travail/cinquante-metiers.md"], "brief": "Troisième immeuble : anciens moulins convertis en ateliers superposés. Grandes baies industrielles à petits fers sur trois niveaux, monte-charge extérieur, poulies, réservoirs en toiture, brique et pierre. Quatre faces vues."},
- {"nom": "montee", "genre": "structure", "dims": [2400, 1980, 2520], "fiches": ["docs/ville/transports/ascenseurs-et-funiculaires.md", "docs/ville/architecture/structures-et-passerelles.md", "docs/bestiaire/fixes/ascenseurs.md"], "brief": "La Montée : charpente de fer ouverte de sept niveaux qui mène des pavés aux Presses (y = 25,2 m). Quatorze volées de dix marches (180 x 300 mm, 2,4 m de large), paliers à bancs tièdes, et une gaine d'ascenseur ajourée de 5,4 x 2,6 m, machinerie à grande poulie et contrepoids au sommet (la cabine est une autre pièce : ancre 'ascenseur' à sa position basse et haute, axe libre). Collisions : rampes inclinées, paliers, garde-corps ; un corps de 0,9 m de large doit monter sans jamais buter. Ancres chemin à chaque palier. Vertigineuse, lampes à chaque volée."},
- {"nom": "poste_vannes", "genre": "batiment", "dims": [1440, 1980, 1440], "fiches": ["docs/energie/reseau-vapeur/vannes.md", "docs/energie/reseau-vapeur/arteres.md", "docs/bestiaire/ordre-et-police/vannier.md"], "brief": "Le poste de vannes du quartier : une Artère de 600 mm y entre, se divise en Veines, chaque départ a sa vanne, dont une géante à volant de 2,4 m entraînée par un train d'engrenages démultiplicateur. Façade ouverte par une arche derrière une grille. Intérieur VISITABLE. Volant de la grande vanne dans un pivot nommé 'grande_vanne', cycle 'ferme' (boucle=False, 8 s) et 'ouvre'. Interaction action='vanne'. Manomètres de toutes tailles, fuites, plaque d'horaires de Purge (panneau)."},
- {"nom": "ecole_cames", "genre": "batiment", "dims": [1920, 1940, 1800], "fiches": ["docs/savoirs/README.md", "docs/travail/apprentissage.md", "docs/bestiaire/machines-de-la-coulee/graveuse-de-cames.md"], "brief": "L'école de cames, où l'on grave un métier dans un corps. Façade de brique et d'émail, horloge arrêtée ou non, hautes fenêtres où l'on devine les bancs et une graveuse. Fronton à came géante en laiton."},
- {"nom": "depot_charbon", "genre": "batiment", "dims": [1940, 1940, 1440], "fiches": ["docs/energie/charbon-eau-cendres/arrivee-du-charbon.md", "docs/ville/vie-de-rue/marches-huile-et-charbon.md"], "brief": "Le dépôt de charbon : trémies sur pieds, goulottes, bascule, convoyeur à godets incliné (chaîne et tourteaux visibles), tas de houille sous auvent, guérite du peseur éclairée. Très ajouré : presque une machine."},
- {"nom": "coulerie", "genre": "batiment", "dims": [2400, 1940, 2160], "fiches": ["docs/ville/interieurs/salle-de-coulee.md", "docs/bestiaire/machines-de-la-coulee/README.md", "docs/societe/fonderie/coulee-et-dette-de-naissance.md"], "brief": "La petite coulerie de quartier, où naissent les corps de série : grande arche ouverte sur la rue, four à creusets, pont roulant, moules en forme de corps ouverts en deux, casiers. Lueur d'or liquide. Intérieur visible et praticable sur 10 m. Plaque : le prix d'un corps."},
- {"nom": "entrepot_quai", "genre": "batiment", "dims": [2880, 1740, 1800], "fiches": ["docs/ville/transports/canaux-et-aeroport.md", "docs/ville/architecture/README.md"], "brief": "Entrepôt du quai de la Grise : pignons à palans, portes de charge superposées, passerelles, auvent sur le quai, rail de Bras de poutre courant sous l'auvent. Quatre faces vues. Servira quatre fois."},
- {"nom": "nef_coque", "genre": "structure", "dims": [3200, 4800, 4500], "fiches": ["docs/energie/chaudiere-mere/README.md", "docs/energie/chaudiere-mere/equipes-de-chauffe.md", "docs/energie/chaudiere-mere/cheminees-et-tirage.md"], "brief": "La Nef II de la Chaudière-mère : 32 m de large, 48 m construits (sur 96), voûte à 45 m. Une cathédrale de fer et de feu. Façade sud (−Y) : portail de 12 x 16 m sur la chaussée, tympan vitré rougeoyant, tours de contrepoids. Dedans : allée de chauffe de 14 m entre deux rangées d'emplacements de chaudières (ancres poste metier='chaudiere' tous les 8,1 m, dos au mur, cinq de chaque côté ; les chaudières sont une autre pièce de 6,2 x 9 x 14 m), trémies, rails de wagonnets, collecteur de vapeur de 650 mm, passerelles à 14 m, ponts roulants, fermes, lanterneau par où tombe un jour sale, fumées. Sol, murs, collisions complets. Le fond (+Y) se perd dans la fumée : paroi avec grande horloge de quart."},
- {"nom": "chaudiere", "genre": "structure", "dims": [620, 900, 1400], "fiches": ["docs/energie/chaudiere-mere/corps-de-chauffe.md", "docs/energie/chaudiere-mere/foyers-et-grilles.md"], "brief": "Une chaudière multitubulaire de la nef, façade vers −Y : portes de foyer 600 x 450 à 900 du sol (une ouverte : braise, chaleur, lumière maîtresse ombre=True groupe='forge'), entraînement de grille par roue et vis (engrenages de 672 et 1 680 mm au primitif), ballons, tampons, soupapes, manomètre de 600, niveau d'eau, trémie, passerelle. Sera répétée dix fois : numéro par panneau. Ancres poste metier='chauffeur' devant chaque porte, interaction action='enfourner'."},
- {"nom": "presses_alcoves", "genre": "batiment", "dims": [2400, 1600, 1800], "fiches": ["docs/ville/interieurs/alcove-du-0417.md", "docs/ville/strates/presses.md", "docs/energie/reseau-vapeur/veines-et-capillaires.md"], "brief": "L'impasse du Tirant : une cour étroite en U, ouverte vers −Y, dont les murs de brique sont percés de niches de 800 x 2 100 x 700 sur cinq niveaux de coursives : on y dort debout, volet baissé. Une centaine de niches, certaines éclairées d'un oeil, d'autres vides ou plombées. La niche 14, au premier rang à droite, est celle du 0417 : complète selon la fiche (interaction action='dormir'). Capillaire à chaque niche, compteurs, plaques. Il faut que l'on comprenne d'un coup d'oeil et que cela serre le ventre."},
- {"nom": "presses_atelier", "genre": "batiment", "dims": [2400, 1600, 2160], "fiches": ["docs/ville/strates/presses.md", "docs/bestiaire/main-d-oeuvre/README.md"], "brief": "Atelier à Bras du niveau des Presses : planchers empilés ouverts, Bras pendus aux poutres en encorbellement (ancres poste metier='bras_de_poutre'), presses à volant en mouvement, courroies, verrières sales, escaliers extérieurs, plaque « 155 À 185 COUPS : INTERDIT »."},
- {"nom": "presses_logis", "genre": "batiment", "dims": [1920, 1440, 1800], "fiches": ["docs/ville/strates/presses.md", "docs/ville/strates/arcades.md", "docs/ville/architecture/facades-modulaires.md"], "brief": "Logis de contremaîtres aux Presses : brique plus claire, fers forgés, doubles vitrages, petites terrasses, serre à tuyaux, cadran de pression privé près de chaque porte. Un cran au-dessus du bas, et fier de le montrer. Quatre faces vues."},
- {"nom": "gare_aerienne", "genre": "structure", "dims": [2600, 1400, 1800], "fiches": ["docs/ville/transports/lignes-de-rail-aerien.md", "docs/ville/transports/README.md"], "brief": "La station du rail aérien : quai couvert à 7 m au-dessus du plancher des Presses, marquise de fer et de verre, rail suspendu qui traverse dans le sens X, escalier double, guichet, signaux à bras, horloge. Élégance d'ingénieur. Praticable en entier."},
- {"nom": "belvedere", "genre": "structure", "dims": [5800, 2320, 500], "fiches": ["docs/ville/strates/presses.md", "docs/ville/architecture/structures-et-passerelles.md", "docs/ville/architecture/mobilier-urbain.md"], "brief": "La place haute des Presses, plancher de tôle et de pavés de laitier de 58 x 23,2 m à construire à y = 0 local (le jeu la pose à 25,2 m). Bord −Y et bord −X : garde-corps sur le puits du carrefour, longues-vues à jetons, bancs à Veine, kiosque à huile, socles, grilles d'où monte la lumière du bas, réverbères, dessous de plancher détaillé (on le voit de la rue : poutres, lampes, conduites). Collisions soignées."},
- {"nom": "cheminee_mere", "genre": "structure", "dims": [2600, 2600, 24000], "fiches": ["docs/energie/chaudiere-mere/cheminees-et-tirage.md"], "brief": "La cheminée de 240 m, vue surtout de loin : brique cerclée de fer, embase à contreforts, échelles et paliers qui donnent l'échelle, couronne, feux de position, panache (émetteur fumee de grande taille). Sept exemplaires à l'horizon : 25 000 triangles suffisent, bien placés."},
- {"nom": "silhouette_quartier", "genre": "structure", "dims": [9000, 6000, 7000], "fiches": ["docs/ville/strates/README.md", "docs/ville/architecture/toits-et-cheminees.md"], "brief": "Un morceau de ville pour les lointains : une vingtaine de volumes imbriqués, toits, cheminées, réservoirs, passerelles, grues, avec des centaines de fenêtres dont un tiers en 'lueur'. Vu à plus de 90 m, dans la brume, sous tous les angles : le profil compte plus que tout. 30 000 triangles au plus. Aucune lampe réelle."},
- {"nom": "verriere_lointaine", "genre": "structure", "dims": [60000, 60000, 26000], "fiches": ["docs/ville/strates/verriere.md", "docs/ville/strates/arcades.md"], "brief": "La Verrière et ses Arcades vues des Presses, à 900 m : montagne de verre et de laiton étagée au-dessus de la fumée, éclairée de l'intérieur, tours, aérostats amarrés. Ce que tout le bas regarde. 40 000 triangles au plus. Mettre la lumière dans 'lueur', aucune lampe réelle."}
+ {
+  "nom": "magasin_pieces",
+  "genre": "batiment",
+  "dims": [
+   2400,
+   1980,
+   2160
+  ],
+  "fiches": [
+   "docs/ville/interieurs/README.md",
+   "docs/societe/economie/therme-et-prix.md",
+   "docs/societe/fonderie/procedure-de-refonte.md",
+   "docs/recits/les-trois-actes-en-sequences.md"
+  ],
+  "brief": "Le Magasin des Pièces de la Fonderie, à l'angle du carrefour. On y rachète les membres des autres. Façade principale sur la rue (−Y), façade d'angle +X tout aussi soignée sur la chaussée lourde, −X sur une venelle, arrière sur une rue de 6 m. Rez-de-chaussée en grandes vitrines de fer où pendent bras, jambes et têtes éclairés ; pan coupé à l'angle. Intérieur VISITABLE au rez : salle de 14,4 x 12 x 4,8 m, rails de membres pendus en rangs qui coulissent, comptoir à barreaux, cuve de 1,5 kg plombée sous cloche étiquetée 180 th (interaction action='cuve'), balance, rayonnages. Six niveaux de 3,6 m, étages de réserves à palans."
+ },
+ {
+  "nom": "taverne",
+  "genre": "batiment",
+  "dims": [
+   1440,
+   1980,
+   1440
+  ],
+  "fiches": [
+   "docs/ville/interieurs/taverne-a-huile.md",
+   "docs/vie-quotidienne/huiles-charbons-et-repas.md",
+   "docs/ville/architecture/toits-et-cheminees.md"
+  ],
+  "brief": "Aux Sept Cheminées, la cantine à huile. Façade basse et chaude coincée entre plus haut qu'elle, sept conduits de hauteurs inégales sur un toit de zinc visible d'en haut, enseigne en potence, rideau de chaînes, buée. Intérieur VISITABLE exactement selon le plan coté de la fiche (8 000 x 4 200 x 2 800, comptoir à gouttière, rail de burettes, brasero à plaque d'essai, fût tiédi, bancs-perchoirs, ardoise, renfoncement de jeu). C'est l'intérieur le plus accueillant du jeu : lumière basse, laiton poli par les coudes. Ancres : poste metier='taverniere', 9 assises, file, interactions 'boire' et 'parler'."
+ },
+ {
+  "nom": "depot_tram",
+  "genre": "batiment",
+  "dims": [
+   1720,
+   1980,
+   1680
+  ],
+  "fiches": [
+   "docs/ville/transports/tramways-a-cable.md",
+   "docs/bestiaire/rouleurs/tramways.md"
+  ],
+  "brief": "Le dépôt des tramways à câble : deux portes P5 (une levée, une à moitié), rails qui entrent (écartement et entraxe de la fiche), fosse de visite, grande poulie de renvoi du câble avec son train réducteur visible par une verrière latérale, sheds vitrés. Intérieur visible depuis la rue, praticable sur les 12 premiers mètres."
+ },
+ {
+  "nom": "forge",
+  "genre": "batiment",
+  "dims": [
+   2400,
+   1980,
+   1680
+  ],
+  "fiches": [
+   "docs/bestiaire/main-d-oeuvre/bras-de-forge.md",
+   "docs/ville/strates/presses.md",
+   "docs/techniques/metallurgie.md"
+  ],
+  "brief": "La forge des Trois-Marteaux, ouverte sur la rue par trois grandes baies à rideaux levés, angle −X sur la chaussée lourde aussi ouvert. TOUT se voit du dehors : foyer rougeoyant à hotte, trois marteaux-pilons à vapeur (ceux du nom) avec leur distribution, arbre de transmission au plafond avec poulies, courroies de mailles et un grand train d'engrenages, enclumes, cuves de trempe qui fument, rails de levage. Emplacements libres pour deux Bras de forge (ancres poste metier='bras_de_forge', socles prêts) et un ajusteur. Marteaux en piston, décalés. Lumière orange (groupe='forge')."
+ },
+ {
+  "nom": "dynamo",
+  "genre": "batiment",
+  "dims": [
+   1920,
+   1980,
+   1800
+  ],
+  "fiches": [
+   "docs/energie/reseau-electrique/dynamos-de-district.md",
+   "docs/energie/reseau-electrique/cables-et-tableaux.md"
+  ],
+  "brief": "La dynamo du quartier : halle à hautes verrières cintrées derrière lesquelles tournent deux machines à vapeur horizontales, volants de 4 à 5 m, bielles, régulateurs à boules, dynamos à balais (arc bleu léger), tableau de marbre noir à couteaux. Intérieur VISITABLE par une passerelle. C'est le coeur lisible du quartier : mécanique exacte, laiton et engrenages en majesté. Moyeux des volants dans des pivots nommés 'volant_1' et 'volant_2'. Interaction action='tableau'."
+ },
+ {
+  "nom": "bains",
+  "genre": "batiment",
+  "dims": [
+   1240,
+   1980,
+   1440
+  ],
+  "fiches": [
+   "docs/soins/README.md",
+   "docs/soins/prevention-et-remedes-populaires.md",
+   "docs/ville/architecture/facades-modulaires.md"
+  ],
+  "brief": "Les bains de détartrage : on y vient dissoudre le calcaire de sa cuve. Façade de brique vernissée crème jaunie, lanternes, buée par toutes les fentes, grande cuve de cuivre visible derrière la verrière, cheminée. Intérieur non visitable mais vestibule profond de 3 m, éclairé, avec crochets et bancs."
+ },
+ {
+  "nom": "guichet",
+  "genre": "batiment",
+  "dims": [
+   2400,
+   1980,
+   2160
+  ],
+  "fiches": [
+   "docs/societe/fonderie/hierarchie-et-services.md",
+   "docs/societe/economie/livret-et-calcul-de-la-dette.md",
+   "docs/ville/interieurs/bureau-de-l-huissier.md",
+   "docs/societe/fonderie/symboles-et-livrees.md"
+  ],
+  "brief": "Le Guichet de la Fonderie et l'étude des Huissiers : pierre noircie, brique crème, fronton au moule, pesante et bien tenue, la seule façade propre de la rue. Côté chaussée lourde : +X quand on regarde la façade depuis la rue ? Attention : la façade regarde −Y dans Blender, l'angle du carrefour est du côté −X. Intérieur VISITABLE : salle des guichets 14,4 x 12 x 6,5 m, cinq guichets à barreaux, tubes pneumatiques au plafond, compteurs géants à tambours qui additionnent la dette du quartier, file entre deux rails (8 ancres file), pesée. Porte latérale vers le bureau de l'Huissier selon sa fiche (banc de 4 m haut de 650, bascule, alvéoles à membres saisis)."
+ },
+ {
+  "nom": "greffeur",
+  "genre": "batiment",
+  "dims": [
+   1440,
+   1980,
+   1440
+  ],
+  "fiches": [
+   "docs/soins/README.md",
+   "docs/soins/mecaniciens-et-dispensaires.md",
+   "docs/bestiaire/greffes-et-chimeres/README.md"
+  ],
+  "brief": "L'atelier du greffeur : vitrine de mains en éventail, enseigne à pince, établi sous une lampe à bras multiples, potence de levage, rayon de pièces triées. Intérieur VISITABLE de 8 x 7 x 3,2 m. Ni hôpital ni boutique : un endroit où l'on compte ce que l'on garde."
+ },
+ {
+  "nom": "immeuble_a",
+  "genre": "batiment",
+  "dims": [
+   1720,
+   1980,
+   2160
+  ],
+  "fiches": [
+   "docs/ville/architecture/README.md",
+   "docs/vie-quotidienne/logis-et-voisinage.md"
+  ],
+  "brief": "Immeuble de logis d'ouvriers, six niveaux, brique sombre, coursives de fer en façade avec escaliers, linge de mailles, conduites, ateliers en rez (rideaux P4). Les quatre faces sont vues. Servira plusieurs fois dans le quartier : pas de détail unique trop reconnaissable, mais du caractère."
+ },
+ {
+  "nom": "immeuble_b",
+  "genre": "batiment",
+  "dims": [
+   1720,
+   1980,
+   2160
+  ],
+  "fiches": [
+   "docs/ville/architecture/README.md",
+   "docs/vie-quotidienne/logis-et-voisinage.md"
+  ],
+  "brief": "Deuxième immeuble de logis, tout autre parti : ossature de fonte apparente, panneaux de tôle rivetée et peinte par bandes, bow-windows métalliques, gaines verticales énormes, un étage entier refait après incendie. Quatre faces vues."
+ },
+ {
+  "nom": "immeuble_c",
+  "genre": "batiment",
+  "dims": [
+   1940,
+   1940,
+   2160
+  ],
+  "fiches": [
+   "docs/ville/architecture/README.md",
+   "docs/travail/cinquante-metiers.md"
+  ],
+  "brief": "Troisième immeuble : anciens moulins convertis en ateliers superposés. Grandes baies industrielles à petits fers sur trois niveaux, monte-charge extérieur, poulies, réservoirs en toiture, brique et pierre. Quatre faces vues."
+ },
+ {
+  "nom": "montee",
+  "genre": "structure",
+  "dims": [
+   2400,
+   1980,
+   2520
+  ],
+  "fiches": [
+   "docs/ville/transports/ascenseurs-et-funiculaires.md",
+   "docs/ville/architecture/structures-et-passerelles.md",
+   "docs/bestiaire/fixes/ascenseurs.md"
+  ],
+  "brief": "La Montée : charpente de fer ouverte de sept niveaux qui mène des pavés aux Presses (y = 25,2 m). Quatorze volées de dix marches (180 x 300 mm, 2,4 m de large), paliers à bancs tièdes, et une gaine d'ascenseur ajourée de 5,4 x 2,6 m, machinerie à grande poulie et contrepoids au sommet (la cabine est une autre pièce : ancre 'ascenseur' à sa position basse et haute, axe libre). Collisions : rampes inclinées, paliers, garde-corps ; un corps de 0,9 m de large doit monter sans jamais buter. Ancres chemin à chaque palier. Vertigineuse, lampes à chaque volée."
+ },
+ {
+  "nom": "poste_vannes",
+  "genre": "batiment",
+  "dims": [
+   1440,
+   1980,
+   1440
+  ],
+  "fiches": [
+   "docs/energie/reseau-vapeur/vannes.md",
+   "docs/energie/reseau-vapeur/arteres.md",
+   "docs/bestiaire/ordre-et-police/vannier.md"
+  ],
+  "brief": "Le poste de vannes du quartier : une Artère de 600 mm y entre, se divise en Veines, chaque départ a sa vanne, dont une géante à volant de 2,4 m entraînée par un train d'engrenages démultiplicateur. Façade ouverte par une arche derrière une grille. Intérieur VISITABLE. Volant de la grande vanne dans un pivot nommé 'grande_vanne', cycle 'ferme' (boucle=False, 8 s) et 'ouvre'. Interaction action='vanne'. Manomètres de toutes tailles, fuites, plaque d'horaires de Purge (panneau)."
+ },
+ {
+  "nom": "ecole_cames",
+  "genre": "batiment",
+  "dims": [
+   1920,
+   1940,
+   1800
+  ],
+  "fiches": [
+   "docs/savoirs/README.md",
+   "docs/travail/apprentissage.md",
+   "docs/bestiaire/machines-de-la-coulee/graveuse-de-cames.md"
+  ],
+  "brief": "L'école de cames, où l'on grave un métier dans un corps. Façade de brique et d'émail, horloge arrêtée ou non, hautes fenêtres où l'on devine les bancs et une graveuse. Fronton à came géante en laiton."
+ },
+ {
+  "nom": "depot_charbon",
+  "genre": "batiment",
+  "dims": [
+   1940,
+   1940,
+   1440
+  ],
+  "fiches": [
+   "docs/energie/charbon-eau-cendres/arrivee-du-charbon.md",
+   "docs/ville/vie-de-rue/marches-huile-et-charbon.md"
+  ],
+  "brief": "Le dépôt de charbon : trémies sur pieds, goulottes, bascule, convoyeur à godets incliné (chaîne et tourteaux visibles), tas de houille sous auvent, guérite du peseur éclairée. Très ajouré : presque une machine."
+ },
+ {
+  "nom": "coulerie",
+  "genre": "batiment",
+  "dims": [
+   2400,
+   1940,
+   2160
+  ],
+  "fiches": [
+   "docs/ville/interieurs/salle-de-coulee.md",
+   "docs/bestiaire/machines-de-la-coulee/README.md",
+   "docs/societe/fonderie/coulee-et-dette-de-naissance.md"
+  ],
+  "brief": "La petite coulerie de quartier, où naissent les corps de série : grande arche ouverte sur la rue, four à creusets, pont roulant, moules en forme de corps ouverts en deux, casiers. Lueur d'or liquide. Intérieur visible et praticable sur 10 m. Plaque : le prix d'un corps."
+ },
+ {
+  "nom": "entrepot_quai",
+  "genre": "batiment",
+  "dims": [
+   2880,
+   1740,
+   1800
+  ],
+  "fiches": [
+   "docs/ville/transports/canaux-et-aeroport.md",
+   "docs/ville/architecture/README.md"
+  ],
+  "brief": "Entrepôt du quai de la Grise : pignons à palans, portes de charge superposées, passerelles, auvent sur le quai, rail de Bras de poutre courant sous l'auvent. Quatre faces vues. Servira quatre fois."
+ },
+ {
+  "nom": "nef_coque",
+  "genre": "structure",
+  "dims": [
+   3200,
+   4800,
+   4500
+  ],
+  "fiches": [
+   "docs/energie/chaudiere-mere/README.md",
+   "docs/energie/chaudiere-mere/equipes-de-chauffe.md",
+   "docs/energie/chaudiere-mere/cheminees-et-tirage.md"
+  ],
+  "brief": "La Nef II de la Chaudière-mère : 32 m de large, 48 m construits (sur 96), voûte à 45 m. Une cathédrale de fer et de feu. Façade sud (−Y) : portail de 12 x 16 m sur la chaussée, tympan vitré rougeoyant, tours de contrepoids. Dedans : allée de chauffe de 14 m entre deux rangées d'emplacements de chaudières (ancres poste metier='chaudiere' tous les 8,1 m, dos au mur, cinq de chaque côté ; les chaudières sont une autre pièce de 6,2 x 9 x 14 m), trémies, rails de wagonnets, collecteur de vapeur de 650 mm, passerelles à 14 m, ponts roulants, fermes, lanterneau par où tombe un jour sale, fumées. Sol, murs, collisions complets. Le fond (+Y) se perd dans la fumée : paroi avec grande horloge de quart."
+ },
+ {
+  "nom": "chaudiere",
+  "genre": "structure",
+  "dims": [
+   620,
+   900,
+   1400
+  ],
+  "fiches": [
+   "docs/energie/chaudiere-mere/corps-de-chauffe.md",
+   "docs/energie/chaudiere-mere/foyers-et-grilles.md"
+  ],
+  "brief": "Une chaudière multitubulaire de la nef, façade vers −Y : portes de foyer 600 x 450 à 900 du sol (une ouverte : braise, chaleur, lumière maîtresse ombre=True groupe='forge'), entraînement de grille par roue et vis (engrenages de 672 et 1 680 mm au primitif), ballons, tampons, soupapes, manomètre de 600, niveau d'eau, trémie, passerelle. Sera répétée dix fois : numéro par panneau. Ancres poste metier='chauffeur' devant chaque porte, interaction action='enfourner'."
+ },
+ {
+  "nom": "presses_alcoves",
+  "genre": "batiment",
+  "dims": [
+   2400,
+   1600,
+   1800
+  ],
+  "fiches": [
+   "docs/ville/interieurs/alcove-du-0417.md",
+   "docs/ville/strates/presses.md",
+   "docs/energie/reseau-vapeur/veines-et-capillaires.md"
+  ],
+  "brief": "L'impasse du Tirant : une cour étroite en U, ouverte vers −Y, dont les murs de brique sont percés de niches de 800 x 2 100 x 700 sur cinq niveaux de coursives : on y dort debout, volet baissé. Une centaine de niches, certaines éclairées d'un oeil, d'autres vides ou plombées. La niche 14, au premier rang à droite, est celle du 0417 : complète selon la fiche (interaction action='dormir'). Capillaire à chaque niche, compteurs, plaques. Il faut que l'on comprenne d'un coup d'oeil et que cela serre le ventre."
+ },
+ {
+  "nom": "presses_atelier",
+  "genre": "batiment",
+  "dims": [
+   2400,
+   1600,
+   2160
+  ],
+  "fiches": [
+   "docs/ville/strates/presses.md",
+   "docs/bestiaire/main-d-oeuvre/README.md"
+  ],
+  "brief": "Atelier à Bras du niveau des Presses : planchers empilés ouverts, Bras pendus aux poutres en encorbellement (ancres poste metier='bras_de_poutre'), presses à volant en mouvement, courroies, verrières sales, escaliers extérieurs, plaque « 155 À 185 COUPS : INTERDIT »."
+ },
+ {
+  "nom": "presses_logis",
+  "genre": "batiment",
+  "dims": [
+   1920,
+   1440,
+   1800
+  ],
+  "fiches": [
+   "docs/ville/strates/presses.md",
+   "docs/ville/strates/arcades.md",
+   "docs/ville/architecture/facades-modulaires.md"
+  ],
+  "brief": "Logis de contremaîtres aux Presses : brique plus claire, fers forgés, doubles vitrages, petites terrasses, serre à tuyaux, cadran de pression privé près de chaque porte. Un cran au-dessus du bas, et fier de le montrer. Quatre faces vues."
+ },
+ {
+  "nom": "gare_aerienne",
+  "genre": "structure",
+  "dims": [
+   2600,
+   1400,
+   1800
+  ],
+  "fiches": [
+   "docs/ville/transports/lignes-de-rail-aerien.md",
+   "docs/ville/transports/README.md"
+  ],
+  "brief": "La station du rail aérien : quai couvert à 7 m au-dessus du plancher des Presses, marquise de fer et de verre, rail suspendu qui traverse dans le sens X, escalier double, guichet, signaux à bras, horloge. Élégance d'ingénieur. Praticable en entier."
+ },
+ {
+  "nom": "belvedere",
+  "genre": "structure",
+  "dims": [
+   5800,
+   2320,
+   500
+  ],
+  "fiches": [
+   "docs/ville/strates/presses.md",
+   "docs/ville/architecture/structures-et-passerelles.md",
+   "docs/ville/architecture/mobilier-urbain.md"
+  ],
+  "brief": "La place haute des Presses, plancher de tôle et de pavés de laitier de 58 x 23,2 m à construire à y = 0 local (le jeu la pose à 25,2 m). Bord −Y et bord −X : garde-corps sur le puits du carrefour, longues-vues à jetons, bancs à Veine, kiosque à huile, socles, grilles d'où monte la lumière du bas, réverbères, dessous de plancher détaillé (on le voit de la rue : poutres, lampes, conduites). Collisions soignées."
+ },
+ {
+  "nom": "cheminee_mere",
+  "genre": "structure",
+  "dims": [
+   2600,
+   2600,
+   24000
+  ],
+  "fiches": [
+   "docs/energie/chaudiere-mere/cheminees-et-tirage.md"
+  ],
+  "brief": "La cheminée de 240 m, vue surtout de loin : brique cerclée de fer, embase à contreforts, échelles et paliers qui donnent l'échelle, couronne, feux de position, panache (émetteur fumee de grande taille). Sept exemplaires à l'horizon : 25 000 triangles suffisent, bien placés."
+ },
+ {
+  "nom": "silhouette_quartier",
+  "genre": "structure",
+  "dims": [
+   9000,
+   6000,
+   7000
+  ],
+  "fiches": [
+   "docs/ville/strates/README.md",
+   "docs/ville/architecture/toits-et-cheminees.md"
+  ],
+  "brief": "Un morceau de ville pour les lointains : une vingtaine de volumes imbriqués, toits, cheminées, réservoirs, passerelles, grues, avec des centaines de fenêtres dont un tiers en 'lueur'. Vu à plus de 90 m, dans la brume, sous tous les angles : le profil compte plus que tout. 30 000 triangles au plus. Aucune lampe réelle."
+ },
+ {
+  "nom": "verriere_lointaine",
+  "genre": "structure",
+  "dims": [
+   60000,
+   60000,
+   26000
+  ],
+  "fiches": [
+   "docs/ville/strates/verriere.md",
+   "docs/ville/strates/arcades.md"
+  ],
+  "brief": "La Verrière et ses Arcades vues des Presses, à 900 m : montagne de verre et de laiton étagée au-dessus de la fumée, éclairée de l'intérieur, tours, aérostats amarrés. Ce que tout le bas regarde. 40 000 triangles au plus. Mettre la lumière dans 'lueur', aucune lampe réelle."
+ },
+ {
+  "nom": "halle_au_seau",
+  "genre": "batiment",
+  "dims": [
+   2880,
+   1740,
+   2100
+  ],
+  "fiches": [
+   "docs/ville/interieurs/halle-au-seau.md"
+  ],
+  "brief": "Halle de fonte et de verre à trois nefs inégales : 21 m au centre, 13 et 11 sur les côtés. Toit : lanterneau à lames mobiles, deux ventilateurs Ø 180, cheminée, réservoir de dégivrage, palan en saillie. Façade sud : nef centrale à y = 0, porte de 480 à rideau de maillons et contrepoids ; bas-côtés en retrait de 160 sous auvent. Huit colonnes creuses Ø 45 descendent l'eau du toit. Piles de brique pleine, larges de 120, à y = 0 en x = 440 et 1280, et au mur nord en x = −360. Pignon est : baie de 760 x 900, y 940 à 1700, réservée au tableau des cours. Intérieur VISITABLE : allée de 840, huit places d'étal, cinq plateaux de pesée le long du mur nord, fils d'acier sur poulies jusqu'au pignon. Vitres noires de suie. Ancres porte, file, accroche, chemin, interaction action=marche. Cycles : ventilateurs, lames, rideau (non bouclé). 120 000 triangles.",
+  "domaine": "economie"
+ },
+ {
+  "nom": "comptoir_des_gages",
+  "genre": "batiment",
+  "dims": [
+   1720,
+   1940,
+   2100
+  ],
+  "fiches": [
+   "docs/ville/interieurs/comptoir-des-gages.md"
+  ],
+  "brief": "Maison de prêt sur membres, au bout du quai, moitié droite portée par trois colonnes de fonte plantées dans le canal. De loin : la roue des gages : Ø 9,6 m, axe à 6,6 m, derrière un demi-cercle de verre et de fonte ; la façade de brique recule de 120. Double jante à tirants croisés, 44 clous numérotés tous les 68, un membre pendu à chacun : avant-bras, doigts en chapelet, optiques, caisses. Couronne de 460 dents, pignon de 16, module 20 ; moteur de 2 kW visible en pied. Elle avance d'un clou toutes les 40 s. À gauche, guichet bas à barreaux de 30, tablette creusée par les coudes. Étages 3 à 5 : réserves à volets de tôle, monte-charge. Toit : dôme de zinc sur la roue, treuil, chaudron de chauffage et sa cheminée, citerne. Ancres poste metier=preteur, file, interaction action=gager, accroche par clou. Cycles : roue, volet. 118 000 triangles.",
+  "domaine": "economie"
+ },
+ {
+  "nom": "loge_des_bras",
+  "genre": "batiment",
+  "dims": [
+   1660,
+   1900,
+   2340
+  ],
+  "fiches": [
+   "docs/ville/interieurs/loge-des-bras.md"
+  ],
+  "brief": "Atelier de brides de la Fonderie. Le syndicat des Bras n'a pas de local : il se réunit ici parce que ses votants y sont vissés. Ombre chinoise : trois sheds inégaux, quatre boîtes d'esprit en laiton dans le froid, cheminée de 5 m, ventilateur, citerne, treuil ; une poutre-caisson rivetée de 15 m perce la façade à 6 m du sol et avance de 2,2 m sur la rue. Rez ouvert sur 9 x 5,4 m : cisaille à vapeur, volant de 3,2 m contre la baie, pignon de 14 et roue de 70 au module 20 (K-M01). Colonnes de fonte tous les 4 m, coursive en saillie de 90 cm, brique brûlée, minium. Vapeur : piquage sur la Veine, détendeur, cylindre, purge au caniveau. Poutre polie aux points de frappe. VISITABLE, 10 x 9 m. Ancres : poste metier='bras_de_forge' (trois), interactions 'frapper_poutre' et 'cles', accroche de pince à x −560, z 640. 120 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "modelerie_premier_moule",
+  "genre": "batiment",
+  "dims": [
+   1300,
+   1700,
+   2300
+  ],
+  "fiches": [
+   "docs/ville/interieurs/modelerie-du-premier-moule.md"
+  ],
+  "brief": "Modelerie où l'on trace les plaques-modèles ; le culte du Premier Moule y mesure ses lignées après 20 h. Elle ferme la rue des Cornues. Façade : deux demi-coquilles de moule en fonte de 9 m, dressées en saillie de 1,1 m et écartées de 1,6 m ; la porte P4 est dans la fente. Au-dessus, trois regards ronds de 700 mm en triangle, éclairés par l'étuve, visibles à 45 m. Toit : cheminée d'étuve de 23 m, lanterneau, silo à sable, goulotte vibrante, mitre, palan. Baie latérale : romaine à châssis, fléau de 6 m, contrepoids de 900 kg. Étuve à noyaux à la houille, buée de sable par trois évents. Fosse de moulage de 2,4 x 2,4 x 3,4 m à x −480, la conduite de la cave s'ouvre au fond. VISITABLE, 9 x 10 m, seuil de 12 cm. Ancres : douze assises, interactions 'mesurer', 'peser', 'descendre'. 115 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "agence_matricules",
+  "genre": "batiment",
+  "dims": [
+   1660,
+   1700,
+   2300
+  ],
+  "fiches": [
+   "docs/ville/interieurs/agence-des-matricules.md"
+  ],
+  "brief": "L'agence des Matricules : la Fonderie y classe le casier de chaque corps et reçoit les pochoirs. Angle est (+X) : tour ronde de verre armé et de fonte, Ø 4,2 m, haute de 18 m, en saillie de 90 cm, coiffée d'un cône de zinc. Dedans tourne un tambour vertical de 3 m : 24 couronnes de 48 tiroirs, 1 152 casiers de laiton, un tour en 96 s, roue de 160 dents et pignon de 16 au module 20 en pied. Un lecteur grimpe le long sur crémaillère et tend le bras au bon tiroir. Façade de carreaux ivoire, noire au-dessus du bras du laveur. Toit : cône, réservoir d'air des tubes, compresseur sous auvent, deux cheminées, ventilateur, treuil. Éventail de sept tubes de 60 suivis jusqu'aux guichets. VISITABLE, 11 x 8 x 4,8 m, trois guichets. Niche du guichetier à x 290. Ancres : file (dix), interactions 'pochoir', 'casier'. 125 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "fosse_aux_numeros",
+  "genre": "batiment",
+  "dims": [
+   2600,
+   1570,
+   1700
+  ],
+  "fiches": [
+   "docs/ville/interieurs/fosse-aux-numeros.md"
+  ],
+  "brief": "Bureau de placement du quai, annexe de la fosse d'embauche des Presses, ouvert de 4 h 30 à 6 h. Halle en trois arcs de fonte de 22 m, ouverte sur le canal ; à 2 m derrière la façade, quatre gradins de 18 cm descendent vers un parterre où l'on tient debout. Au fond, tableau de 240 volets de tôle, numéros de 300 mm, mus par arbre à cames, chaînes et contrepoids de 600 kg dans une tour ajourée de 16 m. La chaire du contremaître pend d'un pont roulant : elle parcourt les rangs à 1,4 m des poitrines et lit les manomètres. Toit : pavillon de crieur de 2,2 m, lanterneau, tour des poids, treuil, trois hottes de brasero. Vapeur : treuil de 4 kW, échappement par colonne. Pilier plein de x −330 à −110. Sol usé en bandes, fond de salle presque neuf. Ancres : file (vingt-quatre), poste metier='contremaitre', interactions 'rang', 'ceder'. 110 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "tour_tiede",
+  "genre": "batiment",
+  "dims": [
+   880,
+   1200,
+   2520
+  ],
+  "fiches": [
+   "docs/ville/interieurs/tour-tiede.md"
+  ],
+  "brief": "Tour de réfrigération des bains, habitée par une trentaine d'insolvables. Les bains y envoient 12 m³ d'eau à 42 °C par heure (local) : elle descend douze gradins de tôle, tiédit l'air, repart à 22 °C. Fût évasé de 25,2 m, ossature de fer en croix, persiennes tordues ; deux montants jumelés en façade, à x −240, portent le pylône du rail aérien. Au pied, pompe à balancier de 3 m, volant et biellette visibles, tuyau montant suivi jusqu'à la gouttière haute. Trente niches de 2 100 x 800 x 700 sur trois rangs, volets taillés dans des réclames, tabliers pendus, givre au vent. Brisures : cheminée évasée, gouttières, échelle, treuil, mât de lampe, coursive en saillie de 80 cm. L'occupant casse la glace des persiennes chaque nuit : c'est son loyer. Panache vers l'arrière. Entrée P3 sur la face +X, jamais en façade. VISITABLE au rez. Ancres : douze assises, interactions 'regle', 'remonter', 'glace'. 115 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "soufflerie_de_laitier",
+  "genre": "batiment",
+  "dims": [
+   1360,
+   1600,
+   1900
+  ],
+  "fiches": [
+   "docs/ville/interieurs/soufflerie-de-laitier.md"
+  ],
+  "brief": "Fabrique légale de calorifuge, couverture d'une équipe de Souffleurs. Un cubilot de 5 m fond le laitier ; un jet de vapeur à 4 bar éclate la coulée en fibres dans une chambre bombée de tôle rivetée, ventre de 7 x 5 m en saillie de 1,2 m au-dessus de 3 m. Trois hublots de 500 : filet orange, tempête blanche, tambour collecteur de 3 m entraîné par un train de laiton. Toit : cubilot à mitre, trois manches filtrantes de 6 m qui se gonflent, cyclone, silo, treuil. À la potence, une balle de laine de 80 kg sert de signal : haute, le collier est ouvert ; au sol, un Vannier rôde. Le compteur légal passe 90 kg/h ; la prise cachée en vole 39, couverte par le bruit du jet. VISITABLE, 8 x 7 m : cardes, balles, mur pivotant sur un puits de 900. Interactions 'balle', 'mur', 'injection_cachee' ; cycles 'monte', 'descend'. 118 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "poste_de_la_haie",
+  "genre": "batiment",
+  "dims": [
+   900,
+   1500,
+   1950
+  ],
+  "fiches": [
+   "docs/ville/interieurs/poste-de-la-haie.md"
+  ],
+  "brief": "Le poste d'Ordre, bâti en 92 à côté de la tour tiède pour compter qui y entre. Six stalles sans porte, 950 x 2 300, entraxe 1 050, s'ouvrent côte à côte à x −178 à 347 : les membres du peloton s'y tiennent debout, couplés à un arbre mural de 24 mm à hauteur de taille, tourné par une machine à vapeur visible au pied de la tour pour garder leur huile fluide. Au-dessus, galerie blindée en saillie de 1,1 m sur consoles, meurtrières vitrées ; derrière, bobine de cuivre des mandats qu'un marteau ravive. À x −360, tour-lanterne de 19,5 m dans l'axe de la rue des Rivets, volet battant, came et tringles apparentes. Toit : six tuyères, la quatrième refaite en cuivre, réservoir, treuil, cloche, séchoir à volets. Tôle noire repeinte chaque fournée, seuil-bascule. Intérieur vu des stalles seulement. Ancres : poste metier='haie' (six), interaction 'fiche'. 105 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "maison_de_la_grille",
+  "genre": "batiment",
+  "dims": [
+   1060,
+   1500,
+   2000
+  ],
+  "fiches": [
+   "docs/ville/interieurs/maison-de-la-grille.md"
+  ],
+  "brief": "Permanence d'un des 31 délégués de la Commune, celui de la grille dix-sept (local), indécis sur le traité de péage. Au rez, la vraie grille de fonte du premier foyer, 3 x 2,4 m, sert de porche en saillie de 70 cm. Au-dessus, balcon et baie de 4 x 4,5 m : quatre colonnes de verre de 2 m où l'on vote à la bille. Le toit porte la trémie de la compagnie, pyramide renversée de 3 m sur quatre poteaux, targette plombée et goulotte qui descend droit dans les colonnes. Élévateur à 60 godets sur la face +X, moteur 110 V, roues de 280 et 1 120 mm au module 8 : chaque matin il brasse les billes pour que la targette ne grippe pas. Toit : clocheton, cheminée, girouette de laiton, réservoir. Émail bleu ancien sous des plaques ivoire vissées. VISITABLE, 6 x 7 m. Ancres : interactions 'colonne', 'dent', six assises. 105 000 triangles.",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "remise_rouleurs",
+  "genre": "batiment",
+  "dims": [
+   1940,
+   1940,
+   2160
+  ],
+  "fiches": [
+   "docs/ville/transports/remise-des-rouleurs.md"
+  ],
+  "brief": "Le logis des rouleurs : faute de sol, on les pend. Façade de 19,4 m éventrée sur 7 m de large et 16 m de haut par une noria de huit berceaux larges de 2 m, profonds de 4,6, deux chaînes sur roues à empreintes Ø 2 800, un tour en 160 s : fiacres et triporteurs y dorment, roues pendantes. Machine à balancier au rez derrière une grille, vis sans fin 1:40, volant Ø 2 600. Ossature de fonte jusqu'au pavé, contreventements en croix, remplissages de brique et de tôle de wagon. La Veine entre à gauche, chauffe chaque palier, s'échappe au toit. Toit : lanterneau des roues hautes, cheminée cerclée, bâche à eau, palan, deux ventilateurs. Flanc gauche vu des Chandeliers : coursive, râtelier de roues. Plaque : « ROULEUR : 4 TH LA NUIT, CALES COMPRISES. » Porte P5 ouverte, praticable sur 9 m. Ancres poste metier='remiseur', file, accroche par berceau. 120 000 triangles au plus.",
+  "domaine": "vehicules"
+ }
 ]

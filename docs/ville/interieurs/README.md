@@ -1,7 +1,7 @@
 # VIL-INT : Intérieurs
 
 ## Rôle
-Cinq pièces où la ville se passe à couvert : un logis, un atelier interdit, un bureau de saisie, une halle de naissance, une buvette. Chacune répond à un besoin de machine (garder sa chaleur, changer une pièce, payer, être coulé, boire) et sa forme vient de là. Aucune n'a de lit, de table à manger ni de fenêtre à regarder : un corps qui ne dort pas et ne s'assied qu'à demi demande autre chose.
+Cinq pièces où la ville se passe à couvert : un logis, un atelier interdit, un bureau de saisie, une halle de naissance, une buvette. Chacune répond à un besoin de machine (garder sa chaleur, changer une pièce, payer, être coulé, boire) et sa forme vient de là. Aucune n'a de lit, de table à manger ni de fenêtre à regarder : un corps qui ne dort pas et ne s'assied qu'à demi demande autre chose. Le [quartier des Trois-Marteaux](../quartier-des-trois-marteaux.md) y ajoute treize lieux et grandes machines, listés plus bas.
 
 ## Ce qui remplace le mobilier d'un logis
 
@@ -51,6 +51,24 @@ flowchart LR
 | VIL-INT-ETUD | Étude des huissiers | Presses | on chauffe les registres, pas les débiteurs | [bureau](bureau-de-l-huissier.md) |
 | VIL-INT-COUL | Rotonde de coulée | Presses | une horloge de fosses autour d'une cheminée | [salle de coulée](salle-de-coulee.md) |
 | VIL-INT-TAV | Aux Sept Cheminées | Étage de Cendre | une salle chauffée par ses clients | [taverne](taverne-a-huile.md) |
+
+## Lieux du quartier
+
+| Code | Lieu | Ce qu'on y fait | Fiche |
+|---|---|---|---|
+| VIL-INT-HALLE | Halle au Seau | acheter houille, huile et pièces sous toit | [halle](halle-au-seau.md) |
+| VIL-INT-COURS | Tableau des cours | lire un prix tiré par le poids des réserves | [tableau](tableau-des-cours.md) |
+| VIL-INT-BASC | Bascule publique | peser un convoi ou un corps | [bascule](bascule-publique.md) |
+| VIL-INT-GAGE | Comptoir des gages | prêter des jetons contre un membre | [comptoir](comptoir-des-gages.md) |
+| VIL-INT-PRESSE | Presse à paquets | serrer le rebut du quai | [presse](presse-a-paquets.md) |
+| VIL-INT-LOGE | Loge des Bras | cisailler, voter à coups de poutre | [loge](loge-des-bras.md) |
+| VIL-INT-MODEL | Modelerie du Premier Moule | tracer des modèles, mesurer des lignées | [modelerie](modelerie-du-premier-moule.md) |
+| VIL-INT-AGEN | Agence des Matricules | classer un casier, déposer un pochoir | [agence](agence-des-matricules.md) |
+| VIL-INT-FOSSE | Fosse aux numéros | choisir qui travaille | [fosse](fosse-aux-numeros.md) |
+| VIL-INT-TIEDE | Tour tiède | refroidir l'eau des bains, abriter des insolvables | [tour](tour-tiede.md) |
+| VIL-INT-SOUFL | Soufflerie de laitier | filer la laine des conduites, cacher une prise | [soufflerie](soufflerie-de-laitier.md) |
+| VIL-INT-HAIE | Poste de la Haie | loger le peloton, compter les entrées | [poste](poste-de-la-haie.md) |
+| VIL-INT-GRIL | Maison de la grille | voter à la bille | [maison](maison-de-la-grille.md) |
 
 ## Ce que l'on voit et entend à l'image
 - Cinq lumières distinctes (R-V02) : points orange à travers des cartes percées ; une seule lampe promenée par des miroirs ; un blanc froid au-dessus d'un guichet ; l'orange du laiton versé ; une plaque rougie sous une goutte.

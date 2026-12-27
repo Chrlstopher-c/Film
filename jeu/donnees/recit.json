@@ -1,0 +1,4576 @@
+{
+ "version": 1,
+ "depart": {
+  "compte": {
+   "dette": 12520
+  },
+  "heure": 5.67
+ },
+ "lieux": {
+  "depart": {
+   "pos": [
+    -5,
+    0,
+    -44
+   ],
+   "cap": 180
+  },
+  "facade3": {
+   "pos": [
+    -1.8,
+    0,
+    -74.2
+   ],
+   "cap": 270
+  },
+  "facade4": {
+   "pos": [
+    -1.8,
+    0,
+    -82.3
+   ],
+   "cap": 270
+  },
+  "banc": {
+   "pos": [
+    2,
+    0,
+    -61
+   ]
+  },
+  "tisonne": {
+   "pos": [
+    -1.7,
+    0,
+    -76.4
+   ],
+   "cap": 270
+  },
+  "tisonne4": {
+   "pos": [
+    -1.7,
+    0,
+    -79.6
+   ],
+   "cap": 270
+  },
+  "deuxcles": {
+   "pos": [
+    -0.8,
+    0,
+    -66
+   ],
+   "cap": 0
+  },
+  "pointeur": {
+   "pos": [
+    1.6,
+    0,
+    -70
+   ],
+   "cap": 270
+  },
+  "recule": {
+   "pos": [
+    -1.6,
+    0,
+    -85
+   ],
+   "cap": 270
+  },
+  "soutier": {
+   "pos": [
+    -0.4,
+    0,
+    -78.6
+   ],
+   "cap": 270
+  },
+  "dos": {
+   "pos": [
+    0.1,
+    0,
+    -74.2
+   ],
+   "cap": 270
+  },
+  "petite_nef": {
+   "pos": [
+    -1.4,
+    0,
+    -72
+   ],
+   "cap": 180
+  },
+  "poste": {
+   "pos": [
+    -30.6,
+    0,
+    3.2
+   ],
+   "cap": 0
+  },
+  "petite_poste": {
+   "pos": [
+    -31.9,
+    0,
+    3.9
+   ],
+   "cap": 180
+  },
+  "magasin": {
+   "pos": [
+    -20,
+    0,
+    -3.4
+   ],
+   "cap": 180
+  },
+  "petite_magasin": {
+   "pos": [
+    -21.6,
+    0,
+    -3.6
+   ],
+   "cap": 90
+  },
+  "tole": {
+   "pos": [
+    -14.5,
+    0,
+    -3.4
+   ],
+   "cap": 180
+  },
+  "guichet": {
+   "pos": [
+    -20,
+    0,
+    3.4
+   ],
+   "cap": 0,
+   "rayon": 2.6
+  },
+  "auditeur": {
+   "pos": [
+    -20,
+    0,
+    4.3
+   ],
+   "cap": 180
+  },
+  "rapporteur": {
+   "pos": [
+    -18.2,
+    0,
+    4.3
+   ],
+   "cap": 180
+  },
+  "huissier_siege": {
+   "pos": [
+    -23.6,
+    0,
+    3.6
+   ],
+   "cap": 90
+  },
+  "tisonne_siege": {
+   "pos": [
+    -16.8,
+    0,
+    2.8
+   ],
+   "cap": 270
+  },
+  "petite_siege": {
+   "pos": [
+    -21.4,
+    0,
+    3.2
+   ],
+   "cap": 90
+  },
+  "devant_salle": {
+   "pos": [
+    -14.5,
+    0,
+    2.8
+   ],
+   "cap": 270
+  },
+  "carrefour": {
+   "pos": [
+    -7,
+    0,
+    -6
+   ],
+   "cap": 180,
+   "rayon": 3
+  },
+  "deuxcles_rue": {
+   "pos": [
+    -7.8,
+    0,
+    -7.4
+   ],
+   "cap": 0
+  },
+  "kiosque": {
+   "pos": [
+    13.5,
+    0,
+    2.5
+   ],
+   "cap": 0
+  },
+  "quai": {
+   "pos": [
+    26.8,
+    0,
+    52.4
+   ],
+   "cap": 0
+  },
+  "tas": {
+   "pos": [
+    22.4,
+    0,
+    49.4
+   ],
+   "cap": 0
+  },
+  "porteur": {
+   "pos": [
+    27.8,
+    0,
+    54.2
+   ],
+   "cap": 90
+  },
+  "venelle": {
+   "pos": [
+    -33.2,
+    0,
+    14
+   ],
+   "cap": 0,
+   "rayon": 3
+  },
+  "octavie": {
+   "pos": [
+    -33.2,
+    0,
+    15.6
+   ],
+   "cap": 180
+  },
+  "petite_venelle": {
+   "pos": [
+    -33.4,
+    0,
+    16.8
+   ],
+   "cap": 180
+  },
+  "taverne": {
+   "pos": [
+    -41.6,
+    0,
+    -3.4
+   ],
+   "cap": 180
+  },
+  "eulalie": {
+   "pos": [
+    -41.6,
+    0,
+    -4.3
+   ],
+   "cap": 0
+  },
+  "greffeur": {
+   "pos": [
+    -41.6,
+    0,
+    3.4
+   ],
+   "cap": 0
+  },
+  "pelagie": {
+   "pos": [
+    -40.2,
+    0,
+    4.1
+   ],
+   "cap": 180
+  },
+  "octavie_greffe": {
+   "pos": [
+    -43.6,
+    0,
+    3.8
+   ],
+   "cap": 90
+  },
+  "tisonne_greffe": {
+   "pos": [
+    -43,
+    0,
+    2.2
+   ],
+   "cap": 90
+  },
+  "petite_greffe": {
+   "pos": [
+    -39.2,
+    0,
+    2.8
+   ],
+   "cap": 270
+  },
+  "forge": {
+   "pos": [
+    20,
+    0,
+    -3.4
+   ],
+   "cap": 180
+  },
+  "montee_bas": {
+   "pos": [
+    20,
+    0,
+    3.3
+   ],
+   "cap": 0,
+   "rayon": 2.2
+  },
+  "montee_haut": {
+   "pos": [
+    30,
+    25.2,
+    -24
+   ],
+   "cap": 180,
+   "rayon": 2.2
+  },
+  "alcove": {
+   "pos": [
+    25,
+    25.2,
+    -27.6
+   ],
+   "cap": 180,
+   "rayon": 3
+  },
+  "huissier_alcove": {
+   "pos": [
+    28,
+    25.2,
+    -27.2
+   ],
+   "cap": 270
+  },
+  "petite_alcove": {
+   "pos": [
+    23.2,
+    25.2,
+    -28.2
+   ],
+   "cap": 90
+  },
+  "brasero_depart": {
+   "pos": [
+    56,
+    0,
+    51
+   ],
+   "cap": 270
+  },
+  "brasero1": {
+   "pos": [
+    48,
+    0,
+    49.6
+   ],
+   "cap": 0,
+   "rayon": 3
+  },
+  "brasero2": {
+   "pos": [
+    34,
+    0,
+    30
+   ],
+   "cap": 0,
+   "rayon": 3
+  },
+  "brasero3": {
+   "pos": [
+    -34.4,
+    0,
+    -22.4
+   ],
+   "cap": 270,
+   "rayon": 3
+  },
+  "vieux": {
+   "pos": [
+    48.8,
+    0,
+    50
+   ],
+   "cap": 270
+  },
+  "habitue2": {
+   "pos": [
+    34.8,
+    0,
+    30.4
+   ],
+   "cap": 270
+  },
+  "voisin3": {
+   "pos": [
+    -34,
+    0,
+    -23.8
+   ],
+   "cap": 270
+  },
+  "veilleur_quai": {
+   "pos": [
+    54.6,
+    0,
+    51.6
+   ],
+   "cap": 90
+  },
+  "borne": {
+   "pos": [
+    -12.6,
+    0,
+    3.2
+   ],
+   "cap": 0
+  },
+  "abri": {
+   "pos": [
+    -26,
+    0,
+    -2.6
+   ],
+   "cap": 180
+  },
+  "dynamo": {
+   "pos": [
+    44,
+    0,
+    -3.4
+   ],
+   "cap": 180
+  },
+  "coups": {
+   "pos": [
+    3.4,
+    0,
+    24
+   ],
+   "cap": 0
+  },
+  "porte_avis": {
+   "pos": [
+    57.4,
+    0,
+    3.4
+   ],
+   "cap": 0
+  },
+  "parleur": {
+   "pos": [
+    -40,
+    0,
+    27.6
+   ],
+   "cap": 90
+  },
+  "belvedere": {
+   "pos": [
+    37,
+    25.2,
+    -8
+   ],
+   "cap": 0
+  },
+  "bas_quai": {
+   "pos": [
+    28,
+    0,
+    51.5
+   ],
+   "cap": 0
+  },
+  "voisin_borne": {
+   "pos": [
+    -13.4,
+    0,
+    3.8
+   ],
+   "cap": 90
+  },
+  "insolvable": {
+   "pos": [
+    -43,
+    0,
+    -3.8
+   ],
+   "cap": 90
+  },
+  "rivure": {
+   "pos": [
+    -26.8,
+    0,
+    -3.2
+   ],
+   "cap": 90
+  },
+  "sarrat": {
+   "pos": [
+    43,
+    0,
+    -3.8
+   ],
+   "cap": 0
+  },
+  "soutier_dynamo": {
+   "pos": [
+    45.2,
+    0,
+    -3.8
+   ],
+   "cap": 0
+  },
+  "voisine_coups": {
+   "pos": [
+    4.4,
+    0,
+    24.6
+   ],
+   "cap": 270
+  },
+  "veuve": {
+   "pos": [
+    58.2,
+    0,
+    4
+   ],
+   "cap": 270
+  },
+  "dixcrans": {
+   "pos": [
+    -41,
+    0,
+    27.6
+   ],
+   "cap": 90
+  },
+  "voisine_ciel": {
+   "pos": [
+    38,
+    25.2,
+    -7.4
+   ],
+   "cap": 270
+  },
+  "voisin_tole": {
+   "pos": [
+    -13.6,
+    0,
+    -3.8
+   ],
+   "cap": 270
+  }
+ },
+ "froid": {
+  "sources": [
+   "brasero1",
+   "brasero2",
+   "brasero3"
+  ],
+  "rayon": 4,
+  "duree": 75,
+  "cout": 2,
+  "motif": "jointures figées, dégel au secours",
+  "paliers": [
+   [
+    0.5,
+    "Tes jointures grincent."
+   ],
+   [
+    0.25,
+    "Le givre prend ta tôle. Il te faut une braise."
+   ]
+  ]
+ },
+ "raccourcis": [
+  {
+   "id": "monter",
+   "lieu": "montee_bas",
+   "vers": "montee_haut",
+   "nom": "Monter aux Presses (ascenseur)"
+  },
+  {
+   "id": "descendre",
+   "lieu": "montee_haut",
+   "vers": "montee_bas",
+   "nom": "Descendre à la rue (ascenseur)"
+  }
+ ],
+ "chapitres": [
+  {
+   "id": "ch1",
+   "titre": "Le quart",
+   "jours": 21,
+   "decor": {
+    "acteurs": {
+     "tisonne": [
+      "tisonne",
+      "tisonne",
+      270
+     ],
+     "pointeur": [
+      "veilleur",
+      "pointeur",
+      270
+     ],
+     "deuxcles": [
+      "chauffeur",
+      "deuxcles",
+      0
+     ],
+     "recule": [
+      "chauffeur",
+      "recule",
+      270
+     ]
+    }
+   },
+   "drapeaux": {},
+   "etapes": [
+    {
+     "id": "1.nef",
+     "objectif": [
+      "Le quart",
+      "Rejoins la façade 3 de la nef II."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "atteindre": "facade3",
+      "rayon": 2.6
+     },
+     "decor": {
+      "heure": 5.67
+     },
+     "entree": [
+      {
+       "sequence": "ouverture",
+       "sinon": [
+        {
+         "carton": "ch1"
+        }
+       ]
+      },
+      {
+       "dire": "arrivee"
+      }
+     ]
+    },
+    {
+     "id": "1.pelle",
+     "objectif": [
+      "La pelle",
+      "Prends la pelle. Lance quand la porte est ouverte."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "rythme": {
+       "lieux": [
+        "facade3"
+       ],
+       "n": 6,
+       "periode": 4.2,
+       "ouvert": 1.8,
+       "nom": "Porte du foyer"
+      }
+     },
+     "entree": [
+      {
+       "dire": "porte"
+      }
+     ],
+     "paliers": {
+      "2": "pelle_2",
+      "4": "pelle_4"
+     }
+    },
+    {
+     "id": "1.bras",
+     "objectif": [
+      "Le bras",
+      "Rabats le bras de fer avec le droit."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "agir": {
+       "lieu": "facade3",
+       "nom": "Rabattre le coude de fer"
+      }
+     },
+     "entree": [
+      {
+       "sequence": "quart",
+       "sinon": [
+        {
+         "dire": "bras"
+        }
+       ]
+      }
+     ],
+     "sortie": [
+      {
+       "dire": "apres_bras"
+      },
+      {
+       "payer": [
+        1,
+        "façade ouverte quarante secondes"
+       ]
+      },
+      {
+       "drapeau": [
+        "couronne",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1.releve",
+     "objectif": [
+      "La relève",
+      "Six heures. Retourne ton jeton."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "fini": true
+     },
+     "decor": {
+      "heure": 6
+     },
+     "entree": [
+      {
+       "son": "sirene_equipe",
+       "lieu": "facade3"
+      },
+      {
+       "dire": "releve"
+      },
+      {
+       "choix": "burette",
+       "options": [
+        {
+         "effets": [
+          {
+           "payer": [
+            0.4,
+            "burette de la relève"
+           ]
+          },
+          {
+           "boire": 0.3
+          },
+          {
+           "dire": "burette_oui"
+          }
+         ],
+         "drapeau": [
+          "burette",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "burette_non"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "sortie": [
+      {
+       "si": {
+        "non": {
+         "drapeau": "burette"
+        }
+       },
+       "alors": [
+        {
+         "payer": [
+          1,
+          "graisse du coude"
+         ]
+        }
+       ]
+      },
+      {
+       "dire": "releve_fin"
+      }
+     ]
+    },
+    {
+     "id": "1.libre",
+     "objectif": [
+      "Le poste",
+      "Va te recharger chez Mathurine, côté sud de la rue, à l’ouest."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "atteindre": "poste"
+     },
+     "libre": true
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "titre": "Soixante-deux",
+   "jours": 21,
+   "decor": {
+    "acteurs": {}
+   },
+   "drapeaux": {
+    "couronne": true
+   },
+   "etapes": [
+    {
+     "id": "2.lance",
+     "objectif": [
+      "Mathurine",
+      "Présente ton dos à la lance."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "agir": {
+       "lieu": "poste",
+       "nom": "Se brancher (vapeur 1 th, caisse 2 th)"
+      }
+     },
+     "decor": {
+      "heure": 6.35
+     },
+     "entree": [
+      {
+       "carton": "ch2"
+      },
+      {
+       "dire": "poste_1"
+      }
+     ],
+     "sortie": [
+      {
+       "recharger": [
+        1,
+        "poste",
+        3
+       ]
+      },
+      {
+       "dire": "poste_2"
+      },
+      {
+       "dire": "craie"
+      }
+     ]
+    },
+    {
+     "id": "2.livret",
+     "objectif": [
+      "Les livrets",
+      "Lis ton livret au guichet du poste."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "agir": {
+       "lieu": "poste",
+       "nom": "Lire ton livret"
+      }
+     },
+     "sortie": [
+      {
+       "doc": "livret_anselme"
+      }
+     ]
+    },
+    {
+     "id": "2.petite",
+     "objectif": [
+      "La petite",
+      "Elle se chauffe contre ta coquille. Lis son livret."
+     ],
+     "lieu": "petite_poste",
+     "fin": {
+      "agir": {
+       "lieu": "petite_poste",
+       "nom": "Lire le livret de la petite"
+      }
+     },
+     "decor": {
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_poste",
+        180
+       ]
+      }
+     },
+     "sortie": [
+      {
+       "sequence": "lance",
+       "sinon": [
+        {
+         "dire": "petite_1"
+        }
+       ]
+      },
+      {
+       "doc": "livret_petite"
+      },
+      {
+       "dire": "cheminee"
+      },
+      {
+       "dire": "tambours"
+      },
+      {
+       "drapeau": [
+        "connue",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2.libre",
+     "objectif": [
+      "La cuve",
+      "Le Magasin des Pièces, rue des Chandeliers, à l’ouest du carrefour."
+     ],
+     "lieu": "magasin",
+     "fin": {
+      "atteindre": "magasin"
+     },
+     "libre": true
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "titre": "Cent quatre-vingts thermes",
+   "jours": 20,
+   "decor": {
+    "acteurs": {
+     "petite": [
+      "soixante_deux",
+      "petite_magasin",
+      90
+     ]
+    }
+   },
+   "drapeaux": {
+    "couronne": true,
+    "connue": true
+   },
+   "etapes": [
+    {
+     "id": "3.vitrine",
+     "objectif": [
+      "La cuve",
+      "Regarde la cuve dans la vitrine du Magasin."
+     ],
+     "lieu": "magasin",
+     "fin": {
+      "agir": {
+       "lieu": "magasin",
+       "nom": "Regarder la cuve en vitrine"
+      }
+     },
+     "decor": {
+      "heure": 8
+     },
+     "entree": [
+      {
+       "carton": "ch3"
+      }
+     ],
+     "sortie": [
+      {
+       "dire": "magasin_1"
+      },
+      {
+       "drapeau": [
+        "vu_cuve",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3.guichet",
+     "objectif": [
+      "L’avance",
+      "Demande une avance au Guichet, en face."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "agir": {
+       "lieu": "guichet",
+       "nom": "Se présenter à la grille"
+      }
+     },
+     "sortie": [
+      {
+       "dire": "guichet_1"
+      },
+      {
+       "choix": "avance",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "avance_180"
+          },
+          {
+           "payer": [
+            2,
+            "frais de dossier"
+           ]
+          }
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "avance_14"
+          },
+          {
+           "payer": [
+            0.5,
+            "frais de dossier"
+           ]
+          }
+         ]
+        },
+        {
+         "effets": [
+          {
+           "plus": 1
+          },
+          {
+           "dire": "avance_rien"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "si": {
+        "non": {
+         "drapeau": "choix_avance",
+         "vaut": 2
+        }
+       },
+       "alors": [
+        {
+         "sequence": "cuve"
+        }
+       ]
+      },
+      {
+       "dire": "fente"
+      },
+      {
+       "drapeau": [
+        "fente",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3.trois",
+     "objectif": [
+      "Trois façons",
+      "Deux-Clés attend au carrefour."
+     ],
+     "lieu": "carrefour",
+     "fin": {
+      "atteindre": "carrefour"
+     },
+     "decor": {
+      "acteurs": {
+       "deuxcles": [
+        "chauffeur",
+        "deuxcles_rue",
+        0
+       ]
+      }
+     },
+     "sortie": [
+      {
+       "son": "tube_pneumatique",
+       "lieu": "carrefour"
+      },
+      {
+       "dire": "trois_deuxcles"
+      },
+      {
+       "drapeau": [
+        "trois",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3.libre",
+     "objectif": [
+      "Le quai",
+      "Le quai embauche à seize heures. Descends vers la Grise."
+     ],
+     "lieu": "quai",
+     "fin": {
+      "atteindre": "quai"
+     },
+     "libre": true
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "titre": "Ce que ça rapporte",
+   "jours": 18,
+   "decor": {
+    "acteurs": {}
+   },
+   "drapeaux": {
+    "couronne": true,
+    "connue": true,
+    "vu_cuve": true
+   },
+   "etapes": [
+    {
+     "id": "4.quai",
+     "objectif": [
+      "Le quai",
+      "Porte les trois caisses du quai à la porte de l’entrepôt."
+     ],
+     "lieu": "quai",
+     "fin": {
+      "porter": {
+       "de": "quai",
+       "vers": "tas",
+       "n": 3,
+       "prendre": "Soulever la caisse (40 kg)",
+       "poser": "Poser la caisse à l’entrepôt",
+       "allure": 0.62
+      }
+     },
+     "decor": {
+      "heure": 16,
+      "acteurs": {
+       "porteur": [
+        "porteur",
+        "porteur",
+        90
+       ]
+      }
+     },
+     "entree": [
+      {
+       "carton": "ch4"
+      },
+      {
+       "dire": "quai_1"
+      }
+     ],
+     "paliers": {
+      "1": "quai_2",
+      "2": "quai_3"
+     },
+     "sortie": [
+      {
+       "dire": "quai_fin"
+      },
+      {
+       "gagner": [
+        3,
+        "port de charges"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4.nef",
+     "objectif": [
+      "La prime",
+      "Nef II. Les façades 3 et 4 sont à prendre."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "atteindre": "facade3",
+      "rayon": 3
+     },
+     "decor": {
+      "heure": 18,
+      "acteurs": {
+       "tisonne": [
+        "tisonne",
+        "tisonne4",
+        270
+       ],
+       "pointeur": [
+        "veilleur",
+        "pointeur",
+        270
+       ],
+       "deuxcles": [
+        "chauffeur",
+        "deuxcles",
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "4.deux",
+     "objectif": [
+      "Deux façades",
+      "Lance à la porte qui s’ouvre, la 3 puis la 4."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "rythme": {
+       "lieux": [
+        "facade3",
+        "facade4"
+       ],
+       "n": 8,
+       "periode": 4.6,
+       "ouvert": 2.6,
+       "nom": "Façade"
+      }
+     },
+     "decor": {
+      "acteurs": {
+       "tisonne": [
+        "tisonne",
+        "tisonne4",
+        270
+       ],
+       "pointeur": [
+        "veilleur",
+        "pointeur",
+        270
+       ],
+       "deuxcles": [
+        "chauffeur",
+        "deuxcles",
+        0
+       ]
+      }
+     },
+     "entree": [
+      {
+       "dire": "facades_1"
+      }
+     ],
+     "paliers": {
+      "3": "facades_3",
+      "6": "facades_6"
+     },
+     "sortie": [
+      {
+       "dire": "facades_fin"
+      },
+      {
+       "gagner": [
+        6,
+        "prime de nef"
+       ]
+      },
+      {
+       "depenser": 40000
+      },
+      {
+       "drapeau": [
+        "prime",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4.venelle",
+     "objectif": [
+      "La venelle",
+      "La nuit, Octavie tient la venelle, à l’ouest, côté sud."
+     ],
+     "lieu": "venelle",
+     "fin": {
+      "atteindre": "venelle"
+     },
+     "decor": {
+      "heure": 21,
+      "acteurs": {
+       "octavie": [
+        "octavie",
+        "octavie",
+        180
+       ]
+      }
+     },
+     "sortie": [
+      {
+       "dire": "octavie_1"
+      },
+      {
+       "choix": "offre",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "octavie_ecoute"
+          },
+          {
+           "payer": [
+            1,
+            "injection manquée"
+           ]
+          }
+         ],
+         "drapeau": [
+          "sait_six",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "octavie_part"
+          }
+         ]
+        }
+       ],
+       "defaut": 1
+      }
+     ]
+    },
+    {
+     "id": "4.taverne",
+     "objectif": [
+      "Souffler",
+      "La taverne Aux Sept Cheminées, avant la fin du quart."
+     ],
+     "lieu": "taverne",
+     "fin": {
+      "agir": {
+       "lieu": "taverne",
+       "nom": "Écarter le rideau de chaînes"
+      }
+     },
+     "decor": {
+      "heure": 23,
+      "acteurs": {
+       "eulalie": [
+        "eulalie",
+        "eulalie",
+        0
+       ]
+      }
+     },
+     "sortie": [
+      {
+       "dire": "taverne_1"
+      },
+      {
+       "choix": "taverne",
+       "options": [
+        {
+         "effets": [
+          {
+           "payer": [
+            0.4,
+            "burette"
+           ]
+          },
+          {
+           "boire": 0.3
+          },
+          {
+           "dire": "burette_paye"
+          }
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "burette_fonds"
+          }
+         ],
+         "drapeau": [
+          "fonds",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "burette_rien"
+          },
+          {
+           "plus": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "dire": "taverne_2"
+      }
+     ]
+    },
+    {
+     "id": "4.alcove",
+     "objectif": [
+      "L’alcôve",
+      "Alcôve 14, aux Presses. L’ascenseur est à la montée, côté sud."
+     ],
+     "lieu": "alcove",
+     "fin": {
+      "atteindre": "alcove"
+     },
+     "decor": {
+      "heure": 4,
+      "acteurs": {
+       "huissier": [
+        "huissier",
+        "huissier_alcove",
+        270
+       ]
+      }
+     },
+     "sortie": [
+      {
+       "son": "porte_fonte",
+       "lieu": "huissier_alcove"
+      },
+      {
+       "dire": "toc_voisin"
+      },
+      {
+       "drapeau": [
+        "toc_entendu",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4.plomb",
+     "objectif": [
+      "Le dernier quart",
+      "Retourne à la façade 3. Trois pelletées."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "rythme": {
+       "lieux": [
+        "facade3"
+       ],
+       "n": 3,
+       "periode": 4.2,
+       "ouvert": 1.8,
+       "nom": "Porte du foyer"
+      }
+     },
+     "decor": {
+      "heure": 5,
+      "acteurs": {
+       "tisonne": [
+        "tisonne",
+        "tisonne",
+        270
+       ],
+       "pointeur": [
+        "veilleur",
+        "pointeur",
+        270
+       ],
+       "recule": [
+        "chauffeur",
+        "recule",
+        270
+       ]
+      }
+     },
+     "entree": [
+      {
+       "dire": "dernier_quart"
+      }
+     ],
+     "sortie": [
+      {
+       "son": "choc_grille",
+       "lieu": "facade3"
+      },
+      {
+       "dire": "plomb_tombe"
+      },
+      {
+       "drapeau": [
+        "plomb_tombe",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4.libre",
+     "objectif": [
+      "La Purge",
+      "Le plan de Purge est au kiosque, à l’est du carrefour."
+     ],
+     "lieu": "kiosque",
+     "fin": {
+      "agir": {
+       "lieu": "kiosque",
+       "nom": "Lire le plan de Purge"
+      }
+     },
+     "libre": true,
+     "sortie": [
+      {
+       "doc": "purge"
+      },
+      {
+       "dire": "purge_lue"
+      },
+      {
+       "drapeau": [
+        "plan_lu",
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "titre": "Six heures",
+   "jours": 15,
+   "decor": {
+    "coupure": true,
+    "purge": 1,
+    "acteurs": {
+     "petite": [
+      "soixante_deux",
+      "petite_poste",
+      180
+     ],
+     "veilleur": [
+      "veilleur",
+      "veilleur_quai",
+      90
+     ],
+     "vieux": [
+      "porteur",
+      "vieux",
+      270
+     ],
+     "habitue": [
+      "chauffeur",
+      "habitue2",
+      270
+     ],
+     "voisin": [
+      "porteur",
+      "voisin3",
+      270
+     ]
+    }
+   },
+   "drapeaux": {
+    "connue": true,
+    "vu_cuve": true,
+    "plomb_tombe": true
+   },
+   "etapes": [
+    {
+     "id": "5.noir",
+     "objectif": [
+      "Six heures",
+      "La vanne est fermée. Va au brasero du quai."
+     ],
+     "lieu": "brasero1",
+     "fin": {
+      "atteindre": "brasero1"
+     },
+     "decor": {
+      "heure": 2
+     },
+     "entree": [
+      {
+       "fondu": 1,
+       "s": 0.6
+      },
+      {
+       "joueur": "brasero_depart"
+      },
+      {
+       "carton": "ch5"
+      },
+      {
+       "fondu": 0,
+       "s": 1.5
+      },
+      {
+       "sequence": "purge",
+       "sinon": [
+        {
+         "son": "coup_bielle",
+         "lieu": "brasero_depart"
+        }
+       ]
+      },
+      {
+       "dire": "noir"
+      }
+     ],
+     "froid": true,
+     "sortie": [
+      {
+       "dire": "brasero1"
+      }
+     ]
+    },
+    {
+     "id": "5.b2",
+     "objectif": [
+      "De braise en braise",
+      "Le brasero de la rue des Cornues, vers l’ouest."
+     ],
+     "lieu": "brasero2",
+     "fin": {
+      "atteindre": "brasero2"
+     },
+     "froid": true,
+     "sortie": [
+      {
+       "dire": "brasero2"
+      }
+     ]
+    },
+    {
+     "id": "5.b3",
+     "objectif": [
+      "De braise en braise",
+      "Le brasero de la rue des Rivets, plus à l’ouest, au nord."
+     ],
+     "lieu": "brasero3",
+     "fin": {
+      "atteindre": "brasero3"
+     },
+     "froid": true,
+     "sortie": [
+      {
+       "dire": "brasero3"
+      }
+     ]
+    },
+    {
+     "id": "5.poste",
+     "objectif": [
+      "La petite",
+      "Elle est devant le poste de Mathurine."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "atteindre": "poste"
+     },
+     "froid": true,
+     "sortie": [
+      {
+       "dire": "poste_noir"
+      }
+     ]
+    },
+    {
+     "id": "5.coller",
+     "objectif": [
+      "La petite",
+      "Colle ta tôle gauche contre la sienne."
+     ],
+     "lieu": "petite_poste",
+     "fin": {
+      "agir": {
+       "lieu": "petite_poste",
+       "nom": "Coller le flanc gauche contre elle"
+      }
+     }
+    },
+    {
+     "id": "5.tenir",
+     "objectif": [
+      "Tenir",
+      "Ne bouge plus."
+     ],
+     "lieu": "petite_poste",
+     "fin": {
+      "immobile": {
+       "lieu": "petite_poste",
+       "duree": 18,
+       "rayon": 2.4
+      }
+     },
+     "paliers": {
+      "1": "flanc_1",
+      "5": "flanc_5",
+      "10": "flanc_10",
+      "15": "flanc_15"
+     },
+     "sortie": [
+      {
+       "depenser": 60000
+      },
+      {
+       "choix": "rester",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "rester"
+          },
+          {
+           "payer": [
+            14,
+            "journée perdue"
+           ]
+          }
+         ],
+         "drapeau": [
+          "reste",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "pointer"
+          },
+          {
+           "gagner": [
+            14,
+            "journée pointée"
+           ]
+          }
+         ],
+         "drapeau": [
+          "seule",
+          true
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "5.matin",
+     "objectif": [
+      "Huit heures",
+      "La vanne rouvre."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "fini": true
+     },
+     "decor": {
+      "heure": 8,
+      "coupure": false,
+      "purge": 0.2
+     },
+     "entree": [
+      {
+       "dire": "matin"
+      },
+      {
+       "drapeau": [
+        "petite_oeil",
+        true
+       ]
+      },
+      {
+       "drapeau": [
+        "purge_faite",
+        true
+       ]
+      },
+      {
+       "si": {
+        "drapeau": "seule"
+       },
+       "alors": [
+        {
+         "dire": "matin_seule"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "5.libre",
+     "objectif": [
+      "L’alcôve",
+      "Rentre à l’alcôve 14, aux Presses."
+     ],
+     "lieu": "alcove",
+     "fin": {
+      "atteindre": "alcove"
+     },
+     "libre": true,
+     "decor": {
+      "coupure": false,
+      "purge": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch6",
+   "titre": "L’autre",
+   "jours": 13,
+   "decor": {
+    "acteurs": {
+     "petite": [
+      "soixante_deux",
+      "petite_alcove",
+      90
+     ]
+    }
+   },
+   "drapeaux": {
+    "connue": true,
+    "plomb_tombe": true,
+    "petite_oeil": true,
+    "purge_faite": true
+   },
+   "etapes": [
+    {
+     "id": "6.bouchon",
+     "objectif": [
+      "L’autre",
+      "Bouche un échappement de ta couronne."
+     ],
+     "lieu": "alcove",
+     "fin": {
+      "agir": {
+       "lieu": "alcove",
+       "nom": "Boucher un échappement (la tête monte)"
+      }
+     },
+     "decor": {
+      "heure": 19
+     },
+     "entree": [
+      {
+       "carton": "ch6"
+      },
+      {
+       "dire": "alcove_1"
+      }
+     ],
+     "sortie": [
+      {
+       "dire": "bouchon"
+      }
+     ]
+    },
+    {
+     "id": "6.nef81",
+     "objectif": [
+      "Le quart de III",
+      "Onze pelletées. La porte va un quart trop vite."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "rythme": {
+       "lieux": [
+        "facade3"
+       ],
+       "n": 11,
+       "periode": 3.15,
+       "ouvert": 1.6,
+       "nom": "Porte du foyer"
+      }
+     },
+     "decor": {
+      "heure": 5.6,
+      "purge": 0.35,
+      "acteurs": {
+       "petite": null,
+       "tisonne": [
+        "tisonne",
+        "tisonne",
+        270
+       ],
+       "recule": [
+        "chauffeur",
+        "recule",
+        270
+       ],
+       "soutier": [
+        "porteur",
+        "soutier",
+        270
+       ],
+       "huissier": [
+        "huissier",
+        "dos",
+        270
+       ]
+      }
+     },
+     "entree": [
+      {
+       "fondu": 1,
+       "s": 0.5
+      },
+      {
+       "joueur": "facade3"
+      },
+      {
+       "carton": "an81"
+      },
+      {
+       "fondu": 0,
+       "s": 1
+      },
+      {
+       "dire": "nef81"
+      }
+     ],
+     "paliers": {
+      "4": "n81_4",
+      "8": "n81_8",
+      "10": "n81_10"
+     }
+    },
+    {
+     "id": "6.envers",
+     "objectif": [
+      "Le compte",
+      "Le soutier compte."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "temps": 2
+     },
+     "decor": {
+      "purge": 0.35,
+      "acteurs": {
+       "petite": null,
+       "tisonne": [
+        "tisonne",
+        "tisonne",
+        270
+       ],
+       "recule": [
+        "chauffeur",
+        "recule",
+        270
+       ],
+       "soutier": [
+        "porteur",
+        "soutier",
+        270
+       ],
+       "huissier": [
+        "huissier",
+        "dos",
+        270
+       ]
+      }
+     },
+     "entree": [
+      {
+       "son": "choc_tole",
+       "lieu": "dos"
+      },
+      {
+       "dire": "compte_envers"
+      }
+     ]
+    },
+    {
+     "id": "6.cran",
+     "objectif": [
+      "Le cran",
+      "Le bras de laiton monte. Ne bouge pas."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "immobile": {
+       "lieu": "facade3",
+       "duree": 5,
+       "rayon": 3
+      }
+     },
+     "decor": {
+      "purge": 0.35,
+      "acteurs": {
+       "petite": null,
+       "tisonne": [
+        "tisonne",
+        "tisonne",
+        270
+       ],
+       "recule": [
+        "chauffeur",
+        "recule",
+        270
+       ],
+       "huissier": [
+        "huissier",
+        "dos",
+        270
+       ]
+      }
+     },
+     "entree": [
+      {
+       "dire": "bras_droit"
+      }
+     ]
+    },
+    {
+     "id": "6.retour",
+     "objectif": [
+      "Retour",
+      "La couronne souffle par cinq trous."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "fini": true
+     },
+     "decor": {
+      "heure": 5.9,
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_nef",
+        180
+       ],
+       "tisonne": [
+        "tisonne",
+        "tisonne",
+        270
+       ]
+      }
+     },
+     "entree": [
+      {
+       "fondu": 1,
+       "s": 0.5
+      },
+      {
+       "fondu": 0,
+       "s": 1
+      },
+      {
+       "dire": "retour"
+      },
+      {
+       "drapeau": [
+        "a_rejoue",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6.libre",
+     "objectif": [
+      "La greffeuse",
+      "Pélagie opère chez le greffeur, côté sud, à l’ouest."
+     ],
+     "lieu": "greffeur",
+     "fin": {
+      "atteindre": "greffeur"
+     },
+     "libre": true
+    }
+   ]
+  },
+  {
+   "id": "ch7",
+   "titre": "Le fer",
+   "jours": 12,
+   "decor": {
+    "acteurs": {
+     "pelagie": [
+      "ajusteur",
+      "pelagie",
+      180
+     ],
+     "octavie": [
+      "octavie",
+      "octavie_greffe",
+      90
+     ],
+     "tisonne": [
+      "tisonne",
+      "tisonne_greffe",
+      90
+     ],
+     "petite": [
+      "soixante_deux",
+      "petite_greffe",
+      270
+     ]
+    }
+   },
+   "drapeaux": {
+    "connue": true,
+    "plomb_tombe": true,
+    "petite_oeil": true,
+    "a_rejoue": true
+   },
+   "etapes": [
+    {
+     "id": "7.cuve",
+     "objectif": [
+      "La cuve volée",
+      "Octavie attend chez le greffeur."
+     ],
+     "lieu": "greffeur",
+     "fin": {
+      "agir": {
+       "lieu": "greffeur",
+       "nom": "Écouter le marché"
+      }
+     },
+     "decor": {
+      "heure": 10
+     },
+     "entree": [
+      {
+       "carton": "ch7"
+      }
+     ],
+     "sortie": [
+      {
+       "dire": "cuve_volee"
+      },
+      {
+       "choix": "promesse",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "promet"
+          }
+         ],
+         "drapeau": [
+          "promis",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "refuse"
+          },
+          {
+           "payer": [
+            4,
+            "billet de tube"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "dire": "pied"
+      }
+     ]
+    },
+    {
+     "id": "7.lampe",
+     "objectif": [
+      "La lampe",
+      "Emprunte la lampe à main à la forge, à l’est du carrefour."
+     ],
+     "lieu": "forge",
+     "fin": {
+      "agir": {
+       "lieu": "forge",
+       "nom": "Emprunter la lampe (caution 1 th)"
+      }
+     },
+     "sortie": [
+      {
+       "dire": "lampe_forge"
+      },
+      {
+       "payer": [
+        1,
+        "caution de la lampe"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "7.vis",
+     "objectif": [
+      "La calotte",
+      "Retourne au greffeur. Quatre vis à tête fendue."
+     ],
+     "lieu": "greffeur",
+     "fin": {
+      "repeter": {
+       "lieu": "greffeur",
+       "nom": "Dévisser une vis de calotte",
+       "n": 4,
+       "delai": 1.2
+      }
+     },
+     "entree": [
+      {
+       "dire": "calotte"
+      }
+     ],
+     "paliers": {
+      "1": "vis_1",
+      "2": "vis_2",
+      "3": "vis_3",
+      "4": "vis_4"
+     }
+    },
+    {
+     "id": "7.pont",
+     "objectif": [
+      "Le pont A3",
+      "Éclaire le rouage de tête."
+     ],
+     "lieu": "greffeur",
+     "fin": {
+      "agir": {
+       "lieu": "greffeur",
+       "nom": "Approcher la lampe"
+      }
+     },
+     "sortie": [
+      {
+       "choix": "lampe",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "face"
+          },
+          {
+           "choix": "lampe2",
+           "options": [
+            {
+             "effets": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "effets": []
+        }
+       ],
+       "defaut": 1
+      },
+      {
+       "dire": "rasante"
+      },
+      {
+       "doc": "pont"
+      },
+      {
+       "gagner": [
+        1,
+        "caution rendue"
+       ]
+      },
+      {
+       "drapeau": [
+        "pont_lu",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "7.somme",
+     "objectif": [
+      "Ce qui est de fer",
+      "Compte les pièces de fer."
+     ],
+     "lieu": "greffeur",
+     "fin": {
+      "agir": {
+       "lieu": "greffeur",
+       "nom": "Compter les pièces de fer"
+      }
+     },
+     "sortie": [
+      {
+       "doc": "compte"
+      },
+      {
+       "choix": "somme",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "somme_fausse"
+          },
+          {
+           "payer": [
+            0.8,
+            "une heure à la lampe"
+           ]
+          }
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "somme_juste"
+          }
+         ],
+         "drapeau": [
+          "juste",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "somme_fausse"
+          },
+          {
+           "payer": [
+            0.8,
+            "une heure à la lampe"
+           ]
+          }
+         ]
+        }
+       ],
+       "defaut": 1
+      },
+      {
+       "sequence": "trois_sous_sept"
+      },
+      {
+       "dire": "apres_somme"
+      },
+      {
+       "drapeau": [
+        "sait",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "7.libre",
+     "objectif": [
+      "Le quart",
+      "F9, jour 6. Retourne à la façade 3."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "atteindre": "facade3",
+      "rayon": 3
+     },
+     "libre": true
+    }
+   ]
+  },
+  {
+   "id": "ch8",
+   "titre": "Le toc",
+   "jours": 8,
+   "decor": {
+    "acteurs": {
+     "tisonne": [
+      "tisonne",
+      "tisonne",
+      270
+     ],
+     "pointeur": [
+      "veilleur",
+      "pointeur",
+      270
+     ],
+     "petite": [
+      "soixante_deux",
+      "petite_nef",
+      180
+     ]
+    }
+   },
+   "drapeaux": {
+    "connue": true,
+    "plomb_tombe": true,
+    "petite_oeil": true,
+    "a_rejoue": true,
+    "sait": true
+   },
+   "etapes": [
+    {
+     "id": "8.quart",
+     "objectif": [
+      "Le quart",
+      "Tiens la façade 3."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "rythme": {
+       "lieux": [
+        "facade3"
+       ],
+       "n": 4,
+       "periode": 4.2,
+       "ouvert": 1.8,
+       "nom": "Porte du foyer"
+      }
+     },
+     "decor": {
+      "heure": 5.67
+     },
+     "entree": [
+      {
+       "carton": "ch8"
+      },
+      {
+       "dire": "quart_8"
+      }
+     ],
+     "paliers": {
+      "2": "toc_1"
+     }
+    },
+    {
+     "id": "8.toc",
+     "objectif": [
+      "Le toc",
+      "Retourne-toi."
+     ],
+     "lieu": "dos",
+     "fin": {
+      "agir": {
+       "lieu": "dos",
+       "nom": "Faire face à la béquille"
+      }
+     },
+     "decor": {
+      "acteurs": {
+       "huissier": [
+        "huissier",
+        "dos",
+        270
+       ]
+      }
+     },
+     "entree": [
+      {
+       "sequence": "toc",
+       "sinon": [
+        {
+         "son": "choc_tole",
+         "lieu": "dos"
+        },
+        {
+         "dire": "toc_2a"
+        }
+       ]
+      },
+      {
+       "dire": "toc_2b"
+      }
+     ],
+     "sortie": [
+      {
+       "choix": "toc",
+       "options": [
+        {
+         "effets": [
+          {
+           "payer": [
+            2,
+            "tôle de protestation"
+           ]
+          },
+          {
+           "choix": "motif",
+           "options": [
+            {
+             "effets": [
+              {
+               "dire": "motif_injection"
+              }
+             ]
+            },
+            {
+             "effets": [
+              {
+               "dire": "motif_matricule"
+              }
+             ],
+             "drapeau": [
+              "motif_matricule",
+              true
+             ]
+            },
+            {
+             "effets": [
+              {
+               "dire": "motif_autre"
+              }
+             ],
+             "drapeau": [
+              "motif_autre",
+              true
+             ]
+            }
+           ],
+           "defaut": 2
+          }
+         ],
+         "drapeau": [
+          "protestation",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "sans_mot"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "payer": [
+        8,
+        "visite de l’Huissier"
+       ]
+      },
+      {
+       "si": {
+        "non": {
+         "drapeau": "vu_toc"
+        }
+       },
+       "alors": [
+        {
+         "dire": "convocation"
+        }
+       ]
+      },
+      {
+       "doc": "convocation"
+      },
+      {
+       "drapeau": [
+        "convoque",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8.libre",
+     "objectif": [
+      "Le Siège",
+      "Jour 10, six heures. La salle des guichets, côté sud de la rue."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "atteindre": "guichet"
+     },
+     "libre": true
+    }
+   ]
+  },
+  {
+   "id": "ch9",
+   "titre": "Le Siège",
+   "jours": 4,
+   "decor": {
+    "acteurs": {
+     "auditeur": [
+      "ajusteur",
+      "auditeur",
+      180
+     ],
+     "rapporteur": [
+      "veilleur",
+      "rapporteur",
+      180
+     ],
+     "huissier": [
+      "huissier",
+      "huissier_siege",
+      90
+     ],
+     "tisonne": [
+      "tisonne",
+      "tisonne_siege",
+      270
+     ],
+     "petite": [
+      "soixante_deux",
+      "petite_siege",
+      90
+     ]
+    }
+   },
+   "drapeaux": {
+    "connue": true,
+    "plomb_tombe": true,
+    "petite_oeil": true,
+    "a_rejoue": true,
+    "sait": true,
+    "convoque": true
+   },
+   "etapes": [
+    {
+     "id": "9.lame",
+     "objectif": [
+      "La lame",
+      "Tisonne attend devant la salle."
+     ],
+     "lieu": "devant_salle",
+     "fin": {
+      "atteindre": "devant_salle",
+      "rayon": 2.6
+     },
+     "decor": {
+      "heure": 5.75
+     },
+     "entree": [
+      {
+       "carton": "ch9"
+      }
+     ],
+     "sortie": [
+      {
+       "dire": "lame"
+      }
+     ]
+    },
+    {
+     "id": "9.entree",
+     "objectif": [
+      "La salle",
+      "Entre dans la salle des guichets."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "agir": {
+       "lieu": "guichet",
+       "nom": "Entrer dans la salle (injection : 1 th)"
+      }
+     },
+     "decor": {
+      "heure": 6
+     },
+     "sortie": [
+      {
+       "payer": [
+        1,
+        "injection d’audience"
+       ]
+      },
+      {
+       "si": {
+        "non": {
+         "drapeau": "protestation"
+        }
+       },
+       "alors": [
+        {
+         "payer": [
+          6,
+          "audience à ta charge"
+         ]
+        }
+       ]
+      },
+      {
+       "dire": "siege_1"
+      }
+     ]
+    },
+    {
+     "id": "9.plomb",
+     "objectif": [
+      "L’audience",
+      "Réponds à l’Auditeur."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "fini": true
+     },
+     "entree": [
+      {
+       "dire": "q_plomb"
+      },
+      {
+       "choix": "plomb",
+       "options": [
+        {
+         "effets": [
+          {
+           "plus": 0.25
+          },
+          {
+           "dire": "q_pince"
+          },
+          {
+           "payer": [
+            2,
+            "un quart d’heure d’audience"
+           ]
+          }
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "q_tombe"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "si": {
+        "drapeau": "motif_autre"
+       },
+       "alors": [
+        {
+         "dire": "q_motif6"
+        }
+       ]
+      },
+      {
+       "si": {
+        "drapeau": "motif_matricule"
+       },
+       "alors": [
+        {
+         "dire": "q_matricule"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "9.banc",
+     "objectif": [
+      "L’audience",
+      "Réponds à l’Auditeur."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "fini": true
+     },
+     "entree": [
+      {
+       "dire": "q_etat"
+      },
+      {
+       "choix": "banc",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "banc"
+          },
+          {
+           "payer": [
+            6,
+            "Banc de lecture"
+           ]
+          }
+         ],
+         "drapeau": [
+          "banc",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "banc_non"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "9.tisonne",
+     "objectif": [
+      "Tisonne",
+      "Écoute-la. Ne bouge pas."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "immobile": {
+       "lieu": "guichet",
+       "duree": 14,
+       "rayon": 3.2
+      }
+     },
+     "entree": [
+      {
+       "dire": "temoin"
+      }
+     ],
+     "paliers": {
+      "2": "temoin_2",
+      "6": "temoin_5",
+      "10": "temoin_8"
+     }
+    },
+    {
+     "id": "9.choix",
+     "objectif": [
+      "La barre",
+      "Regarde le trait sur la barre, puis réponds."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "agir": {
+       "lieu": "guichet",
+       "nom": "Répondre à l’Auditeur"
+      }
+     },
+     "entree": [
+      {
+       "dire": "offre"
+      }
+     ],
+     "sortie": [
+      {
+       "choix": "fin",
+       "options": [
+        {
+         "effets": [
+          {
+           "drapeau": [
+            "fin",
+            "restitution"
+           ]
+          },
+          {
+           "dire": "choix_restitution"
+          },
+          {
+           "payer": [
+            6,
+            "audience, trois quarts d’heure"
+           ]
+          },
+          {
+           "sequence": "restitution",
+           "sinon": [
+            {
+             "dire": "meule_tout"
+            }
+           ]
+          },
+          {
+           "dire": "pesee"
+          },
+          {
+           "avoir": 240
+          },
+          {
+           "drapeau": [
+            "restitution_faite",
+            true
+           ]
+          }
+         ]
+        },
+        {
+         "effets": [
+          {
+           "drapeau": [
+            "fin",
+            "meule"
+           ]
+          },
+          {
+           "dire": "choix_meule"
+          },
+          {
+           "sequence": "meule"
+          },
+          {
+           "dire": "meule_cahier"
+          },
+          {
+           "payer": [
+            30,
+            "écart de douze grammes sous la meule"
+           ]
+          }
+         ]
+        }
+       ],
+       "defaut": 0
+      }
+     ]
+    },
+    {
+     "id": "9.libre_r",
+     "objectif": [
+      "Le Magasin",
+      "L’avoir ne sert qu’au Magasin des Pièces."
+     ],
+     "lieu": "magasin",
+     "fin": {
+      "atteindre": "magasin"
+     },
+     "libre": true,
+     "si": {
+      "drapeau": "fin",
+      "vaut": "restitution"
+     }
+    },
+    {
+     "id": "9.libre_m",
+     "objectif": [
+      "La venelle",
+      "La petite part avant la relève. Descends à la venelle."
+     ],
+     "lieu": "venelle",
+     "fin": {
+      "atteindre": "venelle"
+     },
+     "libre": true,
+     "si": {
+      "drapeau": "fin",
+      "vaut": "meule"
+     },
+     "decor": {
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_venelle",
+        180
+       ],
+       "octavie": [
+        "octavie",
+        "octavie",
+        180
+       ],
+       "auditeur": null,
+       "rapporteur": null,
+       "huissier": null,
+       "tisonne": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "titre": "La lance",
+   "jours": 1,
+   "decor": {
+    "acteurs": {}
+   },
+   "drapeaux": {
+    "connue": true,
+    "plomb_tombe": true,
+    "petite_oeil": true,
+    "a_rejoue": true,
+    "sait": true,
+    "convoque": true,
+    "fin": "restitution",
+    "restitution_faite": true
+   },
+   "etapes": [
+    {
+     "id": "10.r_cuve",
+     "objectif": [
+      "La cuve",
+      "Paie la cuve avec l’avoir."
+     ],
+     "lieu": "magasin",
+     "fin": {
+      "agir": {
+       "lieu": "magasin",
+       "nom": "Payer la cuve plombée (180 th d’avoir)"
+      }
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "restitution"
+     },
+     "decor": {
+      "heure": 6,
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_magasin",
+        90
+       ]
+      }
+     },
+     "entree": [
+      {
+       "carton": "ch10"
+      },
+      {
+       "drapeau": [
+        "boiteux",
+        true
+       ]
+      }
+     ],
+     "sortie": [
+      {
+       "dire": "r_magasin"
+      },
+      {
+       "avoir": -180
+      }
+     ]
+    },
+    {
+     "id": "10.r_pose",
+     "objectif": [
+      "La pose",
+      "Paie la pose et la béquille."
+     ],
+     "lieu": "magasin",
+     "fin": {
+      "agir": {
+       "lieu": "magasin",
+       "nom": "Payer la pose et la béquille (57 th d’avoir)"
+      }
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "restitution"
+     },
+     "decor": {
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_magasin",
+        90
+       ]
+      }
+     },
+     "sortie": [
+      {
+       "avoir": -57
+      },
+      {
+       "doc": "recu_magasin"
+      },
+      {
+       "dire": "r_pose"
+      }
+     ]
+    },
+    {
+     "id": "10.r_marche",
+     "objectif": [
+      "Le poste",
+      "Marche jusqu’à Mathurine."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "atteindre": "poste",
+      "rayon": 2.6
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "restitution"
+     },
+     "decor": {
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_poste",
+        180
+       ],
+       "deuxcles": [
+        "chauffeur",
+        "deuxcles_rue",
+        0
+       ],
+       "recule": [
+        "chauffeur",
+        "borne",
+        0
+       ]
+      }
+     },
+     "entree": [
+      {
+       "dire": "r_marche"
+      }
+     ]
+    },
+    {
+     "id": "10.r_lance",
+     "objectif": [
+      "La lance",
+      "Reste près d’elle."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "temps": 2
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "restitution"
+     },
+     "decor": {
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_poste",
+        180
+       ]
+      }
+     },
+     "entree": [
+      {
+       "sequence": "lance_62",
+       "sinon": [
+        {
+         "son": "jet_vapeur_bref",
+         "lieu": "poste"
+        }
+       ]
+      },
+      {
+       "dire": "r_lance"
+      }
+     ],
+     "sortie": [
+      {
+       "drapeau": [
+        "cuve",
+        true
+       ]
+      },
+      {
+       "dire": "r_apres"
+      }
+     ]
+    },
+    {
+     "id": "10.r_ligne",
+     "objectif": [
+      "La ligne du jour",
+      "Jour 14. Va au Guichet."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "atteindre": "guichet"
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "restitution"
+     },
+     "decor": {
+      "heure": 18
+     },
+     "sortie": [
+      {
+       "son": "tampon",
+       "lieu": "guichet"
+      },
+      {
+       "dire": "r_lecteuse"
+      },
+      {
+       "doc": "lecteuse"
+      }
+     ]
+    },
+    {
+     "id": "10.r_nuit",
+     "objectif": [
+      "La même nuit",
+      "Reviens à la façade 3."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "atteindre": "facade3",
+      "rayon": 2.6
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "restitution"
+     },
+     "decor": {
+      "heure": 1.5,
+      "purge": 0.5,
+      "acteurs": {
+       "tisonne": [
+        "tisonne",
+        "tisonne",
+        270
+       ],
+       "pointeur": [
+        "veilleur",
+        "pointeur",
+        270
+       ]
+      }
+     },
+     "sortie": [
+      {
+       "dire": "r_nuit"
+      },
+      {
+       "carton": "fin_restitution"
+      },
+      {
+       "drapeau": [
+        "termine",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "10.m_venelle",
+     "objectif": [
+      "La venelle",
+      "Elle part avant la relève."
+     ],
+     "lieu": "venelle",
+     "fin": {
+      "atteindre": "venelle"
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "meule"
+     },
+     "decor": {
+      "heure": 5.2,
+      "acteurs": {
+       "petite": [
+        "soixante_deux",
+        "petite_venelle",
+        180
+       ],
+       "octavie": [
+        "octavie",
+        "octavie",
+        180
+       ]
+      }
+     },
+     "entree": [
+      {
+       "carton": "ch10m"
+      }
+     ],
+     "sortie": [
+      {
+       "dire": "m_venelle"
+      },
+      {
+       "choix": "collier",
+       "options": [
+        {
+         "effets": [
+          {
+           "dire": "collier_paye"
+          },
+          {
+           "payer": [
+            3,
+            "collier de prise"
+           ]
+          }
+         ],
+         "drapeau": [
+          "collier",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "collier_non"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "10.m_quart",
+     "objectif": [
+      "Le quart",
+      "Retourne à la façade 3. Cinq pelletées."
+     ],
+     "lieu": "facade3",
+     "fin": {
+      "rythme": {
+       "lieux": [
+        "facade3"
+       ],
+       "n": 5,
+       "periode": 4.2,
+       "ouvert": 1.8,
+       "nom": "Porte du foyer"
+      }
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "meule"
+     },
+     "decor": {
+      "heure": 5.67,
+      "acteurs": {
+       "tisonne": [
+        "tisonne",
+        "tisonne",
+        270
+       ],
+       "pointeur": [
+        "veilleur",
+        "pointeur",
+        270
+       ],
+       "recule": [
+        "chauffeur",
+        "recule",
+        270
+       ]
+      }
+     },
+     "entree": [
+      {
+       "dire": "m_quart"
+      }
+     ]
+    },
+    {
+     "id": "10.m_poste",
+     "objectif": [
+      "Le poste",
+      "Va te brancher chez Mathurine."
+     ],
+     "lieu": "poste",
+     "fin": {
+      "agir": {
+       "lieu": "poste",
+       "nom": "Se brancher (vapeur 1 th, caisse 2 th)"
+      }
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "meule"
+     },
+     "decor": {
+      "heure": 6.35
+     },
+     "sortie": [
+      {
+       "recharger": [
+        1,
+        "poste",
+        3
+       ]
+      },
+      {
+       "dire": "m_poste"
+      }
+     ]
+    },
+    {
+     "id": "10.m_ligne",
+     "objectif": [
+      "La ligne du jour",
+      "Jour 14. Va au Guichet."
+     ],
+     "lieu": "guichet",
+     "fin": {
+      "atteindre": "guichet"
+     },
+     "si": {
+      "drapeau": "fin",
+      "vaut": "meule"
+     },
+     "decor": {
+      "heure": 18
+     },
+     "sortie": [
+      {
+       "son": "tampon",
+       "lieu": "guichet"
+      },
+      {
+       "dire": "m_lecteuse"
+      },
+      {
+       "carton": "fin_meule"
+      },
+      {
+       "drapeau": [
+        "termine",
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "10.fin",
+     "objectif": [
+      "Le quartier",
+      "Le quartier est libre."
+     ],
+     "lieu": "carrefour",
+     "fin": {
+      "drapeau": "jamais"
+     },
+     "libre": true,
+     "entree": [
+      {
+       "drapeau": [
+        "libre_fin",
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "histoires": [
+  {
+   "id": "barillet",
+   "lieu": "borne",
+   "effets": [
+    {
+     "dire": "barillet"
+    },
+    {
+     "choix": "barillet",
+     "options": [
+      {
+       "effets": [
+        {
+         "dire": "barillet_oui"
+        },
+        {
+         "payer": [
+          1,
+          "caisse rechargée après quatorze tours"
+         ]
+        }
+       ],
+       "drapeau": [
+        "voisin_remonte",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "barillet_non"
+        }
+       ],
+       "drapeau": [
+        "voisin_froid",
+        true
+       ]
+      }
+     ]
+    }
+   ],
+   "acteurs": {
+    "voisin_borne": [
+     "porteur",
+     "voisin_borne",
+     90
+    ]
+   }
+  },
+  {
+   "id": "fonds",
+   "lieu": "taverne",
+   "effets": [
+    {
+     "dire": "fonds"
+    },
+    {
+     "choix": "fonds",
+     "options": [
+      {
+       "effets": [
+        {
+         "payer": [
+          0.4,
+          "burette d’un voisin"
+         ]
+        },
+        {
+         "dire": "fonds_paye"
+        }
+       ],
+       "drapeau": [
+        "fonds_paye",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "fonds_vu"
+        }
+       ],
+       "drapeau": [
+        "eulalie_vu",
+        true
+       ]
+      }
+     ]
+    }
+   ],
+   "heure": [
+    17,
+    6
+   ],
+   "acteurs": {
+    "eulalie": [
+     "eulalie",
+     "eulalie",
+     0
+    ],
+    "insolvable": [
+     "chauffeur",
+     "insolvable",
+     90
+    ]
+   }
+  },
+  {
+   "id": "epaule",
+   "lieu": "abri",
+   "effets": [
+    {
+     "dire": "epaule"
+    },
+    {
+     "si": {
+      "drapeau": "restitution_faite"
+     },
+     "alors": [
+      {
+       "dire": "epaule_plate"
+      }
+     ],
+     "sinon": [
+      {
+       "choix": "epaule",
+       "options": [
+        {
+         "effets": [
+          {
+           "plus": 0.17
+          },
+          {
+           "dire": "epaule_repond"
+          },
+          {
+           "gagner": [
+            0.4,
+            "burette de Rivure"
+           ]
+          },
+          {
+           "boire": 0.2
+          }
+         ],
+         "drapeau": [
+          "rivure",
+          true
+         ]
+        },
+        {
+         "effets": [
+          {
+           "dire": "epaule_recule"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heure": [
+    6,
+    20
+   ],
+   "acteurs": {
+    "rivure": [
+     "porteur",
+     "rivure",
+     90
+    ]
+   }
+  },
+  {
+   "id": "turbine",
+   "lieu": "dynamo",
+   "effets": [
+    {
+     "dire": "turbine"
+    },
+    {
+     "choix": "turbine",
+     "options": [
+      {
+       "effets": [
+        {
+         "dire": "turbine_retient"
+        },
+        {
+         "payer": [
+          1,
+          "prime de nef en baisse"
+         ]
+        }
+       ],
+       "drapeau": [
+        "perche_retenue",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "turbine_laisse"
+        },
+        {
+         "payer": [
+          8,
+          "calorifuge crevé"
+         ]
+        }
+       ],
+       "drapeau": [
+        "aube_cassee",
+        true
+       ]
+      }
+     ]
+    }
+   ],
+   "heure": [
+    8,
+    18
+   ],
+   "acteurs": {
+    "sarrat": [
+     "ajusteur",
+     "sarrat",
+     0
+    ],
+    "soutier": [
+     "porteur",
+     "soutier_dynamo",
+     0
+    ]
+   }
+  },
+  {
+   "id": "coups",
+   "lieu": "coups",
+   "effets": [
+    {
+     "son": "coup_bielle",
+     "lieu": "coups"
+    },
+    {
+     "dire": "coups"
+    },
+    {
+     "choix": "coups",
+     "options": [
+      {
+       "effets": [
+        {
+         "dire": "coups_seaux"
+        },
+        {
+         "boire": 0.5
+        }
+       ],
+       "drapeau": [
+        "seaux",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "coups_siffle"
+        },
+        {
+         "depenser": 2000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "acteurs": {
+    "voisine_coups": [
+     "porteur",
+     "voisine_coups",
+     270
+    ]
+   }
+  },
+  {
+   "id": "avis",
+   "lieu": "porte_avis",
+   "effets": [
+    {
+     "dire": "avis"
+    },
+    {
+     "choix": "avis",
+     "options": [
+      {
+       "effets": [
+        {
+         "si": {
+          "entre": [
+           6,
+           18
+          ]
+         },
+         "alors": [
+          {
+           "dire": "avis_frappe_jour"
+          },
+          {
+           "payer": [
+            6,
+            "altération d’avis"
+           ]
+          }
+         ],
+         "sinon": [
+          {
+           "dire": "avis_frappe_nuit"
+          }
+         ]
+        }
+       ],
+       "drapeau": [
+        "avis_frappe",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "avis_laisse"
+        }
+       ]
+      }
+     ],
+     "defaut": 1
+    }
+   ],
+   "acteurs": {
+    "veuve": [
+     "porteur",
+     "veuve",
+     270
+    ]
+   }
+  },
+  {
+   "id": "parleur",
+   "lieu": "parleur",
+   "effets": [
+    {
+     "dire": "parleur"
+    },
+    {
+     "choix": "parleur",
+     "options": [
+      {
+       "effets": [
+        {
+         "plus": 0.5
+        },
+        {
+         "dire": "parleur_oui"
+        }
+       ],
+       "drapeau": [
+        "message",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "parleur_non"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "acteurs": {
+    "dixcrans": [
+     "porteur",
+     "dixcrans",
+     90
+    ]
+   }
+  },
+  {
+   "id": "message",
+   "lieu": "bas_quai",
+   "effets": [
+    {
+     "dire": "message_quai"
+    },
+    {
+     "gagner": [
+      1,
+      "message porté"
+     ]
+    }
+   ],
+   "si": {
+    "drapeau": "message"
+   },
+   "suite": true,
+   "acteurs": {
+    "porteur": [
+     "porteur",
+     "porteur",
+     90
+    ]
+   }
+  },
+  {
+   "id": "goupille",
+   "lieu": "belvedere",
+   "effets": [
+    {
+     "dire": "goupille"
+    },
+    {
+     "choix": "goupille",
+     "options": [
+      {
+       "effets": [
+        {
+         "payer": [
+          2,
+          "billet de tube"
+         ]
+        },
+        {
+         "dire": "goupille_prete"
+        }
+       ],
+       "drapeau": [
+        "billet",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "goupille_lampe"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heure": [
+    18,
+    6
+   ],
+   "acteurs": {
+    "voisine_ciel": [
+     "coursier",
+     "voisine_ciel",
+     270
+    ]
+   }
+  },
+  {
+   "id": "cle",
+   "lieu": "banc",
+   "effets": [
+    {
+     "dire": "cle"
+    },
+    {
+     "choix": "cle",
+     "options": [
+      {
+       "effets": [
+        {
+         "dire": "cle_prise"
+        },
+        {
+         "depenser": 30000
+        }
+       ],
+       "drapeau": [
+        "cle_recule",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "cle_laissee"
+        }
+       ]
+      }
+     ],
+     "defaut": 1
+    }
+   ],
+   "acteurs": {
+    "recule": [
+     "chauffeur",
+     "banc",
+     0
+    ]
+   }
+  },
+  {
+   "id": "tole",
+   "lieu": "tole",
+   "effets": [
+    {
+     "dire": "tole"
+    },
+    {
+     "choix": "tole",
+     "options": [
+      {
+       "effets": [
+        {
+         "dire": "tole_vend"
+        },
+        {
+         "gagner": [
+          0.4,
+          "butée vendue"
+         ]
+        }
+       ],
+       "drapeau": [
+        "pompe_droite",
+        true
+       ]
+      },
+      {
+       "effets": [
+        {
+         "dire": "tole_garde"
+        }
+       ]
+      }
+     ],
+     "defaut": 1
+    }
+   ],
+   "si": {
+    "drapeau": "libre_fin"
+   },
+   "acteurs": {
+    "voisin_tole": [
+     "porteur",
+     "voisin_tole",
+     270
+    ]
+   }
+  }
+ ],
+ "examens": [
+  {
+   "id": "porte_foyer",
+   "pos": [
+    -2.2,
+    0,
+    -72.2
+   ]
+  },
+  {
+   "id": "grille",
+   "pos": [
+    -2.2,
+    0,
+    -78
+   ]
+  },
+  {
+   "id": "goulotte",
+   "pos": [
+    -2.1,
+    0,
+    -70.4
+   ]
+  },
+  {
+   "id": "tableau",
+   "pos": [
+    -3,
+    0,
+    -54.5
+   ]
+  },
+  {
+   "id": "banc_cles",
+   "pos": [
+    2.3,
+    0,
+    -59
+   ]
+  },
+  {
+   "id": "perche",
+   "pos": [
+    1.8,
+    0,
+    -68
+   ]
+  },
+  {
+   "id": "mano_nef",
+   "pos": [
+    2.2,
+    0,
+    -74
+   ]
+  },
+  {
+   "id": "charbon_mur",
+   "pos": [
+    2.2,
+    0,
+    -80
+   ]
+  },
+  {
+   "id": "affiche_chaudiere",
+   "pos": [
+    -5.8,
+    0,
+    -54
+   ]
+  },
+  {
+   "id": "burette_bord",
+   "pos": [
+    -2.2,
+    0,
+    -76.1
+   ]
+  },
+  {
+   "id": "trait",
+   "pos": [
+    -32,
+    0,
+    4.4
+   ]
+  },
+  {
+   "id": "tambours_poste",
+   "pos": [
+    -29.4,
+    0,
+    4.4
+   ]
+  },
+  {
+   "id": "lance",
+   "pos": [
+    -32,
+    0,
+    4.6
+   ]
+  },
+  {
+   "id": "miroir_poste",
+   "pos": [
+    -28.6,
+    0,
+    3.4
+   ]
+  },
+  {
+   "id": "disque",
+   "pos": [
+    -33.2,
+    0,
+    3
+   ]
+  },
+  {
+   "id": "tarif",
+   "pos": [
+    -28,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "jalousies",
+   "pos": [
+    -29.6,
+    0,
+    1.6
+   ]
+  },
+  {
+   "id": "borne",
+   "pos": [
+    -12.6,
+    0,
+    4.4
+   ]
+  },
+  {
+   "id": "vitrine_cuve",
+   "pos": [
+    -20,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "casiers",
+   "pos": [
+    -23.4,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "balance_mag",
+   "pos": [
+    -17,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "tole_piece",
+   "pos": [
+    -14.5,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "grille_guichet",
+   "pos": [
+    -20,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "tarif_guichet",
+   "pos": [
+    -23.4,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "lecteuse_guichet",
+   "pos": [
+    -15.8,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "reclamations",
+   "pos": [
+    -26,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "comptoir",
+   "pos": [
+    -40,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "jarre",
+   "pos": [
+    -43,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "ardoise",
+   "pos": [
+    -45,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "plaque_goutte",
+   "pos": [
+    -38.4,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "brasero_tav",
+   "pos": [
+    -37.6,
+    0,
+    -3.2
+   ]
+  },
+  {
+   "id": "rail_burettes",
+   "pos": [
+    -46,
+    0,
+    -3.4
+   ]
+  },
+  {
+   "id": "affiche_60",
+   "pos": [
+    -36.2,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "rail_greffe",
+   "pos": [
+    -41.6,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "filetages",
+   "pos": [
+    -45,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "semelle",
+   "pos": [
+    -37.8,
+    0,
+    4.5
+   ]
+  },
+  {
+   "id": "alc_banc",
+   "pos": [
+    25,
+    25.2,
+    -29.6
+   ]
+  },
+  {
+   "id": "alc_crochets",
+   "pos": [
+    23,
+    25.2,
+    -29.6
+   ]
+  },
+  {
+   "id": "alc_volet",
+   "pos": [
+    27,
+    25.2,
+    -29.6
+   ]
+  },
+  {
+   "id": "alc_bidon",
+   "pos": [
+    21,
+    25.2,
+    -29.2
+   ]
+  },
+  {
+   "id": "alc_tole",
+   "pos": [
+    29,
+    25.2,
+    -29.6
+   ]
+  },
+  {
+   "id": "alc_cle",
+   "pos": [
+    31,
+    25.2,
+    -29.2
+   ]
+  },
+  {
+   "id": "alc_egouttoir",
+   "pos": [
+    19,
+    25.2,
+    -29.2
+   ]
+  },
+  {
+   "id": "alc_bande",
+   "pos": [
+    24,
+    25.2,
+    -28.6
+   ]
+  },
+  {
+   "id": "alc_couverture",
+   "pos": [
+    33,
+    25.2,
+    -28.8
+   ]
+  },
+  {
+   "id": "crieur",
+   "pos": [
+    -9.6,
+    0,
+    -5.2
+   ]
+  },
+  {
+   "id": "horloge",
+   "pos": [
+    9.4,
+    0,
+    5.6
+   ]
+  },
+  {
+   "id": "fontaine",
+   "pos": [
+    -11.6,
+    0,
+    4.8
+   ]
+  },
+  {
+   "id": "oeil_rue",
+   "pos": [
+    -8.2,
+    0,
+    -3.6
+   ]
+  },
+  {
+   "id": "timbre",
+   "pos": [
+    8.9,
+    0,
+    -4.4
+   ]
+  },
+  {
+   "id": "plaque_rue",
+   "pos": [
+    -12,
+    0,
+    -4.5
+   ]
+  },
+  {
+   "id": "purge_kiosque",
+   "pos": [
+    14.8,
+    0,
+    2.8
+   ]
+  },
+  {
+   "id": "artere",
+   "pos": [
+    5.4,
+    0,
+    -16
+   ]
+  },
+  {
+   "id": "bouche_purge",
+   "pos": [
+    -22,
+    0,
+    2.6
+   ]
+  },
+  {
+   "id": "reverbere",
+   "pos": [
+    13,
+    0,
+    -3.6
+   ]
+  },
+  {
+   "id": "linge",
+   "pos": [
+    -46,
+    0,
+    27.6
+   ]
+  },
+  {
+   "id": "grue",
+   "pos": [
+    30,
+    0,
+    56.5
+   ]
+  },
+  {
+   "id": "peniche",
+   "pos": [
+    -30,
+    0,
+    58.6
+   ]
+  },
+  {
+   "id": "tas_charbon",
+   "pos": [
+    24.5,
+    0,
+    50
+   ]
+  },
+  {
+   "id": "canal",
+   "pos": [
+    -8.5,
+    0,
+    59.4
+   ]
+  },
+  {
+   "id": "caisse_oct",
+   "pos": [
+    -33.2,
+    0,
+    17.6
+   ]
+  },
+  {
+   "id": "garde_corps",
+   "pos": [
+    37,
+    25.2,
+    -5.8
+   ]
+  },
+  {
+   "id": "rail_aerien",
+   "pos": [
+    0,
+    25.2,
+    -20
+   ]
+  },
+  {
+   "id": "presse_tole",
+   "pos": [
+    33.6,
+    25.2,
+    -28.4
+   ]
+  },
+  {
+   "id": "pastille",
+   "pos": [
+    -1.6,
+    0,
+    -72.8
+   ],
+   "si": {
+    "drapeau": "plomb_tombe"
+   }
+  }
+ ]
+}

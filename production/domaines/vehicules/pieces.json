@@ -6,12 +6,9 @@
   "genre": "vehicule",
   "priorite": 1,
   "fiches": [
-   "docs/bestiaire/rouleurs/locomotives-sans-foyer.md",
-   "docs/energie/poste-de-recharge/alimentation-du-poste.md",
-   "docs/energie/poste-de-recharge/bras-d-injection.md",
-   "docs/bestiaire/rouleurs/README.md"
+   "docs/bestiaire/rouleurs/porteuse-de-vapeur.md"
   ],
-  "brief": "Poste de recharge sur quatre roues, 3,4 x 1,5 x 2,3 m, 2,3 t. Cuve couchée Ø 900 x 2 100 à viroles rivées, 1 000 kg d'eau à 20 bar : 22 injections et un tour de quartier par plein, sans foyer ni cheminée. Elle roule museau bas ; la lance de cuivre à trois rotules, portée 4 m, se replie en trois sur son dos, bec en l'air. Deux petits cylindres bielle-manivelle sur l'essieu arrière, roue 48 et pignon 16 module 5 visibles, soupape double, manomètre Ø 250 tourné vers la rue. Laine de laitier crevée là où l'on s'adosse. Plaque : « 1 TH LE KILO. 0,4 LE DÉPLACEMENT. » Cycles repos (soupape, purge), marche (avance = 1, roues en rotor), travail (la lance se déplie en 6 s et s'emboîte), parle (coups de soupape), froid. Ancres prise_vapeur, file rangs 0 à 3, interaction action='injection', regard. 65 000 triangles au plus."
+  "brief": "Poste de recharge sur quatre roues, 3,4 x 1,5 x 2,3 m, 2,3 t. Cuve couchée Ø 900 x 2 100 à viroles rivées, 1 000 kg d'eau à 20 bar : 22 injections et un tour de quartier par plein, sans foyer ni cheminée. Elle roule museau bas ; la lance de cuivre à trois rotules, portée 4 m, se replie en trois sur son dos, bec en l'air. Deux petits cylindres bielle-manivelle sur l'essieu arrière, roue 60 et pignon 20 module 4 visibles, soupape double, manomètre Ø 250 tourné vers la rue. Laine de laitier crevée là où l'on s'adosse. Plaque : « 1 TH LE KILO. 0,4 LE DÉPLACEMENT. » Cycles repos (soupape, purge), marche (avance = 1, roues en rotor), travail (la lance se déplie en 6 s et s'emboîte), parle (coups de soupape), froid. Ancres prise_vapeur, file rangs 0 à 3, interaction action='injection', regard. 65 000 triangles au plus."
  },
  {
   "lot": "creature",
@@ -32,9 +29,7 @@
   "genre": "vehicule",
   "priorite": 2,
   "fiches": [
-   "docs/energie/charbon-eau-cendres/eau-et-adoucissement.md",
-   "docs/bestiaire/rouleurs/locomotives-sans-foyer.md",
-   "docs/energie/reseau-electrique/dynamos-de-district.md"
+   "docs/bestiaire/rouleurs/citerne.md"
   ],
   "brief": "Porteuse d'eau adoucie, 3,9 x 1,5 x 2,4 m, 5,3 t pleine. Trois cuves debout à la file, dépareillées parce qu'elles viennent de trois chaudières mortes : Ø 1 050, 1 150 puis 1 000, cuivre étamé, 2,9 m³ en tout, cerclées de tendeurs. En ombre : trois tonneaux et un balancier. Dessous, un accumulateur à 16 bar, 400 kg d'eau, quinze tours par plein. Six roues, les deux du milieu d'un autre modèle. En proue, une pompe à deux pistons dont le balancier de laiton fait la tête ; un regard de verre par cuve montre les niveaux qui penchent en virage. Tartre blanc sous chaque robinet, glaçons au ventre. Quatre robinets à hauteur de main, compteur à tambours en litres. Cycles repos, marche (avance = 1), travail (le balancier pompe à 40 coups par minute), parle, froid. Ancres prise d'eau, interaction action='eau', file, émetteur goutte. 60 000 triangles au plus."
  },
@@ -45,9 +40,7 @@
   "genre": "vehicule",
   "priorite": 1,
   "fiches": [
-   "docs/energie/poste-de-recharge/ratelier-a-batteries.md",
-   "docs/bestiaire/rouleurs/README.md",
-   "docs/ville/vie-de-rue/petits-metiers.md"
+   "docs/bestiaire/rouleurs/triporteur.md"
   ],
   "brief": "Livreur de caisses de batterie, 2,2 x 1,1 x 1,9 m, 320 kg chargé. Deux roues avant Ø 700 encadrent une cage basse à huit alvéoles où huit caisses de 12 kg brillent par leurs bornes ; derrière, une seule roue motrice et un buste étroit penché sur la cage, deux bras à pinces, une tête réduite à un voltmètre rond. Énergie : deux caisses sous la selle, 600 Wh, 24 km à 2,5 m/s. Moteur 24 V apparent, pignon 14 et roue 70 module 2, chaîne à blocs sous carter ajouré. Potasse séchée en croûte blanche sous les alvéoles, une alvéole condamnée au fil de fer. Cycles repos, marche (avance = 1, la cage tressaute), travail (sort une caisse, la bascule au râtelier, 5 s), parle, froid. Ancres prise par alvéole, interaction action='caisse', main droite et gauche. Caisses en huit pivots masquables. 45 000 triangles au plus."
  },
@@ -58,9 +51,7 @@
   "genre": "vehicule",
   "priorite": 3,
   "fiches": [
-   "docs/bestiaire/greffes-et-chimeres/demi-corps.md",
-   "docs/ville/transports/tramways-a-cable.md",
-   "docs/bestiaire/rouleurs/tramways.md"
+   "docs/bestiaire/rouleurs/draisine.md"
   ],
   "brief": "Plateau d'inspection de la voie de tramway, 2,4 x 1,5 x 1,9 m, 620 kg, écartement de 1 200 mm. Deux demi-corps sans jambes, boulonnés face à face aux bouts d'un même balancier de 1,8 m, le pompent à tour de rôle et se contredisent sur l'allure. Le balancier attaque une bielle, une manivelle, puis une roue de 60 dents et un pignon de 20, module 4, sur l'essieu : 3 m/s pour 73 W chacun. Celui de l'avant est de fonte noire, à optique unique ; l'autre, de laiton terni, roule à reculons. Sous le plateau, un doigt palpeur plonge dans la fente du câble et fait tinter un timbre à chaque galet usé. Burettes, cales, rail de rechange, lanterne rouge arrière. Cycles repos, marche (avance = 1, balancier en oscillant), travail (arrêt, le palpeur sonde), parle (dispute par à-coups), froid. Ancres prise, lampe groupe='rue', interaction action='pomper'. 60 000 triangles au plus."
  },
@@ -71,10 +62,7 @@
   "genre": "vehicule",
   "priorite": 1,
   "fiches": [
-   "docs/energie/reseau-vapeur/purges-fuites-et-dilatation.md",
-   "docs/energie/reseau-vapeur/arteres.md",
-   "docs/bestiaire/rampants/reparateur-de-fuites.md",
-   "docs/societe/lois-et-propagande/code-de-la-chaleur.md"
+   "docs/bestiaire/rouleurs/colmateuse.md"
   ],
   "brief": "Voiture d'urgence de la Fonderie, qui soigne les conduites et passe devant les corps froids. 4,4 x 1,5 x 2,8 m, 3,2 t, 5 m/s à vide de file. Chaudière verticale toujours allumée au centre, cloche de bronze Ø 350 frappée par une came de roue : plus elle va vite, plus elle sonne. De chaque côté, douze colliers de serrage en deux demi-lunes, de Ø 90 à 700, rangés par taille sur un râtelier en arc. Sur le dos, une échelle double à crémaillère, 6,2 m déployée, terminée par deux mains qui posent le collier. Devant, un bouclier de tôle perforée et un cornet qui cherche le sifflement. Peinture rouge cloquée du côté où souffle la vapeur. Plaque : « FUITE : PLACE. CORPS FROID : VEILLEUR. » Cycles repos, marche (avance = 1), travail (échelle dressée en 8 s, collier serré), parle, froid. Ancres prise des colliers, interaction action='collier', lampe groupe='braise', émetteurs. 70 000 triangles au plus."
  },
@@ -85,9 +73,7 @@
   "genre": "vehicule",
   "priorite": 2,
   "fiches": [
-   "docs/bestiaire/noblesse-de-la-verriere/dames-pendules.md",
-   "docs/bestiaire/noblesse-de-la-verriere/README.md",
-   "docs/ville/transports/rues-et-regles-de-circulation.md"
+   "docs/bestiaire/rouleurs/berline.md"
   ],
   "brief": "Voiture de la Verrière en transit, 3,2 x 1,5 x 2,7 m, 1,4 t. Une cabine haute d'émail blanc et de porcelaine, pendue par quatre lames à deux arceaux d'acier, sans toucher le châssis ; derrière la glace gravée, la cloche de verre d'une dame-pendule et son disque qui bat la seconde. Six caisses de batterie, 1 800 Wh, deux moteurs lents, roues Ø 1 000 à jantes tressées de maille : aucun bruit, aucune fumée, ce qui effraie. Elle n'accélère qu'à 0,086 m/s², sous peine d'arrêter le pendule : 14 s pour atteindre 1,2 m/s, 9,6 m pour s'arrêter. Bas de caisse noirci à 40 cm exactement, hauteur où un serviteur cesse d'essuyer. Plaque : « ARRÊT 10 M. TRAVERSÉE : 40 TH. » Cycles repos, marche (avance = 1, cabine en oscillant de 2°), ouvre (store de lames, 3 s), froid. Ancres interaction action='barrer', regard, porte, lampe groupe='logis'. 65 000 triangles au plus."
  },
@@ -98,10 +84,7 @@
   "genre": "vehicule",
   "priorite": 1,
   "fiches": [
-   "docs/ville/chantiers/organisation-et-cadences.md",
-   "docs/ville/chantiers/demolition-d-un-quartier.md",
-   "docs/travail/accidents-du-travail.md",
-   "docs/bestiaire/rouleurs/README.md"
+   "docs/bestiaire/rouleurs/chevre-a-vapeur.md"
   ],
   "brief": "Engin de levage de rue, 5,2 x 1,7 x 3,4 m replié, 14 t, 1 m/s. Six roues pleines, une flèche en treillis couchée sur le dos dont le crochet pend devant les optiques ; dressée, elle atteint 9 m et lève 3 t à 4 m de l'axe. Treuil à deux cylindres, tambour Ø 400, pignon 14 et roue 84 module 8, frein à bande, tous hors capot. Le contrepoids est sa soute : 900 kg de charbon à l'arrière, donc elle lève moins le soir. Quatre bras d'appui se déplient à 1,5 m ; sans eux, la marge avant bascule tombe à 1,17. Quatre cales de fonte creusées pendent à des chaînes. Cycles repos, marche (avance = 1, flèche couchée), travail (levée, rotation, dépose, 24 s), ouvre (bras et flèche, boucle=False, 12 s), parle, froid. Ancres prise du crochet, quatre interaction action='caler', poste metier='elingueur', lampe groupe='braise', fumée. 85 000 triangles au plus."
  },
@@ -112,11 +95,9 @@
   "genre": "vehicule",
   "priorite": 2,
   "fiches": [
-   "docs/societe/fonderie/coulee-et-dette-de-naissance.md",
-   "docs/bestiaire/gabarits/petites-coulees.md",
-   "docs/travail/apprentissage.md"
+   "docs/bestiaire/rouleurs/porte-corps.md"
   ],
-  "brief": "Char de livraison des nouveaux coulés, mû par eux. 3,6 x 1,4 x 2,5 m, 620 kg à vide. Le plancher est un tapis de 38 lames d'acier incliné de 4° : six corps de série VII, deux par rang, y marchent sur place, mains sur la même barre de laiton. Leur pas entraîne deux tambours Ø 300, une roue de 64 et un pignon de 16 module 5, puis l'essieu : 0,6 m/s, 37 W par marcheur. Sans passagers il ne roule pas. À la proue, un visage de fonte unique tourné vers l'arrière, vers eux, et un compte-pas à tambours. Lames polies en six paires de traces. Livrer les six places vides, avec ancres poste metier='marcheur' rang 0 à 5 : le jeu y assoit la pièce ouvre_serie_vii en cycle marche. Cycles repos, marche (avance = 1, tapis en rotor), parle (« gauche, droite »), froid. Interaction action='livret'. 50 000 triangles au plus."
+  "brief": "Char de livraison des nouveaux coulés, mû par eux. 3,6 x 1,4 x 2,5 m, 620 kg à vide. Le plancher est un tapis de 38 lames d'acier incliné de 4° : six corps de série VII, deux par rang, y marchent sur place, mains sur la même barre de laiton. Leur pas entraîne deux tambours Ø 300, une roue de 64 et un pignon de 16 module 4, puis l'essieu : 0,6 m/s, 37 W par marcheur. Sans passagers il ne roule pas. À la proue, un visage de fonte unique tourné vers l'arrière, vers eux, et un compte-pas à tambours. Lames polies en six paires de traces. Livrer les six places vides, avec ancres poste metier='marcheur' rang 0 à 5 : le jeu y assoit la pièce ouvre_serie_vii en cycle marche. Cycles repos, marche (avance = 1, tapis en rotor), parle (« gauche, droite »), froid. Interaction action='livret'. 50 000 triangles au plus."
  },
  {
   "lot": "creature",
@@ -125,9 +106,7 @@
   "genre": "vehicule",
   "priorite": 2,
   "fiches": [
-   "docs/communications/poste-et-colis.md",
-   "docs/techniques/horlogerie-et-ressorts.md",
-   "docs/bestiaire/gabarits/coursiers.md"
+   "docs/bestiaire/rouleurs/roue-de-pli.md"
   ],
   "brief": "Courrier du Guichet, une seule roue Ø 1 500, large de 800 avec ses sacoches, 180 kg, 4 m/s. La jante de fer tourne autour d'un anneau fixe à douze galets de bronze ; dans l'anneau, un volant d'acier de 40 kg, Ø 700, à 3 000 tours par minute sous grille : 34 Wh, soit 3,4 km. Une petite tête de laiton, deux bras courts et un casier de dix-huit fentes tiennent dans ce qui reste. Embrayage à cônes, pignon 12 contre couronne intérieure de 180 module 4. Le volant la tient debout à l'arrêt, mais en virage il la couche de 11° et l'oblige à ralentir à 1 m/s. Volant mourant, elle vacille puis tombe sur sa béquille. Éraflures en arc sur un seul flanc. Cycles repos (précession lente), marche (avance = 1), travail (glisse un pli, 2 s), froid (couchée sur béquille), parle. Ancres prise_volant, prise des plis, interaction action='relancer'. 45 000 triangles au plus."
  },
@@ -142,11 +121,7 @@
    2160
   ],
   "fiches": [
-   "docs/ville/architecture/README.md",
-   "docs/ville/architecture/toits-et-cheminees.md",
-   "docs/ville/transports/ascenseurs-et-funiculaires.md",
-   "docs/bestiaire/rouleurs/README.md",
-   "docs/vie-quotidienne/logis-et-voisinage.md"
+   "docs/ville/transports/remise-des-rouleurs.md"
   ],
   "brief": "Le logis des rouleurs : faute de sol, on les pend. Façade de 19,4 m éventrée sur 7 m de large et 16 m de haut par une noria de huit berceaux larges de 2 m, profonds de 4,6, deux chaînes sur roues à empreintes Ø 2 800, un tour en 160 s : fiacres et triporteurs y dorment, roues pendantes. Machine à balancier au rez derrière une grille, vis sans fin 1:40, volant Ø 2 600. Ossature de fonte jusqu'au pavé, contreventements en croix, remplissages de brique et de tôle de wagon. La Veine entre à gauche, chauffe chaque palier, s'échappe au toit. Toit : lanterneau des roues hautes, cheminée cerclée, bâche à eau, palan, deux ventilateurs. Flanc gauche vu des Chandeliers : coursive, râtelier de roues. Plaque : « ROULEUR : 4 TH LA NUIT, CALES COMPRISES. » Porte P5 ouverte, praticable sur 9 m. Ancres poste metier='remiseur', file, accroche par berceau. 120 000 triangles au plus."
  },
@@ -161,9 +136,7 @@
    500
   ],
   "fiches": [
-   "docs/energie/reseau-vapeur/arteres.md",
-   "docs/energie/poste-de-recharge/alimentation-du-poste.md",
-   "docs/energie/charbon-eau-cendres/eau-et-adoucissement.md"
+   "docs/ville/transports/col-de-recharge.md"
   ],
   "brief": "Colonne de plein pour rouleurs, piquée sous l'Artère, dont l'axe passe à 5,4 m. Fût de fonte cannelé de 45 cm sur socle de 110, deux cols superposés qui pivotent de 90° au-dessus de la chaussée, portée 2,6 m, jamais sous 2,5 m : l'un de cuivre calorifugé pour la vapeur, l'autre de tôle pour l'eau adoucie, terminé par une manche de mailles et une chaînette. Au pied, le surpresseur derrière une grille : cylindres Ø 260 et Ø 160, course 250, volant Ø 700, roue 120 et pignon 30 module 4 ; il porte la vapeur de l'Artère à 20 bar et bat une fois par seconde pendant 5 min 30 pour une porteuse vide. Manomètre double, compteur à tambours, soupape, purge à langue de glace. Chocs de garde-boue à 60 cm. Cols en pivots, rabattus au repos. Cycles repos, travail, ouvre (cols, 5 s). Ancres prise, interaction action='vanne', poste metier='pompiste'. 30 000 triangles au plus."
  },
@@ -174,6 +147,6 @@
   "genre": "objet",
   "cotes": "360 x 180 x 170 cm",
   "fiche": "docs/ville/chantiers/fosse-aux-ferrailles.md",
-  "brief": "Un fiacre mort qu'on démonte sur le quai, 3,6 x 1,8 x 1,7 m épaves comprises. Châssis posé sur trois cales et un essieu nu, deux roues parties, la troisième couchée dessous, tambour de ressort ouvert dont la lame de 60 mm s'est déroulée en spirale de 1,2 m : c'est elle qu'on voit de loin. Capot dressé contre le flanc, train d'engrenages encore en place, roue de 72 et pignon de 12 module 5, graisse figée. Les pièces déjà pesées sont alignées au sol, chacune avec une languette de cuivre rivée : le corps a été vendu avant d'être vidé. Numéro limé à moitié, optique manquante, l'autre tournée vers le canal. Limaille fraîche sur les coupes. Aucun cycle. Livrer six éléments en lots séparés, masquables un par un : roue, ressort, capot, moyeu, siège, tête. Ancres prise, interaction action='demonter', collisions simples. 9 000 triangles au plus."
+  "brief": "Un fiacre mort qu'on démonte sur le quai, 3,6 x 1,8 x 1,7 m épaves comprises. Châssis posé sur trois cales et un essieu nu, deux roues parties, la troisième couchée dessous, tambour de ressort ouvert dont la lame de 60 mm s'est déroulée en spirale de 1,2 m : c'est elle qu'on voit de loin. Capot dressé contre le flanc, train d'engrenages encore en place, roue de 72 et pignon de 12 module 4, graisse figée. Les pièces déjà pesées sont alignées au sol, chacune avec une languette de cuivre rivée : le corps a été vendu avant d'être vidé. Numéro limé à moitié, optique manquante, l'autre tournée vers le canal. Limaille fraîche sur les coupes. Aucun cycle. Livrer six éléments en lots séparés, masquables un par un : roue, ressort, capot, moyeu, siège, tête. Ancres prise, interaction action='demonter', collisions simples. 9 000 triangles au plus."
  }
 ]

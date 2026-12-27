@@ -1,0 +1,3680 @@
+{
+ "version": 1,
+ "qui": {
+  "anselme": {
+   "nom": "Anselme",
+   "voix": "chauffeur"
+  },
+  "petite": {
+   "nom": "Soixante-Deux",
+   "voix": "enfant"
+  },
+  "tisonne": {
+   "nom": "Tisonne",
+   "voix": "jarre"
+  },
+  "mathurine": {
+   "nom": "Mathurine",
+   "voix": "postier"
+  },
+  "huissier": {
+   "nom": "L’Huissier",
+   "voix": "huissier"
+  },
+  "octavie": {
+   "nom": "Octavie",
+   "voix": "coursier"
+  },
+  "eulalie": {
+   "nom": "Eulalie",
+   "voix": "jarre"
+  },
+  "deuxcles": {
+   "nom": "Deux-Clés",
+   "voix": "chauffeur"
+  },
+  "pointeur": {
+   "nom": "Le Pointeur",
+   "voix": "veilleur"
+  },
+  "recule": {
+   "nom": "Recule",
+   "voix": "chauffeur"
+  },
+  "soutier": {
+   "nom": "Le soutier",
+   "voix": "bras"
+  },
+  "porteur": {
+   "nom": "Un porteur",
+   "voix": "bras"
+  },
+  "magasin": {
+   "nom": "Le Magasin",
+   "voix": "porte"
+  },
+  "guichet": {
+   "nom": "Le Guichet",
+   "voix": "porte"
+  },
+  "habitue": {
+   "nom": "Un habitué",
+   "voix": "chauffeur"
+  },
+  "habituee": {
+   "nom": "Une habituée",
+   "voix": "jarre"
+  },
+  "voisin": {
+   "nom": "Un voisin",
+   "voix": "postier"
+  },
+  "voisine": {
+   "nom": "Une voisine",
+   "voix": "coursier"
+  },
+  "veilleur": {
+   "nom": "Le veilleur",
+   "voix": "veilleur"
+  },
+  "vieux": {
+   "nom": "Un vieux du quatre",
+   "voix": "jarre"
+  },
+  "pelagie": {
+   "nom": "Pélagie",
+   "voix": "veilleur"
+  },
+  "forge": {
+   "nom": "La forge",
+   "voix": "bras"
+  },
+  "sarrat": {
+   "nom": "Sarrat",
+   "voix": "coursier"
+  },
+  "auditeur": {
+   "nom": "L’Auditeur",
+   "voix": "actionnaire"
+  },
+  "rapporteur": {
+   "nom": "Le Rapporteur",
+   "voix": "porte"
+  },
+  "serie": {
+   "nom": "La Voix de série",
+   "voix": "postier"
+  },
+  "norbert": {
+   "nom": "Deux-Pesées",
+   "voix": "bras"
+  },
+  "rivure": {
+   "nom": "Rivure",
+   "voix": "jarre"
+  },
+  "insolvable": {
+   "nom": "Un insolvable",
+   "voix": "chauffeur"
+  },
+  "dixcrans": {
+   "nom": "Dix-Crans",
+   "voix": "bras"
+  },
+  "porte": {
+   "nom": "La Porte",
+   "voix": "porte"
+  },
+  "lucienne": {
+   "nom": "Lucienne",
+   "voix": "jarre"
+  }
+ },
+ "dialogues": {
+  "arrivee": [
+   [
+    "",
+    "Nef II. Neuf foyers, les portes à hauteur de tronc."
+   ],
+   [
+    "deuxcles",
+    "Anselme. La trois."
+   ],
+   [
+    "deuxcles",
+    "Jeton retourné. Ta clé à gauche."
+   ],
+   [
+    "tisonne",
+    "Tes angles. Le gauche tire, alors tu…"
+   ],
+   [
+    "anselme",
+    "Le coin gauche. Deux pelletées."
+   ],
+   [
+    "pointeur",
+    "Pression quinze et demie. Quatre heures de quart sur douze, notées."
+   ],
+   [
+    "deuxcles",
+    "Douze sur douze. Il est six heures moins vingt."
+   ],
+   [
+    "pointeur",
+    "Douze sur douze. Corrigé."
+   ]
+  ],
+  "porte": [
+   [
+    "",
+    "Tisonne cogne deux coups de goulotte."
+   ],
+   [
+    "tisonne",
+    "Deux coups et elle ouvre. Tu comptes un, et si…"
+   ],
+   [
+    "deuxcles",
+    "Porte fermée, tu gardes la pelle."
+   ],
+   [
+    "anselme",
+    "Fermée, je garde. Ouverte, je lance."
+   ],
+   [
+    "pointeur",
+    "Charbon au sol : deux dixièmes, retenus."
+   ]
+  ],
+  "pelle_2": [
+   [
+    "anselme",
+    "Huit kilos. En nappe à droite."
+   ],
+   [
+    "tisonne",
+    "Pas en tas. Le tas fait du mâchefer et le mâchefer…"
+   ]
+  ],
+  "pelle_4": [
+   [
+    "recule",
+    "Sept. Huit. Neuf. Dix. Onze."
+   ],
+   [
+    "tisonne",
+    "Il compte. Ne compte pas avec, sinon tu…"
+   ],
+   [
+    "anselme",
+    "Ta grille penche, Recule."
+   ],
+   [
+    "recule",
+    "Dix. Pas onze. Dix."
+   ]
+  ],
+  "bras": [
+   [
+    "",
+    "Ton bras de fer monte au lieu de charger."
+   ],
+   [
+    "",
+    "Il reste levé. Ta couronne fume blanc par les cinq trous."
+   ],
+   [
+    "",
+    "Tisonne cogne deux coups de goulotte. Elle ne se retourne pas."
+   ],
+   [
+    "pointeur",
+    "Façade trois. Ouverte. Quarante secondes."
+   ],
+   [
+    "deuxcles",
+    "Rabats-le. Avec l'autre."
+   ]
+  ],
+  "apres_bras": [
+   [
+    "",
+    "Ta main droite pousse le coude de fer jusqu'à la hanche."
+   ],
+   [
+    "anselme",
+    "Joint de coude. Il colle."
+   ],
+   [
+    "tisonne",
+    "Le joint. Oui. Le joint, si tu veux, ce soir on…"
+   ],
+   [
+    "anselme",
+    "Il colle. Je graisse."
+   ],
+   [
+    "pointeur",
+    "Retenue : un therme. Portée au livret."
+   ]
+  ],
+  "releve": [
+   [
+    "",
+    "La sirène de six heures. Les nuits sortent, les jours entrent."
+   ],
+   [
+    "",
+    "Personne ne pose sa pelle avant que l'entrant ait chargé."
+   ],
+   [
+    "deuxcles",
+    "Jetons. La une, la deux, la trois."
+   ],
+   [
+    "deuxcles",
+    "La burette, c'est la quatre qui paie. Aujourd'hui."
+   ],
+   [
+    "deuxcles",
+    "Quatre dixièmes. Tu la bois à droite de la grille."
+   ]
+  ],
+  "burette_oui": [
+   [
+    "anselme",
+    "Tiède. Elle passe mal à gauche."
+   ],
+   [
+    "deuxcles",
+    "Tu bois toujours en dernier. Toujours là."
+   ],
+   [
+    "anselme",
+    "C'est la place qui reste."
+   ]
+  ],
+  "burette_non": [
+   [
+    "recule",
+    "Une et une. Deux. Merci."
+   ],
+   [
+    "anselme",
+    "Une."
+   ],
+   [
+    "recule",
+    "Deux. J'ai les deux."
+   ],
+   [
+    "",
+    "Le soir, ton coude grince. Un therme de graisse."
+   ]
+  ],
+  "releve_fin": [
+   [
+    "tisonne",
+    "Demain. Tes angles. Et ta main, la gauche, elle…"
+   ],
+   [
+    "anselme",
+    "Elle colle."
+   ],
+   [
+    "tisonne",
+    "Oui. Elle colle."
+   ]
+  ],
+  "poste_1": [
+   [
+    "mathurine",
+    "Zéro quatre cent dix-sept. Sixième de la file."
+   ],
+   [
+    "",
+    "Son tambour avance d'un cran et claque."
+   ],
+   [
+    "mathurine",
+    "Quatre minutes. Un kilo. Une caisse. Trois thermes."
+   ],
+   [
+    "mathurine",
+    "Tu arrives à sept bars. Il faut seize."
+   ],
+   [
+    "anselme",
+    "Porte ouverte. Quarante secondes."
+   ],
+   [
+    "mathurine",
+    "Quarante. Recule l'a dit à toute la file."
+   ]
+  ],
+  "poste_2": [
+   [
+    "",
+    "La lance se retire. Sa petite pince perce deux trous : un rond, un carré."
+   ],
+   [
+    "mathurine",
+    "Rond, un therme. Carré, deux."
+   ],
+   [
+    "mathurine",
+    "La fente, trois. Chaque jour, chauffé ou pas."
+   ],
+   [
+    "",
+    "Elle essuie son miroir et le tourne vers la rue."
+   ]
+  ],
+  "craie": [
+   [
+    "",
+    "Elle descend son petit bras et refait un trait à la craie sur sa bielle haute."
+   ],
+   [
+    "mathurine",
+    "Soixante-deux."
+   ],
+   [
+    "anselme",
+    "Hier aussi."
+   ],
+   [
+    "mathurine",
+    "Tous les matins. La buée le mange."
+   ]
+  ],
+  "petite_1": [
+   [
+    "",
+    "Une Grosse-Tête de laiton neuf se colle à ta coquille gauche. Sa cheminée basse est tamponnée."
+   ],
+   [
+    "petite",
+    "Livret sept. Zéro quatre cent dix-sept."
+   ],
+   [
+    "petite",
+    "Douze mille cinq cent vingt."
+   ],
+   [
+    "anselme",
+    "Tu le lis à l'envers."
+   ],
+   [
+    "petite",
+    "Douze mille cinq cent vingt."
+   ],
+   [
+    "petite",
+    "Neuf. Onze cent quarante-sept. Zéro journée."
+   ],
+   [
+    "petite",
+    "Deux mille six cents."
+   ],
+   [
+    "mathurine",
+    "Le sien. Elle le lit chaque matin."
+   ],
+   [
+    "petite",
+    "Jour trois cent soixante-dix-neuf. Reste vingt et un."
+   ],
+   [
+    "",
+    "Elle recule d'un chiffre le tambour de fer-blanc à son poignet. Clic."
+   ]
+  ],
+  "cheminee": [
+   [
+    "petite",
+    "Cuve : plus tard."
+   ],
+   [
+    "",
+    "C'est écrit à la craie sous le tampon de sa cheminée basse."
+   ],
+   [
+    "anselme",
+    "Qui a écrit ça."
+   ],
+   [
+    "petite",
+    "Cuve : plus tard."
+   ],
+   [
+    "mathurine",
+    "La salle de coulée. Ils l'écrivent sur les petites sans cuve."
+   ]
+  ],
+  "tambours": [
+   [
+    "",
+    "Mathurine fait claquer ses tambours vingt et une fois."
+   ],
+   [
+    "mathurine",
+    "Vingt et un."
+   ],
+   [
+    "anselme",
+    "Et après."
+   ],
+   [
+    "mathurine",
+    "Presse. Le matin, rangée deux."
+   ],
+   [
+    "petite",
+    "Laiton. Soixante-dix kilos."
+   ],
+   [
+    "anselme",
+    "Il lui faut quoi."
+   ],
+   [
+    "mathurine",
+    "Un litre et demi, plombé. Cent quatre-vingts."
+   ],
+   [
+    "anselme",
+    "Cent quatre-vingts."
+   ],
+   [
+    "mathurine",
+    "Moi, j'ai le trait."
+   ]
+  ],
+  "magasin_1": [
+   [
+    "",
+    "Dans la vitrine, une cuve courte, un plomb neuf au col."
+   ],
+   [
+    "magasin",
+    "Accumulateur, un litre et demi. Plombé. Cent quatre-vingts."
+   ],
+   [
+    "magasin",
+    "Pose non comprise : trente-cinq."
+   ],
+   [
+    "petite",
+    "Cent quatre-vingts thermes. Comptant."
+   ],
+   [
+    "anselme",
+    "D'occasion."
+   ],
+   [
+    "magasin",
+    "Toutes sont d'occasion. Le prix est celui du neuf."
+   ],
+   [
+    "petite",
+    "Dix-huit mois sur l'étiquette."
+   ],
+   [
+    "magasin",
+    "Étiquette lue. Merci."
+   ]
+  ],
+  "guichet_1": [
+   [
+    "guichet",
+    "Matricule."
+   ],
+   [
+    "anselme",
+    "Zéro quatre cent dix-sept."
+   ],
+   [
+    "guichet",
+    "Solde au débit : douze mille cinq cent vingt."
+   ],
+   [
+    "guichet",
+    "Objet."
+   ]
+  ],
+  "avance_180": [
+   [
+    "anselme",
+    "Une avance. Cent quatre-vingts."
+   ],
+   [
+    "guichet",
+    "Corps non affranchi. Avance refusée."
+   ],
+   [
+    "guichet",
+    "Frais de dossier : deux thermes."
+   ]
+  ],
+  "avance_14": [
+   [
+    "anselme",
+    "Une journée d'avance. Quatorze."
+   ],
+   [
+    "guichet",
+    "Journée non due. Avance refusée."
+   ],
+   [
+    "guichet",
+    "Frais de dossier : cinq dixièmes."
+   ]
+  ],
+  "avance_rien": [
+   [
+    "",
+    "Tu quittes la grille au moment où le volet se lève."
+   ],
+   [
+    "guichet",
+    "Numéro quatre-vingt-six, absent."
+   ],
+   [
+    "",
+    "Une heure de file. Le dossier reste à la porte."
+   ]
+  ],
+  "fente": [
+   [
+    "",
+    "Le poinçon tombe. Une fente, à la ligne du jour."
+   ],
+   [
+    "guichet",
+    "Intérêts du corps : trois thermes."
+   ],
+   [
+    "petite",
+    "Trois. Trois. Trois."
+   ],
+   [
+    "guichet",
+    "Suivant."
+   ]
+  ],
+  "trois_deuxcles": [
+   [
+    "deuxcles",
+    "Cent quatre-vingts. Tu ne les auras pas à la pelle."
+   ],
+   [
+    "deuxcles",
+    "La prime de nef. Deux façades, six thermes."
+   ],
+   [
+    "porteur",
+    "Au quai, un therme la caisse. Du fer, quarante kilos."
+   ],
+   [
+    "",
+    "Un étui de cuivre tombe du tube pneumatique. Dedans, un billet roulé."
+   ],
+   [
+    "octavie",
+    "Venelle ouest, après vingt et une heures. Un litre et quart."
+   ],
+   [
+    "anselme",
+    "Octavie."
+   ],
+   [
+    "deuxcles",
+    "Elle rebouche les trous de livret. Elle en perce aussi."
+   ]
+  ],
+  "quai_1": [
+   [
+    "porteur",
+    "Trois caisses à la porte de l'entrepôt. Tu portes, je compte."
+   ],
+   [
+    "porteur",
+    "Ton genou gauche. Il fauche."
+   ],
+   [
+    "anselme",
+    "Il passe le rail."
+   ],
+   [
+    "porteur",
+    "Alors passe le rail."
+   ]
+  ],
+  "quai_2": [
+   [
+    "porteur",
+    "Une. Inscrite."
+   ]
+  ],
+  "quai_3": [
+   [
+    "porteur",
+    "Deux. Pose à plat, la dernière a crevé."
+   ],
+   [
+    "petite",
+    "Caisse, quarante kilos. Numéro trois cent douze."
+   ]
+  ],
+  "quai_fin": [
+   [
+    "porteur",
+    "Trois. Trois thermes au livret."
+   ],
+   [
+    "anselme",
+    "En jetons."
+   ],
+   [
+    "porteur",
+    "Pour les affranchis, les jetons."
+   ],
+   [
+    "petite",
+    "Trois. Plus trois."
+   ]
+  ],
+  "facades_1": [
+   [
+    "deuxcles",
+    "Recule est au banc des clés. Tu prends la trois et la quatre."
+   ],
+   [
+    "tisonne",
+    "La quatre a une barre tordue, la dernière porte tu la…"
+   ],
+   [
+    "pointeur",
+    "Deux façades. Prime si la pression tient."
+   ],
+   [
+    "anselme",
+    "La trois d'abord. Puis la quatre."
+   ]
+  ],
+  "facades_3": [
+   [
+    "",
+    "Ta couronne fume des cinq trous."
+   ],
+   [
+    "tisonne",
+    "Ta tête. Va boire et je tiens les…"
+   ],
+   [
+    "anselme",
+    "Si je vais boire, c'est ouvert."
+   ],
+   [
+    "pointeur",
+    "Clic."
+   ]
+  ],
+  "facades_6": [
+   [
+    "",
+    "Ton réservoir de tête sonne creux sous la pince."
+   ],
+   [
+    "deuxcles",
+    "Ton voyant est à cinquante. Rabats ton volet."
+   ],
+   [
+    "anselme",
+    "Encore deux."
+   ],
+   [
+    "deuxcles",
+    "Deux. Après tu t'assois."
+   ]
+  ],
+  "facades_fin": [
+   [
+    "pointeur",
+    "Pression tenue. Prime de nef : six."
+   ],
+   [
+    "petite",
+    "Prime de nef, six. Solde du jour : plus quatre thermes et quatre dixièmes."
+   ],
+   [
+    "petite",
+    "Jetons : zéro."
+   ],
+   [
+    "deuxcles",
+    "Ta réserve est à sec."
+   ],
+   [
+    "anselme",
+    "Elle tiendra jusqu'à la rue."
+   ]
+  ],
+  "octavie_1": [
+   [
+    "",
+    "Octavie est assise sur une caisse. Sur ses genoux, un tablier roulé autour d'un cylindre."
+   ],
+   [
+    "octavie",
+    "Un litre et quart. Soudure d'origine. Un seul porteur."
+   ],
+   [
+    "octavie",
+    "Il ne s'en sert plus."
+   ],
+   [
+    "anselme",
+    "Le matricule."
+   ],
+   [
+    "octavie",
+    "Poli. Regarde comme il est poli."
+   ],
+   [
+    "octavie",
+    "Pas un therme. Six cylindres."
+   ],
+   [
+    "",
+    "Sa pince touche ta calotte, côté fer."
+   ]
+  ],
+  "octavie_ecoute": [
+   [
+    "anselme",
+    "Il y a quoi dedans."
+   ],
+   [
+    "octavie",
+    "Un chauffeur pris vivant à son poste. Cent huit images."
+   ],
+   [
+    "octavie",
+    "Devant certaines cours, ça vaut une conduite."
+   ],
+   [
+    "anselme",
+    "Devant le Siège."
+   ],
+   [
+    "octavie",
+    "Devant le Siège, ça vaut une refonte. La tienne."
+   ],
+   [
+    "",
+    "Elle replie le tablier sur la cuve."
+   ]
+  ],
+  "octavie_part": [
+   [
+    "octavie",
+    "Je la garde au chaud."
+   ],
+   [
+    "octavie",
+    "Dix-huit jours. C'est court."
+   ],
+   [
+    "",
+    "Tu rabats ton volet de fer."
+   ]
+  ],
+  "taverne_1": [
+   [
+    "",
+    "Aux Sept Cheminées. Le rideau de chaînes retombe derrière toi."
+   ],
+   [
+    "eulalie",
+    "Une burette, quatre dixièmes."
+   ],
+   [
+    "eulalie",
+    "Debout, on ne sert pas."
+   ],
+   [
+    "habitue",
+    "Assieds-toi. La salle perd des degrés."
+   ],
+   [
+    "habituee",
+    "À onze, on a du givre au rideau. Toi, ça fait douze."
+   ]
+  ],
+  "burette_paye": [
+   [
+    "eulalie",
+    "Tiens. Tiède. Elle vient du retour."
+   ],
+   [
+    "",
+    "La goutte de la gouttière tombe dans la jarre."
+   ],
+   [
+    "habitue",
+    "Trois points de la Chaufferie. Un de la Coulée."
+   ]
+  ],
+  "burette_fonds": [
+   [
+    "eulalie",
+    "Elle est là pour ça."
+   ],
+   [
+    "habitue",
+    "Un chauffeur aux fonds. Ça montera au quart."
+   ]
+  ],
+  "burette_rien": [
+   [
+    "eulalie",
+    "La porte, alors. Elle fuit."
+   ],
+   [
+    "",
+    "La rue est à moins neuf."
+   ]
+  ],
+  "taverne_2": [
+   [
+    "habitue",
+    "Paraît qu'à la Cinq ils ont coulé une petite sans cuve."
+   ],
+   [
+    "habituee",
+    "Sans cuve pour l'instant, c'est écrit dessus."
+   ],
+   [
+    "habitue",
+    "Pour l'instant, c'est quatre cents jours."
+   ],
+   [
+    "eulalie",
+    "L'ardoise a dix clous. Pas onze."
+   ]
+  ],
+  "toc_voisin": [
+   [
+    "",
+    "Sur la galerie, un seul choc sur la dalle. À côté de toi."
+   ],
+   [
+    "huissier",
+    "Alcôve treize. Matricule cinq mille sept cent douze."
+   ],
+   [
+    "huissier",
+    "Arriéré : quarante et un thermes. Saisie : six. Caisse : deux."
+   ],
+   [
+    "voisin",
+    "La journée de lundi n'a pas été lue."
+   ],
+   [
+    "huissier",
+    "Article vingt-deux. La journée non lue n'est pas inscrite."
+   ],
+   [
+    "",
+    "Ses six tambours avancent. Clac."
+   ],
+   [
+    "huissier",
+    "Quarante-neuf."
+   ]
+  ],
+  "dernier_quart": [
+   [
+    "tisonne",
+    "Ta main. La gauche. Si elle ferme, ne…"
+   ],
+   [
+    "anselme",
+    "Elle ferme à demi."
+   ],
+   [
+    "tisonne",
+    "À demi. Le plomb pend devant, à demi c'est…"
+   ]
+  ],
+  "plomb_tombe": [
+   [
+    "",
+    "La pince gauche se referme à demi. Elle tient le fil."
+   ],
+   [
+    "",
+    "Le fil casse. La pastille tombe et rebondit deux fois sur la grille."
+   ],
+   [
+    "",
+    "Une pince fine entre dans ton champ et la ramasse."
+   ],
+   [
+    "pointeur",
+    "Plomb de greffe. Quatre-vingt-un, C.G.F.V., zéro quatre cent dix-sept."
+   ],
+   [
+    "anselme",
+    "Rends-le."
+   ],
+   [
+    "pointeur",
+    "Il est à la maison."
+   ],
+   [
+    "pointeur",
+    "Il monte ce soir."
+   ],
+   [
+    "",
+    "La pelle de Tisonne reste en l'air."
+   ]
+  ],
+  "purge_lue": [
+   [
+    "petite",
+    "Tronçon quatre. Six heures. Jour dix-neuf, à deux heures."
+   ],
+   [
+    "anselme",
+    "Le poste est dessus."
+   ],
+   [
+    "petite",
+    "Le poste est dessus."
+   ],
+   [
+    "petite",
+    "Rentrez avant d'être froid."
+   ],
+   [
+    "anselme",
+    "Toi, où."
+   ],
+   [
+    "petite",
+    "Poste."
+   ]
+  ],
+  "noir": [
+   [
+    "",
+    "Trois coups sous la chaussée. Puis soixante-douze secondes."
+   ],
+   [
+    "",
+    "Les lampes virent au bleu. Puis rien."
+   ],
+   [
+    "veilleur",
+    "Tout le quatre est fermé. Les braseros, c'est tout ce qu'il reste."
+   ],
+   [
+    "anselme",
+    "Elle est au poste."
+   ],
+   [
+    "veilleur",
+    "Alors marche. De braise en braise, sinon tu figes."
+   ]
+  ],
+  "brasero1": [
+   [
+    "vieux",
+    "Mets-toi là. Cent quarante watts, on les partage."
+   ],
+   [
+    "anselme",
+    "Pas le temps."
+   ],
+   [
+    "vieux",
+    "Tu le prendras quand même. Ton genou grince."
+   ]
+  ],
+  "brasero2": [
+   [
+    "habituee",
+    "Le Foyer est plein. C'est la vanne, pas la houille."
+   ],
+   [
+    "habitue",
+    "La Vannière ne rouvre qu'à huit. Elle ne discute pas."
+   ],
+   [
+    "habitue",
+    "Tu as quelqu'un dehors."
+   ],
+   [
+    "anselme",
+    "Une petite."
+   ]
+  ],
+  "brasero3": [
+   [
+    "voisin",
+    "La Grosse-Tête. Devant la façade de Mathurine."
+   ],
+   [
+    "voisin",
+    "Accroupie. Elle lit la plaque de la porte."
+   ]
+  ],
+  "poste_noir": [
+   [
+    "",
+    "Elle est accroupie contre la façade, les genoux raides."
+   ],
+   [
+    "mathurine",
+    "Deux heures qu'elle est là. Moins neuf."
+   ],
+   [
+    "mathurine",
+    "Je n'ai plus de Capillaire. Mes jalousies ferment."
+   ],
+   [
+    "petite",
+    "Poste. Quatre. Zéro. Cent douze."
+   ],
+   [
+    "mathurine",
+    "Elle lit la plaque. Elle la relit."
+   ]
+  ],
+  "flanc_1": [
+   [
+    "",
+    "Tu colles ta tôle gauche contre son dos."
+   ]
+  ],
+  "flanc_5": [
+   [
+    "mathurine",
+    "Cent quarante watts. Trente-cinq pour elle."
+   ]
+  ],
+  "flanc_10": [
+   [
+    "petite",
+    "Moins neuf. Moins neuf. Moins huit."
+   ]
+  ],
+  "flanc_15": [
+   [
+    "",
+    "Une lentille d'œil se fend, d'un coup sec."
+   ],
+   [
+    "mathurine",
+    "Trois heures passées. Il en reste trois."
+   ]
+  ],
+  "rester": [
+   [
+    "anselme",
+    "Je reste."
+   ],
+   [
+    "",
+    "À la nef, ton jeton ne sera pas retourné."
+   ],
+   [
+    "petite",
+    "Jeton non retourné. Quatorze thermes."
+   ]
+  ],
+  "pointer": [
+   [
+    "anselme",
+    "Six heures. Le jeton."
+   ],
+   [
+    "",
+    "Elle ne lève pas la tête. Tu laisses la tache tiède sur le mur."
+   ],
+   [
+    "mathurine",
+    "Elle reste. Le mur est froid."
+   ]
+  ],
+  "matin": [
+   [
+    "",
+    "Huit heures. La conduite cogne, puis chauffe."
+   ],
+   [
+    "mathurine",
+    "Trois coups. Elle rouvre à l'heure. Toujours à l'heure."
+   ],
+   [
+    "petite",
+    "Œil. Fendu par gel. Quatre-vingt-dix thermes."
+   ],
+   [
+    "anselme",
+    "Montre."
+   ],
+   [
+    "petite",
+    "Quatre-vingt-dix thermes."
+   ],
+   [
+    "",
+    "Sous la lampe, tu poinçonnes un trou de plus sur la huitième voie de ta bande."
+   ]
+  ],
+  "matin_seule": [
+   [
+    "petite",
+    "Genou figé. Dégrippage, vingt-cinq."
+   ],
+   [
+    "",
+    "Elle ne s'appuie plus à ta coquille."
+   ]
+  ],
+  "alcove_1": [
+   [
+    "",
+    "Sur la tôle de quart, de l'écriture de Lucienne : « bidon gelé »."
+   ],
+   [
+    "",
+    "Dessous, des lettres qui penchent à l'envers : « rempli »."
+   ],
+   [
+    "anselme",
+    "Ce n'est pas moi."
+   ],
+   [
+    "",
+    "Ta neuvième anche sonne bas."
+   ]
+  ],
+  "bouchon": [
+   [
+    "",
+    "Tu enfonces un bouchon de burette dans un échappement de ta couronne."
+   ],
+   [
+    "anselme",
+    "Quarante-huit."
+   ],
+   [
+    "",
+    "Cinquante et un. La couronne ne souffle plus que par quatre trous."
+   ],
+   [
+    "",
+    "Cinquante-six. Une bande de dix-neuf volets balaie ta vue."
+   ],
+   [
+    "",
+    "Derrière elle, un autre lieu."
+   ]
+  ],
+  "nef81": [
+   [
+    "",
+    "La nef II. Les lampes sont jaunes et neuves."
+   ],
+   [
+    "",
+    "Des sangles ont creusé une épaule gauche. La tienne."
+   ],
+   [
+    "tisonne",
+    "Anselme. Tes angles. Tu les as comme…"
+   ],
+   [
+    "",
+    "Ta main gauche salue. La came est usée à plat."
+   ],
+   [
+    "",
+    "Tu cherches une silhouette courte à deux cheminées. Elle n'est pas coulée."
+   ]
+  ],
+  "n81_4": [
+   [
+    "",
+    "Le charbon part en nappe, un quart trop vite."
+   ]
+  ],
+  "n81_8": [
+   [
+    "tisonne",
+    "Tu vas trop vite. Si tu continues, le coin…"
+   ]
+  ],
+  "n81_10": [
+   [
+    "recule",
+    "Dix. Onze."
+   ]
+  ],
+  "compte_envers": [
+   [
+    "soutier",
+    "Dix. Neuf. Huit."
+   ],
+   [
+    "anselme",
+    "Pourquoi tu comptes."
+   ],
+   [
+    "soutier",
+    "Sept. Tu en mets onze. Six."
+   ],
+   [
+    "recule",
+    "Onze. C'est bien, onze."
+   ],
+   [
+    "",
+    "Derrière toi, un seul choc sur la dalle. Tisonne ne se retourne pas."
+   ]
+  ],
+  "bras_droit": [
+   [
+    "",
+    "Cinquante-neuf degrés."
+   ],
+   [
+    "",
+    "Le bras de droite monte, celui de laiton. Il tient le cran."
+   ],
+   [
+    "anselme",
+    "Je le tiens."
+   ]
+  ],
+  "retour": [
+   [
+    "",
+    "Tu arraches le bouchon. La vapeur sort droite."
+   ],
+   [
+    "tisonne",
+    "Tu as salué. De la droite. Personne ne…"
+   ],
+   [
+    "",
+    "Elle garde la pelle en l'air jusqu'à ce que sa jetée ait brûlé."
+   ],
+   [
+    "anselme",
+    "Ta jetée brûle."
+   ],
+   [
+    "tisonne",
+    "Oui. Elle brûle."
+   ],
+   [
+    "anselme",
+    "Cinquante-huit."
+   ],
+   [
+    "",
+    "La petite s'arrête au milieu d'une ligne et cherche une clé à sa ceinture."
+   ]
+  ],
+  "cuve_volee": [
+   [
+    "octavie",
+    "Un œil en moins, ta petite. J'ai aussi un volet de rechange."
+   ],
+   [
+    "octavie",
+    "La cuve contre les six. La soudure tient, je l'ai mise à l'eau."
+   ],
+   [
+    "anselme",
+    "Les six."
+   ],
+   [
+    "octavie",
+    "Avec ta calotte. Pélagie ouvre."
+   ],
+   [
+    "pelagie",
+    "Pas celle-là."
+   ],
+   [
+    "octavie",
+    "Alors la vieille du banc des clés ouvrira."
+   ]
+  ],
+  "promet": [
+   [
+    "anselme",
+    "Six. Contre le litre et quart."
+   ],
+   [
+    "octavie",
+    "Marché tenu."
+   ]
+  ],
+  "refuse": [
+   [
+    "anselme",
+    "Non."
+   ],
+   [
+    "octavie",
+    "Le billet du tube, c'est quatre thermes. Tu me les dois."
+   ]
+  ],
+  "pied": [
+   [
+    "",
+    "La petite passe son doigt sur la paroi de la cuve."
+   ],
+   [
+    "petite",
+    "Trente et un. Cinq. Poli. Un trou de lime."
+   ],
+   [
+    "petite",
+    "Voir le plomb."
+   ],
+   [
+    "octavie",
+    "Il n'y a pas de plomb. Il y a une cuve."
+   ],
+   [
+    "petite",
+    "Voir le plomb."
+   ],
+   [
+    "",
+    "Elle repousse la cuve du pied."
+   ],
+   [
+    "octavie",
+    "Au premier contrôle, sans livret. Elle compte plus vite que toi."
+   ]
+  ],
+  "lampe_forge": [
+   [
+    "forge",
+    "Lampe à main. Un therme de caution."
+   ],
+   [
+    "",
+    "Le Bras tend la lampe sans lâcher son marteau."
+   ],
+   [
+    "forge",
+    "Tu la rapportes, je te le rends."
+   ]
+  ],
+  "calotte": [
+   [
+    "",
+    "Tisonne sort une clé de son tablier et s'approche du banc sans qu'on le lui demande."
+   ],
+   [
+    "pelagie",
+    "Elle connaît le sens."
+   ]
+  ],
+  "vis_1": [
+   [
+    "pelagie",
+    "Filet de droite."
+   ]
+  ],
+  "vis_2": [
+   [
+    "pelagie",
+    "Pas celle-là. La tête carrée."
+   ]
+  ],
+  "vis_3": [
+   [
+    "tisonne",
+    "Ces vis, je les ai vues poser et je n'ai pas…"
+   ]
+  ],
+  "vis_4": [
+   [
+    "",
+    "La calotte se soulève. Les lames du balancier battent à nu."
+   ]
+  ],
+  "face": [
+   [
+    "petite",
+    "Sept. Frappé droit."
+   ],
+   [
+    "pelagie",
+    "Tu ne vois que le dernier coup."
+   ]
+  ],
+  "rasante": [
+   [
+    "petite",
+    "Sept."
+   ],
+   [
+    "petite",
+    "Dessous, trois."
+   ],
+   [
+    "anselme",
+    "Relis."
+   ],
+   [
+    "petite",
+    "Trois."
+   ],
+   [
+    "tisonne",
+    "Trois. Six mille cent…"
+   ],
+   [
+    "",
+    "Elle ne finit pas le nombre."
+   ],
+   [
+    "anselme",
+    "Tu connais le numéro."
+   ],
+   [
+    "tisonne",
+    "La calotte, il faut la revisser, sinon la suie…"
+   ]
+  ],
+  "somme_juste": [
+   [
+    "petite",
+    "Cinquante-six kilos sur cent quarante-cinq."
+   ],
+   [
+    "petite",
+    "Mille six cent vingt-deux thermes. Comptés neufs."
+   ],
+   [
+    "pelagie",
+    "Facturés neufs, avec le reste, dans les quatre mille deux cents."
+   ]
+  ],
+  "somme_fausse": [
+   [
+    "petite",
+    "Non. Dix-sept. Trente. Trente-huit et demi."
+   ],
+   [
+    "petite",
+    "Quarante-trois. Cinquante-six. Cinquante-six."
+   ],
+   [
+    "",
+    "Elle a relu une heure à la lampe."
+   ],
+   [
+    "pelagie",
+    "Cinquante-six. Facturés neufs avec le reste."
+   ]
+  ],
+  "apres_somme": [
+   [
+    "",
+    "Des coups sur la conduite. Trois, un, un, deux. Un juriste détenu."
+   ],
+   [
+    "petite",
+    "Deux poinçons. Le Siège doit en choisir un."
+   ],
+   [
+    "",
+    "Sous la nef, une turbine monte en régime."
+   ],
+   [
+    "sarrat",
+    "Trois mille tours. Une pelle sur cinq devient inutile."
+   ],
+   [
+    "deuxcles",
+    "Et mes jetons, je les retourne pour qui."
+   ],
+   [
+    "petite",
+    "Étude. Greffe sans plomb. Cahier actif. Chauffeur à cinquante-six feux."
+   ],
+   [
+    "anselme",
+    "Cahier actif."
+   ],
+   [
+    "petite",
+    "C'est toi qui bouges quand tu dors."
+   ]
+  ],
+  "quart_8": [
+   [
+    "tisonne",
+    "La quatrième lame. Sous ton épaule. Elle…"
+   ],
+   [
+    "anselme",
+    "Elle tient."
+   ],
+   [
+    "tisonne",
+    "Au poinçon de l'équipe. Si on la voit, on cherche les…"
+   ],
+   [
+    "anselme",
+    "Lance. La porte."
+   ]
+  ],
+  "toc_1": [
+   [
+    "",
+    "La petite regarde à l'envers, entre tes jambes, six tambours qui avancent."
+   ],
+   [
+    "petite",
+    "Six thermes. Deux thermes. Plus la journée."
+   ]
+  ],
+  "toc_2a": [
+   [
+    "",
+    "Un seul choc sur la dalle, juste derrière toi."
+   ],
+   [
+    "",
+    "L'épaule de Tisonne s'arrête à mi-course."
+   ]
+  ],
+  "toc_2b": [
+   [
+    "huissier",
+    "Matricule zéro quatre cent dix-sept. Nef deux, façade trois."
+   ],
+   [
+    "huissier",
+    "Plomb absent. Greffe non justifiée."
+   ],
+   [
+    "huissier",
+    "Visite : six. Échange de caisse : deux."
+   ],
+   [
+    "anselme",
+    "Le plomb est à la maison. Le Pointeur l'a."
+   ],
+   [
+    "huissier",
+    "Article dix. Le plomb détaché n'est plus un plomb."
+   ],
+   [
+    "",
+    "Sa mâchoire pend devant son coffre. Elle sent la graisse fraîche."
+   ]
+  ],
+  "motif_injection": [
+   [
+    "",
+    "Tu frappes la première fenêtre de la tôle. Il compte tes coups à voix haute."
+   ],
+   [
+    "huissier",
+    "Motif un. Injection oubliée. Aucune injection manquante au livret."
+   ]
+  ],
+  "motif_matricule": [
+   [
+    "",
+    "Tu frappes la troisième fenêtre de la tôle. Il compte tes coups à voix haute."
+   ],
+   [
+    "huissier",
+    "Motif trois. Erreur de matricule. Relevé sous le collet au Siège."
+   ]
+  ],
+  "motif_autre": [
+   [
+    "",
+    "Tu frappes la sixième fenêtre de la tôle. Il compte tes coups à voix haute."
+   ],
+   [
+    "huissier",
+    "Motif six. Autre. À préciser de vive voix."
+   ]
+  ],
+  "sans_mot": [
+   [
+    "",
+    "Tu tends le livret. Le tiroir sort, le prend, rentre."
+   ],
+   [
+    "huissier",
+    "Absence de protestation. Consignée."
+   ]
+  ],
+  "convocation": [
+   [
+    "huissier",
+    "Convocation. Salle des guichets. Jour dix, six heures."
+   ],
+   [
+    "",
+    "Il remonte son compte-pose devant la porte, sans portrait à faire."
+   ],
+   [
+    "huissier",
+    "Trente-huit. Trente-neuf. Quarante."
+   ],
+   [
+    "",
+    "La béquille se relève."
+   ]
+  ],
+  "lame": [
+   [
+    "",
+    "Devant la salle, Tisonne dévisse la quatrième lame de ton épaule."
+   ],
+   [
+    "tisonne",
+    "Seize dos. Si on la trouve sur toi, on cherche les quinze…"
+   ],
+   [
+    "anselme",
+    "Garde-la."
+   ],
+   [
+    "",
+    "Elle la glisse sous son tablier."
+   ],
+   [
+    "tisonne",
+    "Après, je la…"
+   ]
+  ],
+  "siege_1": [
+   [
+    "",
+    "La salle des guichets est vide. Trois places, une trappe vers le quai des fourgons."
+   ],
+   [
+    "huissier",
+    "Injection à l'ouverture : un therme."
+   ],
+   [
+    "rapporteur",
+    "Valeur vivant : quatre mille deux cents. Fondu : quatre-vingt-sept."
+   ],
+   [
+    "serie",
+    "Série sept. Treize ans que je paie la mienne. Je paie encore."
+   ],
+   [
+    "auditeur",
+    "Matricule zéro quatre cent dix-sept. Trois heures vingt. Après, renvoi."
+   ]
+  ],
+  "q_plomb": [
+   [
+    "auditeur",
+    "Le plomb quatre-vingt-un est-il tombé de votre corps ?"
+   ]
+  ],
+  "q_pince": [
+   [
+    "anselme",
+    "La pince l'a arraché. La gauche."
+   ],
+   [
+    "auditeur",
+    "Votre pince. Donc vous."
+   ],
+   [
+    "anselme",
+    "La pince de gauche."
+   ],
+   [
+    "auditeur",
+    "Consigné : la pince de gauche."
+   ]
+  ],
+  "q_tombe": [
+   [
+    "anselme",
+    "Il est tombé."
+   ],
+   [
+    "auditeur",
+    "Consigné : tombé."
+   ]
+  ],
+  "q_motif6": [
+   [
+    "auditeur",
+    "Motif six. Précisez."
+   ],
+   [
+    "anselme",
+    "Le fer était payé."
+   ],
+   [
+    "auditeur",
+    "Par qui ?"
+   ],
+   [
+    "",
+    "Ta pince montre ta tête, côté gauche."
+   ]
+  ],
+  "q_matricule": [
+   [
+    "rapporteur",
+    "Relevé sous le collet : un numéro limé. Série trois."
+   ],
+   [
+    "auditeur",
+    "Consigné au dossier."
+   ]
+  ],
+  "q_etat": [
+   [
+    "auditeur",
+    "Savez-vous d'où vient votre moitié gauche ?"
+   ]
+  ],
+  "banc": [
+   [
+    "",
+    "Le Banc claque. Trois cent soixante et un volets noirs et blancs."
+   ],
+   [
+    "",
+    "Un train-étuve. Des sangles. Un salut. Un lancer."
+   ],
+   [
+    "",
+    "La dernière image s'arrête à la septième colonne : le bas d'une grille, une forme penchée."
+   ],
+   [
+    "rapporteur",
+    "Silhouette penchée. Non identifiée. Trente-quatre minutes."
+   ]
+  ],
+  "banc_non": [
+   [
+    "anselme",
+    "Non."
+   ],
+   [
+    "auditeur",
+    "Alors les poinçons. Sur le pont : sept."
+   ],
+   [
+    "",
+    "L'ajusteur pose le pont A3 sur la barre."
+   ]
+  ],
+  "temoin": [
+   [
+    "tisonne",
+    "Tisonne. Onze cent trente. Je demande à parler."
+   ],
+   [
+    "auditeur",
+    "Endettée. Votre parole vaut la moitié."
+   ]
+  ],
+  "temoin_2": [
+   [
+    "tisonne",
+    "La moitié, alors. En quatre-vingt-un, la grille, j'avais la…"
+   ]
+  ],
+  "temoin_5": [
+   [
+    "tisonne",
+    "J'étais penchée. J'ai entendu le toc."
+   ]
+  ],
+  "temoin_8": [
+   [
+    "tisonne",
+    "Il a levé le bras et il l'a tenu. Et je n'ai pas…"
+   ],
+   [
+    "",
+    "L'Huissier ouvre son volet. Il ne dit rien. Ses tambours ne bougent pas."
+   ],
+   [
+    "auditeur",
+    "La déposition est consignée."
+   ]
+  ],
+  "offre": [
+   [
+    "",
+    "Le troisième bras de l'Auditeur bat le pupitre."
+   ],
+   [
+    "auditeur",
+    "Deux poinçons. J'en préfère un."
+   ],
+   [
+    "auditeur",
+    "Meule sur le seul cahier. Neuf minutes. Plomb neuf."
+   ],
+   [
+    "auditeur",
+    "Corps entier. Greffe en règle. Dette inchangée."
+   ],
+   [
+    "auditeur",
+    "Ou restitution de la matière non neuve à son propriétaire."
+   ],
+   [
+    "anselme",
+    "Elle vaut combien."
+   ],
+   [
+    "auditeur",
+    "Deux cent quarante d'avoir, au Magasin seul."
+   ],
+   [
+    "",
+    "La petite pose un doigt de tôle sur « III ». L'ajusteur pose le sien sur « VII »."
+   ],
+   [
+    "",
+    "Sur la barre, elle a tracé à la craie un trait à soixante-deux."
+   ]
+  ],
+  "choix_restitution": [
+   [
+    "anselme",
+    "Rendez-le."
+   ],
+   [
+    "auditeur",
+    "Préciser."
+   ],
+   [
+    "anselme",
+    "Bras, jambe, moitié du masque, capot. À gauche."
+   ],
+   [
+    "auditeur",
+    "Consigné. Audience : trois quarts d'heure."
+   ],
+   [
+    "",
+    "Les volets de son thorax se ferment."
+   ]
+  ],
+  "choix_meule": [
+   [
+    "anselme",
+    "La meule."
+   ],
+   [
+    "auditeur",
+    "Consigné. Plomb à frapper."
+   ],
+   [
+    "",
+    "La petite retire son doigt du pont. Elle ne lit plus rien."
+   ]
+  ],
+  "meule_tout": [
+   [
+    "",
+    "Vingt-deux vis. La couture s'ouvre du front au bassin."
+   ],
+   [
+    "",
+    "La meule prend les six cylindres, un par un."
+   ]
+  ],
+  "pesee": [
+   [
+    "",
+    "À la halle, le crochet du Bras pose ton flanc sur la romaine."
+   ],
+   [
+    "norbert",
+    "Curseur à huit cent soixante. Quarante-trois."
+   ],
+   [
+    "",
+    "Il remet le crochet à vide, pour le zéro."
+   ],
+   [
+    "huissier",
+    "Dossier trois : soldé."
+   ],
+   [
+    "",
+    "Ses tambours reviennent à zéro ensemble. Il les regarde, volet ouvert."
+   ]
+  ],
+  "meule_cahier": [
+   [
+    "",
+    "Sous la meule, la main d'Octavie glisse six cylindres vierges à la place des tiens."
+   ],
+   [
+    "",
+    "Le peseur pose la barre. L'aiguille penche de douze grammes."
+   ],
+   [
+    "huissier",
+    "Écart : douze grammes. Amende : trente thermes."
+   ],
+   [
+    "",
+    "Octavie est déjà sur la passerelle, le tablier serré contre elle."
+   ],
+   [
+    "pelagie",
+    "Plomb neuf. Quatre-vingt-quatorze."
+   ],
+   [
+    "",
+    "Le poinçon descend sur le pont : VII. Le III n'a plus de creux."
+   ],
+   [
+    "",
+    "Sur la caisse d'Octavie, la cuve au numéro limé attend."
+   ]
+  ],
+  "r_magasin": [
+   [
+    "magasin",
+    "Avoir : deux cent quarante. Utilisable ici, nulle part ailleurs."
+   ],
+   [
+    "magasin",
+    "Accumulateur, un litre et demi. Cent quatre-vingts."
+   ],
+   [
+    "petite",
+    "Plomb neuf. Numéro entier."
+   ],
+   [
+    "",
+    "Elle fait tourner la cuve jusqu'au numéro et le relit."
+   ]
+  ],
+  "r_pose": [
+   [
+    "magasin",
+    "Pose : trente-cinq. Béquille de série : vingt-deux."
+   ],
+   [
+    "magasin",
+    "Reste trois. On ne rend pas la monnaie sur un avoir."
+   ],
+   [
+    "petite",
+    "Trois."
+   ],
+   [
+    "anselme",
+    "Garde-les au livret."
+   ],
+   [
+    "magasin",
+    "Au livret, ils ne sont rien."
+   ]
+  ],
+  "r_marche": [
+   [
+    "",
+    "La béquille prend sous ton bras de droite. La jambe de laiton fait tout."
+   ],
+   [
+    "deuxcles",
+    "Tu arrives quand tu arrives. Le jeton attend."
+   ],
+   [
+    "recule",
+    "Un, deux. Un, deux. Pas onze."
+   ]
+  ],
+  "r_lance": [
+   [
+    "mathurine",
+    "Elle d'abord."
+   ],
+   [
+    "mathurine",
+    "Neuf, onze cent quarante-sept. Soixante-deux."
+   ],
+   [
+    "",
+    "La lance descend. Le chariot s'arrête à vingt millimètres de la butée basse."
+   ],
+   [
+    "petite",
+    "Quatre bars. Neuf. Douze. Seize."
+   ],
+   [
+    "",
+    "La buée efface le trait de craie. Mathurine ne le retrace pas."
+   ],
+   [
+    "mathurine",
+    "Un kilo. La première fois. Un therme."
+   ],
+   [
+    "",
+    "La petite ne te regarde pas. Elle regarde l'aiguille."
+   ]
+  ],
+  "r_apres": [
+   [
+    "petite",
+    "Gaines, rue des Rivets. Quatorze thermes. Inscrits."
+   ],
+   [
+    "",
+    "Elle part sans s'arrêter à ta coquille."
+   ],
+   [
+    "deuxcles",
+    "Remonteur, au banc. Un bras suffit pour quarante tours."
+   ],
+   [
+    "",
+    "Il accroche un jeton neuf au tableau."
+   ],
+   [
+    "anselme",
+    "Payé."
+   ],
+   [
+    "deuxcles",
+    "Payé comme toi."
+   ]
+  ],
+  "r_lecteuse": [
+   [
+    "",
+    "Au Guichet, la Grande lecteuse avale une feuille de cuivre."
+   ],
+   [
+    "guichet",
+    "Neuf, onze cent quarante-sept. Une journée."
+   ],
+   [
+    "guichet",
+    "Suivant."
+   ]
+  ],
+  "r_nuit": [
+   [
+    "",
+    "La même nuit. La buée est épaisse devant la grille."
+   ],
+   [
+    "",
+    "Un bruit boiteux approche : clac, clac-clac."
+   ],
+   [
+    "",
+    "Tisonne se retourne. Le masque pivote."
+   ],
+   [
+    "tisonne",
+    "Anselme."
+   ],
+   [
+    "",
+    "Elle ne lance pas. La porte se ferme sur la pelle pleine."
+   ],
+   [
+    "",
+    "Un seul bras monte. Le cran tient."
+   ]
+  ],
+  "m_venelle": [
+   [
+    "octavie",
+    "Je la prends avant la relève. Les Huissiers passent à six."
+   ],
+   [
+    "octavie",
+    "Treize prises par jour. Les miennes."
+   ],
+   [
+    "petite",
+    "Matricule limé. Zéro journée."
+   ],
+   [
+    "petite",
+    "Deux mille six cents."
+   ],
+   [
+    "anselme",
+    "Le plomb."
+   ],
+   [
+    "petite",
+    "Pas de plomb."
+   ],
+   [
+    "",
+    "Sa molette tourne. Elle ne la recule pas."
+   ]
+  ],
+  "collier_paye": [
+   [
+    "octavie",
+    "Trois. Pour aujourd'hui."
+   ],
+   [
+    "anselme",
+    "Et demain."
+   ],
+   [
+    "octavie",
+    "Demain, trois."
+   ]
+  ],
+  "collier_non": [
+   [
+    "octavie",
+    "Je note qui n'a pas payé."
+   ],
+   [
+    "",
+    "Elle s'en va par la galerie, le collier de prise à la ceinture."
+   ]
+  ],
+  "m_quart": [
+   [
+    "tisonne",
+    "Tes angles. Le gauche tire, alors tu…"
+   ],
+   [
+    "anselme",
+    "Deux pelletées."
+   ],
+   [
+    "pointeur",
+    "Façade trois. Pression tenue."
+   ],
+   [
+    "",
+    "Tisonne ne se retourne pas."
+   ],
+   [
+    "tisonne",
+    "Le coin. Tiens le coin."
+   ]
+  ],
+  "m_poste": [
+   [
+    "",
+    "Mathurine refait le trait de craie à soixante-deux."
+   ],
+   [
+    "mathurine",
+    "Tous les matins."
+   ],
+   [
+    "anselme",
+    "Elle ne viendra pas."
+   ],
+   [
+    "mathurine",
+    "Soixante-deux."
+   ],
+   [
+    "",
+    "La lance reste en haut."
+   ],
+   [
+    "mathurine",
+    "Zéro quatre cent dix-sept. Trois thermes."
+   ]
+  ],
+  "m_lecteuse": [
+   [
+    "guichet",
+    "Neuf, onze cent quarante-sept. Zéro journée."
+   ],
+   [
+    "guichet",
+    "Reprise. Avis cloué."
+   ],
+   [
+    "",
+    "Le Fourgon descend la venelle. Il trouve un collier de prise sur la conduite, et rien au bout."
+   ]
+  ],
+  "barillet": [
+   [
+    "voisin",
+    "Trente heures. À vingt-neuf. Mon carré… derrière."
+   ],
+   [
+    "",
+    "Son balancier ralentit. Ses épaules tombent d'un cran."
+   ]
+  ],
+  "barillet_oui": [
+   [
+    "",
+    "Quatorze tours. À huit, tu t'arrêtes pour changer de main."
+   ],
+   [
+    "voisin",
+    "Je te dois deux tours."
+   ]
+  ],
+  "barillet_non": [
+   [
+    "",
+    "Le balancier bat encore, de loin."
+   ],
+   [
+    "",
+    "Un avis R-1 sera frappé à son nom."
+   ]
+  ],
+  "fonds": [
+   [
+    "insolvable",
+    "La jarre. Elle est vide."
+   ],
+   [
+    "eulalie",
+    "Il doit. Il a du givre au col."
+   ]
+  ],
+  "fonds_paye": [
+   [
+    "",
+    "Tu poses quatre dixièmes sur le comptoir."
+   ],
+   [
+    "insolvable",
+    "Chaud et plein."
+   ]
+  ],
+  "fonds_vu": [
+   [
+    "",
+    "Eulalie penche un bras. Une dose pleine coule dans la gouttière."
+   ],
+   [
+    "eulalie",
+    "Maladroite."
+   ],
+   [
+    "",
+    "Elle essuie autour sans toucher au filet."
+   ]
+  ],
+  "epaule": [
+   [
+    "",
+    "Une vendeuse de burettes pose sa pince au creux de ton épaule gauche et attend."
+   ]
+  ],
+  "epaule_repond": [
+   [
+    "",
+    "Deux coups sur sa hanche, à la jointure."
+   ],
+   [
+    "rivure",
+    "Série trois. Front ou chauffe ?"
+   ],
+   [
+    "anselme",
+    "Chauffe."
+   ],
+   [
+    "rivure",
+    "Alors porte-le droit, ton creux."
+   ],
+   [
+    "",
+    "Elle te glisse une burette du fond de son cabas."
+   ]
+  ],
+  "epaule_recule": [
+   [
+    "anselme",
+    "Pardon."
+   ],
+   [
+    "rivure",
+    "C'est le creux. Il était là."
+   ]
+  ],
+  "epaule_plate": [
+   [
+    "",
+    "Elle cherche le creux. Il n'y a qu'une tôle plate, louée à deux dixièmes par jour."
+   ],
+   [
+    "",
+    "Elle pose quand même sa pince dessus."
+   ],
+   [
+    "rivure",
+    "Chauffe."
+   ]
+  ],
+  "turbine": [
+   [
+    "sarrat",
+    "Essai de quatre heures. Personne sur le carter."
+   ],
+   [
+    "soutier",
+    "Une aube qui casse et on reprend la pelle. Tiens ma perche."
+   ],
+   [
+    "",
+    "La perche est à un doigt du carter."
+   ]
+  ],
+  "turbine_retient": [
+   [
+    "",
+    "Tu poses la main sur la perche."
+   ],
+   [
+    "sarrat",
+    "Une aube à travers le carter tue le voisin avant le brevet."
+   ],
+   [
+    "soutier",
+    "Toi aussi, tu y passes. Plus tard."
+   ]
+  ],
+  "turbine_laisse": [
+   [
+    "",
+    "La perche entre. Le carter sonne comme un seau. Un éclat crève la toile d'un voisin."
+   ],
+   [
+    "sarrat",
+    "Huit thermes de calorifuge. À celui qui regardait."
+   ]
+  ],
+  "coups": [
+   [
+    "",
+    "Trois coups sous la chaussée, sous tes sabots."
+   ],
+   [
+    "voisine",
+    "Soixante-douze secondes. Les seaux."
+   ]
+  ],
+  "coups_seaux": [
+   [
+    "",
+    "Tu tiens deux seaux sous le purgeur pendant que la rue tourne."
+   ],
+   [
+    "voisine",
+    "Deux pleins. Un pour ta tête."
+   ]
+  ],
+  "coups_siffle": [
+   [
+    "",
+    "Ton sifflet part d'un coup bref."
+   ],
+   [
+    "voisin",
+    "On avait entendu, le chauffeur."
+   ]
+  ],
+  "avis": [
+   [
+    "porte",
+    "Bonne journée."
+   ],
+   [
+    "",
+    "Un avis de rentrée est cloué au volet : « Nous venons le chercher à 4 h. Gardez-le au chaud. »"
+   ],
+   [
+    "voisine",
+    "S'il venait à sept, on aurait le temps de dire."
+   ]
+  ],
+  "avis_frappe_nuit": [
+   [
+    "",
+    "Tu frappes sept au dos de la tôle. Le Fourgon retourne toujours."
+   ],
+   [
+    "voisine",
+    "Sept. Merci pour les trois heures."
+   ]
+  ],
+  "avis_frappe_jour": [
+   [
+    "",
+    "Tu frappes sept au dos de la tôle. Un tambour claque dans ton dos."
+   ],
+   [
+    "huissier",
+    "Altération d'avis : six thermes. Matricule noté."
+   ]
+  ],
+  "avis_laisse": [
+   [
+    "voisine",
+    "Quatre heures, alors."
+   ],
+   [
+    "porte",
+    "Bonne journée."
+   ]
+  ],
+  "parleur": [
+   [
+    "",
+    "Une porteuse pousse le chariot de sa lame et presse le levier. Poinn."
+   ],
+   [
+    "dixcrans",
+    "Dire au quai… le chef des… que le coke… à gauche."
+   ],
+   [
+    "",
+    "Elle évite une note. Elle la contourne à chaque mot."
+   ]
+  ],
+  "parleur_oui": [
+   [
+    "anselme",
+    "À gauche du quai."
+   ],
+   [
+    "dixcrans",
+    "Poinn."
+   ],
+   [
+    "",
+    "Une demi-heure de marche jusqu'au quai."
+   ]
+  ],
+  "parleur_non": [
+   [
+    "dixcrans",
+    "Poinn."
+   ],
+   [
+    "",
+    "Elle remonte son chariot au cran six et s'en va."
+   ]
+  ],
+  "message_quai": [
+   [
+    "porteur",
+    "Dix-Crans. À gauche. Ça fait une semaine que ça pourrit à droite."
+   ],
+   [
+    "porteur",
+    "Un therme, pour le pas."
+   ]
+  ],
+  "goupille": [
+   [
+    "voisine",
+    "Soir clair. Au-dessus de la troisième cheminée. Une lueur."
+   ],
+   [
+    "anselme",
+    "Une lampe."
+   ],
+   [
+    "voisine",
+    "L'équipage. Quarante jours sans injection, ils l'ont inscrit mort."
+   ],
+   [
+    "voisine",
+    "La maison vend son retour. Deux thermes le billet de tube."
+   ]
+  ],
+  "goupille_prete": [
+   [
+    "",
+    "Tu lui poses deux thermes dans la pince."
+   ],
+   [
+    "voisine",
+    "Je rends. Toujours."
+   ]
+  ],
+  "goupille_lampe": [
+   [
+    "anselme",
+    "C'est une lampe."
+   ],
+   [
+    "voisine",
+    "Une lampe. Bon."
+   ],
+   [
+    "",
+    "Elle redescend sans passer au poste."
+   ]
+  ],
+  "cle": [
+   [
+    "",
+    "Une clé carrée de neuf est posée sur le banc, dent vers le mur."
+   ],
+   [
+    "recule",
+    "Une. Deux. C'est la mienne. Je la laisse."
+   ]
+  ],
+  "cle_prise": [
+   [
+    "recule",
+    "Elle est à toi. Tu me dois quarante tours."
+   ],
+   [
+    "",
+    "Tu tournes. Il compte à voix haute jusqu'à quarante-quatre."
+   ]
+  ],
+  "cle_laissee": [
+   [
+    "",
+    "La dent reste vers le mur. On attend."
+   ],
+   [
+    "recule",
+    "Onze. Elle attend."
+   ]
+  ],
+  "tole": [
+   [
+    "",
+    "Sous une tôle émaillée neuve, « Pièce ancienne ? Rendez-la. 5 th le kilo. », une file."
+   ],
+   [
+    "voisin",
+    "La vis dix-neuf. Treize grammes. Ça fait quoi."
+   ]
+  ],
+  "tole_vend": [
+   [
+    "magasin",
+    "Butée courte d'un demi-millimètre. Quatre dixièmes."
+   ],
+   [
+    "",
+    "La pompe bat droit. Clac, clac."
+   ]
+  ],
+  "tole_garde": [
+   [
+    "anselme",
+    "Elle bat."
+   ],
+   [
+    "",
+    "Clac, clac-clac."
+   ]
+  ]
+ },
+ "choix": {
+  "burette": {
+   "titre": "La burette de la relève",
+   "options": [
+    "Boire la burette (0,4 th au livret)",
+    "La laisser à Recule (ton coude sèche : 1 th de graisse ce soir)"
+   ]
+  },
+  "avance": {
+   "titre": "Le Guichet",
+   "options": [
+    "Demander cent quatre-vingts d’avance (dossier : 2 th)",
+    "Demander une seule journée, 14 th (dossier : 0,5 th)",
+    "Partir avant son tour (une heure de file perdue)"
+   ]
+  },
+  "offre": {
+   "titre": "La caisse d’Octavie",
+   "options": [
+    "Demander ce que valent les six (un quart d’heure : injection manquée, 1 th)",
+    "Rabattre le volet et partir (la petite reste sans cuve)"
+   ]
+  },
+  "taverne": {
+   "titre": "Aux Sept Cheminées",
+   "options": [
+    "Une burette (0,4 th, et un dos chaud pour la salle)",
+    "La burette des fonds (gratuite : les bancs le voient)",
+    "Ressortir sans boire (une heure dehors, froid)"
+   ]
+  },
+  "rester": {
+   "titre": "Deux heures du matin",
+   "options": [
+    "Rester jusqu’à la réouverture (journée perdue : 14 th)",
+    "Aller pointer à six heures (14 th inscrits, elle reste seule)"
+   ]
+  },
+  "promesse": {
+   "titre": "La cuve sans plomb",
+   "options": [
+    "Promettre les six cylindres (ce qu’ils gravent part avec elle)",
+    "Refuser net (le billet de tube : 4 th)"
+   ]
+  },
+  "lampe": {
+   "titre": "La lampe à main",
+   "options": [
+    "La tenir de face, près du pont",
+    "La tenir rasante, de côté"
+   ]
+  },
+  "lampe2": {
+   "titre": "La lampe à main",
+   "options": [
+    "Baisser la lampe au ras du pont"
+   ]
+  },
+  "somme": {
+   "titre": "Ce qui est de fer",
+   "options": [
+    "43 kilos",
+    "56 kilos",
+    "70 kilos"
+   ]
+  },
+  "toc": {
+   "titre": "La béquille est posée",
+   "options": [
+    "Frapper la tôle de protestation (2 th)",
+    "Tendre le livret sans un mot (l’audience à ta charge)"
+   ]
+  },
+  "motif": {
+   "titre": "La tôle à six fenêtres",
+   "options": [
+    "Motif un : injection oubliée",
+    "Motif trois : erreur de matricule",
+    "Motif six : autre, à dire à la barre"
+   ]
+  },
+  "plomb": {
+   "titre": "L’Auditeur attend",
+   "options": [
+    "« La pince l’a arraché. » (réponse longue : un quart d’heure, 2 th)",
+    "« Il est tombé. » (court, consigné tel quel)"
+   ]
+  },
+  "banc": {
+   "titre": "L’Auditeur attend",
+   "options": [
+    "Demander le Banc de lecture (6 th, tes images devant la salle)",
+    "« Non. » (les poinçons décideront)"
+   ]
+  },
+  "fin": {
+   "titre": "Devant la barre",
+   "options": [
+    "Restitution : rendre 43 kg de ton côté gauche. 240 th d’avoir, 0,2 th par jour, plus de pelle.",
+    "La meule : garder tout ton corps. Six cylindres au rabot. La petite reste sans cuve plombée."
+   ]
+  },
+  "collier": {
+   "titre": "La venelle",
+   "options": [
+    "Payer le premier collier (3 th)",
+    "La regarder partir"
+   ]
+  },
+  "barillet": {
+   "titre": "Un barillet à l’arrêt",
+   "options": [
+    "Tourner quatorze tours (ta caisse se vide : 1 th au livret)",
+    "Passer ton chemin (il s’arrête)"
+   ]
+  },
+  "fonds": {
+   "titre": "La jarre vide",
+   "options": [
+    "Payer sa burette (0,4 th)",
+    "Laisser Eulalie voir qu’il a froid"
+   ]
+  },
+  "epaule": {
+   "titre": "Une pince au creux de l’épaule",
+   "options": [
+    "Répondre de deux coups (dix minutes, le tram passe)",
+    "Reculer"
+   ]
+  },
+  "turbine": {
+   "titre": "La perche du soutier",
+   "options": [
+    "Retenir la perche (la nef paiera moins la pelle : 1 th)",
+    "Laisser faire (un voisin sera crevé : 8 th)"
+   ]
+  },
+  "coups": {
+   "titre": "Trois coups",
+   "options": [
+    "Tenir les seaux (eau pour ta tête)",
+    "Siffler la rue (5 g de vapeur)"
+   ]
+  },
+  "avis": {
+   "titre": "L’avis R-1",
+   "options": [
+    "Frapper 7 h au dos (si un Huissier voit : 6 th)",
+    "Laisser l’heure"
+   ]
+  },
+  "parleur": {
+   "titre": "La lame à seize crans",
+   "options": [
+    "Porter le message au quai (une demi-heure)",
+    "Faire deux coups non (elle cherchera un autre)"
+   ]
+  },
+  "goupille": {
+   "titre": "La goupille et la lueur",
+   "options": [
+    "Payer son billet (2 th)",
+    "Dire que c’est une lampe"
+   ]
+  },
+  "cle": {
+   "titre": "La clé de Recule",
+   "options": [
+    "La prendre (quarante tours à Recule, ta batterie)",
+    "La laisser"
+   ]
+  },
+  "tole": {
+   "titre": "5 th le kilo",
+   "options": [
+    "Vendre ta butée boiteuse (0,4 th, ta pompe battra droit)",
+    "La garder"
+   ]
+  }
+ },
+ "documents": {
+  "livret_anselme": {
+   "titre": "Livret VII-0417",
+   "lignes": [
+    {
+     "g": "Coulée, an 81",
+     "d": "4 200 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Depuis, 1,6 th par journée travaillée",
+     "d": "8 320 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Aujourd'hui, ligne par ligne",
+     "ton": "note"
+    },
+    {
+     "g": "Journée de douze heures",
+     "d": "+ 14",
+     "ton": "gain"
+    },
+    {
+     "g": "Vapeur, huit injections",
+     "d": "- 8",
+     "ton": "dette"
+    },
+    {
+     "g": "Caisses, deux échanges et plus",
+     "d": "- 4,6",
+     "ton": "dette"
+    },
+    {
+     "g": "Intérêts du corps",
+     "d": "- 3",
+     "ton": "dette"
+    },
+    {
+     "g": "Solde du jour",
+     "d": "- 1,6",
+     "ton": "dette"
+    },
+    {
+     "g": "Au débit, ce matin",
+     "d": "{dette} th",
+     "ton": "dette"
+    }
+   ],
+   "pied": "Frappé au Guichet. La tôle est à jour."
+  },
+  "livret_petite": {
+   "titre": "Livret IX-1147",
+   "lignes": [
+    {
+     "g": "Coulée, an 93, sans accumulateur",
+     "d": "2 600 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Journées inscrites",
+     "d": "0",
+     "ton": "dette"
+    },
+    {
+     "g": "Intérêts à l'échéance",
+     "d": "1 200 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Caisses à l'échéance",
+     "d": "1 000 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Total à l'échéance",
+     "d": "4 800 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Échéance",
+     "d": "F9, jour 14",
+     "ton": "note"
+    }
+   ],
+   "pied": "Sans rapport au 400e jour : reprise."
+  },
+  "purge": {
+   "titre": "Plan de Purge",
+   "lignes": [
+    {
+     "g": "Tronçon 4, poste du Guichet",
+     "d": "F8, jour 19"
+    },
+    {
+     "g": "Coupure de six heures",
+     "d": "2 h à 8 h"
+    },
+    {
+     "g": "Lampes",
+     "d": "coupées",
+     "ton": "dette"
+    },
+    {
+     "g": "Injections",
+     "d": "suspendues",
+     "ton": "dette"
+    },
+    {
+     "g": "Braseros autorisés",
+     "d": "sur la voie",
+     "ton": "note"
+    }
+   ],
+   "pied": "Rentrez avant d’être froid."
+  },
+  "releve_jetons": {
+   "titre": "Tableau de quart, équipe 4",
+   "lignes": [
+    {
+     "g": "Seize fentes",
+     "d": "quinze jetons"
+    },
+    {
+     "g": "Jeton de 91, rayé d'un trait",
+     "d": "jamais retourné",
+     "ton": "note"
+    },
+    {
+     "g": "Façade II-3",
+     "d": "0417"
+    },
+    {
+     "g": "Façade II-4",
+     "d": "Recule 2291"
+    },
+    {
+     "g": "Burette de la relève, jours pairs",
+     "d": "la quatre"
+    }
+   ],
+   "pied": "Jeton perdu : la journée n’est pas inscrite."
+  },
+  "pont": {
+   "titre": "Pont A3, rouage de tête",
+   "lignes": [
+    {
+     "g": "Frappé, net",
+     "d": "VII"
+    },
+    {
+     "g": "Meulé, sous le VII",
+     "d": "III",
+     "ton": "dette"
+    },
+    {
+     "g": "Vis à tête fendue",
+     "d": "quatre"
+    },
+    {
+     "g": "Compté au prix du neuf",
+     "d": "4 200 th",
+     "ton": "dette"
+    }
+   ],
+   "pied": "Lumière de côté."
+  },
+  "compte": {
+   "titre": "Ce qui est de fer",
+   "lignes": [
+    {
+     "g": "Bras gauche",
+     "d": "17 kg"
+    },
+    {
+     "g": "Jambe gauche",
+     "d": "13 kg"
+    },
+    {
+     "g": "Capot gauche",
+     "d": "8,5 kg"
+    },
+    {
+     "g": "Moitié gauche du masque",
+     "d": "4,5 kg"
+    },
+    {
+     "g": "Ossature, côté gauche",
+     "d": "13 kg"
+    },
+    {
+     "g": "Corps entier",
+     "d": "145 kg",
+     "ton": "note"
+    }
+   ],
+   "pied": "La petite additionne à voix basse."
+  },
+  "convocation": {
+   "titre": "Siège de Refonte",
+   "lignes": [
+    {
+     "g": "Salle des guichets",
+     "d": "F9, jour 10, 6 h"
+    },
+    {
+     "g": "Objet",
+     "d": "greffe sans plomb"
+    },
+    {
+     "g": "Matricule",
+     "d": "0417"
+    },
+    {
+     "g": "Injection à l'ouverture",
+     "d": "1 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Au-delà de 3 h 20",
+     "d": "renvoi, nouvelle injection",
+     "ton": "dette"
+    },
+    {
+     "g": "Vanne de nuque",
+     "d": "accessible",
+     "ton": "note"
+    }
+   ],
+   "pied": "Vous pouvez dire « autre »."
+  },
+  "recu_magasin": {
+   "titre": "Magasin des Pièces, reçu",
+   "lignes": [
+    {
+     "g": "Accumulateur 1,5 litre, plombé",
+     "d": "180 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Pose",
+     "d": "35 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Béquille de série",
+     "d": "22 th",
+     "ton": "dette"
+    },
+    {
+     "g": "Avoir reçu du métal",
+     "d": "240 th",
+     "ton": "gain"
+    },
+    {
+     "g": "Reste, non rendu",
+     "d": "3 th",
+     "ton": "note"
+    }
+   ],
+   "pied": "Avoir valable au seul Magasin."
+  },
+  "lecteuse": {
+   "titre": "Grande lecteuse, ligne du jour",
+   "lignes": [
+    {
+     "g": "IX-1147",
+     "d": "une journée",
+     "ton": "gain"
+    },
+    {
+     "g": "Matricule suivant"
+    }
+   ],
+   "pied": "Suivant."
+  }
+ },
+ "cartons": {
+  "ch1": [
+   "Le quart",
+   "F8, jour 13. 5 h 40. Saison des Purges."
+  ],
+  "ch2": [
+   "Soixante-deux",
+   "F8, jour 13. Six heures vingt."
+  ],
+  "ch3": [
+   "Cent quatre-vingts thermes",
+   "F8, jour 14. Huit heures."
+  ],
+  "ch4": [
+   "Ce que ça rapporte",
+   "F8, jour 16. Seize heures."
+  ],
+  "ch5": [
+   "Six heures",
+   "F8, jour 19. Deux heures."
+  ],
+  "ch6": [
+   "L’autre",
+   "F8, jour 20. Sept heures du soir."
+  ],
+  "ch7": [
+   "Le fer",
+   "F9, jour 2."
+  ],
+  "ch8": [
+   "Le toc",
+   "F9, jour 6. 5 h 40."
+  ],
+  "ch9": [
+   "Le Siège",
+   "F9, jour 10."
+  ],
+  "ch10": [
+   "La lance",
+   "F9, jour 13. Six heures."
+  ],
+  "ch10m": [
+   "La lance",
+   "F9, jour 13. Cinq heures."
+  ],
+  "an81": [
+   "An 81",
+   "Nef II, façade 3."
+  ],
+  "lendemain": [
+   "",
+   "Le lendemain."
+  ],
+  "fin_restitution": [
+   "Soixante-deux",
+   "F9, jour 14. Une journée inscrite à son matricule. Dette du 0417 : {dette} th."
+  ],
+  "fin_meule": [
+   "Le trait",
+   "F9, jour 14. Le trait est refait à soixante-deux. Dette du 0417 : {dette} th."
+  ]
+ },
+ "examens": {
+  "porte_foyer": {
+   "nom": "Porte du foyer",
+   "lignes": [
+    "Fonte, quarante-cinq sur soixante. Le bord est bleu de chauffe.",
+    "Devant, deux creux dans la dalle, côte à côte."
+   ]
+  },
+  "grille": {
+   "nom": "Grille à chaîne",
+   "lignes": [
+    "Le charbon avance d’un doigt à la fois.",
+    "Dans les angles, rien n’arrive. Les angles se font à la pelle."
+   ]
+  },
+  "goulotte": {
+   "nom": "Goulotte",
+   "lignes": [
+    "La tôle est martelée en creux à hauteur d’épaule.",
+    "Un coup : encore. Deux : stop. Trois : fuis."
+   ]
+  },
+  "tableau": {
+   "nom": "Tableau de quart",
+   "lignes": [
+    "Seize fentes, quinze jetons de laiton.",
+    "Un jeton de 91, rayé d’un trait, que personne n’a réclamé."
+   ]
+  },
+  "banc_cles": {
+   "nom": "Banc des clés",
+   "lignes": [
+    "Le dossier est poli à deux épaules.",
+    "Deux clés carrées pendent à une chaîne coupée et renouée."
+   ]
+  },
+  "perche": {
+   "nom": "Perche de soutier",
+   "lignes": [
+    "Trois mètres moins une longueur de main.",
+    "Le bout est noir sur un doigt, le reste luit."
+   ]
+  },
+  "mano_nef": {
+   "nom": "Manomètre de la nef",
+   "lignes": [
+    "Seize bars. Le rouge commence à seize.",
+    "La glace est essuyée en rond, au doigt."
+   ]
+  },
+  "charbon_mur": {
+   "nom": "Table de charbon",
+   "lignes": [
+    "Des rangées de chiffres à la craie, qui montent.",
+    "La dernière colonne est effacée et refaite."
+   ]
+  },
+  "affiche_chaudiere": {
+   "nom": "Affiche",
+   "lignes": [
+    "Seconde Chaudière. Travaux à l’an 96.",
+    "Un coin se décolle sur une autre affiche, datée de 89, même promesse."
+   ]
+  },
+  "burette_bord": {
+   "nom": "Burette sur le rebord",
+   "lignes": [
+    "Le col est essuyé au chiffon.",
+    "Une trace de pince à droite de la grille, toujours à la même place."
+   ],
+   "apres": {
+    "fin": [
+     "Le rebord est vide.",
+     "La trace à droite est recouverte d’une suie neuve."
+    ]
+   }
+  },
+  "trait": {
+   "nom": "Trait de craie",
+   "lignes": [
+    "Sur la bielle haute, à soixante-deux centimètres du sol.",
+    "Refait ce matin. Les vieux traits dessous, au pouce."
+   ],
+   "apres": {
+    "cuve": [
+     "La craie est à peine lisible sous la buée.",
+     "Personne ne l’a refaite."
+    ],
+    "seule": [
+     "Un trait neuf, à soixante-deux. Très droit.",
+     "Il a plu de la buée dessus et il a été refait."
+    ]
+   }
+  },
+  "tambours_poste": {
+   "nom": "Tambour aux fourreaux",
+   "lignes": [
+    "Soixante-quatre fourreaux, dix-huit plaques émaillées.",
+    "La tienne est rayée sur une vis."
+   ]
+  },
+  "lance": {
+   "nom": "Lance d’injection",
+   "lignes": [
+    "Le chariot court de soixante à cent quarante centimètres.",
+    "La butée basse est à vingt millimètres sous la craie."
+   ]
+  },
+  "miroir_poste": {
+   "nom": "Miroir",
+   "lignes": [
+    "Penché vers le trottoir.",
+    "On y voit la file, et le dos de celui qui arrive."
+   ]
+  },
+  "disque": {
+   "nom": "Ta coquille gauche",
+   "lignes": [
+    "À quatre-vingt-dix centimètres, un rond de métal clair.",
+    "De la largeur d’une petite coulée."
+   ],
+   "apres": {
+    "restitution_faite": [
+     "À droite, un disque mat.",
+     "La coquille polie est partie au poids."
+    ]
+   }
+  },
+  "tarif": {
+   "nom": "Plaque de tarif",
+   "lignes": [
+    "Injection 1 th. Caisse 2 th. Plus de huit à la file : + 0,2 th.",
+    "En bas, en plus petit : conditions, article 17."
+   ]
+  },
+  "jalousies": {
+   "nom": "Jalousies",
+   "lignes": [
+    "Lames de tôle, inégales.",
+    "Elles ferment de bas en haut quand la Capillaire tombe."
+   ]
+  },
+  "borne": {
+   "nom": "Borne de remontage",
+   "lignes": [
+    "La clé carrée de neuf pend à une chaîne.",
+    "Quarante tours pour trente heures, à la craie, sous la poignée."
+   ]
+  },
+  "vitrine_cuve": {
+   "nom": "Cuve plombée",
+   "lignes": [
+    "Un litre et demi. Acier riveté de six millimètres.",
+    "Étiquette : 180 th. Comptant."
+   ],
+   "apres": {
+    "cuve": [
+     "La place de la cuve est vide.",
+     "Une marque ronde sur la tôle, sans poussière."
+    ]
+   }
+  },
+  "casiers": {
+   "nom": "Casiers de réserve",
+   "lignes": [
+    "Étiquettes empilées sur les vieilles pièces jamais demandées.",
+    "Un casier de bras de série III, huilé, plombé."
+   ]
+  },
+  "balance_mag": {
+   "nom": "Balance du magasin",
+   "lignes": [
+    "Un fléau, des poids de fonte.",
+    "Le plus petit est poli d’un seul côté."
+   ]
+  },
+  "tole_piece": {
+   "nom": "Tôle neuve",
+   "lignes": [
+    "Rien n’est cloué là. Quatre trous de vis."
+   ],
+   "apres": {
+    "libre_fin": [
+     "« Pièce ancienne ? Rendez-la. 5 th le kilo. »",
+     "Les vis sont encore brillantes."
+    ]
+   }
+  },
+  "grille_guichet": {
+   "nom": "Grille du Guichet",
+   "lignes": [
+    "Douze guichets à grille, une tablette sous chacun.",
+    "Les tablettes sont creusées aux coins par les livrets empilés."
+   ]
+  },
+  "tarif_guichet": {
+   "nom": "Tôle du Guichet",
+   "lignes": [
+    "Contester : 2 th le quart d’heure.",
+    "Dix livrets sur la tablette : un seul dossier."
+   ]
+  },
+  "lecteuse_guichet": {
+   "nom": "Grande lecteuse",
+   "lignes": [
+    "Un rouleau denté avale les feuilles de cuivre.",
+    "Quand elle bourre, la journée n’est pas inscrite."
+   ]
+  },
+  "reclamations": {
+   "nom": "Porte « Réclamations »",
+   "lignes": [
+    "La porte dit Réclamations. La rue dit la cour.",
+    "Sous la plaque, le tarif sur émail."
+   ]
+  },
+  "comptoir": {
+   "nom": "Comptoir à gouttière",
+   "lignes": [
+    "Quatre mètres de laiton, une gouttière en pente vers la jarre.",
+    "Deux plages claires à hauteur de coudes."
+   ]
+  },
+  "jarre": {
+   "nom": "Jarre des fonds",
+   "lignes": [
+    "Elle boit ce qui coule.",
+    "Elle n’est jamais vide quand un certain insolvable doit passer."
+   ]
+  },
+  "ardoise": {
+   "nom": "Ardoise à dix clous",
+   "lignes": [
+    "Dix clous, un onzième scié au ras.",
+    "Une plaquette porte trois traits de craie et un nom rayé."
+   ]
+  },
+  "plaque_goutte": {
+   "nom": "Plaque à goutte",
+   "lignes": [
+    "Une goutte d’huile y grésille ou y fume.",
+    "Des étoiles brunes à bords durs : de l’huile coupée."
+   ]
+  },
+  "brasero_tav": {
+   "nom": "Brasero de salle",
+   "lignes": [
+    "Un seau de cinq kilos par jour, un therme et demi.",
+    "Les bancs sont tirés jusqu’à sa grille."
+   ]
+  },
+  "rail_burettes": {
+   "nom": "Rail des burettes",
+   "lignes": [
+    "Quarante places. Huit crochets vides.",
+    "Un crochet ganté d’un ruban de cuivre."
+   ]
+  },
+  "affiche_60": {
+   "nom": "Affiche",
+   "lignes": [
+    "PASSÉ 60 DEGRÉS, LA CASSE EST POUR VOUS.",
+    "La dernière ligne a été grattée et repeinte."
+   ]
+  },
+  "rail_greffe": {
+   "nom": "Rail circulaire",
+   "lignes": [
+    "Poli sur un quart de tour, facetté ailleurs.",
+    "Au bout pend un chariot à deux galets."
+   ]
+  },
+  "filetages": {
+   "nom": "Mur des filetages",
+   "lignes": [
+    "Deux cents vis rangées par pas.",
+    "Les pas de la série III et de la VII ne se croisent qu’une vis sur quatre-vingt-dix millimètres."
+   ]
+  },
+  "semelle": {
+   "nom": "Semelle de bronze",
+   "lignes": [
+    "Une semelle détachée d’une jambe droite.",
+    "Elle sert de gabarit à toutes les autres."
+   ]
+  },
+  "alc_banc": {
+   "nom": "Banc d’appui",
+   "lignes": [
+    "Deux creux : un large à droite, un étroit au milieu.",
+    "Il sert à deux, sur deux quarts."
+   ]
+  },
+  "alc_crochets": {
+   "nom": "Crochets d’épaules",
+   "lignes": [
+    "Les anciens, de douze millimètres, pendent à un clou, tordus.",
+    "Ceux-là sont de seize."
+   ]
+  },
+  "alc_volet": {
+   "nom": "Volet roulant",
+   "lignes": [
+    "Toile goudronnée doublée de laine de laitier.",
+    "Une pièce rivetée à hauteur de clé."
+   ]
+  },
+  "alc_bidon": {
+   "nom": "Bidon d’eau de tête",
+   "lignes": [
+    "Deux litres à robinet, pendu à un mètre quatre-vingt-quinze.",
+    "Du givre au bouchon."
+   ]
+  },
+  "alc_tole": {
+   "nom": "Tôle de quart",
+   "lignes": [
+    "« bidon gelé ». En dessous, d’une autre main : « rempli ».",
+    "Les lettres de la seconde main penchent à l’envers."
+   ]
+  },
+  "alc_cle": {
+   "nom": "Clé carrée de neuf",
+   "lignes": [
+    "Pendue au clou, la dent vers la cloison.",
+    "La dent est usée d’un seul côté."
+   ]
+  },
+  "alc_egouttoir": {
+   "nom": "Égouttoir",
+   "lignes": [
+    "Deux empreintes de sabots, l’une plus sombre.",
+    "La sombre est à gauche."
+   ]
+  },
+  "alc_bande": {
+   "nom": "Bande de cuivre",
+   "lignes": [
+    "La huitième voie, à part des sept autres.",
+    "Des trous au clou : une silhouette courte à deux cheminées inégales."
+   ],
+   "apres": {
+    "petite_oeil": [
+     "Un trou de plus que la semaine passée.",
+     "Il a été percé de travers, près de l’autre œil."
+    ]
+   }
+  },
+  "alc_couverture": {
+   "nom": "Couverture de laitier",
+   "lignes": [
+    "Rapiécée aux rivets de trois.",
+    "Le côté gauche est plus chaud que le droit."
+   ]
+  },
+  "crieur": {
+   "nom": "Le Crieur",
+   "lignes": [
+    "Un pavillon sur trépied. Il dit une nouvelle toutes les quatre secondes.",
+    "Une came saute. Il recommence la table de charbon."
+   ]
+  },
+  "horloge": {
+   "nom": "Horloge vivante",
+   "lignes": [
+    "Le cadran avance d’un cran sur chaque relève.",
+    "Il y a une marque sur le douze : le jour où elle s’est arrêtée."
+   ]
+  },
+  "fontaine": {
+   "nom": "Fontaine à huile",
+   "lignes": [
+    "Un robinet à quart de tour, un gobelet à chaîne.",
+    "0,4 th la burette, affiché sur la vasque."
+   ]
+  },
+  "oeil_rue": {
+   "nom": "Œil de rue",
+   "lignes": [
+    "Une lentille sur un bras, tournée vers le Magasin.",
+    "Sa buée est essuyée d’un seul côté."
+   ]
+  },
+  "timbre": {
+   "nom": "Timbre du carrefour",
+   "lignes": [
+    "Une cloche de fonte sous un abri.",
+    "Elle sonne les relèves : trois coups, puis douze."
+   ]
+  },
+  "plaque_rue": {
+   "nom": "Plaque de rue",
+   "lignes": [
+    "Rue des Chandeliers de Fer. Les lettres sont embouties.",
+    "La plaque de la Gueuse, à côté, est neuve et plus chère."
+   ]
+  },
+  "purge_kiosque": {
+   "nom": "Kiosque aux avis",
+   "lignes": [
+    "Des plans de coupure superposés.",
+    "Le dernier a l’encre encore grasse."
+   ],
+   "apres": {
+    "purge_faite": [
+     "Le plan du jour 19 est barré à la craie.",
+     "Un nouveau est déjà collé par-dessus."
+    ]
+   }
+  },
+  "artere": {
+   "nom": "Conduite de 600",
+   "lignes": [
+    "La tôle du manteau est tiède au toucher.",
+    "Une bride suinte et gèle au-dessus du pavé."
+   ]
+  },
+  "bouche_purge": {
+   "nom": "Bouche de purge",
+   "lignes": [
+    "Une grille à ras. Un filet d’air tiède monte.",
+    "Autour, la suie est lavée en cercle."
+   ]
+  },
+  "reverbere": {
+   "nom": "Réverbère",
+   "lignes": [
+    "Lampe à 110 volts, verre noirci.",
+    "Le pied porte un numéro de dynamo."
+   ]
+  },
+  "linge": {
+   "nom": "Linge de mailles",
+   "lignes": [
+    "Des chiffons de cotte sur un fil.",
+    "Ils ne sèchent que quand la conduite est chaude."
+   ]
+  },
+  "grue": {
+   "nom": "Grue du quai",
+   "lignes": [
+    "Une flèche, un crochet à émerillon.",
+    "Le câble est graissé sur les trois premiers mètres seulement."
+   ]
+  },
+  "peniche": {
+   "nom": "Péniche",
+   "lignes": [
+    "Elle monte le charbon de la Grise.",
+    "Sur son flanc, l’ancien tirant d’eau repeint plus bas."
+   ]
+  },
+  "tas_charbon": {
+   "nom": "Tas de houille",
+   "lignes": [
+    "Humide sur la face nord.",
+    "Une pelle plantée, le manche poli en deux places."
+   ]
+  },
+  "canal": {
+   "nom": "Le canal",
+   "lignes": [
+    "L’eau de la Grise fume à la sortie des condenseurs.",
+    "Ailleurs elle porte une peau de glace."
+   ]
+  },
+  "caisse_oct": {
+   "nom": "Caisse d’Octavie",
+   "lignes": [
+    "Une caisse de fer sous une toile.",
+    "Au fond, un cercle de graisse : un cylindre y a posé."
+   ],
+   "apres": {
+    "fin": [
+     "La caisse est retournée, vide.",
+     "Un collier de prise oublié sur le rebord."
+    ]
+   }
+  },
+  "garde_corps": {
+   "nom": "Garde-corps",
+   "lignes": [
+    "Tube riveté au pas de trois diamètres.",
+    "En face, sept cheminées. On n’en voit que six."
+   ]
+  },
+  "rail_aerien": {
+   "nom": "Rail aérien",
+   "lignes": [
+    "La rame passe au-dessus du puits.",
+    "La suie tombe en rond à chaque freinage."
+   ]
+  },
+  "presse_tole": {
+   "nom": "Tôle des Presses",
+   "lignes": [
+    "IMPASSE DU TIRANT. Niches 1 à 30.",
+    "La 14 a un volet doublé."
+   ]
+  },
+  "pastille": {
+   "nom": "La pastille de plomb",
+   "lignes": [
+    "Une marque ronde sur la grille, là où elle a rebondi deux fois.",
+    "Le fil est resté accroché à ton couvre-joint."
+   ]
+  }
+ }
+}

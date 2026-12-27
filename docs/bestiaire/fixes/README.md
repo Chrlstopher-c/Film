@@ -1,7 +1,7 @@
 # Fixes : ceux qui sont des lieux (BES-FIX)
 
 ## Rôle
-Les Fixes sont des Ouvrés conscients scellés dans la maçonnerie, où ils tiennent lieu de porte, d'horloge, d'ascenseur, d'orgue ou de fontaine (K-B09 : de 0,3 à 40 m, énergie prise au réseau). Ils ne peuvent ni fuir, ni se cacher, ni détourner le regard : tout ce qui passe devant eux s'inscrit quelque part dans leur mécanisme. Ils sont la mémoire des quartiers, leurs commères et, qu'ils le veuillent ou non, les registres que l'Huissier de chaleur vient lire.
+Les Fixes sont des Ouvrés conscients scellés dans la maçonnerie, où ils tiennent lieu de porte, d'horloge, d'ascenseur, d'orgue, de fontaine ou de caisse (K-B09 : de 0,3 à 40 m, énergie prise au réseau). Ils ne peuvent ni fuir, ni se cacher, ni détourner le regard : tout ce qui passe devant eux s'inscrit quelque part dans leur mécanisme. Ils sont la mémoire des quartiers, leurs commères et, qu'ils le veuillent ou non, les registres que l'Huissier de chaleur vient lire.
 
 Les [postiers](../../energie/poste-de-recharge/le-postier-vivant.md), qui sont aussi des Fixes, ont leur propre dossier.
 
@@ -60,6 +60,7 @@ flowchart LR
 | [Ascenseurs](ascenseurs.md) | BES-FIX-ASC | 40 m | 10,5 kW | qui monte, et avec qui |
 | [Orgues et crieurs](orgues-et-crieurs.md) | BES-FIX-ORGUE, BES-FIX-CRIEUR | 6 m et 5 m | 0,2 kW | les airs et les annonces |
 | [Fontaines à huile](fontaines-a-huile.md) | BES-FIX-FONT | 2,2 m | 0,2 kW thermiques | l'usure de chaque buveur |
+| [Caissière aux tubes](caissiere-aux-tubes.md) | BES-FIX-CAISSE | 5,6 m | 4 kW | chaque boulon payé |
 
 ## Ce que l'on voit et entend
 Une rue où les murs réagissent avant les passants : un volet de linteau qui s'entrouvre, une aiguille qui frémit, deux façades qui se parlent par-dessus une foule qui n'écoute pas. Sous le bruit des [tramways](../rouleurs/tramways.md), un fond de tic-tac à 2,5 Hz, des soufflets qui reprennent leur charge avant une phrase, le sifflement grêle des « s » dans les tubes. Aucun Fixe n'a de visage : on lit ses volets, ses aiguilles, ses purges (R-B05).

@@ -10,10 +10,7 @@
    2340
   ],
   "fiches": [
-   "docs/societe/factions/syndicat-des-bras.md",
-   "docs/travail/guildes.md",
-   "docs/bestiaire/main-d-oeuvre/bras-de-forge.md",
-   "docs/ville/architecture/toits-et-cheminees.md"
+   "docs/ville/interieurs/loge-des-bras.md"
   ],
   "brief": "Atelier de brides de la Fonderie. Le syndicat des Bras n'a pas de local : il se réunit ici parce que ses votants y sont vissés. Ombre chinoise : trois sheds inégaux, quatre boîtes d'esprit en laiton dans le froid, cheminée de 5 m, ventilateur, citerne, treuil ; une poutre-caisson rivetée de 15 m perce la façade à 6 m du sol et avance de 2,2 m sur la rue. Rez ouvert sur 9 x 5,4 m : cisaille à vapeur, volant de 3,2 m contre la baie, pignon de 14 et roue de 70 au module 20 (K-M01). Colonnes de fonte tous les 4 m, coursive en saillie de 90 cm, brique brûlée, minium. Vapeur : piquage sur la Veine, détendeur, cylindre, purge au caniveau. Poutre polie aux points de frappe. VISITABLE, 10 x 9 m. Ancres : poste metier='bras_de_forge' (trois), interactions 'frapper_poutre' et 'cles', accroche de pince à x −560, z 640. 120 000 triangles."
  },
@@ -28,10 +25,7 @@
    2300
   ],
   "fiches": [
-   "docs/societe/factions/culte-du-premier-moule.md",
-   "docs/croyances/culte-du-premier-moule.md",
-   "docs/techniques/metallurgie.md",
-   "docs/ville/architecture/toits-et-cheminees.md"
+   "docs/ville/interieurs/modelerie-du-premier-moule.md"
   ],
   "brief": "Modelerie où l'on trace les plaques-modèles ; le culte du Premier Moule y mesure ses lignées après 20 h. Elle ferme la rue des Cornues. Façade : deux demi-coquilles de moule en fonte de 9 m, dressées en saillie de 1,1 m et écartées de 1,6 m ; la porte P4 est dans la fente. Au-dessus, trois regards ronds de 700 mm en triangle, éclairés par l'étuve, visibles à 45 m. Toit : cheminée d'étuve de 23 m, lanterneau, silo à sable, goulotte vibrante, mitre, palan. Baie latérale : romaine à châssis, fléau de 6 m, contrepoids de 900 kg. Étuve à noyaux à la houille, buée de sable par trois évents. Fosse de moulage de 2,4 x 2,4 x 3,4 m à x −480, la conduite de la cave s'ouvre au fond. VISITABLE, 9 x 10 m, seuil de 12 cm. Ancres : douze assises, interactions 'mesurer', 'peser', 'descendre'. 115 000 triangles."
  },
@@ -46,10 +40,7 @@
    2300
   ],
   "fiches": [
-   "docs/societe/fonderie/hierarchie-et-services.md",
-   "docs/societe/fonderie/symboles-et-livrees.md",
-   "docs/politique/administration-et-formulaires.md",
-   "docs/communications/tubes-pneumatiques.md"
+   "docs/ville/interieurs/agence-des-matricules.md"
   ],
   "brief": "L'agence des Matricules : la Fonderie y classe le casier de chaque corps et reçoit les pochoirs. Angle est (+X) : tour ronde de verre armé et de fonte, Ø 4,2 m, haute de 18 m, en saillie de 90 cm, coiffée d'un cône de zinc. Dedans tourne un tambour vertical de 3 m : 24 couronnes de 48 tiroirs, 1 152 casiers de laiton, un tour en 96 s, roue de 160 dents et pignon de 16 au module 20 en pied. Un lecteur grimpe le long sur crémaillère et tend le bras au bon tiroir. Façade de carreaux ivoire, noire au-dessus du bras du laveur. Toit : cône, réservoir d'air des tubes, compresseur sous auvent, deux cheminées, ventilateur, treuil. Éventail de sept tubes de 60 suivis jusqu'aux guichets. VISITABLE, 11 x 8 x 4,8 m, trois guichets. Niche du guichetier à x 290. Ancres : file (dix), interactions 'pochoir', 'casier'. 125 000 triangles."
  },
@@ -64,10 +55,7 @@
    1700
   ],
   "fiches": [
-   "docs/travail/chomage-et-insolvabilite.md",
-   "docs/travail/cadences-et-horaires.md",
-   "docs/travail/cinquante-metiers.md",
-   "docs/ville/architecture/structures-et-passerelles.md"
+   "docs/ville/interieurs/fosse-aux-numeros.md"
   ],
   "brief": "Bureau de placement du quai, annexe de la fosse d'embauche des Presses, ouvert de 4 h 30 à 6 h. Halle en trois arcs de fonte de 22 m, ouverte sur le canal ; à 2 m derrière la façade, quatre gradins de 18 cm descendent vers un parterre où l'on tient debout. Au fond, tableau de 240 volets de tôle, numéros de 300 mm, mus par arbre à cames, chaînes et contrepoids de 600 kg dans une tour ajourée de 16 m. La chaire du contremaître pend d'un pont roulant : elle parcourt les rangs à 1,4 m des poitrines et lit les manomètres. Toit : pavillon de crieur de 2,2 m, lanterneau, tour des poids, treuil, trois hottes de brasero. Vapeur : treuil de 4 kW, échappement par colonne. Pilier plein de x −330 à −110. Sol usé en bandes, fond de salle presque neuf. Ancres : file (vingt-quatre), poste metier='contremaitre', interactions 'rang', 'ceder'. 110 000 triangles."
  },
@@ -82,10 +70,7 @@
    2520
   ],
   "fiches": [
-   "docs/societe/factions/insolvables.md",
-   "docs/travail/chomage-et-insolvabilite.md",
-   "docs/politique/revoltes-et-revolutions.md",
-   "docs/energie/charbon-eau-cendres/eau-et-adoucissement.md"
+   "docs/ville/interieurs/tour-tiede.md"
   ],
   "brief": "Tour de réfrigération des bains, habitée par une trentaine d'insolvables. Les bains y envoient 12 m³ d'eau à 42 °C par heure (local) : elle descend douze gradins de tôle, tiédit l'air, repart à 22 °C. Fût évasé de 25,2 m, ossature de fer en croix, persiennes tordues ; deux montants jumelés en façade, à x −240, portent le pylône du rail aérien. Au pied, pompe à balancier de 3 m, volant et biellette visibles, tuyau montant suivi jusqu'à la gouttière haute. Trente niches de 2 100 x 800 x 700 sur trois rangs, volets taillés dans des réclames, tabliers pendus, givre au vent. Brisures : cheminée évasée, gouttières, échelle, treuil, mât de lampe, coursive en saillie de 80 cm. L'occupant casse la glace des persiennes chaque nuit : c'est son loyer. Panache vers l'arrière. Entrée P3 sur la face +X, jamais en façade. VISITABLE au rez. Ancres : douze assises, interactions 'regle', 'remonter', 'glace'. 115 000 triangles."
  },
@@ -100,10 +85,7 @@
    1900
   ],
   "fiches": [
-   "docs/societe/factions/souffleurs.md",
-   "docs/ville/interieurs/atelier-clandestin-des-souffleurs.md",
-   "docs/energie/reseau-vapeur/comptage.md",
-   "docs/techniques/metallurgie.md"
+   "docs/ville/interieurs/soufflerie-de-laitier.md"
   ],
   "brief": "Fabrique légale de calorifuge, couverture d'une équipe de Souffleurs. Un cubilot de 5 m fond le laitier ; un jet de vapeur à 4 bar éclate la coulée en fibres dans une chambre bombée de tôle rivetée, ventre de 7 x 5 m en saillie de 1,2 m au-dessus de 3 m. Trois hublots de 500 : filet orange, tempête blanche, tambour collecteur de 3 m entraîné par un train de laiton. Toit : cubilot à mitre, trois manches filtrantes de 6 m qui se gonflent, cyclone, silo, treuil. À la potence, une balle de laine de 80 kg sert de signal : haute, le collier est ouvert ; au sol, un Vannier rôde. Le compteur légal passe 90 kg/h ; la prise cachée en vole 39, couverte par le bruit du jet. VISITABLE, 8 x 7 m : cardes, balles, mur pivotant sur un puits de 900. Interactions 'balle', 'mur', 'injection_cachee' ; cycles 'monte', 'descend'. 118 000 triangles."
  },
@@ -118,10 +100,7 @@
    1950
   ],
   "fiches": [
-   "docs/bestiaire/ordre-et-police/peloton-de-surveillance.md",
-   "docs/societe/lois-et-propagande/surveillance-mecanique.md",
-   "docs/bestiaire/ordre-et-police/oeil-de-rue.md",
-   "docs/societe/lois-et-propagande/code-de-la-chaleur.md"
+   "docs/ville/interieurs/poste-de-la-haie.md"
   ],
   "brief": "Le poste d'Ordre, bâti en 92 à côté de la tour tiède pour compter qui y entre. Six stalles sans porte, 950 x 2 300, entraxe 1 050, s'ouvrent côte à côte à x −178 à 347 : les membres du peloton s'y tiennent debout, couplés à un arbre mural de 24 mm à hauteur de taille, tourné par une machine à vapeur visible au pied de la tour pour garder leur huile fluide. Au-dessus, galerie blindée en saillie de 1,1 m sur consoles, meurtrières vitrées ; derrière, bobine de cuivre des mandats qu'un marteau ravive. À x −360, tour-lanterne de 19,5 m dans l'axe de la rue des Rivets, volet battant, came et tringles apparentes. Toit : six tuyères, la quatrième refaite en cuivre, réservoir, treuil, cloche, séchoir à volets. Tôle noire repeinte chaque fournée, seuil-bascule. Intérieur vu des stalles seulement. Ancres : poste metier='haie' (six), interaction 'fiche'. 105 000 triangles."
  },
@@ -136,9 +115,7 @@
    2000
   ],
   "fiches": [
-   "docs/politique/elections-et-corruption.md",
-   "docs/politique/gouverner-hautfourneau.md",
-   "docs/histoire/rachat-de-la-ville.md"
+   "docs/ville/interieurs/maison-de-la-grille.md"
   ],
   "brief": "Permanence d'un des 31 délégués de la Commune, celui de la grille dix-sept (local), indécis sur le traité de péage. Au rez, la vraie grille de fonte du premier foyer, 3 x 2,4 m, sert de porche en saillie de 70 cm. Au-dessus, balcon et baie de 4 x 4,5 m : quatre colonnes de verre de 2 m où l'on vote à la bille. Le toit porte la trémie de la compagnie, pyramide renversée de 3 m sur quatre poteaux, targette plombée et goulotte qui descend droit dans les colonnes. Élévateur à 60 godets sur la face +X, moteur 110 V, roues de 280 et 1 120 mm au module 8 : chaque matin il brasse les billes pour que la targette ne grippe pas. Toit : clocheton, cheminée, girouette de laiton, réservoir. Émail bleu ancien sous des plaques ivoire vissées. VISITABLE, 6 x 7 m. Ancres : interactions 'colonne', 'dent', six assises. 105 000 triangles."
  },

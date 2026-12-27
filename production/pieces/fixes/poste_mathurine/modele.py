@@ -8,8 +8,83 @@ demarrer('poste_mathurine', 'structure', tol=.075)
 BL, FN, FO, LA, LM = 'peinture_bleue', 'fer_noir', 'fonte', 'laiton', 'laiton_mat'
 
 # ---------------------------------------------------------------- outils locaux
+# Le poste porte 1 700 pièces pour 110 000 triangles : en mode jeu, les petites pièces perdent les chanfreins qu'on ne voit pas à 50 cm.
+import base as B_, meca as M_
+JEU = R['mode'] == 'jeu'; EC = 1.75 if JEU else 1.; ORD = []; COLLES = []
 def fin(t):                                   # finesse des cercles, zone par zone
-    R['tol'] = t
+    R['tol'] = t*EC*(1 if JEU else .12)
+_lies, _arr, _barre, _plaque, _boite = B_.lies, B_.arrondir, B_.barre, B_.plaque, B_.boite
+def lies(o, mat=None): ORD.append(o); return _lies(o, mat)
+B_.lies = lies
+if JEU:
+    def arrondir(pts, b=.05, s=None, ferme=False):
+        """profil : ne casse que les arêtes saillantes ; un creux reste vif"""
+        if ferme or b > .6: return _arr(pts, b, s or (1 if b < 1 else 2), ferme)
+        so = sum((p[0]+q[0])*(q[1]-p[1]) for p, q in zip(pts, pts[1:])); so = 1 if so >= 0 else -1; out = [pts[0]]
+        for a, c, d in zip(pts, pts[1:], pts[2:]):
+            u = np.subtract(a, c); w = np.subtract(d, c); lu, lw = np.linalg.norm(u), np.linalg.norm(w)
+            if lu < 1e-9 or lw < 1e-9: continue
+            cr = (-u[0]*w[1]+u[1]*w[0])*so/lu/lw; k = min(b, lu*.45, lw*.45)
+            if cr > .5 and k > .07: out += [tuple(c+u/lu*k), tuple(c+w/lw*k)]
+            else: out.append(tuple(c))
+        return out+[pts[-1]]
+    def barre(nom, a, b, r, mat, bv=.04, n=None):
+        a, b = V3(a), V3(b); L = (b-a).length; n = min(n or 99, seg(r)); c = min(bv, r*.3); o = tour(nom, [(0, 0), (r, 0), (r, L), (0, L)] if r < 1.4 else [(0, 0), (r-c*2, 0), (r, c*2), (r, L-c*2), (r-c*2, L), (0, L)], repere(a, b-a), mat, n); o['lisse'] = 64.; return o
+    def plaque(nom, contours, ep, Mx, mat, biseau=.05): return _plaque(nom, contours, ep, Mx, mat, 0. if biseau < .1 or sum(map(len, contours)) > 44 else biseau)
+    def boite(nom, centre, dims, mat, biseau=.1, Mx=None, sans=''):
+        if biseau > .1 and max(dims) > 3.4 and not sans: return _boite(nom, centre, dims, mat, biseau, Mx, sans)
+        h = np.array(dims, float)/2; V = [(x*h[0], y*h[1], z*h[2]) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]; Fc = {'-x': (0, 1, 3, 2), '+x': (4, 6, 7, 5), '-y': (0, 4, 5, 1), '+y': (2, 3, 7, 6), '-z': (0, 2, 6, 4), '+z': (1, 5, 7, 3)}
+        o = maillage(nom, V, [q for k, q in Fc.items() if k not in sans], mat); C = Matrix.Translation(V3(centre)); o.matrix_world = Mx@C if Mx is not None else C; return o
+    def rivets(P, N, r, mat='bronze', h=.6, nom='Rivets'):
+        a = np.arange(6)*math.pi/3; B = np.array([(r*1.02*math.cos(t), r*1.02*math.sin(t), -r*.3) for t in a]+[(r*.72*math.cos(t), r*.72*math.sin(t), r*.45) for t in a]+[(0, 0, r*.62)]); Fq = [[i, (i+1) % 6, 6+(i+1) % 6, 6+i] for i in range(6)]+[[6+i, 6+(i+1) % 6, 12] for i in range(6)]; VV, FF = [], []
+        for p, d in zip(P, N): Q = np.array(V3(d).to_track_quat('Z', 'Y').to_matrix()); FF += [[k+13*len(VV) for k in q] for q in Fq]; VV.append(B@Q.T+np.array(p))
+        return maillage(nom, np.concatenate(VV), FF, mat, lisse=80.)
+    def rivets_ligne(a, b, n, pas, r, mat='bronze'): a, b = V3(a), V3(b); k = max(2, int(round((b-a).length/pas))+1); return rivets([a.lerp(b, t) for t in np.linspace(0, 1, k)], [n]*k, r, mat)
+    def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
+        F = repere(p, n, (p[0]*7+p[2]*13) % 3.1); w = rondelle and r >= .38; h = r*.25 if w else -r*.25
+        if w: tour('Rondelle', [(r*1.55, -r*.15), (r*1.45, r*.28), (0, r*.28)], F, 'fer_noir', 8)
+        if tete == 'carree': tour('Vis', [(r*1.25, h), (r*1.2, r*1.05), (0, r*1.25)], F, mat, 4)
+        else:
+            n_ = len(ORD); tour('Vis', [(r*1.15, h), (r*.95, r*.7), (0, r*.9)], F, mat, 6); None
+            if r >= .3: maillage('Fente', [(-r*.9, -r*.13, r*.93), (r*.9, -r*.13, r*.93), (r*.9, r*.13, r*.93), (-r*.9, r*.13, r*.93)], [(0, 1, 2, 3)], 'trou').matrix_world = F; COLLES.append(ORD[n_:])
+    def graisseur(p, n, r=.45): tour('Graisseur', [(r*.5, -.2-r*.3), (r*.5, r*.6), (r, r*.7), (r*1.05, r*2.3), (0, r*2.8)], repere(p, n), 'laiton', 6)
+    def _dents(m, z, trou=0., bras=0, moyeu=0., jante=0., **k):
+        """denture droite à quatre points par dent, assez fine pour un module de 4 mm"""
+        rp = m*z/2; ra = rp+m; rr = rp-1.16*m; g = math.pi/z; L = [[(rr*math.cos(c+q), rr*math.sin(c+q)) if h == 0 else (ra*math.cos(c+q), ra*math.sin(c+q)) for i in range(z) for c in [2*g*i] for h, q in ((0, -g*.68), (1, -g*.27), (1, g*.27), (0, g*.68))]]
+        if trou: L.append(cercle(0, 0, trou*(.5 if m < .2 else 1), 10))
+        if bras:
+            ro = jante or rr-2.2*m; ri = moyeu or max(trou*2.4, rp*.2); w = .07*rp+.25*m
+            for i in range(bras): a0 = 2*np.pi*i/bras; a1 = a0+2*np.pi/bras; L.append([(ro*math.cos(a), ro*math.sin(a)) for a in np.linspace(a0+w/ro, a1-w/ro, 5)]+[(ri*math.cos(a), ri*math.sin(a)) for a in np.linspace(a1-min(w/ri, .9*np.pi/bras), a0+min(w/ri, .9*np.pi/bras), 2)])
+        return L
+    M_._developpante = lambda m, z, **k: _dents(m, z, **{a: b for a, b in k.items() if a in ('trou', 'bras', 'moyeu', 'jante')})
+    def ressort(p, q, rayon, r, n, mat='acier'): p, q = V3(p), V3(q); F = repere(p, q-p); L = (q-p).length; return tuyau('Ressort', [F@V3((rayon*math.cos(t), rayon*math.sin(t), L*t/(2*np.pi*n))) for t in np.linspace(0, 2*np.pi*n, int(n*7))], r, mat, lisse=False, n=3)
+    for k_ in ('arrondir', 'barre', 'plaque', 'boite', 'rivets', 'rivets_ligne', 'vis', 'graisseur', 'ressort'): setattr(M_, k_, globals()[k_]); setattr(B_, k_, globals()[k_])
+class colle:
+    """with colle(): peinture, gravure et émail ne font qu'une pièce avec ce qui les porte (la première créée dans le bloc)"""
+    def __enter__(s): s.n = len(ORD)
+    def __exit__(s, *a): COLLES.append(ORD[s.n:])
+_cadran, _ampoule = cadran, lampe_ampoule
+def cadran(Mx, r, *a, **k):
+    with colle(): tour('Fond_cadran', [(0, 0), (r*1.06, 0), (r*1.06, r*.1)], Mx, LM, 16); _cadran(Mx, r, *a, **k)
+def lampe_ampoule(*a, **k):
+    with colle(): _ampoule(*a, **k)
+def souder():
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pris_d = set(); mort = []
+    for g in COLLES:
+        g = [o for o in g if o.name not in pris_d]; g = [o for o in g if os_de(o) == os_de(g[0])] if g else g
+        if len(g) < 2: continue
+        inv = g[0].matrix_world.inverted(); V, Fc, mi, mats, uv = [], [], [], [], []
+        for o in g:
+            pris_d.add(o.name); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg); T = inv@o.matrix_world; n = len(V); V += [tuple(T@v.co) for v in me.vertices]; m = o.data.materials[0]; mats.append(m) if m not in mats else None; fl_ = T.determinant() < 0; u = me.uv_layers.get('UV')
+            for p in me.polygons:
+                L = list(p.loop_indices); L = L[::-1] if fl_ else L; Fc.append([me.loops[i].vertex_index+n for i in L]); mi.append(mats.index(m)); 
+                if u: uv += [tuple(u.data[i].uv) for i in L]
+                else: k = max(range(3), key=lambda c: abs((T.to_3x3()@p.normal)[c])); q = [c for c in range(3) if c != k]; uv += [(V[i][q[0]]*.01, V[i][q[1]]*.01) for i in Fc[-1]]
+            bpy.data.meshes.remove(me)
+        a = g[0]; me = bpy.data.meshes.new(a.name); me.from_pydata(V, [], Fc); [me.materials.append(m) for m in mats]; me.polygons.foreach_set('material_index', mi); me.shade_smooth()
+        me.uv_layers.new(name='UV').data.foreach_set('uv', np.array(uv, 'f4').ravel())
+        o = bpy.data.objects.new(a.name+'_', me); bpy.context.scene.collection.objects.link(o); o['lisse'] = a.get('lisse', 50.); o.parent = a.parent; o.matrix_parent_inverse = a.matrix_parent_inverse.copy(); o.matrix_basis = a.matrix_basis.copy(); mort += g
+    for o in mort: bpy.data.objects.remove(o)
 def face(y, x=0, z=0): return base3((x, y, z), UX, -UY)              # x local = X, y local = Z, normale vers la rue
 def flanc(x, s, y=0, z=0): return base3((x, y, z), UY*s, UX*s)       # normale vers s*X, y local = Z
 def rect(x0, x1, z0, z1): return [(x1, z1), (x0, z1), (x0, z0), (x1, z0)]
@@ -17,8 +92,10 @@ def bx(nom, x, y, z, mat, b=.3): return boite(nom, ((x[0]+x[1])/2, (y[0]+y[1])/2
 def txt(s, F, h, mat='encre'):
     o = texte(s, F, h, mat, 0); o.data.resolution_u = 1; return o
 def pid(p, n, lignes, w, h, mat=LM, haut=UZ, enc='encre', vs=True):
-    F = base3(p, V3(haut).cross(V3(n)), n); plaque('Plaque_id', [rectangle(w, h)], .24, F, mat, .06); k = len(lignes)
-    for i, (t, s) in enumerate(lignes): txt(t, F@Matrix.Translation((0, h*(.5-(i+.5)/k)*.84, .135)), s, enc)
+    F = base3(p, V3(haut).cross(V3(n)), n); k = len(lignes)
+    with colle():
+        plaque('Plaque_id', [rectangle(w, h)], .24, F, mat, .06)
+        for i, (t, s) in enumerate(lignes): txt(t, F@Matrix.Translation((0, h*(.5-(i+.5)/k)*.84, .135)), s, enc)
     if vs:
         for sx in (-1, 1): vis(F@V3((sx*(w/2-.5), 0, .1)), n, .22, tete='fendue', rondelle=False)
 def cadre(x0, x1, z0, z1, w, y, mat=LA, ep=1., pas=5., r=.42, riv='bronze'):
@@ -39,9 +116,9 @@ for s in (-1, 1):
     for y in (2, 66): x = -76 if s < 0 else 76; barre('Tirant', (x, y, 19), (x, y, 26), 1.2, 'acier'); vis((x, y, 20.3), UZ, 1.9, 'acier')
 bx('Seuil', (-34.2, 32.2), (-3, 1), (0, 21), FO, .5); bx('Fond_de_fosse', (-34.2, 32.2), (1, 71), (0, 5), FO, .3)
 rl((-31, -3, 18.4), (29, -3, 18.4), -UY, 6)
-bx('Tole_de_fond', (-79.5, 79.5), (69.6, 70.8), (20, 188), 'tole_rouillee', .2)
+bx('Tole_de_fond', (-79.5, 79.5), (69.6, 70.8), (20, 188), 'tole', .2)
 for x in (-79, -34, 34, 79): bx('Montant_arriere', (x-1.5, x+1.5), (66.5, 70), (20, 187), FO, .3)
-for z in (62, 104, 146): bx('Lisse_arriere', (-79, 79), (70.6, 72), (z-2, z+2), FO, .3)
+for z in (62, 104, 146): bx('Lisse_interieure', (34, 79), (67.6, 70), (z-1.6, z+1.6), FO, .3); rl((37, 67.6, z), (76, 67.6, z), -UY, 7, .6); bx('Lisse_arriere', (-79, 79), (70.6, 72), (z-2, z+2), FO, .3)
 # --- caisson gauche, fermé
 FL = -4.   # plan de façade du caisson gauche
 plaque('Facade_gauche', [rect(-80, -34, 20, 186), rect(-76.5, -38.5, 113.5, 150.5), rect(-71, -45, 25.5, 44.5), rect(-65.5, -46.5, 101, 107)], 1.6, face(FL+.8), BL, .2)
@@ -51,12 +128,13 @@ for y in (17, 52):                          # nervures de fonte et porte du flan
 for z in (24, 110, 182): bx('Traverse_flanc', (-81.2, -79.8), (-2, 69), (z-1.8, z+1.8), FO, .5); rl((-81.2, 0, z), (-81.2, 67, z), -UX, 6)
 F = flanc(-80.2, -1); plaque('Porte_flanc', [rectangle(29, 74, 2, -34.5, 67)], 1.4, F, BL, .4)
 for z in (38, 96): bx('Penture', (-82.2, -80.6), (19, 37), (z-1.4, z+1.4), FN, .3); barre('Gond', (-81.6, 18.6, z-3), (-81.6, 18.6, z+3), 1., 'acier'); vis((-82.1, 34, z), -UX, .5)
-tour('Serrure', arrondir([(2.2, 0), (2.2, .8), (1.3, 1.2), (0, 1.2)], .2), repere((-80.9, 46, 67), -UX), LA); bx('Trou_de_cle', (-82.2, -82.05), (45.8, 46.2), (66, 68), 'trou', .02)
+tour('Serrure', arrondir([(2.2, 0), (2.2, .8), (1.3, 1.2), (0, 1.2)], .2), repere((-80.7, 46, 67), -UX), LA); bx('Trou_de_cle', (-82, -81.85), (45.8, 46.2), (66, 68), 'trou', .02)
 # --- bandeau central gauche
 plaque('Bandeau_central', [rect(-34.4, -19.4, 21, 186)], 1.4, face(-.7), BL, .2); bx('Rive_noria', (-20.6, -18.8), (-1, 30), (21, 186), FO, .3)
 # --- cage droite : montants, voile haut, plancher
 for x in (34, 77.6): bx('Montant_cage', (x-2.4, x+2.4), (-4, 1.6), (20, 187), FO, .5)
-bx('Montant_cage_arriere', (75.2, 80), (64, 70), (20, 187), FO, .5); bx('Tole_plancher', (33, 80), (-2, 70), (20, 21.4), 'plaque_sol', .2)
+bx('Montant_cage_arriere', (75.2, 80), (64, 70), (20, 187), FO, .5); plaque('Tole_refaite', [arrondir([(46.5, 107), (72, 106), (71.4, 139), (47, 140)], 1.5, 1, True)], .8, face(69.3), 'tole_rouillee', .1); rivets([(x, 68.9, z) for x, z in ((48, 109), (59, 108.4), (70.4, 108), (70, 123), (69.8, 137), (59, 138), (48.4, 138.4), (48.2, 124))], [-UY]*8, .6, 'acier')
+bx('Tole_plancher', (33, 80), (-2, 70), (20, 21.4), 'plaque_sol', .2)
 plaque('Voile_haut', [arrondir([(80, 186), (31.6, 186), (31.6, 156), (40, 156), (47, 163), (65, 163), (72, 156), (80, 156)], 2, 3, True)], 1.4, face(-3.6), BL, .2)
 plaque('Voile_flanc', [arrondir([(70, 186), (-3, 186), (-3, 160), (8, 166), (58, 166), (70, 160)], 2, 3, True)], 1.4, flanc(79.4, 1), BL, .2)
 for a, b in (((79, 1, 22), (79, 66, 98)), ((79, 66, 22), (79, 1, 98))): barre('Croix', a, b, 1., FN, n=8)
@@ -69,21 +147,22 @@ bx('Toit_gauche', (-80, -30), (FL, 71), (186, 190.2), FO, .3); bx('Toit_droit', 
 JX = ((-42, -10), (10, 42)); JZ = (193.5, 211.5)
 lt = arrondir([(63, 189), (52, 206), (52, 217), (19, 217), (14, 213.6), (-14, 213.6), (-19, 217), (-52, 217), (-52, 206), (-63, 189)], 1.4, 2, True)
 plaque('Linteau_avant', [lt]+[rect(a, b, *JZ) for a, b in JX], 2., face(-1), BL, .3); plaque('Linteau_arriere', [lt], 1.6, face(64), FO, .3)
-for s in (-1, 1): plaque('Linteau_flanc', [[(-63.5, 27), (.2, 27), (.2, 0), (-63.5, 0)] if 0 else rect(-64, 0, 205.6, 217)], 1.6, flanc(s*51.4, 1 if s > 0 else -1) if s > 0 else flanc(s*51.4, -1)@Matrix.Translation((64, 0, 0)), BL, .2) if s < 0 else plaque('Linteau_flanc', [rect(0, 64, 205.6, 217)], 1.6, flanc(51.4, 1), BL, .2)
-for s in (-1, 1): boite('Linteau_epaule', (s*57.6, 31.5, 197.5), (1.6, 64, 20.6), BL, .3, Matrix.Translation((s*57.6, 0, 197.5))@Matrix.Rotation(-s*math.radians(32.9), 4, 'Y')@Matrix.Translation((-s*57.6, 0, -197.5)))
+for s in (-1, 1):
+    boite('Linteau_flanc', (s*51.4, 31.8, 211.2), (1.6, 64.6, 11.6), BL, .3)
+    boite('Linteau_epaule', (0, 0, 0), (64, 20.6, 1.5), BL, .3, base3((s*57., 31.5, 197.4), UY, (17*s, 0, 11.4)))
 for a, b in JX: cadre(a, b, *JZ, 2.2, -2.3, LA, .9, 5.4)
 
 # ================================================================ 2. JALOUSIES
 JAL = []
 for k, (a, b) in enumerate(JX):
-    bx('Fond_jalousie', (a-.5, b+.5), (4.6, 5.4), (JZ[0]-.5, JZ[1]+.5), 'lueur', .05)['intensite'] = .32; bx('Caisson_jal', (a-.5, b+.5), (5.2, 9), (JZ[0]-1, JZ[1]+1), FO, .1)
+    bx('Fond_jalousie', (a-.5, b+.5), (4.6, 5.4), (JZ[0]-.5, JZ[1]+.5), 'lueur', .05)['intensite'] = .75; bx('Caisson_jal', (a-.5, b+.5), (5.2, 9), (JZ[0]-1, JZ[1]+1), FO, .1)
     for z in (JZ[0]-.6, JZ[1]+.6): bx('Joue_jal', (a-1, b+1), (-1, 6), (z-.5, z+.5), FO, .05)
     for i in range(5):
         z = JZ[0]+1.9+i*3.55; p = pivot(f'jalousie_{k}{i}', ((a+b)/2, -.6, z)); JAL.append(p)
         with pris(p):
             Fz = Matrix.Translation((0, -.6, z))@Matrix.Rotation(math.radians(42), 4, 'X'); boite('Lame', ((a+b)/2, 0, 0), (b-a-.5, 3.7, .42), LA if not (k == 1 and i == 1) else 'tole_rouillee', .1, Fz); barre('Axe_lame', (a-.5, -.6, z), (b+.5, -.6, z), .34, 'acier', n=6)
     xt = b-3 if k == 0 else a+3; tr = pivot(f'tringle_jal_{k}', (xt, -3, 202.5)); JAL.append(tr)
-    with pris(tr): barre('Tringle_jal', (xt, -2.5, JZ[0]+.6), (xt, -2.5, JZ[1]-1), .32, 'acier_poli', n=6)
+    with pris(tr): barre('Tringle_jal', (xt, -1.9, JZ[0]+.6), (xt, -1.9, JZ[1]-1), .32, 'acier_poli', n=6)
 
 # ================================================================ 3. NORIA
 Rn = 7/2/math.sin(math.pi/16); Y0, ZB, ZH = 35.2, 43., 155.; Lb = ZH-ZB; La = math.pi*Rn; PER = 2*(Lb+La); PM = PER/48; XC = 16.
@@ -99,8 +178,8 @@ S0 = 62-2*4*PM; ZC = 96.; BERC = []; LIENS = []; CAS = 4*PM
 def caisse(c, num, neuve=False):
     """caisse nickel-fer 33 x 23 x 14, contacts côté rue, poignée et oreilles côté noria"""
     x, y, z = c; m = 'tole' if not neuve else FN; boite('Caisse', (x, y, z), (22.6, 32.6, 13.6), m, .35)
-    for sx in (-1, 1): boite('Corniere', (x+sx*10.8, y-16, z), (1.7, 1.2, 13.9), FN, .15); boite('Oreille', (x+sx*9.6, y+17.2, z), (1.6, 2.6, 3), 'acier', .2); boite('Lame_contact', (x+sx*4, y-17, z+3.6), (1.3, 2, 3.2), 'bronze', .15)
-    boite('Porcelaine', (x, y-16.4, z+3.6), (13, .7, 4.4), 'porcelaine', .2); boite('Email_serie', (x, y-16.4, z-3.2), (11, .5, 3.6), 'email_blanc', .1); txt(num, face(y-16.68, x, z-3.2), 2.2)
+    for sx in (-1, 1): boite('Corniere', (x+sx*10.8, y-16, z), (1.7, 1.2, 13.9), FN, 0); boite('Oreille', (x+sx*9.6, y+17.2, z), (1.6, 2.6, 3), 'acier', .2); boite('Lame_contact', (x+sx*4, y-17, z+3.6), (1.3, 2, 3.2), 'bronze', .15)
+    boite('Porcelaine', (x, y-16.4, z+3.6), (13, .7, 4.4), 'porcelaine', .2); COL_ = len(ORD); boite('Email_serie', (x, y-16.4, z-3.2), (11, .5, 3.6), 'email_blanc', .1); txt(num, face(y-16.68, x, z-3.2), 2.2); COLLES.append(ORD[COL_:])
     tuyau('Poignee', [(x-4.5, y+16, z), (x-4.5, y+18.8, z), (x+4.5, y+18.8, z), (x+4.5, y+16, z)], .55, LA, lisse=False, n=6)
 with_num = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 fin(.12); caisses = {}
@@ -108,10 +187,10 @@ for k in range(12):
     s = S0+k*CAS; q = boucle_(s); p = pivot(f'berceau_{k}', q); BERC.append((p, s))
     with pris(p):
         for sx in (-1, 1):
-            F = flanc(sx*12.35, 1, q.y, q.z); plaque('Joue_berceau', [[(17, 1.6), (2.2, 2.2), (-2.2, 2.2), (-17, 1.6), (-17, -17.6), (17, -17.6)], [(14.8, -1.2), (-14.8, -1.2), (-14.8, -14.6), (14.8, -14.6)]], .5, F, FN, .08); barre('Tourillon_berceau', (sx*12, q.y, q.z), (sx*XC, q.y, q.z), 1., 'acier', n=8); boite('Rail_berceau', (sx*9, q.y, q.z-16.5), (1.6, 34, 1.4), 'acier_poli', .15)
-        for y in (-16, 16): boite('Traverse_berceau', (0, q.y+y, q.z-17.4), (25, 1.8, 1.), FN, .15)
-        D = face(q.y-16.6, 7.4, q.z-17.6); tour('Minuterie', [(2.5, -.6), (2.5, .2), (2.2, .35), (0, .35)], D, 'email_blanc', 12); g = np.radians(np.linspace(0, 180, 7)); maillage('Rouge', [(2.1*math.cos(t), 2.1*math.sin(t), .38) for t in g], [list(range(7))], 'encre_rouge').matrix_world = D@Matrix.Rotation(rnd.uniform(0, 6), 4, 'Z')
-        txt(with_num[k], face(q.y-16.95, -7.4, q.z-17.5), 1.7, 'email_blanc')
+            F = flanc(sx*12.35, 1, q.y, q.z); plaque('Joue_berceau', [[(17, 1.6), (2.2, 2.2), (-2.2, 2.2), (-17, 1.6), (-17, -17.6), (17, -17.6)], [(14.8, -1.2), (-14.8, -1.2), (-14.8, -14.6), (14.8, -14.6)]], .5, F, FN, .08); barre('Tourillon_berceau', (sx*12, q.y, q.z), (sx*XC, q.y, q.z), 1., 'acier', n=8); boite('Rail_berceau', (sx*9, q.y, q.z-16.5), (1.6, 34, 1.4), 'acier_poli', 0)
+        boite('Traverse_berceau', (0, q.y+16, q.z-17.4), (25, 1.8, 1.), FN, 0)
+        with colle(): boite('Traverse_berceau', (0, q.y-16, q.z-17.4), (25, 1.8, 2.2), FN, 0); txt(with_num[k], face(q.y-16.95, -7.4, q.z-17.4), 1.7, 'email_blanc')
+        D = face(q.y-16.6, 7.4, q.z-17.6); COL_ = len(ORD); tour('Minuterie', [(2.5, -.6), (2.5, .3), (0, .35)], D, 'email_blanc', 12); g = np.radians(np.linspace(0, 180, 7)); maillage('Rouge', [(2.1*math.cos(t), 2.1*math.sin(t), .38) for t in g], [list(range(7))], 'encre_rouge').matrix_world = D@Matrix.Rotation(rnd.uniform(0, 6), 4, 'Z'); COLLES.append(ORD[COL_:])
         if k not in (2, 3): caisse((0, q.y, q.z-9), f'{rnd.randint(1000, 9899)}', k in (5, 9))
 cB = boucle_(S0+3*CAS); cA = boucle_(S0+2*CAS); CB = pivot('caisse_chargee', cB)
 with pris(CB): caisse((0, cB.y, cB.z-9), '4471')
@@ -119,13 +198,13 @@ CX = V3((-57, 40, 62)); CC = pivot('caisse_morte', CX)          # rangée au fon
 with pris(CC): caisse(tuple(CX), '0893', True)
 bx('Etagere', (-79, -35), (22, 58), (53.5, 55.4), FN, .2)
 def maillons(ids):
-    V, Fc, V2, F2 = [], [], [], []; c = [(-.2*7, -.8), (.0, -1.5), (3.5, -1.05), (7, -1.5), (8.4, -.8), (8.4, .8), (7, 1.5), (3.5, 1.05), (0, 1.5), (-1.4, .8)]; k = len(c)
+    V, Fc, V2, F2 = [], [], [], []; c = [(-1.3, 0), (-.3, -1.45), (3.5, -1.), (7.3, -1.45), (8.3, 0), (7.3, 1.45), (3.5, 1.), (-.3, 1.45)]; k = len(c)
     for i in ids:
         a, b = boucle_(S0+i*PM), boucle_(S0+(i+1)*PM); o = .75 if i % 2 else .45
         for sx in (-1, 1):
             for e in (-1, 1):
                 Mx = np.array(base3(a+UX*(sx*XC+e*o), b-a, UX)); v = np.array([(x, y, z) for z in (-.13, .13) for x, y in c]); n = len(V)*2*k; V.append(v@Mx[:3,:3].T+Mx[:3,3]); Fc += [[n+j for j in range(k-1, -1, -1)], [n+k+j for j in range(k)]]+[[n+j, n+(j+1) % k, n+k+(j+1) % k, n+k+j] for j in range(k)]
-            n = len(V2)*12; q = a+UX*sx*XC; V2.append(np.array([(q.x+h, q.y+1.15*math.cos(t), q.z+1.15*math.sin(t)) for h in (-1., 1.) for t in np.arange(6)*math.pi/3])); F2 += [[n+j, n+(j+1) % 6, n+6+(j+1) % 6, n+6+j] for j in range(6)]+[[n+j for j in range(5, -1, -1)], [n+6+j for j in range(6)]]
+            n = len(V2)*12; q = a+UX*sx*XC; V2.append(np.array([(q.x+h, q.y+1.15*math.cos(t), q.z+1.15*math.sin(t)) for h in (-1., 1.) for t in np.arange(6)*math.pi/3])); F2 += [[n+j, n+(j+1) % 6, n+6+(j+1) % 6, n+6+j] for j in range(6)]
     maillage('Chaine_noria', np.concatenate(V), Fc, FN); maillage('Rouleaux_noria', np.concatenate(V2), F2, 'acier_poli')
 av_, ar_ = [], []
 for i in range(48):
@@ -178,7 +257,7 @@ fin(.05)
 S = V3((65, 49.1, 88)); L1 = 42.; rk = 22.; K = S+V3((0, -rk, -math.sqrt(L1*L1-rk*rk))); rw = 50.; W = V3((65, S.y-rw, K.z+math.sqrt(L1*L1-(rw-rk)**2))); LT = 16.; ZL = 118.; MB = V3((10, -30, ZL))
 for x in (54, 75): barre('Colonne', (x, 60, 21), (x, 60, 172), 2., 'acier_poli', n=14); [tour('Embase', arrondir([(3.6, 0), (3.6, 2), (2.6, 3), (2, 3)], .3), repere((x, 60, z), UZ*q), FO) for z, q in ((21, 1), (172, -1))]
 bx('Sommier_haut', (50, 79), (56, 70), (171.6, 176), FO, .5); barre('Vis_chariot', (64.5, 62, 22), (64.5, 62, 176), 1.2, 'acier'); k_ = int(140/1.6)
-tuyau('Filet', [(64.5+1.3*math.cos(t), 62+1.3*math.sin(t), 26+t/(2*math.pi)*3.2) for t in np.linspace(0, 2*math.pi*45, 45*7)], .22, 'acier_poli', lisse=False, n=4)
+tuyau('Filet', [(64.5+1.3*math.cos(t), 62+1.3*math.sin(t), 26+t/(2*math.pi)*3.2) for t in np.linspace(0, 2*math.pi*45, 45*5)], .24, 'acier_poli', lisse=False, n=3)
 tour('Moteur_chariot', arrondir([(0, 0), (4.6, 0), (4.6, 1), (4, 1.4), (4, 8.4), (4.6, 8.8), (4.6, 9.6), (3, 10), (0, 10)], .3), repere((64.5, 61, 175.6), UZ), LM)
 CH = pivot('chariot', S)
 with pris(CH):
@@ -211,8 +290,8 @@ with pris(LN):
     tour('Corps_lance', arrondir([(0, -9), (1.5, -9), (1.8, -8.6), (1.8, -3), (2.6, -2.4), (2.6, 2), (1.7, 3), (1.7, 5), (3.3, 5.4), (3.3, 6.2), (1.9, 6.6), (1.9, 8), (0, 8)], .2), F, LA)
     for i in range(3): a = i*2.094+.5; ressort(F@V3((2.6*math.cos(a), 2.6*math.sin(a), 6)), F@V3((2.6*math.cos(a), 2.6*math.sin(a), 10)), .62, .17, 5)
     tour('Cone_lance', arrondir([(1.2, 7), (1.2, 13), (2, 13.4), (1.35, LT-.2), (.8, LT), (.5, LT-1), (0, LT-1)], .1), F, LA); tour('Joint_cuivre', [(1.25, LT-.9), (1.6, LT-.7), (1.35, LT-.2)], F, 'cuivre')
-    cadran(base3(W+V3((0, -3.2, -6)), UX, -UY), 3.1, 20, 16.5, 4, 20, animer=(.02, 5)); barre('Prise_cadran', W+V3((0, -1, -6)), W+V3((0, -3.4, -6)), .7, LA)
-    robinet(W+V3((0, 0, -11)), UZ, V3((-1, 0, .1)), .7); conduite([W+V3((0, 0, -9)), W+V3((0, 0, -14)), W+V3((0, 3, -16)), W+V3((0, 3, -19))], .6, 'cuivre', coude=1.5); vapeur(W+V3((0, 3, -19.4)), (0, .2, -1), .35, .05, 1.1, rythme=.16)
+    cadran(base3(W+V3((0, -3.2, -6)), UX, -UY), 3.1, 20, 16.5, 4, 20, animer=(.02, 5)); barre('Prise_cadran', W+V3((0, -1, -6)), W+V3((0, -3.3, -6)), .7, LA)
+    robinet(W+V3((-2.7, 0, -5)), UZ, V3((-1, .1, .1)), .7); conduite([W+V3((-2.7, 0, -6)), W+V3((-2.7, 0, -8.4)), W+V3((-2.7, -2, -8.8)), W+V3((-2.7, -4.6, -9.8))], .6, 'cuivre', coude=1.); vapeur(W+V3((-2.7, -5, -10)), (0, -.8, -.4), .35, .05, 1.1, rythme=.16)
     vapeur(W+V3((0, 0, LT)), (0, 0, 1), .12, .03, .5, rythme=.1); ancre('prise', W+V3((0, 0, LT)), UZ, UY, sorte_prise='lance')
 BG = pivot('bague_lance', W, LN, UZ)
 with pris(BG):
@@ -237,7 +316,7 @@ plaque_id((46, 15.3, 41.6), -UY, [], 1, 1) if 0 else None
 # ================================================================ 6. CORNES, TRINGLES, DALLE
 fin(.06); CO = []
 for s in (-1, 1):
-    xr = s*30.5 if s < 0 else 34; yr = -1.4 if s < 0 else -4; n = 26; z0 = 96; pas = 3.; c = [(1.9, z0+n*pas), (-1.9, z0+n*pas), (-1.9, z0)]+[q for i in range(n) for q in ((1.2, z0+i*pas), (1.9, z0+i*pas+.6), (1.9, z0+i*pas+2.4))]
+    xr = -31.6 if s < 0 else 34; yr = -1.4 if s < 0 else -4; n = 26; z0 = 96; pas = 3.; c = [(1.9, z0+n*pas), (-1.9, z0+n*pas), (-1.9, z0)]+[q for i in range(n) for q in ((1.2, z0+i*pas), (1.9, z0+i*pas+.6), (1.9, z0+i*pas+2.4))]
     plaque('Coulisse_crans', [c], 1.4, face(yr-.6, xr)if s > 0 else face(yr-.6, xr)@Matrix.Rotation(math.pi, 4, 'Y')@Matrix.Translation((0, 0, 0)), 'acier', .1)
     p = pivot('corne_d' if s > 0 else 'corne_g', (xr, yr-2, 150)); CO.append((p, s))
     with pris(p):
@@ -247,7 +326,7 @@ for s in (-1, 1):
         P, N, T = surface(lambda u, v: np.stack([-s*(1.9*np.sin(np.pi*v)*np.maximum(.35, 1)+.0)*np.ones_like(u)-s*0+s*1.2*(1-v)*0, 7.6*np.cos(2*np.pi*u)*np.sqrt(np.clip(1-(v*0), 0, 1))*np.minimum(1, 1), 7.6*np.sin(2*np.pi*u)], 1), 40, 24) if 0 else (None,)*3
         for i, (h, w_) in enumerate(((0, 13.6), (1.3, 12.6), (2.3, 9.6))): boite('Mailles', (-s*(h*.75), 0, 0), (2.4, w_, w_+.6), 'mailles', .9, G)
         rivets([G@V3((s*-.2, y, z)) for y in (-6.9, 6.9) for z in (-6, 0, 6)], [V3((-s, 0, 0))]*6, .5)
-    tx = s*26.4 if s < 0 else 37.6; barre('Tringle_corne', (tx, -3.4 if s < 0 else -5.2, 8), (tx, -3.4 if s < 0 else -5.2, 146), .75, 'acier_poli', n=8)
+    tx = -20.3 if s < 0 else 37.6; barre('Tringle_corne', (tx, -3.4 if s < 0 else -5.2, 8), (tx, -3.4 if s < 0 else -5.2, 146), .75, 'acier_poli', n=8)
     for z in (30, 68, 124): boite('Guide_tringle', (tx, -2.2 if s < 0 else -4.4, z), (3, 3.4, 2.4), 'bronze', .3)
     boite('Doigt_tringle', ((tx+xr)/2, yr-2.4, 145.6), (abs(tx-xr)+2.6, 2, 2), 'acier', .3); bx('Levier_dalle', (tx-1.2, tx+1.2), (-20, -2), (6.4, 9), FN, .3)
 bx('Traverse_levier', (-27, 39), (-6.6, -4), (6, 8.4), FN, .3)
@@ -258,9 +337,10 @@ with pris(DA):
         x = s*18; V = [(x-8.2, 3.7), (x, 1.2), (x+8.2, 3.7), (x+8.2, 2.6), (x, .4), (x-8.2, 2.6)]; maillage('Rainure_V', [(a, y, z) for y in (-78.2, -29.8) for a, z in V], [[0, 1, 7, 6], [1, 2, 8, 7], [4, 5, 11, 10], [3, 4, 10, 9]], 'bronze'); bx('Butee_talon', (x-8, x+8), (-30.4, -28), (2.6, 6), 'bronze', .4)
         for y in (-72, -60, -48, -36): bx('Strie', (x-8, x-.4), (y-.5, y+.5), (2.2, 3.4), 'bronze', .1) if 0 else None
     for y in (-81, -22): rl((-37, y, 4), (37, y, 4), UZ, 9, .7, 'acier')
+    for x in (-26, 0, 26): bx('Charnon', (x-4, x+4), (-17, -10.5), (2.9, 4.6), FN, .3)
     for x in (-40, 40): bx('Rive_dalle', (x-1, x+1), YD, (.8, 4.2), FN, .3)
     bx('Rive_dalle', (-41, 41), (-86, -84), (.8, 4.2), FN, .3); [bx('Raidisseur', (x-1, x+1), (-84, -16), (.7, 3), FN, .1) for x in (-32, 0, 32)]
-for x in (-43, 43): bx('Cadre_sol', (x-1.6, x+1.6), (-90, -6), (0, 3.2), FO, .4)
+for x in (-43, 43): bx('Cadre_sol', (x-1.6, x+1.6), (-90, -1.4), (0, 3.2), FO, .4)
 bx('Cadre_sol', (-44.6, 44.6), (-90, -87), (0, 3.2), FO, .4); bx('Axe_dalle', (-44, 44), (-14.4, -9), (0, 4), FO, .5); [vis((x, -11.5, 4), UZ, 1.) for x in (-39, -13, 13, 39)]; bx('Gorge', (-42, 42), (-88, -10), (0, .5), 'trou', .05)
 
 # ================================================================ 7. TAMBOUR DE CLÉS
@@ -281,14 +361,14 @@ with pris(TB):
     for i in range(64):
         rg = i % 2; k = i//2; a = (k+rg*.5)*2*math.pi/32; y = 24.5+rg*21; j = i; d = rad(a); lg = 9.+rnd.choice((0, 1.5, 3., 4.5)); lib = j in occ; ouvert = i == 30
         if lib: lg = 10.5
-        F = repere(V3((0, y, CT.z))+d*(RT-1), d); pr = [(1.75, 0), (1.75, lg-1.4), (2.25, lg-1.2), (2.25, lg)]+([(1.4, lg), (1.4, lg-5), (0, lg-5)] if (lib or ouvert) else [(1.5, lg), (1.2, lg+.55), (0, lg+.7)])
-        m = 'bronze' if not (i % 7 == 3) else ('cuivre' if i % 2 else FN); o = tour('Fourreau', pr if (lib or ouvert) else pr[:4]+[(1.5, lg)], F, m, 8 if not ouvert else 12)
-        if not (lib or ouvert): tour('Plomb', [(1.55, lg-.1), (1.2, lg+.5), (0, lg+.7)], F, 'zinc', 8)
-        tour('Collerette', [(1.7, 1.2), (2.9, 1.2), (2.9, 1.9), (1.7, 2.2)], F, m, 8)
-        if lib:
-            c = V3((0, y, CT.z))+d*(RT+lg+3.); boite('Tige_plaque', (0, 0, 0), (1.4, .4, 7), LA, .08, Matrix.Translation(V3((0, y, CT.z))+d*(RT+lg-2.4))@Matrix.Rotation(a, 4, 'Y')); X = d.cross(-UY)*-1; Fp = base3(c-UY*.2, -UY.cross(d)*-1 if 0 else rad(a+math.pi/2), -UY)
-            plaque('Plaque_inscrit', [arrondir(rectangle(11, 4.4), .7, 1, True)], .3, Fp, 'email_blanc' if j not in (13, 45) else 'encre', .06); txt(occ[j], Fp@Matrix.Translation((0, 0, .17)), 2.5, 'encre' if j not in (13, 45) else 'email_blanc')
-        elif i % 5 == 1: txt(str(rnd.randint(11, 98)), base3(V3((0, y, CT.z))+d*(RT+4)-UY*1.8, rad(a+math.pi/2), -UY), 1.6, 'email_blanc') if rg == 0 else None
+        F = repere(V3((0, y, CT.z))+d*(RT-1), d); m = 'bronze' if not (i % 7 == 3) else ('cuivre' if i % 2 else FN); vide = lib or ouvert
+        with colle():
+            tour('Fourreau', [(1.75, -.9), (2.9, 1.2), (2.9, 1.9), (1.75, 2.3), (1.75, lg-1.4), (2.3, lg-1.1), (2.3, lg)]+([(1.45, lg), (1.45, lg-5), (0, lg-5)] if vide else [(1.5, lg)]), F, m, 8 if not ouvert else 12)
+            if not vide: tour('Plomb', [(1.55, lg-.02), (.9, lg+.6), (0, lg+.7)], F, 'zinc', 7)
+            if lib:
+                c = V3((0, y, CT.z))+d*(RT+lg+3.); boite('Tige_plaque', (0, 0, 0), (1.4, .4, 7), LA, .08, Matrix.Translation(V3((0, y, CT.z))+d*(RT+lg-2.4))@Matrix.Rotation(a, 4, 'Y')); Fp = base3(c-UY*.2, rad(a+math.pi/2), -UY)
+                plaque('Plaque_inscrit', [arrondir(rectangle(11, 4.4), .7, 1, True)], .3, Fp, 'email_blanc' if j not in (13, 45) else 'encre', .06); txt(occ[j], Fp@Matrix.Translation((0, 0, .17)), 2.5, 'encre' if j not in (13, 45) else 'email_blanc')
+            elif i % 5 == 1 and rg == 0: txt(str(rnd.randint(11, 98)), base3(V3((0, y, CT.z))+d*(RT+4)-UY*1.8, rad(a+math.pi/2), -UY), 1.6, 'email_blanc')
     F = face(11.6, 0, CT.z); roue('Couronne_tambour', .4, 96, 2., F, LA, bras=6, trou=2.4, moyeu=6.4, jante=14.4); [barre('Colonnette', V3((0, 12, CT.z))+rad(i*math.pi/3+.5)*16, V3((0, 14, CT.z))+rad(i*math.pi/3+.5)*16, .9, LM) for i in range(6)]
 # pignon de 12 et réducteur du tambour
 F = face(11.6, 0, CT.z); ang = math.radians(-38); FP, php = engrener(F, .4, 96, 12, ang, 0); cp = FP.translation.copy()
@@ -306,7 +386,7 @@ for y, s in ((5.5, 1), (63.5, -1)):
 for y in (3, 65): bx('Semelle_chevalet', (-22, 22), (y-3, y+3), (210.4, 213.8), FO, .4)
 
 # ================================================================ 8. L'OEIL DE LINTEAU
-fin(.04); PO_ = V3((0, 1., 240)); OE = pivot('oeil', PO_, None, -UY); d0 = -UY
+fin(.02); PO_ = V3((0, 1., 240)); OE = pivot('oeil', PO_, None, -UY); d0 = -UY
 tour('Rotule_socle', arrondir([(0, -1), (6.4, -1), (6.4, 1), (5.6, 2), (4.6, 3)], .3), repere((0, 2.4, 240), -UY), LM); couronne_vis(repere((0, 2.4, 240), -UY), 5.6, 6, .4, 1.4)
 with pris(OE):
     F = repere(PO_, -UY); tour('Rotule', [(4.6*math.sin(t), 4.6*math.cos(t)) for t in np.linspace(math.pi*.72, .3, 7)], F, 'acier_poli')
@@ -314,11 +394,11 @@ with pris(OE):
     tour('Molette_oeil', [(6.2, 6.4), (6.75, 6.6), (6.75, 7.8), (6.2, 8)], F, LM, mod=lambda a, k: .16*np.sign(np.sin(a*18)))
     couronne_vis(F, 6.9, 8, .3, 17., tete='fendue')
     for i in range(9):                    # iris à neuf lames
-        a = i*2*math.pi/9; z = 13.1+.05*(i % 3); P = [(2.15*math.cos(a), 2.15*math.sin(a)), (2.15*math.cos(a+.75), 2.15*math.sin(a+.75)), (5.3*math.cos(a+1.15), 5.3*math.sin(a+1.15)), (5.4*math.cos(a+.7), 5.4*math.sin(a+.7)), (5.3*math.cos(a+.25), 5.3*math.sin(a+.25))]
-        maillage('Lame_iris', [(x, y, z+(.18 if k < 2 else 0)) for k, (x, y) in enumerate(P)], [[0, 1, 2, 3, 4]], 'acier' if i != 5 else LM).matrix_world = F
-    tour('Couronne_iris', arrondir([(2.5, 13.1), (2.6, 13.6), (2.1, 13.7), (1.9, 13)], .08), F, LA); o = tour('Feu_oeil', [(2.4, 12.8), (1.6, 13.1), (0, 13.2)], F, 'lampe'); o['intensite'] = .9; tour('Selenium', [(.62, 13.15), (.5, 13.5), (0, 13.55)], F, 'encre')
+        a = i*2*math.pi/9; z = 13.05+.1*(i % 3); P = [(2.15*math.cos(a), 2.15*math.sin(a)), (2.15*math.cos(a+.75), 2.15*math.sin(a+.75)), (5.3*math.cos(a+1.15), 5.3*math.sin(a+1.15)), (5.4*math.cos(a+.7), 5.4*math.sin(a+.7)), (5.3*math.cos(a+.25), 5.3*math.sin(a+.25))]
+        maillage('Lame_iris', [(x, y, z+(.18 if k < 2 else 0)) for k, (x, y) in enumerate(P)], [[0, 1, 2, 3, 4]], ('acier', FO, LM)[i % 3], lisse=15).matrix_world = F
+    tour('Couronne_iris', arrondir([(2.5, 13.1), (2.6, 13.6), (2.1, 13.7), (1.9, 13)], .08), F, LA); o = tour('Feu_oeil', [(2.7, 12.3), (1.7, 13.05), (0, 13.2)], F, 'lampe'); o['intensite'] = .55; tour('Selenium', [(.62, 13.15), (.5, 13.5), (0, 13.55)], F, 'encre')
     tour('Lentille', [(6.*math.sin(t), 14.3+2.3*math.cos(t)) for t in np.linspace(1.5, 0, 6)], F, 'verre')
-    for i, x in enumerate((-1, 1)): conduite([F@V3((x*2.4, 5.4, 5)), F@V3((x*2.6, 7.2, 2.5)), F@V3((x*3, 7, -1.6))], .32, 'cuivre')
+    for i, x in enumerate((-1, 1)): conduite([F@V3((x*2.4, 4.4, 5)), F@V3((x*2.6, 7.2, 2.5)), F@V3((x*3, 7, -1.6))], .32, 'cuivre')
     lampe(F@V3((0, 0, 20)), 14, portee=3., d=(0, -1, -.2), angle=110); ancre('regard', F@V3((0, 0, 17)), -UY)
 VI = pivot('visiere', PO_-UY*13, OE, UX)
 with pris(VI):          # visière cabossée, essuyée en demi-lune
@@ -332,7 +412,7 @@ fin(.06); P = coudes([(0, 66, 214), (0, 66, 316), (0, 20, 322), (0, -34, 322), (
 F = repere((0, -34, 312), -UZ); tour('Douille', arrondir([(0, -2), (2.4, -2), (2.4, 3), (3, 3.4), (3, 5), (0, 5)], .3), F, LA)
 tour('Abat_jour', arrondir([(2.8, 2.6), (4, 3), (6, 5), (14.6, 11.4), (15.4, 12.8), (15., 13), (14.2, 12), (5.6, 5.8), (3.6, 4), (2.8, 4)], .2), F, 'email_bleu'); tour('Email_interieur', [(14.1, 11.8), (5.5, 5.7), (3, 3.9)], F, 'email_blanc'); tour('Ourlet', arrondir([(14.8, 12.2), (15.7, 12.4), (15.7, 13.4), (14.8, 13.4)], .2), F, LA)
 o = tour('Ampoule_haute', [(1.4, 5), (2.9, 7.4), (3.3, 9.4), (2.4, 11.8), (0, 12.8)], F, 'lampe'); o['intensite'] = 1.
-for k in range(5): a = k*1.2566; tuyau('Arceau', [F@V3((r_*math.cos(a), r_*math.sin(a), z)) for r_, z in ((13.9, 12.4), (8, 15.4), (0, 16.6))], .22, FN, n=4)
+for k in range(5): a = k*1.2566; tuyau('Arceau', [F@V3((r_*math.cos(a), r_*math.sin(a), z)) for r_, z in ((14.9, 12.6), (8, 15.4), (0, 16.6))], .22, FN, n=4)
 lampe((0, -36, 296), 210, portee=9., d=(0, .12, -1), angle=150, ombre=True)
 bx('Bras_index', (-.8, .8), (22, 24), (302, 322), LA, .2); tour('Index', [(0, 0), (1.5, 4), (1.5, 6), (0, 6)], repere((0, 23, 297.4), UZ), 'peinture_rouge', 8)
 # cheminée grillagée du râtelier (hydrogène) et isolateurs de la ligne 110 V
@@ -341,27 +421,41 @@ for a in np.arange(5)*1.2566: barre('Montant_chapeau', F@V3((4.8*math.cos(a), 4.
 for z in (29.4, 31, 32.6): tour('Jonc', [(4.7, z), (5.1, z), (5.1, z+.4), (4.7, z+.4)], F, FN, 12)
 tour('Chapeau', arrondir([(0, 34), (7, 34), (7.4, 34.6), (4, 37.4), (1, 39), (0, 39)], .3), F, LM); vapeur(F@V3((0, 0, 31)), (0, .1, 1), .25, .12, .5, rythme=.2)
 for i, x in enumerate((-74, -66)):
-    F = repere((x, 60, 190), UZ); barre('Ferrure', (x, 60, 189), (x, 60, 196), .8, FN); tour('Isolateur', arrondir([(0, 4), (3.2, 4), (3.4, 5), (2, 6), (3, 7), (3, 8), (1.8, 9), (2.4, 10), (2.4, 11.4), (1.4, 12.4), (0, 12.6)], .3), F, 'porcelaine'); tuyau('Cable_ligne', [(x, 71.5, 208), (x, 66, 202.5), (x, 60, 200.5), (x+2, 54, 200), (x+1, 48, 194), (x+1, 46, 189)], .55, 'bitume', n=6)
+    F = repere((x, 60, 190), UZ); barre('Ferrure', (x, 60, 189), (x, 60, 196), .8, FN); tour('Isolateur', arrondir([(0, 4), (3.2, 4), (3.4, 5), (2, 6), (3, 7), (3, 8), (1.8, 9), (2.4, 10), (2.4, 11.4), (1.4, 12.4), (0, 12.6)], .3), F, 'porcelaine'); tuyau('Cable_ligne', [(x, 71.5, 208), (x, 66, 202.5), (x, 60, 200.5), (x+2, 54, 200), (x+1, 48, 194), (x+1, 46, 189)], .55, 'bitume', n=4)
 bx('Coupe_circuit', (-76, -62), (38, 50), (190, 199), FO, .7); tour('Manette', arrondir([(0, 0), (1., 0), (1., 5), (1.5, 6), (1.2, 8), (0, 8.4)], .2), repere((-69, 37.6, 195), V3((0, -1, .8))), 'porcelaine')
 
 # ================================================================ 10. MIROIR À COL DE CYGNE
 fin(.05); MI = V3((-37, -118, 207)); Pc = lissage([(-69, -1, 190), (-69, -3, 206), (-67, -14, 222), (-60, -44, 231), (-49, -84, 230), (-39.5, -113, 226), (-37, -119, 220)], 34)
-tuyau('Col_de_cygne', Pc, 1.6, LA, lisse=False); tour('Pied_cygne', arrondir([(1.6, 0), (4.6, 0), (4.6, 1.6), (3, 2.4), (2.2, 6), (1.6, 6.4)], .3), repere((-69, -1, 190), UZ), LM); couronne_vis(repere((-69, -1, 191.4), UZ), 3.7, 5, .4)
+tuyau('Col_de_cygne', Pc, 1.6, LA, lisse=False); tour('Pied_cygne', arrondir([(1.6, 0), (4.6, 0), (4.6, 1.6), (3, 2.4), (2.2, 6), (1.6, 6.4)], .3), repere((-69, -1, 190), UZ), LM); couronne_vis(repere((-69, -1, 191.9), UZ), 3.7, 5, .4)
 tuyau('Hauban', [(-69, 30, 191), (-62, -34, 230.4)], .5, 'acier', lisse=False, n=6); tour('Ridoir', arrondir([(.4, 0), (1.1, .4), (1.1, 5), (.4, 5.4)], .2), repere(V3((-69, 30, 191)).lerp(V3((-62, -34, 230.4)), .2), V3((7, -64, 39))), LM); bx('Chape_hauban', (-70.4, -67.6), (28, 32), (189, 192.4), FN, .3)
-for k in (0, 1): tuyau('Cable_miroir', [Pc[i]+V3((1.2+k*.9, 0, 1.9)) for i in range(3, 34, 5)]+[MI+V3((1+k*2-.5, 1, 11.4))], .16, 'acier', n=4)
+for k in (0, 1): tuyau('Cable_miroir', [Pc[i]+V3((1.2+k*.9, 0, 1.9)) for i in range(3, 34, 5)]+[MI+V3((1+k*2-.5, 1, 11.4))], .16, 'acier', n=3)
 for i in (8, 18, 27): tour('Guide_cable', arrondir([(1.5, -.6), (2.3, -.6), (2.3, .6), (1.5, .6)], .15), repere(Pc[i], Pc[i+1]-Pc[i]), LM); boite('Oeillet', Pc[i]+V3((1.6, 0, 1.8)), (2.4, .8, 1.2), LM, .2)
 oe = V3((0, -16, 240)); cl = V3((-2, -46, 122)); nm = ((oe-MI).normalized()+(cl-MI).normalized()).normalized()
 MR = pivot('miroir', MI+UZ*11.4, None, UZ)
 with pris(MR):
     F = base3(MI, nm.cross(UZ)*-1, nm); arc = [(15.6, -10.4), (15.6, 7)]+[(15.6*math.cos(a), 7+4.6*math.sin(a)) for a in np.linspace(.25, math.pi-.25, 9)]+[(-15.6, 7), (-15.6, -10.4)]; inn = [(x*.915, (y-.4)*.89+.4) for x, y in arc]
-    plaque('Cadre_miroir', [arc, inn], 2., F, LA, .3); plaque('Glace', [[(x*.96, (y-.4)*.94+.4) for x, y in arc]], .5, F@Matrix.Translation((0, 0, .1)), 'acier_poli', .05); plaque('Dos_miroir', [[(x*.97, (y-.4)*.96+.4) for x, y in arc]], .6, F@Matrix.Translation((0, 0, -.7)), FN, .1)
-    for y in (-6, 1, 7): boite('Nervure_dos', (0, y, -1.5), (27, 1.4, 1.4), LM, .3, F)
-    boite('Echine', (0, 0, -1.9), (2.4, 19, 1.8), LA, .4, F); rivets([F@V3((x, y, -1.05)) for x in (-14.6, 14.6) for y in (-8, -3, 2, 7)], [-nm]*8, .5)
-    for x, y in ((-11, -8), (11, -8), (-11, 8.6), (11, 8.6)): vis(F@V3((x*1.33, y, 1)), nm, .35, tete='fendue', rondelle=False)
-    # le visage dans la glace : l'image de l'oeil, posée où l'optique la place pour le client
-    G = F@Matrix.Translation((3.5, 2.4, .37)); tour('Reflet_visiere', [(4.6, 0), (3.4, .02)], G, FN, 18); tour('Reflet_tube', [(3.9, .03), (2.7, .05)], G, LA, 18); tour('Reflet_iris', [(2.7, .06), (1.1, .08)], G, 'acier', 18); o = tour('Reflet_feu', [(1.1, .09), (0, .1)], G, 'lampe', 12); o['intensite'] = .5; tour('Reflet_pupille', [(.3, .12), (0, .13)], G, 'encre', 8)
-    maillage('Tain_pique', [(x, y, .37) for x, y in ((-14, -9), (-9, -9), (-10, -7.4), (-12, -6.6), (-13.4, -4.6), (-14, -4))], [list(range(6))], 'laiton_mat').matrix_world = F
-    tour('Rotule_miroir', [(1.9*math.sin(t), -1.9*math.cos(t)) for t in np.linspace(.01, math.pi-.01, 7)], repere(MI+UZ*11.8-UY*.8, UZ), 'acier_poli'); barre('Tige_miroir', MI+UZ*12.4-UY*.9, F@V3((0, 8, -2)), 1., LA)
+    plaque('Cadre_miroir', [arc, inn], 2., F, LA, .3)
+    # dos repoussé : godrons rayonnants, bosse centrale au numéro du poste. C'est ce que la rue voit d'abord.
+    def bord(t):
+        d = np.array([math.cos(t), math.sin(t)]); best = 99.
+        for (x0, y0), (x1, y1) in zip(arc, arc[1:]+arc[:1]):
+            M2 = np.array([[d[0], x0-x1], [d[1], y0-y1]]); de = np.linalg.det(M2)
+            if abs(de) > 1e-9:
+                u, w_ = np.linalg.solve(M2, (x0, y0))
+                if u > 0 and -1e-6 <= w_ <= 1+1e-6: best = min(best, u)
+        return d*best
+    nk = 40; V = []; [V.append((*(bord(2*math.pi*k/nk)*q), -z-(.62*(k % 2)*math.sin(math.pi*min(1, (q-.3)/.66))**.7 if .3 < q < .96 else 0))) for q, z in ((.97, .5), (.93, 1.1), (.66, 2.3), (.34, 3.)) for k in range(nk)]; V.append((0, 0, -3.1))
+    maillage('Dos_repousse', V, [[i*nk+k, (i+1)*nk+k, (i+1)*nk+(k+1) % nk, i*nk+(k+1) % nk] for i in range(3) for k in range(nk)]+[[3*nk+k, 4*nk, 3*nk+(k+1) % nk] for k in range(nk)], LA, lisse=30).matrix_world = F
+    FB = F@Matrix.Translation((0, .4, -3.))@Matrix.Rotation(math.pi, 4, 'Y')
+    with colle(): tour('Bosse_miroir', arrondir([(4.4, -.6), (4.4, .5), (3.9, .9), (3.5, .6), (0, .8)], .15), FB, FN, 20); txt('4-0113', FB@Matrix.Translation((0, 0, .8)), 1.7, 'laiton')
+    rivets([F@V3((*(bord(t)*.955), 1.)) for t in np.arange(14)*2*math.pi/14+.2], [nm]*14, .4)
+    with colle():
+        plaque('Glace', [[(x*.96, (y-.4)*.94+.4) for x, y in arc]], .5, F@Matrix.Translation((0, 0, .1)), 'acier_poli', .05)
+        # le visage dans la glace : l'image de l'oeil, posée où l'optique la place pour le client
+        G = F@Matrix.Translation((3.5, 2.4, .37)); tour('Reflet_visiere', [(4.6, 0), (3.4, .02)], G, FN, 18); tour('Reflet_tube', [(3.9, .03), (2.7, .05)], G, LA, 18); tour('Reflet_iris', [(2.7, .06), (1.1, .08)], G, 'acier', 18); o = tour('Reflet_pupille', [(.3, .12), (0, .13)], G, 'encre', 8)
+        maillage('Tain_pique', [(x, y, .37) for x, y in ((-14, -9), (-9, -9), (-10, -7.4), (-12, -6.6), (-13.4, -4.6), (-14, -4))], [list(range(6))], 'laiton_mat').matrix_world = F
+    o = tour('Reflet_feu', [(1.2, 0), (1.1, .09), (.32, .1)], G, 'lampe', 12); o['intensite'] = .5
+    tour('Rotule_miroir', [(1.9*math.sin(t), -1.9*math.cos(t)) for t in np.linspace(.01, math.pi-.01, 7)], repere(MI+UZ*11.8-UY*.8, UZ), 'acier_poli'); barre('Tige_miroir', MI+UZ*12.4-UY*.9, F@V3((0, 9, -1.2)), 1., LA)
     boite('Levier_miroir', MI+V3((.6, 1, 11.6)), (5.6, 1, 1), 'acier', .2); boite('Suie_du_bord', (0, 11.9, .3), (13, .9, 1.4), 'charbon', .3, F)
 tour('Cage_rotule', arrondir([(2.6, -2.4), (2.6, .6), (1.6, 1.4), (0, 1.4)], .3), repere((-37, -118.8, 220), UZ), LM)
 
@@ -379,7 +473,7 @@ for x, z in ((-72, 118), (-72, 146), (-43, 118), (-43, 146)): vis((x, YG-1.6, z)
 # platine du régulateur : balancier 2,5 Hz et rouage
 bx('Platine_laiton', (-63, -39.5), (5.4, 6.4), (114.4, 131), LM, .3); [barre('Pilier', (x, 6, z), (x, 13, z), .8, 'acier') for x in (-61, -41.5) for z in (116, 129)]
 A = face(5.2, -43.2, 120.6); ax_, w_ = train('Rouage', A, [(.1, 12, 60, math.pi*.93), (.1, 12, 48, math.pi*.72)], .5, ep=.45)
-B = face(4.6, -57, 123); bal = tour('Balancier', arrondir([(4.7, -.4), (5.4, -.4), (5.4, .4), (4.7, .4)], .1), B@Matrix.Translation((0, 0, 1.6)), LA); eb = oscillant(bal, 2.2, 2.5)
+B = face(4.6, -57, 123); bal = tour('Balancier', [(4.7, -.4), (5.4, -.4), (5.4, .4), (4.7, .4), (4.7, -.4)], B@Matrix.Translation((0, 0, 1.6)), LA); eb = oscillant(bal, 2.2, 2.5)
 with pris(eb):
     for a in (0, math.pi): barre('Bras_balancier', B@V3((0, 0, 1.6)), B@V3((5*math.cos(a), 5*math.sin(a), 1.6)), .35, LA, n=6)
     for a in np.arange(8)*math.pi/4+.39: tour('Masselotte', [(0, 0), (.45, 0), (.45, .8), (0, .8)], repere(B@V3((5.3*math.cos(a), 5.3*math.sin(a), 1.6)), (B.to_3x3()@V3((math.cos(a), math.sin(a), 0)))), 'acier', 6)
@@ -387,21 +481,20 @@ barre('Axe_balancier', B@V3((0, 0, -1)), B@V3((0, 0, 3)), .4, 'acier_poli'); tuy
 # came-maîtresse de 240 s, 31 entailles
 KC = V3((-49.5, 3.2, 140.6)); CM = pivot('came', KC, None, -UY); c = []
 ent = sorted({0, 5, 6, 9, 11, 12, 14, 15, 22, 26, 33, 39, 47, 59, 69, 72, 76, 78, 80, 81, 84, 85, 90, 98, 105, 160, 201, 225, 230, 233, 238})
-for s in ent: a = -2*math.pi*s/240+math.pi/2; e = .5/8; c += [(8*math.cos(a+e*.5), 8*math.sin(a+e*.5)), (7.1*math.cos(a), 7.1*math.sin(a)), (8*math.cos(a-e*.8), 8*math.sin(a-e*.8))]
+for s in ent: a = -2*math.pi*s/240+math.pi/2; e = .011 if s-1 in ent or s+1 in ent else .034; q = 7.45 if e < .02 else 7.1; c += [(8*math.cos(a+e), 8*math.sin(a+e)), (q*math.cos(a), q*math.sin(a)), (8*math.cos(a-e), 8*math.sin(a-e))]
 arrd = []; 
 for q0, q1 in zip(c, c[1:]+c[:1]):
     arrd.append(q0); a0, a1 = math.atan2(q0[1], q0[0]), math.atan2(q1[1], q1[0]); da = (a0-a1) % (2*math.pi)
-    if da > .25: arrd += [(8*math.cos(a0-da*t), 8*math.sin(a0-da*t)) for t in np.linspace(0, 1, int(da/.2)+2)[1:-1]]
+    if .25 < da < 3: arrd += [(8*math.cos(a0-da*t), 8*math.sin(a0-da*t)) for t in np.linspace(0, 1, int(da/.2)+2)[1:-1]]
 with pris(CM):
     plaque('Came_maitresse', [arrd[::-1]]+[[(5.8*math.cos(a), 5.8*math.sin(a)) for a in np.linspace(k*1.2566+.16, k*1.2566+1.1, 5)]+[(2.4*math.cos(a), 2.4*math.sin(a)) for a in np.linspace(k*1.2566+.95, k*1.2566+.3, 3)] for k in range(5)], .7, face(KC.y, KC.x, KC.z), LA, .08); tour('Moyeu_came', arrondir([(0, -.6), (1.5, -.6), (1.5, .9), (0, 1.1)], .15), repere(KC, -UY), 'acier')
 barre('Axe_came', KC-UY*.5, KC+UY*9, .7, 'acier_poli'); boite('Touche', (KC.x+9.4, KC.y, KC.z+2.4), (3.4, 1., 1.), 'acier_poli', .2); barre('Axe_touche', (KC.x+10.6, KC.y-1, KC.z+2.4), (KC.x+10.6, 17, KC.z+2.4), .6, 'acier')
-lampe((-52, -.6, 147), 16, portee=1.6, groupe='atelier'); F = repere((-61, 8, 149.6), -UZ); tour('Veilleuse', [(1.3, 0), (1.3, 1.4), (1, 1.6)], F, LA); tour('Ampoule_veilleuse', [(.8, 1.4), (1.3, 2.4), (.9, 3.6), (0, 4)], F, 'lampe')
+lampe((-52, -.6, 147), 16, portee=1.6, groupe='atelier'); F = repere((-61, 8, 150.6), -UZ); tour('Veilleuse', [(1.3, 0), (1.3, 1.4), (1, 1.6)], F, LA); tour('Ampoule_veilleuse', [(1.2, 1.3), (1.3, 2.4), (.9, 3.6), (0, 4)], F, 'lampe')
 # tirette à livret, poinçonneuse, compteur, trieur
-fin(.04); cadre(-65.5, -46.5, 101, 107, 1.6, FL-.3, LA, 1., 3.4, .34); TI = pivot('tirette', (-56, -4, 104))
+fin(.04); cadre(-65.5, -46.5, 101, 107, 1.6, FL-.3, LA, 1., 3.4, .34); TI = pivot('tirette', (-56, -4, 104)); [bx('Coulisse_tirette', (x-.7, x+.7), (-4.2, 10), (101.5, 103.6), 'acier', .1) for x in (-64.4, -47.6)]; bx('Traverse_tirette', (-67, -45), (-2.9, -.8), (99.4, 101.8), FO, .2)
 with pris(TI):
-    bx('Plateau', (-64, -48), (-15, 6), (102.2, 103.2), LA, .2); [bx('Rebord', (x-.4, x+.4), (-15, 4), (103, 104.2), LA, .12) for x in (-63.6, -48.4)]; bx('Nez_tirette', (-64.4, -47.6), (-16, -14.6), (101.6, 104.4), LM, .3); [bx('Butee', (x-.6, x+.6), (-6, -4.6), (103, 104.3), 'acier', .1) for x in (-60.6, -51.4)]
-    bx('Livret_couverture', (-60, -52), (-14, -2), (103.1, 103.4), LA, .06); bx('Livret_feuilles', (-59.8, -52.2), (-13.8, -2.2), (103.3, 104.), 'cuivre', .05); [tour('Anneau_livret', [(.6, -.15), (.75, 0), (.6, .15), (.45, 0), (.6, -.15)], repere((-60, y, 103.8), UY), 'acier', 8) for y in (-11, -5)]
-    P = [(-59+c_*.55+.27, -12.9+l*.62, 104.02) for l in range(14) for c_ in range(11) if l < 9 or (l == 9 and c_ < 5)]; maillage('Trous_livret', [(x+a, y+b, z) for x, y, z in P for a, b in ((-.12, -.12), (.12, -.12), (.12, .12), (-.12, .12))], np.arange(len(P)*4).reshape(-1, 4), 'trou')
+    bx('Plateau', (-64, -48), (-15, 9), (102.2, 103.2), LA, .2); [bx('Rebord', (x-.4, x+.4), (-15, 4), (103, 104.2), LA, .12) for x in (-63.6, -48.4)]; bx('Nez_tirette', (-64.4, -47.6), (-16, -14.6), (101.6, 104.4), LM, .3); [bx('Butee', (x-.6, x+.6), (-6, -4.6), (103, 104.3), 'acier', .1) for x in (-60.6, -51.4)]
+    bx('Livret_couverture', (-60, -52), (-14, -2), (103.1, 103.4), LA, .06); COL_ = len(ORD); bx('Livret_feuilles', (-59.8, -52.2), (-13.8, -2.2), (103.3, 104.), 'cuivre', .05); P = [(-59+c_*.55+.27, -12.9+l*.62, 104.02) for l in range(14) for c_ in range(11) if l < 9 or (l == 9 and c_ < 5)]; maillage('Trous_livret', [(x+a, y+b, z) for x, y, z in P for a, b in ((-.12, -.12), (.12, -.12), (.12, .12), (-.12, .12))], np.arange(len(P)*4).reshape(-1, 4), 'trou'); COLLES.append(ORD[COL_:]); [tour('Anneau_livret', [(.6, -.15), (.75, 0), (.6, .15), (.45, 0), (.6, -.15)], repere((-60, y, 103.8), UY), 'acier', 8) for y in (-11, -5)]
 PC = pivot('poincon', (-56, -8.6, 111)); bx('Potence_poincon', (-58, -54), (-9.6, -3.6), (113.4, 116), FO, .4)
 with pris(PC): barre('Tige_poincon', (-56, -8.6, 108), (-56, -8.6, 119.4), .7, 'acier_poli'); tour('Pommeau_poincon', arrondir([(0, 0), (1.6, 0), (1.6, 1), (.9, 2), (0, 2.2)], .2), repere((-56, -8.6, 118.8), UZ), LA)
 BP = pivot('barillet_poincon', (-56, -8.6, 109), PC, UZ)
@@ -410,7 +503,7 @@ F = face(FL-.2, -43.4, 164); bx('Capot_compteur', (-50, -36.8), (-7.6, -3.4), (1
 TA = []
 for i, c_ in enumerate('48213'):
     x = -46.8+i*1.7; p = pivot(f'tambour_facture_{i}', (x, -6.4, 164), None, UX); TA.append(p)
-    with pris(p):
+    with pris(p), colle():
         tour('Tambour_chiffres', [(0, -.8), (1.65, -.8), (1.65, .8), (0, .8)], repere((x, -6.4, 164), UX), 'email_blanc', 20)
         for q in range(10) if i > 2 else (-1, 0, 1):
             a = -q*math.pi/5; n_ = V3((0, -math.cos(a), math.sin(a))); txt(str((int(c_)+q) % 10), base3(V3((x, -6.4, 164))+n_*1.68, UX, n_), 1.3)
@@ -418,14 +511,14 @@ for (x, z) in ((-49, 161.4), (-37.8, 166.6)): tour('Plomb_scelle', arrondir([(0,
 bx('Fente_jetons', (-41.6, -36.6), (-5.4, -3.6), (152.8, 158.4), LA, .3) if 0 else None
 # loge de la treizième caisse, la sienne
 bx('Loge_13', (-72, -44), (12, 13), (24, 46), FN, .1); [bx('Joue_13', x, (-3, 13), z, FN, .1) for x, z in (((-72.6, -71), (24, 46)), ((-45, -43.4), (24, 46)), ((-72, -44), (44.4, 46)), ((-72, -44), (24, 25.6)))]
-boite('Caisse_13', (-60, 5, 34), (22.6, 12, 13.6), 'tole', .35); boite('Email_13', (-60, -1.2, 31), (11, .6, 3.6), 'email_blanc', .1); txt('XIII', face(-1.55, -60, 31), 2.4); [boite('Contact_13', (-60+q, -1.4, 37.6), (1.3, 1.6, 3.2), 'bronze', .15) for q in (-4, 4)]; cadran(face(-1, -48, 39), 2.6, 30, 28, 24, 15, animer=(.03, 2.)); barre('Pied_cadran13', (-48, 0, 39), (-48, 12.5, 39), .7, LA)
+boite('Caisse_13', (-60, 5, 34), (22.6, 12, 13.6), 'tole', .35); COL_ = len(ORD); boite('Email_13', (-60, -1.2, 31), (11, .6, 3.6), 'email_blanc', .1); txt('XIII', face(-1.55, -60, 31), 2.4); COLLES.append(ORD[COL_:]); [boite('Contact_13', (-60+q, -1.4, 37.6), (1.3, 1.6, 3.2), 'bronze', .15) for q in (-4, 4)]; cadran(face(-1, -48, 39), 2.6, 30, 28, 24, 15, animer=(.03, 2.)); barre('Pied_cadran13', (-48, 0, 39), (-48, 12.5, 39), .7, LA)
 cadre(-71, -45, 25.5, 44.5, 2., FL-.3, LA, 1., 5., .4); [barre('Barreau_13', (-71.6, -5, z), (-44.4, -5, z), .6, FN, n=6) for z in (29, 35, 41)]
 [bx('Corniere_facade', (x-1.8, x+1.8), (FL-1.2, FL+.6), (20.4, 185), FO, .4) for x in (-78.2, -35.8)]; [rl((x, FL-1.2, 24), (x, FL-1.2, 182), -UY, 6) for x in (-78.2, -35.8)]
 [bx('Bandeau_facade', (-78, -36), (FL-.9, FL+.5), (z-1.5, z+1.5), FO, .4) for z in (48.8, 98.2, 154.6)]
 # pavillon et anches
 fin(.05); PV = V3((-62, -4.4, 168.6)); dv = V3((.22, -1, -.12)).normalized(); F = repere(PV, dv); tour('Pavillon', [(2.2, -1), (2.3, 1.5), (2.8, 4), (3.8, 7), (5.6, 10), (8.4, 12.4), (10.7, 13.4), (11.2, 13.6), (11.2, 14.1), (10.6, 14.), (8.2, 12.9), (5.3, 10.5), (3.4, 7.2), (2.4, 4), (1.9, 1.4), (1.9, 0), (0, 0)], F, LA); tour('Bride_pavillon', arrondir([(0, -.8), (5, -.8), (5, .6), (3, 1.2), (2.2, 1.2)], .2), F, 'bronze'); couronne_vis(F, 4.1, 6, .4, .6); rivets([F@V3((9.6*math.cos(a), 9.6*math.sin(a), 13.7)) for a in np.arange(12)*.5236], [-dv]*12, .3) if 0 else None
 VO = pivot('volet_timbre', F@V3((0, 0, 5)), None, F.to_3x3()@UX)
-with pris(VO): tour('Volet', [(0, -.12), (2.6, -.12), (2.6, .12), (0, .12)], F@Matrix.Translation((0, 0, 5)), LM)
+with pris(VO): barre('Axe_volet', F@V3((-3.4, 0, 5)), F@V3((3.4, 0, 5)), .3, 'acier'); tour('Volet', [(0, -.12), (2.6, -.12), (2.6, .12), (0, .12)], F@Matrix.Translation((0, 0, 5)), LM)
 bx('Sommier_anches', (-76.4, -72.4), (-7.6, -3.4), (158, 181), 'bronze', .4)
 for i in range(6): z = 160+i*3.6; lg = 5.5-.6*i; bx('Anche', (-72.6, -72.6+lg*.5+1.4), (-7.2, -6.8), (z-.7, z+.7), LA if i != 3 else 'cuivre', .06); vis((-74.4, -7.5, z), -UY, .4, tete='fendue', rondelle=False)
 conduite([(-74.4, -5.4, 158.4), (-74.4, -5.4, 152)], .7, 'cuivre') if 0 else None
@@ -434,7 +527,7 @@ F = repere((-58, -2, 199), V3((-.5, -1, .1))); tour('Cornet_rue', [(1.2, -1), (1
 F = repere((34, -7, 124), V3((-.75, -.6, -.2))); tour('Cornet_lance', [(.8, -1), (.8, 3), (1.6, 5.4), (3, 6.6), (3, 7), (1.4, 5.8), (0, 4)], F, 'cuivre'); bx('Embase_cornet', (32.4, 35.6), (-7.4, -3.6), (121.6, 126.4), LM, .4)
 
 # ================================================================ 12. PETIT BRAS GAUCHE (trois segments, 72 cm)
-fin(.035); A0 = V3((-70.6, 4, 138)); A1 = V3((-73.5, -22.5, 124.4)); l1 = (A1-A0).length; A2 = V3((-62.5, -31, 101+20)); l2 = 27.; A2 = cinematique2(A0, (-60, -21.5, 118.5), 30., 27., (-.6, -.8, -.4)); A1 = A2; A2 = V3((-60, -21.5, 118.5)); l1, l2 = (A1-A0).length, (A2-A1).length; A3 = A2+V3((2., 1.6, -13))
+fin(.022); A0 = V3((-70.6, 4, 138)); A1 = V3((-73.5, -22.5, 124.4)); l1 = (A1-A0).length; A2 = V3((-62.5, -31, 101+20)); l2 = 27.; A2 = cinematique2(A0, (-60, -21.5, 118.5), 30., 27., (-.2, -.93, -.4)); A1 = A2; A2 = V3((-60, -21.5, 118.5)); l1, l2 = (A1-A0).length, (A2-A1).length; A3 = A2+V3((2., 1.6, -13))
 barre('Epaule_axe', A0+V3((0, 12.6, 0)), A0+V3((0, -1, 0)), 2.6, 'acier'); tour('Epaule_boite', arrondir([(0, 0), (5, 0), (5, 4), (4, 5), (0, 5)], .3), repere(A0+UY*8, -UY), FO)
 SB = pivot('bras_petit', A0); SA = pivot('avant_bras_petit', A1); SM = pivot('main_petite', A2)
 def os_bras(a, b, r0, r1, m):
@@ -450,8 +543,7 @@ with pris(SM):
     dm = (A3-A2).normalized(); xm = UX-dm*dm.x; xm.normalize(); zm = xm.cross(dm); Fm = Matrix.Translation(A2)@Matrix((xm, zm, dm)).transposed().to_4x4()      # z = vers les doigts, y = paume/dos
     if Fm.determinant() < 0: Fm = Fm@Matrix.Diagonal((1, -1, 1, 1))
     tour('Poignet_petit', [(1.9*math.sin(t), -1.9*math.cos(t)) for t in np.linspace(.02, math.pi-.02, 7)], Fm, 'acier_poli'); tour('Bague_poignet', arrondir([(0, 1), (1.8, 1), (2.1, 1.3), (2.1, 2), (1.6, 2.4), (0, 2.4)], .12), Fm, LA)
-    boite('Paume', (0, 0, 4.4), (5.2, 1.9, 4.6), LM, .45, Fm); boite('Dos_de_main', (0, -1.1, 4.4), (4.2, .5, 3.8), LA, .15, Fm); [vis(Fm@V3((x, -1.3, z)), Fm.to_3x3()@-UY, .26, tete='fendue', rondelle=False) for x in (-1.7, 1.7) for z in (3, 5.8)]
-    F = Fm@Matrix.Translation((0, 1., 4.4))@Matrix((( -1, 0, 0), (0, 0, 1), (0, 1, 0))).to_4x4(); txt('PROPRIÉTÉ', F@Matrix.Translation((0, .5, .02)), .75); txt('DE LA FONDERIE', F@Matrix.Translation((0, -.5, .02)), .6)
+    COL_ = len(ORD); boite('Paume', (0, 0, 4.4), (5.2, 1.9, 4.6), LM, .45, Fm); F = Fm@Matrix.Translation((0, 1., 4.4))@Matrix((( -1, 0, 0), (0, 0, 1), (0, 1, 0))).to_4x4(); txt('PROPRIÉTÉ', F@Matrix.Translation((0, .5, .02)), .75); txt('DE LA FONDERIE', F@Matrix.Translation((0, -.5, .02)), .6); COLLES.append(ORD[COL_:]); boite('Dos_de_main', (0, -1.1, 4.4), (4.2, .5, 3.8), LA, .15, Fm); [vis(Fm@V3((x, -1.3, z)), Fm.to_3x3()@-UY, .26, tete='fendue', rondelle=False) for x in (-1.7, 1.7) for z in (3, 5.8)]
     ancre('main', Fm@V3((0, 1.6, 8)), Fm.to_3x3()@UZ, Fm.to_3x3()@UY, cote='gauche')
 for i, (x, y, inc) in enumerate(((-1.7, -.3, -5), (1.7, -.3, 5), (0, .6, 0))):
     s = -1 if i < 2 else 1; B0 = Fm@V3((x, y, 6.6)); hz = (Fm.to_3x3()@UX); p = pivot(f'phalange_{i}', B0, SM, hz); DO.append((p, -s))
@@ -461,30 +553,36 @@ for i, (x, y, inc) in enumerate(((-1.7, -.3, -5), (1.7, -.3, 5), (0, .6, 0))):
         if i == 1: tour('Anneau_offert', arrondir([(.5, -.3), (.86, -.3), (.86, .3), (.5, .3)], .08), repere(B0.lerp(c0, .42), c0-B0), 'acier_poli')
 
 # ================================================================ 13. BANDEAU CENTRAL : CLOCHE, VOLTMÈTRE, CARRÉ, CRAIE, POIGNÉE ROUGE
-fin(.05); cadran(face(-1.2, -26.6, 126), 4.4, 30, 23, 26, 30, animer=(.015, 3)); 
+fin(.05); cadran(face(-1.2, -25.5, 126), 3.9, 30, 23, 26, 30, animer=(.015, 3)); 
 for z in (112, 140): bx('Trait_craie_repere', (-29, -26), (-1.5, -1.36), (z, z+.3), 'email_blanc', .02)
-plaque('Tole_percee', [rect(-33, -21, 34, 58)]+[cercle(-31+(k % 5)*2.4+(.0), 36.5+(k//5)*2.4, .75, 6) for k in range(45)], .5, face(-1.6), LM, .05); bx('Noir_rheostat', (-33, -21), (-1.38, -1.3), (34, 58), 'trou', .01); [vis((x, -1.8, z), -UY, .35, tete='fendue') for x in (-32.2, -21.8) for z in (34.9, 57.1)]
+plaque('Tole_percee', [rect(-33, -21, 34, 58)]+[cercle(-31+(k % 5)*2.4+(.0), 36.5+(k//5)*2.4, .8, 5) for k in range(45)], .5, face(-1.6), LM, .05); bx('Noir_rheostat', (-33, -21), (-1.38, -1.3), (34, 58), 'trou', .01); [vis((x, -1.8, z), -UY, .35, tete='fendue') for x in (-32.2, -21.8) for z in (34.9, 57.1)]
 F = repere((-27, -1.4, 176), -UY); barre('Pied_cloche', (-27, 0, 176), (-27, -6, 176), .8, 'acier'); tour('Cloche', arrondir([(0, 6.4), (2, 6.2), (3.6, 4.8), (4.2, 2.8), (4.6, 1.6), (4.3, 1.4), (3.9, 2.8), (3.2, 4.4), (0, 5.6)], .15), F, 'bronze'); MT = pivot('marteau_cloche', (-21.6, -4, 169), None, UY)
 barre('Axe_marteau', (-21.6, -1, 169), (-21.6, -5.4, 169), .6, 'acier')
 with pris(MT): barre('Manche_marteau', (-21.6, -4, 169), (-21.4, -4, 175.4), .35, 'acier_poli', n=6); tour('Tete_marteau', arrondir([(0, -1.3), (.9, -1.3), (.9, 1.3), (0, 1.3)], .15), repere((-21.6, -4, 175.6), UX), LA)
-F = repere((-26.6, -1.4, 100), -UY); tour('Rosace_remontage', arrondir([(0, 0), (3.8, 0), (3.8, .7), (3, 1.2), (1.4, 1.3), (1.4, .9), (0, .9)], .15), F, LA); roch = [(r_*math.cos(a), r_*math.sin(a)) for i in range(18) for a, r_ in ((i*math.pi/9, 2.9), (i*math.pi/9+.3, 2.3))]; plaque('Rochet', [roch], .4, F@Matrix.Translation((0, 0, 1.4)), 'acier', .04); boite('Carre_de_neuf', (0, 0, 2.6), (.95, .95, 2.6), 'acier_poli', .16, F); boite('Cliquet_rochet', F@V3((2.9, 1.7, 1.4)), (2.6, .5, .6), 'acier', .1); vis(F@V3((3.5, 1.8, .6)), -UY, .3)
-tuyau('Chainette', [(-23.6, -2.4, 99), (-22.6, -3, 95), (-22.8, -2.8, 91.6)], .16, LA, n=4); tour('Capuchon', arrondir([(0, 0), (1.1, 0), (1.1, 2), (.7, 2.4), (0, 2.5)], .15), repere((-22.8, -2.6, 91.9), -UZ), LA); panneau('tarif_cle', (-26.6, -1.55, 81), -UY, 13); bx('Fond_cle', (-33.2, -20), (-1.6, -1.2), (76.4, 85.6), 'email_blanc', .08)
+F = repere((-25.7, -1.25, 100), -UY); tour('Rosace_remontage', arrondir([(0, 0), (3.8, 0), (3.8, .7), (3, 1.2), (1.4, 1.3), (1.4, .9), (0, .9)], .15), F, LA); roch = [(r_*math.cos(a), r_*math.sin(a)) for i in range(18) for a, r_ in ((i*math.pi/9, 2.9), (i*math.pi/9+.3, 2.3))]; plaque('Rochet', [roch], .4, F@Matrix.Translation((0, 0, 1.4)), 'acier', .04); boite('Carre_de_neuf', (0, 0, 2.6), (.95, .95, 2.6), 'acier_poli', .16, F); boite('Cliquet_rochet', F@V3((2.9, 1.7, 1.4)), (2.6, .5, .6), 'acier', .1); vis(F@V3((3.5, 1.8, .6)), -UY, .3)
+tuyau('Chainette', [(-23.1, -2.3, 98.6), (-22.6, -3, 95), (-22.8, -2.8, 91.6)], .16, LA, n=4); tour('Capuchon', arrondir([(0, 0), (1.1, 0), (1.1, 2), (.7, 2.4), (0, 2.5)], .15), repere((-22.8, -2.6, 91.9), -UZ), LA); panneau('tarif_cle', (-27.2, -1.65, 81), -UY, 11.2); bx('Fond_cle', (-33, -21.4), (-1.6, -1.2), (77, 85), 'email_blanc', .08)
 F = repere((-26.6, -1.4, 68), -UY); tour('Base_cliquet', arrondir([(0, 0), (2.4, 0), (2.4, .8), (0, 1)], .15), F, LA); CQ = pivot('cliquet_arret', (-26.6, -3, 68), None, -UY)
 with pris(CQ): barre('Levier_cliquet', (-26.6, -2.6, 68), (-22, -3.4, 71), .5, 'acier'); tour('Porcelaine_rouge', arrondir([(0, 0), (.9, .2), (1.2, 1.6), (.7, 2.8), (0, 3)], .2), repere((-22.4, -3.3, 70.7), V3((4.6, -.6, 3))), 'peinture_rouge')
 # craie : étui de cuivre sous le guichet
-tuyau('Chainette_craie', [(-42, -5, 100.4), (-41.8, -5.8, 96), (-42.6, -5.8, 92.4)], .16, LA, n=4); F = repere((-42.6, -5.8, 92.6), V3((.1, 0, -1))); tour('Etui_craie', arrondir([(0, 0), (1.05, 0), (1.05, 6.4), (.7, 6.6), (.7, 6.2), (0, 6.2)], .1), F, 'cuivre'); tour('Craie', arrondir([(0, 5), (.6, 5), (.6, 9), (.45, 9.3), (0, 9.4)], .06), F, 'email_blanc'); vis((-42, -4.6, 100.6), -UY, .35)
+tuyau('Chainette_craie', [(-42, -5.2, 98.3), (-41.8, -5.8, 95.4), (-42.6, -5.8, 92.4)], .16, LA, n=4); F = repere((-42.6, -5.8, 92.6), V3((.1, 0, -1))); tour('Etui_craie', arrondir([(0, 0), (1.05, 0), (1.05, 6.4), (.7, 6.6), (.7, 6.2), (0, 6.2)], .1), F, 'cuivre'); tour('Craie', arrondir([(0, 5), (.6, 5), (.6, 9), (.45, 9.3), (0, 9.4)], .06), F, 'email_blanc'); vis((-42, -4.9, 98.5), -UY, .4)
 # poignée de dégagement
-bx('Support_poignee', (36, 42), (-6, -3), (133.6, 138.4), FO, .4); barre('Cable_poignee', (39, -5.4, 134), (39, -5.4, 126), .3, 'acier', n=6); tuyau('Poignee_rouge', [(39, -5.4, 127), (35.6, -5.4, 122.4), (35.6, -5.4, 119.8), (42.4, -5.4, 119.8), (42.4, -5.4, 122.4), (39, -5.4, 127)], .8, 'peinture_rouge', lisse=False, n=7); tuyau('Cable_genou', [(39, -5, 138), (41, 0, 144), (46, 30, 150), (50, 56, 140)], .3, 'acier', n=5); ancre('poignee', (39, -6.4, 120), -UY, action='degagement')
+bx('Support_poignee', (36, 42), (-6, -3), (133.6, 138.4), FO, .4); barre('Cable_poignee', (39, -5.4, 134), (39, -5.4, 126), .3, 'acier', n=6); tuyau('Poignee_rouge', [(39, -5.4, 127), (35.6, -5.4, 122.4), (35.6, -5.4, 119.8), (42.4, -5.4, 119.8), (42.4, -5.4, 122.4), (39, -5.4, 127)], .8, 'peinture_rouge', lisse=False, n=7); tuyau('Cable_genou', [(39, -5, 138), (41, 0, 144), (46, 30, 150), (52.6, 58.4, 140)], .3, 'acier', n=5); ancre('poignee', (39, -6.4, 120), -UY, action='degagement')
 # manomètres du voile haut, plaques
-for x, v, m, t in ((46.4, 10, 16, 'VEINE'), (62, 19, 25, 'TAMPON')): cadran(face(-4.4, x, 173.6), 5.6, m, m*.8, v, 32, animer=(.012, 4)); pid((x, -4.4, 165.6), -UY, [(t, 1.7)], 9, 2.6, vs=False)
-conduite([(46.4, -2, 173.6), (46.4, 6, 173.6), (40, 6, 160), (40, 20, 44)], .5, 'cuivre', coude=4); conduite([(62, -2, 173.6), (62, 9, 173.6), (52, 9, 160), (52, 20, 42)], .5, 'cuivre', coude=4)
-tour('Lampe_cage_socle', arrondir([(0, 0), (3, 0), (3, 1.6), (2, 2.4), (0, 2.4)], .2), repere((57, 30, 186), -UZ), LA); lampe_ampoule((57, 30, 183.8), -UZ, 2.4, puissance=55, portee=3.5)
-pid((0, -4.6, 184), -UY, [('MATHURINE', 2.6)], 26, 3.8, LA); pid((71.6, -4.4, 170), -UY, [('4 bar', 1.2), ('9 bar', 1.2), ('16 bar', 1.2)], 5.4, 7, vs=False) if 0 else None
+for x, v, m, t in ((46.4, 10, 16, 'VEINE'), (62, 19, 25, 'TAMPON')): cadran(face(-4.25, x, 173.6), 5.6, m, m*.8, v, 32, animer=(.012, 4)); pid((x, -4.35, 165.6), -UY, [(t, 1.7)], 9, 2.6, vs=False)
+conduite([(46.4, -3, 173.6), (46.4, 5, 173.6), (46.4, 5, 179), (74.4, 5, 179), (74.4, 5, 27), (74.4, 12, 27), (45, 12, 27), (40.6, 19, 27)], .5, 'cuivre', coude=2.5); conduite([(62, -3, 173.6), (62, 8.4, 173.6), (76.8, 8.4, 173.6), (76.8, 8.4, 24.6), (76.8, 20, 24.6), (53, 20, 27)], .5, 'cuivre', coude=2.5); [(boite('Bride_tube', (76, 4.6, z), (5, 1.4, 1.2), LM, .1), barre('Patte_tube', (76.6, 4.6, z), (77.6, 0, z), .5, FN)) for z in (52, 96, 140)]
+tour('Lampe_cage_socle', arrondir([(0, 0), (3, 0), (3, 1.6), (2, 2.4), (0, 2.4)], .2), repere((57, 30, 186), -UZ), LA); lampe_ampoule((57, 30, 183.8), -UZ, 2.4, cage=False, puissance=55, portee=3.5); [tuyau('Cage_lampe', [V3((57+a*2., 30+b*2., 183.4)), V3((57+a*3, 30+b*3, 179.6)), V3((57+a*1.6, 30+b*1.6, 176.8)), V3((57, 30, 176.2))], .16, FN, lisse=False, n=3) for a, b in ((1, 0), (-.5, .866), (-.5, -.866))]
+pid((0, -2.15, 203.4), -UY, [('MATHURINE', 2.5), ('COULÉE 62 · FIXÉE 91', 1.05)], 16.4, 6.4, 'email_blanc'); pid((0, -3.1, 183.6), -UY, [('PROPRIÉTÉ DE LA FONDERIE', 1.5)], 26, 2.6); pid((71.6, -4.4, 170), -UY, [('4 bar', 1.2), ('9 bar', 1.2), ('16 bar', 1.2)], 5.4, 7, vs=False) if 0 else None
 pid((0, -4.7, 110.6), -UY, [('RECULEZ JUSQU\'À LA BUTÉE', 1.35)], 25, 2.2, 'email_blanc', vs=False)
 pid((-57, -5.1, 156.9), -UY, [('COULÉE 62 · FIXÉE 91', 1.3)], 17, 2.2, vs=False) if 0 else None
-pid((77.6, -4.2, 128), -UY, [('N° 62', 1.1), ('FIXÉE', 1.), ('EN 91', 1.1)], 4.2, 5.4, vs=False)
+pid((77.6, -4.08, 128), -UY, [('4-', 1.1), ('0113', 1.1), ('P. F.', .9)], 4.2, 5.4, vs=False)
 bx('Fond_tarif', (-74.6, -39.4), (FL-.45, FL+.2), (50.8, 96.4), 'email_blanc', .1); panneau('tarif_poste_0113', (-57, FL-.5, 73.6), -UY, 34); [vis((x, FL-.4, z), -UY, .6) for x in (-73.4, -40.6) for z in (52, 95.2)]
 panneau('aff_cinquieme', (-81, 34.5, 142), -UX, 32); bx('Fond_affiche', (-80.9, -80), (18, 51), (129.6, 154.4), 'email_blanc', .1); [vis((-80.9, y, z), -UX, .6) for y in (19.4, 49.6) for z in (131, 153)]
+fin(.07); tour('Reflecteur_noria', arrondir([(5.4, 3.2), (4.8, 1.4), (2.2, 0), (0, 0)], .2), repere((0, 6, 186), V3((0, .35, -1))), 'email_blanc', 14); F = repere((0, 6, 186), V3((0, .35, -1))); tour('Ourlet_noria', [(5.2, 3.), (5.7, 3.1), (5.7, 3.7), (5.2, 3.6)], F, LA, 14); o = tour('Ampoule_noria', [(1., 0), (1.7, 2.2), (1.7, 3.6), (0, 4.8)], F, 'lampe', 10); o['intensite'] = .8; tour('Tige_noria', [(.9, -3), (.9, .4)], F, LM, 8)
+lampe(F@V3((0, 0, 7)), 46, portee=2.6, d=(0, -.35, -1), angle=140, groupe='atelier')
+bx('Ardoise_lignes', (36.6, 49), (66.6, 68.4), (112, 138), 'encre', .3); [vis((x, 66.6, z), -UY, .5) for x in (37.8, 47.8) for z in (113.2, 136.8)]
+for i in range(4):          # les quatre lignes de charge : coupe-circuit de porcelaine, départ vers le collecteur à bagues
+    z = 116+i*6; [boite('Plot', (x, 66, z), (2.4, 2.6, 3), LA, .2) for x in (39.4, 46.2)]; tour('Fusible', arrondir([(0, -2.9), (1.2, -2.9), (1.2, 2.9), (0, 2.9)], .3), repere((42.8, 64.8, z), UX), 'porcelaine' if i != 2 else 'cuivre', 10); tuyau('Cable_charge', [(39.4, 65.4, z), (37+i*.5, 60, z-3), (35.4+i*.4, 50, 140-i*2), (31+i*.5, 40+i*1.2, 150-i*.8), (27.6, Y0+2+i*1.1, 151-i*.6)], .5, 'bitume', n=4)
+tour('Gobelet_purge', arrondir([(0, 0), (3.6, 0), (4.2, 8.6), (4.6, 9), (3.9, 9), (3.3, .6), (0, .6)], .2), repere((62.2, -.6, 21.2), UZ), 'cuivre', 16); tour('Eau_distillee', [(3.8, 5.2), (0, 5.2)], repere((62.2, -.6, 21.2), UZ), 'verre', 16)
 # greffes : tôle rapportée, soudure, coup ancien
 plaque('Rustine', [arrondir([(-44, 112), (-37.6, 111), (-37, 99.8), (-43, 100.6)], .8, 2, True)], .5, face(FL-.95), 'tole_rouillee', .1) if 0 else None
 F = flanc(-80.2, -1); plaque('Rustine_flanc', [arrondir([(-68, 60), (-55, 62), (-54, 84), (-60, 88), (-68, 85)], 1.2, 2, True)], .9, F, 'tole_rouillee', .15); rivets([(-80.75, y, z) for y, z in ((66.6, 61.6), (61, 62.4), (56.4, 63.6), (55.6, 73), (55.6, 82.6), (60, 86), (66.4, 83.6), (66.8, 72))], [-UX]*8, .6, 'acier')
@@ -513,7 +611,7 @@ def jalousies(f):
         for i in range(5): o = f(k, i); m += o/5; tourner(JAL[k*6+i], x=-48+66*o if not (k == 1 and i == 1) else -20+16*o)
         placer(JAL[k*6+5], dz=1.3*(m-.7), dy=-.5*(m-.7))
 def petit(but=None, dirm=None, pince=0., roul=0.):
-    b = V3(but or A2); g = cinematique2(A0, b, l1, l2, (-.6, -.8, -.4)); dm1 = V3(dirm or (A3-A2)); seg_monde(SB, A0, A1, A0, g); seg_monde(SA, A1, A2, g, b); q = (A3-A2).rotation_difference(dm1)@__import__('mathutils').Quaternion((A3-A2).normalized(), math.radians(roul)); pose_monde(SM, A2, b, q)
+    b = V3(but or A2); g = cinematique2(A0, b, l1, l2, (-.2, -.93, -.4)); dm1 = V3(dirm or (A3-A2)); seg_monde(SB, A0, A1, A0, g); seg_monde(SA, A1, A2, g, b); q = (A3-A2).rotation_difference(dm1)@__import__('mathutils').Quaternion((A3-A2).normalized(), math.radians(roul)); pose_monde(SM, A2, b, q)
     for p, s in DO: tourner(p, z=s*pince)
 def tiroir(y, ferme=0.):
     d = y+24
@@ -533,10 +631,10 @@ def travail(t):
     # caisses
     fy = suite(s, [(0, -24), (1.8, -24), (2.75, 33), (2.8, 33), (3.2, -24), (4., -24), (4.4, 33), (4.55, 33), (5.4, -24), (12, -24)]); fd = suite(s, [(0, 0), (1.4, 0), (1.65, 1), (2.75, 1), (2.85, 0), (4.38, 0), (4.52, 1), (5.42, 1), (5.6, 0), (12, 0)]); nor = -CAS*rp(s, 3.25, 3.95) if s < 5.62 else 0.
     # bras-lance : monte, pivote replié, se tend, cherche, verrouille d'un coup de genou
-    zs = suite(s, [(0, 0), (3.7, 0), (5.0, ZL-S.z), (10.7, ZL-S.z), (12, 0)]); az = suite(s, [(0, 0), (4.2, 0), (5.4, AZ1), (10.45, AZ1), (11.5, 0), (12, 0)]); D1 = 83.72; r0, r1 = rw, D1-3.2
-    e = suite(s, [(0, 0), (5.2, 0), (6.1, 1), (9.98, 1), (10.55, 0), (12, 0)]); r = r0+(r1-r0)*e; dz = (W.z-S.z)*(1-e); ch = 0 if not 6.1 < s < 6.45 else .8*math.sin((s-6.1)/.35*4*math.pi)
+    zs = suite(s, [(0, 0), (3.7, 0), (5.0, ZL-S.z), (10.7, ZL-S.z), (12, 0)]); az = suite(s, [(0, 0), (4.2, 0), (5.3, AZ1), (10.6, AZ1), (11.6, 0), (12, 0)]); D1 = 83.72; r0, r1 = rw, D1-3.2
+    e = suite(s, [(0, 0), (5.2, 0), (6.1, 1), (10.02, 1), (10.7, 0), (12, 0)]); r = r0+(r1-r0)*e; dz = (W.z-S.z)*(1-e); ch = 0 if not 6.1 < s < 6.45 else .8*math.sin((s-6.1)/.35*4*math.pi)
     co = suite(s, [(0, 0), (6.62, 0), (6.76, 1), (9.86, 1), (9.98, 0), (12, 0)]); r += 3.2*co; dz += ch*.8+rebond(s, 6.76, .35, 9, 7)*(1 if s < 9.8 else 0)
-    bl = dict(zs=zs, az=az+ch*.7, r=r, dz=dz, el=90-90*suite(s, [(0, 0), (5.1, 0), (5.95, 1), (10.05, 1), (10.8, 0), (12, 0)])+rebond(s, 6.76, 1.2, 8, 6)*(1 if s < 9.8 else 0), yaw=AZ1*suite(s, [(0, 0), (5.1, 0), (6, 1), (10.05, 1), (10.8, 0), (12, 0)]), bague=60*suite(s, [(0, 0), (6.45, 0), (6.6, 1), (9.84, 1), (9.96, 0), (12, 0)]))
+    bl = dict(zs=zs, az=az+ch*.7, r=r, dz=dz, el=90-90*suite(s, [(0, 0), (4.3, 0), (5.2, 1), (10.6, 1), (11.4, 0), (12, 0)])+rebond(s, 6.76, 1.2, 8, 6)*(1 if s < 9.8 else 0), yaw=AZ1*suite(s, [(0, 0), (5.66, 0), (6.15, 1), (9.96, 1), (10.3, 0), (12, 0)]), bague=60*suite(s, [(0, 0), (6.45, 0), (6.6, 1), (9.84, 1), (9.96, 0), (12, 0)]))
     # main gauche : prend le livret, poinçonne deux fois, ouvre le pointeau en l'air (tringle), rend
     pl = V3((-57.5, -20, 118)); ph = V3((-56, -19, 134.2)); go = lambda a, b, c: V3(a).lerp(V3(b), c)
     kh = suite(s, [(0, 0), (6.9, 0), (7.4, 1), (9.4, 1), (10., 0), (12, 0)]); fr = max(0, math.sin(math.pi*min(1, max(0, (s-7.6)/.24))))+max(0, math.sin(math.pi*min(1, max(0, (s-8.5)/.24)))); kt = suite(s, [(0, 0), (.7, 0), (1.1, 1), (1.7, 1), (2.2, 0), (10.6, 0), (11., 1), (11.4, 1), (12, 0)])
@@ -564,4 +662,5 @@ for i in range(4): ancre('file', (-122-78*i, -58-6*(i % 2), 0), (1, .1, 0), rang
 ancre('interaction', (-57, -64, 0), UY, action='parler'); ancre('assise', (52, -9, 20.4), -UY); ancre('accroche', (-81, 60, 176), -UX, objet='lanterne')
 vapeur((45, 61, 62), (0, -.4, 1), .15, .04, .5, rythme=.12); vapeur((60, 10, 2), (0, -1, .5), .3, .2, .25, 'chaleur')
 boite_col((-57, 33.5, 94), (46, 76, 188)); boite_col((0, 35, 94), (68, 70, 188)); boite_col((56, 33.5, 94), (48, 76, 188)); boite_col((0, -48, 2), (89, 84, 4)); boite_col((0, 32, 245), (100, 66, 110))
+souder()
 exporter(dict(titre='Mathurine, poste de recharge', resume='Ancienne Vannière boulonnée en façade : elle rend quatre minutes de vapeur et une caisse, et compte tout.', espece='postier', metier='recharge', fiche='docs/societe/personnages/le-postier.md', note='Cycle travail : la caisse morte apparaît dans la loge du client (y = -24 cm) à 1,5 s et la caisse chargée y disparaît à 5,6 s ; le client doit être en place.'), taille=(160, 0, 0))

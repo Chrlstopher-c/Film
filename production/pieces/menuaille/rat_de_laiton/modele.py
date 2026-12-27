@@ -62,6 +62,7 @@ with pris(C):
     for x in (-2.62, 2.86): boite('Longeron', (x, 1.35, 1.3), (.24, 11.2, .36), 'fer_noir', .05)
     for y in (-3.9, 6.6): baton('Traverse', (-2.7,y,1.32), (2.94,y,1.32), .17, 'fer_noir', 5, 0)
     nappe('Tremie', [[(sx*w, y, z) for sx, z in ((-1,1.75), (-1,.75), (-.75,.38), (.75,.38), (1,.75), (1,1.75))] for w, y in ((1.2,-3.3), (1.5,-3.0), (1.5,1.75), (1.3,2.0))], 'fer_blanc', lambda q: (0, q[1], 1.6), lisse=30.)
+    nappe('Recolte', [[(x, y, 1.5+h*(1-(x/1.5)**2)+.1*math.sin(5*x+7*y)) for x in (-1.53,-.7,.1,.8,1.53)] for y, h in ((-2.9,.05), (-1.7,.75), (-.5,.5), (.6,.7), (1.7,.1))], 'laiton', lambda q: (0, q[1], 0), lisse=80.)    # limaille de laiton triée
     A = axe(-4.35, 1., -1.75); R_ = rotor(tour('Aimant', [(.1,0), (.9,.03), (.9,3.47), (.1,3.5)], A, 'cuivre', 11), 5., C)
     attacher(nappe('Limaille', [[(x+.12*math.sin(9*t), -4.35+.915*math.cos(t), 1+.915*math.sin(t)) for x in (-1.5+.3*math.sin(5*t), .9+.5*math.sin(4*t+1))] for t in np.linspace(.4, 2.6, 6)], 'charbon', lambda q: (q[0],-4.35,1)), R_); baton('Barreau', (-2.6,-4.35,1), (2.86,-4.35,1), .1, 'acier', 4, 0)
     for x in (-2.6, 2.84): joue('Patte_aimant', caps(.6, .2, .2, 2), .1, base3((x,-4.35,1.), V3((0,.9,.32)), UX*x), 'fer_noir', .02)
@@ -69,7 +70,7 @@ with pris(C):
 # ---------------- barillet, train, essieu : le flanc droit à nu
 R1 = rouage('Roue_barillet_60', .05, 60, .16, axe(*B0, 2.1), 'laiton', WB, 1.17, 4, .3, C)
 with pris(R1):
-    tour('Tambour', [(1.72,1.99), (1.96,2.), (2.,1.93), (2.,-1.95), (1.7,-2.)], axe(*B0), 'laiton_mat', 22)
+    tour('Tambour', [(1.72,1.99), (1.96,2.), (2.,1.93), (2.,-1.95)], axe(*B0), 'laiton_mat', 22)
     sp = [(.42+1.28*s**.9, s*2*math.pi*5) for s in np.linspace(0, 1, 41)]; F = axe(*B0); nappe('Lame', [[F@V3(((r+d)*math.cos(a), (r+d)*math.sin(a), h)) for d, h in ((0,1.3), (0,1.93), (.075,1.93))] for r, a in sp], 'acier_poli', lambda q: (q[0]-1, q[1], q[2]), lisse=30.); tour('Fond', [(1.95,1.35), (0,1.35)], F, 'trou', 14)
 G1, p1 = engrener(axe(*B0, 2.1), .05, 60, 12, a1); rouage('Pignon_int_12', .05, 12, .2, G1@Matrix.Rotation(p1, 4, 'Z'), 'acier', WM, parent=C)
 R2 = rouage('Roue_int_64', .05, 64, .14, axe(*I0, 2.42)@Matrix.Rotation(p1, 4, 'Z'), 'laiton', WM, 1.24, 5, .2, C)
@@ -77,7 +78,7 @@ G2, p2 = engrener(axe(*I0, 2.42), .05, 64, 12, a2, p1); R3 = rouage('Pignon_essi
 a3 = rad(118); G3, p3 = engrener(axe(*I0, 2.42), .05, 64, 12, a3, p1); R4 = rouage('Pignon_frein_12', .05, 12, .2, G3@Matrix.Rotation(p3, 4, 'Z'), 'acier', W, parent=C); fr = G3.translation
 with pris(R3):
     baton('Essieu', (-2.75,*E0), (3.04,*E0), .15, 'acier_poli', 7)
-    for x in (-1.82, 1.82): tour('Galet', [(q, z if x > 0 else -z) for q, z in ((.1,.1), (.95,.14), (1.03,.24), (1.2,.19), (1.2,-.2), (1.0,-.24))], axe(*E0, x), 'bronze', 15)
+    for x in (-1.82, 1.82): tour('Galet', [(q, z if x > 0 else -z) for q, z in ((.1,.1), (.95,.14), (1.03,.24), (1.2,.19), (1.2,-.22))], axe(*E0, x), 'bronze', 16 if x > 0 else 12)
 with pris(R4):
     baton('Arbre_frein', (-.4,fr.y,fr.z), (2.97,fr.y,fr.z), .06, 'acier_poli', 4)
     for s in (0, math.pi): D = axe(fr.y, fr.z)@Matrix.Rotation(s+.5, 4, 'Z'); nappe('Ailette', [[D@V3((r, .1*r, x)) for x in (.5+.12*r, 1.7)] for r in (0., .85)], 'laiton')
@@ -112,20 +113,20 @@ with pris(C):
 KB, KT = V3((-3.18,4.2,2.4)), V3((-1.35,5.0,6.1)); kd = (KT-KB).normalized(); L = (KT-KB).length
 with pris(C):
     tour('Renvoi', [(.74,-.42), (.74,.1), (.52,.34), (0,.4)], repere(KB, -UX), 'laiton_mat', 10)
-    P = lissage([(-1.25,-4.25,2.9), (-2.35,-3.9,3.0), (-2.86,-2.6,2.6), (-3.05,0,2.15), (-3.15,2.4,2.2), (-3.18,3.7,2.38)], 25); tuyau('Flexible', P, .2, 'fer_noir', False, [1.15 if i % 2 else .86 for i in range(25)], 4, False); baton('Embout', (-3.18,3.75,2.4), (-3.18,3.1,2.33), .3, 'laiton', 6)
+    P = lissage([(-1.25,-4.25,2.9), (-2.35,-3.9,3.0), (-2.86,-2.6,2.6), (-3.05,0,2.15), (-3.15,2.4,2.2), (-3.18,3.7,2.38)], 21); tuyau('Flexible', P, .2, 'fer_noir', False, [1.15 if i % 2 else .86 for i in range(21)], 4, False); baton('Embout', (-3.18,3.75,2.4), (-3.18,3.1,2.33), .3, 'laiton', 6)
     p = KB+kd*L*.52; baton('Palier_cle', p-kd*.28, p+kd*.28, .3, 'fer_noir', 6, 2); plaque('Patte_palier', [[(-.5,-.3), (.5,-.3), (.4,.45), (-.4,.45)]], .12, base3(p+V3((.2,0,-.1)), UY, V3((-.6,0,.8))), 'fer_noir', 0)
     tete_vis(p+V3((.16,.36,.12)), V3((-.6,0,.8)), .1, a=.3)
 K = pivot('cle', KT, C, kd, V3((.62,.78,0)))
 with pris(K):
     F = K.matrix_world.copy(); baton('Tige_cle', KB+kd*.5, KT, .16, 'acier_poli', 5, 0); tour('Canon', [(.14,-.8), (.36,-.72), (.36,0), (.2,.12)], F, 'laiton', 7)
-    aile = [(.16,-.02), (.7,.06), (1.3,-.2), (1.95,.05), (2.3,.62), (2.2,1.3), (1.7,1.8), (.95,1.76), (.3,1.3)]; o = aile+[(-x, y) for x, y in aile[::-1]]
-    plaque('Cle', [o, cercle(1.36, .82, .52, 8), cercle(-1.36, .82, .52, 8)], .3, F@Matrix.Rotation(math.pi/2, 4, 'X'), 'peinture_rouge', .07)
+    aile = [(.16,-.02), (.62,.05)]+[(1.36+1.02*math.cos(t), .82+1.02*math.sin(t)) for t in np.radians((-118,-82,-46,-10,26,62,98,134))]+[(.42,1.33), (.14,1.24)]; o = aile+[(-x, y) for x, y in aile[::-1]]
+    plaque('Cle', [o, cercle(1.36, .82, .52, 11), cercle(-1.36, .82, .52, 11)], .3, F@Matrix.Rotation(math.pi/2, 4, 'X'), 'peinture_rouge', .07)
 
 # ---------------- tête
 with pris(T):
     ST = [(-3.75,0,2.8,1.2,.95,2.2), (-4.4,0,2.82,1.62,1.25,2.3), (-5.2,0,2.85,1.86,1.42,2.4), (-6.1,0,2.78,1.78,1.4,2.4), (-6.95,0,2.58,1.36,1.16,2.3), (-7.7,0,2.36,.98,.88,2.2), (-8.35,0,2.22,.76,.72,2.), (-8.75,0,2.2,.7,.68,2.)]
     f = lambda s: nappe
-    loft('Crane', ST, 'laiton', -12, 192, 10); loft('Joues', [(s[0], 0, s[2], s[3]*.97, s[4]*.98, s[5]) for s in ST], 'laiton_mat', 190, 350, 6)
+    loft('Crane', ST, 'laiton_mat', -12, 192, 10); loft('Joues', [(s[0], 0, s[2], s[3]*.97, s[4]*.98, s[5]) for s in ST], 'laiton_mat', 190, 350, 6)
     nappe('Crete', [[(x, y, z+h) for x, h in ((-.2,-.06), (-.15,.08), (.15,.08), (.2,-.06))] for y, z in [(s[0], s[2]+s[4]) for s in ST[1:7]]], 'fer_noir', lambda q: (0, q[1], 2), lisse=30.); clou([(0, y, np.interp(-y, [-s[0] for s in ST], [s[2]+s[4] for s in ST])+.08) for y in (-4.9,-6.,-7.1)], [(0,-.1,1), (0,-.3,1), (0,-.4,1)], .1)
     F = repere((0,-8.7,2.2), (0,-1,0)); tour('Collerette', [(.64,-.12), (.78,.16), (.5,.27)], F, 'bronze', 12); tour('Douille', [(.55,.2), (.55,.8), (.46,.865)], F, 'acier_poli', 12)
     c = [(.5*math.cos(a), .5*math.sin(a), .855) for a in np.arange(12)*math.pi/6]; k = [(.25*x, .25*y, z) for z in (.84, .1) for x, y in ((1,1), (-1,1), (-1,-1), (1,-1))]
@@ -136,15 +137,18 @@ PAU = {}
 for s, r, m in ((1, .82, 'acier'), (-1, .66, 'bronze')):                       # l'œil droit, plus gros, vient d'un autre rat
     n = V3((s*.72,-.62,.3)).normalized(); p = V3((s*1.36,-6.55,3.2)); tx = UZ.cross(n).normalized(); F = base3(p, tx, n)
     with pris(T):
-        tour('Monture', [(r*1.08,-.5), (r*1.18,.1), (r*.94,.17)], F, m, 13); tour('Iris', [(r*.95,.07), (r*.4,.05)], F, 'braise', 10)['intensite'] = .34 if s > 0 else .26
-        tour('Pupille', [(r*.62,.06), (r*.42,.2), (0,.27)], F, 'peinture_noire', 9); tour('Oeil', [(r*.95*math.cos(t), .1+r*.62*math.sin(t)) for t in (0,.65,1.571)], F, 'verre', 10)
+        tour('Monture', [(r*1.08,-.5), (r*1.18,.1), (r*.94,.17)], F, m, 13)
+        nl = 9; da = 2*math.pi/nl; pt = lambda q, a, z: (r*q*math.cos(a), r*q*math.sin(a), z)              # diaphragme : neuf lames qui se recouvrent, la braise n'en sort que par la pupille
+        maillage('Lames_iris', [v for i in range(nl) for v in (pt(.98,i*da,.05), pt(.98,(i+1.3)*da,.0), pt(.6,(i+1.75)*da,.05), pt(.56,(i+.55)*da,.13))], np.arange(4*nl).reshape(-1, 4), 'bronze' if s > 0 else 'acier', lisse=15.).matrix_world = F
+        tour('Iris', [(r*.66,.035), (r*.36,.03)], F, 'braise', 9)['intensite'] = .42 if s > 0 else .3; tour('Pupille', [(r*.4,.05), (0,.16)], F, 'peinture_noire', 9)
+        tour('Oeil', [(r*.95*math.cos(t), .1+r*.62*math.sin(t)) for t in (0,.65,1.571)], F, 'verre', 10)
     P_ = pivot(f'paupiere_{"droite" if s > 0 else "gauche"}', p+n*.06, T, n, tx); PAU[s] = P_; Rl = r*1.02
     with pris(P_): Fp = P_.matrix_world.copy(); nappe('Paupiere', [[Fp@V3((Rl*math.sin(l), Rl*math.cos(l)*math.sin(f), .8*Rl*math.cos(l)*math.cos(f))) for l in np.radians((-84,-50,-17,17,50,84))] for f in np.radians((38,82,126))], 'cuivre' if s < 0 else 'laiton_mat', lambda q: p)
 ORE = {}
 for s in (1,-1):                                                              # cornets d'écoute : une membrane qui sent le bourdonnement des arbres
     p = V3((s*1.3,-4.75,3.9)); n = V3((s*.5,-.62,.5)).normalized(); O = pivot(f'oreille_{"droite" if s > 0 else "gauche"}', p, T); ORE[s] = O; k = 1.18 if s > 0 else 1.05
     with pris(O):
-        c = p+V3((s*.42,.05,.82)); F = repere(c, n); tour('Cornet', [(.12*k,-.42), (.62*k,-.28), (.98*k,.1), (1.08*k,.22), (1.0*k,.32), (.9*k,.12)], F, 'laiton' if s > 0 else 'cuivre', 12, None if s > 0 else (lambda a, j: -.2*np.exp(-((a-1.9)/.38)**2)*(j > 1))); tour('Membrane', [(1.0*k,.12), (.34*k,-.03), (0,.1)], F, 'laiton_mat', 8)
+        c = p+V3((s*.42,.05,.82)); F = repere(c, n); tour('Cornet', [(.12*k,-.42), (.66*k,-.27), (1.08*k,.2), (1.0*k,.32), (.9*k,.12)], F, 'laiton' if s > 0 else 'cuivre', 16, None if s > 0 else (lambda a, j: -.2*np.exp(-((a-1.9)/.38)**2)*(j > 1))); tour('Membrane', [(1.05*k,.17), (.34*k,-.03), (0,.1)], F, 'laiton_mat', 8)
         baton('Pied_cornet', p-UZ*.25, c-n*.35, .2, 'acier', 5, 0, .14)
 
 # ---------------- mâchoire : brosse balayeuse et incisives de raclage
@@ -155,13 +159,14 @@ with pris(J):
     nappe('Capot_brosse', [[(x, BR[0]+.86*math.cos(t), BR[1]+.86*math.sin(t)) for x in (-1.96,1.96)] for t in np.radians((12,45,80,115,150))], 'cuivre', lambda q: (q[0],*BR), lisse=70.)
     nappe('Porte_dents', [[(x, -7.95, 1.5), (x, -8.2, 1.62), (x, -8.42, 1.5), (x, -8.4, 1.25)] for x in (-.5,.5)], 'fer_noir', lambda q: (0,-7.9,1.2), lisse=30.)
     for x, h in ((.24,.3), (-.24,.38)): maillage('Incisive', [(x+a, y, z) for z, y0, y1, w in ((1.45,-8.38,-8.12,.19), (h,-8.5,-8.44,.17)) for a, y in ((-w,y0), (w,y0), (w,y1), (-w,y1))], [(0,4,5,1), (1,5,6,2), (2,6,7,3), (3,7,4,0), (4,7,6,5)], 'acier_poli', lisse=20.)
-RB = rotor(tour('Brosse', [(.3,-2.), (.3,2.)], axe(*BR), 'fer_noir', 7), W, J)
+RB = rotor(tour('Brosse', [(.4,-2.0), (.4,2.0)], axe(*BR), 'laiton_mat', 12, lambda a, j: .07*np.cos(6*a)), W, J)
 with pris(RB):
-    V = []; Fc = []
-    for i in range(8):
-        for j in range(8):
-            a = i*2*math.pi/8+j*.2; x = -1.75+j*.5+(.1 if i % 2 else -.1); c = len(V); u = V3((0, math.cos(a), math.sin(a))); w = V3((.5,-.6*math.sin(a),.6*math.cos(a))); V += [tuple(V3((x,*BR))+u*r+w*e) for r, e in ((.26,-.12), (.26,.12), (.76+.02*(j*i % 3),.3), (.74,-.28))]; Fc.append((c, c+1, c+2, c+3))
-    maillage('Fils', V, np.array(Fc), 'laiton', lisse=20.)
+    V = []; Fb = []; H_ = lambda i, k: (math.sin(i*12.9898+k*78.233)*43758.5453) % 1.                           # huit rangs de brins en hélice, écartés par l'usage
+    for k in range(8):
+        c = len(V); q = lambda x, r, e=0.: V3((x,*BR))+V3((0, math.cos(k*.7854+x*.28+e), math.sin(k*.7854+x*.28+e)))*r
+        for i in range(22): x = -1.9+3.8*i/21; V.append(tuple(q(x, .33))); V.append(tuple(q(x+.09+.34*(H_(i,k)-.5), .7+.1*H_(k,i), -.12-.32*H_(i+k,3))))
+        Fb += [(c+2*i, c+2*i+2, c+2*i+1) for i in range(21)]
+    maillage('Fils', V, np.array(Fb), 'laiton', lisse=20.)
 with pris(C): baton('Poulie', (-2.2,*E0), (-2.36,*E0), .42, 'laiton', 9)
 with pris(J): baton('Poulie_brosse', (-2.12,*BR), (-2.3,*BR), .34, 'laiton', 8)
 a, b = V3((-2.28,*E0)), V3((-2.21,*BR)); viser([baton('Courroie', a+UZ*k*.42, b+UZ*k*.34, .06, 'acier', 3, 0) for k in (1,-1)], C, a, J, b)
@@ -171,7 +176,7 @@ PAT = {}; NOMP = {(1,0): 'avant_droite', (-1,0): 'avant_gauche', (1,1): 'arriere
 for (s, ar), nom in NOMP.items():
     dx = .12 if s > 0 else 0; H, G_, A = ((V3((s*2.72,-3.3,1.95)), V3((s*2.95,-2.05,1.2)), V3((s*3.1,-3.45,.42))) if not ar else (V3((s*(2.84+dx*2),6.0,1.75)), V3((s*(3.0+dx*2),4.45,1.2)), V3((s*(3.1+dx*2),5.95,.42))))
     cu = pivot('cuisse_'+nom, H, C); ti = pivot('tibia_'+nom, G_, cu); pi = pivot('pied_'+nom, A, ti); av = s < 0 and ar
-    with pris(cu): d = G_-H; joue('Cuisse', caps(d.length, .62 if ar else .46, .26, 5), .24, base3(H, d, UX*s), 'cuivre' if av else 'laiton', .06); tete_vis(H+UX*s*.1, UX*s, .17, a=s*.3+ar); baton('Genou', G_-UX*s*.24, G_+UX*s*.22, .17, 'acier', 5, 2)
+    with pris(cu): d = G_-H; joue('Cuisse', caps(d.length, .62 if ar else .46, .26, 5), .24, base3(H, d, UX*s), 'cuivre' if av else 'laiton', .06); tete_vis(H+UX*s*.1, UX*s, .17, a=s*.3+ar); baton('Genou', G_-UX*s*.24, G_+UX*s*.22, .17, 'acier', 5, 1)
     with pris(ti): tuyau('Tibia', [G_, G_.lerp(A, .45), A], .18, 'acier', False, [1.,.95,.5], 4, False)
     with pris(pi):
         for e in (-.17,.17): tuyau('Crochet', [A+V3((0,.1,.06)), A+V3((e*1.4,-.42,-.06)), A+V3((e*1.7,-.44,-.42))], .11, 'acier_poli', False, [1.1,.9,.25], 3, False)
@@ -191,6 +196,9 @@ for i, g in enumerate(QN):
 ancre('regard', (0,-7.2,3.3), (0,-1,.1), parent=T); ancre('interaction', KT+kd*.8, kd, parent=K, action='remonter'); ancre('interaction', (0,-9.6,2.2), (0,-1,0), parent=T, action='atteler'); ancre('main', (0,1.2,4.6), UZ, parent=C, cote='dos')
 lampe((0,-7.6,3.5), 1.2, (1.,.55,.2), .8, d=(0,-1,-.35), angle=110, parent=T, groupe='signal')
 
+vapeur((2.75,-4.35,.7), (1,0,-.6), .06, .012, .25, 'suie', .4, C)                 # le fer refusé par l'aimant tombe de côté, grain à grain
+vapeur((2.95,4.2,1.9), (0,0,-1), .05, .006, .1, 'goutte', .04, C)                # palier de barillet : une goutte d'huile noire de temps en temps
+
 # ---------------- poses
 bosse = lambda t, a, b, m=.03: lisse01(a, a+m, t)*(1-lisse01(b-m, b, t))          # 0 hors de [a, b], 1 dedans, transitions franches
 def queue(P, Z=None):
@@ -201,9 +209,10 @@ def pattes(but, bas=()):
     """pose les quatre crochets ; but[(cote, arriere)] = (dx, dy, dz, tangage du pied) depuis l'appui de repos ; bas : pattes qui suivent la caisse"""
     bpy.context.view_layer.update(); M_ = C.matrix_world@_inv
     for k, (cu, ti, pi, H, G_, A) in PAT.items():
-        d = but.get(k, (0,0,0)); A1 = V3((*(M_@A).xy, A.z))+V3(d[:3]) if k in bas else A+V3(d[:3]); H1 = M_@H; K1 = cinematique2(H1, A1, (G_-H).length, (A-G_).length, V3((k[0]*.25, -1 if k[1] else 1, .15))); orienter(cu, H, G_, H1, K1); orienter(ti, G_, A, K1, A1)
+        d = but.get(k, (0,0,0)); A1 = V3((*(M_@A).xy, A.z))+V3(d[:3]) if k in bas else A+V3(d[:3]); H1 = M_@H; K1 = cinematique2(H1, A1, (G_-H).length, (A-G_).length, V3((k[0]*.25, -1 if k[1] else 1, .15))); cu.matrix_world = base3(H1, K1-H1, M_.to_3x3()@V3((k[0],0,0)))@base3(H, G_-H, UX*k[0]).inverted()@_rep[cu.name]; bpy.context.view_layer.update()    # la joue garde sa face dehors
+        orienter(ti, G_, A, K1, A1)
         pi.matrix_world = Matrix.Translation(A1-A)@Matrix.Translation(A)@Matrix.Rotation(rad(d[3] if len(d) > 3 else 0), 4, 'X')@Matrix.Translation(-A)@_rep[pi.name]
-bpy.context.view_layer.update(); _inv = C.matrix_world.inverted(); _invJ = J.matrix_world.inverted(); _rep = {v[2].name: v[2].matrix_world.copy() for v in PAT.values()}
+bpy.context.view_layer.update(); _inv = C.matrix_world.inverted(); _invJ = J.matrix_world.inverted(); _rep = {q.name: q.matrix_world.copy() for v in PAT.values() for q in (v[0], v[2])}
 def tete(x=0., y=0., z=0., m=0., pd=0., pg=0., od=0., og=0.):
     """tangage (négatif : nez haut), roulis, lacet, mâchoire, paupières (0 ouvertes, 75 closes), oreilles"""
     tourner(J, x=m)
@@ -219,7 +228,7 @@ def repos(t):
     placer(C, dz=.42+.05*onde(t,3)-.12*gr, dx=.35*gr*-1, rx=-3.5*fl+2.*es, ry=-3*gr+2.5*es, rz=3*es+4*gr)
     tete(x=-15*fl+1.8*s1+3*es+3*gr, y=-7*fl*onde(t,2)+9*es+6*gr, z=14*onde(min(t/.34,1),1)*(t < .34)+25*es+16*gr, m=-3+5*max(0,s1)*1, pd=12+58*bosse(t,.31,.345,.012)+52*es+10*gr, pg=16+56*bosse(t,.31,.345,.012)+20*gr+50*bosse(t,.945,.975,.01), od=-10*fl+14*es+8*onde(t,14)*bosse(t,.6,.66,.01), og=-14*fl+9*onde(t,16)*bosse(t,.2,.26,.01)-8*gr)
     e2 = onde(t,14); g2 = onde(t,22); queue([-15,-34,-18,2+8*fl,30+14*fl,80+18*fl,130+20*onde(t,1,.2)], [0,6*onde(t,1),14*onde(t,1,-.08),24*onde(t,1,-.16)+12*gr*g2])
-    pattes({(1,0): ((-.25-.12*e2)*es, (-2.05+.2*e2)*es, (2.45+.42*e2)*es, -62*es), (1,1): (.25*gr, (-2.3+.42*g2)*gr, (1.1+.3*g2)*gr, -20*gr), (-1,0): (0,0,0), (-1,1): (0,0,0)}); tourner(K, z=2.5*onde(t,2))
+    pattes({(1,0): (.62*es, (-2.0-.12*e2)*es, (2.75+.5*e2)*es, -48*es), (1,1): (.25*gr, (-2.3+.42*g2)*gr, (1.1+.3*g2)*gr, -20*gr), (-1,0): (0,0,0), (-1,1): (0,0,0)}); tourner(K, z=2.5*onde(t,2))
 DEP = .66
 def avance_(t):
     """course saccadée : deux élans à 0,6 m/s, deux arrêts nets"""
@@ -241,12 +250,19 @@ def travail(t):
 def froid(t):
     """6 s : lame détendue. Il pèse sur ses galets, queue à plat ; un dernier cran lâche et la paupière du gros œil se rouvre un instant"""
     c = math.exp(-((t-.42)/.025)**2)+.6*math.exp(-((t-.5)/.02)**2); h = .5+.5*onde(t)
-    placer(C, dz=.02+.03*c, rx=.8+.3*h-1.*c, ry=2.2+.5*h, rz=1.5*c); tete(x=2.5+.8*h-4*c, y=7+1.5*h, z=9+2*h-3*c, m=-8+c, pd=66-34*bosse(t,.4,.6,.06), pg=74, od=26-10*c, og=34+2*h)
-    queue([-30,-42,-24,-3,2,1,0,1+5*c], [0,4,14,30,42,50+8*c]); pattes({(1,0): (.5,-.5,0), (-1,0): (-.35,.5,0), (1,1): (.45,.8,0), (-1,1): (-.4,-.3,0)}); tourner(K, z=-9*c)
+    placer(C, dz=.02+.03*c, rx=-1.6+.3*h-1.*c, ry=3.4+.5*h, rz=1.5*c); tete(x=8+.8*h-5*c, y=13+1.5*h, z=17+2*h-4*c, m=-8+c, pd=66-34*bosse(t,.4,.6,.06), pg=74, od=46-22*c+2*h, og=56+3*h-6*c)
+    queue([-30,-42,-24,-3,2,1,0,1+5*c], [0,4,14,30,42,50+8*c]); pattes({(1,0): (.75,-.7,0), (-1,0): (-.55,.7,0), (1,1): (.7,1.1,0), (-1,1): (-.6,-.4,0)}); tourner(K, z=38-9*c)
 def recharge(t):
     """2 s bouclées : nez emboîté sur un arbre d'atelier à 120 tr/min, la clé tourne à l'envers, la queue se roule"""
     placer(C, dz=.5+.02*onde(t,8), dy=.06*onde(t,8), rx=-4, rz=1.*onde(t,4)); tete(x=-1+.6*onde(t,8), y=2.5*onde(t,4), m=-6, pd=48+6*onde(t,2), pg=56, od=-8+4*onde(t,8), og=-8-4*onde(t,8))
     e = 6*onde(t,8); queue([0,24,80,150,225,300+e,370+e], [0,4*onde(t),8,10]); pattes({(1,0): (-.3,-.7,.0), (-1,0): (.3,-.7,0), (1,1): (0,.4*max(0,onde(t,4)),.5*max(0,onde(t,4,.25))), (-1,1): (0,.4*max(0,-onde(t,4)),.5*max(0,-onde(t,4,.25)))}); tourner(K, z=-(t % 1.)*4*360)
+def peur(t):
+    """1,6 s bouclées : came de fuite déclenchée, queue raide, cornets couchés ; il s'écrase, volte à droite, volte à gauche, crochets qui dérapent"""
+    v = .55*lisse01(.0,.07,t)*(1-lisse01(.42,.47,t))-.75*lisse01(.47,.53,t)*(1-lisse01(.93,.99,t)); tr = onde(t,26); ec = bosse(t,.4,.56,.05)
+    placer(C, dz=.30+.05*tr-.16*ec, dy=.5+.25*tr*(1-ec), rx=2.5+1.2*ec, ry=-4*v, rz=13*v+.8*tr); tete(x=-5+9*ec+tr, y=-10*v, z=15*v, m=-3+2.5*tr, pd=2, pg=4, od=-34, og=-38)
+    queue([-6,18,48,72,82,84+2*tr], [0,-6*v,-14*v,-20*v+3*tr]); g = lambda p: (1-ec)*max(0,onde(t,8,p)); h = lambda p: (1-ec)*onde(t,8,p+.25)
+    pattes({(1,0): (.35,.45*h(0),.35*g(0)), (-1,1): (-.35,.55*h(0),.4*g(0)), (-1,0): (-.35,.45*h(.5),.35*g(.5)), (1,1): (.35,.55*h(.5),.4*g(.5))}); tourner(K, z=8*tr*.5+20*v)
+cycle('peur', 1.6, peur)
 cycle('repos', 5., repos); cycle('marche', 1.5, marche, avance=DEP); cycle('travail', 2., travail); cycle('froid', 6., froid); cycle('recharge', 2., recharge)
 
 exporter(dict(titre='Rat de laiton', resume="Trieur de limaille à ressort : il boit aux arbres d'atelier et ne s'arrête qu'en se soulevant de ses galets.", espece='BES-MEN-RAT', metier='trier la limaille', fiche='docs/bestiaire/menuaille/rats-de-laiton.md'), taille=(0, 26, 0), tolerer=('Anneau', 'Bout', 'Texte', 'Poincons'))    # anneaux enfilés sur le tendon ; texte gravé à fleur

@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "source": "production/domaines/organisations/jeu.md. Les nombres notés (local) y sont réglés pour le jeu ; les autres sont du canon.",
+  "regles": {
+    "vue": 14,
+    "marquesMax": 3,
+    "encochesMax": 10,
+    "encochesApresVisite": 5,
+    "visite": 6,
+    "poche": 5,
+    "cinquaine": 5,
+    "jourDeDemiNuit": 3,
+    "ressortBras": 30,
+    "toursDeCle": 40,
+    "secondesParTour": 0.5,
+    "mesureSecondes": 8,
+    "mesureCuve": 0.2,
+    "fileHeures": 3,
+    "ligneFausse": 2,
+    "collierDon": 20,
+    "collierCharge": 0.62,
+    "collierPerte": 0.24,
+    "livretsDuSecteur": 1000,
+    "scelleJours": 5,
+    "balleKg": 80,
+    "peigne": 9.6,
+    "haieVitesse": 0.98,
+    "haiePas": 40,
+    "niches": 30,
+    "nichesPrises": 28
+  },
+  "organisations": [
+    {
+      "id": "bras",
+      "lieu": "loge",
+      "signe": "pince ouverte sous la poutre",
+      "marque": "ecrou",
+      "heures": [0, 24],
+      "affilies": 0,
+      "services": [
+        { "action": "cle_prendre", "gain": "la clé de 9", "cout": 0, "encoches": 0 },
+        { "action": "remonter", "gain": "un écrou", "cout": 0, "encoches": 1 }
+      ]
+    },
+    {
+      "id": "moule",
+      "lieu": "modelerie",
+      "signe": "trois regards allumés",
+      "marque": "poche",
+      "heures": [0, 24],
+      "affilies": 12,
+      "services": [
+        { "action": "mesurer", "gain": "une poche et la ligne du cahier", "cout": 0, "encoches": 0 }
+      ]
+    },
+    {
+      "id": "fonderie",
+      "lieu": "agence",
+      "signe": "tour ronde des casiers",
+      "marque": "plastron",
+      "heures": [6, 18],
+      "affilies": 0,
+      "services": [
+        { "action": "pochoir", "gain": "une ligne fausse corrigée", "cout": 1, "encoches": 0 }
+      ]
+    },
+    {
+      "id": "insolvables",
+      "lieu": "fosse",
+      "signe": "tablier à la potence",
+      "marque": "goupille",
+      "heures": [4.5, 6],
+      "affilies": "sans numéro",
+      "services": [
+        { "action": "ceder", "gain": "une goupille, une niche", "cout": 9, "encoches": 0 },
+        { "action": "niche", "gain": "une nuit hors du gel", "cout": 0, "encoches": 0 }
+      ]
+    },
+    {
+      "id": "souffleurs",
+      "lieu": "soufflerie",
+      "signe": "balle à la potence",
+      "marque": "craie",
+      "heures": [22, 4],
+      "affilies": 3,
+      "services": [
+        { "action": "balle_prendre", "gain": "la balle", "cout": 0, "encoches": 2 },
+        { "action": "balle_monter", "gain": "62 % d'une charge", "cout": 0, "encoches": 2 }
+      ]
+    },
+    {
+      "id": "ordre",
+      "lieu": "poste",
+      "signe": "volet à la tour-lanterne",
+      "marque": "fiche",
+      "heures": [0, 24],
+      "affilies": 0,
+      "services": [
+        { "action": "montrer", "gain": "20 th et le plastron", "cout": 0, "encoches": 0 },
+        { "action": "revisser", "gain": "la plaque à la poitrine", "cout": 0, "encoches": 0 },
+        { "action": "devisser", "gain": "la poutre reparle", "cout": 0, "encoches": 0 }
+      ]
+    },
+    {
+      "id": "commune",
+      "lieu": "maison",
+      "signe": "trémie sur le toit",
+      "marque": "dent",
+      "heures": [7, 20],
+      "affilies": 0,
+      "services": [
+        { "action": "dent_prendre", "gain": "la dent du délégué", "cout": 0, "encoches": 0 },
+        { "action": "dent_sceller", "gain": "le plan de coupure d'un jour d'avance", "cout": 0, "encoches": 0 }
+      ]
+    }
+  ],
+  "lieux": {
+    "loge": [40.6, 0, -29.9],
+    "forge": [25.3, 0, -2.4],
+    "modelerie": [-70.4, 0, 27.6],
+    "agence": [60.7, 0, -29.6],
+    "fosse": [-51.2, 0, 48.8],
+    "tour": [71.3, 0, -12.6],
+    "soufflerie": [-70.6, 0, 41.0],
+    "collier": [5.6, 0, 22.8],
+    "poste": [71.2, 0, -23.8],
+    "maison": [-70.6, 0, 15.6],
+    "delegue": [30.0, 0, 3.6]
+  },
+  "gestes": {
+    "cle_prendre": { "lieu": "loge", "nom": "Prendre la clé de 9 · pour la forge" },
+    "cle_rendre": { "lieu": "loge", "nom": "Raccrocher la clé" },
+    "remonter": { "lieu": "forge", "nom": "Passer le carré · 40 tours" },
+    "mesurer": { "lieu": "modelerie", "nom": "Se faire mesurer · à froid" },
+    "pochoir": { "lieu": "agence", "nom": "Déposer un pochoir · trois heures de file" },
+    "ceder": { "lieu": "fosse", "nom": "Céder son rang · pas de journée aujourd'hui" },
+    "niche": { "lieu": "tour", "nom": "Se caser dans une niche · gratuit, sans Capillaire" },
+    "balle_prendre": { "lieu": "soufflerie", "nom": "Charger la balle · 80 kg" },
+    "balle_rendre": { "lieu": "soufflerie", "nom": "Poser la balle" },
+    "balle_monter": { "lieu": "collier", "nom": "Monter la balle à l'Artère" },
+    "montrer": { "lieu": "poste", "nom": "Montrer un collier · 20 th" },
+    "devisser": { "lieu": "loge", "nom": "Dévisser le plastron · deux vis" },
+    "revisser": { "lieu": "poste", "nom": "Revisser le plastron · deux vis" },
+    "dent_prendre": { "lieu": "delegue", "nom": "Prendre la dent du délégué" },
+    "dent_sceller": { "lieu": "maison", "nom": "Claveter la dent au sceau" },
+    "lire_regle": { "lieu": "tour", "nom": "Lire la règle à goupilles" }
+  },
+  "refus": {
+    "tard": "Le volet est baissé à cette heure.",
+    "mains": "Les pinces sont prises.",
+    "fait": "Une fois par jour.",
+    "chaud": "Cuve au-dessus d'un cinquième. La cote serait fausse.",
+    "file": "Trois heures debout : cuve à moitié au moins.",
+    "propre": "Aucune ligne fausse cette cinquaine.",
+    "scelle": "La selle est sciée.",
+    "lourd": "Cuve trop basse : 80 kg ne montent pas."
+  },
+  "qui": {
+    "ernestine": { "nom": "Ernestine", "voix": "bras" },
+    "tierce": { "nom": "Tierce", "voix": "chauffeur" },
+    "cyprien": { "nom": "Cyprien Surcote", "voix": "veilleur" },
+    "guichetier": { "nom": "Le guichetier", "voix": "porte" },
+    "lucien": { "nom": "Lucien Trente-Neuf", "voix": "postier" },
+    "damase": { "nom": "Damase", "voix": "coursier" },
+    "chef": { "nom": "Le chef de ligne", "voix": "huissier" },
+    "targette": { "nom": "Barnabé la Targette", "voix": "jarre" }
+  },
+  "repliques": {
+    "ernestine": {
+      "entree": ["Coup mat. Tu marches, toi. Viens."],
+      "cle": ["À la forge. Tierce. Quarante tours, pas trente-neuf."],
+      "rendre": ["Raccrochée. Tierce compte ses heures sans toi."],
+      "ecrou": ["Un écrou. Le premier, on le garde au creux."],
+      "trois": ["Trois écrous. Je frapperai avant lui."],
+      "alerte": ["Deux coups clairs. L'Huissier. Cent cinquante secondes."],
+      "demi": ["Pince ouverte. Six heures, pas un lingot."]
+    },
+    "tierce": {
+      "recu": ["Pose le carré. Tu tournes, je compte."],
+      "dix": ["Dix."],
+      "vingt": ["Vingt. De travers, celui-là. Reprends."],
+      "trente": ["Trente."],
+      "fini": ["Quarante. J'ai trente heures devant moi."],
+      "arret": ["Pince basse. Plus rien au rochet."],
+      "repart": ["Ça reprend. La coulée d'hier, qui la paie ?"]
+    },
+    "cyprien": {
+      "pose": ["Entraxe. Ne bougez pas avant que je relise."],
+      "bouge": ["Vous avez bougé. Je repars du premier cran."],
+      "fini": ["Cent quatre-vingt-dix-neuf. Je l'écris sur le fer de gauche."],
+      "soir": ["Les lampes sont mouchées. Je mesure à froid, ou pas."],
+      "saisie": ["Métal non pesé, dit-il. Il l'a pesé ?"]
+    },
+    "guichetier": {
+      "pris": ["Pris. Frappé. Restez dans la file."],
+      "corrige": ["Ligne en double. Effacée. Plombée."],
+      "rien": ["Casier propre. Refusé."]
+    },
+    "lucien": {
+      "rang": ["Voisin, le rang est pris. {nom} a une pelle."],
+      "rentre": ["{nom} est rentré. Sa goupille repart du premier trou."],
+      "reveil": ["Trente-neuf. Debout, voisin, la Réserve embauche."],
+      "avance": ["Dix heures. J'avance les goupilles."],
+      "niche": ["Une niche, voisin. Dos au fer, tête dehors."],
+      "plein": ["Trente niches. Le tablier est rentré."],
+      "saisi": ["{nom} était au plus haut trou. L'Huissier sait lire une règle."]
+    },
+    "damase": {
+      "balle": ["Toc, toc. Quatre-vingts kilos. Sous l'Artère, sans courir."],
+      "monte": ["Toc, toc. Ouvert. Rien sur ton livret, un peu sur mille autres."],
+      "craie": ["Toc, toc. Trois points sur toi. Le peigne les sent."],
+      "scelle": ["Toc. Quarante couchés cette nuit. Tu sais par qui."]
+    },
+    "chef": {
+      "halte": ["Halte. Plaque."],
+      "passez": ["Passez."],
+      "craie": ["Craie. Noté."],
+      "poche": ["Poche. Noté."],
+      "cle": ["Clé sans plombs. Noté."],
+      "balle": ["Balle de laine. Noté deux fois."],
+      "visite": ["Volet tombé. Visite. Six thermes."],
+      "collier": ["Collier. Bien. Poitrine. Ne bougez pas."]
+    },
+    "targette": {
+      "donne": ["Portez-la, vous. Si j'y vais, on me demande mon avis."],
+      "scelle": ["Elle est clavetée ? Lisez le plan. Moi, je n'ai rien vu."],
+      "perdue": ["Ma dent a passé la nuit dehors ? Le traité attendra."]
+    }
+  },
+  "avis": {
+    "marque_bras": "Un écrou à l'anneau d'épaule.",
+    "marque_moule": "Une poche rivée au flanc droit.",
+    "marque_fonderie": "Plastron vissé.",
+    "marque_insolvables": "Une goupille à l'épaule.",
+    "marque_souffleurs": "Un point de craie à la ceinture.",
+    "marque_commune": "Une dent d'acier à la sangle.",
+    "efface": "Craie effacée. Goupille rendue.",
+    "tube": "Le tube a porté. Une encoche à la fiche.",
+    "encoche_fermee": "Journée inscrite : une encoche refermée.",
+    "volet": "Volet rouge à la tour-lanterne.",
+    "vu_cle": "La clé a été vue. Le tube est parti.",
+    "vu_balle": "La balle a été vue. Le tube est parti.",
+    "perte": "Perte de ligne : 0,24 th sur mille livrets.",
+    "scie": "La selle est sciée. La balle reste au sol cinq jours.",
+    "dent_perdue": "La dent n'est pas au sceau. Le traité recule d'un jour.",
+    "poche_saisie": "Poche saisie. 5 th.",
+    "balle_lachee": "La balle reste au sol."
+  }
+}

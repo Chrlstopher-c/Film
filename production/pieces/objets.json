@@ -1,34 +1,298 @@
 [
- {"nom":"pelle_charbon","cotes":"120 cm de long","brief":"La pelle du chauffeur : lame usée d'un côté, manche de tube, matricule poinçonné. Origine au centre de la prise de la main droite, lame vers −Y et le bas (au_sol=False)."},
- {"nom":"livret","cotes":"11 x 16 x 2,5 cm","brief":"Le livret de dette : plaques de fer-blanc reliées par anneaux, cadenas, onglets, compteur. Origine au centre (au_sol=False)."},
- {"nom":"cuve_petite","cotes":"Ø 11 x 24 cm","brief":"L'accumulateur de 1,5 kg plombé que veut Soixante-Deux : cuivre et acier, soupape, plomb scellé, étiquette 180."},
- {"nom":"burette","cotes":"22 cm de haut","brief":"Burette d'huile de comptoir, laiton et étain, bec long, contenu visible par une réglette."},
- {"nom":"batterie","cotes":"voir docs/automate/energie-embarquee/batterie-nickel-fer.md","brief":"Batterie nickel-fer de 24 V à poignée, bornes, numéro."},
- {"nom":"seau_charbon","cotes":"32 cm","brief":"Seau de tôle plein de houille, anse, bosses, prix à la craie de métal."},
- {"nom":"tas_charbon","cotes":"260 x 180 x 90 cm","brief":"Tas de houille au bord d'un mur, blocs lisibles, pelletée entamée, poussière autour."},
- {"nom":"caisse_fer","cotes":"90 x 60 x 55 cm","brief":"Caisse de fer empilable (tolérance entre deux exemplaires), ferrures, pochoir par panneau, poignées."},
- {"nom":"fut_huile","cotes":"Ø 58 x 88 cm","brief":"Fût d'huile cerclé, robinet, coulures, bonde."},
- {"nom":"chariot","cotes":"180 x 90 x 95 cm","brief":"Chariot à bras de livraison à deux grandes roues de fer, brancards, chargé de pièces détachées."},
- {"nom":"banc_veine","cotes":"180 x 45 x 85 cm","fiche":"docs/ville/architecture/mobilier-urbain.md","brief":"Le banc à Veine : lames de fonte sur la conduite chaude, colliers, deux creux brillants. Trois ancres assise. Dos au mur."},
- {"nom":"borne_remontage","cotes":"110 x 30 cm","fiche":"docs/ville/architecture/mobilier-urbain.md","brief":"La borne de remontage : roue de 48 et pignon de 12 visibles sous capot vitré, manivelle, clé carrée. Cycle travail. Interaction action='remonter', panneau."},
- {"nom":"borne_garde","cotes":"Ø 25 x 60 cm","fiche":"docs/ville/transports/rues-et-regles-de-circulation.md","brief":"Borne de fonte à chapeau de bronze poli, flancs entaillés. 1 500 triangles."},
- {"nom":"coffre_cendre","cotes":"70 x 50 x 60 cm","fiche":"docs/ville/architecture/mobilier-urbain.md","brief":"Coffre à cendre de verglas, couvercle à contrepoids, pelle enchaînée."},
- {"nom":"main_courante","cotes":"480 cm de long (axe X), 100 cm de haut","fiche":"docs/ville/architecture/mobilier-urbain.md","brief":"Main courante de brume en laiton à bossages codés, tronçon répétable de 4,8 m."},
- {"nom":"etal_huile","cotes":"260 x 140 x 240 cm","fiche":"docs/ville/vie-de-rue/marches-huile-et-charbon.md","brief":"Étal du marché à l'huile : fioles, entonnoirs, balance, auvent de tôle, lampe. Ancre poste metier='marchand', interaction, file."},
- {"nom":"etal_pieces","cotes":"280 x 160 x 230 cm","fiche":"docs/ville/vie-de-rue/marches-huile-et-charbon.md","brief":"Étal de pièces détachées : doigts triés par taille, yeux dans des casiers, ressorts pendus, enseigne. Ancre poste metier='marchand'."},
- {"nom":"brasero","cotes":"Ø 60 x 105 cm","brief":"Brasero de rue fait d'une cuve d'accumulateur découpée, braises, étincelles, lampe chaude groupe='braise' ombre=True. Quatre ancres assise autour, tournées vers le feu."},
- {"nom":"kiosque_avis","cotes":"Ø 130 x 320 cm","fiche":"docs/societe/lois-et-propagande/affiches-emaillees-et-slogans.md","brief":"Colonne d'avis émaillés tournante : six panneaux, tambour à listes d'éteints, coupole, lampe, came de rotation visible au pied."},
- {"nom":"tas_membres","cotes":"200 x 160 x 110 cm","fiche":"docs/societe/fonderie/procedure-de-refonte.md","brief":"Tas de membres de rebut étiquetés en attente de refonte : bras, jambes, calottes, tous différents. Digne et glaçant."},
- {"nom":"enclume","cotes":"75 x 35 x 85 cm","brief":"Enclume de forge sur billot de fonte, outils, scories."},
- {"nom":"etabli","cotes":"200 x 80 x 95 cm","brief":"Établi de fer d'ajusteur : étau, tour d'horloger à pédale, tiroirs ouverts, pièces en cours, lampe à bras."},
- {"nom":"compteur_vapeur","cotes":"45 x 25 x 70 cm","fiche":"docs/energie/reseau-vapeur/comptage.md","brief":"Compteur de vapeur mural : tambours chiffrés, turbine sous verre, plombs, robinet. Dos en y = 0, à accrocher (au_sol=False)."},
- {"nom":"bouche_purge","cotes":"120 x 80 cm au sol","fiche":"docs/ville/strates/etage-de-cendre.md","brief":"Bouche à purge : grille de fonte polie par les semelles, givre au bord, émetteur vapeur rythmé, quatre ancres assise autour. Épaisseur visible 4 cm."},
- {"nom":"linge_mailles","cotes":"960 cm de long (axe X)","brief":"Fil tendu entre deux façades où sèchent des tabliers de mailles, des filtres de toile d'amiante et une chaîne. Origine au milieu du fil (au_sol=False). 4 500 triangles."},
- {"nom":"cables_rue","cotes":"960 cm de long (axe X)","brief":"Botte de câbles et de fines conduites qui traverse la rue en chaînettes différentes, isolateurs de porcelaine, étiquettes, un câble coupé qui pend. Origine au milieu (au_sol=False). 5 000 triangles."},
- {"nom":"cadre_affiche","cotes":"120 x 180 cm","fiche":"docs/ville/architecture/signaletique-et-enseignes.md","brief":"Cadre de fonte pour affiche émaillée, éclairé par une petite réglette, vis, coulures. Dos en y = 0 (au_sol=False). Panneau."},
- {"nom":"plaque_rue","cotes":"60 x 40 cm","fiche":"docs/ville/architecture/signaletique-et-enseignes.md","brief":"Plaque de rue émaillée sur platine, essuyée en rond. Dos en y = 0 (au_sol=False). Panneau. 900 triangles."},
- {"nom":"enseigne_potence","cotes":"90 x 12 x 110 cm","fiche":"docs/ville/architecture/signaletique-et-enseignes.md","brief":"Enseigne en potence ouvragée à deux faces (deux panneaux), chaînes, petite roue dentée décorative interdite : si un engrenage y est, il fait tourner l'enseigne. Fixation en y = 0 (au_sol=False)."},
- {"nom":"tuyaux_empiles","cotes":"400 x 130 x 90 cm","brief":"Pile de tuyaux de Veine et de brides en attente de pose, cales, chaîne, étiquette de chantier."},
- {"nom":"wagonnet","cotes":"200 x 120 x 130 cm","fiche":"docs/energie/charbon-eau-cendres/evacuation-des-cendres.md","brief":"Wagonnet de cendre basculant, chargé, roues sur voie de 60 (tronçon de rail inclus)."},
- {"nom":"lanterne_murale","cotes":"40 x 55 x 60 cm","fiche":"docs/energie/reseau-electrique/eclairage-public.md","brief":"Applique de façade à cage, bras de fer, isolateur, câble. Dos en y = 0 (au_sol=False). Lampe 80 cd portée 9 m groupe='logis'."}
+ {
+  "nom": "pelle_charbon",
+  "cotes": "120 cm de long",
+  "brief": "La pelle du chauffeur : lame usée d'un côté, manche de tube, matricule poinçonné. Origine au centre de la prise de la main droite, lame vers −Y et le bas (au_sol=False)."
+ },
+ {
+  "nom": "livret",
+  "cotes": "11 x 16 x 2,5 cm",
+  "brief": "Le livret de dette : plaques de fer-blanc reliées par anneaux, cadenas, onglets, compteur. Origine au centre (au_sol=False)."
+ },
+ {
+  "nom": "cuve_petite",
+  "cotes": "Ø 11 x 24 cm",
+  "brief": "L'accumulateur de 1,5 kg plombé que veut Soixante-Deux : cuivre et acier, soupape, plomb scellé, étiquette 180."
+ },
+ {
+  "nom": "burette",
+  "cotes": "22 cm de haut",
+  "brief": "Burette d'huile de comptoir, laiton et étain, bec long, contenu visible par une réglette."
+ },
+ {
+  "nom": "batterie",
+  "cotes": "voir docs/automate/energie-embarquee/batterie-nickel-fer.md",
+  "brief": "Batterie nickel-fer de 24 V à poignée, bornes, numéro."
+ },
+ {
+  "nom": "seau_charbon",
+  "cotes": "32 cm",
+  "brief": "Seau de tôle plein de houille, anse, bosses, prix à la craie de métal."
+ },
+ {
+  "nom": "tas_charbon",
+  "cotes": "260 x 180 x 90 cm",
+  "brief": "Tas de houille au bord d'un mur, blocs lisibles, pelletée entamée, poussière autour."
+ },
+ {
+  "nom": "caisse_fer",
+  "cotes": "90 x 60 x 55 cm",
+  "brief": "Caisse de fer empilable (tolérance entre deux exemplaires), ferrures, pochoir par panneau, poignées."
+ },
+ {
+  "nom": "fut_huile",
+  "cotes": "Ø 58 x 88 cm",
+  "brief": "Fût d'huile cerclé, robinet, coulures, bonde."
+ },
+ {
+  "nom": "chariot",
+  "cotes": "180 x 90 x 95 cm",
+  "brief": "Chariot à bras de livraison à deux grandes roues de fer, brancards, chargé de pièces détachées."
+ },
+ {
+  "nom": "banc_veine",
+  "cotes": "180 x 45 x 85 cm",
+  "fiche": "docs/ville/architecture/mobilier-urbain.md",
+  "brief": "Le banc à Veine : lames de fonte sur la conduite chaude, colliers, deux creux brillants. Trois ancres assise. Dos au mur."
+ },
+ {
+  "nom": "borne_remontage",
+  "cotes": "110 x 30 cm",
+  "fiche": "docs/ville/architecture/mobilier-urbain.md",
+  "brief": "La borne de remontage : roue de 48 et pignon de 12 visibles sous capot vitré, manivelle, clé carrée. Cycle travail. Interaction action='remonter', panneau."
+ },
+ {
+  "nom": "borne_garde",
+  "cotes": "Ø 25 x 60 cm",
+  "fiche": "docs/ville/transports/rues-et-regles-de-circulation.md",
+  "brief": "Borne de fonte à chapeau de bronze poli, flancs entaillés. 1 500 triangles."
+ },
+ {
+  "nom": "coffre_cendre",
+  "cotes": "70 x 50 x 60 cm",
+  "fiche": "docs/ville/architecture/mobilier-urbain.md",
+  "brief": "Coffre à cendre de verglas, couvercle à contrepoids, pelle enchaînée."
+ },
+ {
+  "nom": "main_courante",
+  "cotes": "480 cm de long (axe X), 100 cm de haut",
+  "fiche": "docs/ville/architecture/mobilier-urbain.md",
+  "brief": "Main courante de brume en laiton à bossages codés, tronçon répétable de 4,8 m."
+ },
+ {
+  "nom": "etal_huile",
+  "cotes": "260 x 140 x 240 cm",
+  "fiche": "docs/ville/vie-de-rue/marches-huile-et-charbon.md",
+  "brief": "Étal du marché à l'huile : fioles, entonnoirs, balance, auvent de tôle, lampe. Ancre poste metier='marchand', interaction, file."
+ },
+ {
+  "nom": "etal_pieces",
+  "cotes": "280 x 160 x 230 cm",
+  "fiche": "docs/ville/vie-de-rue/marches-huile-et-charbon.md",
+  "brief": "Étal de pièces détachées : doigts triés par taille, yeux dans des casiers, ressorts pendus, enseigne. Ancre poste metier='marchand'."
+ },
+ {
+  "nom": "brasero",
+  "cotes": "Ø 60 x 105 cm",
+  "brief": "Brasero de rue fait d'une cuve d'accumulateur découpée, braises, étincelles, lampe chaude groupe='braise' ombre=True. Quatre ancres assise autour, tournées vers le feu."
+ },
+ {
+  "nom": "kiosque_avis",
+  "cotes": "Ø 130 x 320 cm",
+  "fiche": "docs/societe/lois-et-propagande/affiches-emaillees-et-slogans.md",
+  "brief": "Colonne d'avis émaillés tournante : six panneaux, tambour à listes d'éteints, coupole, lampe, came de rotation visible au pied."
+ },
+ {
+  "nom": "tas_membres",
+  "cotes": "200 x 160 x 110 cm",
+  "fiche": "docs/societe/fonderie/procedure-de-refonte.md",
+  "brief": "Tas de membres de rebut étiquetés en attente de refonte : bras, jambes, calottes, tous différents. Digne et glaçant."
+ },
+ {
+  "nom": "enclume",
+  "cotes": "75 x 35 x 85 cm",
+  "brief": "Enclume de forge sur billot de fonte, outils, scories."
+ },
+ {
+  "nom": "etabli",
+  "cotes": "200 x 80 x 95 cm",
+  "brief": "Établi de fer d'ajusteur : étau, tour d'horloger à pédale, tiroirs ouverts, pièces en cours, lampe à bras."
+ },
+ {
+  "nom": "compteur_vapeur",
+  "cotes": "45 x 25 x 70 cm",
+  "fiche": "docs/energie/reseau-vapeur/comptage.md",
+  "brief": "Compteur de vapeur mural : tambours chiffrés, turbine sous verre, plombs, robinet. Dos en y = 0, à accrocher (au_sol=False)."
+ },
+ {
+  "nom": "bouche_purge",
+  "cotes": "120 x 80 cm au sol",
+  "fiche": "docs/ville/strates/etage-de-cendre.md",
+  "brief": "Bouche à purge : grille de fonte polie par les semelles, givre au bord, émetteur vapeur rythmé, quatre ancres assise autour. Épaisseur visible 4 cm."
+ },
+ {
+  "nom": "linge_mailles",
+  "cotes": "960 cm de long (axe X)",
+  "brief": "Fil tendu entre deux façades où sèchent des tabliers de mailles, des filtres de toile d'amiante et une chaîne. Origine au milieu du fil (au_sol=False). 4 500 triangles."
+ },
+ {
+  "nom": "cables_rue",
+  "cotes": "960 cm de long (axe X)",
+  "brief": "Botte de câbles et de fines conduites qui traverse la rue en chaînettes différentes, isolateurs de porcelaine, étiquettes, un câble coupé qui pend. Origine au milieu (au_sol=False). 5 000 triangles."
+ },
+ {
+  "nom": "cadre_affiche",
+  "cotes": "120 x 180 cm",
+  "fiche": "docs/ville/architecture/signaletique-et-enseignes.md",
+  "brief": "Cadre de fonte pour affiche émaillée, éclairé par une petite réglette, vis, coulures. Dos en y = 0 (au_sol=False). Panneau."
+ },
+ {
+  "nom": "plaque_rue",
+  "cotes": "60 x 40 cm",
+  "fiche": "docs/ville/architecture/signaletique-et-enseignes.md",
+  "brief": "Plaque de rue émaillée sur platine, essuyée en rond. Dos en y = 0 (au_sol=False). Panneau. 900 triangles."
+ },
+ {
+  "nom": "enseigne_potence",
+  "cotes": "90 x 12 x 110 cm",
+  "fiche": "docs/ville/architecture/signaletique-et-enseignes.md",
+  "brief": "Enseigne en potence ouvragée à deux faces (deux panneaux), chaînes, petite roue dentée décorative interdite : si un engrenage y est, il fait tourner l'enseigne. Fixation en y = 0 (au_sol=False)."
+ },
+ {
+  "nom": "tuyaux_empiles",
+  "cotes": "400 x 130 x 90 cm",
+  "brief": "Pile de tuyaux de Veine et de brides en attente de pose, cales, chaîne, étiquette de chantier."
+ },
+ {
+  "nom": "wagonnet",
+  "cotes": "200 x 120 x 130 cm",
+  "fiche": "docs/energie/charbon-eau-cendres/evacuation-des-cendres.md",
+  "brief": "Wagonnet de cendre basculant, chargé, roues sur voie de 60 (tronçon de rail inclus)."
+ },
+ {
+  "nom": "lanterne_murale",
+  "cotes": "40 x 55 x 60 cm",
+  "fiche": "docs/energie/reseau-electrique/eclairage-public.md",
+  "brief": "Applique de façade à cage, bras de fer, isolateur, câble. Dos en y = 0 (au_sol=False). Lampe 80 cd portée 9 m groupe='logis'."
+ },
+ {
+  "nom": "etal_au_seau",
+  "cotes": "260 x 140 x 240 cm",
+  "fiche": "docs/ville/vie-de-rue/marches-huile-et-charbon.md",
+  "brief": "Étal de charbon de la halle. À gauche, tambour à calibres : grille cylindrique Ø 70 longue de 150, inclinée de 6°, trous de 4, 12 puis 30 mm, tournée à la manivelle par pignon de 16 et roue de 48, module 4, entraxe 12,8. Trois goulottes jettent la poussière, la braisette et la gaillette dans trois bacs. À droite, fléau de 80 à aiguille de 30 pendu à une potence, seau de 5 kg accroché, poids plombés rangés sur une tringle. Devant, comptoir de tôle usé en creux ; derrière, un siège de fonte tourné vers l'allée. Lanterne à pétrole, départ de tube pneumatique Ø 6, porte-prix à deux tambours vides (texte par le jeu). Poussière noire sur tout, sauf la poignée polie. Émetteur poussière sous le tambour. Ancres poste metier=charbonnier, interaction action=acheter, file, panneau. Tambour et manivelle en nœuds séparés pour la rotation. 9 000 triangles.\nFiche : docs/ville/vie-de-rue/marches-huile-et-charbon.md",
+  "domaine": "economie"
+ },
+ {
+  "nom": "etal_double_fond",
+  "cotes": "140 x 60 x 210 cm",
+  "fiche": "docs/societe/economie/marche-noir.md",
+  "brief": "L'étal de Mahaut, qui vend des clés et des boulons au-dessus, le reste au-dessous. Table de tôle rivetée de 140 x 60, plateau à 90, un seul pied central en fonte et deux béquilles. Dessus : chapelets de dix boulons, pots de graisse, clés de 9 pendues par taille. Le plateau glisse de 40 sur deux rails cachés et découvre un caisson de 12 de profondeur : quatre logements de feutre d'amiante, pour un genou, un spiral, deux accumulateurs. La goupille qui le bloque sort du pied, à hauteur de semelle, polie par les coups. Sur le montant gauche, tringle de prix : un choc long vaut 1 th, un court 0,1. Lampe sourde à volet, fermée d'un doigt. Une rayure en arc sur le rail trahit l'usage. Ancres poste metier=receleur, interaction action=marche_noir, regard vers la porte. Plateau, goupille et volet en nœuds séparés. 7 500 triangles.\nFiche : docs/societe/economie/marche-noir.md",
+  "domaine": "economie"
+ },
+ {
+  "nom": "pince_ouverte",
+  "genre": "objet",
+  "cotes": "190 x 90 x 150 cm",
+  "fiche": "docs/societe/factions/syndicat-des-bras.md",
+  "brief": "L'enseigne du syndicat des Bras : une pince de Bras réformé boulonnée sous le bout de la poutre de la loge, lisible à 25 m en ombre. Deux mors de forge de 70 cm, axe de 60, vérin d'huile vidé remplacé par un câble qui file dans un œillet vers l'atelier, contrepoids en gueuse de 12 kg, ressort de rappel. Mors fermés, on travaille ; mors ouverts vers le sol, la demi-nuit est commencée et l'atelier s'arrête six heures. La Fonderie la tolère : elle est inscrite à l'inventaire comme enseigne à pièce morte, avec sa plaque de location. Numéro de série lisible, mors droit rechargé à la soudure, huile noire sous l'axe, minium resté dans les creux. Fixation en y = 0, l'objet avance vers la rue (au_sol=False). Pivots 'mors_g' et 'mors_d', cycles ouvre et ferme de 3 s non bouclés, repos (tic d'articulation au vent). Panneau d'inventaire. 9 000 triangles.\nFiche : docs/societe/factions/syndicat-des-bras.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "hampe_trois_points",
+  "genre": "objet",
+  "cotes": "Ø 60 x 290 cm",
+  "fiche": "docs/societe/factions/culte-du-premier-moule.md",
+  "brief": "L'étendard du Premier Moule, sorti devant la modelerie les soirs de mesure. Hampe de tube de bronze de 2,9 m emboîtée dans un socle de fonte de 60 cm qui est un vrai godet de coulée retourné. En tête, un triangle de fer plat porte trois disques de bronze de 280 mm, mobiles sur des tourillons de laiton : ils claquent à la bise et renvoient la lueur des lampes, trois points clairs reconnus à 30 m. Sous le triangle, une nappe de cotte de mailles de 50 x 90 cm lestée de douze gueusets de bronze, un par lignée du quartier, tous de taille différente. Bronze jaune où l'on pose la main, vert dans les plis, un disque refondu plus petit de 1,5 %. Se porte à deux mains : prise à 95 et 140 cm. Cycles : repos (disques et nappe au vent), porte (nappe qui balance). Ancres : main (deux), interaction 'saluer'. 8 500 triangles.\nFiche : docs/societe/factions/culte-du-premier-moule.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "plaque_sans_visage",
+  "genre": "objet",
+  "cotes": "30 x 4 x 38 cm sur socle de 96 cm",
+  "fiche": "docs/croyances/culte-du-premier-moule.md",
+  "brief": "L'objet que le culte ne laisse pas voir au passant : une plaque-modèle de bronze de 30 cm, rapportée de la Grande Casse. Les mains ont effacé tout le relief du haut ; il reste une dépouille de contour, deux trous de boulon et trois points en bas. Creux profonds noirs, surface polie comme un palier, bord gauche entaillé par un ferrailleur. Elle tient sur un chevalet de fonte de 96 cm à trois griffes de bronze garnies d'amiante, articulé pour la coucher sous le compas ; à droite, une coupelle avec une carotte limée à la taille d'un ongle ; à gauche, une lampe basse de 25 cd qui rase le métal et met les creux en ombre. Chaînette et anneau de levage pour le palan de la fosse. Le relief vient d'une vraie sculpture, pas d'une texture. Ancres : interaction 'toucher', assise au sol devant (trois), accroche du palan. 8 000 triangles.\nFiche : docs/croyances/culte-du-premier-moule.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "lanterne_du_seuil",
+  "genre": "objet",
+  "cotes": "50 x 76 x 60 cm",
+  "fiche": "docs/societe/fonderie/symboles-et-livrees.md",
+  "brief": "La lanterne qui dit qu'une maison de la Fonderie est ouverte. Bras de fer forgé de 500 à contrefiche, scellé par deux tirefonds à tête carrée ; panier de fer Ø 260 x 420, verre épais fumé en dedans, chapeau de tôle à quatre évents alignés, grille à braise et cendrier à tirette qu'on vide par dessous. Au dos du bras, une plaque ovale porte le Moule fermé : deux coquilles jointes, quatre évents, un point de braise écaillé. C'est la seule source de la rue qui ne dépend ni de la dynamo ni de la Veine : en Purge, elle reste allumée seule. Triangle de suie sur le mur, coulure de rouille aux tirefonds, un verre remplacé par du mica. Lampe chaude 90 cd portée 10 m groupe='braise' ombre=True, émetteur de braises faible. Balancement de 4 degrés, période 1,3 s. Dos en y = 0 (au_sol=False). Ancre : interaction 'tiedir'. 7 000 triangles.\nFiche : docs/societe/fonderie/symboles-et-livrees.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "regle_des_quarante",
+  "genre": "objet",
+  "cotes": "64 x 6 x 22 cm",
+  "fiche": "docs/societe/factions/insolvables.md",
+  "brief": "Le registre des insolvables, sans un mot ni un chiffre. Rail de tôle de 600 x 40 percé de quarante trous de 4 mm au pas de 14, vissé dans une niche derrière un volet de fer. Trente goupilles d'acier de 1,5 mm, une par corps, avancent d'un trou par jour sans injection inscrite ; un trou en reçoit plusieurs. Pour les distinguer, les têtes diffèrent : boucle, bille, écrou, tige tordue, bague de cuivre. Trous ovales et clairs au milieu, presque neufs à droite ; deux goupilles rouillées sont soudées au trente-neuvième trou. Dessous, gouttière de rechange avec six goupilles et un clou tranché. Lampe de poche morte, éclairage par l'embrasure. Chaque goupille est un objet séparé nommé 'goupille_00' à 'goupille_29', que le jeu déplace le long de X ; pivot 'volet', cycle ouvre non bouclé. Dos en y = 0 (au_sol=False). Ancres : interaction 'regle', main. 6 500 triangles.\nFiche : docs/societe/factions/insolvables.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "tablier_manometre",
+  "genre": "objet",
+  "cotes": "24 x 5 x 34 cm",
+  "fiche": "docs/societe/factions/insolvables.md",
+  "brief": "Le tablier qui cache une aiguille basse, signe des insolvables, en deux emplois. Porté : toile d'amiante goudronnée de 240 x 300, deux crochets pris aux vis du capot de poitrine, ourlet raidi, trou brûlé au droit de la soupape, coin cassé net par le gel. Pendu : le même tablier au bout d'une potence de fer rond de 60 cm, sur la façade de la tour tiède, dit qu'il reste une niche ; plus de tablier, plus de place. De loin c'est un carré noir qui bat contre des persiennes claires. L'exporter avec la potence dans un pivot séparé 'potence', que le jeu cache quand le tablier est porté. Trois bandes articulées suffisent au mouvement, pas de tissu simulé. Reprise au fil de cuivre, trace de craie d'un ancien prix. Cycles : pendu (bat au vent), porte (se soulève au pas). Origine au milieu des crochets (au_sol=False). Ancre : accroche 'poitrine'. 3 000 triangles.\nFiche : docs/societe/factions/insolvables.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "collier_a_vis",
+  "genre": "objet",
+  "cotes": "78 x 70 x 80 cm",
+  "fiche": "docs/societe/factions/souffleurs.md",
+  "brief": "Le collier de prise des Souffleurs, posé sous l'Artère de 600. Selle de fonte en deux coquilles au rayon de 300 mm, deux sangles d'acier de 30 x 3 serrées par quatre écrous carrés, joint tressé qui déborde, presse-garniture de 60, robinet de bronze, vis de rappel avec sa manivelle de 180 et foret de 14 à pointe de 3. Un panneau de tôle du calorifuge, rapporté, pivote pour le cacher : fausse rouille plus orange que la vraie, rivets peints. Trois points de craie de soufre en triangle à côté, nœud à un tour de trop sur le fil de la bague. Coulure blanche de condensat sous la selle, glaçon au bec. Pivots 'trappe', 'vis', 'robinet' ; cycles perce (18 s, vis à un tour par seconde, boucle=False), ouvre, ferme ; jet et sifflement quand il est ouvert. Origine sur l'axe de l'Artère (au_sol=False). Ancres : interaction 'collier', prise_vapeur. 9 000 triangles.\nFiche : docs/societe/factions/souffleurs.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "sceau_des_trente_et_un",
+  "genre": "objet",
+  "cotes": "120 x 75 x 150 cm",
+  "fiche": "docs/politique/gouverner-hautfourneau.md",
+  "brief": "La presse d'essai du sceau de la Commune, copie d'exercice de la maison de la grille. Bâti de fonte à col de cygne, roue d'acier de 31 dents au module 8, 248 mm au primitif, dont chaque dent se retire par une clavette. Seize sont montées, l'une est en laiton parce que son délégué a perdu la vraie. La roue engrène une crémaillère de 40 dents qui pousse la presse ; il en faut seize pour finir la course, sans quoi elle saute et retombe. Manivelle de 300, contrepoids, plateau avec une feuille de cuivre dont le bord dentelé montre qui a refusé. Râtelier mural de quinze encoches vides, noms repoussés au poinçon. Graisse sèche, crémaillère mordue à l'endroit du saut. Pivots 'roue' et 'presse' ; cycles scelle (6 s) et saute (3 s), non bouclés. Dents nommées 'dent_01' à 'dent_31'. Ancres : interaction 'dent', main. 9 000 triangles.\nFiche : docs/politique/gouverner-hautfourneau.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "insignes_de_corps",
+  "genre": "objet",
+  "cotes": "planche de sept pièces, 3 à 12 cm chacune",
+  "fiche": "docs/societe/fonderie/symboles-et-livrees.md",
+  "brief": "Sept marques portées sur le corps, exportées comme sous-objets séparés à accrocher aux gabarits et au 0417. Fonderie : plastron émaillé de 80 x 50, ivoire à point de braise ou bleu-gris, chiffre de 20, deux vis. Syndicat : premier écrou de 36 passé dans un anneau d'épaule, un par service rendu. Premier Moule : poche de tôle de 80 x 60 x 40 rivée au flanc droit, tintement. Souffleurs : mousqueton de ceinture vide et trois points de craie jaune de 25 mm. Insolvables : goupille de rechange plantée dans une patte d'épaule. Ordre : fiche à encoches de 80 x 180 dans une pince de dos, encoches découpées. Commune : dent d'acier de module 8 à la sangle. Chaque marque est visible à 6 m par sa place, plus que par sa taille : poitrine, épaule, flanc, ceinture, dos. Une usure propre à chacune. Origine de chaque sous-objet à sa fixation (au_sol=False). 5 000 triangles en tout.\nFiche : docs/societe/fonderie/symboles-et-livrees.md",
+  "domaine": "organisations"
+ },
+ {
+  "nom": "carcasse_rouleur",
+  "genre": "objet",
+  "cotes": "360 x 180 x 170 cm",
+  "fiche": "docs/ville/chantiers/fosse-aux-ferrailles.md",
+  "brief": "Un fiacre mort qu'on démonte sur le quai, 3,6 x 1,8 x 1,7 m épaves comprises. Châssis posé sur trois cales et un essieu nu, deux roues parties, la troisième couchée dessous, tambour de ressort ouvert dont la lame de 60 mm s'est déroulée en spirale de 1,2 m : c'est elle qu'on voit de loin. Capot dressé contre le flanc, train d'engrenages encore en place, roue de 72 et pignon de 12 module 4, graisse figée. Les pièces déjà pesées sont alignées au sol, chacune avec une languette de cuivre rivée : le corps a été vendu avant d'être vidé. Numéro limé à moitié, optique manquante, l'autre tournée vers le canal. Limaille fraîche sur les coupes. Aucun cycle. Livrer six éléments en lots séparés, masquables un par un : roue, ressort, capot, moyeu, siège, tête. Ancres prise, interaction action='demonter', collisions simples. 9 000 triangles au plus.\nFiche : docs/ville/chantiers/fosse-aux-ferrailles.md",
+  "domaine": "vehicules"
+ },
+ {
+  "nom": "mousse_de_condensation",
+  "genre": "objet",
+  "cotes": "70 x 14 x 130 cm",
+  "dims": [
+   70,
+   14,
+   130
+  ],
+  "fiche": "docs/bestiaire/flore-mecanique/mousses-de-condensation.md",
+  "brief": "Couronne d'un collier qui fuit. Dos en y = 0, origine au point de fuite, tout le reste descend (au_sol=False). Anneau de velours vert autour du collier, puis coussin blanc hérissé d'aiguilles de 1 à 8 mm, épais de 9 cm au ventre, base jaunie, pointes bleuies de suie ; à droite, traînée orangée avec cinq tubercules de rouille dont un crevé ; en bas, lambeau de feutre noir et stalactite creuse de 35 cm à anneaux comptables. Un rectangle gratté montre la brique et trois coups de raclette. Énergie : l'eau perdue, 1,6 kg/h par un trou de 1 mm. Échelle de jeu 0,4 à 1,6 selon l'âge. Pivots plaque_1 à plaque_3. Cycles repos (filet de vapeur, goutte toutes les 4 s), froid (sec, muet), travail (boucle=False : les plaques tombent en 14 images). Ancres : interaction 'gratter', 'jauger', émetteurs vapeur et goutte. 5 500 triangles au plus.\nFiche : docs/bestiaire/flore-mecanique/mousses-de-condensation.md",
+  "domaine": "ecosysteme"
+ },
+ {
+  "nom": "nichoir_de_laiton",
+  "genre": "objet",
+  "cotes": "60 x 42 x 78 cm",
+  "dims": [
+   60,
+   42,
+   78
+  ],
+  "fiche": "docs/bestiaire/menuaille/phalenes-de-suie.md",
+  "brief": "Boîte à phalènes de suie qu'un locataire visse au-dessus d'un tuyau tiède pour vendre leur noir. Dos en y = 0 (au_sol=False). Elle est faite de boîtiers de manomètre aplatis : on lit encore des graduations à l'envers. En bas, une hotte évasée avale l'air chaud du lierre ; en façade, deux gradins de grille de 60 x 20 le rendent, trois places chacun, chaque place cernée d'une bague usée par les griffes. Derrière, un râtelier de peignes fait tomber la suie dans un tiroir suspendu à un fléau : à dix boulettes il bascule et lève un drapeau d'émail blanc. Toit de deux cadrans, crochet, chaîne contre le vol. Énergie : air montant à 1 ou 2 m/s. Usure : laiton gras, traînée noire sous le tiroir, vis dépareillées. Pivots fleau et drapeau. Cycles repos (volets de grille qui battent), travail (tiroir qui bascule), froid (grilles closes). Ancres : six accroche sorte='phalene', interaction 'vider_tiroir'. 6 000 triangles au plus.\nFiche : docs/bestiaire/menuaille/phalenes-de-suie.md",
+  "domaine": "ecosysteme"
+ }
 ]

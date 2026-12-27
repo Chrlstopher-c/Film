@@ -12,7 +12,7 @@ def rivets(P, N, r, mat='bronze', h=.6, nom='Rivets'):
     for i, (p, d) in enumerate(zip(P, N)): VV.append(B@np.array(V3(d).to_track_quat('Z', 'Y').to_matrix()).T+np.array(p)); FF += [tuple(k+i*len(B) for k in f) for f in F]
     if VV: return maillage(nom, np.concatenate(VV), FF, mat, lisse=80.)
 def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
-    F = repere(p, n, (p[0]*7+p[2]*13) % 3.1); rondelle = rondelle and r > .28
+    F = repere(p, n, (p[0]*7+p[2]*13) % 3.1); rondelle = rondelle and r > .33
     if rondelle: tour('Rondelle', [(r*1.55, -r*.12), (r*1.5, r*.26), (r*1.0, r*.3)], F, 'fer_noir', 6)
     b = r*.2 if rondelle else -r*.25
     if tete == 'carree': tour('Vis', [(r*1.25, b), (r*1.25, r), (r*.95, r*1.25), (0, r*1.25)] if r > .28 else [(r*1.25, b), (r*1.15, r*1.2), (0, r*1.25)], F, mat, 4)
@@ -44,7 +44,7 @@ class Coque:
     """surface de référence d'où l'on découpe des tôles ; x, y, z : coordonnées locales, s : arc compté depuis l'avant (ou le haut)"""
     def __init__(c, P, N, T, x, y, z, s): c.P, c.N, c.T, c.x, c.y, c.z, c.s = P, N, T, x, y, z, s; c.b = None
     def tole(c, nom, f, mat, **k):
-        d = dict(rmat=F_ if mat in (F_, 'fonte') else 'bronze'); d.update(k); a, b = d.pop('garde', (230, .1)); o = tole(nom, c.P, c.N, c.T, f, mat, **d); return alleger(o, min(1, a/len(o.data.polygons)+b)) if o else None
+        d = dict(rmat=F_ if mat in (F_, 'fonte') else 'bronze'); d.update(k); a, b = d.pop('garde', (190, .09)); o = tole(nom, c.P, c.N, c.T, f, mat, **d); return alleger(o, min(1, a/len(o.data.polygons)+b)) if o else None
     def sur(c, o, d):
         """point et normale de la surface vus depuis o dans la direction d"""
         c.b = c.b or BVHTree.FromPolygons(c.P.tolist(), c.T.tolist()); h = c.b.ray_cast(V3(o), V3(d).normalized()); return h[0], h[1]
@@ -116,9 +116,9 @@ nD = np.where(av, rect(x, z, -13.6, 124.6, 8.6, 7.2, 1.8), -9); nG = np.where(av
 trD = np.where(x < -19, ep(137.5)-8.6, 9.); trG = np.where(x > 19, ep(136)-9.4, 9.); hd = lambda a, b: mn(z-a, b-z)
 with pris(tr_):
     barre('Colonne', (0,5.4,109.7), (0,5,150), 2., 'fonte')
-    k = dict(KD, riv=(.55, 2.2, .16)); Th.tole('Flanc_D', mn(D, hd(113, 133.6), -nD, trD), L_, base=.1, graine=5, **k); Th.tole('Plastron_D', mn(D, hd(132.6, 149.6), trD, 8.5-y), L_, base=.36, graine=2, **k); Th.tole('Omoplate_D', mn(D, hd(132.6, 149.4), trD, y-7.7), 'laiton_mat', base=.2, graine=8, **k)
-    for i, (a, b) in enumerate(((113,119), (118,131.4), (130.4,139.6), (138.8,149.6))): Th.tole('Virole_G', mn(G, hd(a, b), -nG, trG), F_, base=.12+.28*(i % 2), graine=20+i, **{**KG, 'riv': (.75, 1.9, .3), 'bosse': .24})
-    for s, q, m in ((1, S, L_), (-1, -S, F_)): Th.tole('Couture', mn(q, 1.35-q, hd(113.2, 149.4)), m, base=.55, ep=1.25, r=.25, riv=None, bosse=.03)
+    k = dict(KD, riv=(.55, 2.2, .16), garde=(420, .13)); Th.tole('Flanc_D', mn(D, hd(113, 133.6), -nD, trD), L_, base=.1, graine=5, **k); Th.tole('Plastron_D', mn(D, hd(132.6, 149.6), trD, 8.5-y), L_, base=.36, graine=2, **k); Th.tole('Omoplate_D', mn(D, hd(132.6, 149.4), trD, y-7.7), 'laiton_mat', base=.2, graine=8, **k)
+    for i, (a, b) in enumerate(((113,119), (118,131.4), (130.4,139.6), (138.8,149.6))): Th.tole('Virole_G', mn(G, hd(a, b), -nG, trG), F_, base=.12+.28*(i % 2), graine=20+i, **{**KG, 'riv': (.75, 1.9, .3), 'bosse': .24, 'garde': (420, .13)})
+    for s, q, m in ((1, S, L_), (-1, -S, F_)): Th.tole('Couture', mn(q, 1.35-q, hd(113.2, 149.4)), m, base=.55, ep=1.25, r=.25, riv=None, bosse=.03, garde=(700, .2))
     for i, zz in enumerate(np.linspace(115, 147.5, 11)):                      # 22 vis de couture avec le dos : pas neufs contre pas anciens
         for o, d in (((ip(zz, [112,151], [1.2,-.6]), -90, zz), UY),):
             p, n = Th.sur(o, d)
@@ -143,13 +143,14 @@ with pris(tr_):
     # platines d'épaule, colletin
     for s, cl, C, r, m in ((-1, clD, SD, 8.6, L_), (1, clG, SG, 9.4, F_)):
         tour('Platine_epaule', arrondir([(0,-6), (r+.9,-6), (r+1.3,-4.6), (r+1.3,-3.4), (r+.4,-3), (r-.8,-2.4), (r-1.2,.5), (0,.5)], .3), repere(C-UX*s*8, UX*s), 'fonte' if s > 0 else 'acier'); couronne_vis(repere(C-UX*s*8, UX*s), r+.1, 12, .36, -3.)
-    tour('Colletin', arrondir([(8.2,-1.6), (12.6,-1.8), (13.1,-1.), (12.6,0), (10.9,1.2), (10.5,3.4), (9.9,3.7), (9.3,3.2), (9.1,.2), (8.2,-.4)], .2), Matrix.Translation((0,-.5,149.6))@Matrix.Diagonal((1.,.9,1.,1.)), 'bronze'); tour('Fond_col', [(9.6,0), (0,.6)], Matrix.Translation((0,-.5,149.8)), 'fonte', 24)
+    tour('Colletin', arrondir([(8.2,-1.6), (12.6,-1.8), (13.1,-1.), (12.6,0), (10.9,1.2), (10.5,3.4), (9.9,3.7), (9.3,3.2), (9.1,.2), (8.2,-.4)], .2), Matrix.Translation((0,-.5,149.6))@Matrix.Diagonal((1.,.9,1.,1.)), 'bronze'); tour('Collerette', arrondir([(10.6,-.5), (14.7,-1.5), (15.1,-1.2), (15.,-.6), (10.6,.45)], .15), Matrix.Translation((0,-.4,149.9))@Matrix.Diagonal((1.,.8,1.,1.)), 'bronze', 44); tour('Fond_col', [(9.6,0), (0,.6)], Matrix.Translation((0,-.5,149.8)), 'fonte', 24)
     # manomètre K-C07, prise de pression et collier de vanne
     p, n = Th.face(-13.6, 140.2); GM = repere(p+n*.3, n+V3((0,-.35,.12))); cadran(GM, 4.5, 20, 16, 12.5, animer=(.03, 2.3)); tour('Embase_mano', arrondir([(5.7,-1.), (5.7,.4), (5.1,.6), (4.6,.6)], .1), GM, 'acier'); couronne_vis(GM, 5.35, 8, .2, .45, tete='fendue'); q = GM@V3((0,0,1.))
-    colv = [V3((9.6*math.sin(a)*1.12, -.5-9.6*math.cos(a), 151.2-1.6*math.cos(a))) for a in np.radians((150,110,70,35,5,-22))]; conduite(colv+[V3((-6.4,-14.2,146.6)), V3((-9.2,-19.3,143.8)), q+V3((3.9,-.4,1.6))], .5, 'cuivre')
-    vv = V3((-1.2,-10.9,149.7)); robinet(vv, V3((1,.16,-.05)), V3((-.12,-1,-.22)), .62, 'laiton'); p, n = Th.face(-6.2, 135.2); cadran(repere(p+n*.3, n), 1.5, 6, 5, 3.6, 12); tuyau('Capillaire', [p+n*.6+UZ*1.4, p+n*1.1+UZ*5, V3((-5.2,-14.4,145.4))], .14, 'cuivre')
+    colv = [V3((11.7*math.sin(a), -.5-10.7*math.cos(a), 150.9)) for a in np.radians((168,140,110,80,50,22,-4,-18))]; conduite(colv+[V3((-6.4,-12.2,150.5)), Th.face(-9.8, 147.6)[0]+V3((0,-1.6,1.1)), GM@V3((.1,6.6,1.9)), GM@V3((0,4.6,1.5))], .72, 'cuivre')
+    robinet(V3((-.4,-11.2,150.9)), UX, V3((-.10,-1,.02)), .98, 'laiton'); conduite([colv[0], V3((4.4,14.6,149.4)), V3((2.6,15.8,148.4))], .72, 'cuivre'); [collier(V3((11.7*math.sin(a), -.5-10.7*math.cos(a), 150.9)), V3((math.cos(a), .9*math.sin(a), 0)), .78, 'bronze') for a in (1.9, .75, -.45)]
+    p, n = Th.face(-6.2, 135.2); cadran(repere(p+n*.3, n), 1.5, 6, 5, 3.6, 12); tuyau('Capillaire', [p+n*.6+UZ*1.4, p+n*1.1+UZ*5, V3((-5.2,-14.4,145.4))], .14, 'cuivre')
     # plaques, doublante de l'an 86, matricule limé
-    for xx, zz, li, w, h, m in ((-13.4, 115.4, [('PROPRIETE DE LA FONDERIE', .62)], 11.6, 1.5, 'laiton_mat'), (15.5, 143.2, [('SERIE III', 1.), ('AN 52', .8)], 8, 3., 'fonte'), (8.2, 147.3, [('III-6158', .7)], 4.6, 1.2, F_)): p, n = Th.face(xx, zz); plaque_id(p+n*.62, n, li, w, h, m)
+    for xx, zz, li, w, h, m in ((-13.4, 134.1, [('PROPRIETE DE LA FONDERIE', .62)], 11.6, 1.5, 'laiton_mat'), (15.5, 142.4, [('SERIE III', 1.), ('AN 52', .8)], 7, 3., 'laiton_mat'), (8.2, 147.3, [('III-6158', .7)], 4.6, 1.2, F_)): p, n = Th.face(xx, zz); q_ = [Th.face(xx+d*w/2, zz+e*h/2)[0] for d in (-1, 1) for e in (-1, 1)]; n = ((q_[2]-q_[0]).cross(q_[1]-q_[0])).normalized(); n = n if n.y < 0 else -n; plaque_id(p+n*(.95 if xx > 0 else .66), n, li, w, h, m); barre('Cale_plaque', p-n*.3, p+n*(.94 if xx > 0 else .65), .8, F_)
     p, n = Th.face(4.3, 134.4); F = base3(p+n*1.05, UZ, n); plaque('Doublante', [rectangle(12, 3.6, .3)], .5, F, 'tole_rouillee', .06); rivets([F@V3((a, b, .25)) for a in (-4.6,0,4.6) for b in (-1.1,1.1)][:3], [n]*3, .42, 'laiton'); rivets([F@V3((a, b, .25)) for a in (-4.6,0,4.6) for b in (-1.1,1.1)][3:], [n]*3, .42, F_)
     graisseur(Th.face(-22.4, 135.4)[0], Th.face(-22.4, 135.4)[1], .5)
 
@@ -205,6 +206,7 @@ kD = dict(KD, riv=(.6, 2.1, .17), ep=.28)
 spalliere(None, SD, -1, [(-5.4,9.9), (-2.5,11.1), (1,11.7), (5,11.3), (8.5,10.), (11.,8.6)], [(clD, 'Spalliere_D1', .3, 6.4, 14.5, 15.5, L_, dict(kD, base=.75)), (epD, 'Spalliere_D2', 5.2, 11.8, 14, 15, 'laiton_mat', dict(kD, base=.4)), (epD, 'Spalliere_D3', 10.6, 16.2, 11.5, 13.5, L_, dict(kD, base=.05))])
 with pris(epD):
     F = repere(SD-UX*8.2, -UX); tour('Chapeau_epaule', arrondir([(2.9,-1.4), (3.5,-1.), (3.5,.1), (2.6,.7), (1.2,1.1), (0,1.2)], .2), F, 'laiton'); couronne_vis(F, 2.7, 6, .26, .35); graisseur(SD-UX*9.3, -UX, .5)
+    plaque('Jante_flasque', [cercle(0,0,8.9), cercle(0,0,7.9)], .5, repere(SD-UX*7.3, -UX), L_, .08)
     for a in np.radians((20,110,200,290)): plaque('Bras_flasque', [capsule(8.6, .75, .6)], .45, base3(SD-UX*7.3, V3((0,math.cos(a),math.sin(a))), -UX), 'laiton_mat', .08)
 with pris(clG): tour('Rotule_G', arrondir([(0,-8.4), (7.6,-8.4), (8.,-7.6), (8.,-3), (9,-2.4), (9,2.4), (8.2,3.2), (0,3.4)], .3), repere(SG, UX), 'fonte')
 kG = dict(KG, riv=(.8, 2., .33), bosse=.34, ep=.6)
@@ -215,10 +217,10 @@ with pris(clG):          # deux nervures de portage : les sangles de l'an 60 ont
 # ================= BRAS DROIT : huile, 80 bar =================
 uD = (ED-SD).normalized(); fD = (WD-ED).normalized(); U0 = SD+uD*1.; nA = axD.cross(uD).normalized(); nA = nA if nA.y < 0 else -nA; nF = axD.cross(fD).normalized(); nF = nF if nF.z > 0 else -nF
 with pris(epD):
-    for o in (-3.9, 3.9): longeron(SD+uD*5, ED, axD, 5.2, 4.5, 1., o, L_, 3)
+    for o in (-3.9, 3.9): longeron(SD+uD*5, ED, axD, 5.2, 4.5, 1., o, L_, 3).data.bevel_depth = .06
     barre('Humerus', SD+uD*2, ED, 2.1, 'acier'); tourillon(SD+uD*6.5, axD, 4.7, 9.4, 'laiton_mat'); tourillon(ED, axD, 4.9, 10.6, 'laiton_mat', n=10)
     HU = gaine(SD+uD*8.5, ED-uD*3.6, UX, [(0,6.4,6.6,6.8,0), (.35,6.9,7.2,7.3,0), (.75,6.2,6.6,6.4,0), (1,5.5,5.9,5.6,0)], 96, 56, 2.35); h = mn(HU.z-.2, (ED-uD*3.6-SD-uD*8.5).length-.2-HU.z)
-    HU.tole('Brassard_ext', mn(h, 11.5-np.abs(HU.s+12.5)), L_, base=.1, **KD); barre('Entretoise_brassard', SD+uD*17., SD+uD*17.+(V3((-31.3,5.1,121.7))-SD-uD*17.)*1.12, .9, 'acier'); HU.tole('Brassard_dos', mn(mn(HU.z-3, 13.5-HU.z), 5.4-np.abs(HU.s-15.5)), 'laiton_mat', base=.1, **KD)
+    HU.tole('Brassard_ext', mn(h, 11.5-np.abs(HU.s+12.5)), L_, base=.1, **KD); barre('Entretoise_brassard', SD+uD*17., HU.sur(SD+uD*17., V3((5.2,3.1,0)))[0]+V3((.3,.18,0)), .9, 'acier'); HU.tole('Brassard_dos', mn(mn(HU.z-3, 13.5-HU.z), 5.4-np.abs(HU.s-15.5)), 'laiton_mat', base=.1, **KD)
 att = ED+fD*6.2+nF*3.6; pp = verin(SD+uD*7.5+nA*6.6, att, 4.2, 1.8, .42, 'acier', pivots=(epD, coD)); pq = verin(SD+uD*8-nA*6.2, ED+fD*1.2-nF*5.2, 3., 1.3, .3, 'laiton_mat', pivots=(epD, coD))
 with pris(epD):
     flexible([SD+V3((4.5,-7.4,-3)), SD+V3((-1,-11.5,-5)), pp[0]+V3((.4,-2.4,2)), pp[0]], .55, F_); flexible([SD+V3((5.5,-7.8,-6)), SD+V3((2.4,-11.5,-13)), pp[1]+V3((3.4,-2.2,2.6)), pp[1]], .5, 'laiton_mat')
@@ -272,6 +274,8 @@ uG = (EG-SG).normalized(); fG = (WG-EG).normalized(); nG_ = axG.cross(fG).normal
 with pris(epG):
     for o in (-4.4, 4.4): longeron(SG+uG*5, EG, axG, 6.2, 5.6, 1.4, o, F_, 2)
     barre('Humerus_G', SG+uG*2, EG, 2.8, 'fonte'); tourillon(EG, axG, 5.9, 11.6, F_, n=8)
+    for o in (-1.7, 1.7): ressort(SG+uG*8.6-nB*4.6+axG*o, EG-uG*7.8-nB*4.6+axG*o, 1.35, .3, 6, 'acier'); barre('Tirant_rappel', SG+uG*7-nB*4.6+axG*o, EG-uG*6.-nB*4.6+axG*o, .5, 'acier_poli', n=6)      # rappel du bras à chaînes, tendu à l'arrière
+    for t in (8.4, (EG-SG).length-7.4): boite('Traverse_rappel', (0,0,0), (9.2,3.,1.6), 'fonte', .3, base3(SG+uG*t-nB*4.4, axG, uG))
     HV = gaine(SG+uG*8.5, EG-uG*4.6, UX, [(0,7.3,8.2,8.2,0), (.4,7.8,9,8.8,0), (1,6.6,7.4,7.2,0)], 100, 56, 3.); lv = LB-13.1
     HV.tole('Brassard_G', mn(HV.z-.2, lv-.2-HV.z, 17-np.abs(HV.s+5.5)), F_, base=.1, graine=31, **KG)
     for zz in (1.4, lv-1.4): HV.tole('Frette_G', mn(1.1-np.abs(HV.z-zz), 17.5-np.abs(HV.s+5.5)), 'fonte', base=.55, ep=.5, r=.2, riv=(1.1, 2.4, .3), bosse=.1, rmat='bronze' if zz < 5 else F_)
@@ -279,14 +283,14 @@ CG = SG+axG*10.2                                                         # roue 
 with pris(epG):
     barre('Axe_epaule_G', SG, SG+axG*12., 1.7, 'acier_poli'); r48 = 1.27/2/math.sin(math.pi/48); L48 = [((r48+rr)*math.cos(2*np.pi*(i+da)/48), (r48+rr)*math.sin(2*np.pi*(i+da)/48)) for i in range(48) for da, rr in ((-.5,-.32), (-.2,-.1), (-.12,.4), (.12,.4), (.2,-.1))]
     w = [[(8.2*math.cos(a), 8.2*math.sin(a)) for a in np.linspace(b+.09, b+1.047-.09, 6)]+[(3.1*math.cos(a), 3.1*math.sin(a)) for a in np.linspace(b+1.047-.24, b+.24, 3)] for b in np.arange(6)*math.pi/3]
-    FG = repere(CG, axG, .3); plaque('Roue_48', [L48]+w, .8, FG, 'acier', .08); tour('Moyeu_48', arrondir([(0,-1.4), (3.,-1.4), (3.,.9), (2.4,1.3), (1.9,1.4), (1.9,2.1), (0,2.2)], .2), FG, 'fonte'); couronne_vis(FG, 2.5, 6, .27, 1.); graisseur(CG+axG*2., axG, .55)
+    FG = repere(CG, axG, .3); plaque('Roue_48', [L48]+w, .8, FG, 'fonte', .08); tour('Moyeu_48', arrondir([(0,-1.4), (3.,-1.4), (3.,.9), (2.4,1.3), (1.9,1.4), (1.9,2.1), (0,2.2)], .2), FG, 'fonte'); couronne_vis(FG, 2.5, 6, .27, 1.); graisseur(CG+axG*2., axG, .55)
     plaque('Rochet', [[((5.2+rr)*math.cos(2*np.pi*(i+da)/24), (5.2+rr)*math.sin(2*np.pi*(i+da)/24)) for i in range(24) for da, rr in ((0,0), (.85,.55), (.95,0))], cercle(0, 0, 2.6)], .5, FG@Matrix.Translation((0,0,.6)), 'bronze', .05)
-    _, r12 = pignon_chaine(SG+axG*8., axG, 14, 1.27, .6); _, r36 = pignon_chaine(EG+axG*7.6, axG, 34, 1.27, .6)
+    _, r12 = pignon_chaine(SG+axG*8., axG, 14, 1.27, .6, 'fonte'); _, r36 = pignon_chaine(EG+axG*7.6, axG, 34, 1.27, .6, 'fonte')
     a_, b_ = SG+axG*8., EG+axG*7.6; ux = (b_-a_).normalized(); ny = axG.cross(ux); sn = (r36-r12)/(b_-a_).length; al = math.asin(sn)
-    pts = [a_+ny*r12*math.cos(t)-ux*r12*math.sin(t) for t in np.linspace(al, math.pi-al, 5)]; pts = [a_+(ny*math.cos(t)-ux*math.sin(t))*r12 for t in np.linspace(0, math.pi, 6)]+[b_+(-ny*math.cos(t)+ux*math.sin(t))*r36 for t in np.linspace(-al, math.pi+al, 10)]; chaine(pts)
+    pts = [a_+ny*r12*math.cos(t)-ux*r12*math.sin(t) for t in np.linspace(al, math.pi-al, 5)]; pts = [a_+(ny*math.cos(t)-ux*math.sin(t))*r12 for t in np.linspace(0, math.pi, 6)]+[b_+(-ny*math.cos(t)+ux*math.sin(t))*r36 for t in np.linspace(-al, math.pi+al, 10)]; chaine(pts, mat='fonte')
 with pris(clG):
-    DP = V3((CG.x-.0,13.4,124.5)); DP = CG+axG*0+axG.cross(UY).cross(axG)*0+(V3((0,1,0))-axG*axG.y).normalized()*14.5+(V3((0,0,-1))+axG*axG.z).normalized()*11.; _, rp = pignon_chaine(DP, axG, 12, 1.27, .6)
-    ux = (DP-CG).normalized(); ny = axG.cross(ux); al = math.asin((r48-rp)/(DP-CG).length); chaine([CG+(ny*math.cos(t)-ux*math.sin(t))*r48 for t in np.linspace(-al, math.pi+al, 12)]+[DP+(-ny*math.cos(t)+ux*math.sin(t))*rp for t in np.linspace(al, math.pi-al, 5)])
+    DP = V3((CG.x-.0,13.4,124.5)); DP = CG+axG*0+axG.cross(UY).cross(axG)*0+(V3((0,1,0))-axG*axG.y).normalized()*14.5+(V3((0,0,-1))+axG*axG.z).normalized()*11.; _, rp = pignon_chaine(DP, axG, 12, 1.27, .6, 'fonte')
+    ux = (DP-CG).normalized(); ny = axG.cross(ux); al = math.asin((r48-rp)/(DP-CG).length); chaine([CG+(ny*math.cos(t)-ux*math.sin(t))*r48 for t in np.linspace(-al, math.pi+al, 12)]+[DP+(-ny*math.cos(t)+ux*math.sin(t))*rp for t in np.linspace(al, math.pi-al, 5)], mat='fonte')
     barre('Arbre_carre', DP+axG*1.4, DP-axG*21, 1.1, 'acier', n=4); plaque('Palier_arbre', [capsule(9, 2.4, 3.2), cercle(0, 0, 1.2)], 1.4, base3(DP-axG*3., V3((-.2,-.9,.55)), axG), 'fonte', .15); barre('Console_arbre', DP-axG*3.2+V3((-.4,-4,2)), V3((25,9,130)), 1.5, 'fonte')
     pc = CG+V3((0,-1.6,11.2)); plaque('Cliquet', [[(-4.6,-.7), (4.4,-.5), (4.9,-1.7), (3.6,-1.5), (-4.6,.8)]], .5, base3(CG+axG*.6+V3((0,-1.4,6.1)), V3((0,1,-.12)), axG), 'acier_poli', .06); barre('Axe_cliquet', CG+axG*1.2+V3((0,-5.4,6.4)), CG-axG*9+V3((0,-5.4,6.4)), .55, 'acier_poli')
 with pris(coG):
@@ -382,7 +386,7 @@ tassD, tassG = pivot('tassette_D', (-12.5,-13.5,97), rac), pivot('tassette_G', (
 for piv, s, m, k in ((tassD, -1, L_, KD), (tassG, 1, F_, KG)):
     with pris(piv):
         Q = gaine((s*13.2,.4,98), (s*13.6,.2,78), UX, [(0,10.4,14.6,12,0), (.5,11.2,15.2,12,0), (1,11.6,14.8,12,0)], 110, 50, 2.5); q = Q.s*s
-        for i, (z0, z1, w) in enumerate(((.4,8.6,10.5), (7.4,14.4,9.4), (13.2,19.6,7.6))): Q.tole('Tassette', mn(Q.z-z0, z1-Q.z, w-np.abs(q-6.4)), m if i != 1 or s > 0 else 'laiton_mat', base=.75-.3*i, graine=90+i, **k)
+        for i, (z0, z1, w) in enumerate(((.4,8.6,10.5), (7.4,14.4,9.4), (13.2,19.6,7.6))): Q.tole('Tassette', rect(q, Q.z, 6.4, (z0+z1)/2, w, (z1-z0)/2, 3.4), m if i != 1 or s > 0 else 'laiton_mat', base=.75-.3*i, graine=90+i, **k)
         for o in (0, 11): p, n = Q.sur((s*(13+o*.72), -60, 97.4), UY); barre('Patte_tassette', p-n*1.6, p+n*1.35, .55, 'acier'); vis(p+n*1.3, n, .4)
 with pris(tabl):                                                        # tablier de mailles contre les escarbilles, lesté de plomb
     U = np.linspace(-1, 1, 15); W_ = np.linspace(0, 1, 12); VV = [(u*(5.6+1.1*w), -15.3-.7*math.cos(u*7.5)*w-1.2*(1-u*u)-.6*w, 97.6-25*w+.8*u*u*w) for u in U for w in W_]; FF = [(i*12+j, i*12+j+1, i*12+j+13, i*12+j+12) for i in range(14) for j in range(11)]
@@ -423,7 +427,7 @@ P, N, T = surface(crane, 470, 330, 2); x, y, z = (P-np.array(CT)).T; Cr = Coque(
 OD, OG = (-4.75, 1.5), (4.95, 1.45); hub = np.where(x < -3, np.hypot(y-1.4, z-.9)-5.35, 9.); oeD = np.where(y < -3, np.hypot(x-OD[0], z-OD[1])-3.15, 9.); oeG = np.where(y < -3, np.hypot(x-OG[0], z-OG[1])-2.95, 9.); tym = np.where(x > 3, np.hypot(y-1.6, z+.2)-3.6, 9.); hd = lambda a, b: mn(z-a, b-z)
 ft = lambda cx, cz, d=-1: Cr.sur((CT.x+cx, CT.y+60*d, CT.z+cz), UY*-d)
 with pris(tete):
-    k = dict(garde=(450, .21), ep=.2, r=.13, bosse=.045, riv=(.38, 1.45, .12)); kg = dict(garde=(450, .21), ep=.34, r=.16, bosse=.15, riv=(.5, 1.4, .22), rmat=F_); D, G = S+.4, .4-S
+    k = dict(garde=(450, .21), ep=.2, r=.13, bosse=.045, riv=(.38, 1.45, .12)); kg = dict(garde=(450, .25), ep=.34, r=.25, bosse=.15, riv=(.5, 1.4, .22), rmat=F_); D, G = S+.4, .4-S
     Cr.tole('Joue_D', mn(D, hd(-6.2, 5.2), 2.-y, hub, oeD), L_, base=.08, graine=6, **k); Cr.tole('Front_D', mn(D, hd(4.5, 14), 1.6-y, hub), L_, base=.26, graine=3, **k); Cr.tole('Parietale_D', mn(D, hd(3.8, 14), y-1., hub), 'laiton_mat', base=.12, graine=4, **k); Cr.tole('Nuque_D', mn(D, hd(-9.5, 4.5), y-1.4, hub), L_, base=.3, graine=9, **k)
     for i, (a, b) in enumerate(((-9.5,-2.6), (-3.3,5.6), (4.9,9.9), (9.2,14))): Cr.tole('Coque_G', mn(G, hd(a, b), oeG, tym, np.where((y < -4) & (z < -6.2), -9, 9)), F_, base=.1+.26*(i % 2), graine=30+i, **kg)
     for q, m in ((S, L_), (-S, F_)): Cr.tole('Couture_tete', mn(q, .62-q, z+3.4), m, base=.4, ep=.8, r=.16, riv=None, bosse=.02, garde=(450, .14))
@@ -452,7 +456,7 @@ with pris(tete):
                 VV += [c+V3((w*math.cos(a0+j*2.094), w*math.sin(a0+j*2.094), 0)) for j in range(3)]
             FF += [(n0+k*3+j, n0+k*3+3+j, n0+k*3+3+(j+1) % 3, n0+k*3+(j+1) % 3) for k in range(2) for j in range(3)]
         maillage('Brosse', VV, FF, mat, lisse=80.)
-    brins(330, 'tole', .115, 2.4, 3.3, rg, .7); brins(170, F_, .11, 2.5, 3.5, rg, .9); brins(110, 'acier', .085, 2.2, 3.2, rg, -.1)
+    brins(300, 'tole', .115, 2.4, 3.3, rg, .7); brins(150, F_, .11, 2.5, 3.5, rg, .9); brins(110, 'acier', .085, 2.2, 3.2, rg, -.1)
     # caisse de voix et seize anches, la neuvième en fer
     boite('Caisse_voix', CT+V3((0,-3.6,-6.6)), (11.4,10.6,5.4), 'fonte', .8)
     for i in range(16): boite('Anche', CT+V3((-4.4+i*.587,-9.05,-7.6)), (.4,.34,2.9), F_ if i == 8 else 'laiton', .05)
@@ -478,17 +482,18 @@ oeil = pivot('oeil_D', LO@V3((0,0,2.4)), tete, aO)
 with pris(oeil):
     cr = lambda a, k: np.where((k > 1) & (k < 6), .055*np.sign(np.sin(a*24)), 0.)
     tour('Tube_oeil', arrondir([(2.05,.5), (2.82,.5), (2.82,.8), (2.68,.9), (2.68,3.5), (2.45,3.7), (2.05,3.7), (2.05,.5)], .07), LO, 'laiton', 36); tour('Molette', [(2.4,3.4), (2.6,3.4), (2.86,3.5), (2.86,4.3), (2.6,4.4), (2.3,4.4)], LO, 'bronze', 96, cr); tour('Nez_oeil', arrondir([(2.1,4.3), (2.5,4.4), (2.5,5.2), (2.72,5.3), (2.72,5.95), (2.45,6.15), (2.15,6.), (2.05,5.2), (2.05,3.5)], .07), LO, 'laiton', 40)
-    o = tour('Feu', [(2.2,3.05), (0,3.05)], LO, 'lampe', 24); o['intensite'] = .8; tuyau('Filament', [LO@V3((.62*math.cos(t)*(.5+.1*t), .62*math.sin(t)*(.5+.1*t), 3.02+.05*t)) for t in np.linspace(0, 6, 16)], .07, 'arc', n=4); tour('Verre_oeil', [(2.12*math.sin(t), 5.2+.55*math.cos(t)) for t in np.linspace(1.57, 0, 6)], LO, 'verre_ambre', 32); plaque('Bague_iris', [cercle(0,0,2.15,36), cercle(0,0,1.75,36)], .16, LO@Matrix.Translation((0,0,3.6)), 'acier', .03)
+    o = tour('Feu', [(2.2,3.05), (0,3.05)], LO, 'lampe', 24); o['intensite'] = .5; tuyau('Filament', [LO@V3((.62*math.cos(t)*(.5+.1*t), .62*math.sin(t)*(.5+.1*t), 3.02+.05*t)) for t in np.linspace(0, 6, 16)], .07, 'arc', n=4); tour('Verre_oeil', [(2.12*math.sin(t), 5.2+.55*math.cos(t)) for t in np.linspace(1.57, 0, 6)], LO, 'verre', 32); plaque('Bague_iris', [cercle(0,0,2.15,36), cercle(0,0,1.75,36)], .16, LO@Matrix.Translation((0,0,3.6)), 'acier', .03)
     lames = []
     for i in range(9):
         a = i*2*np.pi/9; pv = pivot(f'lame_iris_{i+1}', LO@V3((1.92*math.cos(a), 1.92*math.sin(a), 3.75+.018*i)), oeil, aO, LO.to_3x3()@V3((math.cos(a), math.sin(a), 0))); lames.append(pv)
         with pris(pv):
-            pt = [(2.13*math.cos(a+t), 2.13*math.sin(a+t)) for t in np.linspace(-.12, 1.25, 7)]+[(.8*math.cos(a+1.75-t), .8*math.sin(a+1.75-t)) for t in np.linspace(0, 1.75, 7)]; maillage('Lame_iris', [(u, w, 3.75+.018*i+.10*(math.hypot(u, w)-.8)) for u, w in pt], [tuple(range(14))], 'acier_poli' if i % 3 else 'acier', lisse=10.).matrix_world = LO
+            pt = [(2.13*math.cos(a+t), 2.13*math.sin(a+t)) for t in np.linspace(-.12, 1.25, 7)]+[(.8*math.cos(a+1.75-t), .8*math.sin(a+1.75-t)) for t in np.linspace(0, 1.75, 7)]; maillage('Lame_iris', [(u, w, 3.70+.03*i+.16*(math.hypot(u, w)-.8)) for u, w in pt], [tuple(range(14))], ('laiton_mat', 'acier', 'bronze')[i % 3], lisse=10.).matrix_world = LO
 # ---------- œil gauche : lentille simple, lueur rouge sombre, volet
 with pris(tete):
     p, n = ft(*OG); aG = V3((.12,-1,-.03)).normalized(); LG = repere(p-aG*1.3, aG); tour('Orbite_G', arrondir([(2.3,-.6), (3.2,-.6), (3.2,1.7), (3.95,1.9), (3.95,2.8), (3.3,3.1), (2.5,3.), (2.3,2.2), (2.3,.3)], .13), LG, 'fonte', 36); couronne_vis(LG, 3.62, 4, .3, 2.75, a0=.785); tour('Fond_G', [(2.4,.3), (0,.3)], LG, 'trou', 20); o = tour('Braise_oeil', [(1.25*math.sin(t), .2+.85*math.cos(t)) for t in np.linspace(1.57, 0, 5)], LG, 'signal_rouge', 20); o['intensite'] = .35; barre('Barrette_selenium', LG@V3((-2.4,-.9,1.15)), LG@V3((2.4,-.9,1.15)), .16, 'cuivre', n=6); tour('Lentille_G', [(2.4*math.sin(t), 1.7+.75*math.cos(t)) for t in np.linspace(1.57, 0, 7)], LG, 'verre', 32)
     hv = LG@V3((0,0,2.95)); up = (UZ-aG*aG.z).normalized(); lt = aG.cross(up); 
     for o in (-1, 1): barre('Oreille_volet', hv+up*3.4+lt*o*2.3-aG*.6, hv+up*3.4+lt*o*3., .52, 'fonte')
+with pris(tete): [barre('Guide_volet', hv+up*3.6+lt*o*2.75+aG*.12, hv-up*2.6+lt*o*2.75+aG*.12, .2, 'acier_poli', n=6) for o in (-1, 1)]
 vol = pivot('volet_G', hv+up*3.4+aG*.25, tete, UX)
 with pris(vol):
     F = base3(hv+aG*.3, lt, aG); ys = 1 if (F.to_3x3()@UY).dot(UZ) > 0 else -1; ct = [(3.45*math.cos(a), ys*3.45*math.sin(a)) for a in np.linspace(math.pi*.06, math.pi*.94, 16)]; ct = [(2.2,ys*3.6)]+[(3.4,ys*1.4)]+[(3.2,ys*.6), (0,ys*.2), (-3.2,ys*.6)]+[(-3.4,ys*1.4)]+[(-2.2,ys*3.6)]; ct = ct if ys < 0 else ct[::-1]; plaque('Volet_oeil', [arrondir(ct, .7, 3, True)], .4, F, F_, .08); barre('Axe_volet_G', hv+up*3.4+aG*.25-lt*2.7, hv+up*3.4+aG*.25+lt*2.7, .4, 'acier_poli'); barre('Bouton_volet', F@V3((0,ys*1.2,.1)), F@V3((0,ys*1.2,.75)), .32, 'laiton')
@@ -529,11 +534,160 @@ with pris(tete):
     p, n = ft(-5.3, 8.4); F = base3(p+n*.45, UZ.cross(n), n); plaque('Plaque_frontale', [rectangle(7., 2.9, .35)], .22, F, 'peinture_noire', .05); plaque('Liseré', [rectangle(7.3, 3.2, .45), rectangle(6.5, 2.4, .25)], .34, F, 'laiton', .06); texte('0417', F@Matrix.Translation((0,.32,.11)), 1.75, 'laiton', .06); texte('PROPRIETE DE LA FONDERIE', F@Matrix.Translation((0,-.88,.11)), .4, 'laiton', .02); [rivets([F@V3((sx*3.2, sy*1.15, .2))], [n], .17, 'laiton') for sx in (-1, 1) for sy in (-1, 1)]
     a_, b_ = Cr.sur(CT+V3((-60,-5.4,8.6)), UX), Cr.sur(CT+V3((-60,-6.2,4.)), UX)
     p, n = ft(6.2, 8.); plaque('Trappe', [rectangle(4.6, 3.4, .4)], .3, base3(p+n*.5, UZ.cross(n), n), 'fonte', .08); F = base3(p+n*.5, UZ.cross(n), n); [vis(F@V3((sx*1.8, sy*1.2, .12)), n, .26) for sx in (-1, 1) for sy in (-1, 1)]; texte('III', F@Matrix.Translation((0,0,.16)), 1.4, 'encre')
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mouvement.py')).read()) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mouvement.py')) else None
+# <<MOUVEMENT>>
+# ================= ANCRES, LAMPES, VAPEUR =================
+for i, (p, d) in enumerate(tulipes): vapeur(p+d*.6, d, .32 if i != 2 else .5, .05, .9, rythme=.31+.13*i, parent=tete)
+vapeur(CF+UZ*184.6, (0,.08,1), 1., .1, 1.7, 'fumee', 1.1, tr_); vapeur(CU+UZ*173.6, (0,.05,1), .5, .06, 2.4, rythme=.14, parent=tr_); vapeur(CL+UZ*165., (0,.05,1), .16, .04, .6, rythme=.4, parent=tr_)
+vapeur(NEZ, (.45,-.35,-1), .14, .025, .5, rythme=.45, parent=tete); vapeur(MEN-UZ*1.2, (0,0,-1), .1, .01, .1, 'goutte', .2, mach); vapeur(HG+V3((7,-3,-8)), (0,0,-1), .12, .012, .1, 'goutte', .15, cuG)
+lampe(LO@V3((0,0,6.6)), 9., (1.,.60,.22), 2.8, d=aO+V3((0,0,-.1)), angle=70, parent=oeil, groupe='signal'); lampe(LG@V3((0,0,3.4)), 1.6, (1.,.10,.04), 1.2, d=aG, angle=90, parent=tete, groupe='signal'); p, n = Ja.sur(CT+V3((5.6,-40,-9.8)), UY); lampe(p+n*1.2, 2.2, (1.,.36,.10), 1.2, d=n, angle=120, parent=mach, groupe='forge')
+ancre('regard', LO@V3((0,0,6.2)), aO, parent=tete, cote='droite'); ancre('regard', LG@V3((0,0,3.2)), aG, parent=tete, cote='gauche')
+ancre('main', PRD, pD, haut=-hD, parent=poD, cote='droite'); ancre('main', PRG, -UY, haut=-hG, parent=poG, cote='gauche')
+ancre('prise_vapeur', A-UZ*5.4, -UZ, parent=tr_); ancre('prise_courant', (bx,by+11.2,134.4), UY, parent=tr_); ancre('interaction', (21.8,-14.,84.4), (.72,-.7,0), parent=liv, action='lire_livret'); ancre('interaction', (0,-20,140), -UY, parent=tr_, action='parler'); ancre('interaction', GM@V3((0,0,3)), GM.to_3x3()@UZ, parent=tr_, action='lire_pression'); ancre('accroche', (4.6,-4.,184.5), UZ, parent=tete, usage='chapeau')
+
+# ================= MOUVEMENT =================
+# cinématique directe et inverse calculée ici, sans mise à jour de la scène : 97 pivots, neuf cycles
+LOC = {}; MON = {}
+def _repos(p):
+    if p.name not in MON: LOC[p.name] = Matrix([list(r) for r in p['repos']]); MON[p.name] = _repos(p.parent)@LOC[p.name] if p.parent else LOC[p.name]
+    return MON[p.name]
+TOUS = [rac, lom, tr_, cou, tete, mach, clD, clG, epD, epG, coD, coG, poD, poG, cuD, cuG, tiD, tiG, piD, piG, pigE, pgD, vol, oeil, couG, liv, bur, tabl, tassD, tassG, *lames, *pouce, *morsG]+[q for d in doigtsD for q in d]
+for q in TOUS: _repos(q)
+rot = lambda d, a: Matrix.Rotation(math.radians(d), 4, V3(a)); tra = lambda v: Matrix.Translation(V3(v)); eul = lambda x=0, y=0, z=0: rot(z, UZ)@rot(y, UY)@rot(x, UX)
+LJ = {s: ((K-H).length, (A_-K).length) for s, H, K, A_ in ((-1, HD, KD_, AD), (1, HG, KG_, AG))}
+class Corps:
+    """une pose complète ; les membres non réglés gardent leur repos"""
+    def __init__(c):
+        c.W = {}
+        if MON.get('pret'): MON['pret'] = False; ranger()       # les cycles se jouent après la collecte des maillages : seuls les axes restent en scène, dix fois plus vite
+    def monde(c, p):
+        if p.name not in c.W: c.met(p, LOC[p.name])
+        return c.W[p.name]
+    def met(c, p, L): p.matrix_local = L; c.W[p.name] = c.monde(p.parent)@L if p.parent else L
+    def tourne(c, p, x=0, y=0, z=0, d=(0,0,0)): c.met(p, tra(d)@LOC[p.name]@eul(x, y, z))
+    def pose(c, p, W): c.met(p, c.monde(p.parent).inverted()@W)
+    def pt(c, p, P): return c.monde(p)@MON[p.name].inverted()@V3(P)
+    def jambe(c, s, dx=0, dy=0, dz=0, rx=0, rz=0):
+        """pied placé dans le monde, rx > 0 : talon levé autour de l'avant du sabot, rx < 0 : pointe levée autour du talon"""
+        H, K, A_, cu, ti, pi_ = (HD, KD_, AD, cuD, tiD, piD) if s < 0 else (HG, KG_, AG, cuG, tiG, piG); a = cheville(s, dx, dy, dz, rx); H1 = c.pt(rac, H); l1, l2 = LJ[s]; ch = (rot(rz, UZ)@UX.to_4d()).to_3d(); K1 = cinematique2(H1, a, l1, l2, rot(rz, UZ).to_3x3()@V3((0,-1,0)))
+        c.pose(cu, base3(H1, K1-H1, ch)@base3(H, K-H, UX).inverted()@MON[cu.name]); c.pose(ti, base3(K1, a-K1, ch)@base3(K, A_-K, UX).inverted()@MON[ti.name]); c.pose(pi_, tra(a)@rot(rz, UZ)@rot(rx, UX)@tra(-A_)@MON[pi_.name])
+        f = math.degrees((K1-H1).angle(a-K1)-(K-H).angle(A_-K)); av = math.degrees(math.atan2(-(K1-H1).y, -(K1-H1).z)-math.atan2(-(K-H).y, -(K-H).z))
+        if s < 0: c.met(pgD, LOC[pgD.name]@Matrix.Rotation(math.radians(f*36/14), 4, 'Z'))
+        return av
+    def bras(c, s, x=0, y=0, z=0, pli=0, px=0, py=0, pz=0):
+        ep, co, po, ax = (epD, coD, poD, axD) if s < 0 else (epG, coG, poG, axG); c.tourne(ep, x, y, z); c.met(co, LOC[co.name]@rot(-pli, ax)); c.tourne(po, px, py, pz)
+        if s < 0: c.met(pigE, LOC[pigE.name]@Matrix.Rotation(math.radians(x*60/14), 4, 'Z'))
+    def tient(c, s, G, u, bas=0.):
+        """la main de côté s serre en G un manche de direction u. bas : coude plus ou moins écarté"""
+        S0, E0, W0, ax, ep, co, po, h0, g0, por = (SD, ED, WD, axD, epD, coD, poD, hD, gD, 15.) if s < 0 else (SG, EG, WG, axG, epG, coG, poG, hG, gG, 16.4)
+        G, u = V3(G), V3(u).normalized(); S1 = c.pt(ep.parent, S0); l1, l2 = (E0-S0).length, (W0-E0).length; v = (G-S1); h1 = (v-u*v.dot(u)).normalized(); h1 = (h1+V3((0,-.25,-.35))).normalized(); h1 = (h1-u*h1.dot(u)).normalized(); W1 = G-h1*por; d = W1-S1; L = min(d.length, (l1+l2)*.985); W1 = S1+d.normalized()*L; E1 = cinematique2(S1, W1, l1, l2, V3((s*(.55+bas),.55,-.75))); n = -nrm(S1, E1, W1); g1 = u if u.x > 0 else -u
+        c.pose(ep, base3(S1, E1-S1, n)@base3(S0, E0-S0, ax).inverted()@MON[ep.name]); c.pose(co, base3(E1, W1-E1, n)@base3(E0, W0-E0, ax).inverted()@MON[co.name]); c.pose(po, base3(W1, g1, h1)@base3(W0, g0, h0).inverted()@MON[po.name])
+        if s < 0: a = (c.monde(clD).to_3x3().inverted()@(E1-S1)); b = E0-S0; c.met(pigE, LOC[pigE.name]@Matrix.Rotation((math.atan2(a.y, -a.z)-math.atan2(b.y, -b.z))*60/14, 4, 'Z'))
+    def doigts(c, k, pouce_=None):
+        for i, dg in enumerate(doigtsD):
+            for q, a in zip(dg, (52,58,34)): c.met(q, LOC[q.name]@Matrix.Rotation(math.radians(a*(k[i] if isinstance(k, (tuple, list)) else k)), 4, 'Z'))
+        for q, a in zip(pouce, (26,34)): c.met(q, LOC[q.name]@Matrix.Rotation(math.radians(a*(pouce_ if pouce_ is not None else k if not isinstance(k, (tuple, list)) else .4)), 4, 'Z'))
+    def pince(c, k):
+        """k : -1 serrée, 0 repos, 1 ouverte"""
+        for q in morsG: c.met(q, LOC[q.name]@Matrix.Rotation(math.radians(12*k), 4, 'Z'))
+        c.met(couG, tra((0,0,0))@LOC[couG.name]@tra((0,0,-.9*k)))
+    def visage(c, iris=0., volet=0., longue=0., bouche=0.):
+        """iris : -1 grand ouvert, 1 presque clos ; volet : 0 repos, 1 baissé, -1 levé ; longue : avance du tube en cm ; bouche en degrés"""
+        for q in lames: c.met(q, LOC[q.name]@Matrix.Rotation(math.radians(SENS*(15*iris if iris > 0 else 26*iris)), 4, 'Z'))
+        c.met(vol, tra((0,0,-2.5*volet if volet > 0 else -1.2*volet))@LOC[vol.name]); c.met(oeil, LOC[oeil.name]@tra((0,0,longue))); c.tourne(mach, bouche)
+    def pend(c, avD=0, avG=0, x=0, y=0):
+        """ce qui pend suit les cuisses et le ballant"""
+        c.tourne(tassD, -max(0, avD-4)*.75+x*.3, y*.3); c.tourne(tassG, -max(0, avG-4)*.75+x*.3, y*.3); c.tourne(tabl, -max(0, max(avD, avG)-3)*.8+x*.7, y*.6); c.tourne(liv, min(0, x*.6)-1.5-max(0, avG-3)*.95, -1.5+min(0, y*1.2), z=x*.8); c.tourne(bur, x*1.3-max(0, avD-8)*.4, y*1.3)
+def cheville(s, dx=0, dy=0, dz=0, rx=0):
+    A_, lav, lar = (AD, 20, 8.4) if s < 0 else (AG, 22, 9.6); q = V3((A_.x, A_.y+(lar*.72 if rx < 0 else -lav*.62), 0)); return q+V3((dx, dy, dz))+rot(rx, UX).to_3x3()@(A_-q)
+def assise(c0, bas, pieds):
+    """hauteur de bassin la plus grande qui laisse les deux chevilles à portée"""
+    c = Corps(); x, y, z, rx, ry, rz = bas; c.tourne(rac, rx, ry, rz, (x, y, 0)); m = 9.
+    for s, pd in pieds:
+        H1 = c.pt(rac, HD if s < 0 else HG); a = cheville(s, *pd[:4]); L = sum(LJ[s])*.994; h2 = (H1.x-a.x)**2+(H1.y-a.y)**2; m = min(m, a.z+math.sqrt(max(L*L-h2, 1))-H1.z)
+    return min(z, m)
+SENS = 1.                                                               # sens d'ouverture des lames : celui qui agrandit le trou quand iris < 0
+_v = [V3((.8*math.cos(1.75-t), .8*math.sin(1.75-t), 0)) for t in np.linspace(0, 1.75, 7)]; _r = lambda a: min((V3((1.92,0,0))+Matrix.Rotation(math.radians(a), 3, 'Z')@(q-V3((1.92,0,0)))).length for q in _v); SENS = 1. if _r(-20) > _r(20) else -1.
+def cle(t, K, per=True):
+    """clés (instant, valeur ou n-uplet) : départ et arrivée amortis"""
+    K = list(K); K = [(K[-1][0]-1, K[-1][1])]+K+[(K[0][0]+1, K[0][1])] if per else K
+    for (a, u), (b, v) in zip(K, K[1:]):
+        if a <= t <= b: q = lisse_((t-a)/max(b-a, 1e-9)); return tuple(m+(n-m)*q for m, n in zip(u, v)) if isinstance(u, tuple) else u+(v-u)*q
+    return K[-1][1]
+def cour(t, K):
+    """courbe continue et bouclée par les clés : trajectoire d'un outil lourd"""
+    n = len(K); T = [k[0] for k in K]; i = max([j for j in range(n) if T[j] <= t], default=n-1); a, b = T[i], T[(i+1) % n]+(1 if i == n-1 else 0); t = t+1 if t < a else t; u = (t-a)/(b-a); p0, p1, p2, p3 = [V3(K[(i+j) % n][1]) for j in (-1,0,1,2)]; ta = T[i-1]-(1 if i == 0 else 0); td = T[(i+2) % n]+(1 if i+2 >= n else 0); m1 = (p2-p0)*((b-a)/(b-ta)); m2 = (p3-p1)*((b-a)/(td-a)); return p1*(2*u**3-3*u**2+1)+m1*(u**3-2*u**2+u)+p2*(-2*u**3+3*u**2)+m2*(u**3-u**2)
+bosse_ = lambda t, a, b: math.sin(math.pi*min(1, max(0, (t-a)/(b-a))))**2
+coup = lambda t, a, k=9., f=3.: math.exp(-k*((t-a) % 1.))*math.sin(2*math.pi*f*((t-a) % 1.))              # choc amorti après l'instant a
+tremble = lambda t, n, ph=0.: .6*onde(t, n, ph)+.4*onde(t, n+7, ph*2+.3)
+
+def repos(t):
+    c = Corps(); s = cle(t, ((0,-1.2), (.38,-1.6), (.52,2.4), (.86,2.), (.97,-1.2))); so = onde(t, 2); px, pz = s, -1.2-.12*abs(s); c.tourne(rac, 1.5, s*.35, s*.5, (px, 1.2, assise(c, (px, 1.2, pz, 1.5, s*.35, s*.5), ((-1, (0,0,0,0)), (1, (0,0,0,0)))))); c.tourne(lom, 1.2+.3*so, -s*.35); c.tourne(tr_, 2.2+.5*so, -s*.6, cle(t, ((0,2), (.3,-5), (.5,-5), (.62,4), (.9,2))))
+    r = cle(t, ((0,0), (.12,-16), (.36,-16), (.44,6), (.52,20), (.74,22), (.84,0))); c.tourne(cou, 3-.4*so, 0, r*.35); c.tourne(tete, cle(t, ((0,3), (.14,-3), (.36,-2), (.5,9), (.74,10), (.86,3)))-.6*so, r*-.12, r*.65)
+    c.tourne(clD, d=(0,0,.35*so)); c.tourne(clG, d=(0,0,-.5+.25*onde(t, 2, -.08))); c.bras(-1, -4+1.4*onde(t, 1, .1), 4.5, 0, 16+2*so, -4, 0, 4); c.doigts([.42+.1*onde(t, 3, .07*i)*bosse_(t, .4, .9) for i in range(4)], .35)
+    c.bras(1, -7+.8*onde(t, 1, .3), -1.5, 0, 24+1.5*so); tp = 360*lisse_(min(1, max(0, (t-.5)/.3))); c.met(poG, LOC[poG.name]@rot(tp, hG)); c.pince(.25*onde(t, 1, .2))      # la pince fait un tour, il attend
+    a = c.jambe(-1); b = c.jambe(1); cl = max(bosse_(t, .08, .13), bosse_(t, .455, .5), bosse_(t, .53, .57)); c.visage(.35*onde(t, 1, .15)-.5*bosse_(t, .1, .3), .85*cl, .55*bosse_(t, .52, .78), .8+.7*so); c.pend(a, b, .8*onde(t, 1, .2), 1.4*onde(t, 1, .05))
+
+MAR = dict(V=102., D=dict(t0=0., app=.62, yf=-35., leve=8.5, c=-13., o=30., dx=0.), G=dict(t0=.55, app=.55, yf=-27., leve=4.6, c=-4., o=15., dx=6.2))
+FAI = dict(V=54., D=dict(t0=0., app=.68, yf=-19., leve=4., c=-5., o=16., dx=0.), G=dict(t0=.55, app=.60, yf=-12., leve=.9, c=6., o=11., dx=5.))
+def pas_(q, V, t):
+    u = (t-q['t0']) % 1.
+    if u < q['app']: v = u/q['app']; f = q['c']*(1-lisse01(0, .16, v)) if v < .3 else q['o']*lisse01(.66, 1., v)**1.4; return (0., q['yf']+V*u, 0., float(f))
+    v = (u-q['app'])/(1-q['app']); e = lisse_(v)*.75+v*.25; return (q['dx']*math.sin(math.pi*v), q['yf']+V*q['app']*(1-e), q['leve']*math.sin(math.pi*v**.85), float(q['o']+(q['c']-q['o'])*lisse01(0, .72, v)))
+def bassin_marche(M_, k, pen):
+    """hauteurs de bassin sur le cycle : au plus haut permis par les deux jambes, puis lissées"""
+    def bas(t): return (-2.6*k*math.cos(2*math.pi*(t-.28)), 0., -1. if k == 1 else -5.5+.8*math.cos(4*math.pi*(t-.3)), pen, 4*k*bosse_(t, .08, .56)-2.8*k*bosse_(t, .62, 1.), 6.5*k*math.cos(2*math.pi*t))
+    N = 80; z = np.array([assise(None, bas(i/N), ((-1, pas_(M_['D'], M_['V'], i/N)), (1, pas_(M_['G'], M_['V'], i/N)))) for i in range(N)]); z = np.min([np.roll(z, j) for j in range(-5, 6)], 0); z = np.mean([np.roll(z, j) for j in range(-5, 6)], 0); return lambda t: (lambda b: (*b[:2], float(np.interp((t % 1)*N, np.arange(N+1), np.r_[z, z[0]])), *b[3:]))(bas(t))
+BM, BF = bassin_marche(MAR, 1., 4.), bassin_marche(FAI, .8, 7.)
+def marche(t, M_=MAR, B_=BM, k=1.):
+    c = Corps(); x, y, z, rx, ry, rz = B_(t); C1 = math.cos(2*math.pi*t); ch = coup(t, 0.)*.8+coup(t, .55)*1.7*k; c.tourne(rac, rx, ry, rz, (x, y, z)); c.tourne(lom, 2+ch*.3, -ry*.4, -rz*.5); c.tourne(tr_, (3 if k == 1 else 11)+ch*.6, -ry*.75-(0 if k == 1 else 5), -rz*1.25)
+    c.tourne(cou, (1 if k == 1 else 9)-ch*.5, 0, rz*.3); c.tourne(tete, (4 if k == 1 else 14)-ch*.8+1.2*math.cos(4*math.pi*(t-.1)), -ry*.1+(0 if k == 1 else 5), rz*.5); c.tourne(clD, d=(0,0,-.3*ch)); c.tourne(clG, d=(0,0,-.6-.5*ch))
+    c.bras(-1, 21*k*math.cos(2*math.pi*(t-.03))-3, 3, 0, 20-12*k*math.cos(2*math.pi*(t-.10)), -4, 0, 4); c.doigts(.5, .4); c.bras(1, -9*k*math.cos(2*math.pi*(t-.09))-5, -2, 0, 26-5*k*math.cos(2*math.pi*(t-.16))); c.pince(-.2)
+    a = c.jambe(-1, *pas_(M_['D'], M_['V'], t)); b = c.jambe(1, *pas_(M_['G'], M_['V'], t), rz=4*bosse_(t, .05, .55)); c.visage(.2 if k == 1 else .75, .75*bosse_(t, .56, .62) if k == 1 else .8+.2*onde(t), 0, 1.+max(0, ch)*1.2 if k == 1 else 5+2*onde(t)); c.pend(a, b, 5*k*onde(t, 1, .1)+ch*2, 3*k*onde(t, 1, .3))
+
+# pelletage : la droite part, la gauche suit ; manche tenu en deux points distants de 42 cm
+PEL_P = ((0,(-13,-44,90)), (.12,(-17,-38,87)), (.30,(-7,-70,54)), (.38,(-7,-73,56)), (.52,(-14,-62,85)), (.62,(-29,-50,97)), (.73,(1,-71,109)), (.80,(2,-70,108)), (.92,(-10,-52,95)))
+PEL_U = ((0,(-.86,-.32,-.40)), (.12,(-.85,-.30,-.42)), (.30,(-.62,-.60,-.50)), (.38,(-.62,-.66,-.42)), (.52,(-.78,-.60,-.16)), (.62,(-.88,-.46,.04)), (.73,(-.60,-.78,.16)), (.80,(-.58,-.80,.12)), (.92,(-.80,-.48,-.28)))
+def travail(t):
+    c = Corps(); f = cle(t, ((0,8), (.12,6), (.31,33), (.38,32), (.52,12), (.62,4), (.73,15), (.80,14), (.92,8))); z = cle(t, ((0,-4), (.12,-3.5), (.31,-16), (.38,-15), (.52,-5), (.62,-4), (.74,-6), (.92,-4))); tw = cle(t, ((0,4), (.12,8), (.31,-4), (.40,-3), (.62,24), (.73,-16), (.81,-18), (.94,4))); av = cle(t, ((0,2), (.12,5), (.31,-5), (.5,2), (.62,6), (.74,-7), (.82,-6), (.95,2)))
+    b_ = (cle(t, ((0,0), (.31,1.5), (.62,-4), (.74,3), (.95,0))), av, z, f*.3, 0, tw*.25); ps = ((-1, (-3,-15,0,0)), (1, (4,12,0,0))); c.tourne(rac, f*.3, 0, tw*.25, (b_[0], b_[1], assise(c, b_, ps))); c.tourne(lom, f*.25, 0, tw*.2); c.tourne(tr_, f*.45, 0, tw*.55); c.tourne(clD, d=(0,-1.2*bosse_(t, .2, .45),.8*bosse_(t, .45, .8))); c.tourne(clG, d=(0,0,-.8+1.*bosse_(t, .5, .85)))
+    P, u = cour(t, PEL_P), cour(t, PEL_U).normalized(); u2 = cour((t-.022) % 1, PEL_U).normalized(); c.tient(-1, P, u); c.tient(1, P-u2*42, u2, .1); c.doigts(1.02, 1.); c.pince(-.95)
+    c.tourne(cou, -f*.35, 0, -tw*.2); c.tourne(tete, -f*.35+cle(t, ((0,8), (.31,14), (.52,16), (.73,4), (.92,8))), 0, -tw*.35); a = c.jambe(-1, -3, -15, rz=-4); b = c.jambe(1, 4, 12, rz=10); fe = bosse_(t, .68, .86); c.visage(.9*fe+.15, .95*fe, 0, .3+2.2*bosse_(t, .72, .8)); c.pend(a, b, 4*onde(t, 1, .1), 3*onde(t, 1, .4))
+
+SYL = ((.02,14), (.055,3), (.09,20), (.14,5), (.17,17), (.215,2), (.25,2), (.40,2), (.43,22), (.475,6), (.51,15), (.55,3), (.585,19), (.63,8), (.66,24), (.72,2), (.98,2))
+def parle(t):
+    c = Corps(); so = onde(t, 2); px = cle(t, ((0,-1), (.4,-1.8), (.6,1.2), (.9,-1))); m = cle(t, SYL); c.tourne(rac, 1.5, 0, px*.6, (px, 1, assise(c, (px, 1, -1.4, 1.5, 0, px*.6), ((-1, (0,0,0,0)), (1, (0,0,0,0)))))); c.tourne(lom, 1+.4*so); c.tourne(tr_, cle(t, ((0,2), (.12,5), (.28,2), (.44,6), (.66,7), (.8,2)))+.5*so, 0, cle(t, ((0,-3), (.44,6), (.66,8), (.85,-3))))
+    c.tourne(cou, 2+m*.06, 0, 0); c.tourne(tete, cle(t, ((0,2), (.09,6), (.17,1), (.28,-2), (.44,7), (.52,3), (.66,8), (.78,0)))-m*.12, cle(t, ((0,0), (.25,-6), (.42,-6), (.5,3), (.7,3), (.9,0))), cle(t, ((0,-4), (.2,8), (.45,-10), (.7,-8), (.9,-4)))); g = cle(t, ((0,0), (.10,1), (.68,1), (.84,0)))
+    c.tourne(clD, d=(0,0,1.*g)); bt = 7*(bosse_(t, .08, .16)+bosse_(t, .15, .24)+bosse_(t, .42, .50)+bosse_(t, .57, .66)); c.bras(-1, -4-38*g+bt*.5, 4+6*g, -12*g, 16+62*g-bt, -4-14*g, 0, 4+40*g); dg = cle(t, ((0,0), (.10,1), (.40,1), (.43,2), (.68,2), (.8,0))); c.doigts([.4+.5*g-(.9 if dg > .6 else .9*dg/.6)*(i == 0)*g-.9*(max(0, min(1, dg-1)))*(i == 1) if g > 0 else .4 for i in range(4)], .35+.5*g)      # il compte : une pelletée, deux
+    c.bras(1, -8+.8*onde(t, 1, .3), -2, 0, 26+so); c.pince(.3*onde(t, 2)); a = c.jambe(-1); b = c.jambe(1); c.visage(.3*onde(t, 2, .2)-.5*bosse_(t, .4, .5), .9*max(bosse_(t, .27, .31), bosse_(t, .73, .78)), .5*bosse_(t, .42, .7), m); c.pend(a, b, .7*onde(t), 1.*onde(t, 1, .2))
+
+def recharge(t):
+    c = Corps(); br = cle(t, ((0,0), (.05,0), (.075,1), (.10,.35), (.13,.6), (.9,1), (.97,0))); p_ = cle(t, ((0,0), (.10,.05), (.80,1), (.84,1), (.95,0))); vi = .35*tremble(t, 40)*p_; so = bosse_(t, .82, .92); rc = coup(t, .06, 14, 5)*3
+    y = 3.5+rc; z = -2.2-1.2*(1-p_); c.tourne(rac, -1.5+vi*.3, 0, 0, (0, y, assise(c, (0, y, z, -1.5, 0, 0), ((-1, (-1,-4,0,0)), (1, (1.5,-2,0,0)))))); c.tourne(lom, -1+rc*.3); c.tourne(tr_, 5-7*p_+rc*.7+vi, 0, .6*onde(t)); c.tourne(cou, 9-8*p_-rc*.6); c.tourne(tete, 15-15*p_-rc-4*so, 1.5*onde(t, 1, .2), 5*onde(t, 1, .4)*(1-so))
+    c.tourne(clD, d=(0,0,-.8+1.6*p_+.4*vi)); c.tourne(clG, d=(0,0,-1.2+1.3*p_)); c.bras(-1, 3-rc*1.5, 4+3*p_, 0, 12+6*p_, -3); c.doigts(.3+.45*p_+.1*onde(t, 5)*p_, .3); c.bras(1, -2-rc, -2-2*p_, 0, 20+5*p_); c.pince(-.3+.7*p_); a = c.jambe(-1, -1, -4, rz=-3); b = c.jambe(1, 1.5, -2, rz=5)
+    c.visage(.95-1.1*p_-.4*so, .95-.95*p_+.6*bosse_(t, .055, .1), 0, 7-6*p_+9*so); c.pend(a, b, rc*2+vi, vi*2)
+
+def peur(t):
+    c = Corps(); n = tremble(t, 19); e = cle(t, ((0,0), (.05,1), (.34,.9), (.48,.72), (.56,1.05), (.88,.95), (.97,.0))); tr2 = n*.55*e; b_ = (-3*e, 9*e, -1.4-7*e, 7*e, 0, -24*e); ps = ((-1, (-4*e,14*e,0,0)), (1, (2*e,-9*e,0,0))); c.tourne(rac, 7*e, 0, -24*e, (b_[0], b_[1], assise(c, b_, ps))); c.tourne(lom, 4*e+tr2*.3, 0, -8*e); c.tourne(tr_, 8*e+tr2, 3*e, -14*e); c.tourne(cou, 5*e+tr2*.4, 0, 14*e); c.tourne(tete, 7*e+tr2+cle(t, ((0,0), (.36,0), (.44,-9), (.54,-8), (.58,3), (.9,2))), -6*e, 26*e)     # il offre son flanc de fer et regarde par-dessus
+    c.tourne(clG, d=(0,-1*e,2.5*e)); c.tourne(clD, d=(0,0,1.8*e)); c.bras(1, -8-74*e+tr2*1.6, 0, -12*e, 24+62*e+tr2*2, 0, 0, 0); c.pince(e*.9); c.bras(-1, -4+10*e, 4, 0, 16+58*e+tr2*2, -10*e); c.doigts(.4+.55*e, .4+.5*e); a = c.jambe(-1, -4*e, 14*e, rz=-14*e); b = c.jambe(1, 2*e, -9*e, rz=-6*e); c.visage(-1.*e, cle(t, ((0,0), (.03,1), (.36,1), (.42,.25), (.53,.2), (.555,1), (.86,1), (.97,0))), 1.1*e*bosse_(t, .1, .9), .5+1.2*abs(n)*e); c.pend(a, b, tr2*3, tr2*3)
+
+def froid(t):
+    c = Corps(); so = onde(t); n = tremble(t, 34)*(.35+.65*bosse_(t, .15, .55)); b_ = (-1.+.5*onde(t, 1, .2), 5, -9.5+.4*so, 5, 0, 0); ps = ((-1, (3.5,3,0,0)), (1, (-3,-2,0,0))); c.tourne(rac, 5+n*.2, 0, n*.3, (b_[0], b_[1], assise(c, b_, ps))); c.tourne(lom, 9+.4*so); c.tourne(tr_, 17+.8*so+n*.5, -2); c.tourne(cou, 11+.4*so); c.tourne(tete, 17+n*.9-6*bosse_(t, .62, .8), 6-n*.5, 4-14*bosse_(t, .62, .8)); c.tourne(clD, d=(1.,-1.5,2.6+.2*n)); c.tourne(clG, d=(-1.,-1.5,1.9+.15*n))
+    fr = 3*onde(t, 9)*bosse_(t, .15, .55); c.bras(-1, -30+fr*.6, -2, 15, 66+fr+n, -8, 0, 22); c.doigts(.85+.05*n, .8); c.bras(1, -19-n*.5, 3, -22, 64-fr*.7+n, 0, 0, 0); c.pince(-.8+.1*n); a = c.jambe(-1, 3.5, 3, rz=8); b = c.jambe(1, -3, -2, rz=-5); c.visage(.75+.15*so, .8-.5*bosse_(t, .62, .8), -.0, .6+abs(n)*2.4); c.pend(a, b, n*1.2, n)
+
+def salue(t):
+    """came « saluer » de la série III, usée à plat : le bras de fer monte trop tôt, hésite, tient"""
+    c = Corps(); e = cle(t, ((0,0), (.16,.62), (.22,.55), (.34,1.), (.38,.97), (.62,1.), (.84,.0))); c.tourne(rac, 1.5, 0, 0, (-1.2*e, 1, assise(c, (-1.2*e, 1, -1.3, 1.5, 0, 0), ((-1, (0,0,0,0)), (1, (0,0,0,0)))))); c.tourne(lom, 1-1.5*e); c.tourne(tr_, 2-3*e, -2*e, 5*e); c.tourne(cou, 2-2*e); c.tourne(tete, 3+5*bosse_(t, .36, .6), -4*e, 14*e*(1-bosse_(t, .4, .9)*.5)); c.tourne(clG, d=(0,0,3.*e)); c.bras(1, -7-58*e, -30*e, 22*e, 24+90*e, 0, 0, 0); c.pince(.8*e); c.bras(-1, -4, 2, 0, 16, -4); c.doigts(.45, .4); a = c.jambe(-1); b = c.jambe(1); c.visage(-.6*bosse_(t, .2, .7), -.9*e, .6*bosse_(t, .25, .6), 1); c.pend(a, b, 1.2*onde(t), onde(t, 1, .2))
+
+cycle('repos', 6., repos); cycle('marche', 40/24, marche, avance=1.02); cycle('travail', 3.25, travail); cycle('parle', 5., parle); cycle('recharge', 6., recharge); cycle('peur', 3.5, peur); cycle('froid', 5., froid); cycle('boite', 2.5, lambda t: marche(t, FAI, BF, .55), avance=.54); cycle('salue', 4., salue)
+# <<FIN>>
 sortir()
 for o in list(bpy.context.scene.collection.objects):                      # allègement général : engrenages sans biseau, gros tours simplifiés
     b = o.name.split('.')[0]
     if o.type == 'CURVE' and (b.startswith(('Mobile_', 'Boite_crabots', 'Roue_', 'Pignon', 'Couronne_epaule', 'Rochet'))): o.data.extrude += o.data.bevel_depth; o.data.bevel_depth = 0.
-    elif o.type == 'MESH' and not o.modifiers and len(o.data.polygons) > 130 and b not in ('Rivets', 'Tablier', 'Brosse', 'Flexible', 'Tube_oeil', 'Nez_oeil', 'Molette', 'Texte', 'Ressort', 'Filet', 'Rouleaux', 'Cadran', 'Lunette', 'Pavillon_cor'):
-        w = o.modifiers.new('Soude', 'WELD'); w.merge_threshold = .0005; alleger(o, .4 if b in ('Moyeu', 'Vertebre', 'Bague_cou') else .5 if len(o.data.polygons) > 300 else .6)
-exporter(dict(titre='Anselme 0417', resume='Chauffeur endetté de la façade II-3, deux moitiés de deux moules', fiche='docs/societe/personnages/anselme-0417.md'), taille=(0,0,184), heros=True, tolerer=('Texte', 'Graduation'))   # gravures et émail peint
+    elif o.type == 'MESH' and not o.modifiers and len(o.data.polygons) > 130 and b not in ('Rivets', 'Tablier', 'Brosse', 'Flexible', 'Tube_oeil', 'Nez_oeil', 'Molette', 'Texte', 'Ressort', 'Filet', 'Rouleaux', 'Boitier', 'Embase_mano', 'Lunette', 'Pavillon_cor', 'Couronne', 'Collerette', 'Pavillon'):
+        w = o.modifiers.new('Soude', 'WELD'); w.merge_threshold = .0005; alleger(o, .3 if b in ('Moyeu', 'Vertebre', 'Bague_cou', 'Chaine') else .44 if len(o.data.polygons) > 300 else .54)
+for o in bpy.context.scene.collection.objects:                             # suie près des cheminées, des sabots et des mains ; huile aux articulations (R-V03)
+    if o.type not in ('MESH', 'CURVE'): continue
+    b = o.name.split('.')[0]; q = o.matrix_world@(sum((V3(k) for k in o.bound_box), V3((0,0,0)))/8); haut = math.exp(-((q.x+22)**2+(q.y-14)**2)/260)*(q.z > 120); o['suie'] = float(min(.85, .26+.4*lisse01(62, 4, q.z)+.42*haut+(.25 if abs(q.x) > 34 and q.z < 92 else 0)+(.12 if q.x > 0 else 0)))
+    if b in ('Moyeu', 'Axe', 'Tige', 'Chape', 'Presse_etoupe', 'Bielle', 'Tete_bielle', 'Chaine', 'Rouleaux', 'Pignon_chaine', 'Roue_genou', 'Pignon_genou', 'Couronne_epaule', 'Jointure', 'Longeron') or 'Boite_crabots' in b: o['huile'] = .55
+MON['pret'] = True; exporter(dict(titre='Anselme 0417', resume='Chauffeur endetté de la façade II-3, deux moitiés de deux moules', fiche='docs/societe/personnages/anselme-0417.md'), taille=(0,0,184), heros=True, ao_dist=17, tolerer=('Texte', 'Graduation'))   # gravures et émail peint

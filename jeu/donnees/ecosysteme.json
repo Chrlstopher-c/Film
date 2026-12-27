@@ -1,0 +1,42 @@
+{
+  "source": "production/domaines/ecosysteme/jeu.md. Diametres, fatigue, usure et stocks : (local). Le debit ne s'ecrit pas : formule de Napier sur diametre et pression (K-N06).",
+  "lieux": {
+    "so": { "x": -33.4, "z": 0 },
+    "no": { "x": -33.4, "z": 0 },
+    "ne": { "x": 33.4, "z": 0 },
+    "se": { "x": 33.4, "z": 0 },
+    "ecole": { "x": -3 },
+    "cornues": { "z": 27.6 },
+    "artere": { "x": 4.2 }
+  },
+  "points": [
+    { "id": "so_greffeur", "tuyau": "lierre", "rue": 0, "lieu": "so", "x": -34.38, "y": 2.84, "z": 11.4, "cap": 90, "diametre": 1.0, "jours": 10, "croute": 4.4, "fatigue": 0, "usure": 0.04 },
+    { "id": "no_taverne", "tuyau": "lierre", "rue": 0, "lieu": "no", "x": -34.38, "y": 2.84, "z": -11.4, "cap": 90, "diametre": 0.8, "jours": 2, "croute": 0.9, "fatigue": 0, "usure": 0.04 },
+    { "id": "ne_forge", "tuyau": "lierre", "rue": 0, "lieu": "ne", "x": 34.38, "y": 2.84, "z": -12.6, "cap": -90, "diametre": 1.2, "jours": 17, "croute": 7.5, "fatigue": 0, "usure": 0.12, "pilons": true },
+    { "id": "ecole_blanche", "tuyau": "lierre", "rue": 1, "lieu": "ecole", "x": -7.98, "y": 2.84, "z": -36.6, "cap": 90, "diametre": 1.4, "jours": 50, "croute": 22, "fatigue": 0, "usure": 0.04, "facturee": true },
+    { "id": "cornues_alcoves", "tuyau": "lierre", "rue": 3, "lieu": "cornues", "x": -59.2, "y": 2.84, "z": 24.62, "cap": 0, "diametre": 0.6, "jours": 0, "croute": 0.15, "fatigue": 0, "usure": 0.04 },
+
+    { "id": "so_volants", "tuyau": "lierre", "rue": 0, "lieu": "so", "x": -34.38, "y": 2.84, "z": 14.9, "cap": 90, "diametre": 1.0, "fatigue": 0.75, "usure": 0.05 },
+    { "id": "no_buveurs", "tuyau": "lierre", "rue": 0, "lieu": "no", "x": -34.38, "y": 2.84, "z": -14.2, "cap": 90, "diametre": 0.9, "fatigue": 0.6, "usure": 0.05 },
+    { "id": "ne_pilons", "tuyau": "lierre", "rue": 0, "lieu": "ne", "x": 34.38, "y": 2.84, "z": -9.2, "cap": -90, "diametre": 1.0, "fatigue": 0.55, "usure": 0.12, "pilons": true },
+    { "id": "ne_dynamo", "tuyau": "lierre", "rue": 0, "lieu": "ne", "x": 34.38, "y": 2.84, "z": -15.9, "cap": -90, "diametre": 1.1, "fatigue": 0.2, "usure": 0.12, "pilons": true },
+    { "id": "se_vannes", "tuyau": "lierre", "rue": 0, "lieu": "se", "x": 34.38, "y": 2.84, "z": 10.8, "cap": -90, "diametre": 0.8, "fatigue": 0.6, "usure": 0.05 },
+    { "id": "ecole_reverbere", "tuyau": "lierre", "rue": 1, "lieu": "ecole", "x": -7.98, "y": 2.84, "z": -38.6, "cap": 90, "diametre": 1.0, "fatigue": 0.65, "usure": 0.05 },
+    { "id": "cornues_volants", "tuyau": "lierre", "rue": 3, "lieu": "cornues", "x": -57.4, "y": 2.84, "z": 24.62, "cap": 0, "diametre": 1.0, "fatigue": 0.7, "usure": 0.05 },
+
+    { "id": "veine_greffeur", "tuyau": "veine", "rue": 0, "lieu": "so", "x": -34.28, "y": 0.9, "z": 7.2, "cap": 90, "diametre": 3.0, "fatigue": 0.82, "usure": 0.05 },
+    { "id": "veine_dynamo", "tuyau": "veine", "rue": 0, "lieu": "ne", "x": 34.28, "y": 0.9, "z": -8.4, "cap": -90, "diametre": 3.0, "fatigue": 0.3, "usure": 0.05 },
+
+    { "id": "artere_forge", "tuyau": "artere", "rue": 1, "lieu": "artere", "x": 6.18, "y": 5.4, "z": -16.8, "cap": -90, "diametre": 4.0, "fatigue": 0.82, "usure": 0.03 },
+    { "id": "artere_entrepot", "tuyau": "artere", "rue": 1, "lieu": "artere", "x": 6.18, "y": 5.4, "z": 31.2, "cap": -90, "diametre": 4.0, "fatigue": 0.45, "usure": 0.02 }
+  ],
+  "nids": [
+    { "id": "nid_forge", "rue": 1, "x": 7.35, "z": -16.8, "actifs": 5, "stock": 2 },
+    { "id": "nid_entrepot", "rue": 3, "x": 7.35, "z": 31.2, "actifs": 4, "stock": 3 }
+  ],
+  "phalenes": 24,
+  "ramassees": 18,
+  "scolopendre": { "x": 6.6, "y": 5.4, "de": 34.5, "a": 49 },
+  "depot_reparateur": [39.3, 3.75],
+  "guichet": [-18.83, 3.75]
+}

@@ -45,6 +45,8 @@ flowchart TD
 | VIL-TRANS-ASC | [Ascenseurs et funiculaires](ascenseurs-et-funiculaires.md) | l'eau condensée qui doit descendre hisse ceux qui montent |
 | VIL-TRANS-RUE | [Rues et règles de circulation](rues-et-regles-de-circulation.md) | qui s'arrête le plus court cède |
 | VIL-TRANS-CANAL, VIL-TRANS-MAT | [Canaux et aéroport](canaux-et-aeroport.md) | on n'embarque sur une nef qu'en laissant son poids |
+| VIL-TRANS-REM | [Remise des rouleurs](remise-des-rouleurs.md) | faute de sol, on pend les dormeurs à une noria |
+| VIL-TRANS-COL | [Col de recharge](col-de-recharge.md) | il compte ses coups de piston, pas la pression livrée |
 
 ## Gabarits de voie
 
