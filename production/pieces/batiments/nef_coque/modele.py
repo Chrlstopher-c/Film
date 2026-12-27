@@ -140,6 +140,7 @@ ossature()
 # ---------------- verrière sale : le ciel du jeu passe à travers le verre, de jour comme de nuit. Tirages à part pour ne rien déplacer ailleurs
 rv = np.random.default_rng(1743)
 SUIE = ('tole', 1.)
+VERRE = ('verre', .95)                      # suie 0,95 : le jeu y ajoute la crasse en coulées
 def tache(L, f, n, pts, mat=SUIE, e=1.3):
     """plaquette opaque posée sur la face intérieure d'un vitrage. f(u, v) -> point, n : normale vers la nef, pts : (u, v)"""
     L.add(mat, [tuple(f(u, v)+n*e) for u, v in pts], [tuple(range(len(pts)))])
@@ -155,12 +156,12 @@ def carreau(L, f, n, u0, u1, v0, v1, W, H, casse=.08, tole=.14, ambre=.2, coul=.
     du, dv = (u1-u0)/W, (v1-v0)/H; r = rv.random(); C = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
     if r < casse:                                                           # il reste des éclats pris dans le mastic
         for k in rv.choice(4, 2, replace=False):
-            a, b, c = C[k], C[(k+1) % 4], C[k-1]; t, q = rv.uniform(.3, .8), rv.uniform(.2, .7); L.add('verre', [tuple(f(*a)), tuple(f(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t)), tuple(f(a[0]+(c[0]-a[0])*q, a[1]+(c[1]-a[1])*q))], [(0, 1, 2)])
+            a, b, c = C[k], C[(k+1) % 4], C[k-1]; t, q = rv.uniform(.3, .8), rv.uniform(.2, .7); L.add(VERRE, [tuple(f(*a)), tuple(f(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t)), tuple(f(a[0]+(c[0]-a[0])*q, a[1]+(c[1]-a[1])*q))], [(0, 1, 2)])
         return
     if r < casse+tole:                                                      # rustine de tôle, débordante, un feuillard en travers
         m = ('tole_rouillee', .9) if rv.random() < .4 else ('tole', .9); g = 2.5; T = [(u0-g*du, v0-g*dv), (u1+g*du, v0-g*dv), (u1+g*du, v1+g*dv), (u0-g*du, v1+g*dv)]
         tache(L, f, n, T, m, 1.8); a, b = (0, 2) if rv.random() < .5 else (1, 3); feuillard(L, f(*C[a])+n*2.6, f(*C[b])+n*2.6, 6, n); return
-    g = mat or ('verre_ambre' if r > 1-ambre else 'verre'); L.add(g, [tuple(f(*c)) for c in C], [(0, 1, 2, 3)])
+    g = mat or (('verre_ambre', VERRE[1]) if r > 1-ambre else VERRE); L.add(g, [tuple(f(*c)) for c in C], [(0, 1, 2, 3)])
     if rv.random() < coul:
         for _ in range(1+(rv.random() < .2)): coulure(L, f, n, u0+(u1-u0)*rv.uniform(.12, .88), v1, H*rv.uniform(.3, 1.05), rv.uniform(5, 19), du, dv)
     for c, sens in ((u0, 1), (u1, -1)):                                     # la crasse s'entasse dans les coins du bas
@@ -427,7 +428,7 @@ def tympan():
             W = max(abs(p[1][0]-p[0][0]), abs(p[2][0]-p[3][0]), 4.); H = b-a; fc = bilin(*p); nn = V3((0, 1, 0))
             r2 = rv.random(); part = max(0., .62-t*.95)                        # en bas, des vitres si grasses que la lueur des foyers s'y accroche
             if r2 < part: L.add(glo, p, [(0, 1, 2, 3)]); coulure(L, fc, nn, rv.uniform(.2, .8), 1., H*rv.uniform(.3, 1.), rv.uniform(4, 14), 1/W, 1/H) if rv.random() < .6 else None
-            elif W > 20: carreau(L, fc, nn, 0., 1., 0., 1., W, H, casse=.05, tole=.11, ambre=.55, coul=.42)
+            elif W > 20: carreau(L, fc, nn, 0., 1., 0., 1., W, H, casse=.05, tole=.07, ambre=.7, coul=.42)
             else: L.add(SUIE, p, [(0, 1, 2, 3)])
         L.boite(-wa, wa, y-4, y+5, a-2.4, a+2.4, f, '-x+x') if j else None
     for i, u in enumerate(U[1:-1], 1):

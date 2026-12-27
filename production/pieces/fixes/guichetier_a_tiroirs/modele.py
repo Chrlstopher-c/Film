@@ -12,13 +12,16 @@ demarrer('guichetier_a_tiroirs', 'creature', tol=.2)
 # budget de 55 000 : visserie à quatre pans, dents à deux points de flanc, gaines à six pans, gravures en courbes simples
 import meca as M_, base as B_, anim as A_
 def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
-    tour('Vis', [(r*1.3, -r*1.2), (r*.95, r*1.15), (0, r*1.15)], repere(p, n, (p[0]*7+p[2]*13) % 3.1), mat, 4)
+    # tête bombée à six pans
+    F_ = repere(p, n, (p[0]*7+p[2]*13) % 3.1)
+    V = [F_@V3((r*1.2*math.cos(t), r*1.2*math.sin(t), -r*.5)) for t in np.arange(6)*math.pi/3]+[F_@V3((0, 0, r*.8))]
+    maillage('Vis', [tuple(q) for q in V], [(j, (j+1) % 6, 6) for j in range(6)], mat, lisse=50.)
 M_.vis = vis
 _dev0 = M_._developpante
 M_._developpante = lambda m, z, pa=14.5, trou=0., bras=0, moyeu=0., jante=0., k=None: _dev0(m, z, pa, trou, bras, moyeu, jante, 2)
 def flexible(pts, r=.38, mat='fer_noir'):
-    L = sum((V3(b)-V3(a)).length for a, b in zip(pts, pts[1:])); k = max(6, int(L/(r*3.4))); P = lissage(pts, k*2+1)
-    tuyau('Flexible', P, r, mat, lisse=False, rayons=[1.2 if i % 2 else .9 for i in range(len(P))], n=6)
+    L = sum((V3(b)-V3(a)).length for a, b in zip(pts, pts[1:])); k = max(6, int(L/(r*4.2))); P = lissage(pts, k*2+1)
+    tuyau('Flexible', P, r, mat, lisse=False, rayons=[1.2 if i % 2 else .9 for i in range(len(P))], n=5)
     collier(P[0], P[2]-P[0], r); collier(P[-1], P[-3]-P[-1], r)
 _barre0 = barre
 def barre(nom, a, b, r, mat, bv=.04, n=None): return _barre0(nom, a, b, r, mat, bv if r >= 1.8 else 0, n)
@@ -114,14 +117,14 @@ def tiroir(c, r, out=0.):
     pl('Moulure_tiroir', R4(x-17.4, x+17.4, z-6.8, z+6.8), .9, y-1.5, BZ if bas else LM, [R4(x-15.6, x+15.6, z-5.2, z+5.2)], .25)
     mh = BZ if bas else (AP if r in (2, 3) else (LA if r != 5 else LM))
     hz = z-2.6
-    tuyau('Poignee', coudes([(x-7, y-1.3, hz), (x-7, y-5.6, hz), (x+7, y-5.6, hz), (x+7, y-1.3, hz)], 2.0), 1.0, mh, lisse=False, n=6)
+    tuyau('Poignee', [V3(q) for q in ((x-7, y-1.3, hz), (x-7, y-4.4, hz), (x-5.8, y-5.6, hz), (x+5.8, y-5.6, hz), (x+7, y-4.4, hz), (x+7, y-1.3, hz))], 1.15, mh, lisse=False, n=6)
     for s in (-1, 1): tour('Rosace', [(2.1, 0), (1.7, .9), (0, 1)], repere((x+s*7, y-1.2, hz), FV), mh, 6)
     # porte-étiquette et numéro
     num = c*6+(5-r)+1
     boite('Etiquette', (x, y-1.6, z+2.6), (13, .7, 5.0), 'email_blanc' if not bas else 'fer_blanc', .15)
     boite('Glissiere_etiq', (x, y-1.9, z-.2), (14.6, 1.0, .9), LM, 0)
     texte(f'{num:02d}', F(x, y-1.96, z+2.6), 3.6)
-    for s in (-1, 1): v((x+s*16.2, y-1.8, z+s*5.9), .6, AC if not bas else BZ)
+    for s in (-1, 1): v((x+s*16.2, y-1.8, z+s*5.9), .45, BZ if bas else LM)
     if bas:     # jamais demandés : coulures de vert-de-gris sous les rosaces
         for s in (-1, 1): boite('Coulure', (x+s*7+rnd.uniform(-.5, .5), y-1.35, z-5.6), (1.1, .3, rnd.uniform(3, 5)), CU, .1)
 def caisse(c, r, out):
@@ -189,14 +192,15 @@ L1 = L2 = 21.0; DIR0 = V3((0, -.12, -1)).normalized(); TIP = 8.0
 BR = {}
 def main_pince(W, s, mat):
     d = DIR0
-    tour('Poignet', arrondir([(0, -2.8), (3.2, -2.4), (3.8, 0), (3.8, 1.8), (0, 2.8)], .5), repere(W, d), mat, 12)
+    tour('Poignet', arrondir([(0, -2.8), (3.8, -2.4), (4.6, 0), (4.6, 2.0), (0, 3.0)], .5), repere(W, d), mat, 12)
+    tour('Bague_poignet', [(4.5, -.9), (5.2, 0), (4.5, .9)], repere(W+d*.6, d), FN, 12)
     lat = V3((1, 0, 0)); up = d.cross(lat).normalized()
-    couronne_vis(repere(W+d*2.4, d), 2.6, 3, .45)
+    couronne_vis(repere(W+d*2.6, d), 3.2, 3, .55)
     for k, an in enumerate((1.57, 3.67, 5.76)):
-        r = lat*math.cos(an)+up*math.sin(an); p0 = W+d*2+r*2.4; p1 = W+d*5.2+r*4.8; p2 = W+d*(TIP+.6)+r*2.4
-        cyl('Phalange', p0, p1, 1.0, LA, 6); cyl('Phalange2', p1, p2, .8, AP, 6)
-        tour('Noeud', [(0, -1.3), (1.35, -.6), (1.35, .6), (0, 1.3)], repere(p1, lat if k == 0 else d.cross(r)), AC, 8)
-        tour('Bout', [(.8, -.8), (1.1, .5), (0, 1.3)], repere(p2, p2-p1), BZ, 6)
+        r = lat*math.cos(an)+up*math.sin(an); p0 = W+d*2+r*3.3; p1 = W+d*5.0+r*6.6; p2 = W+d*(TIP+1.0)+r*3.3
+        cyl('Phalange', p0, p1, 1.55, FN, 6); cyl('Phalange2', p1, p2, 1.2, AP, 6)
+        tour('Noeud', [(0, -1.8), (2.0, -.8), (2.0, .8), (0, 1.8)], repere(p1, lat if k == 0 else d.cross(r)), LA, 8)
+        tour('Bout', [(1.2, -1.2), (1.6, .6), (0, 1.8)], repere(p2, p2-p1), BZ, 6)
 def chariot(nom, s, xc):
     """s = -1 gauche, +1 droite"""
     ch = pivot('chariot_'+nom, (xc, YR, ZR))
@@ -258,7 +262,7 @@ def pochoir(x, y, z, a, mat='fer_blanc', trous=True):
 BX, BY = -41.0, -58.0; PZ = 133.4
 tour('Pied_broche', arrondir([(0, 0), (4.4, 0), (4.4, 1.2), (2, 2), (0, 2)], .4), repere((BX+8.4, BY+4.6, 132.8), UZ), LA, 16)
 cyl('Broche', (BX+8.4, BY+4.6, 133), (BX+8.4, BY+4.6, 156), .7, AP, 8); tour('Pointe_broche', [(.7, 0), (0, 3)], repere((BX+8.4, BY+4.6, 155.7), UZ), AP, 8)
-for i in range(13): pochoir(BX+rnd.uniform(-.3, .3), BY+rnd.uniform(-.3, .3), PZ+i*.75, rnd.uniform(-.035, .035), 'fer_blanc' if i % 5 != 3 else 'zinc', i > 9)
+for i in range(13): pochoir(BX+rnd.uniform(-.3, .3), BY+rnd.uniform(-.3, .3), PZ+i*.75, rnd.uniform(-.035, .035), 'fer_blanc' if i % 5 != 3 else 'zinc', i > 11)
 for i in range(13): tour('Cale_pochoir', [(.9, 0), (1.4, .35), (.9, .7)], repere((BX+8.4, BY+4.6, PZ+i*.75-.35), UZ), BZ, 6)
 PT = V3((BX, BY, PZ+13*.75+.2))
 Pch = pivot('pochoir', PT)
@@ -266,6 +270,11 @@ with pris(Pch): pochoir(PT.x, PT.y, PT.z, 0.)
 # feuille de cuivre vierge au milieu, butées
 boite('Feuille_cuivre', (0, -59, 133.35), (22, 15, .5), CU, .1)
 for x, y in ((-11.6, -63), (-11.6, -55), (11.6, -63), (-4, -50.9)): boite('Butee_feuille', (x, y, 134), (1.4, 3, 2), BZ, .3) if y != -50.9 else boite('Butee_feuille', (x, y, 134), (3, 1.4, 2), BZ, .3)
+# empreinte du matricule : dort dans le zinc, affleure sur la feuille à la frappe
+Emp = pivot('empreinte', (0, -59, 132.4))
+with pris(Emp):
+    texte('5620', base3((0, -59.6, 132.4), UX, UZ), 5.6, 'encre')
+    for y_ in (-64.6, -55.0): boite('Texte_filet', (0, y_, 132.4), (15, .7, .06), 'encre_rouge', 0)
 # cartouche Ø 5,6 x 20 sur son berceau, goulotte qui l'alimente
 CC = V3((-20, -64.5, 137.2))
 for dx in (-6, 6): plaque('Berceau', [[(-4, 0), (4, 0), (4, 4), (3, 4), (1.6, 2), (0, 1.4), (-1.6, 2), (-3, 4), (-4, 4)]], 1.4, base3((CC.x+dx, CC.y, 132.8), UY, UX), BZ, .2)
@@ -322,7 +331,8 @@ for x, y in ((-6.5, -62), (6.5, -62), (-6.5, -46.5), (6.5, -46.5)): vis((PX+x, y
 for s in (-1, 1):
     plaque('Col_presse', [[(-6, 135), (10, 135), (10, 160), (4, 165), (-12, 165), (-14, 160), (-6, 157), (0, 153), (1.5, 146), (0, 140), (-6, 139)], cercle(5.5, 150, 2.2), cercle(5.5, 141, 1.4)], 1.6, base3((PX+s*3.6, -51, 0), UY, UX), 'peinture_noire', .4)
 tour('Enclume', arrondir([(0, 0), (4, 0), (4, 2), (2.4, 3), (2.4, 5.4), (0, 5.4)], .4), repere((PX, -60, 135.6), UZ), AC, 14)
-tour('Plomb', arrondir([(0, 0), (1.5, 0), (1.5, .8), (0, 1.1)], .3), repere((PX, -60, 141), UZ), 'zinc', 12)
+Plo = pivot('plomb', (PX, -60, 140.9))
+with pris(Plo): tour('Plomb', arrondir([(0, 0), (2.3, 0), (2.5, 1.2), (1.6, 2.3), (0, 2.4)], .3), repere((PX, -60, 140.9), UZ), 'zinc', 12)
 tour('Guide_coulisseau', [(2.0, -3), (3.6, -2.6), (3.6, 2.6), (2.0, 3)], repere((PX, -60, 160), UZ), BZ, 14); boite('Bras_guide', (PX, -57, 160), (7.2, 8, 4), FO, .8)
 cyl('Axe_levier', (PX-6, -48, 166), (PX+6, -48, 166), 1.2, AP, 10)
 for s in (-1, 1): boite('Chape_levier', (PX+s*3.6, -48, 165), (1.6, 5, 5), FO, .6)
@@ -344,28 +354,32 @@ T = pivot('tete', (0, -48, 219), None, None)
 with pris(T):
     boite('Fond_tete', (0, -46.5, 242), (44, 2, 40), 'trou', .3)
     for s in (-1, 1):
-        plaque('Joue_tete', [[(-9, 221), (7, 221), (9, 260), (5, 264), (-6, 262), (-9, 255)], cercle(2, 227, 1.4), cercle(2, 252, 1.4)], 3.0, base3((s*22, -53, 0), UY, UX), LM, .6)
+        plaque('Joue_tete', [[(-9, 221), (7, 221), (9, 260), (5, 264), (-6, 262), (-9, 255)], cercle(2, 227, 1.4), cercle(2, 252, 1.4)], 3.0, base3((s*22, -53, 0), UY, UX), 'peinture_noire', .6)
+        cyl('Liseret_joue', (s*22, -62.4, 222), (s*22, -62.4, 255), 1.2, LA, 8)
         for z in (228.5, 240, 251.5): tour('Palier_lame', [(2.0, 0), (2.2, 1.2), (1.2, 2.0), (0, 2.2)], repere((s*23.4, -56.5, z), (s, 0, 0)), AC, 10)
         for z in (224, 258): v((s*22, -62.4, z), 1.1, AC)
     boite('Menton', (0, -55, 221.5), (46, 15, 4), LA, 1.2)
-    boite('Ciel_tete', (0, -54, 259.5), (46, 14, 3), LA, 1.0)
+    boite('Ciel_tete', (0, -54, 259.5), (46, 14, 3), 'peinture_noire', 1.0)
     # visière cintrée, rivetée, un pan refait en cuivre
-    arc = [(-27, 259), (-20, 265), (-8, 268.5), (8, 268.5), (20, 265), (27, 259)]
-    for i, (a, b) in enumerate(zip(arc, arc[1:])):
-        d = V3((b[0]-a[0], 0, b[1]-a[1])); Mx = base3(((a[0]+b[0])/2, -56, (a[1]+b[1])/2), d, FV.cross(d) if False else d.cross(FV))
-        boite('Visiere', (0, 0, 0), (d.length+1, 20 if i == 2 else 19, 2.0), CU if i == 3 else LM, .5, Mx)
-    tete_riv((-19, -65.4, 265.5), (19, -65.4, 265.5), 6.3, .8, AC)
+    Sou = pivot('sourcil', (0, -47, 264), T, None)
+    with pris(Sou):
+        arc = [(-27, 259), (-20, 265), (-8, 268.5), (8, 268.5), (20, 265), (27, 259)]
+        for i, (a, b) in enumerate(zip(arc, arc[1:])):
+            d = V3((b[0]-a[0], 0, b[1]-a[1])); Mx = base3(((a[0]+b[0])/2, -56, (a[1]+b[1])/2), d, FV.cross(d) if False else d.cross(FV))
+            boite('Visiere', (0, 0, 0), (d.length+1, 20 if i == 2 else 19, 2.0), CU if i == 3 else LM, .5, Mx)
+        tete_riv((-19, -65.4, 265.5), (19, -65.4, 265.5), 6.3, .8, AC)
     cyl('Cou', (0, -50, 214), (0, -50, 221), 5.0, AC, 14)
     for z in (215.5, 217.8): tour('Bague_cou', [(5, -.7), (6.4, 0), (5, .7)], repere((0, -50, z), UZ), BZ, 16)
-    boite('Lueur_tete', (0, -47.7, 240), (36, .8, 34), 'verre_ambre', .2)
+    boite('Lueur_tete', (0, -47.7, 240), (40, .8, 34), 'verre_ambre', .2)
+    for z in (234.3, 246): boite('Braise_tete', (0, -48.4, z), (37, .8, 3.0), 'lampe', .2)
     tour('Ampoule_tete', [(0, -3), (2.6, -2), (3.0, 1), (1.6, 4), (0, 4.6)], repere((0, -50.5, 252), -UZ), 'lampe', 10)
     cyl('Tige_ampoule', (0, -47, 253), (0, -50.5, 253), .7, FN, 6)
     LAMES = []
     for i, z in enumerate((228.5, 240, 251.5)):
         L = pivot(f'lame_{i}', (0, -56.5, z), T, None); LAMES.append(L)
         with pris(L):
-            boite('Lame', (0, -56.5, z), (41, 1.3, 10.4), LM if i != 1 else FO, .4)
-            cyl('Lame_nez', (-20.5, -57.4, z-5.0), (20.5, -57.4, z-5.0), 1.0, AP if i == 1 else LA, 8)
+            boite('Lame', (0, -56.5, z), (41, 1.3, 8.0), LA if i != 1 else LM, .4)
+            cyl('Lame_nez', (-20.5, -57.4, z-3.8), (20.5, -57.4, z-3.8), 1.15, AP, 8)
             cyl('Axe_lame', (-23, -56.5, z), (23, -56.5, z), .9, AP, 8)
             for x in (-17, 17): v((x, -57.4, z+2), .8, AC if i != 2 else BZ)
             if i == 0: boite('Rustine', (11, -57.4, z+.6), (10, .6, 6), CU, .2); v((7.5, -57.8, z+2.5), .5); v((14.5, -57.8, z-1), .5)
@@ -373,19 +387,21 @@ with pris(T):
     cyl('Bielle_lames', (-18.5, -55.4, 226), (-18.5, -55.4, 254), .7, AC, 6)
     lampe((0, -53, 240), 25, (1.0, .6, .24), 2.5, groupe='atelier')
     ancre('regard', (0, -64, 240), FV)
-    # potence de la loupe
-    tuyau('Col_loupe', [V3((23, -56, 252)), V3((28, -62, 256)), V3((30, -68, 252)), V3((30, -68.5, 243))], 1.1, AP, n=8)
-    Lp = pivot('loupe', (30, -68.5, 243), T, None)
+    # potence de la loupe : monocle devant le volet
+    tuyau('Col_loupe', [V3((23, -57, 256)), V3((27, -62, 265)), V3((23, -69, 268.5)), V3((18, -71, 267))], 1.2, AP, n=8)
+    Lp = pivot('loupe', (18, -71, 267), T, None)
     with pris(Lp):
-        for i in range(7):
-            z = 242-i*3.3
-            tuyau('Maillon', [V3((30+(1.0 if i % 2 == 0 else 0)*math.cos(t), -68.5+(1.0 if i % 2 else 0)*math.cos(t), z+2.0*math.sin(t))) for t in np.linspace(0, 6.283, 9)], .35, AC, lisse=False, n=4, bouts=False)
-        Lc = V3((30, -68.5, 210))
-        tour('Cerclage_loupe', arrondir([(7.6, -1.4), (9.4, -1.4), (9.4, 1.4), (7.6, 1.4), (7.6, -1.4)], .4), repere(Lc, FV), LA, 26)
-        tour('Lentille', [(7.7, -.4), (5, .5), (0, .9)], repere(Lc, FV), 'verre_ambre', 22)
-        cyl('Oeillet', Lc+V3((0, 0, 9)), Lc+V3((0, 0, 12.5)), 1.2, LA, 8)
-        cyl('Queue_loupe', Lc+V3((0, 0, -9)), Lc+V3((0, 0, -14)), 1.3, AP, 8); tour('Bouton_loupe', [(0, 0), (1.8, .6), (1.4, 2), (0, 2.4)], repere(Lc+V3((0, 0, -16)), UZ), LM, 8)
-        couronne_vis(repere(Lc, FV), 8.5, 4, .45, 1.4)
+        for i in range(3):
+            z = 265.4-i*2.7
+            tuyau('Maillon', [V3((18+(1.0 if i % 2 == 0 else 0)*math.cos(t), -71+(1.0 if i % 2 else 0)*math.cos(t), z+1.8*math.sin(t))) for t in np.linspace(0, 6.283, 9)], .4, AC, lisse=False, n=4, bouts=False)
+        Lc = V3((18, -71, 247))
+        cyl('Oeillet', Lc+V3((0, 0, 9.5)), Lc+V3((0, 0, 13.6)), 1.3, LA, 8)
+        tour('Cerclage_loupe', arrondir([(9.0, -1.6), (11.6, -1.6), (11.6, 1.6), (9.0, 1.6), (9.0, -1.6)], .5), repere(Lc, FV), LA, 26)
+        tour('Jonc_loupe', [(11.4, -.9), (12.3, 0), (11.4, .9)], repere(Lc, FV), FN, 26)
+        tour('Lentille', [(9.2, -.3), (6, .9), (0, 1.5)], repere(Lc, FV), 'verre', 22)
+        tour('Iris', [(3.8, .7), (3.0, 2.1), (2.0, 1.4)], repere(Lc, FV), FN, 14); tour('Pupille', [(2.1, 1.1), (1.4, 2.2), (0, 2.5)], repere(Lc, FV), 'lampe', 12)
+        cyl('Queue_loupe', Lc+V3((0, 0, -11)), Lc+V3((0, 0, -15)), 1.3, AP, 8); tour('Bouton_loupe', [(0, 0), (1.8, .6), (1.4, 2), (0, 2.4)], repere(Lc+V3((0, 0, -16.5)), UZ), LM, 8)
+        couronne_vis(repere(Lc, FV), 10.3, 4, .55, 1.6)
 
 # ================================================================ en haut à droite : moteur, train du remontoir
 pl('Platine_train', R4(27, 64, 219.5, 262), 1.6, -45.6, FN, [cercle(56, 254, 3.0)], .3)
@@ -401,6 +417,15 @@ tour('Moteur_remontoir', arrondir([(0, 0), (5, 0), (5.6, 1), (5.6, 8), (4, 10), 
 for q in (3, 5, 7): tour('Ailette', [(5.6, -.4), (6.6, 0), (5.6, .4)], repere((59, -46-q, 227), FV), FN, 16)
 flexible([(59, -55, 227), (63, -57, 222), (63, -48, 217), (60, -40, 213)], .8, FN)
 cadran(repere((56, -46.2, 254), FV), 5.4, 40, 30, 22, 20, animer=(.02, 2.0))
+# compteur de la file : renvoi d'angle sur la platine, grand rouage qui dépasse du fronton
+axc, _w = train('Compteur_file', F(33, -52.4, 268), [(.8, 12, 36, math.radians(24))], .12, (LA, LA, LA), ep=2.8)
+G_ = axc[1].translation
+for p in (axc[0].translation, G_):
+    cyl('Arbre_compteur', (p.x, -57, p.z), (p.x, -44, p.z), 1.3, AP, 8)
+    tour('Palier_compteur', [(3.0, 0), (3.0, 1.6), (1.8, 2.6), (1.8, 5.0), (0, 5.0)], repere((p.x, -45, p.z), FV), BZ, 10)
+    tour('Ecrou_compteur', [(2.6, 0), (2.6, 1.4), (1.0, 2.4), (0, 2.4)], repere((p.x, -54.4, p.z), FV), FN, 6)
+pl('Col_compteur', [(29, 262), (38, 262), (G_.x+5, G_.z-2), (G_.x+2, G_.z+4), (G_.x-5, G_.z+2), (30, 273)], 2.0, -44.6, FN, [cercle(40, 270, 2.2)], .3)
+boite('Renvoi_angle', (33, -46.5, 265), (8, 6, 12), FO, 1.2); cyl('Arbre_renvoi', (33, -46.5, 250), (33, -46.5, 262), 1.2, AP, 8)
 # en haut à gauche : barillet de 30 h, carré de 9, cliquet
 BL = V3((-44, -46, 240))
 pl('Platine_barillet', R4(-62, -27, 219.5, 262), 1.6, -45.6, FN, [cercle(-57, 256, 2)], .3)
@@ -439,8 +464,7 @@ for i in range(8):
 pl('Panneau_fond', [(-37, 266), (37, 266), (33, 279), (18, 285.5), (0, 287.5), (-18, 285.5), (-33, 279)], 2.0, -48.4, 'peinture_noire', (), .4)
 panneau('ens_reclamations', (0, -49.8, 276), FV, 52)
 for x, z in ((-33, 269), (33, 269), (0, 285.5)): v((x, -49.6, z), 1.0, LA)
-for x in (-55, 55):
-    tour('Epi', arrondir([(0, 0), (4, 0), (4, 2), (1.6, 4), (3, 8), (1.4, 12), (.5, 18), (0, 18.5)], .5), repere((x, -47, 267), UZ), LA if x > 0 else LM, 12)
+tour('Epi', arrondir([(0, 0), (4, 0), (4, 2), (1.6, 4), (3, 8), (1.4, 12), (.5, 18), (0, 18.5)], .5), repere((-55, -47, 267), UZ), LM, 12)
 cyl('Mitre', (30, -30, 268), (30, -30, 282), 4.0, 'tole', 12); tour('Chapeau_mitre', [(0, 4), (7, 1), (7, 0), (0, 0)], repere((30, -30, 282), UZ), 'zinc', 14)
 vapeur((30, -34, 286), (0, -.4, 1), .2, .12, .5, 'chaleur')
 lampe((0, -68, 208), 45, (1.0, .64, .28), 4.0, d=(0, .35, -1), angle=130, groupe='rue')
@@ -481,9 +505,11 @@ def rideau(u):
 def lames(a, a2=None, a3=None):
     for L, q in zip(LAMES, (a, a if a2 is None else a2, a if a3 is None else a3)): tourner(L, x=q)
 OUVERT = -36.
+def ecrase(u):
+    Plo.matrix_local = Matrix([list(r) for r in Plo['repos']])@Matrix.Diagonal((1+.45*u, 1+.45*u, 1-.64*u, 1))
 def fond(t):
     lames(OUVERT); tiroir_pose('refus', 0); tiroir_pose('classe', 0); rideau(0); tourner(VN); clapet(0); tourner(Lv); placer(Cou); tourner(T)
-    porte(Pch, PT, PT); porte(Tim, TB, TB); porte(Car, CC, CC); tourner(Lp)
+    porte(Pch, PT, PT); porte(Tim, TB, TB); porte(Car, CC, CC); tourner(Lp); tourner(Sou); placer(Emp); ecrase(0)
 
 def repos(t):
     fond(t)
@@ -492,6 +518,7 @@ def repos(t):
     pose_bras('droite', cles(t, [(0, d), (.45, d), (.58, (25, -62, 152)), (.66, (27, -62, 152)), (.72, (22, -62, 152)), (.8, (26, -62, 152)), (.93, d), (1, d)])+np.array((0, 0, 1.0*onde(t, 2, .3))))
     tourner(T, z=8*onde(t), x=2*onde(t, 2)); tourner(Lp, y=7*onde(t, 1, .15))
     lames(OUVERT+3*onde(t, 3)+c1(t, [(0, 0), (.68, 0), (.71, 26), (.74, 0), (1, 0)]))
+    tourner(Sou, x=c1(t, [(0, 0), (.66, 0), (.72, -7), (.86, -7), (.95, 0), (1, 0)]))
     tiroir_pose('classe', c1(t, [(0, 0), (.2, 0), (.34, 11), (.5, 11), (.6, 0), (.62, .8), (.65, 0), (1, 0)]))
 
 def travail(t):
@@ -521,7 +548,10 @@ def travail(t):
          (.47, saisie+haut), (.49, saisie), (.51, saisie+haut), (.55, (50, -64, 178)), (.58, (50, -62, 173)), (.605, (50, -61, 160)), (.63, (50, -61, 161)), (.66, (50, -64, 177)), (.74, d0), (1, d0)]
     td = pose_bras('droite', cles(t, D))
     if .25 <= t < .49: porte(Tim, saisie, td)
-    lv = c1(t, [(0, 0), (.575, 0), (.605, 30), (.625, 30), (.66, 0), (1, 0)]); tourner(Lv, x=lv); placer(Cou, dz=-lv*.14)
+    lv = c1(t, [(0, 0), (.575, 0), (.605, 30), (.625, 30), (.66, 0), (1, 0)]); tourner(Lv, x=lv); placer(Cou, dz=-lv*.107)
+    ecrase(c1(t, [(0, 0), (.59, 0), (.605, 1), (.89, 1), (.9, 0), (1, 0)]))
+    placer(Emp, dz=c1(t, [(0, 0), (.352, 0), (.358, 2.2), (.885, 2.2), (.9, 1.26), (.975, 1.26), (.99, 0), (1, 0)]))
+    tourner(Sou, x=c1(t, [(0, 0), (.3, 0), (.35, 5), (.46, 5), (.55, 0), (1, 0)]))
     tourner(T, z=c1(t, [(0, 0), (.08, -14), (.22, -2), (.30, 9), (.46, 2), (.58, 14), (.72, 0), (.80, -16), (.90, 0), (1, 0)]), x=c1(t, [(0, 0), (.2, 7), (.5, 7), (.62, 4), (.9, 0), (1, 0)]))
     tourner(Lp, y=c1(t, [(0, 0), (.355, 0), (.37, 6), (.39, -4), (.415, 5), (.45, -2), (.6, 4), (.66, -3), (.72, 0), (1, 0)]))
     lames(c1(t, [(0, OUVERT), (.33, OUVERT), (.355, -5), (.38, OUVERT), (.415, -5), (.44, OUVERT), (1, OUVERT)]))
@@ -533,6 +563,7 @@ def refuse(t):
     pose_bras('droite', cles(t, [(0, d0), (.2, (20, -66, 162)), (.34, (14, -68, 166)), (.46, (34, -68, 166)), (.58, (16, -68, 165)), (.72, (32, -68, 166)), (1, d0)]))
     tiroir_pose('refus', c1(t, [(0, 0), (.1, 0), (.2, 22), (.25, 19), (.29, 20), (.52, 20), (.58, 0), (.63, 4), (.68, 0), (.71, 1), (.74, 0), (1, 0)]))
     lames(c1(t, [(0, OUVERT), (.12, -62), (.45, -62), (.55, 2), (.85, 2), (1, OUVERT)]))
+    tourner(Sou, x=c1(t, [(0, 0), (.12, 0), (.2, 13), (.8, 13), (1, 0)]))
     tourner(T, z=c1(t, [(0, 0), (.3, 0), (.38, 16), (.48, -15), (.58, 12), (.68, -8), (.8, 0), (1, 0)]), x=c1(t, [(0, 0), (.55, 0), (.6, 8), (1, 0)]))
     tourner(Lp, y=c1(t, [(0, 0), (.56, 0), (.62, 12), (.72, -8), (.82, 4), (.9, 0), (1, 0)]))
 
