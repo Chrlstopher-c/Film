@@ -40,7 +40,7 @@ class Lecteur {
   private cam: THREE.Vector3[] = []; private vise: THREE.Vector3[] = []; private c = new THREE.Vector3(); private v = new THREE.Vector3(); private w = new THREE.Vector3(); private bruit = new THREE.Vector3(); private secousse = 0
   private zones: number[][] = []; private vol: { lampes: Uint8Array; fumee: Uint8Array } | null = null; private charges = new Map<Exemplaire, number>(); private veilles = new Map<any, any>()
   private braises: Etincelle[] = []; private ib = 0; private volets: { blancs: Exemplaire[]; noirs: Exemplaire[]; images: string[][]; lampe: Source } | null = null
-  private bouton: HTMLButtonElement | null = null; private touche = (e: KeyboardEvent) => { if (e.code === 'Escape' && !this.jeu.pause) { e.preventDefault(); e.stopImmediatePropagation(); this.passer() } }
+  private bouton: HTMLButtonElement | null = null; private touche = (e: KeyboardEvent) => { if (['Escape', 'Enter', 'NumpadEnter'].includes(e.code) && !e.repeat && !this.jeu.pause) { e.preventDefault(); e.stopImmediatePropagation(); this.passer() } }
   private invitation = false
   constructor(private jeu: Jeu) { }
 
@@ -160,7 +160,7 @@ class Lecteur {
   /** redite à chaque image : un autre module peut avoir effacé l'invite */
   private inviter() {
     const ihm = this.jeu.services.ihm; if (!ihm) return
-    ihm.invite('Passer', ihm.racine.dataset.mode === 'manette' ? 'Start' : 'Échap')
+    ihm.invite('Passer', ihm.racine.dataset.mode === 'manette' ? 'Start' : 'Entrée')
   }
 
   /** éclaire comme à l'heure demandée, sans la changer pour le reste du monde : la simulation n'a pas à rejouer sa journée */
@@ -448,7 +448,7 @@ class Lecteur {
     if (!this.enCours || !this.av || !this.plan) return
     const e = this.jeu.entrees
     // au doigt, toucher l'invite de l'interface vaut un appui sur E
-    if (!this.jeu.pause && (e.presse('Escape') || this.invitation && this.jeu.services.ihm?.racine.dataset.mode === 'doigt' && e.presse('KeyE'))) { this.passer(); return }
+    if (!this.jeu.pause && (e.presse('Escape', 'Enter', 'NumpadEnter') || this.invitation && this.jeu.services.ihm?.racine.dataset.mode === 'doigt' && e.presse('KeyE'))) { this.passer(); return }
     if (this.invitation) this.inviter()
     this.t += dt; this.secousse = Math.max(0, this.secousse - dt * 2.2)
     let change = false

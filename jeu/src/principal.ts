@@ -12,7 +12,11 @@ if (auto) {
     let t = o.avance ?? 0; while (t > 0) { jeu.avancer(Math.min(.05, t)); t -= .05 } jeu.moteur.couper(); const n = o.images ?? 6; for (let i = 0; i < n; i++) { jeu.avancer(o.pas ?? 0); if (o.pos) jeu.viser(o.pos, o.cible, o.fov ?? 55); jeu.dessiner(o.pas ?? 0) } if (o.expo) { jeu.moteur.expoAuto = false; jeu.moteur.exposition = o.expo } const k = document.createElement('canvas'); k.width = o.l; k.height = o.h; k.getContext('2d')!.drawImage(cv, 0, 0); return k.toDataURL('image/jpeg', .92)
   }
 } else {
-  const t = () => { cv.style.width = '100vw'; cv.style.height = '100vh'; jeu.tailler(innerWidth, innerHeight, Math.min(devicePixelRatio, q === 'haute' ? 1.5 : 1)) }; t(); addEventListener('resize', t); document.getElementById('etat')?.remove()
+  // résolution adaptée à la machine : sous 40 images par seconde pendant trois secondes, un cran de moins (jamais plus de quatre)
+  const CRANS = [1, .82, .66, .52]; let cran = 0, lent = 0; const t = () => { cv.style.width = '100vw'; cv.style.height = '100vh'; jeu.tailler(innerWidth, innerHeight, Math.min(devicePixelRatio, q === 'haute' ? 1.5 : 1) * CRANS[cran]) }; t()
+  const etat = document.createElement('div'); etat.style.cssText = 'position:fixed;right:10px;top:8px;font:12px/1.4 monospace;color:#e5d3a6;text-shadow:0 1px 2px #000;pointer-events:none;z-index:50;display:none'; document.body.append(etat); addEventListener('keydown', e => { if (e.code === 'KeyI') etat.style.display = etat.style.display === 'none' ? '' : 'none' })
+  const veiller = () => setInterval(() => { if (document.hidden || jeu.pause) { lent = 0; return } lent = jeu.ips < 40 ? lent + 1 : 0; if (lent >= 3 && cran < 3) { cran++; lent = -4; t() } etat.textContent = `${jeu.ips.toFixed(0)} images/s, ${cv.width} × ${cv.height}, qualité ${q}` }, 1000)
+  addEventListener('resize', t); document.getElementById('etat')?.remove()
   const a = accueil(jeu.r.base); a.auClic(() => { jeu.entrees.capturer(); jeu.services.son?.demarrer() })
-  jeu.charger((x, quoi) => a.progres(x * .96, quoi)).then(() => installerModules(jeu)).then(() => { a.progres(1); return a.entrer() }).then(() => { cv.addEventListener('click', () => jeu.entrees.capturer()); jeu.lancer(); jeu.bus.dire('pret') }).catch(e => { console.error(e); a.progres(0, 'La chaudière ne monte pas : ' + (e?.message ?? e)) })
+  jeu.charger((x, quoi) => a.progres(x * .96, quoi)).then(() => installerModules(jeu)).then(() => { a.progres(1); return a.entrer() }).then(() => { cv.addEventListener('click', () => jeu.entrees.capturer()); jeu.lancer(); jeu.bus.dire('pret'); veiller() }).catch(e => { console.error(e); a.progres(0, 'La chaudière ne monte pas : ' + (e?.message ?? e)) })
 }

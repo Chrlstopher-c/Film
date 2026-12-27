@@ -67,7 +67,7 @@
 .ih-cinema .ih-bandes i{transform:none}
 /* en sequence : plus de jauges ; une invite demandee expres reste lisible dans la bande */
 .ih-cinema .ih-instrument,.ih-cinema .ih-avis,.ih-cinema .ih-ordre,.ih-cinema .ih-invite:not(.ih-explicite),.ih-cinema .ih-courir,.ih-cinema .ih-vue{display:none}
-.ih-cinema .ih-invite{z-index:2;top:auto;bottom:2vh;left:auto;right:12em;transform:none}
+.ih.ih-cinema.ih-cinema .ih-invite{z-index:2;top:auto;bottom:2vh;left:auto;right:12em;transform:none}
 .ih-avec-ecran>button,.ih-avec-ecran .ih-tactile{display:none}
 .ih-noir{position:absolute;inset:0;background:#050403;opacity:0;visibility:hidden}
 .ih-sous{z-index:2}
