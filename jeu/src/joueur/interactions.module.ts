@@ -232,7 +232,7 @@ export default {
       /** le récit déclenche un geste de base sans attendre la touche */
       agir(c) { if (!action) executer(but(c.action, c.pos, 2, 0, undefined, c.info ?? {})) },
       ajouter(c) {
-        const b = but(c.action, c.pos, c.rayon ?? 1.8, -0.8, undefined, c.info ?? {}); b.nom = c.nom; b.actif = c.actif
+        const b = but(c.action, c.pos, c.rayon ?? 1.8, -0.8, undefined, c.info ?? {}); const n = c.nom; if (typeof n === 'function') Object.defineProperty(b, 'nom', { get: n }); else b.nom = n; b.actif = c.actif
         // la position reste celle du récit, même s'il la déplace
         Object.defineProperties(b, { x: { get: () => c.pos.x }, y: { get: () => c.pos.y }, z: { get: () => c.pos.z } })
         ajoutees.push(b); return () => { const i = ajoutees.indexOf(b); if (i >= 0) ajoutees.splice(i, 1); if (cible === b) oublier() }

@@ -5,7 +5,7 @@ import type { Gabarit } from './plan.ts'
 const PAVE = 20, BRIQUE = 17, FONTE = 5, TOLE = 8, VITRE = 27, LAITON = 0, SOL = 29, NOIR = 4
 export function secours(nom: string, g: Gabarit): Piece {
   const F = new Fabrique(), [l, p, h] = [g.dims[0] || .6, g.dims[1] || .6, g.dims[2] || 1.8]
-  if (nom.startsWith('sol_')) F.boite(0, -.3, 0, l, .3, p, nom === 'sol_rue' ? SOL : PAVE, { suie: .3 })
+  if (nom.startsWith('sol_') || nom === 'bascule_publique') F.boite(0, -.3, 0, l, .3, p, nom === 'sol_rue' ? SOL : PAVE, { suie: .3 })
   else if (nom === 'plancher_presses') { F.boite(0, -.3, 0, l, .3, p, 43, { suie: .4 }); for (let k = -2; k <= 2; k++) F.boite(k * 2.6, -1.1, 0, .3, .8, p, NOIR, { suie: .5 }) }
   else if (nom === 'belvedere') F.boite(0, -.4, -p / 2, l, .4, p, 43, { suie: .3 })
   else if (nom === 'nef_coque') { for (const s of [-1, 1]) { F.boite(s * (l / 2 - .5), 0, -p / 2, 1, h * .7, p, BRIQUE, { suie: .6 }); F.boite(s * 11, 0, -.5, 10, h * .7, 1, BRIQUE, { suie: .5 }) } F.boite(0, 16, -.5, 12, h * .7 - 16, 1, BRIQUE, { suie: .5 }); F.boite(0, h * .7, -p / 2, l, .5, p, 10); F.boite(0, -.3, -p / 2, l, .3, p, PAVE, { suie: .7 }); F.boite(0, 0, -p + .5, l, h * .7, 1, BRIQUE, { suie: .7 }) }
