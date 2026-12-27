@@ -328,7 +328,7 @@ for k in range(NS):
     p = pivot(f'brin_{k}', (0, YC, ZT), pend); segs.append(p)
     with pris(p):
         c = Lot('Brin')
-        for x in (-12, 12): c.cyl((x, YC, ZT-k*SP0-SEG), (x, YC, ZT-k*SP0), 4.4-.45*k, 'acier', 6)
+        for x in (-12, 12): c.cyl((x, YC, ZT-k*SP0-SEG), (x, YC, ZT-k*SP0), 3.2-.3*k, 'acier', 6)
         c.fin()
 benne = pivot('benne', (0, YC, ZT), pend)
 ZH = ZT-L0; ZC = ZH-120                      # moufle, axe des mâchoires
@@ -595,10 +595,10 @@ Ro.cyl((HX-42, -222, 150), (HX-42, -222, 186), 9, 'fonte', 10); Ro.cyl((HX-105, 
 for x in (bx0+6, bx1-6): Ro.barreau((x, -222, 168), (x, -190, 150), 6, 5, 'fer_noir', haut=(0, 0, 1)); Ro.cyl((x, -190, 118), (x, -190, 150), 2.4, 'acier', 6)
 Ro.fin()
 cadran(repere((HX+80, -225, 190), (0, -1, 0)), 18, 12, 9, 7.5, divisions=20, animer=(.12, .4))
-Pn = Lot('Enseigne_pesee'); Pn.boite(HX-86, HX+86, -200, -195, 330, 374, 'email_blanc'); Pn.boite(HX-92, HX+92, -197, -193, 324, 380, 'fer_noir')
+Pn = Lot('Enseigne_pesee'); Pn.boite(HX-92, HX+92, -197, -193, 324, 380, 'fer_noir')
 for x in (HX-70, HX+70): Pn.cyl((x, -194, 378), (x, -188, 398), 2.4, 'acier', 6)
 Pn.fin()
-texte('PESÉ ICI. LE MANQUE', repere((HX, -199.9, 362), (0, -1, 0)), 15, 'encre'); texte('EST À TOI.', repere((HX, -199.9, 342), (0, -1, 0)), 15, 'encre_rouge')
+plaque_id((HX, -197, 352), (0, -1, 0), [('PESÉ ICI. LE MANQUE', 13), ('EST À TOI.', 15)], 176, 50, mat='email_blanc')
 lanterne((-330, -188, 398), chaine=30, puissance=60., portee=7.)
 ancre('interaction', (HX, -270, 120), (0, 1, 0), action='peser')
 

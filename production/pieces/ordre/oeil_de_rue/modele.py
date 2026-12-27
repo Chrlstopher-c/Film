@@ -124,7 +124,7 @@ with pris(lacet):
 PIG = V3((0, -54.2, -5.4))
 pign = pivot('pignon_secteur', PIG)
 with pris(pign):
-    engrenage('Pignon_secteur', .1, 12, 1.1, Matrix.Translation(PIG)@Matrix.Rotation(-math.pi/2+math.pi/12, 4, 'Z'), 'acier', .18)
+    engrenage('Pignon_secteur', .1, 12, 1.1, Matrix.Translation(PIG)@Matrix.Rotation(-math.pi/2+math.pi/12, 4, 'Z'), 'acier', .18, scie=True)
     barre('Axe_pignon', PIG+V3((0, 0, -1.4)), PIG+V3((0, 0, 4.0)), .28, 'acier_poli', n=6)
     boite('Manivelle', PIG+V3((0, 1.0, -1.2)), (.7, 2.6, .4), 'laiton', .05)
 boite('Chaise_pignon', PIG+V3((0, 0, 3.6)), (2.6, 3.0, 2.2), 'fonte', .3)
@@ -135,7 +135,7 @@ tour('Voyant', [(2.05, -15.0), (2.05, -8.4)], repere(AXE, UZ), 'verre', 12)
 for a in (30, 150):
     d = V3((math.cos(math.radians(a)), math.sin(math.radians(a)), 0))*2.2
     barre('Colonnette', AXE+d+V3((0, 0, -15.2)), AXE+d+V3((0, 0, -8.0)), .28, 'laiton', n=5)
-tour('Manchon_bas', [(1.6, -17.0), (2.5, -16.4), (2.5, -14.8), (2.0, -14.8)], repere(AXE, UZ), 'laiton', 12)
+tour('Manchon_bas', [(1.35, -17.0), (2.5, -16.4), (2.5, -14.8), (2.0, -14.8)], repere(AXE, UZ), 'laiton', 12)
 tuyau('Collecteur', coudes([AXE+V3((0, 0, -16.4)), (0, -66, -21), (4.6, -55, -21), (5.2, -5, -21), (5.2, 0.2, -30)], 4.0), 1.5, 'bronze', lisse=False, n=6)
 boite('Rustine', (4.95, -33, -21), (3.7, 4.2, 3.7), 'tole', .8)
 for y in (-33,): tete((5.0, y, -19.2), UZ, .35)
@@ -169,31 +169,36 @@ def moyeu(r, x, c, ray, mat):
     o = tour('Moyeu_roue', [(ray, -.5), (ray*.75, .5), (0, .7)], repere((x, *c), -UX), mat, 8)
     if r: attacher(o, r)
 o, r = engrenage('Grande_roue', .2, 48, .7, flanc(-5.5, *GA), 'laiton', 3.55, wa, pointu=True)
-rayons(r, -5.5, GA, 1.0, 3.75, 5, 'laiton'); moyeu(r, -5.9, GA, 1.3, 'bronze')
-o, r = engrenage('Pignon_A', .2, 12, .9, flanc(-5.5, *GB, math.pi+math.pi/12), 'acier_poli', .25, wc)
+rayons(r, -5.85, GA, 1.0, 3.75, 5, 'laiton'); moyeu(r, -5.9, GA, 1.3, 'bronze')
+o, r = engrenage('Pignon_A', .2, 12, .9, flanc(-5.5, *GB, math.pi+math.pi/12), 'acier_poli', .25, wc, scie=True)
 o, r = engrenage('Roue_C', .2, 30, .5, flanc(-6.5, *GB, al), 'cuivre', 1.9, wc, scie=True)
-rayons(r, -6.5, GB, .5, 2.05, 4, 'cuivre'); moyeu(r, -6.9, GB, .8, 'laiton')
-o, r = engrenage('Pignon_moteur', .2, 12, .7, flanc(-6.5, *GD, al+math.pi+math.pi/12), 'acier_poli', .25, wd)
+rayons(r, -6.75, GB, .5, 2.05, 4, 'cuivre'); moyeu(r, -6.9, GB, .8, 'laiton')
+o, r = engrenage('Pignon_moteur', .2, 12, .7, flanc(-6.5, *GD, al+math.pi+math.pi/12), 'acier_poli', .25, wd, scie=True)
 moyeu(r, -7.0, GD, .55, 'laiton')
-for c, x in ((GA, -6.0), (GB, -6.9), (GD, -6.9)): barre('Arbre', (-4.5, *c), (x, *c), .3, 'acier_poli', n=5)
+for c, x in ((GA, -6.9), (GB, -7.5), (GD, -7.9)): barre('Arbre', (-4.5, *c), (x, *c), .3, 'acier_poli', n=5)
 # pont de laiton qui tient les arbres
 balayage('Pont', [(-7.15, *GA), (-7.15, *GB), (-7.15, *GD)], [(-.45, -.18), (.45, -.18), (.45, .18), (-.45, .18)], 'laiton_mat', haut=UX)
 X = 2.7
 # barillet (ressort de 30 h) et son rochet
 tour('Barillet', [(0, 0), (3.8, 0), (3.8, .5), (3.4, .5), (3.4, 2.0), (3.8, 2.0), (3.8, 2.5), (0, 2.5)], repere((1.6, -30.8, 8.4), UX), 'laiton', 11)
-tete((4.15, -30.8, 8.4), UX, .9)
 for y_, z_ in ((-39.8, 8.6), (-39.8-.05*24.5*.866, 8.6+.05*24.5*.5), (-39.8+.05*26.5*.94, 8.6+.05*26.5*.342)): barre('Arbre', (1.4, y_, z_), (3.0, y_, z_), .3, 'acier_poli', n=5)
+# flanc droit : même arbre que la grande roue du barillet, roue de 30 et pignon de 12 (module 2 mm) devant la platine
+al2 = math.radians(140); GR = (-30.8, 8.4); GP = (GR[0]+4.2*math.cos(al2), GR[1]+4.2*math.sin(al2))
+o, r = engrenage('Roue_sortie', .2, 30, .5, flanc(5.0, *GR, al2), 'laiton', 1.6, -wd*12/30*(-12/48), fin=True, scie=True)
+rayons(r, 5.25, GR, .5, 1.75, 4, 'laiton'); moyeu_d = tour('Moyeu_droit', [(.8, 0), (.6, .8), (0, 1.0)], repere((5.0, *GR), UX), 'bronze', 7); attacher(moyeu_d, r)
+o, r = engrenage('Pignon_sortie', .2, 12, .5, flanc(5.0, *GP, al2+math.pi+math.pi/12), 'acier_poli', .25, -(-wd*12/30*(-12/48))*30/12, fin=True, scie=True)
+barre('Arbre', (1.4, *GR), (6.3, *GR), .3, 'acier_poli', n=5); barre('Arbre', (1.4, *GP), (5.5, *GP), .3, 'acier_poli', n=5)
+
 # cames : pignon 12, roues 37 et 41, module 0,5 mm (R-M03)
 PC = V3((X, -39.8, 8.6)); w = 1/72.
 def mz(c, ang=0.): return base3(c, V3((0, math.cos(ang), math.sin(ang))), UX)
-engrenage('Pignon_12', .05, 12, .5, mz(PC), 'acier', .14, w, fin=True)
+engrenage('Pignon_12', .05, 12, .5, mz(PC), 'acier', .14, w, fin=True, scie=True)
 for nom, z_, ang, mat in (('Came_37', 37, math.radians(150), 'laiton'), ('Came_41', 41, math.radians(20), 'bronze')):
     a = .05*(12+z_)/2; c = PC+V3((0, math.cos(ang), math.sin(ang)))*a
     o, r = engrenage(nom, .05, z_, .35, mz(c, ang+math.pi+math.pi/z_+ang*12/z_), mat, .3, -w*12/z_, fin=True, scie=True)
     # la came : disque excentré porté par la roue, et son toucheau sur le palonnier
     d = tour('Lobe', [(0, .17), (.62, .17), (.62, .6), (0, .6)], Matrix.Translation(V3((0, 0, 0))), 'acier_poli', 8)
     d.matrix_world = base3(c+V3((0, .2, .1)), UY, UX); attacher(d, r)
-    tour('Vis_came', [(.2, .55), (.2, .85), (0, .85)], base3(c, UY, UX), 'fer_noir', 5)
     barre('Toucheau', c+V3((.45, .15, .9)), (X+.5, -39.8, 12.6), .16, 'acier', n=4)
 barre('Palonnier', (X+.5, -42.2, 12.6), (X+.5, -37.4, 12.6), .28, 'acier_poli', n=5)
 barre('Axe_palonnier', (1.6, -39.8, 12.6), (X+.8, -39.8, 12.6), .3, 'laiton', n=5)
@@ -260,11 +265,11 @@ with pris(lacet):
     tete((-4.6, -50.3, 9), UY, .7)
     # fourche qui porte la coupe
     for sx in (-1, 1):
-        balayage('Fourche', [(sx*7.6, -66, 19.8), (sx*13.5, -66, 21.6), (sx*17.6, -67, 28), (sx*17.6, -68, 39.5)], [(-.55, -1.4), (.55, -1.4), (.55, 1.4), (-.55, 1.4)], 'fer_noir', haut=UY)
+        balayage('Fourche', [(sx*7.6, -66, 19.8), (sx*13.5, -66, 21.6), (sx*17.6, -68, 28), (sx*17.6, -69.5, 39.5)], [(-.55, -1.4), (.55, -1.4), (.55, 1.4), (-.55, 1.4)], 'fer_noir', haut=UY)
         tete((sx*10, -66, 21.05), UZ, .55)
 
 # ================================ 7. LA COUPE : miroir creux, volet, lame au foyer, phare étroit
-C = V3((0, -68, 39)); ti = math.radians(20); N = V3((0, -math.cos(ti), -math.sin(ti)))
+C = V3((0, -69.5, 39)); ti = math.radians(20); N = V3((0, -math.cos(ti), -math.sin(ti)))
 site = pivot('site', C, lacet, axe=N, x=(1, 0, 0))
 MC = base3(C, UX, N); L = lambda x, y, z: MC@V3((x, y, z))
 with pris(site):
@@ -274,7 +279,7 @@ with pris(site):
     tour('Bord', [(15.4, .8), (16.2, 1.0), (16.0, 1.9), (14.9, 1.9), (14.5, .9)], MC, 'laiton', 18)
     # le miroir : argent essuyé au centre, jauni autour
     tour('Miroir_centre', [(6.8, -2.7), (0, -3.5)], MC, 'acier_poli', 18)
-    tour('Miroir', [(14.6, 1.0), (11.0, -1.3)], MC, 'laiton', 18); tour('Miroir_iris', [(11.0, -1.3), (6.8, -2.7)], MC, 'fer_blanc', 18)
+    tour('Miroir', [(14.6, 1.0), (11.0, -1.3)], MC, 'laiton', 18); tour('Miroir_iris', [(11.0, -1.3), (6.8, -2.7)], MC, 'acier_poli', 18)
     tour('Calotte', [(0, -10.6), (3.6, -10.3), (4.4, -9.4), (5.6, -8.0)], MC, 'cuivre', 12)
     for k in range(5):
         a = k*math.pi/2.5+.3
@@ -293,10 +298,10 @@ with pris(site):
         p0 = L(15.0*math.cos(a), 15.0*math.sin(a), 1.4); p1 = L(2.0*math.cos(a), 2.0*math.sin(a), 10.6)
         barre('Bras_foyer', p0, p1, .36, 'acier', n=5)
         tete(L(15.0*math.cos(a), 15.0*math.sin(a), 1.9), N, .5, 'laiton')
-    tour('Porte_lame', [(1.6, 10.0), (2.4, 10.0), (2.4, 11.4), (1.6, 11.4), (1.6, 10.0)], MC, 'laiton', 12)
+    tour('Porte_lame', [(1.6, 10.0), (2.4, 10.0), (2.4, 11.65), (1.6, 11.65), (1.6, 10.0)], MC, 'laiton', 12)
     boite('Lame_foyer', (0, 0, 10.5), (3.6, .8, .2), 'fer_noir', .05, Mx=MC)
     boite('Lame_ombre', (0, 0, 11.6), (3.6, .8, .2), 'fer_noir', .05, Mx=MC)
-    tour('Ecran', [(3.3, 11.1), (1.8, 12.3), (0, 12.6)], MC, 'fer_noir', 12)
+    tour('Ecran', [(2.2, 11.1), (3.3, 11.3), (1.8, 12.4), (0, 12.7)], MC, 'fer_noir', 12)
     # tringle fine de la lame jusqu'au dos, vers l'aiguille
     barre('Tringle_lame', L(0, -.6, 10.4), L(0, -1.4, -3.4), .18, 'acier_poli', n=4)
     # grille de fil (deux fils croisés, bas)
@@ -324,7 +329,7 @@ with pris(site):
     barre('Potelet_obt', Lp(0, 3.3, 5.2), Lp(0, 4.7, 6.2), .45, 'fer_noir', n=5)
 
 # ---- le volet : deux coquilles de laiton pivotant sur les tourillons ; ouvertes, elles font deux paupières
-OH, OB = 36., 46.
+OH, OB = 46., 56.
 def paupiere(nom, s, mat, ouvert):
     """s=+1 : haute, -1 : basse. modélisée fermée, puis ouverte"""
     p = pivot(nom, C, site, axe=N, x=(1, 0, 0))
