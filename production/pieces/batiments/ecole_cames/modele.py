@@ -5,7 +5,7 @@ Corps : A l'aile des maîtres (retrait, étage en encorbellement, sheds), H la h
 mur des maîtresses, visitable), T la tour de sonnerie (machine à volant au pied, cadran, cylindre à picots, marteau, cloche),
 E les salles sur la chaussée, B la chaufferie à haute cheminée, R la halle en berceau des rabots, la cour derrière.
 Vapeur : chaufferie -> faisceau sur la chaussée -> machine à volant -> colonne d'échappement.
-Effort : volant -> arbre vertical -> arbre couché -> pignon de 16 -> roue de 120 -> came maîtresse -> bras. Eau : gouttières -> descentes."""
+Effort : volant -> arbre vertical -> arbre couché -> pignon de 16 -> roue de 96 -> came maîtresse -> bras. Eau : gouttières -> descentes."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from archi import *; from machines import *; from export import exporter
 import archi
@@ -149,14 +149,14 @@ L.rev([(30, -13), (34, -6), (34, 6), (30, 13)], (CX, -14, CZ), UY, 'bronze', 16)
 for a in (0.8, 2.34, 3.9, 5.5): L.boulon((CX+25*math.cos(a), -27, CZ+25*math.sin(a)), -UY, 3.4)
 L.fin()
 L = Lot('Came_maitresse')
-came_plate(L, (CX, -70, CZ), 0, 0, 22, 'laiton', n=72, jante='fer_noir', prof=rc)
-came_plate(L, (CX, -81.6, CZ), 0, 0, 2.4, 'laiton_mat', n=54, prof=lambda a: rc(a)*.7)
+came_plate(L, (CX, -70, CZ), 0, 0, 22, 'laiton', n=54, prof=rc)
+came_plate(L, (CX, -81.6, CZ), 0, 0, 2.4, 'laiton_mat', n=36, prof=lambda a: rc(a)*.7)
 P = [(rc(t)*math.cos(t), rc(t)*math.sin(t)) for t in np.arange(54)*math.tau/54]
 for i in range(54):                                                                         # bandage d'acier : le chemin du galet, et la rainure de rappel
     (u, w), (u2, w2) = P[i], P[(i+1) % 54]
     L.barreau((CX+u*.955, -84, CZ+w*.955), (CX+u2*.955, -84, CZ+w2*.955), 17, 6, 'fer_noir', UY)
     L.barreau((CX+u*.62, -84, CZ+w*.62), (CX+u2*.62, -84, CZ+w2*.62), 13, 5, 'encre', UY)
-    if i % 3 == 0: L.boulon((CX+u*.955, -88, CZ+w*.955), -UY, 4.4, 'acier_poli')
+    if i % 6 == 0: L.boulon((CX+u*.955, -88, CZ+w*.955), -UY, 5.4, 'acier_poli')
 for i in range(3):                                                                          # un bras de bronze par creux, une nervure rouge par bosse
     a = TH0+i*math.tau/3; a2 = a+math.pi/3; q = rc(a2)*.9
     L.barreau((CX, -85, CZ), (CX+math.cos(a2)*q, -85, CZ+math.sin(a2)*q), 22, 6, 'bronze', UY); L.boulon((CX+math.cos(a2)*q*.88, -89, CZ+math.sin(a2)*q*.88), -UY, 6, 'acier')
@@ -168,12 +168,12 @@ for i in range(6): a = i*math.tau/6; L.boulon((CX+21*math.cos(a), -100, CZ+21*ma
 L.cyl((CX, -108, CZ), (CX, 20, CZ), 10, 'acier_poli', 10)
 L.boite(CX-3, CX+3, -109, -106, CZ-9, CZ+9, 'fer_noir')
 o = L.fin(); anime(o, I, (CX, -70, CZ), (0, 1, 0), 'tourne', V, nom='came_maitresse')
-# train : roue de 120 sur l'arbre de la came, pignon de 16 à droite (module 20 mm)
+# train : roue de 96 sur l'arbre de la came, pignon de 16 à droite (module 20 mm)
 G = base3((CX, -46, CZ), UX, -UY)
-roue('Roue_came_120', 2., 120, 7, G, 'bronze', -V, trou=22, bras=6, moyeu=26, jante=14)
+roue('Roue_came_96', 2., 96, 7, G, 'bronze', -V, trou=22, bras=6, moyeu=26, jante=14)
 ang = math.radians(-14)
-Mp, ph = engrener(G, 2., 120, 16, ang, 0.)
-roue('Pignon_16', 2., 16, 9, Mp@Matrix.Rotation(ph, 4, 'Z'), 'acier', V*120/16, trou=9)
+Mp, ph = engrener(G, 2., 96, 16, ang, 0.)
+roue('Pignon_16', 2., 16, 9, Mp@Matrix.Rotation(ph, 4, 'Z'), 'acier', V*96/16, trou=9)
 PX, PZ = Mp.translation.x, Mp.translation.z
 L = Lot('Palier_pignon')
 L.cyl((PX, -54, PZ), (PX, -8, PZ), 6, 'acier_poli', 8)
@@ -192,7 +192,7 @@ L.boite(XV-12, XV+44, -10, 24, PZ-46, PZ-22, 'fer_noir')
 L.fin()
 L = Lot('Arbre_couche'); L.cyl((PX+18, -14, PZ), (XV-22, -14, PZ), 5.6, 'acier_poli', 10)
 for x in (PX+28, 205, 320, 446): L.cyl((x-6, -14, PZ), (x+6, -14, PZ), 10, 'laiton', 10); L.boite(x-2, x+2, -26, -22, PZ-4, PZ+4, 'fer_noir')
-anime(L.fin(), I, ((PX+XV)/2, -14, PZ), (1, 0, 0), 'tourne', .375, nom='arbre_couche')
+anime(L.fin(), I, ((PX+XV)/2, -14, PZ), (1, 0, 0), 'tourne', V*6, nom='arbre_couche')
 # le bras : poutre ajourée pivotée sur la tour, galet sur la came, contrepoids, traçoir
 PIV, ZB, YB = 560., CZ+178, -104.
 AMP = math.atan2(RB, PIV-CX)
@@ -228,7 +228,7 @@ for y in (YB-14, YB+14):
     L.boite(PIV-18, PIV+18, y-4, y+4, ZB-22, ZB+22, 'fonte')
 L.cyl((PIV, YB-23, ZB), (PIV, 6, ZB), 9, 'acier_poli', 10); L.rev([(14, 0), (14, 6), (7, 10)], (PIV, YB-18, ZB), -UY, 'laiton', 12)
 L.boite(PIV-18, PIV+18, YB+14, 2, ZB-22, ZB-10, 'fonte'); L.barreau((PIV, YB+14, ZB-18), (PIV, 0, ZB-100), 10, 12, 'fonte', UX)
-L.barreau((PIV, -4, ZB+4), (TX0+34, 34, ZB+4), 14, 16, 'fonte')
+L.barreau((PIV, -4, ZB+4), (534, 34, ZB+4), 14, 16, 'fonte')
 L.boite(PIV-24, PIV+24, -6, 2, ZB-124, ZB+30, 'fonte'); L.rivets([(PIV+q, -7, ZB+w) for q in (-16, 16) for w in (-110, -60, 18)], -UY, 4.4, 'bronze', True)
 L.fin()
 
@@ -275,7 +275,7 @@ for z in (392, 600, 800, 1010):
 L.fin()
 L = Lot('Arbre_vertical'); L.cyl((XV, -14, 280), (XV, -14, PZ-22), 6, 'acier_poli', 10)
 for z in (330, 500, 700, 905, 1110): L.cyl((XV, -14, z-9), (XV, -14, z+9), 10.5, 'laiton', 10); L.boite(XV-2, XV+2, -27, -22, z-6, z+6, 'fer_noir')
-anime(L.fin(), I, (XV, -14, 700), (0, 0, 1), 'tourne', .375, nom='arbre_vertical')
+anime(L.fin(), I, (XV, -14, 700), (0, 0, 1), 'tourne', V*6, nom='arbre_vertical')
 # --------------------------- cadran : les heures de leçon
 CAD = 1110.
 L = Lot('Cadran_tour', MT); o = (30, -10, CAD)
@@ -355,8 +355,11 @@ for p_, d_ in (((948, 60, 408), UY), ((948, -8, 408), UY), ((915, -36, 408), UX)
 for x in (905, 866): L.boite(x-4, x+4, -30, 2, 390, 398, 'fer_noir'); L.barreau((x, 0, 360), (x, -34, 396), 4, 5, 'fer_noir', UX)
 L.fin()
 volant((893, -46, 408), (0, -1, 0), 22, tige=12)
-cadran(base3((846, -50, 440), UX, -UY), 15, 20, 16, 7, animer=(.6, .2))
-L = Lot('Pied_mano_prise'); L.cyl((846, -38, 412), (846, -46, 428), 3, 'cuivre', 8); L.fin()
+L = Lot('Mano_prise'); c_ = (846, -44, 438)
+L.cyl((846, -36, 414), (846, -40, 428), 3, 'cuivre', 8)
+L.rev([(15, -6), (17, -2), (17, 5), (14, 7)], c_, -UY, 'laiton', 16); L.rev([(14.2, 6.6), (.2, 7.0)], c_, -UY, 'email_blanc', 16, False)
+for a_ in (-2.3, -1.2, 0., 1.2, 2.3): L.barreau((846+math.sin(a_)*8, -51.2, 438+math.cos(a_)*8), (846+math.sin(a_)*12, -51.2, 438+math.cos(a_)*13), 1.4, 1.4, 'encre', UY)
+L.barreau((846, -51.6, 438), (854, -51.6, 446), 1.8, 1.4, 'peinture_rouge', UY); L.fin()
 vapeur((893, -60, 398), (0, -.6, -.4), .12, .08, .25, 'vapeur', .2)
 # colonne d'échappement sur la chaussée, descente d'eau, purge
 echappement(ME, 150, 0, 1520, 15, 26, rythme=.09, graine=3)
@@ -364,6 +367,16 @@ descente(MT, 204, 0, TH-60, 6, graine=5)
 rapiecage(MT, 130, 420, 70, 40, 'tole_rouillee', 11); rapiecage(MT, -110, 1010, 60, 80, 'zinc', 12)
 affiche(MT, -150, 420, 'numero_2', 30, cadre=None, y=-1)
 echelle(ME, -170, 560, TH-60, 40, 16)
+
+# le joint entre la halle et la tour : un retrait fermé, où descend le contrepoids de la porte
+L = Lot('Retrait_contrepoids')
+L.boite(446, 504, 58, 74, 0, 868, 'brique', '-z', col=True); L.boite(446, 504, 52, 60, 0, 92, 'pierre', '-z'); L.boite(446, 504, 50, 76, 866, 880, 'pierre')
+for z in (300, 560, 820): L.boite(446, 504, 36, 60, z, z+10, 'fer_noir')
+for x in (462, 488): L.cyl((x, 46, 0), (x, 46, 822), 2.4, 'acier', 6)
+L.rev([(16, -5), (16, 5)], (475, 46, 832), UY, 'fonte', 12); L.cyl((475, 40, 832), (475, 62, 832), 3.4, 'acier_poli', 8)
+L.cyl((475, 46, 300), (475, 46, 818), 1.2, 'fer_noir', 5)
+L.boite(456, 494, 36, 56, 196, 302, 'fonte'); [L.boite(454, 496, 34, 58, z, z+4, 'laiton_mat') for z in (214, 248, 282)]
+L.fin()
 
 # =========================================================== A. L'AILE DES MAÎTRES (retrait, encorbellement, sheds)
 AX0, AX1, AY, AH = -956., -412., 140., 700.
@@ -431,7 +444,7 @@ L.boite(-82, 42, -44, 0, 76, 94, 'fer_noir'); L.boite(-70, 30, -40, -4, 93, 99, 
 for x in (-76, 36): L.boite(x-5, x+5, -40, -28, 0, 78, 'fonte', '-z')
 L.rev([(20, -5), (20, 5)], (-20, -14, 336), UX, 'fonte', 12); L.boite(-28, -12, -12, 2, 326, 346, 'fer_noir')
 L.cyl((-20, -32, 336), (-20, -30, 206), 1.8, 'fer_noir', 5); L.cyl((-20, -8, 334), (64, -12, 160), 1.8, 'fer_noir', 5); L.cyl((64, -12, 118), (64, -12, 162), 11, 'fonte', 10)
-for k_ in range(9): L.boite(-62+k_*10, -52+k_*10, -38+(k_*7) % 20, -26+(k_*7) % 20, 96, 106+(k_*5) % 9, 'suie')
+for k_ in range(7): L.boite(-62+k_*13, -52+k_*10, -38+(k_*7) % 20, -26+(k_*7) % 20, 96, 106+(k_*5) % 9, 'bitume')
 L.col(-82, 42, -44, 0, 0, 100); L.fin()
 L = Lot('Porte_cendres', MBd)
 L.boite(264, 344, -7, 2, 24, 112, 'fonte'); L.boite(274, 334, -10, -6, 34, 102, 'fer_noir')
@@ -457,7 +470,7 @@ mur(pan((-632, 912, 0)), 608, 540, [], 'brique', 30, pas=380.)
 L = Lot('Tas_rubans')                                            # rubans de laiton sous le rabot, pesés au creuset
 for i in range(3):
     x = -250+i*90; L.boite(x-34, x+34, 1780, 1860, 0, 48, 'tole_rouillee'); L.boite(x-36, x+36, 1778, 1862, 46, 52, 'fer_noir'); L.col(x-36, x+36, 1778, 1862, 0, 52)
-    for k in range(18):
+    for k in range(13):
         a = rng.uniform(0, 6.3); c = V3((x+rng.uniform(-26, 26), 1820+rng.uniform(-30, 30), 50+rng.uniform(0, 14)))
         L.tube([c, c+V3((math.cos(a)*9, math.sin(a)*9, 4)), c+V3((math.cos(a+1.6)*11, math.sin(a+1.6)*11, -2))], 1.1, 'laiton' if k % 3 else 'cuivre', 4)
 L.fin()
@@ -517,7 +530,7 @@ def graveuse(px, y):
     L.cyl((px-74, y+18, 70), (px-74, y+44, 70), 17, 'cuivre', 14); L.boite(px-86, px-62, y+20, y+42, 84, 98, 'fonte'); L.tube([(px-74, y+44, 70), (px-74, y+56, 60), (px-30, y+56, 4), (px+40, y+60, 4)], 1.6, 'bitume', 5)
     L.col(px-158, px+44, y-44, y+48, 0, 134); L.fin()
     ch = Lot('Graveuse_chaine'); ch.fin()
-    chaine([V3((px-120, y+31, 134+6.2)), V3((px-30, y+31, 134+6.2)), V3((px-23.8, y+31, 134)), V3((px-30, y+31, 134-6.2)), V3((px-120, y+31, 134-6.2)), V3((px-126.2, y+31, 134))], 3.4, 1.6)
+    chaine([V3((px-120, y+31, 134+6.2)), V3((px-30, y+31, 134+6.2)), V3((px-23.8, y+31, 134)), V3((px-30, y+31, 134-6.2)), V3((px-120, y+31, 134-6.2)), V3((px-126.2, y+31, 134))], 5.4, 1.8)
     M_ = Lot('Maitresse_atelier'); came_plate(M_, (px-120, y-4, 134), 8, 6, 4, 'bronze', a0=math.pi/2, n=24)
     M_.cyl((px-120, y-8, 134), (px-120, y+34, 134), 2.4, 'acier_poli', 8); M_.rev([(6, -2), (6, 2)], (px-120, y+31, 134), UY, 'acier', 12); M_.rev([(4.5, -5), (3, 0)], (px-120, y-6, 134), UY, 'laiton', 10)
     anime(M_.fin(), I, (px-120, y-4, 134), (0, 1, 0), 'tourne', .055, nom='maitresse_atelier')
@@ -579,9 +592,9 @@ for x in (-150, -20): L.boite(x-5, x+5, 950, 962, 18, 206, 'fonte'); L.boite(x-2
 L.barreau((-156, 956, 206), (-14, 956, 206), 9, 9, 'fer_noir'); L.boite(-160, -10, 954, 962, 150, 172, 'fonte')
 L.fin()
 D0 = base3((-116, 944, 161), UX, -UY)
-roue('Demo_36', .8, 36, 5, D0, 'laiton', .06, trou=4, bras=5, moyeu=6, jante=4)
-D1, ph = engrener(D0, .8, 36, 24, math.radians(8), 0.)
-roue('Demo_24', .8, 24, 5, D1@Matrix.Rotation(ph, 4, 'Z'), 'cuivre', -.09, trou=3, bras=4, moyeu=4, jante=3)
+roue('Demo_30', .8, 30, 5, D0, 'laiton', .06, trou=4, bras=5, moyeu=6, jante=4)
+D1, ph = engrener(D0, .8, 30, 20, math.radians(8), 0.)
+roue('Demo_20', .8, 20, 5, D1@Matrix.Rotation(ph, 4, 'Z'), 'cuivre', -.09, trou=3, bras=4, moyeu=4, jante=3)
 L = Lot('Axes_demo')
 for M_ in (D0, D1): p = M_.translation; L.cyl((p.x, 940, p.z), (p.x, 956, p.z), 2, 'acier_poli', 8)
 L.fin()

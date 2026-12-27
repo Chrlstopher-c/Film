@@ -97,11 +97,12 @@ for s in (1, -1):
 
 # cendre damée : elle remplit l'entrevoie et l'accotement, avale les pavés, garde les ornières gelées
 def trace(x, y):
-    """axe de l'ornière la plus proche, mesuré depuis l'axe de la rue"""
-    e = bout(x); return RAIL1+45+4.5*e*math.sin(x*.014+(2 if y > 0 else 0)) if abs(y) > RAIL1 else 19.+5*e*math.sin(x*.012+(1.3 if y > 0 else 4))
+    """axe de la trace de roue la plus proche, mesuré depuis l'axe de la rue : elle serpente, sinon elle se lit comme un rail"""
+    e = bout(x); return RAIL1+45+11*e*math.sin(x*.0093+(2 if y > 0 else 0)) if abs(y) > RAIL1 else 19.+9*e*math.sin(x*.0081+(1.3 if y > 0 else 4))
 def relief(x, y):
-    a = abs(y); e = bout(x); n = float(fbm(np.array([[x*.016, y*.05, 3.1]]), 3, 5)[0]); d = a-trace(x, y); z = prof(y)-.55+n*1.3*e
-    cr = 4.+1.9*e*float(bruit(np.array([[x*.017, 9.3 if y > 0 else 4.7, .4]]), 8)[0]); z += (.38+.62*e)*(-cr*math.exp(-(d/7.5)**4)+(1.1*math.exp(-((d-12)/4)**2)+.8*math.exp(-((d+12)/4)**2))*(.8+.8*e*n))    # l'ornière se comble au raccord : même cote que le carrefour
+    a = abs(y); e = bout(x); n = float(fbm(np.array([[x*.016, y*.05, 3.1]]), 3, 5)[0]); d = a-trace(x, y); z = prof(y)-.55+n*1.5*e
+    # trace large et peu profonde, comblée par plaques ; au raccord elle reste à la même cote que chez le voisin
+    cr = 1.7+e*(max(0., 1.7+7*float(bruit(np.array([[x*.012, 9.3 if y > 0 else 4.7, .4 if a > RAIL1 else 2.6]]), 8)[0]-.5))-1.7); z += -cr*math.exp(-(d/11.)**2)+.18*cr*math.exp(-((abs(d)-18)/6.)**2)
     if a > RAIL1 and a > 258: z = prof(AUGE0-4)-.05
     if abs(a-RAIL1) < .1 or abs(a-RAIL0) < .1: z = -1.5
     q = math.hypot(x-EGOUT[0], y-EGOUT[1]); return min(z, -.9-.02*max(0, 45-q)) if q < 52 else z
@@ -162,7 +163,7 @@ for s in (1, -1):
         mat = ('plaque_sol', .35 if i in (0, 6) else (.1, .35, .6)[(i*2+(s > 0)) % 3]); q = rect(x0+.4, x1-.4, *sorted((s*(Y2+.6), s*Y3))); dalle(T, mat, q, 0 if i in (0, 6) else rg.normal(0, .12), .5, uv=(0, 0))
         T.rivets([(x, s*y, .02) for x, y in ((x0+7, Y2+6), (x1-7, Y3-7))], UZ, 1.6, 'acier', True)
 # bouches à clé : chapeau de laiton, carré de manoeuvre ; ce qu'on touche se voit
-for x, y, m in ((-150, 322, 'laiton'), (-205, -331, 'laiton_mat'), (405, -326, 'laiton')):
+for x, y, m in ((-150, 322, 'laiton_mat'), (-205, -331, 'fonte'), (405, -326, 'fonte')):
     T.rev([(9.5, -.6), (9.2, .35), (7.2, .4)], (x, y, 0), UZ, 'fonte', 6, False); T.rev([(6.95, -.6), (6.5, .75), (2.6, .85), (2.3, .25)], (x, y, 0), UZ, m, 6, False); T.add('trou', [(x+a*2., y+b*2., .5) for a, b in ((-1,-1), (1,-1), (1,1), (-1,1))], [(0,1,2,3)])
 T.fin()
 
@@ -227,7 +228,7 @@ G.fin()
 D = Lot('Reprises'); dalle(D, ('bitume', .8), BITUME, .35, 2.2, 1.9)
 a, b, c, d = TOLE; dalle(D, ('plaque_sol', .55), rect(a, b, c, d), prof(225)+.75, .4, 1.4, (0, .042), uv=(.3, .2)); D.rivets([(x, y, prof(225)+.78+(y+225)*.042) for x in (a+6, (a+b)/2, b-6) for y in (c+5, d-5)], UZ, 1.8, 'acier', True)
 D.boite(-13, 13, -2, 2, 0, 1., 'fer_noir', '-z', Matrix.Translation((150, -(AUGE1+5.6), .5)));  D.rivets([(150+u, -(AUGE1+5.6), 1.5) for u in (-10, 10)], UZ, 1.5, 'acier', True)   # crampon d'une bordure déplacée
-for i in range(9):                                               # gaillettes tombées des tenders et des porteurs
+for i in range(4):                                               # gaillettes tombées des tenders et des porteurs
     y = rg.choice((-1, 1))*rg.choice((rg.uniform(34, 57), rg.uniform(203, 262))); x = rg.uniform(-540, 540); r = rg.uniform(1.2, 2.9); q = rg.uniform(.7, 1.25, 5)*r; t = rg.uniform(0, 6); z = max(relief(x, y), prof(y)-.5 if abs(y) > RAIL1 else -1.2)
     D.add('charbon', [(x+q[k]*math.cos(t+k*1.571), y+q[k]*math.sin(t+k*1.571), z+r*.25*(k % 2)-.4) for k in range(4)]+[(x+.2*r, y, z+q[4]*.9)], [(k, (k+1) % 4, 4) for k in range(4)])
 D.fin()
@@ -236,8 +237,11 @@ def gel(x0, x1, y0, y1, z, su=.15, p=55.):
     """flaque gelée en fuseau ; lé de zinc sans joint : gris bleu, rayé en long par les roues"""
     u = lambda y: .18+(y-y0)*.011; m = (y0+y1)/2; P = [(x0, m), (x0+p, y0), (x1-p, y0), (x1, m), (x1-p, y1), (x0+p, y1)]
     E.add(('zinc', su), [(x, y, z) for x, y in P], [tuple(range(6))], [(u(y), x*.01) for x, y in P])
-for x0, x1, s in ((-540, -170, 1), (-90, 150, 1), (230, 540, 1), (-250, 170, -1), (300, 540, -1)): y = s*(RAIL1+45); gel(x0, x1, y-15, y+15, prof(y)-2.3)
-for x0, x1, s in ((-150, 90, 1), (180, 520, 1), (-170, 200, -1), (330, 540, -1)): gel(x0, x1, s*19-13, s*19+13, -2.4)
+def flaque(x, y, lg, la):
+    n = 8; Q = [(x+lg*r*math.cos(t), y+la*r*math.sin(t)) for t, r in zip(np.linspace(0, 2*math.pi, n+1)[:-1], rg.uniform(.5, 1.25, n))]
+    E.add(('zinc', .85), [(x, y, relief(x, y)+.5)]+[(u, v, relief(u, v)+.3) for u, v in Q], [(0, 1+i, 1+(i+1) % n) for i in range(n)], [(.18+abs(v)*.011, u*.01) for u, v in [(x, y)]+Q])
+for x, side, lg, la in ((-430, 1, 52, 11), (318, 1, 74, 13), (-175, -1, 40, 10), (447, -1, 58, 12)): flaque(x, trace(x, side*250)*side, lg, la)
+for x, side, lg, la in ((60, 1, 44, 8), (-90, -1, 36, 9), (246, -1, 48, 8)): flaque(x, trace(x, side*20)*side, lg, la)
 gel(-406, -30, AUGE0, AUGE1, -23.5, .4, 4.); gel(4, 228, -AUGE1, -AUGE0, -23.5, .4, 4.)
 E.fin()
 

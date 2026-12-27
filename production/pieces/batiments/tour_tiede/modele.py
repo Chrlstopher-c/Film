@@ -894,4 +894,4 @@ for _ in range(36):
 L.fin()
 depot(-430, -330, 66, 120, .2, 7, 'neige', 3); depot(190, 420, 1112, 1128, .2, 5, 'cendre', 2)
 
-exporter(dict(titre='La tour tiède', resume='Réfrigérant des bains, douze gradins de pluie, trente niches d\'insolvables et la pile du rail aérien', fiche='docs/ville/interieurs/tour-tiede.md'), taille=(880, 1280, 2680), tolerer=('Graduation', 'Filament', 'Ampoule', 'Applique_verre_ambre', 'Applique_lampe'))
+exporter(dict(titre='La tour tiède', resume='Réfrigérant des bains, douze gradins de pluie, trente niches d\'insolvables et la pile du rail aérien', fiche='docs/ville/interieurs/tour-tiede.md'), taille=(880, 1280, 2680), tolerer=('Graduation', 'Filament', 'Ampoule', 'Applique_verre_ambre', 'Applique_lampe', 'Texte'))   # Texte : lettres peintes à plat à 0,5 mm de la tôle, que le contrôle (recoupement de triangles) ne voit pas toucher

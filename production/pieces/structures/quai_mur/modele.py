@@ -355,8 +355,9 @@ def lese(mat, y, z0, dz0, z1, dz1, pas=44.):
     """bande irrégulière contre le mur : la marque que l'eau laisse en montant et en baissant"""
     xs_ = np.linspace(-X, X, int(2*X/pas)+1); n = len(xs_); b = z0+rg.normal(0, dz0, n); h = z1+rg.normal(0, dz1, n); b[[0, -1]] = z0; h[[0, -1]] = z1
     Gl.add(mat, [(x, y, v) for x, v in zip(xs_, b)]+[(x, y, v) for x, v in zip(xs_, h)], [(i, i+1, n+i+1, n+i) for i in range(n-1)], [(x*.01, v*.01) for x, v in zip(xs_, b)]+[(x*.01, v*.01) for x, v in zip(xs_, h)])
-lese(('bitume', .9), -691.9, -172, 3, -134, 9, 70.)     # suie et huile du canal
-lese(('beton', .0), -692.6, -163, 2, -143, 5.5, 60.)    # bourrelet de glace à la flottaison
+lese(('bitume', .9), -691.9, -148, 2, -112, 9, 70.)     # suie et huile du canal
+lese(('email_blanc', .7), -706.5, -167, 2, -146, 4, 60.)    # bourrelet de glace à la flottaison
+Gl.boite(-X, X, -706.5, -700, -160, -156, ('email_blanc', .5), '+y-x+x')
 for x, w, s_, h in ((-985, 36, 22, -38), (-505, 30, 16, -92), (330, 40, 26, -36), (830, 30, 18, -70), (1115, 24, 12, -96)):
     Gl.boite(x-w-5, x+w+5, -697-s_, -690, -166, -148, ('beton', .0), '+y')
 for x0, z, n in ((-862, -36, 5), (-640, -149, 6), (347, -36, 4), (900, -140, 5), (-1040, -20, 6), (610, -20, 5), (-240, -20, 4), (1150, -20, 4)):   # glaçons aux gargouilles et sous le nez

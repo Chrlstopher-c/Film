@@ -33,16 +33,17 @@ fenetre(F0, vitrine_b, (3, 4), graine=5, fond=False, usure=.05, allumee=0, ridea
 bow = dict(x=100, z=430, l=180, h=225)
 e1 = arc_baie(250, 470, 76, 150)
 e2 = [arc_baie(100, 725, 150, 185), arc_baie(250, 735, 72, 160)]
-res = [baie(x, z, 112, 150, 'arc', fleche=12) for z in (985, 1255, 1520) for x in (15, 205)]
+res = [baie(x, z, 112, 150, 'arc', fleche=12) for z in (1255, 1520) for x in (15, 205)]
 mur(F1, 600, 1380, [e1]+e2+res, z=380, suie=.15, chants='gd')
 bow_window(F1, bow['x'], bow['z'], l=bow['l'], h=bow['h'], sail=62, graine=9, allumee=1., mat='fonte')
 fenetre(F1, e1, (2, 4), graine=11, allumee=.2); [fenetre(F1, b, (4 if b['l'] > 100 else 2, 4), graine=12+i, allumee=(.9 if i == 0 else 0)) for i, b in enumerate(e2)]
 for i, b in enumerate(res):
-    ouv = (0., .0, 1., 0., .0, .93)[i]
+    ouv = (1., 0., 0., .93)[i]
     if ouv > .5: fenetre(F1, b, (3, 4), graine=30+i, allumee=.5, retrait=14)
     else: L = Lot('Fond_reserve', F1); L.boite(b['x']-56, b['x']+56, 18, 19, b['z'], b['z']+150, 'trou', '+y'); L.fin()
     volets(F1, b, ouv, 'tole' if i % 3 else 'tole_rouillee', graine=i+2)
-rapiecage(F1, -40, 1150, 96, 58, 'tole_rouillee', graine=3); rapiecage(F1, 120, 700, 80, 46, 'tole', graine=8)
+encorbellement(F1, 45, 965, l=300, h=228, sail=105, baies='OFO', mat='tole_rouillee', graine=14, allumee=.8, detail=0)   # réserve rapportée, en porte-à-faux
+rapiecage(F1, 120, 700, 80, 46, 'tole', graine=8)
 # corbeaux sous le surplomb
 L = Lot('Corbeaux', F1)
 for x in (-296, -178, -36, 140, 296):
@@ -74,7 +75,7 @@ with pris(roue_p):
         a = k*math.pi/4+.11
         for y in (24, 96): L.barreau(W(473.5, a-.035, y), W(473.5, a+.035, y), 13, 1.6, 'tole_rouillee' if k in (2, 5) else 'tole', UY)
     L.rev([(14, -44), (40, -40), (40, -30), (20, -26), (20, 30), (44, 34), (44, 46), (15, 50)], (CX, 60, CZ), UY, 'fonte', 20)
-    L.cyl((CX, -14, CZ), (CX, 150, CZ), 12.5, 'acier_poli', 14)
+    L.cyl((CX, -30, CZ), (CX, 150, CZ), 12.5, 'acier_poli', 14)
     for k in range(16):                             # tirants croisés, tendeurs à mi-course
         a = 2*math.pi*k/16
         for yh, yr, d, r0 in ((26, 90, .2, 36), (96, 30, -.2, 40)):
@@ -104,7 +105,7 @@ def doigt(L, p, lg, mat, pli=0.):
     for u in (b, c): L.rev([(3., -1.2), (3., 1.2)], u, UY, 'bronze', 5)
     L.cyl(d+V3((0, 0, 1)), d+V3((0, 0, -3)), 1.6, 'acier_poli', 4, True, .3)
 def avant_bras(L, o, j):
-    mc = ('tole', 'peinture_verte', 'fer_noir', 'cuivre', 'peinture_noire', 'tole_rouillee', 'peinture_bleue')[j % 7]; s = 1. if j % 2 else -1.; lg = 34+rg.uniform(-4, 7)
+    mc = ('fer_blanc', 'peinture_rouge', 'peinture_creme', 'cuivre', 'peinture_verte', 'laiton', 'peinture_bleue')[j % 7]; s = 1. if j % 2 else -1.; lg = 34+rg.uniform(-4, 7)
     L.rev([(10, 0), (11.5, -3), (11.5, -6), (8, -8)][::-1], o+V3((0, 0, -0)), UZ, 'laiton_mat', 10)
     z = o.z-8; e = V3((o.x, o.y, z-lg))
     L.cyl((o.x, o.y, z), e, 7.4, mc, 8, True, 5.2); L.cyl((o.x+s*8, o.y, z-3), (e.x+s*6.5, e.y, e.z+3), 1.7, 'acier_poli', 6); L.cyl((o.x-s*7.6, o.y, z-2), (o.x-s*7.6, o.y, z-lg*.55), 3.1, 'laiton_mat', 7)
@@ -124,7 +125,7 @@ def optique(L, o, j):
     L.rev([(r*.75, -12), (r, -9), (r, 4), (r*1.18, 6), (r*1.18, 11), (r*.9, 11.5)], c, -UY, mc, 10); L.rev([(r*.92, 10.4), (.2, 13)], c, -UY, 'verre_ambre', 10, False); L.rev([(r*.32, 12.4), (r*.3, 12.6), (.1, 12.6)], c, -UY, 'trou', 8, False)
     L.cyl(c+V3((0, 0, -r+3)), c+V3((3, 4, -r-16)), 1.2, 'mailles', 5); L.rev([(3, -3), (3, 3)], c+V3((3, 4, -r-18)), UZ, 'cuivre', 8)
 def caisse(L, o, j):
-    w, h, d = 17+rg.uniform(-3, 5), 30+rg.uniform(-4, 14), 17.; mc = ('tole', 'peinture_rouge', 'tole_rouillee', 'peinture_creme', 'fer_blanc')[j % 5]; top = o.z-19
+    w, h, d = 17+rg.uniform(-3, 5), 30+rg.uniform(-4, 14), 17.; mc = ('peinture_creme', 'peinture_rouge', 'fer_blanc', 'peinture_verte', 'cuivre')[j % 5]; top = o.z-19
     L.tube([V3((o.x-w*.75, o.y, top)), o+V3((0, 0, -3)), V3((o.x+w*.75, o.y, top))], 1., 'fer_noir', 5)
     L.boite(o.x-w, o.x+w, o.y-d, o.y+d, top-h, top, mc)
     for x in (o.x-w*.55, o.x+w*.55): L.boite(x-2.2, x+2.2, o.y-d-1, o.y+d+1, top-h-1, top+1, 'mailles')
@@ -134,23 +135,23 @@ types = [avant_bras, chapelet, optique, avant_bras, caisse, avant_bras, chapelet
 gages = []
 for k in range(44):
     a0 = math.pi/2-2*math.pi*k/44; P = W(473, a0, 60.); gp = pivot(f'gage_{k+1}', P, roue_p); gages.append(gp)
+    C = Lot(f'Clou_{k+1}')
+    C.cyl((P.x, -6, P.z), (P.x, 95, P.z), 2.1, 'acier', 6); C.rev([(3.8, 0), (3.8, 2.6)], (P.x, 93.6, P.z), UY, 'bronze', 7)
+    yg = 8. if k % 2 else 26.                        # en quinconce : deux voisins ne se traversent pas sur les flancs
+    o = V3((P.x, 60, P.z-2)); C.rev([(7.4, -3), (7.4, 3)], (P.x, yg, P.z), UY, 'fer_noir', 8)
+    C.boite(P.x-14, P.x+14, -7.6, -5.6, P.z-9, P.z+9, 'fer_blanc')          # plaque de fer-blanc au numéro
     L = Lot(f'Gage_{k+1}')
-    L.cyl((P.x, 20, P.z), (P.x, 95, P.z), 2.1, 'acier', 6); L.rev([(3.8, 0), (3.8, 2.6)], (P.x, 93.6, P.z), UY, 'bronze', 7)
-    o = V3((P.x, 60, P.z-2)); L.rev([(3.4, -2.6), (3.4, 2.6)], (P.x, 60, P.z), UY, 'fer_noir', 8)
     if k == 16:                                      # le clou 17 : la main de série III, doigts graissés
         L.cyl(o, o+V3((0, 0, -12)), 1., 'acier', 5); L.boite(o.x-11, o.x+11, o.y-5, o.y+5, o.z-34, o.z-11, 'peinture_rouge'); L.rev([(6, 0), (6, 2.5)], (o.x, o.y-5, o.z-22), -UY, 'laiton', 10)
         for i, dx in enumerate((-8, -2.6, 2.8, 8.2)): doigt(L, (o.x+dx, o.y, o.z-34), 25-abs(i-1.5)*3, 'acier_poli', (i-1.5)*1.2)
         doigt(L, (o.x-12, o.y-3, o.z-24), 16, 'acier_poli', -2.5)
     else: types[(k*5+k//9) % len(types)](L, o, k)
-    L.cyl((P.x, 20, P.z), (P.x, 17, P.z-9), .5, 'acier', 4, False)          # plaque de fer-blanc au numéro
-    L.boite(P.x-8, P.x+8, 16, 17.2, P.z-19, P.z-8, 'fer_blanc'); L.cyl((P.x+6, 16.6, P.z-19), (P.x+7, 16.6, P.z-23), 1, 'zinc', 5)
-    for d_ in L.d.values():                          # gages grossis pour se lire depuis le quai d'en face
+    for d_ in L.d.values():                          # gages grossis et avancés devant la jante : on les compte du quai d'en face
         for V_ in d_[0]:
-            bas_ = V_[:, 2] < P.z-4
-            V_[bas_, 0] = P.x+(V_[bas_, 0]-P.x)*1.2; V_[bas_, 2] = P.z-4+(V_[bas_, 2]-P.z+4)*1.18
-    Os = L.fin(); Os.append(texte(str(k+1), base3((P.x, 15.8, P.z-13.5), (1, 0, 0), (0, -1, 0)), 8.6, 'encre', 0.)); Os[-1].data.resolution_u = 1
+            V_[:, 0] = P.x+(V_[:, 0]-P.x)*1.6; V_[:, 2] = P.z+(V_[:, 2]-P.z)*1.34; V_[:, 1] += yg-60
+    Os = C.fin()+L.fin(); Os.append(texte(str(k+1), base3((P.x, -8, P.z), (1, 0, 0), (0, -1, 0)), 14., 'encre', 0.)); Os[-1].data.resolution_u = 1
     attacher(Os, gp)
-    ancre('accroche', (P.x, 18, P.z), (0, -1, 0), parent=gp, clou=k+1)
+    ancre('accroche', (P.x, -6, P.z), (0, -1, 0), parent=gp, clou=k+1)
 
 # ---- le cadran : badigeon clair derrière le cercle des clous, pour que chaque gage se découpe
 L = Lot('Cadran_badigeon'); n = 60; aa = np.linspace(math.radians(-36), math.radians(216), n)
@@ -169,18 +170,18 @@ def palier(y, pied=None):
     L.rev([(24, -9), (26, -5), (26, 5), (24, 9)], (CX, y, CZ), UY, 'bronze', 16); L.boite(CX-34, CX+34, y-9, y+9, CZ-27, CZ-17, 'fonte')
     for s in (-1, 1): L.boulon((CX+s*27, y-4, CZ-17), UZ, 3, 'acier')
     graisseur((CX, y, CZ+26), UZ, 1.6)
-palier(116); palier(-4)
+palier(116); palier(-20)
 L.boite(CX-20, CX+20, 110, 127, 644, CZ-26, 'fonte')
 for s in (-1, 1): L.prisme([(CX+s*24, 645), (CX+s*96, 645), (CX+s*24, CZ-16)][::s], 6, 'fonte', Matrix.Translation((0, 122, 0))@Matrix.Rotation(math.pi/2, 4, 'X'), True)
 # chevalet avant : une jambe au quai, une sur la colonne du canal
 for (bx, bz) in ((-66, 0), (706, 362)):
-    a = V3((CX+(-22 if bx < CX else 22), -4, CZ-18)); b = V3((bx, -4, bz+14))
+    a = V3((CX+(-22 if bx < CX else 22), -20, CZ-18)); b = V3((bx, -20, bz+14))
     L.barreau(a, b, 20, 12, 'fonte', UY); L.barreau(a+V3((0, -7, 0)), b+V3((0, -7, 0)), 7, 3, 'fer_noir', UY)
     L.rivets([a.lerp(b, t)+V3((0, -8.6, 0)) for t in np.linspace(.04, .96, 17)], (0, -1, 0), 2.2, 'bronze', True)
-    L.boite(bx-26, bx+26, -18, 12, bz, bz+16, 'fonte'); [L.boulon((bx+s*19, -11, bz+16), UZ, 3, 'acier') for s in (-1, 1)]
-L.boite(-112, -20, -20, 20, -1, 10, 'pierre')
+    L.boite(bx-26, bx+26, -34, -4, bz, bz+16, 'fonte'); [L.boulon((bx+s*19, -27, bz+16), UZ, 3, 'acier') for s in (-1, 1)]
+L.boite(-112, -20, -36, 8, -1, 10, 'pierre')
 L.fin()
-boite_col((-66, -4, 60), (34, 22, 120)); boite_col((-40, -4, 160), (34, 22, 90))
+boite_col((-66, -20, 60), (34, 22, 120)); boite_col((-40, -20, 160), (34, 22, 90))
 
 # ---- demi-cercle de verre et de fonte, voûte de zinc jusqu'au mur
 def arc(r, y, n=40, a0=0., a1=math.pi): return [W(r, a, y) for a in np.linspace(a0, a1, n)]
@@ -467,6 +468,46 @@ for i, x in enumerate((-350, 0, 350)): fenetre(GC, arc_baie(x, 560, 90, 150), (2
 L = Lot('Entraits'); [L.boite(-750, 140, y-4, y+4, 978, 990, 'fer_noir') for y in (806, 1203, 1594)]; L.boite(-82, -74, 1566, 1576, 882, 984, 'fer_noir'); L.fin()
 sheds(-760, 150, 760, 1940, 879, n=3, h=200, allumee=.5, graine=4)
 bouche_purge(AE, 260, 22, debit=.8)
+
+# ================================================================ 9. LE BRAS JAMAIS RACHETÉ : potence sur le canal, l'enseigne sans lettres
+BX, BY = 1105., 150.
+poutre_i((850, BY, 1205), (BX+40, BY, 1205), 30, 18, rivets_pas=44)
+L = Lot('Potence_bras')
+L.barreau((860, BY, 1040), (BX-30, BY, 1203), 16, 10, 'fonte', UY); L.barreau((860, BY, 1350), (BX+20, BY, 1236), 4, 4, 'acier', UY)
+for z in (1040, 1205, 1350): L.boite(852, 870, BY-20, BY+20, z-16, z+16, 'fonte')
+L.cyl((BX, BY, 1205), (BX, BY, 1135), 3.5, 'acier', 7); L.rev([(17, -5), (12, 0), (17, 5)], (BX, BY, 1192), UY, 'fonte', 12)
+# épaule, bras, coude, avant-bras, main ouverte : 4,4 m de membre de colosse
+L.rev([(16, 0), (52, -8), (56, -30), (44, -40)], (BX, BY, 1140), UZ, 'laiton_mat', 14)
+L.cyl((BX, BY, 1102), (BX+22, BY, 955), 38, 'peinture_rouge', 12, True, 30)
+for t in (.25, .75): q = V3((BX, BY, 1102)).lerp(V3((BX+22, BY, 955)), t); L.rev([(39-t*8, -6), (39-t*8, 6)], q, UZ, 'fer_noir', 14)
+E = V3((BX+24, BY, 935)); L.rev([(40, -30), (44, -20), (44, 20), (40, 30)], E, UY, 'fonte', 16); L.rev([(22, -36), (22, 36)], E, UY, 'bronze', 12); L.rivets([E+V3((31*math.cos(a), -31, 31*math.sin(a))) for a in np.arange(8)*math.pi/4], (0, -1, 0), 4.5, 'acier_poli', True)
+W_ = V3((BX-6, BY, 785)); L.cyl(E+V3((-4, 0, -20)), W_, 33, 'tole', 12, True, 19)
+L.cyl(E+V3((40, -6, 16)), W_+V3((22, -6, 26)), 6.5, 'acier_poli', 8); L.cyl(E+V3((34, -6, 6)), E.lerp(W_, .55)+V3((33, -6, 0)), 11, 'laiton', 10)
+L.rev([(25, -9), (25, 9)], W_, UZ, 'fer_noir', 14); L.boite(W_.x-38, W_.x+38, BY-17, BY+17, W_.z-70, W_.z-10, 'peinture_rouge')
+for i, dx in enumerate((-28, -9, 10, 29)):
+    a = V3((W_.x+dx, BY, W_.z-70)); e = (i-1.5)*13.
+    b = a+V3((e*.8, 0, -46)); c = b+V3((e*.7, -10, -36)); d = c+V3((e*.4, -18, -24))
+    for u, v, r in ((a, b, 9), (b, c, 7.6), (c, d, 6)): L.cyl(u, v, r, 'laiton_mat', 7); L.rev([(r+2.5, -6), (r+2.5, 6)], u, UY, 'fer_noir', 8)
+a = V3((W_.x-36, BY-6, W_.z-30)); b = a+V3((-36, 0, -18)); c = b+V3((-10, -8, -42))
+for u, v, r in ((a, b, 11), (b, c, 8.5)): L.cyl(u, v, r, 'laiton_mat', 7); L.rev([(r+3, -7), (r+3, 7)], u, UY, 'fer_noir', 8)
+L.boite(BX-38, BX+54, BY-50, BY-46, 862, 900, 'fer_blanc'); L.cyl((BX+8, BY-46, 896), (BX+10, BY-26, 935), 1.2, 'acier', 5)
+for d_ in L.d.values():                              # membre de colosse : un quart plus grand que nature
+    for V_ in d_[0]:
+        bas_ = V_[:, 2] < 1138
+        V_[bas_] = np.array((BX, BY, 1138.))+(V_[bas_]-np.array((BX, BY, 1138.)))*1.22
+L.fin()
+texte('ÉCHU', base3((BX+10, BY-61.8, 824.5), (1, 0, 0), (0, -1, 0)), 33., 'encre', 0.)
+q = V3((930, BY-50, 1190)); L = Lot('Reflecteur_bras'); L.barreau((930, BY-7, 1208), q, 3, 3, 'fer_noir', UY); d_ = (V3((BX, BY, 900))-q).normalized(); L.rev([(4, -6), (12, 0), (18, 9), (16.6, 9.4), (3, -4)], q, d_, 'peinture_verte', 10, False); L.cyl(q, q+d_*10, 4.5, 'lampe', 7); L.fin()
+lampe(q+d_*18, puissance=220, portee=8, d=tuple(d_), angle=80, groupe='signal')
+# deux projecteurs au ras du quai : les gages du bas se lisent la nuit
+L = Lot('Lisse_basse'); L.boite(-28, 296, -44, -36, -1, 5, 'fonte'); L.fin()
+for x in (40, 236):
+    L = Lot('Projecteur_quai'); q = V3((x, -16, 22)); d_ = V3((.15, .25, 1)).normalized()
+    L.boite(x-9, x+9, -42, -8, -1, 8, 'fonte'); L.cyl((x, -16, 6), q, 4, 'fonte', 8); L.rev([(8, -6), (15, 8), (16.5, 14), (14.6, 14), (6, -2)], q, d_, 'laiton_mat', 12, False); L.cyl(q, q+d_*11, 6, 'lampe', 8); L.fin()
+    lampe(q+d_*22, puissance=170, portee=8, d=(.1, .2, 1.), angle=100, groupe='signal')
+# au dos de l'aile : la gaine qui tire l'air des réserves, et deux reprises de tôle
+gaine_saillie(RA, -150, 250, 940, l=100, sail=80, graine=4, detail=0)
+rapiecage(RA, 150, 330, 150, 80, 'tole_rouillee', graine=21); rapiecage(RA, 285, 720, 90, 120, 'tole', graine=22)
 
 # ================================================================ cycles : un clou toutes les 40 s, le volet
 PAS_A = 360./44

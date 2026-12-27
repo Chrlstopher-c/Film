@@ -64,12 +64,12 @@ def zsol(x, y):
     return float(max(a+(b-a)*u+(c-b)*v if v <= u else a+(c-d)*u+(d-a)*v, a+(b-a)*u+(d-a)*v if u+v <= 1 else c+(d-c)*(1-u)+(b-c)*(1-v)))
 V = [(x, y, ZG[i, j]) for i, x in enumerate(xs) for j, y in enumerate(ys)]; m = len(ys)
 for j in range(m-1):
-    ym = (ys[j]+ys[j+1])/2; su = .6 if ym > RIG-20 or ym < CH+25 else .3
+    ym = (ys[j]+ys[j+1])/2; su = .55 if ym > RIG-20 or ym < CH+25 else .12
     C.add(('cendre', su), V, [(i*m+j, i*m+m+j, i*m+m+j+1, i*m+j+1) for i in range(len(xs)-1)], [(x*.01, y*.01) for x, y, z in V])
 C.fin()
 
 # ================ 2. PAVÉS DE BASALTE à six pans, 250 entre plats : ce qui reste du pavage, par nappes
-P = Lot('Pave'); PU = Lot('Pave_use'); R = 13.87-.55; W = 12.25
+P = Lot('Pave'); PU = Lot('Pave_use'); R = 13.87-.8; W = 12.
 HEX = [(0, -R), (W, -R/2), (W, R/2), (0, R), (-W, R/2), (-W, -R/2)]
 REPRISE = (-108., 4., 154., 240.)                                # tranchée refermée : pavés plus noirs, plus serrés
 TROUS = [(REGARD[0], REGARD[1], 40)]
@@ -78,7 +78,8 @@ def pose(L, x, y, mat, bombe, dz, t, uv0, jit):
     z0 = zsol(x, y)+dz; h = lambda a, b: z0+a*t[0]+b*t[1]; uv = lambda a, b: (uv0[0]+a*.011, uv0[1]+b*.011)
     V = [(x+a, y+b, max(h(a, b), zsol(x+a, y+b)-(.9 if dz < 0 else .2))) for a, b in S]
     if bombe: L.add(mat, V+[(x, y, max(v[2] for v in V)+1.1)], [(i, (i+1) % 6, 6) for i in range(6)], [uv(a, b) for a, b in S]+[uv(0, 0)])
-    else: L.add(mat, V, [(0, 1, 2, 3), (0, 3, 4, 5)], [uv(a, b) for a, b in S])
+    else:                                                        # dos d'âne : les deux moitiés accrochent le jour différemment
+        V[0] = (V[0][0], V[0][1], V[0][2]+.7); V[3] = (V[3][0], V[3][1], V[3][2]+.7); L.add(mat, V, [(0, 1, 2, 3), (0, 3, 4, 5)], [uv(a, b) for a, b in S])
 nrow = int((RIG-4-(CH+15))/(1.5*R+1.))
 for j in range(nrow+1):
     y = CH+15+j*(1.5*R+1.); pair = j % 2 == 0
@@ -88,30 +89,26 @@ for j in range(nrow+1):
         # plaques où la cendre a tout repris (périodiques) ; aux rives le bord s'effrange
         masque = per(x, y*1.3, .0062, 11.4, 3)+.5*per(x, y, .028, 3.3, 2)
         rive = max(0., (CH+70-y)/70, (y-(RIG-75))/75)
-        if not neuf and masque < -.11+.34*rive: continue
+        if not neuf and masque < -.075+.34*rive: continue
         if any(math.hypot(x-a, y-b) < r for a, b, r in TROUS): continue
         if not neuf and rg.random() < .025: continue              # pavé arraché
-        jit = rg.normal(0, .3, (6, 2)); uv0 = rg.uniform(0, 3, 2); t = rg.normal(0, .034, 2)
+        jit = rg.normal(0, .3, (6, 2)); uv0 = rg.uniform(0, 3, 2); t = rg.normal(0, .024, 2)
         d_orn = min(abs(y-voie(q, x)) for q in range(4)); use = d_orn < 15
         teinte = per(x, y*1.6, .0045, 21.7, 2)+rg.normal(0, .07)
         if neuf: mat = ('bitume', 0.)
-        elif use: mat = ('bitume', .15)
-        elif teinte < -.12: mat = ('bitume', .1)
-        elif teinte < .09: mat = ('bitume', .45)
-        elif rg.random() < .86: mat = ('bitume', .65)
+        elif use: mat = ('bitume', .5)
+        elif teinte < -.12: mat = ('bitume', .65)
+        elif teinte < .09: mat = ('bitume', .85)
+        elif rg.random() < .86: mat = ('bitume', 1.)
         else: mat = ('beton', .8)                                 # réemploi clair, par poignées
-        dz = .34+rg.normal(0, .18)-(1.35 if not neuf and masque < -.05+.34*rive else 0)   # au bord des plaques la cendre les avale
+        dz = .55+rg.normal(0, .14)-(1.35 if not neuf and masque < -.015+.34*rive else 0)   # au bord des plaques la cendre les avale
         L = PU if use else P
         if k == 0 and pair:                                      # demi-pavé aux deux bouts : le même des deux côtés du raccord
             for s_, xx in ((1, -X), (-1, X)):
                 S = [(0, -R), (s_*W, -R/2), (s_*W, R/2), (0, R)]; S = S if s_ > 0 else S[::-1]
                 L.add(mat, [(xx+a, y+b, zsol(xx, y)+.42) for a, b in S], [(0, 1, 2, 3)], [((xx+a)*.011, (y+b)*.011) for a, b in S])
             continue
-        pose(L, x, y, mat, not use and not neuf and rg.random() < .07, dz, t, uv0, jit)
-# deux pavés descellés, posés de travers
-for x, y, a in ((-196., -122., .5), (452., 190., 1.9)):
-    M = Matrix.Translation((x, y, zsol(x, y)+1.4))@Matrix.Rotation(a, 4, 'Z')@Matrix.Rotation(.09, 4, 'X')
-    P.prisme([(p*.95, q*.95) for p, q in HEX], 3., ('bitume', .2), T=M@Matrix.Translation((0, 0, -2.4)))
+        pose(L, x, y, mat, not use and not neuf and rg.random() < .16, dz, t, uv0, jit)
 P.fin()
 for o_ in PU.fin(): o_['huile'] = .3                             # le bandage des roues lustre le basalte
 
@@ -243,7 +240,7 @@ for y0, x0, sens in ((-62., -560., 1), (184., -545., -1)):
         yy = y0+14*math.sin(2*math.pi*x/600)+(8 if k % 2 else -8)
         if math.hypot(x-NID[0], yy-NID[1]) > 60 and math.hypot(x-REGARD[0], yy-REGARD[1]) > 45 and not (abs(x) > 250 and y0 > 0 and x < 330) and rg.random() < .7:
             for u0, u1, w in ((-8, -2.5, 4.6), (1., 9, 5.4)):        # talon, pointe
-                q = [(u0, -w), (u1, -w*.8), (u1, w*.8), (u0, w)]; V = [(x+sens*u, yy+sens*v, zsol(x+sens*u, yy+sens*v)+.66) for u, v in q]
+                q = [(u0, -w), (u1, -w*.8), (u1, w*.8), (u0, w)]; V = [(x+sens*u, yy+sens*v, zsol(x+sens*u, yy+sens*v)+.9) for u, v in q]
                 G.add(('cendre', 1.), V, [(0, 1, 2, 3)])
         x += rg.uniform(27, 33); k += 1
 for i in range(13):                                              # gaillettes tombées des porteurs, surtout dans les ornières
@@ -269,4 +266,4 @@ t = texte('4-B', Matrix.Translation((ex, ey-16, zt+.62)), 7, 'encre', 0); t.data
 # ================ 9. SOL PORTEUR : un seul solide, sans joint entre tronçons
 S = [(-300, -28.5), (300, -28.5), (300, plat(300)), (279, -4.0), (RIG, plat(RIG)), (CRETE, plat(CRETE)), (CH, plat(CH)+.3), (A1, .8), (LIS, .8), (MUR, .5), (-300, .8)]; n = len(S)
 collision(maillage('COL', [(x, y, z) for x in (-X, X) for y, z in S], [(i, n+i, n+(i+1) % n, (i+1) % n) for i in range(n)]+[tuple(range(n-1, -1, -1)), tuple(range(n, 2*n))], 'trou'), True)
-exporter(dict(titre='Rue de 6 m, tronçon de 12 m', resume='Cendre damée et pavés de basalte usés, couloir des « à 4 » sur le Capillaire, liseré émaillé, auge à menuaille', fiche='docs/ville/transports/rues-et-regles-de-circulation.md'), taille=(1200, 600, 30), ao_dist=60, tolerer=('Texte',))
+exporter(dict(titre='Rue de 6 m, tronçon de 12 m', resume='Cendre damée et pavés de basalte usés, couloir des « à 4 » sur le Capillaire, liseré émaillé, auge à menuaille', fiche='docs/ville/transports/rues-et-regles-de-circulation.md'), taille=(1200, 600, 30), ao_dist=4500, tolerer=('Texte',))

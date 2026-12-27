@@ -3,14 +3,16 @@ Effort : galets -> aile basse du rail -> membrure basse -> poutre treillis et ti
 Signal : la roue écrase la lame-pédale -> tringle sous la membrure -> montant sud -> armoire à engrenages -> le poids tombe, le bras du sémaphore bascule ; la rame suivante le relève.
 Huile : bidon de laiton en tête du montant nord (rempli par l'échelle) -> mèche sur le rail ; les égouttures vont à la gouttière des locataires, puis à la burette du pied.
 Vapeur : la Capillaire longe la membrure nord (lyre de dilatation), descend le montant nord, purge au pied. Courant : câble sur porcelaine au sud, fusibles, deux lampes.
-Entretien : brigade de voie, chaque nuit (marteau, burette, jauge). Repère : z = 0 au plancher des Presses, plan de roulement à z = 900, la rame passe entre les montants (libre : 318 cm)."""
+Assise : sous z = 0, châssis et consoles lient les six pieds ; au-dessus du puits, le montant sud porte en console sur le nord.
+Limite : tout se répète tous les 12 m (sémaphore compris) ; la fiche voudrait un bras par canton de 120 m.
+Entretien : brigade de voie, chaque nuit (marteau, burette, jauge). Repère : z = 0 au plancher des Presses, plan de roulement à z = 900, la rame passe entre les montants (libre : 308 cm)."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from archi import *; from machines import anime, train_mural; from export import exporter
 demarrer('rail_aerien', 'structure'); pi = math.pi
 G = 'fer_noir'; V = 'peinture_verte'; R_ = 'tole_rouillee'
-YL = 172.; A = 13.                       # axe des montants, demi-côté
+YL = 172.; A = 15.                       # axe des montants, demi-côté (libre pour la rame : 2 x 154 cm)
 ZB = 976.; YT = 20.                      # dessous de la membrure basse, demi-largeur de la poutre
-ZT = lambda x: 1092-42*abs(x)/600        # membrure haute (gousset au droit de la pile) ; égale aux deux bouts
+ZT = lambda x: 1040+96*(1-(x/600)**2)    # membrure haute en arc : haute au droit de la pile, égale aux deux bouts
 
 # ============ 1. LE RAIL : profil en I continu d'un bout à l'autre, joint de dilatation à x = -300
 def rail(x0, x1, n):
@@ -45,7 +47,6 @@ for s in (-1, 1):
             g0, g1 = (x, x+15) if i == 0 else (x-15, x) if i == 8 else (x-15, x+15)
             L.boite(g0, g1, y+s*4.2-.7, y+s*4.2+.7, z-8, z+8, V if (i == 6 and s < 0) else G)
             L.rivets([(u, y+s*4.9, z+w) for u, w in ((g0+4, -4), (g1-4, -4), ((g0+g1)/2, 4.5))], (0, s, 0), 1.5, 'acier' if i == 2 else G, True)
-        L.rivets([(u0+2.5, y+s*3, z) for z in np.arange(ZB+40, ZT(x)-25, 24)], (0, s, 0), 1.2, G, True)
     L.fin()
 L = Lot('Entretoises')
 for i, x in enumerate(XS[1:-1], 1):
@@ -61,7 +62,7 @@ L.fin()
 def montant(s):
     y0 = s*YL; L = Lot('Montant_'+('n' if s > 0 else 's'))
     for u in (-1, 1):
-        for v in (-1, 1): L.boite(u*A-2.5, u*A+2.5, y0+v*A-2.5, y0+v*A+2.5, 44, 1127, G, '-z')
+        for v in (-1, 1): L.boite(u*A-3.2, u*A+3.2, y0+v*A-3.2, y0+v*A+3.2, 44, 1127, V, '-z'); L.barreau((u*25, y0+v*21, 48), (u*(A+1), y0+v*(A+1), 360), 6, 6, V, bouts=False)
     H = np.linspace(52, 1110, 13)
     for i, (a, b) in enumerate(zip(H, H[1:])):
         for k, (p, q) in enumerate((((-A, -A), (A, -A)), ((A, -A), (A, A)), ((A, A), (-A, A)), ((-A, A), (-A, -A)))):
@@ -69,7 +70,9 @@ def montant(s):
             L.barreau(V3((P0[0], y0+P0[1], a))+d, V3((P1[0], y0+P1[1], b))+d, 4, 1.2, R_ if (i*4+k) % 17 == 5 else G, haut=d, bouts=False)
     for z in (52, 360, 660, 980, 1110):
         L.boite(-A-3, A+3, y0-A-3, y0+A+3, z-3, z+3, G)
-        for u in (-1, 1): L.rivets([(u*A+w, y0-A-3, z) for w in (-2, 2)]+[(u*A+w, y0+A+3, z) for w in (-2, 2)][:0], (0, -1, 0), 1.3, G, True)
+        if z in (52, 360): L.rivets([(u*A+w, y0-A-3, z) for u in (-1, 1) for w in (-2, 2)], (0, -1, 0), 1.3, G, True)
+    # chapiteau : assise de brique, tablette de pierre, dé de fonte sous la tête
+    L.boite(-22, 22, y0-22, y0+22, 1090, 1108, ('brique', .8)); L.boite(-29, 29, y0-29, y0+29, 1107.8, 1127, 'pierre'); L.boite(-25, 25, y0-25, y0+25, 1083, 1090.2, 'fonte')
     L.col(-A-3, A+3, y0-A-3, y0+A+3, 0, 1127); L.fin()
     M = Lot('Massif_'+('n' if s > 0 else 's'))
     M.boite(-27, 27, y0-24, y0+24, 0, 32, ('brique', .7), '-z'); M.boite(-30, 30, y0-26, y0+26, 31.8, 44, 'pierre'); M.boite(-19, 19, y0-19, y0+19, 43.8, 50, 'fonte')
@@ -79,7 +82,7 @@ def montant(s):
 montant(1); montant(-1)
 def jambe(s, x, z):
     L = Lot('Jambe_de_force'); y = s*YL; u = math.copysign(1, x)
-    for v in (-8, 8): L.barreau((x, y+v, 40), (u*A, y+v, z), 7, 4, G, haut=UY)
+    for v in (-8, 8): L.barreau((x, y+v, 40), (u*A, y+v, z), 9.5, 5, G, haut=UY)
     for t in np.linspace(.12, .88, 5):
         p = V3((x, y, 40)).lerp(V3((u*A, y, z)), t); L.boite(p.x-3.5, p.x+3.5, y-10, y+10, p.z-2.5, p.z+2.5, G)
     L.boite(min(u*(A-1), u*(A+9)), max(u*(A-1), u*(A+9)), y-13, y+13, z-26, z+12, G); L.rivets([(u*(A+4.5), y-13, z+q) for q in (-16, -4, 6)], (0, -1, 0), 1.6, G, True)
@@ -102,7 +105,7 @@ for u in (-10, 10):
     for i, a in enumerate(Y):
         L.barreau((u, a, bas(a)+4), (u, a, 1120), 4, 3, G, haut=UY, bouts=False)
         if i < 12: L.barreau((u, a, bas(a)+6 if i >= 6 else 1119), (u, Y[i+1], 1119 if i >= 6 else bas(Y[i+1])+6), 3, 1.4, G, haut=UX, bouts=False)
-    L.rivets([(u+math.copysign(3.6, u), a, 1123) for a in np.linspace(-YL, YL, 17)], (math.copysign(1, u), 0, 0), 1.3, G, True)
+    L.rivets([(u+math.copysign(3.6, u), a, 1123) for a in np.linspace(-90, 90, 7)], (math.copysign(1, u), 0, 0), 1.3, G, True)
 for y in (-26, 0, 26): L.boite(-13, 13, y-3, y+3, 1086 if y else 1089, 1096, G)
 # contre-fiches latérales, au-dessus de l'aile du rail
 for s in (-1, 1):
@@ -132,16 +135,27 @@ lame(0, 160, 13, 'peinture_rouge'); lame(112, 132, 16.4, 'email_blanc', .35); la
 B.cyl((4, y-15, 1159), (4, y-3, 1159), 3, 'laiton', 8)
 anime(B.fin(), Matrix(), (4, y, 1159), (0, 1, 0), 'bat', .045, .16, nom='bras_semaphore')
 
-# contrepoids du bras : gueuses qui glissent le long du montant sud, face +X
-L = Lot('Guides', ); 
-for v in (-7, 7): L.boite(20, 23, y+v-1.5, y+v+1.5, 470, 760, 'acier')
-for z in (474, 756): L.boite(A, 24, y-10, y+10, z-3, z+3, G)
-L.rev([(12, -3), (12, 3)], (24, y, 1094), UY, 'fonte', 14); L.rev([(3, -6), (3, 6)], (24, y, 1094), UY, 'laiton', 8); L.boite(A, 27, y-6, y-4, 1088, 1100, G); L.boite(A, 27, y+4, y+6, 1088, 1100, G)
-L.cyl((35.6, y, 600), (35.6, y, 1094), .8, 'acier', 5, False); L.cyl((12, y, 1094), (4, y, 1150), .8, 'acier', 5, False); L.fin()
+# roue de rappel du bras (face sud) : câble -> poulie du chapiteau -> levier ; l'autre brin porte les gueuses
+y0 = -YL-A-16; ZR = 560.; RR = 72.
+MR = repere((0, y0, ZR), (0, -1, 0))
+roue('Roue_rappel', 3.0, 48, 7, MR, 'laiton', tours=.03, bras=6, trou=6, moyeu=14, jante=9)
+MP, ph = engrener(MR, 3.0, 48, 14, math.radians(-42))
+roue('Pignon_rappel', 3.0, 14, 9, MP @ Matrix.Rotation(ph, 4, 'Z'), 'acier', tours=-.03*48/14, trou=4)
+pp = MP.translation
+L = Lot('Paliers_roue'); L.cyl((0, y0-9, ZR), (0, -YL-A+1, ZR), 5.6, 'acier', 10); L.rev([(10, 0), (8, 4), (3, 7)], (0, y0-4, ZR), -UY, 'bronze', 10)
+L.cyl((pp.x, y0-8, pp.z), (pp.x, y0+10, pp.z), 3.6, 'acier', 8)
+L.barreau((pp.x, y0+9, pp.z), (A, -YL-A+1, pp.z+30), 7, 5, G, haut=UY); L.barreau((pp.x, y0+9, pp.z), (A, -YL-A+1, pp.z-40), 7, 5, G, haut=UY)
+L.boite(-A-2, A+2, -YL-A-2, -YL-A+1, ZR-16, ZR+16, 'fonte')
+L.cyl((RR, y0, ZR), (36, y0, 1094), 1.2, 'acier', 5, False); L.cyl((24, y0, 1106), (4, y, 1150), 1.2, 'acier', 5, False)
+L.rev([(12.5, -3), (12.5, 3)], (24, y0, 1094), UY, 'fonte', 12); L.rev([(3, -6), (3, 6)], (24, y0, 1094), UY, 'laiton', 8); L.boite(20, 28, y0+3, -YL-27, 1088, 1100, G)
+L.cyl((-RR, y0, ZR), (-RR, y0, 356), 1.2, 'acier', 5, False)
+for u in (-17, 17): L.cyl((-RR+u, y0, 200), (-RR+u, y0, 440), 1.8, 'acier', 6)
+for z in (204, 436): L.boite(-RR-20, -RR+20, y0-4, y0+4, z-4, z+4, G); L.barreau((-RR+19, y0, z), (-A, -YL-A+1, z), 6, 4, G)
+L.fin()
 C = Lot('Contrepoids')
-for k in range(5): C.boite(14, 37, y-12, y+12, 560+k*13, 571.5+k*13, 'fonte' if k != 3 else R_)
-C.cyl((35.6, y, 624), (35.6, y, 640), 3, 'acier', 8)
-anime(C.fin(), Matrix(), (25, y, 600), (0, 0, 1), 'glisse', .045, 40, .5, nom='contrepoids')
+for k in range(6): C.boite(-RR-19, -RR+19, y0-13, y0+13, 260+k*17, 275+k*17, 'fonte' if k != 4 else R_)
+C.cyl((-RR, y0, 361), (-RR, y0, 372), 4, 'laiton', 8)
+anime(C.fin(), Matrix(), (-RR, y0, 310), (0, 0, 1), 'glisse', .045, 30, .5, nom='contrepoids')
 # tringle de pédale : sous la membrure jusqu'au montant, puis jusqu'à l'armoire
 L = Lot('Tringle'); L.tube(coudes([(452, -29, 1004), (16, -29, 1004), (16, -YL+A+5, 1004), (16, -YL+A+5, 180), (16, -YL-A-4, 180)], 6), 1.3, 'acier', 6)
 for x in (340, 220, 100): L.boite(x-2, x+2, -31, -YT, 997, 1007, G)
@@ -151,7 +165,7 @@ L.fin()
 # ============ 5. À HAUTEUR D'OEIL : armoire à engrenages du sémaphore (montant sud, face à la gare)
 S = pan((0, -YL-A-1, 0), (0, -1, 0))
 train_mural(S, 0, 138, dents=(30, 36, 14), angles=(12., -48.), tours=.12, m=.8, marge=9, detail=1)
-affiche_ = plaque_id((0, -YL-A-5.05, 205), (0, -1, 0), [('PILE 17', 6.5), ('GRAISSEZ OU PAYEZ LA VOIE', 2.6), ('PROPRIÉTÉ DE LA FONDERIE', 2.3)], 50, 24)
+affiche_ = plaque_id((0, -YL-A-5.05, 205), (0, -1, 0), [('VOIE HAUTE', 6.5), ('GRAISSEZ OU PAYEZ LA VOIE', 2.6), ('PROPRIÉTÉ DE LA FONDERIE', 2.3)], 50, 24)
 L = Lot('Support_plaque'); L.boite(-26, 26, -YL-A-5, -YL-A+1, 193, 217, 'tole'); L.fin()
 L = Lot('Platines_lampes'); L.boite(-A-2, A+2, -YL-A-1.6, -YL-A+1, 254, 282, 'tole'); L.boite(-A-4, -A+1, YL-A-2, YL+A+2, 272, 300, 'tole')
 for x in (-A+1, A-1): L.boulon((x, -YL-A-1.6, 260), (0, -1, 0), 2); L.boulon((x, -YL-A-1.6, 276), (0, -1, 0), 2)
@@ -198,7 +212,9 @@ L.tube(coudes([(24, yc, zc), (24, yc+16, zc), (24, YL-A-11, zc), (24, YL-A-11, z
 for z in (860, 640, 420, 215): L.boite(A-1, 29, YL-A-13, YL-A-9, z-3, z+3, G)
 L.rev([(7, -5), (8, 0), (7, 5)], (24, yc+14, zc), UY, 'fonte', 10)
 L.rev([(3, 0), (10, 4), (10, 34), (6, 40), (4.2, 44)], (24, YL-A-11, 88), UZ, 'fonte', 10); L.cyl((24, YL-A-11, 90), (24, YL-A-11, 62), 2.4, 'cuivre', 6); L.cyl((24, YL-A-11, 63), (44, YL-A-11, 52), 2.4, 'cuivre', 6)
-L.boite(A, 17, YL-A-18, YL-A-4, 96, 122, G); L.fin()
+L.boite(A, 19, YL-A-18, YL-A-4, 96, 122, G)
+# té vers la gare : la Capillaire de station se prend ici (tape pleine sur les piles sans gare)
+L.cyl((24, YL-A-11, 190), (24, YL-24, 190), 4.4, 'cuivre', 7); L.rev([(7, -1.5), (7, 1.5)], (24, YL-25, 190), UY, 'laiton_mat', 9); L.fin()
 robinet((24, YL-A-11, 165), UZ, (1, 0, 0), 4.2)
 cadran(repere((24, YL-A-20.6, 214), (0, -1, 0)), 7.5, 10, 8, 3.2, animer=(.05, .7))
 L = Lot('Piquage_mano'); L.cyl((24, YL-A-11, 214), (24, YL-A-20.4, 214), 1.6, 'laiton', 6); L.cyl((24, YL-A-20, 214), (24, YL-A-21, 214), 8.2, 'laiton', 10); L.fin()
@@ -210,6 +226,28 @@ L = Lot('Coffre_brigade'); y = -YL; L.boite(26, 78, y-20, y+20, 4, 40, 'peinture
 for x in (30, 74): L.boite(x-4, x+4, y-18, y+18, 0, 4.2, G); L.boite(x-2, x+2, y-22, y-19.8, 10, 40, G); L.rivets([(x, y-22, z) for z in (14, 26, 37)], (0, -1, 0), 1.3, G, True)
 L.boite(49, 55, y-22.6, y-20, 33, 41, 'laiton_mat'); L.cyl((36, y+4, 45.4), (68, y-6, 45.4), 1.5, 'acier', 6); L.boite(65, 72, y-12, y-1, 43.8, 50, 'acier'); L.boite(36, 46, y+8, y+16, 43.8, 45, 'laiton_mat')
 L.col(25, 79, y-22, y+22, 0, 44); L.fin(); ancre('assise', (52, -YL-4, 44), (0, -1, 0)); ancre('interaction', (52, -YL-30, 40), (0, -1, 0), action='prendre_sable')
+
+# colonne de détente de la Capillaire (montant nord, face -X) : reçoit les à-coups avant la descente
+xc = -A-36
+L = Lot('Colonne_detente'); L.rev([(.3, -22), (12, -18), (22, -8), (24, 0), (24, 170), (22, 178), (12, 188), (.3, 192)], (xc, YL, 440), UZ, 'cuivre', 14)
+for z in (448, 525, 602): L.rev([(25.2, -4), (25.2, 4)], (xc, YL, z), UZ, 'laiton', 14, False)
+for z in (470, 580): L.boite(xc+22, -A+1, YL-5, YL+5, z-4, z+4, G); L.barreau((-A, YL, z-44), (xc+23, YL, z), 4, 3, G, haut=UY)
+L.tube(coudes([(xc, YL, 628), (xc, YL, 668), (xc, YL-29, 668), (24, YL-29, 668), (24, YL-A-11, 668)], 8), 3.6, 'cuivre', 7)
+L.cyl((xc, YL, 420), (xc, YL, 390), 2.6, 'bronze', 8); L.fin()
+robinet((xc, YL, 398), UZ, (-1, 0, 0), 2.8)
+
+# ============ 9. ASSISE : châssis riveté sous le plancher ; la pile y porte même au-dessus du puits de la chaussée
+L = Lot('Sommier')
+for u in (-A, A):
+    L.boite(u-7, u+7, -YL-30, YL+30, -7, .4, G); L.boite(u-2.5, u+2.5, -YL-30, YL+30, -36, -6.8, V); L.boite(u-7, u+7, -YL-30, YL+30, -43, -35.8, G)
+    L.barreau((u, -YL-8, -40), (u, YL-6, -186), 12, 9, V); L.barreau((u, YL-6, -36), (u, YL-6, -192), 12, 9, G, haut=UY)
+    L.barreau((u, -12, -40), (u, -12, -112), 7, 5, G, haut=UY); L.barreau((u, -12, -110), (u, YL-8, -40), 6, 4, G)
+    L.barreau((u, -YL-30, -4), (u, -YL-30, -40), 12, 9, G, haut=UY)
+for y in (-YL, YL):
+    L.boite(-142, 142, y-22, y+22, -5, .3, 'fonte'); L.boite(-142, 142, y-4, y+4, -30, -4.8, G)
+    L.rivets([(x, y-4.2, -17) for x in np.linspace(-130, 130, 9)], (0, -1, 0), 2.2, G, True)
+L.barreau((-A, YL-6, -186), (A, YL-6, -186), 8, 7, G); L.barreau((-A, -12, -110), (A, -12, -110), 6, 5, G)
+L.fin()
 
 # ============ 8. COURANT : câble sur porcelaine au sud, descente, fusibles, lampe du montant nord
 L = Lot('Cable'); yc = -31.
@@ -225,4 +263,4 @@ L = Lot('Brides_cable')
 for z in (900, 620, 340, 240): L.boite(-A-7, -A+1, YL-2.5, YL+2.5, z-2, z+2, 'laiton_mat')
 L.fin()
 
-exporter(dict(titre='Rail aérien, travée', resume='Travée de 12 m du rail suspendu : poutre treillis, pile en portique, sémaphore à pédale', fiche='docs/ville/transports/lignes-de-rail-aerien.md'), taille=(1200, 0, 1200))
+exporter(dict(titre='Rail aérien, travée', resume='Travée de 12 m du rail suspendu : poutre treillis, pile en portique, sémaphore à pédale', fiche='docs/ville/transports/lignes-de-rail-aerien.md'), taille=(1200, 0, 0), tolerer=('Graduation',), au_sol=False)

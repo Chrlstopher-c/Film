@@ -15,7 +15,7 @@ met('sol_carrefour', 0, 0, 0); for (const s of S) for (let k = 0; k < 6; k++) me
 for (const s of S) for (let k = 0; k < 4; k++) met('sol_chaussee', 0, 0, s * (10.8 + 12 * k), k % 2 ? 180 : 0)
 for (const s of S) for (let k = 0; k < 6; k++) { met('sol_rue', s * (14 + 12 * k), .004, -27.6, 0); met('sol_rue', s * (14 + 12 * k), .004, 27.6, 180); met('sol_rue', s * (14 + 12 * k), .004, 49.8, 180) }
 for (const s of S) for (const t of S) for (let k = 0; k < 4; k++) met('sol_rue', s * 69, .012, t * (10.8 + 12 * k), s > 0 ? EST : OUEST)
-for (const s of S) for (const t of S) for (let k = 0; k < 2; k++) met('sol_rue', s * 33.2, -.012, t * (10.8 + 12 * k), EST)
+for (const s of S) for (const t of S) for (let k = 0; k < 2; k++) met('sol_rue', s * 33.2, -.022, t * (10.8 + 12 * k), EST)
 for (let k = -3; k <= 3; k++) if (k) met('quai_mur', k * 24 - Math.sign(k) * 4, 0, 52.8, SUD); met('pont_canal', 0, 0, 52.8, SUD)
 // sous tout le quartier, une dalle nue 6 cm sous les rues : les interstices entre façades, les fonds de cour et les bouts de rue
 // ne donnent plus sur le vide. Sans pièce d'atelier : le volume de secours d'un « sol_ » est une dalle plane à ces cotes

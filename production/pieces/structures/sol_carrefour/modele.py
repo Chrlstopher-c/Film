@@ -115,13 +115,14 @@ TROU = [(-470, 12), (-452, -8), (-486, -10), (-466, 30), (-445, 14)]            
 def teinte(i, j, x, y):
     """rosace : six pétales de brique réfractaire sur fond de basalte noir, cercle de pierre claire tangent aux dalles"""
     r = math.hypot(x, y); t = (math.degrees(math.atan2(y, x))) % 60-30; w = 50*max(0, sin(pi*min(1, max(0, (r-52)/160))))**.65
-    if 217 < r < 243: return ('beton', 0)
-    if r <= 217: return ('refractaire', 0) if r*abs(sin(math.radians(t))) < w-6 else ('pave', 1.)
+    if 217 < r < 243: return ('beton', .5)
+    if r <= 217: return ('refractaire', .75) if r*abs(sin(math.radians(t))) < w-6 else ('pave', 1.)
     if A.random() < .1+.4*lisse01(330, 740, abs(x)): return ('bitume', A.choice([.1, .35, .55]))
     return ('pave', .1+.45*A.random()) if A.random() < .82 else ('beton', .75)
 def quant(m): return (m[0], round(m[1]*4)/4)
 PIERRES = [(1.245,1.65), (1.255,1.45), (.943,.75), (1.35,.55), (1.067,.85), (1.328,1.75), (.84,.25), (1.245,.25), (1.626,.25), (1.423,.45), (.756,.75), (1.429,1.05), (.249,1.45), (1.845,1.65), (1.83,.25), (.268,.85), (1.757,.95), (.32,1.35), (.931,.15), (1.521,1.15), (.339,1.75), (1.712,.35), (1.531,.15), (.721,1.15)]   # centres de pierre, comme dans sol_tram
-def pave(m, V, F, x, y): u = PIERRES[A.integers(len(PIERRES))]; k = .0033 if m[0] in ('pave', 'refractaire') else .011; G.add(m, V, F, [(u[0]+(b-y)*k, u[1]+(a-x)*k) for a, b, _ in V])
+def pave(m, V, F, x, y): u = PIERRES[A.integers(len(PIERRES))]; k = .0033 if m[0] in ('pave', 'refractaire') else .011; (PU if abs(x) < 92 or abs(abs(y)-VT) < 72 else G).add(m, V, F, [(u[0]+(b-y)*k, u[1]+(a-x)*k) for a, b, _ in V])       # roues : basalte lustré
+PU = Lot('Pave_use')
 N = 0
 for j in range(-13, 14):
     for i in range(-46, 47):
@@ -199,9 +200,9 @@ def voie_portante(x0, x1, y0, y1, num=None, casse=False, sens=0, inc=(0, 0), vie
         u = (k+.5)*L/n; w = 5.6; q = [(u-w, 2, .05), (u+w, 2, .05), (u+w, W-2, .05), (u-w, W-2, .05), (u+.8, 2.6, 1.4), (u+.8, W-2.6, 1.4)]; X_ = abs(a+u) if not sens else 0; roule = (150 < X_ < 215 or 285 < X_ < 350 or X_ > 480) if not sens else A.random() < .55
         q = [(a+u_, c+v_) if not sens else (a+v_, c+u_) for u_, v_, _ in q]; F = [(1,2,5,4), (3,0,4,5)]; G.add(('acier', A.choice([.45, .62])) if roule else ('fonte', A.choice([.1, .4])), [(*e, f(*e, h)) for e, h in zip(q, (.05,.05,.05,.05,1.4,1.4))], [t[::-1] for t in F] if sens else F); NOMB['stries'] = NOMB.get('stries', 0)+4
     for x in (x0+13, x1-13) if x1-x0 > 100 and num else (): face([(x-4, y1-17), (x+4, y1-17), (x+4, y1-13), (x-4, y1-13)], lambda a, b: f(a, b, .12), 'trou')      # trous de levage
-    if num: ecrire(num, (cx+(24 if vieux else 0), y1-15, f(cx, y1-15, .15)), 13, UX)
-    if vieux: ecrire(vieux, (cx-30, y1-15, f(cx-30, y1-15, .15)), 13, UX, 'fonte'); G.boite(cx-54, cx-6, y1-16.2, y1-14.2, f(cx-30, y1-15, .1), f(cx-30, y1-15, .5), 'acier', '-z')
-def ecrire(t, p, h, x, mat='acier_poli'):
+    if num: ecrire(num, (cx+(24 if vieux else 0), y1-15, f(cx, y1-15, .15)), 10, UX)
+    if vieux: ecrire(vieux, (cx-30, y1-15, f(cx-30, y1-15, .15)), 10, UX); G.boite(cx-54, cx-6, y1-16.2, y1-14.2, f(cx-30, y1-15, .1), f(cx-30, y1-15, .5), 'acier', '-z')
+def ecrire(t, p, h, x, mat='fonte'):
     """lettres venues de fonte, dessus poli par les roues"""
     o = texte(t, base3(p, x, UZ), h, 'acier_poli', 0); o.data.resolution_u = 1; o.data.extrude = 0; bpy.context.view_layer.update(); m = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); W_ = o.matrix_world
     G.add(mat, [tuple(W_@q.co) for q in m.vertices], [tuple(q.vertices) if q.normal.z > 0 else tuple(q.vertices)[::-1] for q in m.polygons]); bpy.data.objects.remove(o)
@@ -216,6 +217,9 @@ for s in (1, -1):
     for k in range(2, n):
         y = 243+k*pas; h = .8-max(0, 4-k)*1.1; P += [(y, -4.2), (y+pas*.21, h), (y+pas*.5, h), (y+pas*.71, -4.2)]
     P.append((YM, -4.2)); m = len(P); pose('acier', [(-6, y, z) for y, z in P]+[(6, y, z) for y, z in P], [(i, m+i, m+i+1, i+1) for i in range(m-1) if i % 4 != 3], 1, s, 'crémaillère')
+
+for x, y, a, b in ((-190, 300, 34, 46), (168, -420, 26, 60), (465, -300, 40, 34), (-420, 455, 52, 16), (-30, -330, 13, 52), (330, 320, 20, 44)):   # cendre hors des roues
+    n = 13; G.add(('cendre', .85), [(x+a*k*cos(t), y+b*k*sin(t), .75) for t, k in zip(np.linspace(0, 2*pi, n, endpoint=False), A.uniform(.45, 1.3, n))], [tuple(range(n))])
 
 # ---------------- 5. plaque des Trois-Marteaux
 tour('Cercle', [(44.5,-1.3), (45.3,.3), (50.6,.5), (52,-.4), (52,-1.3)], Matrix(), 'fonte', 16)
@@ -348,4 +352,5 @@ C = Lot('Appuis'); C.col(-XM, XM, -YM, YM, -30, 0); [C.col(*sorted((sx*690, sx*X
 ancre('interaction', (xa, ya-60, 3), UZ, action='peser_la_dalle'); ancre('interaction', (xf, yf+48, 0), -UY, action='regarder_le_galet'); ancre('interaction', (0, -40, 0), UY, action='lire_la_plaque'); ancre('interaction', (-683, -VT+30, 5), UZ, action='examiner_l_aiguille')
 ancre('poste', (655, 440, .9), (-1, -.8, 0), metier='aiguilleur'); ancre('poste', (-480, -372, 0), -UY, metier='dormeur_de_grille'); ancre('assise', (-420, -372, 0), UY)
 G.fin()
+for o_ in PU.fin(): o_["huile"] = .3
 exporter(dict(titre='Croisement des Trois-Marteaux', resume='Deux voies de tramway coupent la voie du convoi, autour de la plaque de l\'an 69', fiche='docs/ville/transports/rues-et-regles-de-circulation.md'), taille=(1600, 960, 30))
