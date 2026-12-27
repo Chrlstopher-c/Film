@@ -47,7 +47,7 @@ export function lieux(jeu: Jeu): Lieu[] {
     else if (n === 'taverne' && !annonce(jeu, pose, 'boire')) ajouter('boire', devant(jeu, pose, 0.5), 1.8, pose, { lieu: 'taverne' }, -0.3)
     else if (n === 'poste_vannes' && !annonce(jeu, pose, 'vanne')) ajouter('vanne', devant(jeu, pose, 0.5), 1.8, pose)
     else if (n === 'presses_alcoves' && !annonce(jeu, pose, 'dormir')) ajouter('dormir', devant(jeu, pose, 0.5), 1.8, pose, { niche: 14 })
-    else if ((n === 'poste_mathurine' || n === 'poste_commun') && !annonce(jeu, pose, 'recharge')) ajouter('recharge', devant(jeu, pose, 0.55), 1.6, pose, {}, -0.5)
+    else if ((n === 'poste_mathurine' || n === 'poste_commun') && !annonce(jeu, pose, 'recharge')) ajouter('recharge', new THREE.Vector3(...point(pose.m, [0, 0, 0.55])), 1.6, pose, {}, -0.5) // une borne isolée : un étal devant ne déplace pas sa lance
   }
   for (const g of grilles(jeu)) if (!annonce(jeu, g.pose, 'pelleter')) ajouter('pelleter', g.pos, 1.6, g.pose, { cap: g.cap, porte: g.porte }, -0.4)
   // les chambrées publiques : la façade la plus proche du point que la simulation connaît

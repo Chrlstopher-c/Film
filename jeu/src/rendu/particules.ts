@@ -17,9 +17,9 @@ interface Genre {
 }
 const borne = THREE.MathUtils.clamp
 export const GENRES: Record<string, Genre> = {
-  vapeur: { code: 0, trait: false, n: 28, vie: t => borne(1.5 + 3.2 * Math.sqrt(t), 1.3, 14), portee: t => borne(45 + 450 * t, 45, 450), r0: .7, croissance: t => .09 + .9 * t, montee: .55, traine: .45, vent: .6, turbulence: .09, alpha: .5, gravite: 0, albedo: [.82, .81, .79], v: 1.8, t: .12, poids: 1 },
-  fumee: { code: 1, trait: false, n: 40, vie: t => borne(3 + 14 * Math.sqrt(t), 3.5, 30), portee: t => borne(150 + 950 * t, 150, 650), r0: .9, croissance: t => .1 + .36 * Math.pow(t, .7), montee: .7, traine: .9, vent: 1, turbulence: .13, alpha: .55, gravite: 0, albedo: [.17, .15, .13], v: .8, t: .18, poids: 1.1 },
-  suie: { code: 2, trait: false, n: 32, vie: t => borne(2.5 + 11 * Math.sqrt(t), 3, 24), portee: t => borne(130 + 950 * t, 130, 600), r0: .8, croissance: t => .09 + .32 * Math.pow(t, .7), montee: .45, traine: .8, vent: 1, turbulence: .12, alpha: .72, gravite: 0, albedo: [.05, .043, .037], v: .8, t: .16, poids: 1 },
+  vapeur: { code: 0, trait: false, n: 22, vie: t => borne(1.5 + 3.2 * Math.sqrt(t), 1.3, 14), portee: t => borne(45 + 450 * t, 45, 450), r0: .75, croissance: t => .12 + t, montee: .55, traine: .45, vent: .9, turbulence: .11, alpha: .42, gravite: 0, albedo: [.82, .81, .79], v: 1.8, t: .12, poids: 1 },
+  fumee: { code: 1, trait: false, n: 30, vie: t => borne(3 + 14 * Math.sqrt(t), 3.5, 30), portee: t => borne(150 + 950 * t, 150, 650), r0: 1, croissance: t => .14 + .42 * Math.pow(t, .7), montee: .7, traine: .9, vent: 1, turbulence: .15, alpha: .42, gravite: 0, albedo: [.19, .175, .165], v: .8, t: .18, poids: 1.1 },
+  suie: { code: 2, trait: false, n: 24, vie: t => borne(2.5 + 11 * Math.sqrt(t), 3, 24), portee: t => borne(130 + 950 * t, 130, 600), r0: 1, croissance: t => .14 + .4 * Math.pow(t, .7), montee: .45, traine: .8, vent: 1, turbulence: .15, alpha: .4, gravite: 0, albedo: [.085, .08, .078], v: .8, t: .16, poids: 1 },
   chaleur: { code: 3, trait: false, n: 8, vie: () => 1.6, portee: () => 35, r0: .8, croissance: t => .1 + .5 * t, montee: .9, traine: .5, vent: .3, turbulence: .06, alpha: .055, gravite: 0, albedo: [.6, .52, .44], v: .6, t: .2, poids: .35 },
   etincelles: { code: 4, trait: true, n: 24, vie: () => .9, portee: () => 70, r0: 1, croissance: () => 0, montee: 0, traine: 1, vent: 0, turbulence: 0, alpha: 1, gravite: 7, albedo: [1, .5, .15], v: 3.2, t: .02, poids: .9 },
   braises: { code: 5, trait: true, n: 18, vie: () => 2.6, portee: () => 60, r0: 1, croissance: () => 0, montee: 0, traine: 1, vent: .5, turbulence: .12, alpha: 1, gravite: .55, albedo: [1, .35, .06], v: 1.2, t: .03, poids: .7 },
@@ -27,8 +27,8 @@ export const GENRES: Record<string, Genre> = {
   // flammes courtes du charbon : ajoutees d'office a tout emetteur de braises
   flamme: { code: 7, trait: false, n: 14, vie: () => .6, portee: () => 70, r0: .95, croissance: t => -.55 * t, montee: 1.3, traine: .15, vent: .2, turbulence: .03, alpha: .9, gravite: 0, albedo: [1, .5, .12], v: .35, t: .14, poids: .95 },
   // les deux fumees de la Chaudiere-mere : un long ruban couche par le vent
-  panache: { code: 1, trait: false, n: 56, vie: () => 58, portee: () => 900, r0: .95, croissance: t => .09 * t, montee: .28, traine: .9, vent: 2.6, turbulence: 1.1, alpha: .5, gravite: 0, albedo: [.16, .14, .125], v: 5, t: 11, poids: 1.1 },
-  panache_noir: { code: 2, trait: false, n: 56, vie: () => 58, portee: () => 900, r0: .95, croissance: t => .085 * t, montee: .24, traine: .9, vent: 2.6, turbulence: 1.1, alpha: .55, gravite: 0, albedo: [.07, .06, .05], v: 5, t: 11, poids: 1.1 }
+  panache: { code: 1, trait: false, n: 48, vie: () => 58, portee: () => 900, r0: 1.05, croissance: t => .095 * t, montee: .28, traine: .9, vent: 2.6, turbulence: 1.3, alpha: .42, gravite: 0, albedo: [.16, .14, .125], v: 5, t: 11, poids: 1.1 },
+  panache_noir: { code: 2, trait: false, n: 48, vie: () => 58, portee: () => 900, r0: 1.05, croissance: t => .09 * t, montee: .24, traine: .9, vent: 2.6, turbulence: 1.3, alpha: .4, gravite: 0, albedo: [.1, .095, .092], v: 5, t: 11, poids: 1.1 }
 }
 
 // ---------------- nuanceurs
@@ -55,7 +55,7 @@ vec3 lampes(vec3 p,out vec3 fixes){ vec3 s=vec3(0.); fixes=vec3(0.); for(int i=0
 #define DEHORS { gl_Position=vec4(2.,2.,2.,1.); return; }
 `
 const VOLUTE_V = COMMUN + ENTETE + /* glsl */`
-out vec2 vC; out vec3 vDyn,vRetro,vProche; out vec4 vFog; out float vZ; flat out vec4 vS,vL,vK,vPar; flat out vec3 vAlb; flat out float vDoux,vFeu;
+out vec2 vC; out vec3 vDyn,vRetro,vProche; out vec4 vFog; out float vZ; flat out vec3 vAir; flat out vec4 vS,vL,vK,vPar; flat out vec3 vAlb; flat out float vDoux,vFeu;
 void main(){
   vec4 e0=E(0),e1=E(1),e2=E(2),e3=E(3),e4=E(4),e5=E(5),e6=E(6),e7=E(7); float idx,vie=e3.w,a=age(e2.z,e3.y,e3.z,vie,e7.w,idx); if(a<0.||a>=vie) DEHORS
   float u=a/vie,tau=max(e5.z,.05),g=1.-exp(-a/tau),lent=a-tau*g; vec4 r=hasard4(vec3(aI.y*1.37+3.,idx+1.,e3.y*91.+aI.x*.73));
@@ -66,28 +66,36 @@ void main(){
   vFeu=step(6.5,e2.w); p.xz+=(r.wz-.5)*e2.x*2.4*vFeu*(1.-.6*u);                       // une flamme part de toute la grille et se resserre
   float ray=max(e6.x+e5.x*pow(a,.72),.01)*(.65+.7*r.z); p.y=max(p.y,e0.w+ray*.3);
   float zc=-(viewMatrix*vec4(p,1.)).z; if(zc<-ray) DEHORS
-  float al=e6.z*e3.x*smoothstep(0.,min(.12,.2*vie),a+.02)*pow(1.-u,1.25)*smoothstep(ray*.15,ray*1.2+.3,zc);
+  float al=e6.z*e3.x*smoothstep(0.,min(.12,.2*vie),a+.02)*pow(1.-u,1.25)*smoothstep(ray*.15,ray*1.2+.3,zc)*mix(1.,(e6.x+.15)/(ray+.15),.25*(1.-vFeu));                  // en grandissant, la bouffee se dilue
   if(e2.z<0.) al*=1.15; if(al<.004) DEHORS
   vec3 dr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),ha=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
-  vec3 w=p+(dr*position.x+ha*position.y*(1.+.7*vFeu))*ray*1.15; vec4 e=viewMatrix*vec4(w,1.); vZ=-e.z; gl_Position=projectionMatrix*e; gl_Position.xy+=uGigue.xy*gl_Position.w;
+  float an=r.w*6.2831853+a*(r.x-.5)*.5,et=.72+.6*r.y; vec2 coin=vFeu>.5?vec2(position.x,position.y*1.7):mat2(cos(an),sin(an),-sin(an),cos(an))*vec2(position.x*et,position.y/et);   // jamais deux ronds pareils
+  vec3 w=p+(dr*coin.x+ha*coin.y)*ray*1.08; vec4 e=viewMatrix*vec4(w,1.); vZ=-e.z; gl_Position=projectionMatrix*e; gl_Position.xy+=uGigue.xy*gl_Position.w;
   vec3 q=p+vec3(0.,.4+ray*.5,0.); vS=volCiel(q); vL=volLampe(tLampes,q,uMaxLampes); vK=volLampe(tFeux,q,uMaxFeux);
   vec3 to=normalize(p-uCam); vRetro=(e2.w<.5?1.:.3)*(vK.r*uFeu*pow(max(dot(to,vK.gba),0.),3.)+vL.r*uAmbre*pow(max(dot(to,vL.gba),0.),3.))*1.3;
-  vDyn=lampes(w,vProche); float T=exp(-epaisseur(uCam,w)); vFog=vec4(lueurBrume(p,to)*.55*(1.-T),T);
-  float c=cos(r.y*6.2831853+(r.x-.5)*a*.7),s=sin(r.y*6.2831853+(r.x-.5)*a*.7); vC=mat2(c,s,-s,c)*position.xy*1.15;
+  vDyn=lampes(w,vProche); float T=exp(-epaisseur(uCam,w)); vec3 br=lueurBrume(p,to); vFog=vec4(mix(br*.55,mix(uHorizon,uZenith,.25),smoothstep(60.,260.,distance(uCam,p)))*(1.-T),T); vAir=br*.42;       /* au loin, la fumee se fond dans le ciel, pas dans le noir */
+  float c=cos(r.y*6.2831853+(r.x-.5)*a*.7),s=sin(r.y*6.2831853+(r.x-.5)*a*.7); vC=mat2(c,s,-s,c)*position.xy*1.08;
   vPar=vec4(al,u,r.z*7.3+a*.018,r.w*5.1-a*.035); vAlb=e7.rgb*(.85+.3*r.y); vDoux=max(.06,ray*.7); }`
 const VOLUTE_F = COMMUN + /* glsl */`
-in vec2 vC; in vec3 vDyn,vRetro,vProche; in vec4 vFog; in float vZ; flat in vec4 vS,vL,vK,vPar; flat in vec3 vAlb; flat in float vDoux,vFeu;
+in vec2 vC; in vec3 vDyn,vRetro,vProche; in vec4 vFog; in float vZ; flat in vec3 vAir; flat in vec4 vS,vL,vK,vPar; flat in vec3 vAlb; flat in float vDoux,vFeu;
 uniform sampler2D tBruit,tZ; uniform vec2 uT,uPF; uniform mat4 viewMatrix; layout(location=0) out vec4 o0;
 void main(){
-  float z=texture(tZ,gl_FragCoord.xy*uT).r; float fond=uPF.x*uPF.y/(uPF.y-z*(uPF.y-uPF.x)); float doux=z>=1.?1.:clamp((fond-vZ)/vDoux,0.,1.); if(doux<=0.) discard;
-  vec4 n1=texture(tBruit,vC*.23+vPar.zw); vec2 q=vC+(n1.gb-.5)*.75; float d=length(q),forme=1.-smoothstep(.25,1.05,d); if(forme<=0.) discard;
-  vec4 n2=texture(tBruit,q*.5+vPar.wz*1.7); float det=n2.r*.62+n1.a*.38,seuil=mix(.20,.60,vPar.y),dens=forme*smoothstep(seuil-.22,seuil+.26,det+forme*.28);
-  float a=dens*vPar.x*doux*(1.-smoothstep(.9,1.2,length(vC))); if(a<.003) discard;
+  float rr=dot(vC,vC); if(rr>1.17) discard;                                    // les coins du carre ne coutent rien
+  float z=texture(tZ,gl_FragCoord.xy*uT).r; float fond=uPF.x*uPF.y/(uPF.y-z*(uPF.y-uPF.x));
+  // la bouffee a une epaisseur : au contact d'un mur, on n'en voit que la part qui est devant
+  float ep=vDoux*(1.-.5*rr); float doux=z>=1.?1.:smoothstep(0.,1.,(fond-vZ+ep*.5)/(ep*1.5)); if(doux<=0.) discard;
+  vec4 n1=texture(tBruit,vC*.23+vPar.zw); vec2 q=vC+(n1.gb-.5)*1.15; float d=length(q),forme=1.-smoothstep(.12,1.12,d); if(forme<=0.) discard;
+  vec4 n2=texture(tBruit,q*.5+vPar.wz*1.7); float det=n2.r*.62+n1.a*.38,seuil=mix(.22,.62,vPar.y),dens=forme*smoothstep(seuil-.3,seuil+.34,det+forme*.24);
+  float a=dens*vPar.x*doux*(1.-smoothstep(.72,1.08,sqrt(rr))); if(a<.003) discard;
   if(vFeu>.5){ float u=vPar.y; vec3 f=mix(vec3(1.,.4,.05)*2.4,vec3(.6,.06,.004),smoothstep(.1,.75,u))*(.5+det); o0=vec4(f*a*vFog.a,a*.15); return; }
   vec2 b=q*.8+(n2.gb-.5)*1.1; vec3 nv=normalize(vec3(b,sqrt(max(0.,1.-dot(q,q)*.8))+.25));
   vec3 dr=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),ha=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]),ar=vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]),n=dr*nv.x+ha*nv.y+ar*nv.z;
-  vec3 E=(irradiance(vS,n)*uCiel+irradiance(vL,n)*uAmbre+irradiance(vK,n)*uFeu)*.72+(vS.r*uCiel+vL.r*uAmbre+vK.r*uFeu)*.3+uSoleil.w*vec3(1.,.72,.45)*.05*max(dot(n,uSoleil.xyz),0.)*smoothstep(.1,.5,vS.r/uMaxCiel);
-  vec3 c=vAlb*(max(E,vProche)+vDyn+vRetro*(1.-dens*.55))*(.8+.4*det); c=c*vFog.a+vFog.rgb; o0=vec4(c*a,a); }`
+  float ouvert=smoothstep(.1,.5,vS.r/uMaxCiel);
+  vec3 jour=irradiance(vS,n)*uCiel*.72+vS.r*uCiel*.3+uSoleil.w*vec3(1.,.72,.45)*.05*max(dot(n,uSoleil.xyz),0.)*ouvert;
+  // les lampes eclairent sans bruler : la vapeur reste une matiere au lieu d'un aplat creme
+  vec3 lampe=max((irradiance(vL,n)*uAmbre+irradiance(vK,n)*uFeu)*.72+(vL.r*uAmbre+vK.r*uFeu)*.3,vProche)+vDyn+vRetro*(1.-dens*.55); lampe/=1.+dot(lampe,vec3(.3,.6,.1))*.9;
+  // ce qui est mince laisse passer le ciel et l'air eclaire : la suie n'est pas un trou noir
+  vec3 c=vAlb*(jour+lampe)*(.8+.4*det)+(1.-vAlb)*(uHorizon*ouvert*.42+vAir*.55+lampe*.22)*(1.-dens*.55); c=mix(c,vec3(dot(c,vec3(.25,.6,.15))),.55); c=c*vFog.a+vFog.rgb; o0=vec4(c*a,a); }`
 const TRAIT_V = COMMUN + ENTETE + /* glsl */`
 out vec2 vC; out float vZ; flat out vec4 vCol; flat out float vSorte;
 // chute libre avec un rebond amorti sur le sol ; ensuite le grain reste pose
@@ -132,8 +140,8 @@ void main(){
   p=uCam+mod(p-uCam+.5*C,C)-.5*C;
   vec3 m=moyennes(p); float toit=smoothstep(.02,.09,m.x/uMaxCiel); if(toit<=0.||p.y<0.) DEHORS
   vec4 e=viewMatrix*vec4(p,1.); float zc=-e.z; if(zc<.25) DEHORS
-  float taille=.007+.016*w*w*w+.004*uNeige,px=2.*zc*uT.y/projectionMatrix[1][1],s=max(taille,px*1.6); vec3 bord=abs(p-uCam)/(.5*C);
-  float al=mix(.9,.95,uNeige)*toit*clamp(taille/s*1.7,.45,1.)*(1.-smoothstep(.72,1.,max(bord.x,max(bord.y,bord.z))))*smoothstep(.25,1.1,zc);
+  float taille=.007+.016*w*w*w+.004*uNeige,px=2.*zc*uT.y/projectionMatrix[1][1],s=max(min(taille,zc*.008),px*1.6);    /* tout pres, un flocon reste un flocon et non un disque */ vec3 bord=abs(p-uCam)/(.5*C);
+  float al=mix(.9,.95,uNeige)*toit*clamp(taille/s*1.7,.45,1.)*(1.-smoothstep(.72,1.,max(bord.x,max(bord.y,bord.z))))*smoothstep(.4,2.,zc);
   float an=t*(.7+1.9*aF.y)*(aF.x>.5?1.:-1.)+aF.z*20.,pl=.45+.55*abs(sin(t*(.9+aF.z*1.7)+aF.x*30.)); vec2 q=mat2(cos(an),sin(an),-sin(an),cos(an))*(position.xy*vec2(1.,pl))*s;
   e.xy+=q; vZ=zc; gl_Position=projectionMatrix*e; gl_Position.xy+=uGigue.xy*gl_Position.w; vC=position.xy;
   vec3 lum=m.x*uCiel*1.4+(m.y*uAmbre+m.z*uFeu)*1.8;
@@ -141,7 +149,7 @@ void main(){
   float T=exp(-epaisseur(uCam,p)); vCol=vec4(mix(vec3(.30,.28,.26)*(.4+1.2*fract(w*13.7)),vec3(.8,.82,.86),uNeige)*lum*T+lueurBrume(p,vec3(0.))*.55*(1.-T),al); }`
 const CENDRE_F = COMMUN + /* glsl */`
 in vec2 vC; in float vZ; flat in vec4 vCol; uniform sampler2D tZ; uniform vec2 uT,uPF; layout(location=0) out vec4 o0;
-void main(){ float z=texture(tZ,gl_FragCoord.xy*uT).r; float fond=uPF.x*uPF.y/(uPF.y-z*(uPF.y-uPF.x)); if(z<1.&&vZ>fond) discard; float a=(1.-smoothstep(.45,1.,length(vC)))*vCol.a; if(a<.01) discard; o0=vec4(vCol.rgb*a,a); }`
+void main(){ float z=texture(tZ,gl_FragCoord.xy*uT).r; float fond=uPF.x*uPF.y/(uPF.y-z*(uPF.y-uPF.x)); if(z<1.&&vZ>fond) discard; float a=(1.-smoothstep(.35,1.,length(vC)+vC.x*vC.y*.9))*vCol.a; if(a<.01) discard; o0=vec4(vCol.rgb*a,a); }`
 
 // ---------------- bruit tuilable, calcule une fois
 function textureBruit(n = 256): THREE.DataTexture {

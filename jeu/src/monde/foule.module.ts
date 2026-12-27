@@ -10,6 +10,8 @@ import { doublure, EN_PLUS } from './foule-doublures.ts'
 const GRAINE = 417
 /** duree de simulation jouee avant l'ouverture, pour que les rues soient deja pleines (h) */
 const AVANCE = 1.5
+/** sous-pas (s reelles) et temps donne par image (ms) au rattrapage d'un saut d'heure */
+const PAS = 1.5, BUDGET = 5
 
 /** une piece pas encore fabriquee recoit sa doublure ; elle reste signalee absente */
 function doubler(jeu: Jeu, noms: string[]) {
@@ -41,30 +43,56 @@ export default {
     const foule = new FouleVivante(jeu, vie), betes = new Menuaille(jeu, foule)
     let heure = h0
 
-    /** met la simulation a l'heure demandee : en la jouant, ou en la reculant de moins de deux heures */
+    // secondes de monde qu'il reste a jouer apres un saut d'heure, et taille du saut
+    let reste = 0, saut = 0
+    /** joue un sous-pas du rattrapage */
+    const jouer = () => {
+      const s = Math.min(reste, PAS * vie.horloge.echelle)
+      vie.avancer(s / vie.horloge.echelle, PAS)
+      reste = reste - s > 1e-3 ? reste - s : 0
+      vie.evenements.length = 0
+    }
+    const arriver = () => {
+      poser(heure)
+      foule.enRattrapage = false
+      if (saut > .15 * 3600) foule.replacer()
+      saut = 0
+    }
+    /** joue le rattrapage par tranches ; la part qui ne tient pas dans « budget » ms attend l'image suivante */
+    const rattraper = (budget: number) => {
+      const t = performance.now()
+      do jouer(); while (reste > 0 && performance.now() - t < budget)
+      if (reste > 0) foule.enRattrapage = true
+      else arriver()
+    }
+    const finir = () => { while (reste > 0) rattraper(Infinity) }
+    /** met la simulation a l'heure demandee : en la jouant sur plusieurs images, ou en la reculant de moins de deux heures */
     const caler = (voulue: number) => {
       const v = vie.horloge, cible = ((voulue % 24) + 24) % 24, delta = (cible - v.heure + 24) % 24
       heure = jeu.jour.heure = cible
-      if (delta < 1e-5 || delta > 24 - 1e-5) return
+      reste = 0
+      if (delta < 1e-5 || delta > 24 - 1e-5) { if (foule.enRattrapage) arriver(); return }
       if (delta >= 22) {
         v.t -= (24 - delta) * 3600
         if (v.t < 0) v.t += 86400
         for (const h of vie.habitants) { if (h.tMaj < 1e14) h.tMaj = Math.min(h.tMaj, v.t); h.tActivite = Math.min(h.tActivite, v.t) }
-      } else vie.avancer(delta * 3600 / v.echelle)
-      poser(cible)
-      vie.evenements.length = 0
-      if (delta > .15 && delta < 22) foule.replacer()
+        vie.evenements.length = 0
+        if (foule.enRattrapage) arriver(); else poser(cible)
+      } else { reste = delta * 3600; saut += reste }
     }
     foule.caler = caler
     jeu.services.vie = vie
     jeu.services.foule = foule
     foule.tenirPostes()
+    const oter = jeu.bus.sur('reglage', r => { if (r.nom === 'rats') betes.reglerRats(+r.valeur) })
+    ;(foule as FouleVivante & { reglerRats?: (n: number) => void }).reglerRats = n => betes.reglerRats(n)
     // la sauvegarde du recit emporte la simulation entiere : reserves, livrets, files, vannes
     ;(jeu.services.sauvables ??= {}).foule = {
-      etat: () => ({ v: 1, vie: vie.sauver() }),
+      etat: () => { finir(); return { v: 2, vie: vie.compacter() } },
       reprendre(e: any) {
-        if (e?.v !== 1) return
+        if (e?.v !== 1 && e?.v !== 2) return
         vie.charger(e.vie)
+        reste = saut = 0; foule.enRattrapage = false; foule.oublierRangements()
         heure = jeu.jour.heure = vie.horloge.heure
         foule.replacer()
       },
@@ -82,6 +110,15 @@ export default {
         let ecart = (jeu.jour.heure - heure - du) % 24
         ecart -= 24 * Math.round(ecart / 24)
         if (Math.abs(ecart) > .002) caler(jeu.jour.heure - du)
+        else if (reste > 0) reste += du * 3600
+        if (reste > 0) {
+          // l'heure du monde est deja la bonne : la simulation la rejoint, les corps attendent
+          heure = jeu.jour.heure = (heure + (Math.abs(ecart) > .002 ? 0 : du)) % 24
+          rattraper(BUDGET)
+          foule.avancer(dt)
+          betes.avancer(dt)
+          return
+        }
         const t0 = v.t
         vie.avancer(dt)
         // horloge arretee : la vie continue, seule l'heure ne tourne pas
@@ -95,7 +132,7 @@ export default {
         foule.avancer(dt)
         betes.avancer(dt)
       },
-      fermer() { foule.retablir(); delete jeu.services.sauvables?.foule },
+      fermer() { oter(); foule.retablir(); delete jeu.services.sauvables?.foule },
     }
   },
 } satisfies Definition

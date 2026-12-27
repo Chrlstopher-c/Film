@@ -8,7 +8,7 @@ import type { Piece } from '../rendu/piece'
 import type { Exemplaire } from '../rendu/lots'
 import type { Jet, Pancarte, Pose, Repere } from './chargeur'
 import { volume } from './trafic-volumes'
-import { GABARITS, ROULEURS, quartier, type Evenement, type Gabarits, type Mobile, type Reseau, type Zone } from './trafic'
+import { GABARITS, Gels, ROULEURS, quartier, type Evenement, type Gabarits, type Mobile, type Reseau, type Zone } from './trafic'
 
 // vitesse a laquelle les rotors d'une piece sont regles quand sa fiche ne le dit pas
 const VNOM: Record<string, number> = { tramway: 4, convoi_locomotive: 1.2, convoi_wagon: 1.2, fiacre: 3, porteur: 1.2, fourgon_de_refonte: 1.5, rame_aerienne: 4.8, peniche: 1.2, aerostat: 5, porteuse_de_vapeur: 1.8, triporteur: 2.5, citerne: 1.5, chevre_a_vapeur: 1, colmateuse: 5, roue_de_pli: 4, dameur: 1, porte_corps: .6, draisine: 3, berline: 1.2 }
@@ -229,6 +229,27 @@ const definition: Definition = {
       }
       R.n = n
     }
+    /** un corps gele ferme une file sans fin : au bout de dix minutes de monde, le reparateur le tire sur le trottoir */
+    const gels = new Gels(), oeil = new THREE.Vector3(), rayon = new THREE.Vector3()
+    let tGels = 0
+    function rangerGeles(dt: number) {
+      if ((tGels -= dt) > 0) return
+      tGels = .5
+      const F = jeu.services.foule as any, V = jeu.services.vie
+      if (!F?.ranger || !V || F.enRattrapage) return
+      for (const a of F.acteurs) {
+        const h = a.h; if (!h) continue
+        const gele = a.mode !== 'recit' && !a.cache && (h.cadence <= 0 || h.etat === 'gele' || h.etat === 'saisi') && R.surVoie(a.pos.x, a.pos.z)
+        if (!gels.voir(a.id, gele, V.horloge.t)) continue
+        // on le tire a portee de bras d'un trottoir : ni mur entre les deux, ni vide dessous
+        const y = a.pos.y, p = R.degager(a.pos.x, a.pos.z, .35, (x, z) => {
+          if (monde.collisions.sol(x, y + .9, z, 1.6) === null) return false
+          oeil.set(a.pos.x, y + .5, a.pos.z); rayon.set(x - oeil.x, 0, z - oeil.z); const d = rayon.length()
+          return !monde.collisions.rayon(oeil, rayon.divideScalar(d), d + .2)
+        })
+        if (p) F.ranger(a, p.x, p.z)
+      }
+    }
     // le porte-corps ne sort que le lendemain d'une refonte
     let refonte = false, ecoute: (() => void) | undefined
     const porteCorps = R.mobiles.find(m => m.ligne === 'porte_corps')!, citerne = R.mobiles.find(m => m.ligne === 'citerne')!
@@ -245,6 +266,7 @@ const definition: Definition = {
       R.heures(heure, h)
       if (refonte && (5 + 10 / 60 - heure + 24) % 24 <= (h - heure + 24) % 24 && h !== heure) { R.partir(porteCorps); refonte = false }
       corpsSurLaVoie()
+      rangerGeles(dt)
       if (heure < 16.7 && h >= 16.7 && h < 19 && !fourgon.actif) fourgon.delai = 0
       heure = h
       R.avancer(dt); synchroniser(dt); degager(dt)
@@ -259,7 +281,7 @@ const definition: Definition = {
       appeler(nom, p) { return R.appeler(nom, p.x, p.z) },
     }
     jeu.services.trafic = service
-    ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; heure = NaN; synchroniser(0) } }
+    ;(jeu.services.sauvables ??= {}).trafic = { etat: () => ({ ...R.etat(), refonte }), reprendre(e: any) { R.reprendre(e); refonte = !!e?.refonte; gels.vider(); heure = NaN; synchroniser(0) } }
     const module: Module & { reseau: Reseau } = { nom: 'trafic', avancer, fermer() { fini(); ecoute?.(); if (jeu.services.trafic === service) delete jeu.services.trafic }, reseau: R }
     return module
   }

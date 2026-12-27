@@ -27,7 +27,7 @@ export class Jeu {
   }
   dessiner(dt: number) { this.moteur.rendre(this.pause ? 0 : dt) }
   private t0 = 0
-  lancer() { this.t0 = performance.now(); const b = (t: number) => { const dt = Math.min(.1, (t - this.t0) / 1000); this.t0 = t; this.ips += (1 / Math.max(dt, .001) - this.ips) * .05; this.avancer(Math.min(dt, .05)); this.dessiner(dt); requestAnimationFrame(b) }; requestAnimationFrame(b) }
+  lancer() { this.t0 = performance.now(); const b = (t: number) => { const dt = Math.max(0, Math.min(.1, (t - this.t0) / 1000)); this.t0 = t; this.ips += (1 / Math.max(dt, .001) - this.ips) * .05; this.avancer(Math.min(dt, .05)); this.dessiner(dt); requestAnimationFrame(b) }; requestAnimationFrame(b) }
   /** place la caméra à la main (séquences, captures) */
   viser(p: number[], c: number[], fov = 50) { const k = this.moteur.camera; k.position.set(p[0], p[1], p[2]); k.up.set(0, 1, 0); k.lookAt(new THREE.Vector3(c[0], c[1], c[2])); if (k.fov !== fov) { k.fov = fov; k.updateProjectionMatrix() } }
 }

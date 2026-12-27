@@ -6,7 +6,7 @@ import type { Entrees } from '../noyau/entrees'
 const HAUT = new THREE.Vector3(0, 1, 0)
 export class Joueur {
   pos = new THREE.Vector3(); v = new THREE.Vector3(); cap = 0; lacet = 0; tangage = -.06; au_sol = true; vitesse = 0; premiere = false; recul = 2.7; cadence = 1; marche = 1.35; course = 2.9; bloque = false; geste: string | null = null; pas = 0; surPas: ((course: boolean) => void)[] = []; rayon = .27; hauteur = 1.72; tremble = 0; epaule = .42; oeil = 1.58
-  private dist = 2.7; private y = 0; private tmp = new THREE.Vector3(); private cib = new THREE.Vector3(); private incl = 0; private cycle = ''
+  private dist = 2.7; private y = 0; private tmp = new THREE.Vector3(); private haut = new THREE.Vector3(); private cib = new THREE.Vector3(); private incl = 0; private cycle = ''
   constructor(public ex: Exemplaire, private col: Collisions) { }
   aller(x: number, y: number, z: number, cap = 0) { this.pos.set(x, y, z); const s = this.col.sol(x, y + 1.2, z, 6); if (s !== null) this.pos.y = s; this.v.set(0, 0, 0); this.cap = this.lacet = cap; this.y = this.pos.y; this.poserCorps(0) }
   private deplacer(dt: number, e: Entrees) {
@@ -14,8 +14,16 @@ export class Joueur {
     if (veut > .05 && !this.geste) { const cible = Math.atan2(X, Z); let d = cible - this.cap; d = Math.atan2(Math.sin(d), Math.cos(d)); const k = Math.min(1, dt * (5.5 - 2 * (this.vitesse / this.course))); this.cap += d * k; this.incl += (d * .22 * this.vitesse / this.course - this.incl) * Math.min(1, dt * 6); if (Math.abs(d) > 1.9) this.vitesse *= 1 - Math.min(1, dt * 7) } else this.incl *= 1 - Math.min(1, dt * 6)
     // 178 kg : on ne part pas et on ne s'arrête pas d'un coup
     const acc = but > this.vitesse ? 3.4 : 6.5; this.vitesse += Math.max(-acc * dt, Math.min(acc * dt, (this.geste ? 0 : but) - this.vitesse)); this.v.x = Math.sin(this.cap) * this.vitesse; this.v.z = Math.cos(this.cap) * this.vitesse; this.v.y = this.au_sol ? -1.5 : Math.max(-22, this.v.y - 9.8 * dt)
-    const n = Math.max(1, Math.ceil(Math.hypot(this.v.x, this.v.y, this.v.z) * dt / .14)), av = this.pos.clone(); let sol = false
+    const n = Math.max(1, Math.ceil(Math.hypot(this.v.x, this.v.y, this.v.z) * dt / .14)), av = this.pos.clone(), au_sol = this.au_sol; let sol = false
     for (let i = 0; i < n; i++) { const pas = this.tmp.copy(this.v).multiplyScalar(dt / n); this.pos.add(pas); const p = { n: new THREE.Vector3(0, -1, 0) }, q = this.pos.clone(), d = this.col.pousser(this.pos, this.rayon, this.hauteur, p); if (p.n.y > .55) { sol = true; if (d.y > 0) { this.pos.x = q.x + (this.pos.x - q.x) * (p.n.y > .9 ? 1 : .15); this.pos.z = q.z + (this.pos.z - q.z) * (p.n.y > .9 ? 1 : .15) } } }
+    // une bordure de quelques centimètres arrêtait net un corps lent (froid, ou boiteux) : bloqué au sol, on lève le pied
+    const voulu = Math.hypot(this.v.x, this.v.z) * dt
+    const fait0 = Math.hypot(this.pos.x - av.x, this.pos.z - av.z)
+    if (au_sol && voulu > 1e-4 && fait0 < voulu * .6) {
+      const h = this.haut.set(av.x + this.v.x * dt, av.y + .2, av.z + this.v.z * dt); this.col.pousser(h, this.rayon, this.hauteur)
+      // on ne lève le pied que si cela fait vraiment avancer (un long d'un mur compris)
+      if (Math.hypot(h.x - av.x, h.z - av.z) > fait0 + voulu * .3) { const g = this.col.sol(h.x, av.y + .4, h.z, .7); if (g !== null && g - av.y < .2) { this.pos.set(h.x, g, h.z); sol = true } }
+    }
     if (!sol && this.au_sol && this.v.y <= 0) { const g = this.col.sol(this.pos.x, this.pos.y + .4, this.pos.z, .82); if (g !== null) { this.pos.y = g; sol = true } } this.au_sol = sol; if (sol) this.v.y = 0
     const fait = Math.hypot(this.pos.x - av.x, this.pos.z - av.z) / Math.max(dt, 1e-4); if (fait < this.vitesse * .55) this.vitesse = Math.max(fait, this.vitesse - 9 * dt); if (this.pos.y < -12) this.aller(av.x, 30, av.z, this.cap)
   }

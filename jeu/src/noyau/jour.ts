@@ -4,16 +4,16 @@ import type { Moteur } from '../rendu/moteur'
 type C = [number, number, number]
 // heure : lumière du ciel (cd/m²), zénith, horizon, nuages
 const CLES: [number, C, C, C, C][] = [
-  [0, [.40, .47, .56], [.050, .064, .082], [.155, .150, .150], [.115, .118, .128]],
-  [6.6, [.46, .52, .62], [.060, .078, .10], [.20, .18, .17], [.14, .14, .15]],
-  [7.7, [6, 5.2, 5.0], [1.6, 1.7, 2.0], [5.6, 3.6, 2.2], [3.0, 2.1, 1.6]],
-  [9.2, [30, 30, 31], [9, 10.5, 12.5], [22, 19.5, 16], [13, 12, 10.8]],
-  [12.2, [54, 55, 56], [17, 20, 23.5], [38, 36, 31.5], [23, 22.4, 21]],
-  [14.8, [40, 38, 36], [12, 13.2, 15], [32, 25.5, 18.5], [17, 14.6, 12]],
-  [16.3, [12, 8.4, 6.0], [3, 2.9, 3.4], [15, 7.4, 3.2], [7, 3.8, 2.1]],
-  [17.4, [1.5, 1.05, .85], [.34, .30, .33], [1.6, .85, .42], [.95, .55, .32]],
-  [18.5, [.48, .53, .62], [.062, .076, .096], [.24, .19, .15], [.17, .15, .14]],
-  [24, [.40, .47, .56], [.050, .064, .082], [.155, .150, .150], [.115, .118, .128]]]
+  [0, [.38, .52, .78], [.045, .068, .115], [.120, .145, .185], [.095, .112, .150]],
+  [6.6, [.46, .60, .86], [.058, .086, .140], [.17, .18, .21], [.12, .14, .18]],
+  [7.7, [5.4, 5.2, 5.8], [1.4, 1.8, 2.6], [5.0, 3.6, 2.6], [2.7, 2.2, 2.0]],
+  [9.2, [28, 30, 34], [8, 11, 15], [20, 20, 19], [12, 12.4, 13]],
+  [12.2, [50, 54, 60], [11, 16, 25], [30, 32, 34], [20, 21.5, 24]],
+  [14.8, [40, 38, 38], [10, 13, 18], [29, 26, 22], [16, 15, 14]],
+  [16.3, [9.4, 8.8, 9.6], [2.2, 2.8, 4.4], [13, 7.6, 4.0], [5.6, 3.9, 3.0]],
+  [17.4, [1.05, 1.1, 1.45], [.20, .27, .46], [1.25, .80, .60], [.62, .50, .52]],
+  [18.5, [.48, .58, .78], [.058, .080, .122], [.21, .19, .20], [.14, .15, .18]],
+  [24, [.38, .52, .78], [.045, .068, .115], [.120, .145, .185], [.095, .112, .150]]]
 export class Jour {
   heure = 6; courant = 1; tension = 1; purge = 0; densite = .027; private bas = new THREE.Vector3()
   /** courant : 1 dynamo en marche, 0 coupée ; purge : 0 à 1, épaissit le brouillard au sol */
@@ -24,7 +24,10 @@ export class Jour {
     this.tension += (this.courant - this.tension) * Math.min(1, dt * (this.courant < this.tension ? .9 : .45)); const pu = this.tension, vac = 1 - .035 * Math.max(0, Math.sin(temps * 1.7) * Math.sin(temps * .43 + 1)) - (pu < .97 && pu > .03 ? .35 * Math.max(0, Math.sin(temps * 31) * Math.sin(temps * 7.3)) : 0), n = Math.max(0, pu * pu * vac); m.ambre.set(1, .60 + .04 * pu, .25 + .04 * pu).multiplyScalar(n); this.lampes = n
     const v = 1 + .10 * Math.sin(temps * 2.1) * Math.sin(temps * 5.3 + 1.3) + .05 * Math.sin(temps * 11.7); m.feu.set(1, .37, .095).multiplyScalar(v); this.foyers = v
     const nuit = THREE.MathUtils.clamp(1 - m.ciel.y / 30, .12, 1); m.u.uVeille.value = (.16 + .34 * nuit) * (n > .25 ? 1 : 0); const az = (h - 12.2) / 24 * 2 * Math.PI, el = Math.max(-.2, .34 * Math.cos(az * 1.35)); m.u.uSoleil.value.set(Math.sin(-az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el), el > 0 ? Math.min(40, m.ciel.y * 1.1) : 0)
-    m.u.uBrume.value.set(this.densite * (1 + 1.25 * this.purge), .0011, 19 + 6 * this.purge, .75); void this.bas
+    // en plein jour la brume se leve a moitie et l'image reprend du contraste ; la nuit, l'oeil se regle sur les lampes et le ciel parait bleu
+    const clair = THREE.MathUtils.smoothstep(m.ciel.y, 6, 45), sombre = 1 - THREE.MathUtils.smoothstep(m.ciel.y, .8, 12)
+    m.u.uBalance.value.set(1 - .03 * sombre, 1 + .01 * sombre, 1 + .09 * sombre, 1.12 + .16 * clair)
+    m.u.uBrume.value.set(this.densite * (1 - .42 * clair) * (1 + 1.25 * this.purge), .0011, 19 + 6 * this.purge, .75); void this.bas
   }
   lampes = 1; foyers = 1
 }

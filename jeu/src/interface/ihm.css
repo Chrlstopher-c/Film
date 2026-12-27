@@ -28,10 +28,15 @@
 .ih-etroit:not(.ih-doigt) .ih-sous{bottom:calc(var(--ih-instr-h) * 1.75 + 14px)}
 .ih-etroit:not(.ih-doigt) .ih-invite{top:38%}
 .ih-etroit:not(.ih-doigt) .ih-avis{top:132px}
+/* écran bas et étroit : la réplique se loge à droite des cadrans, pas sur l’ordre du jour */
+.ih-etroit.ih-couche:not(.ih-doigt) .ih-sous{left:calc(var(--ih-instr-l) + 18px);right:8px;bottom:6px;width:auto;max-width:none;transform:none;font-size:1.05em;padding:.6em .9em}
+/* et l’invite au milieu de ce qui reste, sous les avis */
+.ih-etroit.ih-couche:not(.ih-doigt):not(.ih-cinema) .ih-invite{left:calc((100vw + var(--ih-instr-l)) / 2);top:54%;max-width:calc(100vw - var(--ih-instr-l) - 30px);width:max-content}
+.ih-etroit.ih-couche:not(.ih-doigt) .ih-avis{top:96px}
 .ih-doigt .ih-sous{bottom:calc(214px + env(safe-area-inset-bottom));padding-left:1.6em;padding-right:1.6em}
 .ih-doigt.ih-couche .ih-sous{bottom:max(6px,env(safe-area-inset-bottom));max-width:min(100vw - 370px,34em);padding:.7em 1.4em}
 /* le texte se pousse a droite de l'instrument quand le centre ne suffit pas */
-.ih:not(.ih-etroit):not(.ih-doigt):not(.ih-cinema) .ih-sous{left:max(50%,var(--ih-instr-l) * 1.6 + 14em);max-width:min(40em,(100vw - max(50%,var(--ih-instr-l) * 1.6 + 14em)) * 2)}
+.ih:not(.ih-etroit):not(.ih-doigt):not(.ih-cinema) .ih-sous{left:calc(var(--ih-instr-l) * 1.6 + 24px);right:14px;margin-inline:auto;width:fit-content;max-width:min(40em,100vw - var(--ih-instr-l) * 1.6 - 38px);transform:none}
 .ih.ih-cinema .ih-sous{left:50%;bottom:max(2vh,clamp(7vh,(100vh - 100vw / 2.39) / 2,16vh) - 4.5em);max-width:min(96vw,46em)}
 /* la bande du bas est partagee avec le bouton qui passe la sequence : le texte lui laisse la place */
 .ih.ih-cinema:not(.ih-etroit):not(.ih-doigt) .ih-sous{max-width:min(46em,100vw - 380px)}

@@ -7,6 +7,14 @@
   "heure": 5.67
  },
  "lieux": {
+  "poste_nef": {
+   "pos": [-13.2, 0, -30],
+   "cap": 0
+  },
+  "bassin": {
+   "pos": [4.4, 0, -54.3],
+   "cap": 90
+  },
   "depart": {
    "pos": [
     -5,
@@ -613,6 +621,9 @@
    ]
   ]
  },
+ "postes": {
+  "eulalie": ["eulalie", "eulalie", 0]
+ },
  "raccourcis": [
   {
    "id": "monter",
@@ -672,7 +683,7 @@
      "decor": {
       "heure": 5.67
      },
-     "entree": [
+     "entree": [{"recharger": [1, "poste"]},
       {
        "sequence": "ouverture",
        "sinon": [
@@ -831,6 +842,16 @@
      ]
     },
     {
+     "id": "1.eau",
+     "objectif": [
+      "L’eau",
+      "La couronne chauffe. Le bassin est à l’entrée de la nef."
+     ],
+     "lieu": "bassin",
+     "fin": { "agir": { "lieu": "bassin", "nom": "Remplir la couronne", "geste": "bassin" } },
+     "entree": [{ "dire": "soif" }]
+    },
+    {
      "id": "1.libre",
      "objectif": [
       "Le poste",
@@ -865,7 +886,7 @@
      "fin": {
       "agir": {
        "lieu": "poste",
-       "nom": "Se brancher (vapeur 1 th, caisse 2 th)"
+       "nom": "Se brancher (vapeur 1 th, caisse 2 th)", "geste": "recharge"
       }
      },
      "decor": {
@@ -1222,6 +1243,7 @@
       }
      ]
     },
+    {"id": "4.poste_route", "objectif": ["Le poste du nord", "Passe au poste du nord, puis remonte à la nef II."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_nef"}]},
     {
      "id": "4.nef",
      "objectif": [
@@ -1322,6 +1344,7 @@
       }
      ]
     },
+    {"id": "4.poste_nef", "objectif": ["Le poste du nord", "Recharge-toi. La venelle est à soixante mètres."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_venelle"}]},
     {
      "id": "4.venelle",
      "objectif": [
@@ -1488,6 +1511,7 @@
       }
      ]
     },
+    {"id": "4.poste_quart", "objectif": ["Le poste du nord", "Redescends au quart par le poste du nord. Branche-toi."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_quart"}]},
     {
      "id": "4.plomb",
      "objectif": [
@@ -1547,6 +1571,7 @@
       }
      ]
     },
+    {"id": "4.poste_soir", "objectif": ["Le poste du nord", "Recharge-toi avant la nuit. Le gel tombe."], "lieu": "poste_nef", "fin": {"agir": {"lieu": "poste_nef", "nom": "Se brancher", "geste": "recharge"}}, "entree": [{"dire": "avant_nuit"}]},
     {
      "id": "4.libre",
      "objectif": [
@@ -1910,6 +1935,7 @@
     },
     {
      "id": "6.nef81",
+     "ellipse": false,
      "objectif": [
       "Le quart de III",
       "Onze pelletées. La porte va un quart trop vite."
@@ -1980,6 +2006,7 @@
     },
     {
      "id": "6.envers",
+     "ellipse": false,
      "objectif": [
       "Le compte",
       "Le soutier compte."
@@ -2026,6 +2053,7 @@
     },
     {
      "id": "6.cran",
+     "ellipse": false,
      "objectif": [
       "Le cran",
       "Le bras de laiton monte. Ne bouge pas."
@@ -2067,6 +2095,7 @@
     },
     {
      "id": "6.retour",
+     "ellipse": false,
      "objectif": [
       "Retour",
       "La couronne souffle par cinq trous."

@@ -132,6 +132,14 @@ export class CorpsJoueur implements ServiceCorps {
     if (source === 'poste') { this.percerInterets(); this.inscrire('injection') } else if (source !== 'collier') this.inscrire('secours', Math.round(INJECTION * j / CAPACITE_VAPEUR), source === 'taverne' ? 'vapeur à la buvette' : LIBELLES.secours)
     return r
   }
+  /** des heures ont passé hors champ : le corps est repassé au poste et au bassin, au tarif de tous. Rend la ligne à afficher */
+  ellipse(): string {
+    const achats: string[] = []
+    if (this.vapeur < 0.85 && this.recharger(1, 'poste') > 0) achats.push('un kilo')
+    if (this.batterie < 0.6) { this.reserves.elecRecue += GABARIT.capaciteBatterie - this.reserves.batterie; this.reserves.batterie = GABARIT.capaciteBatterie; this.percerInterets(); this.inscrire('echange'); achats.push('une caisse') }
+    this.remplirEau()
+    return achats.length ? `Entre-temps, au poste : ${achats.join(' et ')}.` : ''
+  }
   /** part de réservoir d'huile bue */
   boire(part: number) { this.huile = borne(this.huile + part) }
   remplirEau() { remplirEau(this.reserves) }

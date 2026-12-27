@@ -70,7 +70,7 @@ export class Recit {
   private entrer(id: string, reprise: boolean, r: Pick<Etat, 'joue' | 'n' | 'heure' | 'pos'> = {}) {
     let t = this.trouver(id); if (!t) return
     for (let i = 0; i < 90 && t[1].si && !this.vrai(t[1].si); i++) t = this.trouver(this.suivante(t[1].id))!
-    const [c, e] = t; this.ici = t; this.etat.chapitre = c.id; this.etat.etape = e.id; this.etat.drapeaux.jours = c.jours; this.tour++
+    const [c, e] = t, avantIci = this.ici as [Chapitre, Etape] | undefined; this.ici = t; this.etat.chapitre = c.id; this.etat.etape = e.id; this.etat.drapeaux.jours = c.jours; this.tour++
     this.file = []; this.fond = []; this.fondT = 0; this.attente = null; this.enHistoire = false; this.enScene.clear(); this.phase = r.joue ? 'jeu' : 'entree'; this.entame = false
     this.m = { t: 0, n: r.joue ? r.n ?? 0 : 0, agi: false, charge: false, ouvert: false, cycle: -1, lance: -1, ratees: 0, dernier: -9, tenu: 0, haut: 0 }
     const h = this.hote; let heure = r.heure ?? e.decor?.heure
@@ -81,6 +81,8 @@ export class Recit {
       const avant = c.etapes.slice(0, k).reverse().find(x => !x.si || this.vrai(x.si)), nom = e.fin.atteindre ? avant?.lieu ?? (c === this.sc.chapitres[0] ? 'depart' : 'carrefour') : e.lieu
       if (r.pos) h.teleporter([r.pos[0], r.pos[1], r.pos[2]], r.pos[3] ?? 0); else h.teleporter(this.lieu(nom), this.sc.lieux[nom]?.cap ?? 0)
     }
+    // le temps sauté s'est passé quelque part : le corps est repassé au poste, et le livret le dit
+    if (!reprise && !r.joue && avantIci && e.ellipse !== false && (avantIci[0].jours !== c.jours || heure !== undefined && dansHeures((heure - h.heure() + 24) % 24, [1.5, 20]))) h.ellipse()
     if (heure !== undefined) h.fixerHeure(heure)
     const coupure = e.decor?.coupure ?? c.decor.coupure ?? false, purge = e.decor?.purge ?? c.decor.purge ?? 0
     if (coupure !== this.coupe) { this.coupe = coupure; h.coupure(coupure) }
@@ -119,7 +121,7 @@ export class Recit {
       L.push({ id, action, nom, pos: [p[0] + Math.sin(a) * k, p[1] + 1.1, p[2] + Math.cos(a) * k], rayon: rayon ?? this.sc.lieux[lieu]?.rayon ?? 2.2, actif: () => tour === this.tour && actif() })
     }
     const jeu = () => this.libre && this.phase === 'jeu'
-    if (f.agir) ci('fin', f.agir.nom, f.agir.lieu, jeu)
+    if (f.agir && !(f.agir.geste && this.hote.vrais())) ci('fin', f.agir.nom, f.agir.lieu, jeu)
     if (f.repeter) ci('rep', f.repeter.nom, f.repeter.lieu, () => jeu() && this.m.n < f.repeter!.n && this.m.t - this.m.dernier >= (f.repeter!.delai ?? .5))
     // avec le module des gestes, la pelle et les caisses sont les vraies : le récit ne fait que les compter
     const vrais = this.hote.vrais()
@@ -130,7 +132,8 @@ export class Recit {
     })
     if (f.porter && !vrais) { ci('prendre', f.porter.prendre, f.porter.de, () => jeu() && !this.m.charge, 'recit', 2.6); ci('poser', f.porter.poser, f.porter.vers, () => jeu() && this.m.charge, 'recit', 2.6) }
     if (this.attente?.rappel) ci('repondre', 'Revenir répondre', e.lieu, () => true, 'recit', 3)
-    for (const r of this.sc.raccourcis) ci('va:' + r.id, r.nom, r.lieu, () => this.libre && !this.miniJeu)
+    // l'ascenseur sert toujours : une étape à pelleter peut commencer deux étages plus haut
+    for (const r of this.sc.raccourcis) ci('va:' + r.id, r.nom, r.lieu, () => this.libre)
     // regarder ne passe jamais devant ce que l'étape demande
     const actions = L.slice(), pres = (c: CibleRecit, m: number) => { const p = this.hote.pos(); return Math.abs(c.pos[0] - p[0]) < m && Math.abs(c.pos[2] - p[2]) < m }
     for (const x of this.sc.examens) {
@@ -161,9 +164,13 @@ export class Recit {
   evenement(action: string, pos: { x: number; y: number; z: number }, info: Record<string, any>) {
     // une caisse portée avant qu'on la demande compte aussi
     if (action === 'livraison') { this.etat.drapeaux.caisses = Math.max(+(this.etat.drapeaux.caisses ?? 0), +info.compte || 0); if (this.demarre) this.compterCaisses(); return }
+    const g = this.demarre && this.phase === 'jeu' ? this.courant()[1].fin.agir : undefined
+    if (g?.geste === action) { const l = this.lieu(g.lieu); if (Math.hypot(pos.x - l[0], pos.z - l[2]) < 4) this.m.agi = true; return }
     if (action !== 'pelletee' || !this.demarre || this.phase !== 'jeu') return
     const r = this.courant()[1].fin.rythme; if (!r) return
-    const m = this.m, l = this.lieu(r.lieux[this.visee(r)]); if (Math.hypot(pos.x - l[0], pos.z - l[2]) > 3) return
+    const m = this.m, but = r.lieux[this.visee(r)], l = this.lieu(but), loin = (n: string) => { const p = this.lieu(n); return Math.hypot(pos.x - p[0], pos.z - p[2]) > 3 }
+    // jetée à la mauvaise porte : sans un mot, on resterait là à charger pour rien
+    if (loin(but)) { if (r.lieux.some(n => !loin(n))) this.hote.avis(`Pas cette porte. La tienne : la ${but === 'facade4' ? 'quatre' : 'trois'}.`, 'objectif'); return }
     if (!info.ouverte) { this.payer(.2, 'charbon au sol'); return }
     if (m.n >= r.n || +info.qualite < .25) return
     m.n++; this.palier(m.n); this.publier()
@@ -249,7 +256,8 @@ export class Recit {
     else if (e.gagner) this.gagner(+e.gagner[0], String(e.gagner[1]))
     else if (e.avoir !== undefined) { this.etat.compte.avoir = Math.round((this.etat.compte.avoir + e.avoir) * 10) / 10; h.avis(`Avoir au Magasin : ${milliers(this.etat.compte.avoir)} th`, e.avoir > 0 ? 'gain' : 'dette') }
     else if (e.drapeau) { this.etat.drapeaux[String(e.drapeau[0])] = e.drapeau[1] as Val; this.regler() }
-    else if (e.recharger) { const c = h.corps(); if (c) { c.recharger(+e.recharger[0], e.recharger[1] as 'poste') } else if (+e.recharger[2] > 0) this.payer(+e.recharger[2], 'recharge') }
+    // au-dessus de 80 %, le poste n'injecte rien : la scène ne facture pas un fond de cuve
+    else if (e.recharger) { const c = h.corps(); if (c) { if (!(c.vapeur! >= .8)) c.recharger(+e.recharger[0], e.recharger[1] as 'poste') } else if (+e.recharger[2] > 0) this.payer(+e.recharger[2], 'recharge') }
     else if (e.boire !== undefined) h.corps()?.boire(e.boire)
     else if (e.eau) h.corps()?.remplirEau?.()
     else if (e.depenser !== undefined) h.corps()?.depenser(e.depenser)
@@ -260,7 +268,12 @@ export class Recit {
   private condition(f: Cond, dt: number): boolean {
     const m = this.m; m.t += dt
     if (f.atteindre) return this.distance(f.atteindre) < (f.rayon ?? this.sc.lieux[f.atteindre]?.rayon ?? 2.2)
-    if (f.agir) return m.agi
+    if (f.agir) {
+      if (!m.agi || f.agir.geste && this.hote.occupe()) return false
+      // lance prise ou poste à sec : le geste n'a rien donné, l'étape attend qu'on se soit vraiment branché
+      if (f.agir.geste === 'recharge' && this.hote.corps()?.vapeur! < .6) { m.agi = false; return false }
+      return true
+    }
     if (f.repeter) return m.n >= f.repeter.n
     if (f.rythme) { if (!this.hote.vrais()) this.battre(f.rythme); return m.n >= f.rythme.n }
     if (f.porter) return m.n >= f.porter.n
@@ -310,7 +323,7 @@ export class Recit {
   }
   private voulu(a: (string | number)[]): ActeurVoulu { return { piece: String(a[0]), pos: this.lieu(String(a[1])), cap: +(a[2] ?? 0) } }
   private peupler() {
-    const [c, e] = this.courant(), A: Record<string, (string | number)[] | null> = { ...c.decor.acteurs, ...e.decor?.acteurs }, M = new Map<string, ActeurVoulu>()
+    const [c, e] = this.courant(), A: Record<string, (string | number)[] | null> = { ...this.sc.postes, ...c.decor.acteurs, ...e.decor?.acteurs }, M = new Map<string, ActeurVoulu>()
     for (const [id, a] of Object.entries(A)) if (a) M.set(id, this.voulu(a))
     if (e.libre) { for (const h of this.sc.histoires) if (h.acteurs && this.possible(h)) for (const [id, a] of Object.entries(h.acteurs)) if (a && !M.has(id)) M.set(id, this.voulu(a)); for (const [id, a] of this.enScene) M.set(id, a) }
     this.hote.acteurs(M)
@@ -371,6 +384,7 @@ export function verifier(sc: Scenario, tx: Textes, sequences?: string[]): string
   }
   for (const h of sc.histoires) { lieu(h.lieu, h.id); acteurs(h.acteurs, h.id); effets(h.effets, h.id) }
   for (const r of sc.raccourcis) { lieu(r.lieu, r.id); lieu(r.vers, r.id) }
+  acteurs(sc.postes, 'postes')
   for (const s of sc.froid.sources) lieu(s, 'froid')
   for (const x of sc.examens) if (!tx.examens[x.id]) err.push(`examen sans texte : ${x.id}`)
   for (const k of Object.keys(tx.examens)) if (!sc.examens.some(x => x.id === k)) err.push(`examen sans lieu : ${k}`)

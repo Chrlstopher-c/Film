@@ -390,6 +390,8 @@ export class Affichage implements Pancartes {
     for (let j = this.plaques.length - 1; j >= 0; j--) {
       const q = this.plaques[j], s = q.suivi; if (!s) continue
       const x = s.ex, m = x.m, k = s.cle; if (x.lot.ex.indexOf(x) < 0) { this.retirer(q); continue }
+      // un cycle a temps negatif (dt de la premiere image) lit hors des poses de la piece : on garde la place d'avant
+      if (s.os && !(x.ta >= 0)) continue
       const vis = x.visible, ta = s.os ? Math.fround(x.ta) : 0
       let change = vis !== s.visible || k[12] !== ta; for (let i = 0; i < 12 && !change; i++) change = k[i] !== m[i]
       if (!change) continue

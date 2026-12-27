@@ -63,6 +63,26 @@ export class Reseau {
     if (C.y < 2) for (const z of this.zones) { let a: number | null = null, b = 0, ax = 0, az = 0; const clore = () => { if (a === null) return; const p = C.point(b, this.q); m.passages.push({ z, a, b, axe: Math.abs(p.x - ax) >= Math.abs(p.z - az) ? 'x' : 'z' }); a = null }; for (let i = 0, n = Math.round((C.a - C.de) / .1); i <= n; i++) { const s = C.de + i * .1, p = C.point(s, this.q); if (p.x >= z.x0 && p.x <= z.x1 && p.z >= z.z0 && p.z <= z.z1) { if (a === null) { a = s; ax = p.x; az = p.z } b = s } else clore() } clore() }
     this.mobiles.push(m); this.ordre = [...this.mobiles].sort((x, y) => +y.priorite - +x.priorite); return m
   }
+  private voies: { x: number; z: number; l: number }[] | null = null
+  /** les points de toutes les voies au sol, tous les 25 cm, avec la demi-largeur du plus large mobile qui y passe */
+  private releverVoies() {
+    const larges = new Map<Chemin, number>(); for (const m of this.mobiles) if (m.chemin.y >= 0 && m.chemin.y < 2) larges.set(m.chemin, Math.max(larges.get(m.chemin) ?? 0, m.demi))
+    const V: { x: number; z: number; l: number }[] = []
+    for (const [C, l] of larges) for (let s = C.de; s <= C.a; s += .25) { const p = C.point(s, { x: 0, z: 0 }); V.push({ x: p.x, z: p.z, l }) }
+    return V
+  }
+  /** vrai si un corps de rayon r, pose en (x, z), arrete ce qui roule (avec « marge » metres en plus) */
+  surVoie(x: number, z: number, r = .35, marge = 0): boolean {
+    const V = this.voies ??= this.releverVoies()
+    for (let i = 0; i < V.length; i++) { const p = V[i], l = p.l + r + .15 + marge, dx = x - p.x, dz = z - p.z; if (dx < l && dx > -l && dz < l && dz > -l && dx * dx + dz * dz < l * l) return true }
+    return false
+  }
+  /** la place hors de toute voie la plus proche de (x, z) que « libre » accepte, ou null */
+  degager(x: number, z: number, r = .35, libre: (x: number, z: number) => boolean = () => true): P2 | null {
+    for (let d = .5; d <= 8; d += .25) for (let k = 0; k < 24; k++) { const t = k * Math.PI / 12, u = x + Math.cos(t) * d, w = z + Math.sin(t) * d; if (!this.surVoie(u, w, r, .25) && libre(u, w)) return { x: u, z: w } }
+    return null
+  }
+
   /** vrai si la ligne (ou son nom court : « tramway » pour les deux sens) est arretee */
   private fermee(m: Mobile) { return this.arretees.has(m.ligne) || this.arretees.has(m.nom) }
   private eteint(m: Mobile) { return this.fermee(m) || (m.cable && this.coupure) }
@@ -218,6 +238,23 @@ export class Reseau {
       for (const m of this.ordre) if (m.actif) this.conduire(m, h)
     }
   }
+}
+
+/** secondes de monde qu'un corps gele reste sur une voie avant que le reparateur vienne le ranger */
+export const DELAI_RANGEMENT = 600
+/** depuis quand chaque corps gele ferme une voie */
+export class Gels {
+  private depuis = new Map<number, number>()
+  /** vrai une fois, quand le corps est sur une voie depuis DELAI_RANGEMENT ; faux des qu'il la quitte */
+  voir(id: number, gele: boolean, t: number): boolean {
+    if (!gele) { this.depuis.delete(id); return false }
+    const d = this.depuis.get(id)
+    if (d === undefined || d > t) { this.depuis.set(id, t); return false }
+    if (t - d < DELAI_RANGEMENT) return false
+    // s'il ne peut pas etre range cette fois, on recommence un delai plus tard
+    this.depuis.set(id, t); return true
+  }
+  vider() { this.depuis.clear() }
 }
 
 /** les longueurs viennent des pieces posees ; chaque entree : [vers l'avant, vers l'arriere, demi-largeur] */

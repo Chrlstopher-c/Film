@@ -87,7 +87,7 @@ const POIDS: Record<string, number> = { chauffeur: 170, soutier: 130, porteur: 2
 const VOIX_ESPECE: Record<string, NomVoix> = { chauffeur: 'chauffeur', soutier: 'chauffeur', tisonne: 'chauffeur', porteur: 'jarre', grand_corps: 'colosse', coursier: 'coursier', veilleur: 'veilleur', huissier: 'huissier', soixante_deux: 'enfant', grosse_tete: 'enfant', vannier: 'porte', crieur: 'crieur', commun: 'jarre', ajusteur: 'porte', eulalie: 'jarre', octavie: 'porte' }
 const AU_HASARD: NomVoix[] = ['jarre', 'chauffeur', 'porte', 'coursier', 'veilleur', 'postier']
 /** voix simultanees admises pour un meme son (les pas de la foule et les cloches de tram se marchaient dessus) */
-export const PLAFONDS: Record<string, number> = { cloche_tram: 2, pas_pave: 4, pas_tole: 4, pas_grille: 4, pas_escalier: 4, defaut: 6 }
+export const PLAFONDS: Record<string, number> = { cloche_tram: 2, choc_tole: 3, choc_grille: 3, choc_tuyau: 3, soupape: 2, pas_pave: 4, pas_tole: 4, pas_grille: 4, pas_escalier: 4, defaut: 6 }
 /** la voix vient du recit, sinon de l'espece de celui qui parle, sinon de son nom (toujours la meme) */
 export function voixDe(qui: string, voix?: string, espece?: string): NomVoix {
   if (voix && voix in VOIX) return voix as NomVoix
@@ -112,7 +112,22 @@ const MOTEURS: Record<string, { son: NomSon; portee: number; vol: number; h: num
   rame_aerienne: { son: 'bielle', portee: 9, vol: .8, h: .9, y: -1, cad: v => .3 + v * .55, joint: ['choc_tuyau', 6, .6] },
   peniche: { son: 'piston', portee: 9, vol: .7, h: .55, y: 1.5, cad: v => .6 + v * .8 },
   aerostat: { son: 'piston', portee: 9, vol: .4, h: 1.35, y: -9, cad: v => 3 + v },
+  // les dix rouleurs de la voirie : petits et aigus, ou lourds et lents, on les reconnait sans les voir
+  porteuse_de_vapeur: { son: 'piston', portee: 5, vol: .6, h: .75, y: 1, cad: v => .8 + v * 1.6, joint: ['choc_grille', 3, .25] },
+  triporteur: { son: 'engrenage', portee: 2, vol: .35, h: 1.5, y: .5, cad: v => 6 + v * 14, joint: ['crampons', 1, .3] },
+  citerne: { son: 'bielle', portee: 4, vol: .5, h: .6, y: 1, cad: v => .4 + v * 1.4, joint: ['choc_tuyau', 5, .3] },
+  chevre_a_vapeur: { son: 'piston', portee: 5, vol: .55, h: 1.15, y: 1.5, cad: v => 1 + v * 2 },
+  colmateuse: { son: 'verin', portee: 4, vol: .5, h: .55, y: .8, cad: v => .3 + v * .5, joint: ['tampon', 3, .35] },
+  roue_de_pli: { son: 'engrenage', portee: 1.8, vol: .3, h: 1.9, y: .6, cad: v => 10 + v * 18 },
+  dameur: { son: 'pilon', portee: 6, vol: .5, h: 1.2, y: .4, cad: v => .5 + v * .7 },
+  porte_corps: { son: 'verin', portee: 3, vol: .35, h: .5, y: 1, cad: v => .25 + v * .5, joint: ['pas_pave', .9, .5] },
+  draisine: { son: 'bielle', portee: 3, vol: .4, h: 1.4, y: .5, cad: v => 1 + v * 1.5, joint: ['choc_grille', 4, .3] },
+  berline: { son: 'engrenage', portee: 3, vol: .4, h: .45, y: .5, cad: v => 4 + v * 8, joint: ['choc_tole', 3, .25] },
 }
+/** seuls les essieux sur rail claquent deux fois par joint */
+const DEUX_COUPS = new Set(['tramway', 'convoi_locomotive', 'convoi_wagon', 'fourgon_de_refonte', 'rame_aerienne', 'draisine', 'berline'])
+/** pour les essais : les pieces qui ont un moteur */
+export const PIECES_SONORES = Object.keys(MOTEURS)
 
 interface Vapeur { jet: Jet; k: number; par: number; force: number; occl: number; d: number }
 
@@ -444,7 +459,7 @@ export class Sonorisateur implements Sonorisation {
       const b = r.boucles[0], allure = Math.abs(v.vitesse), roule = allure > .05
       b.veut = true; b.vol = M.vol * (roule ? borne(.45 + allure / 4) : M.son === 'piston' ? .22 : 0); b.h?.position(r.tete)
       if (regle) { b.regler(M.cad(allure), borne(.3 + allure / 5)); const o = this.viser(r.tete); if (o >= 0) b.occl = r.occl = o }
-      if (M.joint && roule) { r.acc += allure * dt; if (r.acc >= M.joint[1]) { r.acc %= M.joint[1]; this.emettre(M.joint[0], { position: r.tete, volume: M.joint[2], portee: M.portee, occlusion: r.occl, ...(M.joint[0] === 'pas_pave' && { poids: 320 }) }); if (v.pose.piece.nom !== 'porteur' && v.pose.piece.nom !== 'fiacre') this.son(.16, M.joint[0], { position: r.tete, volume: M.joint[2] * .7, portee: M.portee, occlusion: r.occl }) } }
+      if (M.joint && roule) { r.acc += allure * dt; if (r.acc >= M.joint[1]) { r.acc %= M.joint[1]; this.emettre(M.joint[0], { position: r.tete, volume: M.joint[2], portee: M.portee, occlusion: r.occl, ...(M.joint[0] === 'pas_pave' && { poids: 320 }) }); if (DEUX_COUPS.has(v.pose.piece.nom)) this.son(.16, M.joint[0], { position: r.tete, volume: M.joint[2] * .7, portee: M.portee, occlusion: r.occl }) } }
       if (v.pose.piece.nom === 'peniche' && roule && (r.cor -= dt) <= 0) { r.cor = 90 + Math.random() * 60; this.emettre('cor_colosse', { position: r.tete, volume: .5, hauteur: 1.3 }) }
     }
     for (const [v, r] of R) if (this.t - r.vu > .05) { r.boucles[0].veut = false; if (!r.boucles[0].h) R.delete(v) }
@@ -481,7 +496,7 @@ export class Sonorisateur implements Sonorisation {
       const long = periode > 20
       if (!long && this.jetons < (v.d < 5 ? .5 : 1)) continue
       if (!long) this.jetons = Math.max(0, this.jetons - 1)
-      const duree = Math.min(periode * .4, periode > 20 ? 3 : .6), force = v.force * (j.pose.p.p === 'brasero' ? .4 : .4 + .6 * this.reseau)
+      const duree = Math.min(periode * .4, periode > 20 ? 3 : .6), force = v.force * (j.pose.p?.p === 'brasero' ? .4 : .4 + .6 * this.reseau)
       if (j.e.genre === 'goutte') this.emettre('goutte', { position: j.pos, volume: .8, occlusion: v.occl })
       else if (periode > 20) this.emettre('purge', { position: j.pos, volume: force, occlusion: v.occl, portee: 9 })
       else if (duree > 1.2) this.emettre('jet_vapeur', { position: j.pos, volume: force, duree, occlusion: v.occl, portee: 3, intensite: force })

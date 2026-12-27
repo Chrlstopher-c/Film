@@ -11,6 +11,9 @@ import { secours } from './secours.ts'
 
 export const REGLAGES = {
   /** au-dela, mise a jour une image sur quatre (m) */ loin: 60,
+  /** en deca, mise a jour a chaque image meme hors champ (m) */ pres: 12,
+  /** un corps arrete reprend ses decisions toutes les n mises a jour */ reflexion: 4,
+  /** pas du corps gele que le reparateur tire hors de la voie (m/s) */ traine: .3,
   /** ecart lateral maximal de part et d'autre du trajet (m) */ ecart: .34,
   /** rayon que les corps laissent au joueur (m) */ joueur: 1.15,
   /** rayon que la foule laisse a l'Huissier (m) */ huissier: 2.3,
@@ -66,7 +69,8 @@ export class Figurant implements Acteur {
   ox = 0; oz = 0; px = 0; pz = 0; presse = false; dec = 0; poids = 0; v = 0; marche = false; cache = false; neuf = true; dtAcc = 0
   regard: THREE.Vector3 | null = null; tRegard = 0; reposRegard = 0; force: string | null = null; tForce = 0; cycle = ''
   but: THREE.Vector3 | null = null; vAller = .9; fini: ((ok: boolean) => void) | null = null; refuge = 0; gx = 0; gz = 0; gy = 0; tSol = 0
-  lampes: Source[] = []; pose: Pose; /** ecart pour contourner un obstacle (m), et delai avant de regarder devant soi */ detour = 0; tVue = 0
+  lampes: Source[] = []; pose: Pose; /** decisions etalees */ tic = 0; act = ''; voulu = ''; /** tient un poste fixe, et cap deja pose */ fixePoste = false; capPose = NaN
+  /** ecart pour contourner un obstacle (m), et delai avant de regarder devant soi */ detour = 0; tVue = 0
   constructor(private foule: FouleVivante, public id: number, public nom: string, public espece: string, public piece: string, public ex: Exemplaire, p: Piece, public taille: number) {
     this.pose = { id: 100000 + id, p: { p: piece, x: 0, y: 0, z: 0, l: 0, e: taille }, piece: p, ex, fixe: false, m: ex.m as unknown as number[], lampes: this.lampes }
   }
@@ -82,6 +86,7 @@ export class Figurant implements Acteur {
   placer(p: THREE.Vector3, cap: number, echelle?: number) { this.foule.poser(this, p, cap, echelle) }
 }
 
+interface Rangement { a: Figurant; r: Figurant; x: number; z: number; etape: 0 | 1 | 2; t: number }
 interface Borne { client: THREE.Vector3; capClient: number; rangs: THREE.Vector3[]; capFile: number; pose: Pose; anime: boolean }
 
 export class FouleVivante implements Foule {
@@ -96,6 +101,9 @@ export class FouleVivante implements Foule {
   private refuges: THREE.Vector3[] = []; private coupure = false; private vitesses: number[] = []; private pris: number[] = []; private tour = 0
   private huissier: Figurant | null = null
   private tenants: Figurant[] = []
+  /** la simulation rattrape un saut d'heure : les corps qu'elle mene attendent sur place */ enRattrapage = false
+  rangements: Rangement[] = []
+  private avant = new THREE.Vector3(); private droite = new THREE.Vector3()
   private jx = 0; private jy = 0; private jz = 0; private jvx = 0; private jvz = 0
   private tmp = new THREE.Vector3(); private q = [0, 0, 0]; private dir = new THREE.Vector3(); private a = new THREE.Vector3()
 
@@ -151,7 +159,8 @@ export class FouleVivante implements Foule {
       if (!nom || (this.jeu.monde.absentes.includes(nom) && !this.jeu.monde.pieces.get(nom)?.fiche.doublure) || (nom === 'eulalie' && vus.has(nom))) continue
       vus.add(nom)
       r.pose.ex.transformer(r.info.pos, r.info.os, p)
-      this.tenants.push(this.creer(nom, intitule(metier), p, Math.atan2(r.dir.x, r.dir.z)))
+      const t = this.creer(nom, intitule(metier), p, Math.atan2(r.dir.x, r.dir.z)); t.fixePoste = true
+      this.tenants.push(t)
     }
     this.releve()
   }
@@ -223,7 +232,7 @@ export class FouleVivante implements Foule {
   }
   /** apres un saut dans le temps : chacun est la ou la simulation le met */
   replacer() {
-    for (const a of this.acteurs) if (a.h && a.mode !== 'recit') { a.neuf = true; a.mode = 'suit'; a.ox = a.oz = 0; a.v = 0; a.marche = false; a.tRegard = 0 }
+    for (const a of this.acteurs) if (a.h && a.mode !== 'recit') { a.neuf = true; a.mode = 'suit'; a.ox = a.oz = 0; a.v = 0; a.marche = false; a.tRegard = 0; a.tic = 0 }
   }
 
   // ----- ou se tient un habitant -----
@@ -259,6 +268,8 @@ export class FouleVivante implements Foule {
     const fige = h.cadence <= 0 || h.etat === 'gele' || h.etat === 'saisi'
     // vide, il s'arrete et reste la
     if (fige && !a.neuf) { a.cx = a.bx; a.cy = a.by; a.cz = a.bz; a.poids = 0; return }
+    // tire sur le trottoir : il y reste tant qu'il ne repart pas
+    if (h.range) { if (fige) { a.cx = h.x; a.cy = h.y; a.cz = h.z; a.poids = 0; return } h.range = false }
     const b = h.poste >= 0 && (h.activite === 'file' || h.activite === 'recharge') ? this.bornes[h.poste] : null
     if (b) {
       a.poids = 0; a.cy = h.y
@@ -326,20 +337,61 @@ export class FouleVivante implements Foule {
     const coupe = J.jour.courant < .5
     if (coupe !== this.coupure) this.basculer(coupe)
     // ceux qui sortent apres la coupure : quelques-uns par image, les rayons coutent
-    else if (coupe) this.rallier(8)
+    else if (coupe) this.rallier(4)
     this.voisinage()
     if ((this.image & 31) === 0) this.releve()
-    const L = REGLAGES.loin * REGLAGES.loin
+    if (dt > 0 && this.rangements.length) this.ranger_(dt)
+    const L = REGLAGES.loin * REGLAGES.loin, P = REGLAGES.pres * REGLAGES.pres
+    // le champ de la camera, a plat et avec de la marge : hors champ, un corps se met a jour quatre fois moins
+    const k = J.moteur.camera, f = this.avant.set(0, 0, -1).applyQuaternion(k.quaternion), c = this.droite.set(1, 0, 0).applyQuaternion(k.quaternion), ouverture = Math.tan(k.fov * Math.PI / 360) * k.aspect * 1.15
     for (let i = 0; i < this.acteurs.length; i++) {
-      const a = this.acteurs[i], x = a.pos.x - cam.x, z = a.pos.z - cam.z, d2 = x * x + z * z + (a.pos.y - cam.y) * (a.pos.y - cam.y)
+      const a = this.acteurs[i], x = a.pos.x - cam.x, y = a.pos.y - cam.y, z = a.pos.z - cam.z, d2 = x * x + z * z + y * y
       a.dtAcc += dt
-      if (d2 > L && !a.neuf && ((i + this.image) & 3)) continue
+      let periode = 8
+      if (!a.cache) {
+        if (d2 < P) periode = 1
+        else {
+          const devant = x * f.x + y * f.y + z * f.z, vu = devant > -2 && Math.abs(x * c.x + y * c.y + z * c.z) < Math.max(0, devant) * ouverture + 3
+          periode = d2 <= L ? (vu ? 1 : 4) : vu ? 4 : 8
+        }
+      }
+      if (!a.neuf && periode > 1 && (i + this.image) % periode) continue
       // en pause, le retard des corps lointains attend la reprise
       const pas = dt > 0 ? a.dtAcc : 0; if (dt > 0) a.dtAcc = 0
+      if (this.enRattrapage && a.h && a.mode !== 'recit') { if (pas > 0 && !a.cache) a.ex.avancer(pas); continue }
       this.mettre(a, pas)
       if (a.lampes.length) this.eclairer(a, d2)
     }
     this.animerBornes()
+  }
+
+  // ----- corps gele sur une voie -----
+  /** le reparateur vient, serre le corps gele et le tire jusqu'a (x, z), hors de la voie ; false s'il ne vient pas */
+  ranger(a: Figurant, x: number, z: number): boolean {
+    const M = this.jeu.monde, nom = M.pieces.has('reparateur') && !M.absentes.includes('reparateur') ? 'reparateur' : M.pieces.has('eco_reparateur') ? 'eco_reparateur' : null
+    if (!nom || !a.h || a.mode === 'recit' || this.rangements.some(g => g.a === a)) return false
+    const dx = x - a.pos.x, dz = z - a.pos.z, d = Math.hypot(dx, dz) || 1
+    const r = this.creer(nom, 'Réparateur de fuites', new THREE.Vector3(x + dx / d * 1.5, a.pos.y, z + dz / d * 1.5), Math.atan2(-dx, -dz))
+    void r.aller(new THREE.Vector3(a.pos.x + dx / d * .6, a.pos.y, a.pos.z + dz / d * .6), 1.2)
+    this.rangements.push({ a, r, x, z, etape: 0, t: 0 })
+    return true
+  }
+  /** abandonne les rangements en cours (sauvegarde reprise) */
+  oublierRangements() { for (const g of this.rangements) this.retirer(g.r); this.rangements.length = 0 }
+  private ranger_(dt: number) {
+    for (let i = this.rangements.length - 1; i >= 0; i--) {
+      const g = this.rangements[i], a = g.a, r = g.r, h = a.h!
+      const fige = h.cadence <= 0 || h.etat === 'gele' || h.etat === 'saisi'
+      g.t += dt
+      if (g.etape < 2 && (!fige || a.mode === 'recit' || a.cache)) { g.etape = 2; g.t = 0; r.force = null }
+      if (g.etape === 0) { if (!r.but || g.t > 12) { r.rompre(false); g.etape = 1; r.force = 'travail'; r.tForce = Infinity } }
+      else if (g.etape === 1) {
+        const dx = g.x - a.bx, dz = g.z - a.bz, d = Math.hypot(dx, dz), s = Math.min(d, REGLAGES.traine * dt), ux = d > 1e-6 ? dx / d : 0, uz = d > 1e-6 ? dz / d : 0
+        a.bx += ux * s; a.bz += uz * s; h.x = a.bx; h.z = a.bz; h.range = true
+        if (d > .01) { r.bx = r.cx = a.bx + ux * .6; r.bz = r.cz = a.bz + uz * .6; r.cap = Math.atan2(-ux, -uz) }
+        if (d <= s + 1e-6) { g.etape = 2; g.t = 0; r.force = null; const rx = r.bx - a.bx, rz = r.bz - a.bz, l = Math.hypot(rx, rz) || 1; void r.aller(new THREE.Vector3(r.bx + rx / l * 2, a.by, r.bz + rz / l * 2), 1) }
+      } else if (!r.but || g.t > 8) { this.retirer(r); this.rangements.splice(i, 1) }
+    }
   }
 
   private mettre(a: Figurant, dt: number) {
@@ -347,11 +399,14 @@ export class FouleVivante implements Foule {
     if (h && a.mode !== 'recit') {
       // une sauvegarde reprise pendant un emprunt ne doit pas figer le corps pour toujours
       if (h.tMaj > this.vie.horloge.t + 1e7) { h.tMaj = this.vie.horloge.t; h.immobile = false }
-      const cache = this.interieur(h)
-      if (cache) { if (!a.cache) { a.cache = true; a.ex.visible = false; a.v = 0; a.marche = false; if (a.mode === 'rassemble') a.mode = 'suit' } const n = this.vie.graphe.noeuds[h.noeud]; a.bx = n.x; a.by = n.y; a.bz = n.z; a.pos.set(n.x, n.y, n.z); return }
+      // decisions etalees : a chaque fois pour qui marche, de loin en loin pour qui reste, tout de suite s'il change d'activite
+      const decide = a.neuf || a.act !== h.activite || --a.tic <= 0 || a.poids > 0 || a.mode !== 'suit' || h.range
+      if (decide) { a.act = h.activite; if (a.tic <= 0 || a.neuf) a.tic = REGLAGES.reflexion }
+      const cache = decide ? this.interieur(h) : a.cache
+      if (cache) { if (!a.cache) { a.cache = true; a.ex.visible = false; a.v = 0; a.marche = false; if (a.mode === 'rassemble') a.mode = 'suit' } const n = this.vie.graphe.noeuds[h.noeud]; a.bx = n.x; a.by = n.y; a.bz = n.z; a.pos.set(n.x, n.y, n.z); a.poids = 0; return }
       // il reparait a la porte
       if (a.cache) { a.cache = false; a.ex.visible = true; a.ox = a.oz = 0; a.pos.set(a.bx, a.by, a.bz) }
-      if (a.mode === 'rassemble') { a.cx = a.gx; a.cy = a.gy; a.cz = a.gz; a.face = a.tSol; a.poids = 0 } else this.cible(a, h)
+      if (a.mode === 'rassemble') { a.cx = a.gx; a.cy = a.gy; a.cz = a.gz; a.face = a.tSol; a.poids = 0 } else if (decide) this.cible(a, h)
     }
     if (a.neuf) {
       a.neuf = false; a.bx = a.cx; a.by = a.cy; a.bz = a.cz; a.pos.set(a.bx, a.by, a.bz)
@@ -359,6 +414,8 @@ export class FouleVivante implements Foule {
       this.animer(a, 0); this.placer(a); return
     }
     if (dt <= 0) { this.placer(a); return }
+    // a son poste fixe, rien ne bouge que les cycles
+    if (a.fixePoste && !a.but && !a.regard && !a.marche && a.cap === a.capPose) { this.animer(a, dt); return }
     const ax = a.bx, az = a.bz, px = a.pos.x, pz = a.pos.z
     let ecart = 0
     if (a.mode === 'recit') {
@@ -434,9 +491,13 @@ export class FouleVivante implements Foule {
         default: veut = froid ? 'froid' : 'repos'
       }
     }
-    let c = clips.find(k => k.nom === veut)
-    if (!c) { veut = 'repos'; c = clips.find(k => k.nom === 'repos') }
-    if (veut !== a.cycle && c) { ex.jouer(veut, a.cycle ? .3 : 0); a.cycle = veut }
+    // le cycle n'est cherche dans la piece que lorsque l'envie change
+    if (veut !== a.voulu) {
+      a.voulu = veut
+      const joue = clips.some(k => k.nom === veut) ? veut : clips.some(k => k.nom === 'repos') ? 'repos' : ''
+      if (joue && joue !== a.cycle) { ex.jouer(joue, a.cycle ? .3 : 0); a.cycle = joue }
+    }
+    veut = a.cycle
     if (h) ex.charge = h.corps.vapeur > 0 ? borne(h.corps.vapeur / (ESPECES[h.espece].gabarit.capaciteVapeur || 1), 0, 1) : 0
     let k = 1
     // la jambe parcourt « avance » metres par cycle : le pied ne glisse pas
@@ -445,6 +506,7 @@ export class FouleVivante implements Foule {
     ex.avancer(dt, k)
   }
   private placer(a: Figurant) {
+    a.capPose = a.cap
     a.ex.placer(a.pos.x, a.pos.y, a.pos.z, a.cap, a.taille)
     const p = a.pose.p; p.x = a.pos.x; p.y = a.pos.y; p.z = a.pos.z; p.l = a.cap * 180 / Math.PI
   }

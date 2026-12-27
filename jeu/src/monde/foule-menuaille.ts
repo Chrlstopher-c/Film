@@ -9,7 +9,7 @@ import { cable } from './foule-doublures.ts'
 
 /** hauteur du cable sans fin : la coupelle, 1,35 m dessous, arrive a la lanterne */
 const CABLE = 8.85
-export const BETES = { rats: 14, scarabees: 8, pigeons: 7, phalenes: 10, /** au-dela, la bete est deplacee ou laissee immobile (m) */ portee: 32 }
+export const BETES = { /** reglable en jeu : reglerRats(n), message « reglage » ou ?rats=n */ rats: 14, ratsLegers: 8, ratsMax: 60, scarabees: 8, pigeons: 7, phalenes: 10, /** au-dela, la bete est deplacee ou laissee immobile (m) */ portee: 32 }
 /** taille du volume de secours quand la piece manque */
 const SECOURS: Record<string, number> = { rat_de_laiton: .045, scarabee_riveur: .03, pigeon_telegraphe: .17, allumeur: .4, phalene: .02, balayeuse: 1 }
 
@@ -24,7 +24,7 @@ class Bete {
 }
 
 export class Menuaille {
-  private murs: Bete[] = []; private pigeons: Bete[] = []; private phalenes: Bete[] = []
+  private rats: Bete[] = []; private murs: Bete[] = []; private pigeons: Bete[] = []; private phalenes: Bete[] = []
   private balayeuse: Bete; private allumeur: Bete; private gabarit = { x: 0, y: 0, z: 0, r: 2.1 }
   private perchoirs: THREE.Vector3[] = []; private haltes: number[] = []; private rang = 0; private sens = 1; private lueurs: Source[] = []; private tLueurs = 0; private choix: THREE.Vector3[] = []
   private o = new THREE.Vector3(); private dir = new THREE.Vector3(); private germe = 417
@@ -32,7 +32,10 @@ export class Menuaille {
   private tour = [[-62, -28.5], [62, -28.5], [62, -26.7], [-62, -26.7]]
 
   constructor(private jeu: Jeu, private foule: FouleVivante) {
-    for (let i = 0; i < BETES.rats; i++) this.murs.push(this.bete('rat_de_laiton'))
+    let n = jeu.r.qualite === 'legere' ? BETES.ratsLegers : BETES.rats
+    const voulu = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('rats')
+    if (voulu !== null && Number.isFinite(+voulu)) n = +voulu
+    this.reglerRats(n)
     for (let i = 0; i < BETES.scarabees; i++) { const b = this.bete('scarabee_riveur'); b.etat = 10; this.murs.push(b) }
     for (const o of jeu.monde.poses) {
       if (o.p.p === 'reverbere') this.perchoirs.push(new THREE.Vector3(o.p.x, o.p.y + 5.05, o.p.z))
@@ -53,6 +56,14 @@ export class Menuaille {
     }
   }
 
+  /** nombre de rats de laiton visibles autour du joueur ; ceux en trop sont ranges et ne coutent plus rien */
+  reglerRats(n: number) {
+    this.nombreRats = Math.max(0, Math.min(BETES.ratsMax, Math.round(n) || 0))
+    while (this.rats.length < this.nombreRats) this.rats.push(this.bete('rat_de_laiton'))
+    for (let i = this.nombreRats; i < this.rats.length; i++) { this.rats[i].vivante = false; this.rats[i].ex.visible = false }
+  }
+  nombreRats = 0
+
   private alea() { return (this.germe = (this.germe * 48271) % 2147483647) / 2147483647 }
   private bete(nom: string): Bete {
     let p = this.jeu.monde.pieces.get(nom)!
@@ -64,6 +75,7 @@ export class Menuaille {
   avancer(dt: number) {
     if (dt <= 0) return
     const j = this.jeu.joueur.pos, cam = this.jeu.moteur.camera.position
+    for (let i = 0; i < this.nombreRats; i++) this.longer(this.rats[i], dt, j)
     for (let i = 0; i < this.murs.length; i++) this.longer(this.murs[i], dt, j)
     for (let i = 0; i < this.pigeons.length; i++) this.voler(this.pigeons[i], dt, j, cam)
     this.papillonner(dt, j)

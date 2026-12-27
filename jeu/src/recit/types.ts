@@ -5,7 +5,7 @@ export interface Lieu { pos: number[]; cap?: number; rayon?: number }
 /** une condition : un seul champ rempli, sauf rayon et vaut */
 export interface Cond {
   atteindre?: string; rayon?: number
-  agir?: { lieu: string; nom: string }
+  agir?: { lieu: string; nom: string; /** avec les vrais gestes, c'est ce geste-là qui compte : le récit ne pose pas de cible à lui */ geste?: string }
   repeter?: { lieu: string; nom: string; n: number; delai?: number }
   rythme?: { lieux: string[]; n: number; periode: number; ouvert: number; nom: string }
   porter?: { de: string; vers: string; n: number; prendre: string; poser: string; allure: number }
@@ -22,13 +22,14 @@ export interface Effet {
   recharger?: (number | string)[]; boire?: number; /** remplit l'eau de la couronne */ eau?: boolean; depenser?: number; attendre?: number
 }
 export interface Decor { heure?: number; coupure?: boolean; purge?: number; acteurs?: Record<string, (string | number)[] | null> }
-export interface Etape { id: string; objectif: string[]; lieu: string; si?: Cond; decor?: Decor; entree?: Effet[]; fin: Cond; sortie?: Effet[]; paliers?: Record<string, string>; froid?: boolean; libre?: boolean }
+export interface Etape { id: string; objectif: string[]; lieu: string; si?: Cond; decor?: Decor; entree?: Effet[]; fin: Cond; sortie?: Effet[]; paliers?: Record<string, string>; froid?: boolean; libre?: boolean; /** faux : ce saut d'heure n'est pas du temps passé (un souvenir) */ ellipse?: boolean }
 export interface Chapitre { id: string; titre: string; jours: number; decor: Decor; drapeaux: Record<string, Val>; etapes: Etape[] }
 export interface Histoire { id: string; lieu: string; rayon?: number; heure?: number[]; si?: Cond; suite?: boolean; acteurs?: Record<string, (string | number)[] | null>; effets: Effet[] }
 export interface Scenario {
   depart: { compte: { dette: number }; heure: number }; lieux: Record<string, Lieu>
   froid: { sources: string[]; rayon: number; duree: number; cout: number; motif: string; paliers: (number | string)[][] }
   raccourcis: { id: string; lieu: string; vers: string; nom: string }[]
+  /** ceux qui sont toujours à leur poste, sauf décor contraire */ postes?: Record<string, (string | number)[]>
   chapitres: Chapitre[]; histoires: Histoire[]; examens: { id: string; pos: number[]; rayon?: number; si?: Cond }[]
 }
 export interface LigneDoc { g: string; d?: string; ton?: 'dette' | 'gain' | 'note' }
@@ -41,7 +42,7 @@ export interface Objectif { titre: string; texte: string; pos?: { x: number; y: 
 export interface CibleRecit { id: string; action: string; nom: string; pos: P3; rayon: number; actif: () => boolean }
 export interface ActeurVoulu { piece: string; pos: P3; cap: number }
 /** la part du corps dont le récit se sert, absente tant que le module du corps n'est pas là */
-export interface CorpsRecit { dette: number; payer(th: number, motif: string): void; gagner(th: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; boire(part: number): void; depenser(joules: number): void; remplirEau?(): void }
+export interface CorpsRecit { dette: number; payer(th: number, motif: string): void; gagner(th: number, motif: string): void; recharger(part: number, source: 'poste' | 'taverne' | 'secours'): number; /** 0 à 1 */ vapeur?: number; boire(part: number): void; depenser(joules: number): void; remplirEau?(): void }
 /** tout ce que le moteur demande au jeu ; une promesse nulle veut dire « service absent » */
 export interface Hote {
   pos(): P3; /** cap du joueur en degrés */ cap(): number; vitesse(): number; heure(): number; corps(): CorpsRecit | null
@@ -67,6 +68,8 @@ export interface Hote {
   son(nom: string, pos: P3 | null): void
   porte(lieu: string, ouverte: boolean, pos: P3): void
   geste(nom: string): void
+  /** des heures ont passé hors champ */ ellipse(): void
+  /** un geste est en cours (lance, burette) */ occupe(): boolean
   fixerHeure(h: number): void; coupure(oui: boolean): void; purge(v: number): void; allure(v: number): void
   teleporter(pos: P3, capDegres: number): void
   cibles(liste: CibleRecit[]): void

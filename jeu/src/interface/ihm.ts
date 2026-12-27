@@ -128,7 +128,7 @@ export class Interface implements Ihm {
     this.inviteCle = cle
     // un geste en cours (pourcentage, veille) se regarde : aucune touche a presser
     if (t) { this.inviteTexte.textContent = t; this.toucheEl.textContent = touche; this.toucheEl.hidden = this.mode === 'doigt' || /(\d %|^Veille · \d+ h)$/.test(t) }
-    this.inviteEl.classList.toggle('ih-vu', !!t); this.inviteEl.classList.toggle('ih-explicite', !!this.explicite); this.tactile?.agir.classList.toggle('ih-offert', !!t)
+    this.inviteEl.classList.toggle('ih-vu', !!t); this.inviteEl.classList.toggle('ih-explicite', !!this.explicite); this.tactile?.agir.classList.toggle('ih-offert', !!t); this.ranger()
   }
   /** appelé par le service : la ligne est tenue pour toute sa durée */
   soustitre(qui: string, texte: string, secondes: number) { this.tenue = texte ? secondes : 0; this.ecrire(qui, texte, secondes) }
@@ -136,7 +136,7 @@ export class Interface implements Ihm {
     const cle = qui + '|' + texte
     if (cle === this.sousCle && this.sousReste > 0) { this.sousReste = Math.max(this.sousReste, secondes); return }
     this.sousCle = cle; this.sousQui.textContent = qui; this.sousTexte.textContent = texte; this.sousQui.hidden = !qui; this.sousReste = secondes
-    this.sous.classList.toggle('ih-vu', !!texte && this.reglages.soustitres !== 'aucun')
+    this.sous.classList.toggle('ih-vu', !!texte && this.reglages.soustitres !== 'aucun'); this.ranger()
   }
   avis(texte: string, genre = 'info', externe = true) {
     const t = performance.now()
@@ -203,6 +203,14 @@ export class Interface implements Ihm {
     if (m === this.mode) return
     this.mode = m; this.racine.dataset.mode = m; this.inviteCle = ''; this.redimensionner(); this.montrerInvite()
   }
+  /** une réplique longue monte jusqu'à l'invite : l'invite passe au-dessus. Mesuré aux seuls changements, jamais à chaque image */
+  private ranger() {
+    const e = this.inviteEl; e.style.top = ''
+    // en cinéma l'invite est au coin : rien à déplacer
+    if (!this.sous.classList.contains('ih-vu') || !e.classList.contains('ih-vu') || this.racine.classList.contains('ih-cinema')) return
+    const s = this.sous.getBoundingClientRect(), r = e.getBoundingClientRect()
+    if (r.bottom > s.top - 6 && r.top < s.bottom && r.right > s.left && r.left < s.right) e.style.top = Math.max(8, Math.round(s.top - r.height - 10)) + 'px'
+  }
   private redimensionner() {
     const l = innerWidth, h = innerHeight, doigt = this.mode === 'doigt', e = Math.max(1, Math.min(3, Math.min(l / 1280, h / 720)))
     let L = Math.min(330, Math.max(216, l * .25)) * e
@@ -212,7 +220,7 @@ export class Interface implements Ihm {
     R.style.setProperty('--ih-instr-l', L + 'px'); R.style.setProperty('--ih-instr-h', Math.round(L * 204 / 330) + 'px')
     R.classList.toggle('ih-etroit', l < 760); R.classList.toggle('ih-couche', l > h); R.classList.toggle('ih-doigt', doigt); R.dataset.sous = this.reglages.soustitres
     this.instrument.dimensionner(L, devicePixelRatio || 1)
-    this.sous.classList.toggle('ih-vu', this.sousReste > 0 && this.reglages.soustitres !== 'aucun')
+    this.sous.classList.toggle('ih-vu', this.sousReste > 0 && this.reglages.soustitres !== 'aucun'); this.ranger()
     if ((doigt || this.jeu.entrees.tactile) && !this.tactile) { this.tactile = new Tactile(this.jeu, () => this.ouvrirPause()); this.racine.insertBefore(this.tactile.el, this.bandes.nextSibling) }
     if (this.tactile) this.tactile.el.hidden = !doigt
   }
@@ -236,7 +244,7 @@ export class Interface implements Ihm {
     this.instrument.avancer(dt, jeu.services.corps, vit < .06 && !jeu.cameraTenue, this.enCinema || !this.commence && !jeu.r.auto)
 
     if (this.tenue > 0) this.tenue -= pas
-    if (this.sousReste > 0 && (this.sousReste -= pas) <= 0) this.sous.classList.remove('ih-vu')
+    if (this.sousReste > 0 && (this.sousReste -= pas) <= 0) { this.sous.classList.remove('ih-vu'); this.ranger() }
     const cache = this.enCinema ? 0 : pas
     for (let i = this.jetons.length - 1; i >= 0; i--) { const j = this.jetons[i]; if ((j.reste -= cache) <= 0) { this.jetons.splice(i, 1); j.el.classList.add('ih-parti'); setTimeout(() => j.el.remove(), 320) } }
 

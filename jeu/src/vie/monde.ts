@@ -18,6 +18,7 @@ import { ESPECES, Habitant, decider, phaseService, seuilBatterie } from './habit
 import type { But, Situation } from './habitants.ts';
 import { genererHabitants } from './affluence.ts';
 import type { Quartier, TypeLieu } from './affluence.ts';
+import { arrondir, deplier, naissance, replier } from './sauvegarde.ts';
 
 export interface OptionsVie { dureeJour?: number; heureDepart?: number }
 
@@ -54,6 +55,7 @@ export class Vie {
   whSaisis = 0;
   private coupures: Coupure[] = [];
   private secoursDe: Record<number, number> = {}; // arrêté -> secoureur
+  private base: Record<string, string>; // les habitants à la naissance (sauvegarde courte)
   private saisieJour = -1;
   private tSecours = 0;
   private attente: Evenement[] = [];
@@ -94,6 +96,7 @@ export class Vie {
     this.vannier = this.agent('vannier', 'Le Vannier', 'Il porte à son dos les clés de toutes les vannes du quartier.', this.premierLieu('vannes'));
     this.circulation = new Circulation(this.graphe, this.habitants, this.habitants.length);
     this.pris = new Uint8Array(this.habitants.length + 1);
+    this.base = naissance(this.habitants);
     this.installer();
   }
 
@@ -183,14 +186,14 @@ export class Vie {
   reglerPression(bar: number): void { this.reseau.artere = Math.max(0, bar); }
 
   // ----- boucle -----
-  /** Avance de dt secondes réelles. */
-  avancer(dt: number): void {
+  /** Avance de dt secondes réelles. `pasMax` élargit le sous-pas pour rattraper un saut d'heure. */
+  avancer(dt: number, pasMax = PAS_MAX): void {
     this.evenements.length = 0;
     for (let i = 0; i < this.attente.length; i++) this.evenements.push(this.attente[i]);
     this.attente.length = 0;
     if (!(dt > 0)) return;
     this.enCours = true;
-    const n = Math.max(1, Math.ceil(dt / PAS_MAX - 1e-9));
+    const n = Math.max(1, Math.ceil(dt / pasMax - 1e-9));
     const pas = dt / n;
     for (let i = 0; i < n; i++) this.pas(pas);
     this.enCours = false;
@@ -760,21 +763,36 @@ export class Vie {
   }
 
   // ----- sauvegarde -----
+  /** Copie exacte. */
   sauver(): string {
-    const c = this.circulation;
-    return JSON.stringify({
-      version: 1, quartier: this.quartier.nom, graine: this.graine, hasard: this.hasard.etat, t: this.horloge.t, dureeJour: this.horloge.dureeJour,
-      artere: this.reseau.artere, rues: this.reseau.rues, postes: this.postes, habitants: this.habitants,
-      circulation: { tete: Array.from(c.tete), queue: Array.from(c.queue), devant: Array.from(c.devant), derriere: Array.from(c.derriere), sur: Array.from(c.sur) },
-      listeSaisie: this.listeSaisie, coupures: this.coupures, secoursDe: this.secoursDe, saisieJour: this.saisieJour, tSecours: this.tSecours, whSaisis: this.whSaisis,
-    });
+    return JSON.stringify({ version: 1, ...this.commun(), habitants: this.habitants, circulation: this.voies() });
   }
 
-  /** Reprend une sauvegarde faite sur le même quartier. */
-  charger(json: string): this {
-    const d = JSON.parse(json);
-    if (d.version !== 1) throw new Error(`sauvegarde de version inconnue : ${d.version}`);
-    if (d.quartier !== this.quartier.nom || d.habitants.length !== this.habitants.length || d.postes.length !== this.postes.length) {
+  /** Sauvegarde courte (moins de 150 ko pour le quartier) : voir sauvegarde.ts. Rend un objet prêt pour JSON. */
+  compacter(): object {
+    const o = { version: 2, ...this.commun(), nombre: this.habitants.length, habitants: replier(this.habitants, this.base), circulation: this.voies() };
+    return JSON.parse(JSON.stringify(o, arrondir));
+  }
+
+  private commun() {
+    return {
+      quartier: this.quartier.nom, graine: this.graine, hasard: this.hasard.etat, t: this.horloge.t, dureeJour: this.horloge.dureeJour,
+      artere: this.reseau.artere, rues: this.reseau.rues, postes: this.postes,
+      listeSaisie: this.listeSaisie, coupures: this.coupures, secoursDe: this.secoursDe, saisieJour: this.saisieJour, tSecours: this.tSecours, whSaisis: this.whSaisis,
+    };
+  }
+
+  private voies() {
+    const c = this.circulation;
+    return { tete: Array.from(c.tete), queue: Array.from(c.queue), devant: Array.from(c.devant), derriere: Array.from(c.derriere), sur: Array.from(c.sur) };
+  }
+
+  /** Reprend une sauvegarde, exacte ou courte, faite sur le même quartier. */
+  charger(source: string | object): this {
+    const d = typeof source === 'string' ? JSON.parse(source) : structuredClone(source) as any;
+    if (d.version !== 1 && d.version !== 2) throw new Error(`sauvegarde de version inconnue : ${d.version}`);
+    const nombre = d.version === 1 ? d.habitants.length : d.nombre;
+    if (d.quartier !== this.quartier.nom || nombre !== this.habitants.length || d.postes.length !== this.postes.length) {
       throw new Error('sauvegarde d’un autre quartier');
     }
     this.graine = d.graine; this.hasard.etat = d.hasard;
@@ -783,7 +801,8 @@ export class Vie {
     d.rues.forEach((r: object, i: number) => Object.assign(this.reseau.rues[i], r));
     d.postes.forEach((p: object, i: number) => Object.assign(this.postes[i], p));
     // Les objets gardent leur identité : le rendu peut conserver ses références.
-    d.habitants.forEach((h: object, i: number) => Object.assign(this.habitants[i], h));
+    if (d.version === 1) d.habitants.forEach((h: object, i: number) => Object.assign(this.habitants[i], h));
+    else deplier(this.habitants, this.base, d.habitants);
     const c = this.circulation;
     c.tete.set(d.circulation.tete); c.queue.set(d.circulation.queue); c.devant.set(d.circulation.devant);
     c.derriere.set(d.circulation.derriere); c.sur.set(d.circulation.sur);
@@ -793,8 +812,8 @@ export class Vie {
     return this;
   }
 
-  static charger(json: string, quartier: Quartier): Vie {
-    const d = JSON.parse(json);
-    return new Vie(d.graine, quartier, { dureeJour: d.dureeJour }).charger(json);
+  static charger(source: string | object, quartier: Quartier): Vie {
+    const d = typeof source === 'string' ? JSON.parse(source) : source as any;
+    return new Vie(d.graine, quartier, { dureeJour: d.dureeJour }).charger(source);
   }
 }

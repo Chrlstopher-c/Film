@@ -21,16 +21,22 @@ function muet(texte: string, voix: NomVoix | Timbre, o: OptionsParole = {}): Eno
   return Object.assign({ duree: duree / v, syllabes: syllabes.map((s) => ({ ...s, debut: s.debut / v, duree: s.duree / v })) }, INERTE);
 }
 
+/** resume() ne vaut que pour un contexte vivant : un contexte hors ligne le refuse tant qu'il ne rend pas. */
+function reprendre(ctx: BaseAudioContext): void {
+  if ('startRendering' in ctx) return;
+  (ctx as AudioContext).resume?.()?.catch(() => { /* pas encore de geste du joueur */ });
+}
+
 export const Son = {
   /** À appeler depuis un geste du joueur (clic, touche). La promesse se résout quand tout est calculé. */
   demarrer(options: { graine?: number; volume?: number; contexte?: AudioContext } = {}): Promise<void> {
     if (moteur) {
-      void (moteur.ctx as AudioContext).resume?.();
+      reprendre(moteur.ctx);
       return attente!;
     }
     aMoi = !options.contexte;
     const ctx = options.contexte ?? new AudioContext({ latencyHint: 'interactive' });
-    void ctx.resume();
+    reprendre(ctx);
     const m = new MoteurSon(ctx, options);
     moteur = m;
     m.demarrerHorloge();

@@ -85,6 +85,7 @@ export class Habitant implements Marcheur {
   chemin: number[] = [];
   iChemin = 0; s = 0; decalage = 0; attente = 0; placeX = 0; placeZ = 0; metres = 0; vitesse = 0;
   immobile = false;
+  range = false;      // corps gelé tiré hors d'une voie : il reste en (x, z)
   allure = 0;         // m/s permis au pas en cours
   place = -1;         // place debout ou niche dans le lieu lieuPlace
   lieuPlace = -1;

@@ -131,6 +131,11 @@
   }
  },
  "dialogues": {
+  "avant_nef": [["porteur", "La nef est loin. Un kilo au poste du nord."]],
+  "avant_venelle": [["deuxcles", "Branche-toi ici. Dehors, un kilo dure peu."]],
+  "avant_nuit": [["deuxcles", "Recharge avant le gel. Un therme le kilo."]],
+  "avant_quart": [["huissier", "Le quart sonne à cinq heures. Branche-toi."]],
+  "soif": [["deuxcles", "Ta couronne est basse. Le bassin, avant la rue."]],
   "arrivee": [
    [
     "",

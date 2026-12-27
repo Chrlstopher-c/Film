@@ -52,6 +52,8 @@ async function derouler(w: Monde, aChaqueEtape?: () => void, aChaqueImage?: () =
     const e = etapes.find(x => x.id === recit.etape)!, f = e.fin
     jeu.joueur.pos.set(o.pos.x, o.pos.y, o.pos.z)
     if (f.immobile || f.atteindre) continue
+    // un vrai geste du quartier : le joueur l'annonce, comme la pelle
+    if (f.agir?.geste && jeu.services.interactions) { jeu.bus.dire('agir', { action: f.agir.geste, nom: f.agir.nom, pos: o.pos, info: {}, distance: 0 }); continue }
     const prefixes = f.agir ? ['fin'] : f.repeter ? ['rep'] : f.rythme ? ['lancer:'] : f.porter ? ['prendre', 'poser'] : []
     const nom = (f.agir ?? f.repeter)?.lieu, cap = nom ? sc.lieux[nom].cap : undefined
     if (cap !== undefined) { jeu.joueur.pos.x += Math.sin(cap * Math.PI / 180) * .2; jeu.joueur.pos.z += Math.cos(cap * Math.PI / 180) * .2 }

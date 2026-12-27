@@ -21,6 +21,15 @@ export default {
     let feux: Foyer[] = [], vuPoses: unknown = null, nPoses = -1, px = jeu.joueur.pos.x, pz = jeu.joueur.pos.z
     const alertes: Record<string, boolean> = {}
     const avis = (texte: string, genre: 'info' | 'danger' = 'danger') => jeu.bus.dire('avis', { texte, genre })
+    /** « 20 m à l’ouest » : où se réchauffer d'ici, poste à la même hauteur, ou braise pendant la coupure */
+    const ou = (): string => {
+      const p = jeu.joueur.pos, braise = jeu.jour.courant < 0.5, sorte = braise ? /^brasero$/ : /^poste_(commun|mathurine)$/
+      let mx = 0, mz = 0, d = Infinity
+      for (const o of jeu.monde.poses) { if (!sorte.test(o.p.p) || Math.abs(o.p.y - p.y) > 3) continue; const k = Math.hypot(o.p.x - p.x, o.p.z - p.z); if (k < d) { d = k; mx = o.p.x - p.x; mz = o.p.z - p.z } }
+      return d === Infinity ? '' : ` ${braise ? 'Braise' : 'Poste'} à ${Math.max(1, Math.round(d))} m, ${Math.abs(mx) > Math.abs(mz) ? mx > 0 ? 'est' : 'ouest' : mz > 0 ? 'sud' : 'nord'}.`
+    }
+    // le souffle : sous 8 bar la cuve se fait entendre, de plus en plus souvent
+    let souffle = 0
     /** prévient une fois au passage d'un seuil, se réarme quand on remonte */
     const seuil = (cle: string, sous: boolean, rearme: boolean, texte: string) => { if (sous && !alertes[cle]) { alertes[cle] = true; avis(texte) } else if (rearme) alertes[cle] = false }
 
@@ -94,8 +103,13 @@ export default {
         const cible = corps.cadence * corps.agit.lest
         j.cadence += (cible - j.cadence) * Math.min(1, dt * 2)
         const bar = corps.pression
-        seuil('bar', bar < BAR_AU_POSTE, bar > 10, `Cuve à ${BAR_AU_POSTE} bar. Au poste : 1 th.`)
-        seuil('caisse', corps.batterie < 0.1, corps.batterie > 0.2, 'Caisse à 10 %. Au poste : 2 th.')
+        // trois avertissements avant l'arrêt, chacun avec la distance : à 9 bar il reste trois minutes de marche
+        if (bar < 9 && !alertes.tiede) { alertes.tiede = true; avis(`Neuf bar : tu ralentis.${ou()}`) } else if (bar > 11) alertes.tiede = false
+        if (bar < 7 && !alertes.bar) { alertes.bar = true; avis(`Sept bar. Un therme le kilo.${ou()}`) } else if (bar > 10) alertes.bar = false
+        if (bar < 5.5 && !alertes.fond) { alertes.fond = true; avis(`Cinq bar. À quatre, arrêt.${ou()}`) } else if (bar > 8) alertes.fond = false
+        if (bar < BAR_AU_POSTE && (souffle -= dt) <= 0) { souffle = 2 + (bar - 4) * 1.5; jeu.services.son?.jouer('jet_vapeur_bref', p, 0.18); jeu.services.particules?.bouffee(but.set(p.x, p.y + 1.72, p.z), 'vapeur', 0.4) }
+        if (corps.batterie >= 0.2) alertes.caisse = false
+        else if (corps.batterie < 0.1 && !alertes.caisse) { alertes.caisse = true; avis(`Caisse à 10 %. Deux thermes.${ou()}`) }
         seuil('ressort', corps.ressort < 2 / 30, corps.ressort > 0.15, 'Ressort : deux heures. Marche ou clé.')
         seuil('eau', corps.eau <= 0.05, corps.eau > 0.3, 'Couronne sèche. Bassin, buvette ou alcôve.')
         if (corps.arret) tomber()
