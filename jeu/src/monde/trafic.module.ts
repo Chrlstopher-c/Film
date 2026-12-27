@@ -196,7 +196,8 @@ const definition: Definition = {
     }
     /** la tole ne traverse pas : le joueur est repousse par le plus court cote */
     function ecarter(m: Mobile, e: Element, dt: number) {
-      const J = jeu.joueur, p = e.piece, dx = J.pos.x - e.pos.x, dz = J.pos.z - e.pos.z
+      // le porteur est un Ouvré à pied, pas une caisse : son corps seul arrête, sa charge et ses bras se contournent (sinon sa file, devant les postes, coince le joueur contre la tôle)
+      const J = jeu.joueur, p = m.ligne === 'porteur' ? { min: [-.35, e.piece.min[1], -.45], max: [.35, e.piece.max[1], .35] } : e.piece, dx = J.pos.x - e.pos.x, dz = J.pos.z - e.pos.z
       if (Math.abs(dx) + Math.abs(dz) > 36 || J.pos.y > e.pos.y + p.max[1] || J.pos.y + J.hauteur < e.pos.y + p.min[1]) return
       const c = Math.cos(e.cap), s = Math.sin(e.cap), lx = dx * c - dz * s, lz = dx * s + dz * c, r = J.rayon
       const g1 = lx - (p.min[0] - r), d1 = p.max[0] + r - lx, g2 = lz - (p.min[2] - r), d2 = p.max[2] + r - lz

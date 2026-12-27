@@ -703,6 +703,9 @@
        ]
       },
       {
+       "joueur": "depart"
+      },
+      {
        "sequence": "ouverture",
        "sinon": [
         {

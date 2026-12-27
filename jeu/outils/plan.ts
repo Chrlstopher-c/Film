@@ -1,6 +1,7 @@
 // Plan du quartier des Trois-Marteaux, écrit par règles : node outils/plan.ts -> donnees/quartier.json. Référence : docs/ville/quartier-des-trois-marteaux.md
 import fs from 'node:fs'
 import zlib from 'node:zlib'
+import { dresser } from './scenes.ts'
 const R = new URL('../../', import.meta.url).pathname, lire = (f: string) => JSON.parse(fs.readFileSync(R + f, 'utf8'))
 const gab: Record<string, any> = {}; for (const f of ['batiments', 'structures', 'creatures', 'objets']) for (const x of lire(`production/pieces/${f}.json`)) gab[x.nom] = { genre: x.genre ?? 'objet', dims: (x.dims ?? []).map((v: number) => v / 100) }
 const DOMAINES = ['economie', 'organisations', 'vehicules', 'ecosysteme'], liste = (f: string): any[] => { const d = lire(f); return Array.isArray(d) ? d : Object.values(d)[0] as any[] }
@@ -130,6 +131,8 @@ for (const w of L) {
   if (venelle && Math.abs(w.z - 24.6) < .1 && w.x < -55) Object.assign(w, { x: +(w.x + 1.35).toFixed(3), z: +(w.z - .79).toFixed(3) })
   if (w.p === 'banc_veine' && Math.abs(w.x - 38.2) < .1) w.x = 37.65
 }
+// --- scènes d'usage (outils/scenes.ts) : ce qui peuple les vides
+const figurants = dresser(met)
 // --- lointains
 for (let i = 0; i < 7; i++) { const a = (-90 + (i - 3) * 27) * Math.PI / 180, d = 150; met('cheminee_mere', d * Math.cos(a) * 1.15, -2, -250 + d * Math.sin(a) * .9, i * 51) }
 for (let i = 0; i < 26; i++) { const a = i / 26 * 2 * Math.PI + .1, d = 165 + 95 * al(); const x = d * Math.cos(a), z = d * Math.sin(a); if (z < -90 && Math.abs(x) < 120) continue; met('silhouette_quartier', x, -4 - 14 * al(), z, 90 * Math.floor(al() * 4) + 20 * al(), { e: .8 + .7 * al() }) }
@@ -157,7 +160,7 @@ lieu('alcove', 26, H, -30, 5, 90, 'impasse du Tirant'); lieu('alcove', -57, 0, 3
 lieu('atelier', 0, 0, -75, 1, 60, 'Nef II', ['chauffeur', 'soutier']); lieu('atelier', 20, 0, -3, 0, 24, 'forge des Trois-Marteaux'); lieu('atelier', 44, 0, -3, 0, 12, 'dynamo'); lieu('atelier', -57, 0, -3, 0, 14, 'dépôt des tramways'); lieu('atelier', 20, 0, -27, 2, 20, 'coulerie'); lieu('atelier', -20, 0, -3, 0, 12, 'Magasin des Pièces'); lieu('atelier', -22, 0, 50, 4, 30, 'entrepôts de la Grise', ['porteur', 'commun']); lieu('atelier', 30, 0, 50, 4, 30, 'quai de déchargement', ['porteur', 'commun']); lieu('atelier', 54, H, -26, 5, 40, 'ateliers des Presses'); lieu('atelier', -54, H, 26, 5, 40, 'ateliers du Midi'); lieu('atelier', -56, 0, -27, 2, 16, 'dépôt de charbon', ['porteur', 'soutier'])
 lieu('poste', -30.6, 0, 3, 0, 1, 'poste de Mathurine'); for (const [x, y, z, l, r, n] of POSTES) lieu('poste', x + 1.9 * Math.sin(l * Math.PI / 180), y, z + 1.9 * Math.cos(l * Math.PI / 180), r, 1, n)
 lieu('estaminet', -41, 0, -3, 0, 14, 'Aux Sept Cheminées'); lieu('fontaine', -10, 0, 4, 0, 6, 'fontaine du carrefour'); lieu('criee', -9, 0, -4, 0, 30, 'le Crieur'); lieu('criee', -5.2, 0, 35, 1, 24, 'tableau des cours'); lieu('atelier', -22, 0, 50, 4, 14, 'halle au seau'); lieu('atelier', 69, 0, 47, 4, 6, 'comptoir des gages'); lieu('atelier', 57, 0, -27.6, 2, 12, 'agence des Matricules'); lieu('atelier', 40, 0, -27.6, 2, 12, 'loge des Bras'); lieu('atelier', 69, 0, 18, 0, 10, 'remise des rouleurs'); lieu('atelier', -69, 0, 40, 0, 12, 'soufflerie de laitier'); lieu('bureau', -20, 0, 3, 0, 12, 'le Guichet'); [[41, 0, 3, 0], [5, 0, -16, 1], [-44, 0, -27, 2], [44, 0, 27, 3], [5, 0, 48, 4], [38, H, -26, 5]].forEach(([x, y, z, r]) => lieu('vannes', x, y, z, r, 1))
-const o = { nom: 'quartier des Trois-Marteaux', gabarits: gab, placements: L, mobiles, vie: { nom: 'Trois-Marteaux', rues, noeuds: nd, aretes: ar, lieux, population: { nombre: 230 } }, joueur: { x: -5, y: 0, z: -44, cap: 0 } }
+const o = { nom: 'quartier des Trois-Marteaux', gabarits: gab, placements: L, mobiles, vie: { nom: 'Trois-Marteaux', rues, noeuds: nd, aretes: ar, lieux, population: { nombre: 230 } }, figurants, joueur: { x: -5, y: 0, z: -44, cap: 0 } }
 fs.writeFileSync(R + 'jeu/donnees/quartier.json', JSON.stringify(o)); const c: Record<string, number> = {}; for (const p of L) c[p.p] = (c[p.p] ?? 0) + 1
 // connexité du graphe
 const vu = new Set([0]), pile = [0]; while (pile.length) { const i = pile.pop()!; for (const e of ar) { const j = e.de === i ? e.a : e.a === i ? e.de : -1; if (j >= 0 && !vu.has(j)) { vu.add(j); pile.push(j) } } }

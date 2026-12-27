@@ -27,6 +27,8 @@ export interface PlanFilm {
   mouvement?: 'fixe' | 'travelling' | 'grue' | 'panoramique' | 'dolly' | 'portee'; courbe?: 'doux' | 'glisse' | 'lineaire' | 'depart' | 'arrivee'; portee?: number
   heure?: number; courant?: number; purge?: number | [number, number]; brume?: number; nappe?: number; cle?: number; halo?: number; teinte?: V3
   /** distance au-delà de laquelle le décor n'est plus dessiné, pour les plans d'horizon */ loin?: number
+  /** la foule et les rouleurs ne traversent pas le champ : sont retirés ceux qui passent à moins de r de la caméra (1,6 m par défaut), à moins de « couloir » de l'axe qui va au sujet, ou dont le nom est dans « sans » ; « seul » : [acteur, rayon] écarte aussi ce qui le serre et le rendrait illisible */
+  degage?: { r?: number; couloir?: number; sans?: string[]; seul?: [string, number] }
   /** fondus depuis et vers le noir, en secondes */ fondu?: [number, number]; lampes?: LampeDef[]; evts?: Evt[]
 }
 export interface SequenceDef {

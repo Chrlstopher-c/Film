@@ -9,7 +9,7 @@ import { cable } from './foule-doublures.ts'
 
 /** hauteur du cable sans fin : la coupelle, 1,35 m dessous, arrive a la lanterne */
 const CABLE = 8.85
-export const BETES = { /** reglable en jeu : reglerRats(n), message « reglage » ou ?rats=n */ rats: 14, ratsLegers: 8, ratsMax: 60, scarabees: 8, pigeons: 7, phalenes: 10, /** au-dela, la bete est deplacee ou laissee immobile (m) */ portee: 32 }
+export const BETES = { /** reglable en jeu : reglerRats(n), message « reglage » ou ?rats=n */ rats: 14, ratsLegers: 8, ratsMax: 60, scarabees: 8, pigeons: 7, phalenes: 10, /** la menuaille en plus selon la qualité ; en légère rien ne change */ plus: { haute: { rats: 12, scarabees: 8, pigeons: 7, phalenes: 8 }, moyenne: { rats: 5, scarabees: 3, pigeons: 3, phalenes: 3 } } as Record<string, { rats: number; scarabees: number; pigeons: number; phalenes: number }>, /** au-dela, la bete est deplacee ou laissee immobile (m) */ portee: 32 }
 /** taille du volume de secours quand la piece manque */
 const SECOURS: Record<string, number> = { rat_de_laiton: .045, scarabee_riveur: .03, pigeon_telegraphe: .17, allumeur: .4, phalene: .02, balayeuse: 1 }
 
@@ -32,18 +32,19 @@ export class Menuaille {
   private tour = [[-62, -28.5], [62, -28.5], [62, -26.7], [-62, -26.7]]
 
   constructor(private jeu: Jeu, private foule: FouleVivante) {
-    let n = jeu.r.qualite === 'legere' ? BETES.ratsLegers : BETES.rats
+    const plus = BETES.plus[jeu.r.qualite] ?? { rats: 0, scarabees: 0, pigeons: 0, phalenes: 0 }
+    let n = jeu.r.qualite === 'legere' ? BETES.ratsLegers : BETES.rats + plus.rats
     const voulu = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('rats')
     if (voulu !== null && Number.isFinite(+voulu)) n = +voulu
     this.reglerRats(n)
-    for (let i = 0; i < BETES.scarabees; i++) { const b = this.bete('scarabee_riveur'); b.etat = 10; this.murs.push(b) }
+    for (let i = 0; i < BETES.scarabees + plus.scarabees; i++) { const b = this.bete('scarabee_riveur'); b.etat = 10; this.murs.push(b) }
     for (const o of jeu.monde.poses) {
       if (o.p.p === 'reverbere') this.perchoirs.push(new THREE.Vector3(o.p.x, o.p.y + 5.05, o.p.z))
       if (o.p.p === 'lanterne_cable') { this.perchoirs.push(new THREE.Vector3(o.p.x, o.p.y + .06, o.p.z)); if (Math.abs(o.p.z + 27.6) < .5) this.haltes.push(o.p.x) }
     }
     const j = jeu.joueur.pos, pres = [...this.perchoirs].sort((a, b) => a.distanceTo(j) - b.distanceTo(j))
-    for (let i = 0; i < BETES.pigeons && pres.length; i++) { const b = this.bete('pigeon_telegraphe'); const q = pres[(i * 2) % pres.length]; b.x = q.x; b.y = q.y; b.z = q.z; b.cap = this.alea() * 6.28; b.vivante = true; b.t = 1 + this.alea() * 12; b.jouer('repos'); this.pigeons.push(b) }
-    for (let i = 0; i < BETES.phalenes; i++) { const b = this.bete('phalene'); b.jouer('marche'); b.s = this.alea() * 6.28; b.d = .25 + this.alea() * .5; this.phalenes.push(b) }
+    for (let i = 0; i < BETES.pigeons + plus.pigeons && pres.length; i++) { const b = this.bete('pigeon_telegraphe'); const q = pres[(i * 2) % pres.length]; b.x = q.x; b.y = q.y; b.z = q.z; b.cap = this.alea() * 6.28; b.vivante = true; b.t = 1 + this.alea() * 12; b.jouer('repos'); this.pigeons.push(b) }
+    for (let i = 0; i < BETES.phalenes + plus.phalenes; i++) { const b = this.bete('phalene'); b.jouer('marche'); b.s = this.alea() * 6.28; b.d = .25 + this.alea() * .5; this.phalenes.push(b) }
     this.balayeuse = this.bete('balayeuse'); const q = this.balayeuse; q.vivante = true; q.x = -26; q.y = 0; q.z = this.tour[0][1]; q.etat = 1; this.gabarit.x = q.x; this.gabarit.z = q.z; foule.obstacles.push(this.gabarit)
     this.allumeur = this.bete('allumeur'); const a = this.allumeur
     this.haltes.sort((u, v) => u - v)

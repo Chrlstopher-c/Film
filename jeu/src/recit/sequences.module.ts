@@ -151,7 +151,7 @@ class Lecteur {
   private rendre() {
     const jeu = this.jeu, m = jeu.moteur, j = jeu.jour, c = m.camera, a = this.av!; this.av = null
     removeEventListener('keydown', this.touche, true); this.bouton?.remove(); this.bouton = null
-    this.congedier()
+    this.remettre(); this.congedier()
     for (const e of this.braises) e.ex.lot.retirer(e.ex); this.braises = []; this.ib = 0
     if (this.volets) { for (const e of [...this.volets.blancs, ...this.volets.noirs]) e.lot.retirer(e); this.eteindreLampes([this.volets.lampe]); this.volets = null }
     this.eteindreLampes(this.lampesSeq); this.eteindreLampes(this.lampesPlan); this.lampesSeq = []; this.lampesPlan = []; this.jets = []; this.evts = []; this.secousse = 0
@@ -362,10 +362,34 @@ class Lecteur {
     V.lampe.candela = 6 + q * .22
   }
 
+  // --- personne ne passe dans l'objectif : retiré pour le plan, rendu à la coupe suivante
+  private otes = new Set<{ visible: boolean }>()
+  private remettre() { for (const e of this.otes) e.visible = true; this.otes.clear() }
+  private degager() {
+    const d = this.plan!.degage, r = d?.r ?? 1.6, c = this.c, axe = this.w.copy(this.v).sub(c), long = axe.length() || 1; axe.divideScalar(long)
+    const miens = new Set<unknown>([...this.acteurs.values()].map(f => f.ex))
+    const heros = d?.seul ? this.acteurs.get(d.seul[0])?.pos : undefined
+    const voir = (ex: { visible: boolean }, x: number, y: number, z: number, gros: number, nom: string) => {
+      if (!ex.visible || miens.has(ex)) return
+      // hauteur du corps : un passant sous une caméra haute ne gêne pas
+      let gene = !!d?.sans?.some(n => nom.includes(n))
+      if (!gene && c.y - y > -.5 && c.y - y < 2.6 + gros) gene = Math.hypot(x - c.x, z - c.z) < r + gros
+      if (!gene && d?.couloir) { const k = Math.min(long - .8, Math.max(0, (x - c.x) * axe.x + (y + 1 - c.y) * axe.y + (z - c.z) * axe.z)); gene = Math.hypot(c.x + axe.x * k - x, c.y + axe.y * k - y - 1, c.z + axe.z * k - z) < d.couloir + gros }
+      if (!gene && !gros) gene = tenues.some(p => Math.abs(p.y - y) < 1.5 && Math.hypot(x - p.x, z - p.z) < 1)
+      if (!gene && heros) gene = Math.hypot(x - heros.x, z - heros.z) < d!.seul![1] + gros
+      if (gene) { ex.visible = false; this.otes.add(ex) }
+    }
+    for (const e of this.otes) e.visible = false
+    // un habitant resté au poste qu'un acteur vient tenir ferait un double, l'un dans l'autre
+    const tenues = [...this.acteurs.values()].filter(f => f.def.piece && !f.def.boites && !f.def.tenu && f.ex.visible).map(f => f.pos)
+    for (const a of (this.jeu.services.foule?.acteurs ?? []) as any[]) { const ex = a.ex ?? a.pose?.ex; if (ex) voir(ex, a.pos.x, a.pos.y, a.pos.z, 0, String(ex.lot?.piece?.nom ?? '')) }
+    for (const v of this.jeu.services.trafic?.vehicules ?? []) voir(v.pose.ex, v.pos.x, v.pos.y, v.pos.z, 1, v.nom)
+  }
+
   // --- un plan
   private ouvrir(i: number) {
     const pl = this.seq!.plans[i], s = this.seq!, jeu = this.jeu, m = jeu.moteur, j = jeu.jour, a = this.av!
-    this.plan = pl; this.i = i
+    this.remettre(); this.plan = pl; this.i = i
     this.heure = pl.heure ?? s.heure ?? a.heure; j.courant = j.tension = pl.courant ?? s.courant ?? 1; j.purge = Array.isArray(pl.purge) ? pl.purge[0] : pl.purge ?? 0
     jeu.magasin.loin = pl.loin ?? a.loin; this.porteeBrume(pl.loin ? Math.min(600, pl.loin) : a.porteeBrume); m.cle = pl.cle ?? s.cle ?? a.cle; m.halo = pl.halo ?? a.halo
     this.eteindreLampes(this.lampesPlan); this.lampesPlan = this.allumer(pl.lampes)
@@ -461,7 +485,7 @@ class Lecteur {
     this.lumiere(this.heure); this.teinter()
     if (this.zones.length) for (const s of jeu.moteur.sources) if (!s.dynamique && !FOYERS.has(s.groupe) && this.dans(s.pos.x, s.pos.z)) s.niveau = 0
     if (Array.isArray(pl.purge)) jeu.jour.purge = pl.purge[0] + (pl.purge[1] - pl.purge[0]) * this.t / pl.duree
-    this.braiser(dt); this.cadrer()
+    this.braiser(dt); this.cadrer(); this.degager()
   }
 
   avancer(dt: number) {

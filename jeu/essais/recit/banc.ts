@@ -17,7 +17,7 @@ export interface Banc {
   fermer(): Promise<void>
 }
 
-export async function monter(noms = ['trafic', 'foule', 'corps', 'interactions', 'recit']): Promise<Banc> {
+export async function monter(noms = ['trafic', 'foule', 'corps', 'interactions', 'recit'], qualite = 'legere'): Promise<Banc> {
   const serveur = await createServer({ root: JEU, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } })
   const charger = (f: string) => serveur.ssrLoadModule(f) as Promise<any>
   globalThis.fetch = (async (u: any) => { const f = JEU + 'public/' + String(u).replace(/^\.\//, ''); return fs.existsSync(f) ? new Response(fs.readFileSync(f)) : new Response(null, { status: 404 }) }) as typeof fetch
@@ -31,7 +31,7 @@ export async function monter(noms = ['trafic', 'foule', 'corps', 'interactions',
   const appuis = new Set<string>(), tenus = new Set<string>()
   const entrees: any = { avance: 0, cote: 0, course: false, regardX: 0, regardY: 0, zoom: 0, actif: true, verrou: false, tactile: false, lire() { }, fin() { appuis.clear() }, presse: (...c: string[]) => c.some(x => appuis.has(x)), tenu: (...c: string[]) => c.some(x => tenus.has(x)), appuyer: (c: string) => appuis.add(c), maintenir() { } }
   const jeu: any = Object.create(Jeu.prototype)
-  Object.assign(jeu, { bus: new Bus(), services: {}, jour: new Jour(), moteur, magasin: new Magasin(moteur), entrees, modules: [], pause: false, temps: 0, ips: 60, cameraTenue: false, allure: 30, minuterie: true, r: { qualite: 'legere', base: './', taille: 256, auto: false } })
+  Object.assign(jeu, { bus: new Bus(), services: {}, jour: new Jour(), moteur, magasin: new Magasin(moteur), entrees, modules: [], pause: false, temps: 0, ips: 60, cameraTenue: false, allure: 30, minuterie: true, r: { qualite, base: './', taille: 256, auto: false } })
   jeu.monde = new Monde(moteur, jeu.magasin, './')
   await jeu.monde.charger(() => { })
   const p = await jeu.monde.piece('anselme'), ex = jeu.magasin.lot(p).ajouter(); ex.fixe = false
@@ -55,7 +55,7 @@ export async function monter(noms = ['trafic', 'foule', 'corps', 'interactions',
   jeu.bus.sur('agir', (c: any) => noter('agir', `${c.action} ${c.info.recit ?? ''} ${c.pos.x.toFixed(1)} ; ${c.pos.z.toFixed(1)} q=${c.info.qualite?.toFixed(2) ?? ''} joueur ${jeu.joueur.pos.x.toFixed(1)} ; ${jeu.joueur.pos.z.toFixed(1)}`))
   jeu.bus.sur('objectif', (o: any) => { if (o) noter('objectif', `${o.titre} : ${o.texte}`) })
 
-  const defs = await Promise.all(noms.map(async n => (await charger(`/src/${{ trafic: 'monde', foule: 'monde', corps: 'joueur', interactions: 'joueur', porteuse: 'joueur', recit: 'recit' }[n]}/${n}.module.ts`)).default))
+  const defs = await Promise.all(noms.map(async n => (await charger(`/src/${{ trafic: 'monde', foule: 'monde', ecosysteme: 'monde', organisations: 'monde', marche: 'monde', scenes: 'monde', corps: 'joueur', interactions: 'joueur', porteuse: 'joueur', recit: 'recit' }[n]}/${n}.module.ts`)).default))
   for (const d of defs.sort((a, b) => a.ordre - b.ordre)) { const m = await d.installer(jeu); if (m) jeu.brancher(m) }
   banc.M = jeu.services.recit?.moteur
   banc.pas = async (dt = .05) => {

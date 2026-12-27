@@ -26,7 +26,7 @@ export class Lot {
   ex: Exemplaire[] = []; tranches: (Tranche | null)[] = [null, null, null, null]; /** par carte d'ombre puis par niveau */ ombres: (Tranche | null)[] = []; private cap = 0; private mo: THREE.RawShaderMaterial; private mv: THREE.RawShaderMaterial; private ms: THREE.RawShaderMaterial; min = 0
   /** triangles d'un exemplaire, par niveau */ tris: number[]; opaques: number[]; grand: boolean
   constructor(public piece: Piece, private moteur: Moteur) {
-    const defines: Record<string, any> = piece.mouvement ? { OS: 1 } : {}, u = { ...moteur.u, uMin: { value: new THREE.Vector3(...piece.min) }, uEtendue: { value: piece.etendue }, tOs: { value: piece.mouvement }, uGroupes: { value: [new THREE.Vector4(1, 1, 1, 1), new THREE.Vector4(1, 1, 1, 1)] } }
+    const defines: Record<string, any> = { ...moteur.defs, ...(piece.mouvement ? { OS: 1 } : {}) }, u = { ...moteur.u, uMin: { value: new THREE.Vector3(...piece.min) }, uEtendue: { value: piece.etendue }, tOs: { value: piece.mouvement }, uGroupes: { value: [new THREE.Vector4(1, 1, 1, 1), new THREE.Vector4(1, 1, 1, 1)] } }
     const voie = SOLS[piece.nom]; if (voie) { defines.SOL = 1; Object.assign(u, { uVoie: { value: new THREE.Vector4(...voie) } }) }
     this.mo = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, defines, uniforms: u, vertexShader: G.PIECE_V, fragmentShader: G.PIECE_F, side: THREE.DoubleSide }); this.mv = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, defines, uniforms: u, vertexShader: G.PIECE_V, fragmentShader: G.VERRE_F, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }); this.ms = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, defines, uniforms: { ...u, uGigue: { value: new THREE.Vector4() } }, vertexShader: G.OMBRE_V, fragmentShader: G.OMBRE_F, side: THREE.DoubleSide })
     this.grand = piece.genre === 'batiment' || piece.genre === 'structure' || piece.genre === 'colosse'; this.tris = piece.niveaux.map(n => (n.opaque + n.verre) / 3); this.opaques = piece.niveaux.map(n => n.opaque / 3)
@@ -70,17 +70,17 @@ export class Magasin {
   lot(p: Piece): Lot { let l = this.lots.get(p.nom); if (!l) this.lots.set(p.nom, l = new Lot(p, this.moteur)); return l }
   /** répartit les exemplaires visibles dans les niveaux, puis grossit ce qui se voit le moins tant que la vue dépasse le budget. k : pixels par radian */
   private trier(cam: THREE.Vector3, k: number) {
-    const R = this.vus, P = this.plans; R.n = 0; this.image++
+    const R = this.vus, P = this.plans, pres = this.moteur.q.pres ?? 0, finesse = this.moteur.q.finesse ?? 1; R.n = 0; this.image++
     for (const l of this.lots.values()) {
-      l.vider(); const p = l.piece, petit = p.rayon < .3 ? 5 : 2.2, fixe = !p.mouvement
+      l.vider(); const p = l.piece, petit = (p.rayon < .3 ? 5 : 2.2) / Math.sqrt(finesse), fixe = !p.mouvement
       for (const e of l.ex) {
         if (!e.visible || D.horsPlans(P, e.cx, e.cy, e.cz, e.rayon) || (fixe && D.boiteHorsPlans(P, e.m, p.min, p.max))) continue
         const dc = Math.hypot(e.cx - cam.x, e.cy - cam.y, e.cz - cam.z), dr = Math.max(.1, dc - e.rayon * .7); if (dr > this.loin || e.rayon * k / dr < petit) continue
         const d = Math.max(.1, D.distanceBoite(e.m, e.echelle, p.min, p.max, cam.x, cam.y, cam.z)), t = e.rayon * k / d / D.voileDeBrume(d)
-        R.ajouter(l, e, t); R.carte[R.n - 1] = Math.max(l.min, D.niveauPour(t, this.biais, l.grand))
+        const tout = d < pres ? 1 : 0; R.ajouter(l, e, t, tout); R.carte[R.n - 1] = tout ? l.min : Math.max(l.min, D.niveauPour(t * finesse, this.biais, l.grand))
       }
     }
-    this.triangles = this.repartiteur.repartir(R.n, R.carte, i => R.lot[i].tris, (i, n) => D.ecartPixels(n, R.t[i], R.lot[i].grand), i => R.ex[i].vu === this.image - 1 ? R.ex[i].niveau : 0, this.budget)
+    this.triangles = this.repartiteur.repartir(R.n, R.carte, i => R.lot[i].tris, (i, n) => R.ecran[i] ? 1e5 * n : D.ecartPixels(n, R.t[i], R.lot[i].grand), i => R.ex[i].vu === this.image - 1 ? R.ex[i].niveau : 0, this.budget)
     for (let i = 0; i < R.n; i++) { const n = R.carte[i]; if (n > 3) continue; const e = R.ex[i]; e.niveau = n; e.vu = this.image; R.lot[i].poserEcran(e, n) }
     for (const l of this.lots.values()) l.clorEcran()
   }
