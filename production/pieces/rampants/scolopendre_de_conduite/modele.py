@@ -249,7 +249,7 @@ def patte_pince(n, k, j, s):
         barre('Teton', (s*7, y-2.6, 49.2), (s*7, y+2.6, 49.2), .7, 'bronze', 6)
     with pris(lev):
         barre('Axe_cuisse', (s*20.5, y-5, 58), (s*20.5, y+5, 58), 1.35, 'acier_poli', 8)
-        for e in (-1, 1): hexa((s*20.5, y+e*4.8, 58), V3((0,e,0)), 1.9, 'bronze')
+        for e in (-1, 1): hexa((s*20.5, y+e*4.55, 58), V3((0,e,0)), 1.9, 'bronze')
         # fémur : deux joues cintrées ajourées, 60 cm
         L = [(s*18, 58.5), (s*29, 59.5), (s*40, 52), (s*48, 38), (s*52, 24), (s*53, 13)]; W = (3.4, 5.6, 5.8, 4.8, 3.8, 3.9)
         for e in (-1, 1):
@@ -287,7 +287,7 @@ def patte_pince(n, k, j, s):
         souple([(s*19.6, y-10, 57), (s*24, y-9, 66.5), (s*37, y-7.5, 64), p1], .8, 'fer_noir', 5)
         souple([(s*19.6, y+9, 56), (s*27, y+2, 63), (s*44, y-6, 58), (s*57, y-8.5, 40), p2], .7, 'cuivre' if neuf else 'fer_noir', 5)
     with pris(T[k]):
-        hexa((s*18.6, y-10, 57), V3((s,0,0)), 1.3, 'laiton')
+        hexa((s*18.8, y-10, 56), V3((s,0,0)), 1.4, 'laiton')
     return bal
 
 n = 0
@@ -632,7 +632,7 @@ def train_flanc(s, roues, nom):
                 for j in range(5):
                     a_ = 2*math.pi*j/5; barre('Bras_flanc', c+V3((0, 1.2*math.cos(a_), 1.2*math.sin(a_))), c+V3((0, (ri+.4)*math.cos(a_), (ri+.4)*math.sin(a_))), .8, 'laiton', 4)
                 disque('Moyeu_flanc', c-UX*1.4, UX, 2.4, 2.8, 'bronze', 10)
-            hexa(c+UX*(s*1.5), UX*s, 1.25, 'laiton' if z == 12 else 'acier')
+            hexa(c+UX*(s*1.0), UX*s, 1.25, 'laiton' if z == 12 else 'acier')
         with pris(T[2]): barre('Arbre_flanc', V3((s*11.5, c.y, c.z)), c+UX*(s*1.4), .9, 'acier_poli', 6)
         prec = (c, z, ph); res.append((c, piv))
     with pris(T[2]):
