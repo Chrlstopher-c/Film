@@ -195,7 +195,7 @@ def mur(Mx, l, h, baies=(), mat='brique', ep=36., interieur=None, z=0., arcs='re
     L.fin(); return dec(Mx, z=z1)
 def soubassement(Mx, l, h=90., sail=6., mat='pierre', baies=(), z=0., detail=1, onglets='', col=False):
     """socle mouluré, interrompu par les baies. detail=2 : blocs à bossage. onglets : 'g', 'd' ou 'gd' pour tourner les angles. Rend le haut"""
-    L = Lot('Soubassement', Mx); S = [(sail+4, z), (sail+4, z+16), (sail, z+20), (sail, z+h-9), (sail+3, z+h-7), (sail+3, z+h-2), (0, z+h+3)]
+    L = Lot('Soubassement', Mx); S = [(sail+4, z), (sail+4, z+16), (sail, z+20), (sail, z+h-9), (sail+3, z+h-7), (sail+3, z+h-2), (-1, z+h+3)]
     for a, b in _pleins(l, baies, z, z+h, 1):
         L.bande(S, a, b, mat, 'g' in onglets and a <= -l/2+.1, 'd' in onglets and b >= l/2-.1)
         if detail == 2:
@@ -203,10 +203,13 @@ def soubassement(Mx, l, h=90., sail=6., mat='pierre', baies=(), z=0., detail=1, 
                 n = max(1, round((b-a)/75)); q = [a]+[a+(b-a)*(i+(.5 if k and n > 1 else 0))/n for i in range(1, n)]+[b]
                 for u, v in zip(q, q[1:]): L.bosse(u+.8, v-.8, c, d, 3.2, mat, 1.8, -sail+.5)
         if col: L.col(a, b, -sail-4, 1, z, z+h)
+    for b in baies:                                                        # trappes et soupiraux : le socle repasse au-dessus
+        t = b['z']+b['h']+1
+        if z <= b['z'] < z+h and t < z+h-14: L.bande([(-1, t), (sail, t)]+S[3:], b['x']-b['l']/2-1, b['x']+b['l']/2+1, mat)
     L.fin(); return dec(Mx, z=z+h)
 def bandeau(Mx, l, z, mat='pierre', genre='larmier', baies=(), onglets='', x=0.):
     """bandeau horizontal en relief à la cote z. genre : plat, larmier, dents (dentelure de brique). Interrompu par les baies"""
-    L = Lot('Bandeau', dec(Mx, x)); S = dict(plat=[(0, z), (4.5, z), (4.5, z+14), (0, z+16)], larmier=[(0, z), (4, z+2), (4, z+9), (9, z+11), (9, z+17), (0, z+22)], dents=[(0, z+9), (8, z+9), (8, z+17), (11, z+18), (11, z+22), (0, z+26)])[genre]
+    L = Lot('Bandeau', dec(Mx, x)); S = dict(plat=[(-1, z), (4.5, z), (4.5, z+14), (-1, z+16)], larmier=[(-1, z), (4, z+2), (4, z+9), (9, z+11), (9, z+17), (-1, z+22)], dents=[(-1, z+9), (8, z+9), (8, z+17), (11, z+18), (11, z+22), (-1, z+26)])[genre]
     for a, b in _pleins(l, baies, z, z+20, 6):
         L.bande(S, a, b, mat, 'g' in onglets and a <= -l/2+.1, 'd' in onglets and b >= l/2-.1)
         if genre == 'dents': n = max(1, int((b-a)/24)); p = (b-a)/n; [L.boite(a+p*(i+.25), a+p*(i+.75), -7, 1, z-4, z+10, mat, '+y+z') for i in range(n)]
@@ -217,18 +220,19 @@ def chaine_angle(Mx, l, z0, z1, cote='d', mat='pierre', h=30., sail=3.5):
     for i in range(n): a, b = (58, 34) if i % 2 else (34, 58); x = sorted((s*sail, -s*a)); L.boite(x[0], x[1], -sail, b, z0+i*h+.8, z0+(i+1)*h-.8, mat, '+x' if s < 0 else '-x')
     L.fin()
 def pilastre(Mx, x, z0, z1, l=48., sail=12., mat='brique', orne='pierre', base=True, chapiteau=True, table=True):
-    """pilastre en relief avec base, table creuse simulée et chapiteau à astragale"""
+    """pilastre en relief avec base (True, False, ou 'cul' : porté par un cul-de-lampe), table creuse simulée et chapiteau à astragale"""
     L = Lot('Pilastre', dec(Mx, x)); L.boite(-l/2, l/2, -sail, 1, z0, z1, mat, '+y-z+z'); c = lambda S, w: L.trajet([(-w/2, 1, 0), (-w/2, 0, 0), (w/2, 0, 0), (w/2, 1, 0)], S, orne)
     def anneau(S):                                                         # moulure en U autour du pilastre
         P = [(-l/2, 2), (-l/2, -sail), (l/2, -sail), (l/2, 2)]; L.trajet([(a, b, 0) for a, b in P], S, orne, bouts=False)
-    if base: anneau([(5, z0), (5, z0+24), (2, z0+28), (2, z0+33), (-1, z0+36)])
+    if base == 'cul': L.bande([(0, z0-46), (3, z0-44), (5, z0-30), (sail*.8, z0-10), (sail+3, z0-6), (sail+3, z0+3), (-1, z0+4)], -l/2-2, l/2+2, orne)
+    elif base: anneau([(5, z0), (5, z0+24), (2, z0+28), (2, z0+33), (-1, z0+36)])
     if chapiteau: anneau([(-1, z1-46), (2.5, z1-45), (2.5, z1-41), (-.2, z1-39), (-.2, z1-24), (3, z1-20), (3, z1-14), (7, z1-9), (7, z1-1), (-3, z1)])
     if table and z1-z0 > 160: a, b = z0+(48 if base else 14), z1-(60 if chapiteau else 14); w = l/2-9; L.suit([(-w, a), (w, a), (w, b), (-w, b)], [(0, -3), (2.2, -3), (2.2, 0), (-.5, 1.6)], mat, ferme=True, y=-sail+.1)
     L.fin()
 def corniche(Mx, l, z, sail=42., h=70., genre='brique', onglets='', pas=120., mat='brique', dessus='zinc', detail=1, x=0.):
     """corniche moulurée : denticules, corbeaux au pas donné, tablette. genre : brique, pierre, fonte. onglets : 'g', 'd' aux angles sortants. Rend la cote du dessus"""
     L = Lot('Corniche', dec(Mx, x)); s = sail/42; v = h/70; og, od = 'g' in onglets, 'd' in onglets; m2 = 'pierre' if genre == 'brique' else mat if genre != 'fonte' else 'fonte'; m1 = 'fonte' if genre == 'fonte' else mat; q = lambda S: [(a*s, z+b*v) for a, b in S]
-    L.bande(q([(0, 0), (5, 1), (5, 8), (8, 10), (8, 33), (12, 34), (12, 41)]), -l/2, l/2, m1, og, od); L.bande(q([(12, 41), (28, 44), (31, 49), (31, 55), (37, 58), (39, 63), (42, 64), (42, 70)]), -l/2, l/2, m2, og, od); L.bande(q([(43, 69), (43, 71), (-4, 76)]), -l/2, l/2, dessus, og, od)
+    L.bande(q([(-1, 0), (5, 1), (5, 8), (8, 10), (8, 33), (12, 34), (12, 41)]), -l/2, l/2, m1, og, od); L.bande(q([(11.5, 40), (28, 44), (31, 49), (31, 55), (37, 58), (39, 63), (42, 64), (42, 70)]), -l/2, l/2, m2, og, od); L.bande(q([(40, 69), (43, 69), (43, 71), (-4, 76)]), -l/2, l/2, dessus, og, od)
     if detail: n = max(1, round(l/(24 if detail == 2 else 30))); p = l/n; [L.boite(-l/2+p*(i+.24), -l/2+p*(i+.76), -14*s, -7*s, z+14*v, z+31*v, m1, '+y') for i in range(n)]
     n = max(1, round(l/pas))
     for i in range(n+1):
@@ -273,12 +277,12 @@ def rapiecage(Mx, x, z, l=60., h=45., mat='tole_rouillee', graine=0):
     L.fin()
 
 # ---------------- 2. fenêtres
-def fenetre(Mx, b, petits=(3, 4), mat='fer_noir', retrait=17., allumee=.25, usure=.12, graine=0, detail=1, fond=True, forts=0, ouvrant=None, w=4.5):
-    """croisée de fer dans la baie b : petits bois (colonnes, rangs), carreaux de vitre_sale posés un à un, tôles de remplacement selon usure, vasistas ouvrant. allumee : probabilité d'une lueur derrière. fond=False si une pièce existe derrière. Rend True si allumée"""
-    r = _alea_(graine, *(Mx@V3((b['x'], 0, b['z'])))); L = Lot('Fenetre', Mx); n = (5, 8, 12)[detail]; x0, x1, z0, z1 = b['x']-b['l']/2, b['x']+b['l']/2, b['z']+(1 if b['genre'] != 'rond' else 0), b['z']+b['h']; y = retrait; lum = r.random() < allumee; nc, nr = petits
+def fenetre(Mx, b, petits=(3, 4), mat='fer_noir', retrait=17., allumee=.25, usure=.12, graine=0, detail=1, fond=True, forts=0, ouvrant=None, w=4.5, rideau=True):
+    """croisée de fer dans la baie b : petits fers (colonnes, rangs), carreaux de vitre_sale posés un à un (baie(..., verre='verre') pour voir la machine derrière), tôles de remplacement selon usure, vasistas ouvrant. allumee : probabilité d'une lueur derrière. fond=False si une pièce existe derrière. Rend True si allumée"""
+    vt = b.get('verre', 'vitre_sale'); r = _alea_(graine, *(Mx@V3((b['x'], 0, b['z'])))); L = Lot('Fenetre', Mx); n = (5, 8, 12)[detail]; x0, x1, z0, z1 = b['x']-b['l']/2, b['x']+b['l']/2, b['z']+(1 if b['genre'] != 'rond' else 0), b['z']+b['h']; y = retrait; lum = r.random() < allumee; nc, nr = petits
     b2 = dict(b, z=z0, h=z1-z0); C = contour(b2, 0, n); L.suit(C, [(-y, -1), (-y, w), (-y-5, w)], mat, ferme=True)
     if b['genre'] == 'rond':
-        zc = (z0+z1)/2; q = b['l']/2; [L.barreau((b['x']-q*math.cos(t), y+2, zc-q*math.sin(t)), (b['x']+q*math.cos(t), y+2, zc+q*math.sin(t)), 2.6, 2.4, mat, UY) for t in np.arange(max(2, nc-1))*np.pi/max(2, nc-1)]; L.add('vitre_sale', [(a, y+3, c) for a, c in C], [tuple(range(len(C)))])
+        zc = (z0+z1)/2; q = b['l']/2; [L.barreau((b['x']-q*math.cos(t), y+2, zc-q*math.sin(t)), (b['x']+q*math.cos(t), y+2, zc+q*math.sin(t)), 2.6, 2.4, mat, UY) for t in np.arange(max(2, nc-1))*np.pi/max(2, nc-1)]; L.add(vt, [(a, y+3, c) for a, c in C], [tuple(range(len(C)))])
     else:
         ec = b['f'] > 25; zs = z1-b['f'] if ec else z1; X = np.linspace(x0+w, x1-w, nc+1); Z = np.linspace(z0+w, zs-(0 if ec else w), nr+1); ouv = ouvrant if ouvrant is not None else (detail and r.random() < .18); io, jo = nc//2, nr-1
         if ec and zs-z0 < 15: nr = 0; jo = -1
@@ -287,21 +291,21 @@ def fenetre(Mx, b, petits=(3, 4), mat='fer_noir', retrait=17., allumee=.25, usur
         for i in range(nc):
             for j in range(nr):
                 a, c, d, e = X[i], X[i+1], Z[j], Z[j+1]; P = [(a, d), (c, d)]+([(c, e), (a, e)] if j < nr-1 or ec or not b['f'] else [(q, _haut(b2, q, -w+1)) for q in np.linspace(c, a, 3+(nc < 3))]); u = r.random(); t = r.uniform(-.35, .35, 2)
-                if ouv and (i, j) == (io, jo): T = Matrix.Translation((0, y+3, d))@Matrix.Rotation(math.radians(24), 4, 'X')@Matrix.Translation((0, -y-3, -d)); L.suit([(a+1, d+1), (c-1, d+1), (c-1, e-1), (a+1, e-1)], [(-y-3, 0), (-y-1, 0), (-y-1, 3), (-y-3, 3)], mat, ferme=True, T=T); L.add('vitre_sale', [(a+2, y+2, d+2), (c-2, y+2, d+2), (c-2, y+2, e-2), (a+2, y+2, e-2)], [(0,1,2,3)], T=T); L.cyl(((a+c)/2, y+3, d+2), ((a+c)/2, y-.42*(e-d)*.8, d+(e-d)*.72), .5, 'laiton', 5); continue
-                if u < usure*.55: L.bosse(a, c, d, min(e, P[2][1]), 1., str(r.choice(['tole_rouillee', 'fer_blanc', 'zinc'])), .4, y+2.6); detail and L.rivets([(q, y+1.6, s) for q in (a+3, c-3) for s in (d+3, e-3)], (0,-1,0), .8, 'acier', True); continue
-                if u < usure*.75: k = r.uniform(.3, .7, 3); L.add('vitre_sale', [(a, y+3, d), (c, y+3, d), (c, y+3, d+(e-d)*k[0]), (a+(c-a)*k[2], y+3, d+(e-d)*.2), (a, y+3, d+(e-d)*k[1])], [(0,1,3), (1,2,3), (0,3,4)]); continue
-                L.add('vitre_sale', [(q, y+3+t[0]*(q-(a+c)/2)/(c-a)+t[1]*(s-(d+e)/2)/(e-d), s) for q, s in P], [tuple(range(len(P)))])
+                if ouv and (i, j) == (io, jo): T = Matrix.Translation((0, y+3, d))@Matrix.Rotation(math.radians(24), 4, 'X')@Matrix.Translation((0, -y-3, -d)); L.suit([(a+1, d+1), (c-1, d+1), (c-1, e-1), (a+1, e-1)], [(-y-3, 0), (-y-1, 0), (-y-1, 3), (-y-3, 3)], mat, ferme=True, T=T); L.add(vt, [(a+2, y+2, d+2), (c-2, y+2, d+2), (c-2, y+2, e-2), (a+2, y+2, e-2)], [(0,1,2,3)], T=T); L.cyl(((a+c)/2, y+3, d+2), ((a+c)/2, y-.42*(e-d)*.8, d+(e-d)*.72), .5, 'laiton', 5); continue
+                if u < usure*.55: L.bosse(a-.7, c+.7, d-.7, min(e, P[2][1])+.7, 1., str(r.choice(['tole_rouillee', 'fer_blanc', 'zinc'])), .4, y+2.6); detail and L.rivets([(q, y+1.6, s) for q in (a+3, c-3) for s in (d+3, e-3)], (0,-1,0), .8, 'acier', True); continue
+                if u < usure*.75: k = r.uniform(.3, .7, 3); L.add(vt, [(a, y+3, d), (c, y+3, d), (c, y+3, d+(e-d)*k[0]), (a+(c-a)*k[2], y+3, d+(e-d)*.2), (a, y+3, d+(e-d)*k[1])], [(0,1,3), (1,2,3), (0,3,4)]); continue
+                L.add(vt, [(q, y+3+t[0]*(q-(a+c)/2)/(c-a)+t[1]*(s-(d+e)/2)/(e-d), s) for q, s in P], [tuple(range(len(P)))])
         if ec:
-            A = _arc(b2, -w+1, n); L.add('vitre_sale', [(a, y+3, c) for a, c in A], [tuple(range(len(A)))]); q = b['l']/2-w+1; zc = zs
+            A = _arc(b2, -w+1, n); L.add(vt, [(a, y+3, c) for a, c in A], [tuple(range(len(A)))]); q = b['l']/2-w+1; zc = zs
             for t in ([math.pi/2] if b['l'] < 80 else np.linspace(0, math.pi, 5)[1:-1]): x_ = b['x']+q*math.cos(t); L.barreau((b['x']+q*.38*math.cos(t), y+2, zc+q*.38*math.sin(t)), (x_, y+2, _haut(b2, x_, -w+2)), 2.4, 3, mat, UY)
             if b['l'] >= 80 and b['genre'] == 'cintre': L.suit([(b['x']+q*.38*math.cos(t), zc+q*.38*math.sin(t)) for t in np.linspace(math.pi, 0, 7)], [(-y-3, -1.2), (-y-.8, -1.2), (-y-.8, 1.2), (-y-3, 1.2)], mat)
     if fond:
-        K = contour(b2, 1, n); v = r.random(); L.add(('lueur', r.uniform(.05, .16)) if lum else 'trou', [(a, y+15, c) for a, c in K], [tuple(range(len(K)))])
-        if v < .55: q = x0+b['l']*r.uniform(.3, .6); zz = b['z']+b['h']-b['f']; L.add('toile' if lum else 'laine_laitier', [(x0-1, y+10, z0), (q, y+9, z0), (q-b['l']*.06, y+9, zz), (x0-1, y+10, zz)], [(0,1,2,3)])
-        elif v < .85: zz = z0+b['h']*r.uniform(.15, .4); L.boite(x0-1, x1+1, y+9, y+11, z0, zz, 'fer_noir' if lum else 'tole_rouillee', '+y-z-x+x')
+        K = contour(b2, 1, n); v = r.random(); yf = min(y+15, max(b.get('prof', 34)-1, y+6)); L.add(('lueur', r.uniform(.05, .16)) if lum else 'trou', [(a, yf, c) for a, c in K], [tuple(range(len(K)))])
+        if v < .55 and rideau: q = x0+b['l']*r.uniform(.3, .6); zz = b['z']+b['h']-b['f']; L.add('toile' if lum else 'laine_laitier', [(x0-1, yf-4, z0), (q, yf-5, z0), (q-b['l']*.06, yf-5, zz), (x0-1, yf-4, zz)], [(0,1,2,3)])
+        elif v < .85 and rideau: zz = z0+b['h']*r.uniform(.15, .4); L.boite(x0-1, x1+1, yf-5, yf-3, z0, zz, 'fer_noir' if lum else 'tole_rouillee', '+y-z-x+x')
     L.fin(); return bool(lum)
 def verriere(Mx, b, carreau=(42, 52), **k):
-    """grande verrière d'atelier : petits bois au pas du carreau, montants forts tous les trois rangs, vasistas"""
+    """grande verrière d'atelier : petits fers au pas du carreau, montants forts tous les trois rangs, vasistas"""
     k = {**dict(forts=3, usure=.16, w=6, detail=1), **k}; return fenetre(Mx, b, (max(2, round(b['l']/carreau[0])), max(2, round((b['h']-(b['f'] if b['f'] > 25 else 0))/carreau[1]))), **k)
 def oeil_de_boeuf(Mx, b, graine=0, allumee=.3, mat='fonte', **k):
     """œil-de-bœuf dans une baie de genre rond : anneau mouluré boulonné et rayons de fer. Rend True si allumé"""
@@ -333,7 +337,7 @@ def bow_window(Mx, x, z, l=210., h=300., sail=75., niveaux=1, graine=0, allumee=
     for k in range(niveaux):
         L.trajet([(a, b, k*h) for a, b in P], [(-2, h-26), (3, h-24), (3, h-14), (8, h-10), (8, h-2), (-2, h+2)], mat, bouts=False)
         for i, (a, b) in enumerate(zip(P, P[1:])):
-            d = V3((b[0]-a[0], b[1]-a[1], 0)); e = d.length; q = M0@pan(((a[0]+b[0])/2, (a[1]+b[1])/2, k*h), (d.y, -d.x, 0)); fenetre(q, baie(0, 88, e-10, h-116, 'droit'), (3 if i == 1 else 2, 4), 'fer_noir', 2, allumee if k or i else allumee, .1, graine*10+k*3+i, 0, w=3.5); G = Lot('Allege', q); G.boite(-e/2, e/2, 0, 3, 0, 89, mat, '+y-z'); G.bosse(-e/2+9, e/2-9, 14, 76, 2.4, 'peinture_verte' if graine % 2 else mat, 1.6); G.couture((-e/2+5, 0, 6), (e/2-5, 0, 6), 18, 1.1, 'fer_noir', fin=True); G.couture((-e/2+5, 0, 83), (e/2-5, 0, 83), 18, 1.1, 'fer_noir', fin=True); G.boite(-e/2, e/2, 1, 5, h-29, h, mat, '+y'); G.fin()
+            d = V3((b[0]-a[0], b[1]-a[1], 0)); e = d.length; q = M0@pan(((a[0]+b[0])/2, (a[1]+b[1])/2, k*h), (d.y, -d.x, 0)); fenetre(q, baie(0, 88, e-10, h-116, 'droit'), (3 if i == 1 else 2, 4), 'fer_noir', 2, allumee if k or i else allumee, .1, graine*10+k*3+i, 0, w=3.5, rideau=False); G = Lot('Allege', q); G.boite(-e/2, e/2, 0, 3, 0, 89, mat, '+y-z'); G.bosse(-e/2+9, e/2-9, 14, 76, 2.4, 'peinture_verte' if graine % 2 else mat, 1.6); G.couture((-e/2+5, 0, 6), (e/2-5, 0, 6), 18, 1.1, 'fer_noir', fin=True); G.couture((-e/2+5, 0, 83), (e/2-5, 0, 83), 18, 1.1, 'fer_noir', fin=True); G.boite(-e/2, e/2, 1, 5, h-29, h, mat, '+y'); G.fin()
         for a, b in P[1:3]: L.rev([(5, k*h), (5, k*h+84), (3.6, k*h+90), (3.6, k*h+h-32), (6, k*h+h-26)], (a, b, 0), UZ, mat, 8, False)
         for a in (-1, 1): L.boite(a*l/2-4, a*l/2+4, -5, 1, k*h, k*h+h, mat, '+y')
     A = [(a, b, H+1) for a, b in P]; t = [(a*.45, 1, H+46) for a in (-l/2, l/2)]; e = [(a+(-8 if a < 0 else 8)*(b == 0), b-9*(b < 0), H) for a, b in P]; L.add('zinc', e+t, [(0,1,4), (1,2,5,4), (2,3,5)])
@@ -409,7 +413,7 @@ def _rideau(Mx, b, y, ouv, graine, detail, mat, vers):
     L.boite(x-lp/2-9, x+lp/2+9, 1, y+8, z+hp-2, z+hp+10, 'fer_noir', '+y'); L.cyl((x-lp/2-9, y+14, z+hp-6), (x+lp/2+9, y+14, z+hp-6), 15, 'tole', 10)
     if ouv > .05: L.add('trou', [(x-w, 33.5, z), (x+w, 33.5, z), (x+w, 33.5, z+hp), (x-w, 33.5, z+hp)], [(0,1,2,3)])
     if ouv < .5: L.col(x-lp/2, x+lp/2, y-2, y+4, zb, z+hp)
-    q = x+lp/2+30; L.boite(q-11, q+11, -13, 1, z+96, z+128, 'fonte', '+y'); L.cyl((q, -13, z+112), (q, -19, z+112), 2.4, 'acier', 8); L.tube([(q+15*math.cos(t), -19, z+112+15*math.sin(t)) for t in np.arange(12)*np.pi/6], 1.2, 'fonte', 5, True); [L.barreau((q-15*math.cos(t), -19, z+112-15*math.sin(t)), (q+15*math.cos(t), -19, z+112+15*math.sin(t)), 1.6, 1.4, 'fonte', UY) for t in (.3, 1.87)]; L.cyl((q+11*math.cos(.8), -19, z+112+11*math.sin(.8)), (q+11*math.cos(.8), -27, z+112+11*math.sin(.8)), 1.3, 'acier_poli', 6); L.cyl((q, -6, z+126), (q, -6, z+hp-4), 1.8, 'acier', 6); L.fin()
+    q = x+lp/2+30; L.boite(q-11, q+11, -13, 1, z+96, z+128, 'fonte', '+y'); L.cyl((q, -13, z+112), (q, -19, z+112), 2.4, 'acier', 8); L.tube([(q+15*math.cos(t), -19, z+112+15*math.sin(t)) for t in np.arange(12)*np.pi/6], 1.2, 'fonte', 5, True); [L.barreau((q-15*math.cos(t), -19, z+112-15*math.sin(t)), (q+15*math.cos(t), -19, z+112+15*math.sin(t)), 1.6, 1.4, 'fonte', UY) for t in (.3, 1.87)]; L.cyl((q+15*math.cos(.8), -18, z+112+15*math.sin(.8)), (q+15*math.cos(.8), -27, z+112+15*math.sin(.8)), 1.3, 'acier_poli', 6); L.cyl((q, -6, z+126), (q, -6, z+hp-4), 1.8, 'acier', 6); L.fin()
     D = Mx.to_3x3()@V3((0,-1,0)); ancre('porte', Mx@V3((x, 0, z)), D, classe='P5', largeur=lp, hauteur=hp, vers=vers, etat='ouverte' if ouv > .5 else 'fermee'); ancre('interaction', Mx@V3((q, -19, z+112)), D, action='treuil_rideau'); return None
 
 # ---------------- 4. conduites de façade
@@ -456,12 +460,12 @@ def gaine(Mx, x, z0, z1, l=26., e=16., mat='tole', graine=0):
     q = z0+min(140, (z1-z0)*.5); L.bosse(x-l/2+4, x+l/2-4, q, q+34, 1.6, 'tole_rouillee' if r.random() < .5 else 'peinture_verte', .5, -e); L.rivets([(x+a*(l/2-6), -e-1.6, q+b) for a in (-1, 1) for b in (3, 31)], (0,-1,0), 1.2, 'laiton'); L.fin()
 def compteur(Mx, x, z, valeur=.4, genre='vapeur', detail=1, graine=0):
     """compteur scellé sur sa planche de fonte : cadran, plomb, tuyaux d'arrivée et de départ. genre : vapeur ou courant. Pose une ancre interaction"""
-    L = Lot('Compteur', Mx); L.bosse(x-17, x+17, z-22, z+24, 3, 'fonte', 1.2, .5); L.rev([(12, 0), (12, 7), (13, 7.6), (13, 9.6), (11, 10)], (x, -2, z+4), (0,-1,0), 'laiton' if genre == 'vapeur' else 'peinture_noire', 12, False); L.rev([(11.4, 8), (.1, 8)], (x, -2, z+4), (0,-1,0), 'email_blanc', 12, False); a = math.radians(225-270*valeur); c, s = math.cos(a), math.sin(a); L.add('encre', [(x-2*c-.6*s, -10.4, z+4-2*s+.6*c), (x-2*c+.6*s, -10.4, z+4-2*s-.6*c), (x+9*c, -10.4, z+4+9*s)], [(0,1,2)])
-    for k in range(11): t = math.radians(225-27*k); u, v = math.cos(t), math.sin(t); w = .5 if k % 5 == 0 else .25; L.add('encre_rouge' if k > 8 else 'encre', [(x+8*u-w*v, -10.2, z+4+8*v+w*u), (x+8*u+w*v, -10.2, z+4+8*v-w*u), (x+10.4*u+w*v, -10.2, z+4+10.4*v-w*u), (x+10.4*u-w*v, -10.2, z+4+10.4*v+w*u)], [(0,1,2,3)])
+    L = Lot('Compteur', Mx); L.bosse(x-17, x+17, z-22, z+24, 3, 'fonte', 1.2, .5); L.rev([(12, 0), (12, 7), (13, 7.6), (13, 9.6), (11, 10)], (x, -2, z+4), (0,-1,0), 'laiton' if genre == 'vapeur' else 'peinture_noire', 12, False); L.rev([(12.4, 8), (.1, 8)], (x, -2, z+4), (0,-1,0), 'email_blanc', 12, False); a = math.radians(225-270*valeur); c, s = math.cos(a), math.sin(a); L.rev([(1.3, 7), (1.2, 8.7)], (x, -2, z+4), (0,-1,0), 'laiton', 6); L.add('encre', [(x-2*c-.6*s, -10.2, z+4-2*s+.6*c), (x-2*c+.6*s, -10.2, z+4-2*s-.6*c), (x+9*c, -10.2, z+4+9*s)], [(0,1,2)])
+    for k in range(11): t = math.radians(225-27*k); u, v = math.cos(t), math.sin(t); w = .5 if k % 5 == 0 else .25; L.add('encre_rouge' if k > 8 else 'encre', [(x+8*u-w*v, -10.12, z+4+8*v+w*u), (x+8*u+w*v, -10.12, z+4+8*v-w*u), (x+11.4*u+w*v, -9.96, z+4+11.4*v-w*u), (x+11.4*u-w*v, -9.96, z+4+11.4*v+w*u)], [(0,1,2,3)])
     m = 'cuivre' if genre == 'vapeur' else 'bitume'; q = 1.6 if genre == 'vapeur' else .9; _tuyau(L, [(x-9, -6, z-10), (x-9, -6, z-48), (x-9, 1, z-52)], q, m, 5, 6); _tuyau(L, [(x+9, -6, z+10), (x+9, -6, z+50), (x+9, 1, z+54)], q, m, 5, 6); L.boite(x-3, x+3, -5, -2, z-19, z-13, 'zinc', '+y'); [L.boulon((x+a*14, -2.5, z+1+b*20), (0,-1,0), 1.1) for a in (-1, 1) for b in (-1, 1)]; L.fin(); return ancre('interaction', Mx@V3((x, -12, z+4)), Mx.to_3x3()@V3((0,-1,0)), action='lire_compteur')
 def bouche_purge(Mx, x, z=22., genre='mur', debit=1.2, rythme=.08):
     """bouche de purge de façade : bride de fonte à lames, coulure de calcaire, jet de vapeur par bouffées au ras du trottoir"""
-    L = Lot('Bouche_purge', Mx); L.rev([(15, -1), (15, 3), (12, 4), (10, 4), (9.5, 1)], (x, 0, z), (0,-1,0), 'fonte', 12, False); L.rev([(10, .5), (.1, .5)], (x, 0, z), (0,-1,0), 'trou', 12, False); [L.boite(x-math.sqrt(100-q*q), x+math.sqrt(100-q*q), -4.5, -1, z+q-.9, z+q+.9, 'fonte') for q in (-6, -2, 2, 6)]; L.rivets([(x+13.2*math.cos(t), -3.6, z+13.2*math.sin(t)) for t in np.arange(6)*np.pi/3], (0,-1,0), 1.3, 'acier'); L.bosse(x-7, x+5, max(z-60, 0) if z < 60 else z-60, z-13, .5, 'laine_laitier', .4, .2) if z > 40 else None; L.fin(); return vapeur(Mx@V3((x, -5, z)), Mx.to_3x3()@V3((0, -1, .12)), debit, .16, 2.2, 'vapeur', rythme)
+    L = Lot('Bouche_purge', Mx); L.rev([(15, -1), (15, 3), (12, 4), (10, 4), (9.5, 0)], (x, 0, z), (0,-1,0), 'fonte', 12, False); L.rev([(10, .5), (.1, .5)], (x, 0, z), (0,-1,0), 'trou', 12, False); [L.boite(x-math.sqrt(100-q*q), x+math.sqrt(100-q*q), -4.5, -1, z+q-.9, z+q+.9, 'fonte') for q in (-6, -2, 2, 6)]; L.rivets([(x+13.2*math.cos(t), -3.6, z+13.2*math.sin(t)) for t in np.arange(6)*np.pi/3], (0,-1,0), 1.3, 'acier'); L.bosse(x-7, x+5, max(z-60, 0) if z < 60 else z-60, z-13, .5, 'laine_laitier', .4, .2) if z > 40 else None; L.fin(); return vapeur(Mx@V3((x, -5, z)), Mx.to_3x3()@V3((0, -1, .12)), debit, .16, 2.2, 'vapeur', rythme)
 
 # ---------------- 5. ossature, planchers, charpentes
 def poteau(p, h=360., c=24., mat='fer_noir', detail=1, trappe=True, col=True, tete=True):
@@ -474,7 +478,7 @@ def poteau(p, h=360., c=24., mat='fer_noir', detail=1, trappe=True, col=True, te
             for s in (-1, 1): L.couture(V3(d)*a*1.06+t*s*a*.84+UZ*40, V3(d)*a*1.06+t*s*a*.84+UZ*(h-16), k, 1.2, 'fer_noir', d, fin=True)
     w = c*.95; L.boite(-w, w, -w, w, 0, 3, 'fonte', '-z'); L.trajet([(-a, -a, 0), (a, -a, 0), (a, a, 0), (-a, a, 0)], [(8, 3), (6, 7), (2.5, 24), (2.5, 28), (0, 30)], 'fonte', True); [L.boulon((u*w*.82, v*w*.82, 3), UZ, 2) for u in (-1, 1) for v in (-1, 1)]
     if tete: L.boite(-w, w, -w, w, h-3, h, mat); [L.boulon((u*w*.82, v*w*.82, h-3), -UZ, 1.8) for u in (-1, 1) for v in (-1, 1)] if detail else None
-    if trappe: L.bosse(-a*.55, a*.55, 44, 66, 2, 'laiton_mat', .5, -a*1.02); L.rivets([(u*a*.42, -a*1.02-2, z) for u in (-1, 1) for z in (47, 63)], (0,-1,0), 1.1, 'acier'); L.cyl((0, -a-1, 40), (0, -a-7, 38), 1.4, 'laiton', 6)
+    if trappe: L.bosse(-a*.55, a*.55, 44, 66, 2, 'laiton_mat', .5, -a*.99); L.rivets([(u*a*.42, -a*.99-2, z) for u in (-1, 1) for z in (47, 63)], (0,-1,0), 1.1, 'acier'); L.cyl((0, -a+2, 41), (0, -a-7, 38), 1.4, 'laiton', 6)
     if col: L.col(-a, a, -a, a, 0, h)
     L.fin(); return V3(p)+UZ*h
 def colonne(p, h=360., r=11., mat='fonte', bras=4, l_bras=45., cannelee=True, col=True, n=14):
@@ -557,7 +561,7 @@ def garde_corps(pts, h=110., pas=120., mat='fer_noir', genre='tube', main='laito
         if col: L.col(0, d.length, -3, 3, 0, h, T)
     if L0 is None: L.fin()
 def passerelle(a, b, larg=150., suspentes=230., gc='tube', plaque=True, treillis=False):
-    """passerelle de a à b (axe du dessus du tablier) : longerons en U, tôle larmée, garde-corps, suspentes de la hauteur donnée (0 = sans). Pose les ancres chemin et la plaque de charge"""
+    """passerelle de a à b (axe du dessus du tablier) : longerons en U, tôle larmée, garde-corps, suspentes de la hauteur donnée, à portique que l'appelant doit tenir (0 = sans, tablier posé sur appuis). Pose les ancres chemin et la plaque de charge"""
     a, b = V3(a), V3(b); d = b-a; W = d.length; T = base3(a, d, UZ); L = Lot('Passerelle', T); 
     for s in (-1, 1): y = s*larg/2; L.trajet([(0, y, 0), (W, y, 0)] if s < 0 else [(W, y, 0), (0, y, 0)], [(-6, -15), (0, -15), (0, 0), (-6, 0), (-6, -1.4), (-1.2, -1.4), (-1.2, -13.6), (-6, -13.6), (-6, -15)], 'fer_noir'); L.couture((8, y+s*.1, -3.5), (W-8, y+s*.1, -3.5), 30, 1.2, 'fer_noir', (0, s, 0), True)
     n = max(1, round(W/120)); [L.boite(x-3, x+3, -larg/2+1, larg/2-1, -12, -1.4, 'fer_noir', '-y+y') for x in np.linspace(3, W-3, n+1)]; L.fin(); plancher(0, W, -larg/2+1.4, larg/2-1.4, 0, solives=False, pas=(120, 200), Mx=T, col=False, graine=W); L.col(0, W, -larg/2, larg/2, -14, 0)
@@ -565,10 +569,10 @@ def passerelle(a, b, larg=150., suspentes=230., gc='tube', plaque=True, treillis
         c = T.to_3x3()@V3((0, s*(larg/2-4), 0)); garde_corps([a+c, b+c], genre=gc)
         if treillis: poutre_treillis(a+c*1.1-UZ*52, b+c*1.1-UZ*52, 36, 10)
         if suspentes:
-            for x in (22, W-22): L.cyl((x, s*(larg/2+4), -12), (x, s*(larg/2+4), suspentes), .9, 'acier', 6); L.boite(x-3, x+3, s*(larg/2+4)-3, s*(larg/2+4)+3, -17, -9, 'bronze'); L.rev([(2, 58), (2, 70)], (x, s*(larg/2+4), 0), UZ, 'laiton', 6)
+            for x in (22, W-22): L.cyl((x, s*(larg/2+4), -12), (x, s*(larg/2+4), suspentes), .9, 'acier', 6); L.boite(x-3, x+3, s*(larg/2+2)-4, s*(larg/2+2)+4, -17, -9, 'bronze'); L.rev([(2, 58), (2, 70)], (x, s*(larg/2+4), 0), UZ, 'laiton', 6)
     if suspentes: [L.boite(x-5, x+5, -larg/2-14, larg/2+14, suspentes-3, suspentes+7, 'fer_noir') for x in (22, W-22)]
     L.fin(); R3 = T.to_3x3()
-    if plaque: panneau('cons_plancher', T@V3((40, -larg/2-5.2, 80)), R3@V3((0,-1,0)), 30, UZ); L = Lot('Plaque_charge', T); L.bosse(24, 56, 71, 89, 1.2, 'laiton_mat', .4, -larg/2-3.4); L.boite(24, 56, -larg/2-3.6, -larg/2+3, 72, 75, 'fer_noir'); L.fin()
+    if plaque: panneau('cons_plancher', T@V3((40, -larg/2-5.2, 80)), R3@V3((0,-1,0)), 30, UZ); L = Lot('Plaque_charge', T); L.bosse(24, 56, 71, 89, 1.2, 'laiton_mat', .4, -larg/2-3.4); L.boite(24, 56, -larg/2-3.6, -larg/2+5, 72, 75, 'fer_noir'); L.fin()
     i = f'p{int(a.x)}_{int(a.y)}_{int(a.z)}'; ancre('chemin', a, (0,0,1), UY, id=i+'a', liens=i+'b', charge=600); ancre('chemin', b, (0,0,1), UY, id=i+'b', liens=i+'a', charge=600); return T
 def coursive(Mx, l, z, sail=120., x=0., pas=240., gc='tube', bouts='gd', claire=False):
     """coursive en encorbellement sur consoles à tirant, dessus à la cote z, garde-corps en rive et aux bouts g, d. claire : caillebotis au lieu de tôle"""
@@ -659,7 +663,7 @@ def terrasse(x0, x1, y0, y1, z, acrotere=60., mat='bitume', mur_mat='brique', co
     for c, (o, dr, l) in dict(av=(((x0+x1)/2, y0), (0,-1,0), x1-x0), d=((x1, (y0+y1)/2), (1,0,0), y1-y0), ar=(((x0+x1)/2, y1), (0,1,0), x1-x0), g=((x0, (y0+y1)/2), (-1,0,0), y1-y0)).items():
         if c in sauf.split() or not acrotere: continue
         M0 = pan((*o, z), dr); G = Lot('Acrotere', M0); G.boite(-l/2, l/2, 0, ep, -2, acrotere, mur_mat, '-z+z'); G.bande([(-1, acrotere-3), (5, acrotere-3), (5, acrotere+1), (-ep/2, acrotere+7), (-ep-5, acrotere+1), (-ep-5, acrotere-3), (-ep+1, acrotere-3)], -l/2, l/2, couvre, 1, 1, False); G.col(-l/2, l/2, 0, ep, 0, acrotere); G.fin()
-    for u, v in ((x0+ep+22, y0+ep+22), (x1-ep-22, y1-ep-22)): L.rev([(13, .5), (13, 2), (9, 4), (5, 13), (.5, 15)], (u, v, z), UZ, 'fonte', 8, False)
+    for u, v in ((x0+ep+22, y0+ep+22), (x1-ep-22, y1-ep-22)): L.rev([(13, -1.5), (13, 2), (9, 4), (5, 13), (.5, 15)], (u, v, z), UZ, 'fonte', 8, False)
     L.fin()
 def sheds(x0, x1, y0, y1, z, n=3, h=190., mur_mat='brique', allumee=.6, graine=0):
     """toiture d'usine en dents de scie : n sheds, verrière vers -Y, pan de zinc derrière, joues pleines"""
@@ -673,14 +677,14 @@ def sheds(x0, x1, y0, y1, z, n=3, h=190., mur_mat='brique', allumee=.6, graine=0
     L.fin()
 def souche(p, l=120., prof=60., h=190., conduits=3, mat='brique', mitres='mixte', graine=0, fumee=1, detail=1):
     """souche de cheminées en brique : corps à table, couronnement en encorbellement, cerclage de fer, mitres (poterie, girouette, mixte), anneau de ramoneur. fumee : nombre de conduits qui fument"""
-    r = _alea_(graine, *p); L = Lot('Souche', Matrix.Translation(V3(p))); a, b = l/2, prof/2; P = [(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0)]; T = lambda S, m: L.trajet(P, S, m, True); T([(0, -40), (0, h-34)], mat); T([(0, -6), (7, -4), (3, 10), (0, 12)], 'zinc'); T([(0, h-38), (3.5, h-37), (3.5, h-29), (7, h-27), (7, h-19), (10.5, h-17), (10.5, h-5)], mat); T([(10.5, h-5), (13, h-5), (13, h+1), (-b+2, h+5)], 'pierre'); L.boite(-a+b-3, a-b+3, -3, 3, h+3, h+5, 'pierre') if l > prof else None
+    r = _alea_(graine, *p); L = Lot('Souche', Matrix.Translation(V3(p))); a, b = l/2, prof/2; P = [(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0)]; T = lambda S, m: L.trajet(P, S, m, True); T([(0, -40), (0, h-34)], mat); T([(0, -6), (7, -4), (3, 10), (0, 12)], 'zinc'); T([(0, h-38), (3.5, h-37), (3.5, h-29), (7, h-27), (7, h-19), (10.5, h-17), (10.5, h-5)], mat); T([(9.4, h-5.6), (13, h-5.6), (13, h+1), (-b+2, h+5)], 'pierre'); L.boite(-a+b-3, a-b+3, -3, 3, h+3, h+5, 'pierre') if l > prof else None
     for z in (h*.35, h*.62): T([(-.2, z), (1.1, z), (1.1, z+5), (-.2, z+5)], 'fer_noir'); L.rivets([(s*(a-8), -b-1.1, z+2.5) for s in (-1, 1)], (0,-1,0), 1.8, 'fer_noir')
     for i in range(conduits):
         x = (i-(conduits-1)/2)*(l-26)/max(conduits, 1); k = mitres if mitres != 'mixte' else str(r.choice(['poterie', 'girouette', 'poterie', 'chapeau'])); hh = r.uniform(42, 74); R0 = min(15, (l-20)/conduits/2-1)
-        if k == 'poterie': L.rev([(R0, h+2), (R0*1.05, h+8), (R0*.86, h+12), (R0*.72, h+hh-12), (R0*.95, h+hh-9), (R0*.95, h+hh-3), (R0*.78, h+hh), (R0*.6, h+hh-1)], (x, 0, 0), UZ, 'refractaire', 9, False); L.rev([(R0*.62, h+hh-4), (.1, h+hh-4)], (x, 0, 0), UZ, 'trou', 9, False); top = (x, 0, h+hh)
-        elif k == 'chapeau': L.rev([(R0*.8, h+2), (R0*.8, h+hh-14)], (x, 0, 0), UZ, 'tole_rouillee', 9, False); L.rev([(R0*1.35, h+hh-10), (R0*1.3, h+hh-8), (1, h+hh+3)], (x, 0, 0), UZ, 'tole', 9); [L.boite(x+R0*.8*math.cos(t)-.7, x+R0*.8*math.cos(t)+.7, R0*.8*math.sin(t)-.7, R0*.8*math.sin(t)+.7, h+hh-18, h+hh-8, 'fer_noir') for t in (0, 2.1, 4.2)]; L.rev([(R0*.78, h+hh-15), (.1, h+hh-15)], (x, 0, 0), UZ, 'trou', 9, False); top = (x, 0, h+hh-6)
+        if k == 'poterie': L.rev([(R0, h+2), (R0*1.05, h+8), (R0*.86, h+12), (R0*.72, h+hh-12), (R0*.95, h+hh-9), (R0*.95, h+hh-3), (R0*.78, h+hh), (R0*.6, h+hh-1), (R0*.6, h+hh-6)], (x, 0, 0), UZ, 'refractaire', 9, False); L.rev([(R0*.62, h+hh-4), (.1, h+hh-4)], (x, 0, 0), UZ, 'trou', 9, False); top = (x, 0, h+hh)
+        elif k == 'chapeau': L.rev([(R0*.8, h+2), (R0*.8, h+hh-14)], (x, 0, 0), UZ, 'tole_rouillee', 9, False); L.rev([(R0*1.35, h+hh-10), (R0*1.3, h+hh-8), (1, h+hh+3)], (x, 0, 0), UZ, 'tole', 9); [L.boite(x+R0*.8*math.cos(t)-.7, x+R0*.8*math.cos(t)+.7, R0*.8*math.sin(t)-.7, R0*.8*math.sin(t)+.7, h+hh-18, h+hh-8, 'fer_noir') for t in (0, 2.1, 4.2)]; L.rev([(R0*.84, h+hh-15), (.1, h+hh-15)], (x, 0, 0), UZ, 'trou', 9, False); top = (x, 0, h+hh-6)
         else:
-            t = r.uniform(0, 6.28); d = V3((math.cos(t), math.sin(t), 0)); q = V3((x, 0, h+hh)); L.rev([(R0*.8, h+2), (R0*.8, h+hh-8), (R0*.95, h+hh-7), (R0*.95, h+hh-4)], (x, 0, 0), UZ, 'tole', 9); M_ = Lot('Mitre', Matrix.Translation(V3(p))); M_.tube([q-UZ*6, q+UZ*6, q+UZ*15+d*6, q+UZ*19+d*20, q+UZ*20+d*30], R0*.9, 'tole', 8); M_.cyl(q+UZ*20+d*29, q+UZ*20+d*30, R0*.85, 'trou', 8); M_.boite(-36, -6, -.6, .6, 10, 34, 'tole_rouillee', T=Matrix.Translation(q)@Matrix.Rotation(t, 4, 'Z')); O = M_.fin(); pv = pivot('mitre', V3(p)+q, None, UZ); attacher(O, pv); pv['libre'] = [3, .05+.04*r.random(), .5, float(r.random())]; top = tuple(q+UZ*20+d*32)
+            t = r.uniform(0, 6.28); d = V3((math.cos(t), math.sin(t), 0)); q = V3((x, 0, h+hh)); L.rev([(R0*.8, h+2), (R0*.8, h+hh-8), (R0*.95, h+hh-7), (R0*.95, h+hh-4)], (x, 0, 0), UZ, 'tole', 9); M_ = Lot('Mitre', Matrix.Translation(V3(p))); M_.tube([q-UZ*6, q+UZ*6, q+UZ*15+d*6, q+UZ*19+d*20, q+UZ*20+d*30], R0*.9, 'tole', 8); M_.cyl(q+UZ*20+d*29, q+UZ*20+d*29.6, R0*.94, 'trou', 8); M_.boite(-36, -6, -.6, .6, 10, 34, 'tole_rouillee', T=Matrix.Translation(q)@Matrix.Rotation(t, 4, 'Z')); O = M_.fin(); pv = pivot('mitre', V3(p)+q, None, UZ); attacher(O, pv); pv['libre'] = [3, .05+.04*r.random(), .5, float(r.random())]; top = tuple(q+UZ*20+d*32)
         if i < fumee: vapeur(V3(p)+V3(top), (0,0,1), 1.2, .28, 1.3, 'fumee')
     if detail: L.tube([(-a+6+7*math.cos(t), -b-4, h*.8+7*math.sin(t)) for t in np.arange(8)*np.pi/4], .9, 'fer_noir', 5, True); L.cyl((-a+6, -b+2, h*.8+7), (-a+6, -b-5, h*.8+7), 1.2, 'fer_noir', 5)
     L.col(-a, a, -b, b, -30, h); L.fin()
@@ -698,7 +702,7 @@ def citerne(p, r=95., h=170., pieds=110., mat='tole', graine=0, toit=True):
     L.rev([(r-1, z-1), (r*.4, z-14)], (0,0,0), UZ, mat, n); [L.boite(s*r*.68-6, s*r*.68+6, q*r*.68-6, q*r*.68+6, 0, z+4, 'fer_noir', '-z') for s in (-1, 1) for q in (-1, 1)]; [L.boite(s*r*.68-11, s*r*.68+11, q*r*.68-11, q*r*.68+11, -1, 3, 'fonte') for s in (-1, 1) for q in (-1, 1)]
     k = r*.68
     for u, v in (((-k,-k), (k,-k)), ((k,-k), (k,k)), ((k,k), (-k,k)), ((-k,k), (-k,-k))): L.barreau((*u, 6), (*v, z-14), 1, 5, 'fer_noir', bouts=False); L.barreau((*v, 6), (*u, z-14), 1, 5, 'fer_noir', bouts=False); L.barreau((*u, z-8), (*v, z-8), 7, 12, 'fer_noir', bouts=False)
-    if toit: L.rev([(r+7, z+h-2), (r+7, z+h+2), (10, z+h+r*.38), (10, z+h+r*.38+9), (.2, z+h+r*.38+16)], (0,0,0), UZ, 'zinc', n, False)
+    if toit: L.rev([(r-1, z+h-3), (r+7, z+h-2), (r+7, z+h+2), (10, z+h+r*.38), (10, z+h+r*.38+9), (.2, z+h+r*.38+16)], (0,0,0), UZ, 'zinc', n, False)
     L.cyl((-22, -r-5, z+12), (-22, -r-5, z+h-14), 1.6, 'verre', 6); [L.boite(-24.5, -19.5, -r-7.5, -r*.95, q-3, q+3, 'laiton') for q in (z+12, z+h-14)]; _tuyau(L, [(0, 0, z-12), (0, 0, z-40), (0, -k-8, z-40), (0, -k-8, 0)], 4, 'cuivre', 10); L.rev([(6, -6), (6, 6)], (0, -k*.5, z-40), UY, 'laiton', 8); L.tube([(9*math.cos(t), -k*.5+9*math.sin(t), z-22) for t in np.arange(10)*np.pi/5], 1, 'peinture_rouge', 5, True); L.cyl((0, -k*.5, z-40), (0, -k*.5, z-21), 1.2, 'laiton', 5); L.boite(-9, 9, -k*.5-1, -k*.5+1, z-22.8, z-21.4, 'peinture_rouge'); L.col(-r, r, -r, r, 0, z+h); L.fin()
 def ventilateur(p, r=38., h=90., d=(0,-1,0), tours=1.2, mat='tole'):
     """tourelle de ventilation : fût, coude, pavillon grillagé orienté vers d et hélice de laiton qui tourne"""
@@ -707,7 +711,7 @@ def ventilateur(p, r=38., h=90., d=(0,-1,0), tours=1.2, mat='tole'):
     B.rev([(5, -5), (6, 2), (2, 7)], (0,0,0), UZ, 'fonte', 8); O = B.fin(); q = rotor(O[0], tours); attacher(O[1:], q); u = d.cross(UZ); L.barreau(o+d*2-u*r, o+d*2+u*r, 3, 4, 'fer_noir'); [L.tube([o+d*18+(u*math.cos(t)+UZ*math.sin(t))*r*k for t in np.arange(12)*np.pi/6], .6, 'fer_noir', 4, True) for k in (.4, .75)]; [L.barreau(o+d*18-(u*math.cos(t)+UZ*math.sin(t))*r*1.1, o+d*18+(u*math.cos(t)+UZ*math.sin(t))*r*1.1, .9, .9, 'fer_noir', d) for t in np.arange(3)*np.pi/3]; L.fin()
 def depot(x0, x1, y0, y1, z, e=6., genre='cendre', graine=0, Mx=None, n=None):
     """dépôt irrégulier sur une horizontale ou un pan (Mx) : cendre ou neige (neige sale). Épaisseur e au milieu, bords mourants"""
-    nx, ny = n or (min(14, max(3, round((x1-x0)/45))), min(8, max(2, round((y1-y0)/40)))); u, v = np.meshgrid(np.linspace(0, 1, nx+1), np.linspace(0, 1, ny+1), indexing='ij'); P = np.stack([x0+(x1-x0)*u, y0+(y1-y0)*v, 0*u], 2).reshape(-1, 3); f = bruit(P*.021+graine*7.7, 5).ravel(); w = np.minimum(np.minimum(u, 1-u)*nx, np.minimum(v, 1-v)*ny).ravel(); w = np.clip(w, 0, 1); P[:,2] = z-.6+w*e*(.62+.75*f); P[:,0] += (1-w)*f*4; L = Lot('Depot', Mx); L.add('cendre' if genre == 'cendre' else ('laine_laitier', .15), P, [(i*(ny+1)+j, (i+1)*(ny+1)+j, (i+1)*(ny+1)+j+1, i*(ny+1)+j+1) for i in range(nx) for j in range(ny)]); L.fin()
+    nx, ny = n or (min(14, max(3, round((x1-x0)/45))), min(8, max(2, round((y1-y0)/40)))); u, v = np.meshgrid(np.linspace(0, 1, nx+1), np.linspace(0, 1, ny+1), indexing='ij'); P = np.stack([x0+(x1-x0)*u, y0+(y1-y0)*v, 0*u], 2).reshape(-1, 3); f = bruit(P*.021+graine*7.7, 5).ravel(); w = np.minimum(np.minimum(u, 1-u)*nx, np.minimum(v, 1-v)*ny).ravel(); w = np.clip(w, 0, 1); P[:,2] = z-.6+w*e*(.62+.75*f); P[:,0] += (1-w)*f*4; L = Lot('Depot', Mx); L.add('cendre' if genre == 'cendre' else ('porcelaine', .5), P, [(i*(ny+1)+j, (i+1)*(ny+1)+j, (i+1)*(ny+1)+j+1, i*(ny+1)+j+1) for i in range(nx) for j in range(ny)]); L.fin()
 
 # ---------------- 8. habillage de rue
 def dim_panneau(id):
@@ -721,8 +725,8 @@ def affiche(Mx, x, z, id, largeur=None, cadre='fonte', graine=0, y=0., bord=3.):
     L.rivets([(s*(w/2+(bord*.5 if cadre else -1.8)), -e-(1.4 if cadre else .1), q*(h/2+(bord*.5 if cadre else -1.8))) for s in (-1, 1) for q in (-1, 1)], (0,-1,0), .9, 'laiton'); L.fin(); Q = Mx@T; panneau(id, Q@V3((0, -e-.15, 0)), Q.to_3x3()@V3((0,-1,0)), w, Q.to_3x3()@UZ); return w, h
 def enseigne(Mx, x, z, id, largeur=None, feux=0, mat='fer_noir', graine=0):
     """enseigne à plat sur consoles, inclinée vers la rue, corniche de tôle, feux : nombre de réflecteurs en col de cygne (lampes réelles)"""
-    w, h = dim_panneau(id); k = (largeur or w)/w; w, h = w*k, h*k; T = Matrix.Translation((x, -9, z))@Matrix.Rotation(math.radians(4), 4, 'X'); L = Lot('Enseigne', Mx@T); L.boite(-w/2-2, w/2+2, 0, 2.5, -2, h+2, mat); L.suit([(-w/2, 0), (w/2, 0), (w/2, h), (-w/2, h)], [(0, -4), (3, -4), (3.6, -1), (.2, 0)], 'laiton_mat', ferme=True); L.bande([(-3, h+3.5), (6, h+3.5), (7, h+7), (-3, h+9)], -w/2-6, w/2+6, 'zinc'); n = max(2, round(w/90)+1)
-    for i in range(n): q = -w/2+8+(w-16)*i/(n-1); [L.boite(q-1.5, q+1.5, 1, 16, r, r+3, 'fer_noir') for r in (4, h-8)]
+    w, h = dim_panneau(id); k = (largeur or w)/w; w, h = w*k, h*k; T = Matrix.Translation((x, -9, z))@Matrix.Rotation(math.radians(4), 4, 'X'); L = Lot('Enseigne', Mx@T); L.boite(-w/2-2, w/2+2, 0, 2.5, -2, h+2, mat); L.suit([(-w/2, 0), (w/2, 0), (w/2, h), (-w/2, h)], [(-.4, -4), (3, -4), (3.6, -1), (-.2, 0)], 'laiton_mat', ferme=True); L.bande([(-3, h+1.4), (6, h+3.5), (7, h+7), (-3, h+9)], -w/2-6, w/2+6, 'zinc'); n = max(2, round(w/90)+1)
+    for i in range(n): q = -w/2+8+(w-16)*i/(n-1); [L.boite(q-1.5, q+1.5, 1, 30, r, r+3, 'fer_noir') for r in (4, h-8)]
     L.fin(); Q = Mx@T; panneau(id, Q@V3((0, -.25, h/2)), Q.to_3x3()@V3((0,-1,0)), w, Q.to_3x3()@UZ); [applique(Mx, x+(i-(feux-1)/2)*w/feux, z+h+14, 'col', graine=graine+i, sail=46) for i in range(feux)]; return w, h
 def enseigne_potence(Mx, x, z, id, largeur=None, sail=None, graine=0, piece=None):
     """enseigne en drapeau sur potence à volutes, texte sur les deux faces, balancement au vent. z = dessus de la potence. piece='roue', 'burette' ou 'cle' : pièce morte pendue dessous"""
@@ -735,7 +739,7 @@ def enseigne_potence(Mx, x, z, id, largeur=None, sail=None, graine=0, piece=None
     O = G.fin(); pv = pivot('enseigne', o, None, Mx.to_3x3()@UY); attacher(O, pv); pv['libre'] = [3, .28+.03*(graine % 4), .055, .13*(graine % 7)]
     for s in (-1, 1): n = Mx.to_3x3()@V3((s, 0, 0)); panneau(id, o+n*1.25-UZ*(h/2+13.5), n, w, parent=pv)
     return Mx@V3((x, y, z-h-20))
-def _ampoule(L, p, d, r=3.5): L.rev([(r*.55, -r*.9), (r*.6, r*.5)], p, d, 'laiton', 7); L.rev([(r*.5, r*.5), (r*.95, r*1.3), (r*.95, r*2), (r*.3, r*2.75)], p, d, 'verre_ambre', 8); L.rev([(r*.12, r*.8), (r*.3, r*1.4), (r*.12, r*2.2)], p, d, 'lampe', 5)
+def _ampoule(L, p, d, r=3.5, q=1.35): L.rev([(r*q, -r*.9), (r*.62, -r*.5), (r*.6, r*.5)], p, d, 'laiton', 7); L.rev([(r*.5, r*.35), (r*.95, r*1.3), (r*.95, r*2), (r*.3, r*2.75)], p, d, 'verre_ambre', 8); L.rev([(r*.12, r*.3), (r*.3, r*1.4), (r*.12, r*2.2)], p, d, 'lampe', 5)
 def applique(Mx, x, z, genre='abat', puissance=80., portee=9., sail=34., graine=0, groupe='rue', allumee=True):
     """applique murale à filament, lampe réelle comprise. genre : abat (réflecteur émaillé), col (col de cygne pour enseigne), hublot (grillagé, au ras du mur), gaz (lanterne à cage)"""
     L = Lot('Applique', dec(Mx, x)); R3 = Mx.to_3x3(); w = lambda a, b, c: Mx@V3((x+a, b, c)); L.rev([(6, -1), (6, 1.4), (4, 2.4)], (0, 0, z), (0,-1,0), 'fonte', 9)
@@ -744,7 +748,7 @@ def applique(Mx, x, z, genre='abat', puissance=80., portee=9., sail=34., graine=
     elif genre == 'gaz':
         L.boite(-1.2, 1.2, -sail, 0, z-1.2, z+1.2, 'fer_noir'); L.barreau((0, 0, z-22), (0, -sail*.8, z), 2, 2, 'fer_noir'); L.cyl((0, 0, z-3.4), (0, -sail, z-3.4), .8, 'cuivre', 5); L.fin(); p = lanterne(w(0, -sail, z+1), 0, puissance=puissance, portee=portee, couleur=(1., .74, .40), pose=True, groupe=groupe); return p
     else:
-        A = [(0, 0, z), (0, -8, z+2), (0, -sail*.5, z+15), (0, -sail*.85, z+14), (0, -sail, z+5), (0, -sail-(3 if genre == 'col' else 0), z)]; L.tube(lissage(A, 9), 1.2, 'fer_noir', 6); o = V3(A[-1]); d = V3((0, .55 if genre == 'col' else 0, -1)).normalized(); L.rev([(2.6, -1), (3.4, 2), (6, 4), (15, 11), (15.6, 12.4), (14.6, 11.4), (5, 5)], o, d, 'email_blanc' if genre == 'abat' else 'peinture_verte', 12, False)
+        A = [(0, 0, z), (0, -8, z+2), (0, -sail*.5, z+15), (0, -sail*.85, z+14), (0, -sail, z+5), (0, -sail-(3 if genre == 'col' else 0), z)]; L.tube(lissage(A, 9), 1.2, 'fer_noir', 6); o = V3(A[-1]); d = V3((0, .55 if genre == 'col' else 0, -1)).normalized(); L.rev([(.8, -1.4), (2.6, -1), (3.4, 2), (6, 4), (15, 11), (15.6, 12.4), (14.6, 11.4), (5, 5)], o, d, 'email_blanc' if genre == 'abat' else 'peinture_verte', 12, False)
         if allumee: _ampoule(L, o+d*4.5, d, 3.2)
         L.cyl((3, 0, z-12), (3, -1, z+30), .7, 'bitume', 5); p, d, a = Mx@(V3((x, 0, 0))+o+d*13), d, 150
     L.fin(); allumee and lampe(p, puissance, portee=portee, d=tuple(R3@V3(d)), angle=a, groupe=groupe); return p
@@ -760,7 +764,7 @@ def reverbere(p, h=420., d=(0,-1,0), genre='filament', puissance=120., portee=12
     p, d = V3(p), V3(d).normalized(); T = pan(p, d); L = Lot('Reverbere', T); e = 1.35 if genre == 'arc' else 1.; L.boite(-16*e, 16*e, -16*e, 16*e, 0, 8, 'fonte', '-z'); L.rev([(14*e, 8), (14*e, 14), (10*e, 20), (9*e, 62), (11*e, 66), (11*e, 71), (7*e, 78), (6*e, 104), (7.4*e, 106), (7.4*e, 110), (5.4*e, 114), (3.6*e, h-30), (5*e, h-27), (5*e, h-22), (3.4*e, h-20), (3.4*e, h)], (0,0,0), UZ, 'fonte', 12, False); [L.boite(9*e, 12*e, -1, 1, 20, 60, 'fonte', '-x', Matrix.Rotation(t, 4, 'Z')) for t in np.arange(6)*np.pi/3+.3]; L.bosse(-5, 5, 26, 50, 1.6, 'fer_noir', .5, -9.4*e); L.boulon((0, -9.4*e-1.6, 38), (0,-1,0), 1.2, 'laiton'); L.col(-10*e, 10*e, -10*e, 10*e, 0, h)
     if genre == 'lanterne': L.boite(-24, 24, -1.3, 1.3, h-44, h-41, 'fer_noir'); L.boite(-9, 9, -9, 9, h-1, h+1, 'fonte'); L.fin(); return lanterne(T@V3((0, 0, h+.5)), pose=True, puissance=puissance, portee=portee)
     s = 62 if genre == 'filament' else 44; A = lissage([(0, 0, h-4), (0, -6, h+20), (0, -s*.6, h+30), (0, -s, h+14), (0, -s, h+2)], 9); L.tube(A, 2., 'fonte', 7, bouts=True); L.tube([(0, -5-9*math.sin(t)*(1-t/9), h-6-9*math.cos(t)*(1-t/9)) for t in np.linspace(0, 6.5, 10)], 1., 'fer_noir', 5); o = V3((0, -s, h+1))
-    if genre == 'filament': L.rev([(3, -1), (4, 3), (6, 6), (17, 13), (17.6, 15), (16, 13.6), (5, 7)], o, -UZ, 'email_blanc', 14, False); _ampoule(L, o-UZ*6, -UZ, 3.8); q = T@(o-UZ*17); L.fin(); lampe(q, puissance, portee=portee, d=(0,0,-1), angle=165, ombre=False); return q
+    if genre == 'filament': L.rev([(1.4, -1.6), (3, -1), (4, 3), (6, 6), (17, 13), (17.6, 15), (16, 13.6), (5, 7)], o, -UZ, 'email_blanc', 14, False); _ampoule(L, o-UZ*6, -UZ, 3.8); q = T@(o-UZ*17); L.fin(); lampe(q, puissance, portee=portee, d=(0,0,-1), angle=165, ombre=False); return q
     L.rev([(4, 0), (9, -3), (9, -26), (13, -29), (13, -32), (5, -34)][::-1], o, UZ, 'laiton_mat', 10); L.rev([(4, -72), (13, -66), (17.5, -52), (15, -38), (8, -33)], o, UZ, 'verre', 12, False); L.cyl(o-UZ*34, o-UZ*50, .8, 'charbon', 6); L.cyl(o-UZ*52, o-UZ*66, .6, 'charbon', 6); L.rev([(1, -53), (2, -51), (1, -49)], o, UZ, 'arc', 6); L.rev([(5, -74), (6, -71)], o, UZ, 'laiton', 8); L.boite(-7, 7, -17, -6, 128, 150, 'fonte'); L.cyl((7, -12, 139), (13, -12, 139), 1.4, 'acier', 6); L.barreau((13, -12, 139), (13, -12, 121), 1.6, 1.6, 'acier'); L.cyl((13, -12, 122), (20, -12, 122), 1.2, 'laiton', 6); L.cyl((0, -13, 150), (0, -8, h-10), .5, 'acier', 4); L.fin(); q = T@(o-UZ*51); lampe(q, puissance*4, (.62, .78, 1.), portee*1.8, ombre=True); return q
 def marquise(Mx, x, z, l=300., sail=130., allumee=False, graine=0, mat='fonte'):
     """marquise vitrée : consoles ajourées de fonte, chevrons, carreaux sales, lambrequin de tôle découpée, chéneau. z = rive haute"""
@@ -820,7 +824,7 @@ def banc_veine(Mx, x, l=180., veine=True, graine=0):
     L.col(-l/2, l/2, -48, 0, 0, 51); L.fin(); D = Mx.to_3x3()@V3((0,-1,0)); [ancre('assise', Mx@V3((x+u, -28, 51.6)), D, dossier=True, chaleur=35) for u in (-l*.24, l*.22)]
 def chasse_roue(p):
     """borne chasse-roue de fonte, base Ø 40, hauteur 50"""
-    L = Lot('Chasse_roue', Matrix.Translation(V3(p))); L.rev([(20, 0), (20, 4), (11, 26), (8, 40), (9, 44), (6, 50), (.5, 52)], (0,0,0), UZ, 'fonte', 12, False); L.rev([(14.6, 21), (15, 24), (12.2, 27)], (0,0,0), UZ, 'acier', 12, False); L.col(-16, 16, -16, 16, 0, 50); L.fin()
+    L = Lot('Chasse_roue', Matrix.Translation(V3(p))); L.rev([(20, 0), (20, 4), (11, 26), (8, 40), (9, 44), (6, 50), (.5, 52)], (0,0,0), UZ, 'fonte', 12, False); L.rev([(13.1, 20), (12.7, 23.5), (10.8, 26.6)], (0,0,0), UZ, 'acier', 12, False); L.col(-16, 16, -16, 16, 0, 50); L.fin()
 
 # ---------------- 9. intérieur
 def cloison(Mx, l, h=320., baies=(), ep=14., mat='brique_vernissee', frise='email_bleu', plinthe='carreau_ciment', detail=0):
@@ -841,7 +845,7 @@ def sol_carreau(x0, x1, y0, y1, z=0., mat='carreau_ciment', bord='pierre', grain
     L.fin()
 def suspension(p, chute=120., puissance=110., portee=8., groupe='atelier', mat='peinture_verte', grille=False):
     """suspension d'atelier : rosace en p (plafond), câble, abat-jour émaillé Ø 40, ampoule, lampe réelle. Rend le point lumineux"""
-    L = Lot('Suspension', Matrix.Translation(V3(p))); L.rev([(4, -6), (7, -2), (7, 1)], (0,0,0), UZ, 'porcelaine', 8); L.cyl((0, 0, -5), (0, 0, -chute+16), .6, 'bitume', 5, False); z = -chute; L.rev([(20, z), (20.6, z+1.4), (7, z+11), (5, z+18), (2, z+20)], (0,0,0), UZ, mat, 14, False); L.rev([(5, z+10), (19.6, z+.6)], (0,0,0), UZ, 'email_blanc', 14, False); _ampoule(L, (0, 0, z+9), -UZ, 3.6)
+    L = Lot('Suspension', Matrix.Translation(V3(p))); L.rev([(4, -6), (7, -2), (7, 1)], (0,0,0), UZ, 'porcelaine', 8); L.cyl((0, 0, -5), (0, 0, -chute+16), .6, 'bitume', 5, False); z = -chute; L.rev([(20, z), (20.6, z+1.4), (7, z+11), (5, z+18), (2, z+20), (.4, z+21)], (0,0,0), UZ, mat, 14, False); L.rev([(5, z+10), (20.6, z+.6)], (0,0,0), UZ, 'email_blanc', 14, False); _ampoule(L, (0, 0, z+9), -UZ, 3.6, 2.)
     if grille: L.tube([(20*math.cos(t), 20*math.sin(t), z-2) for t in np.arange(12)*np.pi/6], .5, 'fer_noir', 4, True)
     L.fin(); q = V3(p)+UZ*(z-1); lampe(q, puissance, portee=portee, d=(0,0,-1), angle=160, groupe=groupe); return q
 def rayonnage(Mx, x, l=180., h=220., n=5, prof=45., charge=True, graine=0):
@@ -898,7 +902,7 @@ def facade(Mx, l, niveaux=3, style='presses', motif=None, travee=240., graine=0,
     if pil:
         for i in range(0, n+1, pil):
             x = -l/2+i*w; lp = S['l_pil']; x = min(max(x, -l/2+lp/2+(2 if 'g' not in onglets else 0)), l/2-lp/2)
-            if any(b and abs(b['x']-x) < b['l']/2+lp/2 for b in bs if b['z'] < z+H[0]*.9 and b['l'] > lib+1): pilastre(Mx, x, z+H[0]+62 if niveaux > 1 else z, top, lp, 11, S['mur'], S['orne'], False)
+            if any(b and abs(b['x']-x) < b['l']/2+lp/2 for b in bs if b['z'] < z+H[0]*.9 and b['l'] > lib+1): pilastre(Mx, x, z+H[0]+92 if niveaux > 1 else z, top, lp, 11, S['mur'], S['orne'], 'cul')
             else: pilastre(Mx, x, z, top, lp, 11 if style != 'fonderie' else 16, S['mur'], S['orne'])
     for c in angles: chaine_angle(Mx, l, z+(S['socle_h']+4 if socle else 0), top-4, c, S['orne'])
     piv = []; lum = 0
