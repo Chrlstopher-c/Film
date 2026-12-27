@@ -3,7 +3,8 @@ Trois corps composés : la nef de coulée à pignon à gradins et grande arche (
 la rotonde octogonale du four avec sa haute cheminée (arrière), l'aile de refonte à sheds et la cour à coke.
 La vapeur : conduite du trottoir (angle de la tour) -> cylindre de la machine à volant (baie vitrée) -> colonne d'échappement.
 Le vent : soufflerie de la tour -> porte-vent sous le plafond -> foyers du four. La fumée : carneaux -> colonne -> cheminée.
-L'effort : potence et pont roulant ; l'arbre de transmission du mur ouest mène le pont."""
+L'effort : potence et pont roulant ; l'arbre de transmission du mur ouest mène le pont.
+La refonte : cubilot sur consoles au pignon (vent pris à la soufflerie de la tour, métal renvoyé dans la nef) ; poche à bascule à volant et engrenages."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from archi import *; from machines import *; from export import exporter
 demarrer('coulerie', 'batiment')
@@ -551,17 +552,17 @@ Bc = Lot('Banc'); Bc.boite(-1170, -1080, -36, -4, 40, 48, 'fonte', col=True); [B
 
 # ================= le cubilot : fourneau de refonte adossé au pignon, sur consoles et colonne =================
 def cubilot():
-    X, Y, R_ = 235., -33., 66.
+    X, Y, R_ = 235., -20., 72.
     o = V(X, Y, 0)
     L = Lot('Cubilot')
-    L.rev([(14, 440), (30, 462), (R_, 540), (R_, 1330), (R_+8, 1342), (R_+8, 1356), (44, 1420), (34, 1430), (34, 1545), (40, 1552), (40, 1566), (28, 1566)], o, UZ, 'tole_rouillee', 16, False)
+    L.rev([(14, 440), (30, 462), (R_, 540), (R_, 1330), (R_+8, 1342), (R_+8, 1356), (44, 1420), (40, 1430), (40, 1660), (48, 1668), (48, 1682), (34, 1682)], o, UZ, 'tole_rouillee', 16, False)
     for z in (544, 700, 880, 1040, 1180, 1322):
         L.rev([(R_-1, z-7), (R_+5, z-5), (R_+5, z+5), (R_-1, z+7)], o, UZ, 'fer_noir', 14, False)
         for t in np.linspace(math.pi*1.05, math.pi*1.95, 4): L.boulon((X+(R_+5)*math.cos(t), Y+(R_+5)*math.sin(t), z), (math.cos(t), math.sin(t), 0), 3, 'bronze')
     # boîte à vent et tuyères rougeoyantes
-    L.rev([(R_, 560), (R_+14, 572), (R_+14, 632), (R_, 644)], o, UZ, 'fonte', 16, False)
+    L.rev([(R_, 560), (R_+9, 572), (R_+9, 632), (R_, 644)], o, UZ, 'fonte', 16, False)
     for t in (math.pi*1.2, math.pi*1.4, math.pi*1.6, math.pi*1.8):
-        d = V(math.cos(t), math.sin(t), 0); c = o+d*(R_+12)+UZ*602
+        d = V(math.cos(t), math.sin(t), 0); c = o+d*(R_+6)+UZ*602
         L.rev([(15, -2), (17, 4), (12, 6)], c, d, 'bronze', 8, False); L.rev([(12, 2), (.1, 3)], c, d, 'braise', 8, False)
     # regard de coulée et goulotte qui renvoie le métal dans le mur
     L.boite(X-20, X+20, Y-R_-4, Y-R_+8, 726, 800, 'fonte'); L.boite(X-12, X+12, Y-R_-6, Y-R_-2, 738, 786, 'lueur')
@@ -581,11 +582,12 @@ def cubilot():
     L.boite(X-58, X+58, -30, 8, 532, 546, 'fer_noir')
     L.rev([(19, 0), (19, 16), (12, 26), (10, 220), (13, 232), (9, 244), (8, 420), (16, 446), (16, 452)], (X-22, -70, 0), UZ, 'fonte', 12)
     L.col(X-34, X-10, -82, -58, 0, 450)
+    L.boite(X-44, X, -94, -20, -6, .4, 'pierre', '-z')
     # chapeau pare-étincelles sur trois pattes
-    for t in np.arange(3)*2.0944: L.barreau((X+32*math.cos(t), Y+32*math.sin(t), 1560), (X+38*math.cos(t), Y+38*math.sin(t), 1606), 4, 4, 'fer_noir')
-    L.rev([(58, 1602), (50, 1610), (8, 1652), (4, 1654)], o, UZ, 'zinc', 12)
+    for t in np.arange(3)*2.0944: L.barreau((X+32*math.cos(t), Y+32*math.sin(t), 1676), (X+38*math.cos(t), Y+38*math.sin(t), 1722), 4, 4, 'fer_noir')
+    L.rev([(68, 1718), (60, 1726), (8, 1776), (4, 1778)], o, UZ, 'zinc', 12)
     L.fin()
-    vapeur((X, Y, 1575), (.2, 0, 1), .8, .3, 1.2, 'etincelles'); vapeur((X, Y, 1660), (0, 0, 1), 1.0, .5, .8, 'fumee')
+    vapeur((X, Y, 1690), (.2, 0, 1), .8, .3, 1.2, 'etincelles'); vapeur((X, Y, 1780), (0, 0, 1), 1.0, .5, .8, 'fumee')
     lampe((X, Y-R_-40, 740), 90, (1., .55, .18), 6, groupe='forge')
 cubilot()
 # porte-vent : de la tour (soufflerie) à la boîte à vent
@@ -605,20 +607,20 @@ def poche():
     A = Matrix.Translation((X, Y, Z))@Matrix.Rotation(math.radians(-38), 4, 'Y'); P_ = lambda *v: A@V3(v); uz = (A.to_3x3()@V3((0, 0, 1))).normalized()
     L.rev([(2, -60), (44, -58), (58, 44), (62, 46), (62, 56), (50, 56), (46, 44)], P_(0, 0, 0), uz, 'tole', 16, False)
     for z in (-42, -6, 30): L.rev([(46+(z+58)*.14, z-5), (51+(z+58)*.14, z), (46+(z+58)*.14, z+5)], P_(0, 0, 0), uz, 'fer_noir', 16, False)
-    L.rev([(49, 50), (.1, 48)], P_(0, 0, 0), uz, 'lueur', 16, False)
+    L.rev([(49, 50), (.1, 48)], P_(0, 0, 0), uz, 'braise', 16, False)
     for y in (-60, 60): L.boite(X-10, X+10, Y+y-8, Y+y+8, Z-10, Z+10, 'fonte')
     # jet d'or et châssis de moulage au sol
     lip = P_(-60, 0, 56)
-    L.tube([lip+V3((6, 0, 2)), lip+V3((-14, 0, -8)), lip+V3((-23, 0, -40)), V3((lip.x-26, Y, 30))], 4.5, 'lueur', 8, bouts=True)
+    L.tube([lip+V3((6, 0, 2)), lip+V3((-14, 0, -8)), lip+V3((-23, 0, -40)), V3((lip.x-26, Y, 30))], 4.5, 'braise', 8, bouts=True)
     bx = lip.x-26
     L.boite(bx-55, bx+55, Y-38, Y+38, 0, 32, 'fonte', '-z'); L.boite(bx-58, bx+58, Y-41, Y+41, 13, 20, 'fer_noir')
-    L.boite(bx-44, bx+44, Y-27, Y+27, 31, 34, 'refractaire'); L.rev([(22, 33), (.1, 36)], (bx, Y, 0), UZ, 'lueur', 14, False)
+    L.boite(bx-44, bx+44, Y-27, Y+27, 31, 34, 'refractaire'); L.rev([(22, 33), (.1, 36)], (bx, Y, 0), UZ, 'braise', 14, False)
     L.col(X-76, X+76, Y-90, Y+90, 0, 150); L.col(bx-58, X-70, Y-42, Y+42, 0, 34)
     L.fin()
     # commande de bascule : roue de 40 dents sur le tourillon, pignon de 14 et volant
-    G = repere((X, Y-96, Z), (0, -1, 0)); B_, ph = engrener(G, 2.5, 30, 12, -.9)
-    roue('Poche_roue', 2.5, 30, 7, G, 'laiton', bras=5, trou=7)
-    pp = B_@V3((0, 0, 0)); roue('Poche_pignon', 2.5, 12, 8, B_@Matrix.Rotation(ph, 4, 'Z'), 'acier', trou=4)
+    G = repere((X, Y-96, Z), (0, -1, 0)); B_, ph = engrener(G, 2., 36, 12, -.9)
+    roue('Poche_roue', 2., 36, 7, G, 'laiton', bras=5, trou=7)
+    pp = B_@V3((0, 0, 0)); roue('Poche_pignon', 2., 12, 8, B_@Matrix.Rotation(ph, 4, 'Z'), 'acier', trou=4)
     K = Lot('Poche_commande'); K.cyl((pp.x, Y-118, pp.z), (pp.x, Y-70, pp.z), 4.2, 'acier_poli', 8); K.barreau((X+8, Y-80, Z-20), (pp.x, Y-80, pp.z), 7, 7, 'fonte'); K.fin()
     volant((pp.x, Y-122, pp.z), (0, -1, 0), 20, 'peinture_rouge', tige=8)
     vapeur(lip, (-.4, 0, -1), .5, .15, 1.0, 'etincelles'); vapeur((bx, Y, 42), (0, 0, 1), .5, .25, .6, 'chaleur')
@@ -638,6 +640,7 @@ for x0, x1 in ((-1164, -628), (-172, 396)):
 for x0, x1 in ((-1010, -628), (-172, 372)):
     Oss.barreau((x0, 996, 400), (x1, 996, 590), 3.6, 3, 'fer_noir'); Oss.barreau((x0, 994, 590), (x1, 994, 400), 3.6, 3, 'fer_noir')
 Oss.boite(-168, 396, 962, 970, 338, 352, 'fer_noir')
+Oss.col(-150, 315, 952, 1000, 80, 290)
 for x in (-150, 100, 355): Oss.boite(x-4, x+4, 966, 1001, 352, 362, 'fonte')
 Oss.fin()
 for i, x in enumerate((-105, 20, 145, 270)):
