@@ -1,6 +1,7 @@
 """Fiacre à ressort (BES-ROUL-FIAC). Trois roues, guérite haute, capote en accordéon.
 Énergie : bonbonne de croupe 16 bar -> deux petits pistons -> chaîne -> essieu arrière -> trois roues en ligne z 30 module 8 (flanc gauche, sous vitre)
 -> arbre traversant -> griffes -> barillet (flanc droit). Le ressort avale les freinages et les rend au démarrage.
+Roues, train de traction et régulateur ne tournent que dans la marche (immobiles à l'arrêt) ; moteur, horloge et balancier restent perpétuels.
 Chaleur perdue : crosse d'échappement, soupape. Entretien : graisseurs, burette en croupe, prise de vapeur à bouchon rouge."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from export import exporter
@@ -591,8 +592,7 @@ with pris(ARC[0]):
     for j in range(nv-1):
         for k in range(nu-1): q = j*nu+k; f = (q, q+1, q+nu+1, q+nu); FF.append(f); FF.append(tuple(n_+x for x in f[::-1]))
     maillage('Rideau_capote', VV, FF, 'toile', lisse=65.)
-    tube([rid(k, 1., .3) for k in range(nu)], 1.0, 'fer_noir', 'Tringle_rideau', 6, k=nu)
-    for x in (-9.3, 9.3): boite('Patte_rideau', (x, 68.2, 152), (3.2, 4.2, 3.0), 'laiton', .5)
+    boite('Tringle_rideau', (0, 68.2, 152), (87, 3.6, 2.4), 'fer_noir', .5); tetes([V((x, 70.1, 152)) for x in (-36, -18, 0, 18, 36)], UY, .9)
     xs = [p.x for p in haut[3:-3]]
     def surr(x, v, e):
         T = V((x, float(np.interp(x, xs, [p.y for p in haut[3:-3]])), float(np.interp(x, xs, [p.z for p in haut[3:-3]])))); B = V((x*.93, 68.8, 152.))

@@ -1,17 +1,19 @@
 // Moteur de rendu : ombres, passe opaque, occultation, brouillard, composition, transparents, lissage temporel, halo, image finale.
 import * as THREE from 'three'
 import * as G from './nuanceurs'
+import { Cartes } from './detail'
+import type { VueOmbre } from './lots'
 import { textureMatieres, COUL_VIDE, NORM_VIDE } from './matieres'
 export interface Source { pos: THREE.Vector3; dir: THREE.Vector3 | null; cos: number; couleur: THREE.Vector3; candela: number; portee: number; rayon: number; dynamique: boolean; ombre: boolean; groupe: string; niveau: number }
 export interface Volumes { ciel: Uint8Array; lampes: Uint8Array; feux: Uint8Array; dims: number[]; origine: number[]; cellule: number; max_ciel: number; max_lampes: number; max_feux: number }
-export interface Qualite { echelle: number; ombres: number; pasBrume: number; reflets: boolean; occ: boolean; tailleOmbre: number }
-export const QUALITES: Record<string, Qualite> = { legere: { echelle: .7, ombres: 1, pasBrume: 14, reflets: false, occ: false, tailleOmbre: 512 }, moyenne: { echelle: .85, ombres: 2, pasBrume: 20, reflets: true, occ: true, tailleOmbre: 1024 }, haute: { echelle: 1, ombres: 3, pasBrume: 30, reflets: true, occ: true, tailleOmbre: 1536 } }
+export interface Qualite { echelle: number; ombres: number; pasBrume: number; reflets: boolean; occ: boolean; tailleOmbre: number; /** plafonds de triangles par image : écran, puis cartes d'ombre */ budget: number; budgetOmbre: number }
+export const QUALITES: Record<string, Qualite> = { legere: { echelle: .7, ombres: 1, pasBrume: 14, reflets: false, occ: false, tailleOmbre: 512, budget: .95e6, budgetOmbre: .07e6 }, moyenne: { echelle: .85, ombres: 2, pasBrume: 20, reflets: true, occ: true, tailleOmbre: 1024, budget: .72e6, budgetOmbre: .28e6 }, haute: { echelle: 1, ombres: 3, pasBrume: 30, reflets: true, occ: true, tailleOmbre: 1536, budget: 1.05e6, budgetOmbre: .42e6 } }
 type U = Record<string, { value: any }>
 const vol3 = (d: Uint8Array, x: number, y: number, z: number) => { const t = new THREE.Data3DTexture(d as any, x, y, z); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t }
 export class Moteur {
   rendu: THREE.WebGLRenderer; camera = new THREE.PerspectiveCamera(58, 1, .08, 900); opaques = new THREE.Scene(); ombres = new THREE.Scene(); transparents = new THREE.Scene(); sources: Source[] = []; q: Qualite; temps = 0; image = 0; exposition = 1; expoAuto = true; /** clé : plus haut, image plus claire */ cle = .40; halo = .055; voile = 0; bande = 0; grainFilm = .022
   u: U; vol: Volumes | null = null; avantRendu: ((m: Moteur) => void)[] = []; ciel = new THREE.Vector3(.10, .125, .16); ambre = new THREE.Vector3(1, 1, 1); feu = new THREE.Vector3(1, .42, .13); private fumee: Uint8Array | null = null
-  private plein = new THREE.Mesh(new THREE.BufferGeometry(), undefined as any); private sPlein = new THREE.Scene(); private cPlein = new THREE.Camera(); private rt: Record<string, THREE.WebGLRenderTarget> = {}; private m: Record<string, THREE.RawShaderMaterial> = {}; private camO = new THREE.PerspectiveCamera(130, 1, .12, 16); private vp = new THREE.Matrix4(); private raz = 3; private lum = .1; L = 0; H = 0; nbNiveaux = 6
+  private plein = new THREE.Mesh(new THREE.BufferGeometry(), undefined as any); private sPlein = new THREE.Scene(); private cPlein = new THREE.Camera(); private rt: Record<string, THREE.WebGLRenderTarget> = {}; private m: Record<string, THREE.RawShaderMaterial> = {}; private vp = new THREE.Matrix4(); private raz = 3; private lum = .1; L = 0; H = 0; nbNiveaux = 6
   constructor(cv: HTMLCanvasElement, qualite = 'haute') {
     this.q = { ...QUALITES[qualite] }; this.rendu = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false, depth: false }); const r = this.rendu; r.autoClear = false; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.info.autoReset = false
     this.plein.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); this.plein.frustumCulled = false; this.sPlein.add(this.plein); for (const s of [this.opaques, this.ombres, this.transparents]) { s.matrixAutoUpdate = false; s.matrixWorldAutoUpdate = false }
@@ -38,14 +40,32 @@ export class Moteur {
   private choisirSources() {
     const c = this.camera, av = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion), foyer = c.position.clone().addScaledVector(av, 5), u = this.u, S = this.sources.filter(s => s.niveau > .003).map(s => { const d = s.pos.distanceTo(foyer), dc = s.pos.distanceTo(c.position); return { s, d, k: s.candela * s.niveau * (s.dynamique ? 4 : 1) / (d * d + 6) * (dc < s.portee + 45 ? 1 : 0) } }).filter(x => x.k > 1e-4).sort((a, b) => b.k - a.k).slice(0, G.NB_LAMPES); u.uNbL.value = S.length
     S.forEach(({ s }, i) => { const f = s.candela * s.niveau; u.uLp.value[i].set(s.pos.x, s.pos.y, s.pos.z, s.portee); u.uLc.value[i].set(s.couleur.x * f, s.couleur.y * f, s.couleur.z * f, s.dynamique ? -Math.max(s.rayon, .01) : s.rayon); s.dir ? u.uLd.value[i].set(s.dir.x, s.dir.y, s.dir.z, s.cos) : u.uLd.value[i].set(0, -1, 0, -1) })
-    const O = S.map((x, i) => ({ ...x, i })).filter(x => x.s.ombre && (x.s.groupe === 'studio' || x.s.pos.distanceTo(c.position) < 26)).slice(0, this.q.ombres), t = this.q.tailleOmbre, r = this.rendu; for (const o of u.uOi.value) o.set(-1, 0, 0, 0); if (!O.length && this.ombrePrete) return
-    this.ombrePrete = true                                                 // premier passage même sans lampe : une carte d'ombre jamais rendue fait refuser tous les dessins par le GPU
-    this.rt.ombre.viewport.set(0, 0, t * G.NB_OMBRES, t); this.rt.ombre.scissorTest = false; r.setRenderTarget(this.rt.ombre); r.setClearColor(0, 0); r.clear(true, true, false)
-    this.lampesOmbre = O.map(x => x.s); for (const f of this.avantOmbre) f(this.lampesOmbre)
-    O.forEach((x, k) => { const s = x.s, cam = this.camO; cam.fov = s.dir ? Math.min(150, Math.acos(Math.max(-.2, s.cos)) * 2 * 57.3 + 8) : 140; cam.far = s.portee * 1.1; cam.near = .1; cam.updateProjectionMatrix(); cam.position.copy(s.pos); const d = s.dir ?? new THREE.Vector3(0, -1, 0); cam.up.set(Math.abs(d.y) > .9 ? 1 : 0, Math.abs(d.y) > .9 ? 0 : 1, 0); cam.lookAt(s.pos.clone().add(d)); cam.updateMatrixWorld(); u.uOm.value[k].multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); this.rt.ombre.viewport.set(k * t, 0, t, t); this.rt.ombre.scissor.set(k * t, 0, t, t); this.rt.ombre.scissorTest = true; r.setRenderTarget(this.rt.ombre); r.render(this.ombres, cam); u.uOi.value[k].set(x.i, 1 / t, .012, 1) })
+    this.choisirOmbres(S.map(x => x.s))
+  }
+  /** les lampes à ombre, choisies parmi celles dont la lumière entre dans la vue ; seules les cartes à rafraîchir sont redessinées */
+  private choisirOmbres(S: Source[]) {
+    const c = this.camera, t = this.q.tailleOmbre, r = this.rendu, u = this.u, vue = this.tronc.setFromProjectionMatrix(this.mt.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse))
+    const voulues = S.filter(s => { if (!s.ombre || !(s.groupe === 'studio' || s.pos.distanceTo(c.position) < 26)) return false; this.boule.center.copy(s.pos); this.boule.radius = s.portee; return vue.intersectsSphere(this.boule) }).slice(0, this.q.ombres)
+    const signe = (s: Source) => s.pos.x * 7.1 + s.pos.y * 13.3 + s.pos.z * 17.7 + s.portee * 3.1 + s.cos * 5.3 + (s.dir ? s.dir.x * 1.7 + s.dir.y * 2.3 + s.dir.z * 2.9 : 0)
+    const dessiner = this.cartes.attribuer(voulues, signe, s => s.dynamique, this.raz > 0 || !this.ombrePrete)
+    for (let k = 0; k < G.NB_OMBRES; k++) { const s = this.cartes.lampes[k]; s ? u.uOi.value[k].set(S.indexOf(s), 1 / t, .012, 1) : u.uOi.value[k].set(-1, 0, 0, 0) }
+    this.lampesOmbre = voulues
+    if (!this.ombrePrete) {                               // premier passage même sans lampe : une carte d'ombre jamais rendue fait refuser tous les dessins par le GPU
+      this.ombrePrete = true; this.rt.ombre.viewport.set(0, 0, t * G.NB_OMBRES, t); this.rt.ombre.scissorTest = false; r.setRenderTarget(this.rt.ombre); r.setClearColor(0, 0); r.clear(true, true, false)
+    }
+    if (!dessiner.length) return
+    const V: VueOmbre[] = dessiner.map(k => {
+      const s = this.cartes.lampes[k]!, cam = this.cams[k]; cam.fov = s.dir ? Math.min(150, Math.acos(Math.max(-.2, s.cos)) * 2 * 57.3 + 8) : 140; cam.far = s.portee * 1.1; cam.near = .1; cam.updateProjectionMatrix(); cam.position.copy(s.pos); const d = s.dir ?? this.bas; cam.up.set(Math.abs(d.y) > .9 ? 1 : 0, Math.abs(d.y) > .9 ? 0 : 1, 0); cam.lookAt(this.vise.copy(s.pos).add(d)); cam.updateMatrixWorld(); u.uOm.value[k].multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)
+      const plans = this.plansOmbre[k]; this.tronc.setFromProjectionMatrix(u.uOm.value[k]).planes.forEach((p, i) => plans.set([p.normal.x, p.normal.y, p.normal.z, p.constant], i * 4))
+      return { case: k, source: s, plans, k: t * cam.projectionMatrix.elements[5] * .5 }
+    })
+    for (const f of this.avantOmbre) f(V)
+    for (const { case: k } of V) { const rt = this.rt.ombre; rt.viewport.set(k * t, 0, t, t); rt.scissor.set(k * t, 0, t, t); rt.scissorTest = true; r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(true, true, false); r.render(this.ombres, this.cams[k]) }
     this.rt.ombre.viewport.set(0, 0, t * G.NB_OMBRES, t); this.rt.ombre.scissorTest = false
   }
-  private ombrePrete = false; lampesOmbre: Source[] = []; avantOmbre: ((l: Source[]) => void)[] = []
+  private ombrePrete = false; lampesOmbre: Source[] = []; avantOmbre: ((v: VueOmbre[]) => void)[] = []
+  private cartes = new Cartes<Source>(G.NB_OMBRES); private cams = Array.from({ length: G.NB_OMBRES }, (_, k) => { const c = new THREE.PerspectiveCamera(130, 1, .12, 16); c.layers.enable(k + 1); return c }); private plansOmbre = Array.from({ length: G.NB_OMBRES }, () => new Float32Array(24))
+  private tronc = new THREE.Frustum(); private mt = new THREE.Matrix4(); private boule = new THREE.Sphere(); private bas = new THREE.Vector3(0, -1, 0); private vise = new THREE.Vector3()
   rendre(dt: number) {
     const r = this.rendu, c = this.camera, u = this.u, im = this.image++, pair = im & 1, A = this.rt[pair ? 'hdr1' : 'hdr0'], B = this.rt[pair ? 'hdr0' : 'hdr1'], h = this.rt[pair ? 'h1' : 'h0'], hp = this.rt[pair ? 'h0' : 'h1']; this.temps += dt; r.info.reset(); c.updateMatrixWorld(); u.uTemps.value = this.temps; u.uCam.value.copy(c.position); u.uGerme.value.set((im % 64) * 5.588, (im % 64) * 3.21, im % 64, 0); u.uPF.value.set(c.near, c.far); u.uT.value.set(1 / this.L, 1 / this.H)
     const hal = (i: number, b: number) => { let f = 1, x = 0; while (i > 0) { f /= b; x += f * (i % b); i = Math.floor(i / b) } return x }; u.uGigue.value.set(0, 0, 0, 0); for (const f of this.avantRendu) f(this); this.choisirSources(); u.uGigue.value.set((hal(im % 16 + 1, 2) - .5) * 2 / this.L, (hal(im % 16 + 1, 3) - .5) * 2 / this.H, 0, 0)
