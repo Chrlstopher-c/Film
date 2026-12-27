@@ -1,25 +1,333 @@
 [
- {"nom": "sol_tram", "genre": "structure", "dims": [1200, 960, 30], "fiches": ["docs/ville/transports/rues-et-regles-de-circulation.md", "docs/ville/transports/tramways-a-cable.md", "docs/ville/architecture/mobilier-urbain.md"], "brief": "Tronçon répétable de la rue à tramway : 12 m de long (axe X), 9,6 m de large (axe Y), deux voies d'axes y = ±130 avec leur fente de câble, chaussée de cendre damée et pavés de basalte à six pans, trottoirs de 1,9 m à bordures de fonte, caniveaux à menuaille avec grilles, plaques de regard, ornières gelées. Se raccorde bout à bout en X sans couture visible. Surface de roulement à z = 0 : le dessous peut descendre à −30. Collision : dalle plate et trottoirs. 9 000 triangles au plus, relief vrai pour les pavés proches des rails seulement."},
- {"nom": "sol_chaussee", "genre": "structure", "dims": [1600, 1200, 30], "fiches": ["docs/ville/strates/etage-de-cendre.md", "docs/ville/transports/rues-et-regles-de-circulation.md"], "brief": "Tronçon répétable de la chaussée lourde : 16 m de large (axe X), 12 m de long (axe Y) : dalles de fonte striée de 1,5 m numérotées, joints de bitume, une dalle qui bascule, voie de convoi au centre, trottoirs. Mêmes règles que sol_tram. 9 000 triangles au plus."},
- {"nom": "sol_rue", "genre": "structure", "dims": [1200, 600, 30], "fiches": ["docs/ville/transports/rues-et-regles-de-circulation.md"], "brief": "Tronçon répétable d'une rue de 6 m : cendre damée, pavés usés, couloir des « à 4 » le long d'un mur avec son liseré, caniveau. 12 m de long (axe X). 6 000 triangles au plus."},
- {"nom": "sol_carrefour", "genre": "structure", "dims": [1600, 960, 30], "fiches": ["docs/ville/transports/rues-et-regles-de-circulation.md", "docs/ville/strates/etage-de-cendre.md"], "brief": "Le croisement : 16 x 9,6 m. Les deux voies de tramway (axe X, y = ±130) croisent la voie de convoi (axe Y, x = 0) : aiguillages, dalle annonciatrice avec le câble à nœuds de la Nouée, pavés de basalte à six pans en rosace, plaque de fonte à trois marteaux. 14 000 triangles au plus."},
- {"nom": "plancher_presses", "genre": "structure", "dims": [1200, 1200, 130], "fiches": ["docs/ville/strates/presses.md", "docs/ville/architecture/structures-et-passerelles.md"], "brief": "Dalle répétable du premier plancher, 12 x 12 m, dessus à z = 0, dessous à −120 : c'est à la fois le sol des Presses et le plafond de la rue. Dessus : tôle larmée par panneaux, bandes de pavés de laitier, caillebotis d'où monte la vapeur, regards, rigoles. Dessous, très visible d'en bas : poutres en I de 500 rivées, solives, faisceaux de conduites et de câbles, isolateurs, deux lanternes qui pendent (lampe 70 cd portée 11 m groupe='rue'), glaçons. Se raccorde sur les quatre côtés. Collision : dalle. 12 000 triangles au plus. Sera répétée soixante fois : aucun détail unique."},
- {"nom": "reverbere", "genre": "objet", "dims": [0, 0, 520], "fiches": ["docs/energie/reseau-electrique/eclairage-public.md"], "brief": "Le réverbère à filament de la rue : fût de fonte ouvragé, crosse, lanterne à verre fumé, boîte à fusible, échelons, collier d'affiche. Lampe réelle de 140 cd portée 13 m, groupe='rue', d vers le bas angle 150, ombre=True. Il sera répété trente fois."},
- {"nom": "lanterne_cable", "genre": "objet", "dims": [0, 0, 0], "fiches": ["docs/energie/reseau-electrique/eclairage-public.md", "docs/bestiaire/volants/allumeurs-de-lampes.md"], "brief": "Lanterne suspendue à un câble tendu entre deux façades de 9,6 m : câble en chaînette (axe X, long de 960), poulies, isolateurs, contrepoids, lanterne au milieu. Origine au milieu du câble, à la lanterne (au_sol=False). Lampe 110 cd portée 12 m groupe='rue'. Léger balancement (oscillant)."},
- {"nom": "timbre_carrefour", "genre": "structure", "dims": [0, 0, 520], "fiches": ["docs/ville/strates/etage-de-cendre.md", "docs/ville/transports/rues-et-regles-de-circulation.md"], "brief": "Mât du carrefour : le timbre à deux cloches, son arbre à cames de laiton et son réducteur visibles, le bras émaillé de priorité, la plaque « TU T'ARRÊTES VITE ? TU ATTENDS. » (panneau), le gong, l'ancienne came pendue à un fil. Cycles repos, travail (frappe grave, grave, aigu), bras (boucle=False). 25 000 triangles au plus."},
- {"nom": "abri_tram", "genre": "structure", "dims": [300, 120, 270], "fiches": ["docs/ville/architecture/mobilier-urbain.md"], "brief": "L'abri d'arrêt de tramway : vitres armées, toit de zinc, serpentin de Capillaire, volet à lames, banc, plaque d'horaires (panneau), trois ancres assise et quatre file. Applique allumée. 20 000 triangles au plus."},
- {"nom": "pilier_quatre_pieux", "genre": "structure", "dims": [260, 260, 2520], "fiches": ["docs/ville/strates/etage-de-cendre.md"], "brief": "Pilier à quatre pieux qui porte le premier plancher : tubes de fonte de 600 entretoisés, 25,2 m de haut, chapeau commun, ceinture lustrée à hauteur d'essieu, affiches superposées (accroches), flèches de craie de métal, purges, câbles qui montent, cerces de réparation. 20 000 triangles au plus."},
- {"nom": "passerelle_rue", "genre": "structure", "dims": [1320, 180, 330], "fiches": ["docs/ville/architecture/structures-et-passerelles.md"], "brief": "Passerelle couverte à moitié qui franchit une rue de 9,6 m : 13,2 m hors tout (axe X), 1,5 m utile, longerons ajourés, garde-corps, peson à cadran, plaque « 600 KG SUR CE PLANCHER. PAS 601. », suspentes, lampes. Plancher à z = 0 (le dessous descend). Collisions. 22 000 triangles au plus."},
- {"nom": "passerelle_large", "genre": "structure", "dims": [2000, 360, 420], "fiches": ["docs/ville/architecture/structures-et-passerelles.md", "docs/ville/strates/presses.md"], "brief": "Pont piéton en treillis qui franchit la chaussée lourde au niveau des Presses : 20 m (axe X), 3 m utiles, deux poutres treillis, plancher larmé, kiosque de contrôle à mi-portée, conduites dessous. Plancher à z = 0. Collisions. 35 000 triangles au plus."},
- {"nom": "viaduc_arche", "genre": "structure", "dims": [1500, 700, 1600], "fiches": ["docs/ville/transports/lignes-de-rail-aerien.md", "docs/ville/architecture/structures-et-passerelles.md"], "brief": "Le viaduc qui ferme la rue des Chandeliers : arche de brique et de fer de 9,6 m d'ouverture et 8 m sous clef (passage selon Y), 15 m de large, 7 m d'épaisseur, piles creuses habitées (portes, fenêtres éclairées, échoppe), tablier métallique et rail dessus, câbles, eau qui goutte, boyau sombre dessous avec trois lampes. Sera posé aux deux bouts de la rue. 60 000 triangles au plus."},
- {"nom": "artere_600", "genre": "structure", "dims": [1200, 140, 620], "fiches": ["docs/energie/reseau-vapeur/arteres.md", "docs/energie/reseau-vapeur/purges-fuites-et-dilatation.md"], "brief": "Tronçon répétable de l'Artère de 600 mm sur portiques : axe X, 12 m, axe du tube à z = 540, calorifuge de laine sous tôle rapiécée, brides, patins, purge, compteur, échelle, passerelle de visite d'un seul côté. Se raccorde bout à bout. 22 000 triangles au plus."},
- {"nom": "artere_lyre", "genre": "structure", "dims": [1200, 300, 1000], "fiches": ["docs/energie/reseau-vapeur/purges-fuites-et-dilatation.md", "docs/energie/reseau-vapeur/vannes.md"], "brief": "La lyre de dilatation de l'Artère qui enjambe une rue : même axe, mêmes raccords que artere_600 (axe à z = 540 aux deux bouts), boucle qui monte à 9 m, vanne de sectionnement à volant et réducteur au pied, soupape qui souffle. 28 000 triangles au plus."},
- {"nom": "rail_aerien", "genre": "structure", "dims": [1200, 300, 1200], "fiches": ["docs/ville/transports/lignes-de-rail-aerien.md"], "brief": "Tronçon répétable du rail aérien suspendu : axe X, 12 m, rail sous poutre à z = 900, un pylône en portique à x = 0. 22 000 triangles au plus."},
- {"nom": "rame_aerienne", "genre": "vehicule", "dims": [2600, 280, 0], "fiches": ["docs/ville/transports/lignes-de-rail-aerien.md", "docs/bestiaire/rouleurs/locomotives-sans-foyer.md"], "brief": "La rame suspendue au rail aérien : deux voitures et une motrice sans foyer consciente, visage en proue, fenêtres éclairées, 26 m. Origine sous le rail, au contact des galets (au_sol=False). Cycles repos, marche."},
- {"nom": "quai_mur", "genre": "structure", "dims": [2400, 900, 260], "fiches": ["docs/ville/transports/canaux-et-aeroport.md"], "brief": "Tronçon répétable du quai de la Grise : axe X, 24 m : tablier pavé de 7 m (z = 0), nez de quai en fonte, bollards, anneaux, échelles, escalier vers l'eau, rail de grue, mur qui plonge à −260. Collisions. 25 000 triangles au plus."},
- {"nom": "pont_canal", "genre": "structure", "dims": [1600, 1800, 900], "fiches": ["docs/ville/transports/canaux-et-aeroport.md"], "brief": "Le pont levant qui prolonge la chaussée lourde au-dessus du canal (axe Y, 18 m) : tabliers, contrepoids, crémaillères et grands secteurs dentés de module 20 bien visibles, guérite du pontier, feux. Collisions. 60 000 triangles au plus."},
- {"nom": "grue_quai", "genre": "structure", "dims": [0, 0, 1400], "fiches": ["docs/ville/transports/canaux-et-aeroport.md", "docs/bestiaire/main-d-oeuvre/bras-de-poutre.md"], "brief": "Grue de quai à vapeur sur portique roulant, consciente : flèche, treuil à engrenages apparents, benne preneuse pleine de houille, cabine-visage. Cycles repos, travail (prend dans la cale, tourne, verse). 70 000 triangles au plus."},
- {"nom": "escalier_u", "genre": "structure", "dims": [300, 720, 360], "fiches": ["docs/ville/architecture/structures-et-passerelles.md"], "brief": "Escalier de secours de fer en U d'un niveau de 3,6 m, empilable tous les 360 cm contre une façade (dos en y = 0, le reste vers −Y). Rampes de collision. 12 000 triangles au plus."},
- {"nom": "echafaudage", "genre": "structure", "dims": [720, 150, 1080], "fiches": ["docs/ville/chantiers/organisation-et-cadences.md"], "brief": "Échafaudage de chantier en tubes et colliers, trois levées, planchers de tôle, échelles, seaux, palan, bâche de toile goudronnée. Dos en y = 0. 18 000 triangles au plus."},
- {"nom": "citerne_toit", "genre": "structure", "dims": [420, 420, 700], "fiches": ["docs/ville/architecture/toits-et-cheminees.md"], "brief": "Citerne de toiture rivetée sur pieds croisillonnés, échelle, jauge à flotteur, trop-plein gelé, serpentin. Pour les toits et les lointains. 12 000 triangles au plus."}
+ {
+  "nom": "sol_tram",
+  "genre": "structure",
+  "dims": [
+   1200,
+   960,
+   30
+  ],
+  "fiches": [
+   "docs/ville/transports/rues-et-regles-de-circulation.md",
+   "docs/ville/transports/tramways-a-cable.md",
+   "docs/ville/architecture/mobilier-urbain.md"
+  ],
+  "brief": "Tronçon répétable de la rue à tramway : 12 m de long (axe X), 9,6 m de large (axe Y), deux voies d'axes y = ±130 avec leur fente de câble, chaussée de cendre damée et pavés de basalte à six pans, trottoirs de 1,9 m à bordures de fonte, caniveaux à menuaille avec grilles, plaques de regard, ornières gelées. Se raccorde bout à bout en X sans couture visible. Surface de roulement à z = 0 : le dessous peut descendre à −30. Collision : dalle plate et trottoirs. 9 000 triangles au plus, relief vrai pour les pavés proches des rails seulement."
+ },
+ {
+  "nom": "sol_chaussee",
+  "genre": "structure",
+  "dims": [
+   1600,
+   1200,
+   30
+  ],
+  "fiches": [
+   "docs/ville/strates/etage-de-cendre.md",
+   "docs/ville/transports/rues-et-regles-de-circulation.md"
+  ],
+  "brief": "Tronçon répétable de la chaussée lourde : 16 m de large (axe X), 12 m de long (axe Y) : dalles de fonte striée de 1,5 m numérotées, joints de bitume, une dalle qui bascule, voie de convoi au centre, trottoirs. Mêmes règles que sol_tram. 9 000 triangles au plus."
+ },
+ {
+  "nom": "sol_rue",
+  "genre": "structure",
+  "dims": [
+   1200,
+   600,
+   30
+  ],
+  "fiches": [
+   "docs/ville/transports/rues-et-regles-de-circulation.md"
+  ],
+  "brief": "Tronçon répétable d'une rue de 6 m : cendre damée, pavés usés, couloir des « à 4 » le long d'un mur avec son liseré, caniveau. 12 m de long (axe X). 6 000 triangles au plus."
+ },
+ {
+  "nom": "sol_carrefour",
+  "genre": "structure",
+  "dims": [
+   1600,
+   960,
+   30
+  ],
+  "fiches": [
+   "docs/ville/transports/rues-et-regles-de-circulation.md",
+   "docs/ville/strates/etage-de-cendre.md"
+  ],
+  "brief": "Le croisement : 16 x 9,6 m. Les deux voies de tramway (axe X, y = ±130) croisent la voie de convoi (axe Y, x = 0) : aiguillages, dalle annonciatrice avec le câble à nœuds de la Nouée, pavés de basalte à six pans en rosace, plaque de fonte à trois marteaux. 14 000 triangles au plus."
+ },
+ {
+  "nom": "plancher_presses",
+  "genre": "structure",
+  "dims": [
+   1200,
+   1200,
+   130
+  ],
+  "fiches": [
+   "docs/ville/strates/presses.md",
+   "docs/ville/architecture/structures-et-passerelles.md"
+  ],
+  "brief": "Dalle répétable du premier plancher, 12 x 12 m, dessus à z = 0, dessous à −120 : c'est à la fois le sol des Presses et le plafond de la rue. Dessus : tôle larmée par panneaux, bandes de pavés de laitier, caillebotis d'où monte la vapeur, regards, rigoles. Dessous, très visible d'en bas : poutres en I de 500 rivées, solives, faisceaux de conduites et de câbles, isolateurs, deux lanternes qui pendent (lampe 70 cd portée 11 m groupe='rue'), glaçons. Se raccorde sur les quatre côtés. Collision : dalle. 12 000 triangles au plus. Sera répétée soixante fois : aucun détail unique."
+ },
+ {
+  "nom": "reverbere",
+  "genre": "objet",
+  "dims": [
+   0,
+   0,
+   520
+  ],
+  "fiches": [
+   "docs/energie/reseau-electrique/eclairage-public.md"
+  ],
+  "brief": "Le réverbère à filament de la rue : fût de fonte ouvragé, crosse, lanterne à verre fumé, boîte à fusible, échelons, collier d'affiche. Lampe réelle de 140 cd portée 13 m, groupe='rue', d vers le bas angle 150, ombre=True. Il sera répété trente fois."
+ },
+ {
+  "nom": "lanterne_cable",
+  "genre": "objet",
+  "dims": [
+   0,
+   0,
+   0
+  ],
+  "fiches": [
+   "docs/energie/reseau-electrique/eclairage-public.md",
+   "docs/bestiaire/volants/allumeurs-de-lampes.md"
+  ],
+  "brief": "Lanterne suspendue à un câble tendu entre deux façades de 9,6 m : câble en chaînette (axe X, long de 960), poulies, isolateurs, contrepoids, lanterne au milieu. Origine au milieu du câble, à la lanterne (au_sol=False). Lampe 110 cd portée 12 m groupe='rue'. Léger balancement (oscillant)."
+ },
+ {
+  "nom": "timbre_carrefour",
+  "genre": "structure",
+  "dims": [
+   0,
+   0,
+   520
+  ],
+  "fiches": [
+   "docs/ville/strates/etage-de-cendre.md",
+   "docs/ville/transports/rues-et-regles-de-circulation.md"
+  ],
+  "brief": "Mât du carrefour : le timbre à deux cloches, son arbre à cames de laiton et son réducteur visibles, le bras émaillé de priorité, la plaque « TU T'ARRÊTES VITE ? TU ATTENDS. » (panneau), le gong, l'ancienne came pendue à un fil. Cycles repos, travail (frappe grave, grave, aigu), bras (boucle=False). 25 000 triangles au plus."
+ },
+ {
+  "nom": "abri_tram",
+  "genre": "structure",
+  "dims": [
+   300,
+   120,
+   270
+  ],
+  "fiches": [
+   "docs/ville/architecture/mobilier-urbain.md"
+  ],
+  "brief": "L'abri d'arrêt de tramway : vitres armées, toit de zinc, serpentin de Capillaire, volet à lames, banc, plaque d'horaires (panneau), trois ancres assise et quatre file. Applique allumée. 20 000 triangles au plus."
+ },
+ {
+  "nom": "pilier_quatre_pieux",
+  "genre": "structure",
+  "dims": [
+   260,
+   260,
+   2520
+  ],
+  "fiches": [
+   "docs/ville/strates/etage-de-cendre.md"
+  ],
+  "brief": "Pilier à quatre pieux qui porte le premier plancher : tubes de fonte de 600 entretoisés, 25,2 m de haut, chapeau commun, ceinture lustrée à hauteur d'essieu, affiches superposées (accroches), flèches de craie de métal, purges, câbles qui montent, cerces de réparation. 20 000 triangles au plus."
+ },
+ {
+  "nom": "passerelle_rue",
+  "genre": "structure",
+  "dims": [
+   1320,
+   180,
+   330
+  ],
+  "fiches": [
+   "docs/ville/architecture/structures-et-passerelles.md"
+  ],
+  "brief": "Passerelle couverte à moitié qui franchit une rue de 9,6 m : 13,2 m hors tout (axe X), 1,5 m utile, longerons ajourés, garde-corps, peson à cadran, plaque « 600 KG SUR CE PLANCHER. PAS 601. », suspentes, lampes. Plancher à z = 0 (le dessous descend). Collisions. 22 000 triangles au plus."
+ },
+ {
+  "nom": "passerelle_large",
+  "genre": "structure",
+  "dims": [
+   2000,
+   360,
+   420
+  ],
+  "fiches": [
+   "docs/ville/architecture/structures-et-passerelles.md",
+   "docs/ville/strates/presses.md"
+  ],
+  "brief": "Pont piéton en treillis qui franchit la chaussée lourde au niveau des Presses : 20 m (axe X), 3 m utiles, deux poutres treillis, plancher larmé, kiosque de contrôle à mi-portée, conduites dessous. Plancher à z = 0. Collisions. 35 000 triangles au plus."
+ },
+ {
+  "nom": "viaduc_arche",
+  "genre": "structure",
+  "dims": [
+   1500,
+   700,
+   1600
+  ],
+  "fiches": [
+   "docs/ville/transports/lignes-de-rail-aerien.md",
+   "docs/ville/architecture/structures-et-passerelles.md"
+  ],
+  "brief": "Le viaduc qui ferme la rue des Chandeliers : arche de brique et de fer de 9,6 m d'ouverture et 8 m sous clef (passage selon Y), 15 m de large, 7 m d'épaisseur, piles creuses habitées (portes, fenêtres éclairées, échoppe), tablier métallique et rail dessus, câbles, eau qui goutte, boyau sombre dessous avec trois lampes. Sera posé aux deux bouts de la rue. 60 000 triangles au plus."
+ },
+ {
+  "nom": "artere_600",
+  "genre": "structure",
+  "dims": [
+   1200,
+   140,
+   620
+  ],
+  "fiches": [
+   "docs/energie/reseau-vapeur/arteres.md",
+   "docs/energie/reseau-vapeur/purges-fuites-et-dilatation.md"
+  ],
+  "brief": "Tronçon répétable de l'Artère de 600 mm sur portiques : axe X, 12 m, axe du tube à z = 540, calorifuge de laine sous tôle rapiécée, brides, patins, purge, compteur, échelle, passerelle de visite d'un seul côté. Se raccorde bout à bout. 22 000 triangles au plus."
+ },
+ {
+  "nom": "artere_lyre",
+  "genre": "structure",
+  "dims": [
+   1200,
+   300,
+   1000
+  ],
+  "fiches": [
+   "docs/energie/reseau-vapeur/purges-fuites-et-dilatation.md",
+   "docs/energie/reseau-vapeur/vannes.md"
+  ],
+  "brief": "La lyre de dilatation de l'Artère qui enjambe une rue : même axe, mêmes raccords que artere_600 (axe à z = 540 aux deux bouts), boucle qui monte à 9 m, vanne de sectionnement à volant et réducteur au pied, soupape qui souffle. 28 000 triangles au plus."
+ },
+ {
+  "nom": "rail_aerien",
+  "genre": "structure",
+  "dims": [
+   1200,
+   300,
+   1200
+  ],
+  "fiches": [
+   "docs/ville/transports/lignes-de-rail-aerien.md"
+  ],
+  "brief": "Tronçon répétable du rail aérien suspendu : axe X, 12 m, rail sous poutre à z = 900, un pylône en portique à x = 0. 22 000 triangles au plus."
+ },
+ {
+  "nom": "rame_aerienne",
+  "genre": "vehicule",
+  "dims": [
+   2600,
+   280,
+   0
+  ],
+  "fiches": [
+   "docs/ville/transports/lignes-de-rail-aerien.md",
+   "docs/bestiaire/rouleurs/locomotives-sans-foyer.md"
+  ],
+  "brief": "La rame suspendue au rail aérien : deux voitures et une motrice sans foyer consciente, visage en proue, fenêtres éclairées, 26 m. Origine sous le rail, au contact des galets (au_sol=False). Cycles repos, marche."
+ },
+ {
+  "nom": "quai_mur",
+  "genre": "structure",
+  "dims": [
+   2400,
+   900,
+   260
+  ],
+  "fiches": [
+   "docs/ville/transports/canaux-et-aeroport.md"
+  ],
+  "brief": "Tronçon répétable du quai de la Grise : axe X, 24 m : tablier pavé de 7 m (z = 0), nez de quai en fonte, bollards, anneaux, échelles, escalier vers l'eau, rail de grue, mur qui plonge à −260. Collisions. 25 000 triangles au plus."
+ },
+ {
+  "nom": "pont_canal",
+  "genre": "structure",
+  "dims": [
+   1600,
+   1800,
+   900
+  ],
+  "fiches": [
+   "docs/ville/transports/canaux-et-aeroport.md"
+  ],
+  "brief": "Le pont levant qui prolonge la chaussée lourde au-dessus du canal (axe Y, 18 m) : tabliers, contrepoids, crémaillères et grands secteurs dentés de module 20 bien visibles, guérite du pontier, feux. Collisions. 60 000 triangles au plus."
+ },
+ {
+  "nom": "grue_quai",
+  "genre": "structure",
+  "dims": [
+   0,
+   0,
+   1400
+  ],
+  "fiches": [
+   "docs/ville/transports/canaux-et-aeroport.md",
+   "docs/bestiaire/main-d-oeuvre/bras-de-poutre.md"
+  ],
+  "brief": "Grue de quai à vapeur sur portique roulant, consciente : flèche, treuil à engrenages apparents, benne preneuse pleine de houille, cabine-visage. Cycles repos, travail (prend dans la cale, tourne, verse). 70 000 triangles au plus."
+ },
+ {
+  "nom": "escalier_u",
+  "genre": "structure",
+  "dims": [
+   300,
+   720,
+   360
+  ],
+  "fiches": [
+   "docs/ville/architecture/structures-et-passerelles.md"
+  ],
+  "brief": "Escalier de secours de fer en U d'un niveau de 3,6 m, empilable tous les 360 cm contre une façade (dos en y = 0, le reste vers −Y). Rampes de collision. 12 000 triangles au plus."
+ },
+ {
+  "nom": "echafaudage",
+  "genre": "structure",
+  "dims": [
+   720,
+   150,
+   1080
+  ],
+  "fiches": [
+   "docs/ville/chantiers/organisation-et-cadences.md"
+  ],
+  "brief": "Échafaudage de chantier en tubes et colliers, trois levées, planchers de tôle, échelles, seaux, palan, bâche de toile goudronnée. Dos en y = 0. 18 000 triangles au plus."
+ },
+ {
+  "nom": "citerne_toit",
+  "genre": "structure",
+  "dims": [
+   420,
+   420,
+   700
+  ],
+  "fiches": [
+   "docs/ville/architecture/toits-et-cheminees.md"
+  ],
+  "brief": "Citerne de toiture rivetée sur pieds croisillonnés, échelle, jauge à flotteur, trop-plein gelé, serpentin. Pour les toits et les lointains. 12 000 triangles au plus."
+ },
+ {
+  "nom": "poste_commun",
+  "genre": "structure",
+  "dims": [
+   180,
+   80,
+   270
+  ],
+  "fiches": [
+   "docs/energie/poste-de-recharge/README.md",
+   "docs/energie/poste-de-recharge/le-postier-vivant.md",
+   "docs/energie/poste-de-recharge/facade-et-borne.md",
+   "docs/energie/poste-de-recharge/bras-d-injection.md",
+   "docs/energie/poste-de-recharge/ratelier-a-batteries.md",
+   "docs/energie/poste-de-recharge/caisse-et-livret.md",
+   "docs/energie/poste-de-recharge/rituel-des-quatre-minutes.md"
+  ],
+  "brief": "Poste de recharge ordinaire, vivant, encastré au coin d'une façade (fond au plan y = 0, rue vers −Y). Douze autres que Mathurine tiennent le quartier : même fonction, mêmes cotes utiles (dalle, lance d'injection, râtelier de 12 batteries, caisse à livrets), autre individu, autre fonte. Plus étroit, plus vieux, réparé avec des pièces de trois séries ; un seul bras d'injection, un bras changeur, un visage de cadrans et de volets sans aucun trait d'homme ni de femme. Grand train d'engrenages en laiton visible qui monte la lance, manomètre lisible à 10 m, lampe d'appel, purge au sol. Mêmes ancres et mêmes noms de cycles que poste_mathurine (lis production/pieces/fixes/poste_mathurine/modele.py ; ses fonctions peuvent être reprises, sa silhouette non). 60 000 triangles au plus."
+ }
 ]
