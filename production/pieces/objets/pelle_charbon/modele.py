@@ -125,7 +125,7 @@ for k in range(16):
     u = float(rg.uniform(-9, 12)); v = float(rg.uniform(15, vmax(u)-bande_u(u)-1)); L = float(rg.uniform(2.5, 7)); ang = float(rg.uniform(.08, .3)); e_ = float(rg.uniform(.07, .17))
     a_ = np.array((u, v)); dv = np.array((math.sin(ang), math.cos(ang)))*L; pe = np.array((dv[1], -dv[0]))/L*e_
     pts = [a_, a_+dv*.5+pe, a_+dv, a_+dv*.5-pe]
-    a_plat('Rayure', [sol(float(p[0]), float(p[1]), -.14 if k_ == 0 else .025) for k_, p in enumerate(pts)], 'acier')['suie'] = .15
+    a_plat('Rayure', [sol(float(p[0]), float(p[1]), -.14 if k_ == 0 else .025) for k_, p in enumerate(pts)], 'tole')['suie'] = .15
 
 # ---------------- dosseret et ourlets roulés
 a0 = demi(0); H0 = haut(0)
@@ -158,16 +158,16 @@ for u, v in ((-1.35, 5.3), (1.35, 5.3), (0, 11.0)):
 # ---------------- matricule frappé dans le dosseret : l'ancien limé, le nouveau dessous
 def mxt(u, h, v=.07): return Matrix(((1, w.x, e.x, 0), (0, w.y, e.y, 0), (0, w.z, e.z, 0), (0, 0, 0, 1))), W(u, v, h)
 def grave(txt, u, h, taille, mat='encre', v=.09):
-    R_, p = mxt(u, h, v); return texte(txt, Matrix.Translation(p)@R_, taille, mat, .02)
+    R_, p = mxt(u, h, v); o = texte(txt, Matrix.Translation(p)@R_, taille, mat, .02); o.data.offset = taille*.016; return o     # trait gras du poinçon
 def meplat(nom, u, h, lx, lh, mat):
     pts = [(u-lx/2+.4, h-lh/2), (u+lx/2-.3, h-lh/2+.1), (u+lx/2, h+.3), (u+lx/2-.6, h+lh/2), (u-lx/2+.2, h+lh/2-.15), (u-lx/2, h-.2)]
     return marque(dalle(nom, [W(a_, 0., b_) for a_, b_ in pts], e, .12, mat), .1)
-meplat('Meplat_neuf', 9.0, 4.1, 10.4, 4.6, 'acier_poli')
-grave('0417', 9.0, 4.05, 3.7, v=.13)
+meplat('Meplat_neuf', 9.0, 4.1, 10.4, 4.6, 'laiton_mat')
+grave('0417', 9.0, 4.05, 3.8, v=.14)
 meplat('Meplat_lime', -9.2, 4.6, 10.0, 3.6, 'acier')
 grave('III-6158', -9.2, 4.7, 2.15, 'trou', v=.13)
 # coups de lime en travers de l'ancien : il se lit encore
-for k, (u, hh, du) in enumerate(((-13.6, 3.7, 8.6), (-13.2, 5.0, 8.3), (-12.0, 4.2, 7.4))):
+for k, (u, hh, du) in enumerate(((-13.6, 3.7, 8.6), (-12.7, 5.0, 8.3), (-12.0, 4.2, 7.4))):
     dalle('Trait_lime', [W(u, .125, hh), W(u+du, .125, hh+.55+.1*k), W(u+du, .125, hh+.73+.1*k), W(u, .125, hh+.16)], e, .02, 'acier_poli')
 grave('4 KG', -6.0, 1.5, 1.7, 'acier_poli', v=.06)
 # au revers, pour le pointeur : la propriété
@@ -196,11 +196,11 @@ for i, t in enumerate((.11, .25, .41)):
     for j, f in enumerate((.2, .76)):
         p = joue(t, f, EP+.3); tour('Rivet_doublante', [(.6,0), (.54,.26), (.3,.45), (0,.5)], repere(p, -X+w*.25), 'laiton' if (i+j) % 2 else 'acier', 7)
 # la fente qui dépasse de la doublante, percée d'arrêt au bout ; on la voit dedans
-fen = [(-15.6, 13.6), (-13.8, 14.6), (-13.2, 16.3), (-11.4, 17.0), (-10.9, 18.4)]
+fen = [(-15.6, 13.6), (-13.8, 14.6), (-12.7, 16.3), (-11.4, 17.0), (-10.9, 18.4)]
 for (u0, v0), (u1, v1) in zip(fen, fen[1:]):
     pe = V3((u1-u0, v1-v0, 0)).normalized(); px, py = -pe.y*.16, pe.x*.16
     a_plat('Fente_fond', [sol(a_, b_) for a_, b_ in ((u0+px, v0+py), (u0-px, v0-py), (u1-px, v1-py), (u1+px, v1+py))], 'trou')
-tour('Trou_arret', [(.75,0), (.75,.14), (.45,.16), (0,.1)], repere(sol(-10.8, 18.8, -.04), w), 'acier_poli', 8)
+tour('Trou_arret', [(.75,0), (.75,.14), (.45,.16), (0,.1)], repere(sol(-10.8, 18.8, -.04), w), 'acier', 8)
 
 # ---------------- houille restée dans les angles du fond
 def grain(p, r):
@@ -211,15 +211,17 @@ for u, v, r in ((-12.6, 1.8, 1.7), (-10.4, 2.6, 1.0), (-12.9, 4.8, 1.1), (-9.0, 
     grain(W(u, v, r*.55+creux(u, v)), r)
 # poussier tassé contre le dosseret
 for s, ext in ((-1, 9.5), (1, 6.5)):
-    pts = [(s*13.2, .05), (s*13.2, ext), (s*12.2, ext*.7), (s*10.0, ext*.42), (s*8.3, 2.6), (s*4.4, 1.4), (s*3.0, .05)]
+    pts = [(s*12.7, .05), (s*12.7, ext), (s*11.9, ext*.7), (s*10.0, ext*.42), (s*8.3, 2.6), (s*4.4, 1.4), (s*3.0, .05)]
     # éventail : chaque sommet suit la tôle, le centre aussi
-    c_ = (s*11.8, 2.4); R_ = [sol(u, v, .03) for u, v in pts]; C_ = sol(*c_, .12)
-    for k in range(len(pts)): a_plat('Poussier', [C_, R_[k], R_[(k+1) % len(pts)]], 'charbon')
+    c_ = (s*11.8, 2.4); R_ = [sol(u, v, .008) for u, v in pts]; C_ = sol(*c_, .12)
+    for k in range(len(pts)):
+        if not (s > 0 and k == 1): a_plat('Poussier', [C_, R_[k], R_[(k+1) % len(pts)]], 'charbon')
 
 # ================================ LE MANCHE : tube Ø 36
 marque(tube('Manche', 12.5, 74.5, 1.75, 'acier', 12), .45)
 # prise gauche : douze ans de paume, le calaminé est parti
-tour('Prise_gauche', [(1.76,0), (1.8,1.6), (1.8,5.4), (1.74,7.0), (1.8,8.4), (1.8,13.0), (1.76,15.5)], repere(P(36.), d), 'acier_poli', 12)['suie'] = .05
+tour('Prise_gauche', [(1.76,0), (1.8,1.6), (1.8,5.4), (1.74,7.0), (1.8,8.4), (1.8,13.0), (1.76,15.5)], repere(P(36.), d), 'acier', 12)['suie'] = .08
+for s_, L_ in ((37.4, 3.6), (46.2, 2.6)): tour('Lustre', [(1.79,0), (1.84,L_*.3), (1.84,L_*.7), (1.79,L_)], repere(P(s_), d), 'acier_poli', 12)['suie'] = .05
 # bague émaillée de la façade, écaillée par la prise
 tour('Bague_rouge', [(1.72,0), (1.86,.2), (1.86,4.4), (1.72,4.6)], repere(P(20.), d), 'peinture_rouge', 12)
 for k, (s_, a_, r_) in enumerate(((21.0, .3, .75), (22.6, -.5, .5), (23.8, .9, .4))):

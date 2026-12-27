@@ -1,5 +1,5 @@
 """Forge des Trois-Marteaux (VIL-QTM), 24 x 19,8 x 16,8 m.
-Masses : halle des marteaux à pignon vitré (ouest), tour du Gros Marteau (la contre-tige du pilon monte et descend dans le beffroi ouvert), appentis
+Masses : halle des marteaux à pignon vitré (ouest), tour du Gros Marteau (la contre-tige du pilon bat sur le toit, entre les jambes d'un bâti en A coiffé de son cylindre de rappel), appentis
 de l'ajusteur sur la venelle, chaufferie sous berceau vitré, cour à charbon et sa haute cheminée, magasin aux lingots. L'angle du carrefour est rendu
 à la rue : le timbre du carrefour s'y loge, sous la vigie du chef de cadence.
 Énergie : piquage sur l'Artère (mur ouest) -> séparateur d'eau -> collecteur pendu aux fermes -> trois pilons et une machine à volant.
@@ -101,18 +101,23 @@ for k, (M_, l_) in faces_t.items():
 K = Lot('Tour'); K.boite(T0-6, T1_+6, Y0-6, 4, 690, 706, 'fonte'); K.trajet([(T0, 2, 0), (T0, Y0, 0), (T1_, Y0, 0), (T1_, 2, 0)], [(4, 688), (12, 692), (12, 702), (5, 708)], 'pierre', bouts=False)
 for x in (T0+16, 442, 838): K.bande([(-2, 540), (9, 543), (13, 572), (24, 630), (46, 676), (52, 680), (52, 691), (-2, 691)], x-9, x+9, 'fonte'); K.bosse(x-14, x+14, 520, 575, 3, 'fonte', 1); K.boulon((x, -3, 531), -UY, 3, 'acier'); K.rev([(9, -10), (12, -8), (12, 8), (9, 10)], (x, -18, 650), UX, 'fonte', 12, False)
 z = ZT+14; K.boite(T0-10, T1_+10, Y0-10, 610, z-12, z, 'zinc', '-z'); K.boite(T0+20, T1_-20, Y0+20, 580, z-1, z+3, 'bitume', '-z'); K.col(T0, T1_, 0, 600, 704, ZT); xc, yc = 620., 285.
-# chevalement riveté : il porte les butoirs de la contre-tige ; la tête en T du Gros Marteau y monte et y descend au grand jour
-ZC = 1560.; q0 = [(-196, -270), (196, -270), (196, 270), (-196, 270)]; q1 = [(-104, -150), (104, -150), (104, 150), (-104, 150)]; pj = lambda i, t: V3((xc+q0[i][0]*(1-t)+q1[i][0]*t, yc+q0[i][1]*(1-t)+q1[i][1]*t, z+(ZC-z)*t))
-for i in range(4):
-    a, b = pj(i, 0), pj(i, 1); K.barreau(a, b, 22, 22, 'fer_noir', UY); K.boite(a.x-24, a.x+24, a.y-24, a.y+24, z-2, z+10, 'fonte', '-z'); [K.boulon((a.x+u, a.y+v, z+10), UZ, 2.4, 'acier') for u in (-18, 18) for v in (-18, 18)]
-    j = (i+1) % 4; n_ = (pj(j, 0)-a).cross(b-a).normalized(); large = abs(q0[i][0]-q0[j][0]) > 10
-    for t0, t1 in ((0, .52), (.52, 1)): K.barreau(pj(i, t0), pj(j, t1), 9, 2.4, 'fer_noir', n_, False); K.barreau(pj(j, t0), pj(i, t1), 9, 2.4, 'fer_noir', n_, False)
-    for t in (.52, 1): K.barreau(pj(i, t), pj(j, t), 14, 16, 'fer_noir')
-    for t in (.02, .52, .97): c = pj(i, t); K.boite(c.x-20, c.x+20, c.y-20, c.y+20, c.z-15, c.z+15, 'fer_noir'); K.rivets([(c.x+u, c.y-20 if i < 2 else c.y+20, c.z+w) for u in (-13, 0, 13) for w in (-9, 9)], -UY if i < 2 else UY, 2, 'fonte', True)
-for s in (-1, 1): K.boite(xc-9, xc+9, *sorted((yc+s*37, yc+s*49)), z, ZC+4, 'acier'); K.boite(xc-7, xc+7, *sorted((yc+s*46, yc+s*150)), ZC-8, ZC+8, 'fer_noir'); K.boite(xc-6, xc+6, *sorted((yc+s*46, yc+s*212)), z+(ZC-z)*.52-7, z+(ZC-z)*.52+7, 'fer_noir'); K.tube([(xc+s*20+7*math.cos(t), yc+7*math.sin(t), ZC-60+t*2.1) for t in np.linspace(0, 25, 34)], 1.7, 'acier', 5)
-K.boite(xc-104, xc+104, yc-16, yc+16, ZC-10, ZC+14, 'fer_noir'); K.boite(xc-150, xc+150, yc-196, yc+196, ZC+14, ZC+19, 'plaque_sol')
-for s in (-1, 1): mk._pan_toit(K, T1(xc, yc)@R1(PI/2*s, 4, 'Z'), 430, (-150, ZC+34), (0, ZC+86), pas=72, graine=5+s)                # petit abri sur les butoirs
-[K.boite(xc+u-4, xc+u+4, yc+v-4, yc+v+4, ZC+16, ZC+36+(48 if u == 0 else 0), 'fer_noir') for u in (-136, 0, 136) for v in (-180, 180)]; K.rev([(4, 0), (4, 20), (1.4, 24), (.6, 62)], (xc, yc-190, ZC+84), UZ, 'cuivre', 6); K.fin()
+# bâti en A d'un marteau-pilon, à découvert sur le toit : la masse de la contre-tige y bat, le cylindre de rappel la coiffe
+ZC = 1512.
+jambe = [(240, z), (208, z+140), (146, ZC), (112, ZC), (140, z+180), (166, z+80), (176, z)]
+for s in (-1, 1):
+    P_ = [(xc+s*u, w) for u, w in jambe]; P_ = P_ if s > 0 else P_[::-1]
+    for y in (yc-92, yc+92):
+        K.prisme(P_, 26, 'fer_noir', T1(0, y+13)@ar._FA, True)
+        q = y-13.4 if y < yc else y+13.4
+        K.boite(*sorted((xc+s*158, xc+s*244)), y-24, y+24, z-2, z+16, 'fonte', '-z'); [K.boulon((xc+s*u, y+v, z+16), UZ, 3, 'acier') for u in (184, 228) for v in (-17, 17)]
+        K.couture((xc+s*208, q, z+44), (xc+s*128, q, ZC-30), 28, 2.6, 'laiton_mat', (0, -1 if y < yc else 1, 0), True)
+    for t, u in ((z+120, 190), (ZC-60, 142)): K.barreau((xc+s*u, yc-92, t), (xc+s*u, yc+92, t), 18, 14, 'fonte')
+K.boite(xc-154, xc+154, yc-112, yc+112, ZC, ZC+36, 'fonte'); K.boite(xc-162, xc+162, yc-118, yc+118, ZC+32, ZC+42, 'fer_noir')
+[K.boulon((xc+u, yc-118, ZC+18), -UY, 4.5, 'laiton_mat') for u in (-134, -100, 100, 134)]
+K.rev([(90, ZC+42), (90, ZC+54), (74, ZC+58), (74, ZC+164), (92, ZC+168), (92, ZC+182), (38, ZC+200), (14, ZC+206)], (xc, yc, 0), UZ, 'peinture_rouge', 18)
+[K.rev([(73, w-5), (78, w-5), (78, w+5), (73, w+5)], (xc, yc, 0), UZ, 'laiton', 18, False) for w in (ZC+82, ZC+138)]
+K.tube(coudes([(846, 470, 700), (846, 470, ZC+110), (846, yc, ZC+110), (xc+72, yc, ZC+110)], 24), 11, 'laine_laitier', 9); mk._bride(K, (846, 470, 1215), UZ, 11); mk._bride(K, (xc+86, yc, ZC+110), UX, 11)
+K.tube(coudes([(xc, yc, ZC+200), (xc, yc, ZC+226), (xc-96, yc, ZC+226), (xc-96, yc, ZC+262)], 14), 9, 'fer_noir', 8); vapeur((xc-96, yc, ZC+266), (-.2, 0, 1), 1.5, .5, 1.8, 'vapeur', CADENCE); K.fin()
 garde_corps([(T0+6, Y0+6, z), (T1_-6, Y0+6, z), (T1_-6, 594, z), (T0+6, 594, z)], 100, 130, 'fer_noir', ferme=True, col=False)
 compte('tour')
 
@@ -227,8 +232,8 @@ def gros_marteau(x, y, ph):
     L.boite(-120, 120, -96, 96, ZH-2, ZH+48, 'fonte'); L.boite(-128, 128, -104, 104, ZH+40, ZH+52, 'fonte'); L.couture((-114, -96, ZH+20), (114, -96, ZH+20), 24, 2.4, 'laiton_mat')
     L.rev([(104, -2), (92, 40), (70, 74), (68, 78)], (0, 0, 0), UZ, 'fonte', 4); L.boite(-44, 44, -38, 38, 72, 96, 'acier'); L.boite(-32, 32, -33, 33, 95, 106, 'acier_poli'); cylindre(L, 0, 0, ZH+54, ZH+300, 56, 'peinture_rouge')
     L.rev([(22, ZH+306), (22, ZH+322), (14, ZH+326)], (0, 0, 0), UZ, 'bronze', 12); L.boite(54, 92, -22, 22, ZH+110, ZH+250, 'peinture_rouge'); L.boite(52, 95, -25, 25, ZH+176, ZH+184, 'laiton'); L.tube(coudes([(74, 0, ZH+248), (74, 0, ZH+300), (74, 185, ZH+300), (74, 185, 690)], 16), 10, 'cuivre', 10, bouts=True); mk._manometre(L, (0, -68, ZH+190), -UY, 16); L.cyl((0, -66, ZH+190), (0, -50, ZH+180), 2, 'cuivre', 6); L.rev([(30, 1178), (30, 1212), (16, 1218)], (0, 0, 0), UZ, 'bronze', 12, False)
-    L.fin(); A = Lot('Masse_3', T1(x, y)); zb = 120+70; A.boite(-58, 58, -42, 42, zb+20, zb+160, 'fonte'); A.boite(-34, 34, -34, 34, zb, zb+21, 'acier_poli'); [A.boite(*sorted((s*56, s*61)), -24, 24, zb+q, zb+q+30, 'bronze') for s in (-1, 1) for q in (28, 124)]; A.boite(-60, 60, -44, 44, zb+84, zb+96, 'laiton_mat'); A.rivets([(u, -44, zb+90) for u in (-48, -16, 16, 48)], -UY, 2.6, 'acier'); A.rev([(26, 0), (17, 14), (10, 17)], (0, 0, zb+158), UZ, 'acier', 12, False); A.cyl((0, 0, zb+158), (0, 0, 1400), 10, 'acier_poli', 10)
-    A.boite(-78, 78, -28, 28, 1376, 1432, 'fonte'); [A.boite(*sorted((s*76, s*96)), -31, 31, 1373, 1435, 'acier') for s in (-1, 1)]; A.boite(-30, 30, -31, 31, 1370, 1438, 'laiton_mat'); [A.boite(-9, 9, *sorted((s*27, s*37.6)), 1384, 1424, 'bronze') for s in (-1, 1)]; anime(A.fin(), I4, (x, y, zb), UZ, 'glisse', CADENCE, 70, ph, nom='gros_marteau')
+    L.fin(); A = Lot('Masse_3', T1(x, y)); zb = 120+70; A.boite(-58, 58, -42, 42, zb+20, zb+160, 'fonte'); A.boite(-34, 34, -34, 34, zb, zb+21, 'acier_poli'); [A.boite(*sorted((s*56, s*61)), -24, 24, zb+q, zb+q+30, 'bronze') for s in (-1, 1) for q in (28, 124)]; A.boite(-60, 60, -44, 44, zb+84, zb+96, 'laiton_mat'); A.rivets([(u, -44, zb+90) for u in (-48, -16, 16, 48)], -UY, 2.6, 'acier'); A.rev([(26, 0), (17, 14), (10, 17)], (0, 0, zb+158), UZ, 'acier', 12, False); A.cyl((0, 0, zb+158), (0, 0, 1590), 15, 'acier_poli', 10)
+    A.boite(-92, 92, -56, 56, 1316, 1444, 'acier'); A.boite(-102, 102, -60, 60, 1284, 1318, 'fonte'); A.boite(-66, 66, -46, 46, 1270, 1286, 'acier_poli'); A.boite(-95, 95, -59, 59, 1378, 1398, 'laiton_mat'); A.rivets([(u, -59, 1388) for u in (-72, -36, 0, 36, 72)], -UY, 4, 'acier'); A.boite(-44, 44, -40, 40, 1442, 1470, 'bronze'); anime(A.fin(), I4, (x, y, zb), UZ, 'glisse', CADENCE, 70, ph, nom='gros_marteau')
     frappe(x, y, 106, 26, 58, 16); [boite_col((x+s*108, y+u*88, 200), (40, 40, 400)) for s in (-1, 1) for u in (-1, 1)]; boite_col((x, y, 55), (170, 150, 110)); vapeur((x, y-30, ZH-10), (0, -.7, -.5), 1., .1, 1.4, 'vapeur', CADENCE); vapeur((x, y, 1222), (.4, 0, 1), 1.4, .16, 1.6, 'vapeur', CADENCE); ancre('poste', (x, y-190, 0), (0, 1, 0), metier='maitre marteleur')
 pilon_arcade(-670, 285, 0.); pilon_cygne(40, 285, .333); gros_marteau(620, 285, .667); compte('pilons')
 echappement(pan((T1_, 470, 0), (1, 0, 0)), 0, 640, 1500, 15, 34, graine=2, rythme=CADENCE); K = Lot('Echap_3'); K.tube(coudes([(566, 320, 900), (566, 420, 900), (880, 420, 900), (880, 470, 900)], 18), 12, 'fer_noir', 10, bouts=True); K.fin()
@@ -325,11 +330,30 @@ C.boite(x-8, x+8, y-10, y+10, zq-20, zq-14, 'fonte'); C.rev([(13, -8), (16, -6),
 for u, zf in ((5, 300), (-13, 430)): n = int((zq-50-zf)/9); [C.boite(x+u-(1.9 if i % 2 else .6), x+u+(1.9 if i % 2 else .6), y-(.6 if i % 2 else 1.9), y+(.6 if i % 2 else 1.9), zq-50-(i+1)*9-1.4, zq-50-i*9+.8, 'acier', '-z+z') for i in range(n)]
 C.cyl((x+5, y, zq-40), (x+5, y, zq-52), 1.6, 'acier', 5); C.cyl((x-13, y, zq-38), (x-13, y, zq-52), 1.6, 'acier', 5); C.rev([(2, -16), (6, -10), (6, 0), (2, 3)], (x+5, y, 304), UZ, 'fonte', 8)
 for s in (-1, 1): C.barreau((x+5, y, 290), (x+5+s*22, y, 266), 4, 3, 'acier', UY); C.barreau((x+5+s*22, y, 267), (x+5+s*12, y, 238), 4, 3, 'acier', UY)
-C.boite(x-6, x+16, y-44, y+44, 232, 250, ('braise', .85)); pv = anime(C.fin(), I4, (x, y, zq), UX, 'glisse', 1/46., 560, 0., nom='chariot_palan'); lampe((x+5, y, 222), 70, FEU, 5, parent=pv, groupe='forge'); vapeur((x+5, y, 252), (0, 0, 1), .5, .2, .6, 'chaleur', parent=pv); compte('vapeur, palan')
+C.cyl((x+5, y-30, 241), (x+5, y+30, 241), 11, ('braise', .45), 8); C.cyl((x+5, y-8, 241), (x+5, y+14, 241), 11.4, ('braise', .9), 8); [C.cyl((x+5, y+a, 241), (x+5, y+b, 241), 11.8, 'fer_noir', 8) for a, b in ((-42, -28), (-18, -13), (21, 25), (28, 38))]; pv = anime(C.fin(), I4, (x, y, zq), UX, 'glisse', 1/46., 560, 0., nom='chariot_palan'); lampe((x+5, y, 222), 70, FEU, 5, parent=pv, groupe='forge'); vapeur((x+5, y, 252), (0, 0, 1), .5, .2, .6, 'chaleur', parent=pv); compte('vapeur, palan')
 
 # ---------------- places des deux Bras de forge et de leur outillage
 for i, (x, y) in enumerate(((-770, 880), (30, 880))):
     K = Lot('Socle_bras', T1(x, y)); K.boite(-70, 70, 10, 150, -1, 1.2, 'fonte', '-z'); K.boite(-58, 58, 22, 138, 0, 1.8, 'acier', '-z'); [K.boulon((a, b, 1.2), UZ, 1.6, 'laiton') for a in (-62, 62) for b in (18, 80, 142)]; K.boite(-12, 12, -150, 12, -1, .9, 'fer_noir', '-z'); K.cyl((88, 150, -1), (88, 150, 60), 3.4, 'cuivre', 8); mk._vanne(K, (88, 150, 36), UZ, -UY, 3.6, 9); K.rev([(6, 0), (6, 4)], (88, 150, 60), UZ, 'laiton', 8); K.fin(); ancre('poste', (x, y, 0), (0, -1, 0), metier='bras_de_forge', rang=i); ancre('prise_vapeur', (x+88, y+150, 64), (0, 0, 1))
+
+# ---------------- vus du dedans : les jours hauts ont leurs petits fers, leurs barreaux et leur appui
+K = Lot('Chassis_int')
+for y, w, z0, z1, x in ((210, 110, 210, 400, 1162), (450, 110, 210, 400, 1162), (720, 120, 230, 530, 1162), (1100, 120, 230, 530, 1162)):
+    h = lambda u: z1-44*(2*u/w)**2
+    for u in np.linspace(-w/2+3, w/2-3, 5): K.boite(x-2, x+2, y+u-2, y+u+2, z0, h(u), 'fer_noir', '-z')
+    for q in np.arange(z0+46, z1-30, 56): K.boite(x-3, x+1, y-w/2, y+w/2, q-2.5, q+2.5, 'fer_noir')
+    K.trajet([(x, y+u, h(u)) for u in np.linspace(-w/2, w/2, 7)], [(-4, -4), (4, -4), (4, 4), (-4, 4)], 'brique')
+    K.boite(x-12, x+6, y-w/2-8, y+w/2+8, z0-12, z0, 'pierre'); K.boite(x-9, x-1, y-w/2+14, y-w/2+30, z0, z0+22, 'tole_rouillee', '-z')
+K.fin()
+# ---------------- venelle : ancres de tirant entre les jours, et tous les deux mètres un compteur qu'on relève
+K = Lot('Venelle_fers')
+for y in (330, 590, 910, 1250):
+    for q in (330, 470):
+        K.barreau((1203, y-26, q-26), (1203, y+26, q+26), 9, 5, 'fer_noir', UX); K.barreau((1203, y+26, q-26), (1203, y-26, q+26), 9, 5, 'fer_noir', UX); K.rev([(14, 0), (11, 7), (4, 9)], (1203, y, q), UX, 'fonte', 8)
+for i, y in enumerate((320, 640, 930)):
+    K.boite(1199, 1214, y-24, y+24, 108, 168, 'fonte' if i != 1 else 'peinture_verte'); K.boite(1212, 1216, y-18, y+18, 150, 162, 'laiton'); mk._manometre(K, (1218, y, 132), UX, 10); K.cyl((1205, y, 168), (1205, y, 232), 2.6, 'cuivre', 6)
+    K.boite(1197, 1206, y+40, y+86, 120+22*i, 176+22*i, 'tole_rouillee'); K.rivets([(1206, y+a, b+22*i) for a in (44, 82) for b in (124, 172)], UX, 1.6, 'acier', True)
+K.fin()
 
 # ---------------- toits : ce que la forge rejette ou garde
 compte('socles'); r_ = reservoir((1010, 830, 712), 300, 58, 74, lacet=90, graine=3); bouquet_cheminees((1000, 1184, 716), (300, 235, 360), 17, .3, graine=6, fumee=1); citerne((480, 1190, 711), 62, 120, 60, graine=5); ventilateur((470, 760, 711), 30, 84, (0, 1, 0), 1.); K = Lot('Echap_moteur'); K.cyl((ec.x, ec.y, 700), (ec.x, ec.y, 960), 7, 'tole', 10); K.rev([(16, 950), (15, 954), (.3, 968)], (ec.x, ec.y, 0), UZ, 'zinc', 10); [K.boite(ec.x+a-1, ec.x+a+1, ec.y-1, ec.y+1, 930, 953, 'fer_noir') for a in (-7, 7)]; K.fin(); vapeur((ec.x, ec.y, 952), (0, 0, 1), 1.4, .2, 2., 'vapeur', 1.6)
@@ -396,7 +420,49 @@ for u in (150, 176): K.boite(u-2, u+2, 20, 780, 3.4, 8, 'fer_noir', '-z')
 for u, v, w, h_ in ((-240, 150, 88, 120), (470, 560, 70, 150), (-560, 620, 74, 100)): K.boite(u-w/2, u+w/2, v-h_/2, v+h_/2, 2, 5.4, 'tole_rouillee', '-z', T=R1(.04, 4, 'Z')); K.rivets([(u+s*w*.42, v+q*h_*.42, 5.2) for s in (-1, 1) for q in (-1, -.33, .33, 1)], UZ, 2, 'laiton_mat', True)
 K.fin(); depot(780, 860, 620, 740, 713, 14, 'neige', 3); depot(1060, 1180, 640, 720, 713, 9, 'neige', 5)
 compte('détails')
-for i, (x, y, l_) in enumerate(((-1000, 110, 'b'), (-300, 110, 'a,c'), (400, 110, 'b,d'), (640, 110, 'c'), (-420, 600, 'b,f'), (-420, 960, 'e,g'), (150, 1010, 'f'), (980, 760, 'c'))): ancre('chemin', (x, y, 0), id='abcdefgh'[i], liens=l_)
+
+# ---------------- mur de fond : pilastres, jours hauts sur la chaufferie, conduites, gabarits et tableau de cadence
+for x in (-945, -545, -40, 555, 772): pilastre(MF, x, 0, 690, 46, 12, chapiteau=True, table=False)
+K = Lot('Jours_fond', MF); g = np.random.default_rng(31)
+for x, w, z0, h_ in ((-745, 250, 430, 170), (-1058, 130, 470, 140), (915, 190, 470, 150)):
+    K.boite(x-w/2-8, x+w/2+8, -9, 2, z0-10, z0, 'pierre'); K.boite(x-w/2-8, x+w/2+8, -8, 2, z0+h_, z0+h_+12, 'fer_noir'); [K.boite(x+s*w/2-5, x+s*w/2+5, -6, 2, z0, z0+h_, 'fer_noir') for s in (-1, 1)]
+    nc = max(3, int(w/45))
+    for i in range(nc):
+        u0 = x-w/2+i*w/nc
+        for j in range(3):
+            z = z0+j*h_/3
+            if g.random() < .08: K.boite(u0+1, u0+w/nc-1, -3.5, 1, z+1, z+h_/3-1, 'tole_rouillee'); continue
+            K.boite(u0+1, u0+w/nc-1, -2, 1, z+1, z+h_/3-1, ('lueur', float(g.uniform(.08, .3))), '-x+x')
+        if i: K.boite(u0-1.6, u0+1.6, -5, 1, z0, z0+h_, 'fer_noir', '-z')
+    [K.boite(x-w/2, x+w/2, -4.6, 1, z0+j*h_/3-1.4, z0+j*h_/3+1.4, 'fer_noir', '-x+x') for j in (1, 2)]
+for z, r, m, a, b in ((384, 9, 'laine_laitier', -1150, -500), (404, 5, 'cuivre', -1150, -505), (372, 4, 'fer_noir', -80, 150)):
+    K.cyl((a, -r-9, z), (b, -r-9, z), r, m, 8)
+    for u in np.arange(a+40, b, 150): K.boite(u-3, u+3, -2*r-12, 2, z-r-3, z+r+3, 'fer_noir')
+for u in (-870, -610): K.cyl((u, -18, 384), (u, -18, 300), 3, 'cuivre', 6); mk._vanne(K, (u, -18, 340), UZ, -UY, 4, 10)
+# tableau de cadence : ardoise émaillée, neuf jetons de laiton (un manque), deux manomètres et le tube acoustique
+K.boite(-84, 76, -7, 2, 150, 268, 'fonte'); K.boite(-76, 68, -9, -6, 158, 260, 'encre')
+for j in range(3):
+    for i in range(4):
+        u, z = -60+i*32, 176+j*30; K.cyl((u, -8, z+11), (u, -14, z+11), 1.4, 'acier', 5)
+        if (i, j) != (2, 1): K.boite(u-9, u+9, -13, -11, z-8, z+9, 'laiton_mat' if (i+j) % 3 else 'email_blanc')
+for u in (-52, 34): mk._manometre(K, (u, -11, 292), -UY, 13); K.cyl((u, -6, 292), (u, -6, 372), 1.8, 'cuivre', 6)
+K.tube([(100, -6, 0), (100, -6, 150), (100, -24, 162)], 4.5, 'laiton', 7); K.rev([(5, 0), (10, 9), (8, 10)], (100, -24, 162), V3((0, -1, .4)), 'laiton', 9, False)
+# gabarits de forge en fer découpé, chacun pendu à son clou ; la place vide garde sa silhouette de suie
+K.boite(-890, -630, -8, 2, 346, 354, 'fer_noir')
+for i, x in enumerate((-858, -808, -752, -702, -658)):
+    K.cyl((x, -4, 350), (x, -14, 350), 1.5, 'acier', 5)
+    if i == 2: K.prisme([(x+18*math.cos(t), 310+24*math.sin(t)) for t in np.linspace(0, 2*PI, 10)[:-1]], 3, 'trou', PXZ(0, 1)); continue
+    C = ([(-7, 40), (7, 40), (7, 8), (20, -6), (14, -22), (0, -10), (-14, -22), (-20, -6), (-7, 8)], [(-5, 40), (5, 40), (5, -2), (22, -6), (22, -20), (-5, -20)], None, [(-4, 40), (4, 40), (4, 10), (18, 0), (18, -20), (8, -22), (6, -6), (-6, -6), (-8, -22), (-18, -20), (-18, 0), (-4, 10)], [(-4, 40), (4, 40), (6, -18), (0, -30), (-6, -18)])[i]
+    K.prisme([(x+a, 306+b) for a, b in C], 3, 'tole_rouillee' if i % 2 else 'fer_noir', PXZ(0, -11))
+K.fin()
+# ---------------- mur de la venelle : échelle de la terrasse, conduite de condensat au ras du sol, câble sur porcelaine
+echelle(E2, 250, 0, 712, crinoline=True)
+K = Lot('Venelle_conduites', pan((D, 300, 0), (1, 0, 0)))
+K.cyl((-290, -13, 36), (290, -13, 36), 6, 'cuivre', 8); [K.boite(u-3, u+3, -20, -4, 28, 44, 'fer_noir') for u in (-250, -90, 90, 250)]; mk._vanne(K, (-40, -13, 36), UX, -UY, 6, 12)
+K.cyl((-290, -10, 186), (290, -10, 186), 2.2, 'fer_noir', 6); [K.rev([(3.6, -3), (3.6, 3)], (u, -10, 190), UZ, 'email_blanc', 6, False) for u in np.arange(-260, 280, 90)]
+K.boite(-60, 30, -9, -5, 110, 152, 'fonte'); K.boite(-50, 20, -11, -9, 118, 144, 'laiton_mat'); K.fin(); vapeur((1214, 262, 30), (1, 0, -.4), .5, .06, .8, 'goutte')
+compte('habillage fond et venelle')
+for i, (x, y, l_) in enumerate(((-1000, 110, 'b'), (-300, 110, 'a,c'), (400, 110, 'b,d'), (640, 110, 'c'), (-420, 600, 'b,f'), (-420, 960, 'e,g'), (96, 1000, 'f'), (980, 760, 'c'))): ancre('chemin', (x, y, 0), id='abcdefgh'[i], liens=l_)
 
 if os.environ.get('COMPTE'):
     bpy.context.view_layer.update(); W_ = [(o.name, [o.matrix_world@V3(c) for c in o.bound_box]) for o in bpy.context.scene.objects if o.type == 'MESH']

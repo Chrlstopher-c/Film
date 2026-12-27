@@ -10,7 +10,7 @@ BL, FN, FO, LA, LM = 'peinture_bleue', 'fer_noir', 'fonte', 'laiton', 'laiton_ma
 # ---------------------------------------------------------------- outils locaux
 # Le poste porte 1 700 pièces pour 110 000 triangles : en mode jeu, les petites pièces perdent les chanfreins qu'on ne voit pas à 50 cm.
 import base as B_, meca as M_
-JEU = R['mode'] == 'jeu'; EC = 1.75 if JEU else 1.; ORD = []; COLLES = []
+JEU = R['mode'] == 'jeu'; EC = 1.9 if JEU else 1.; ORD = []; COLLES = []
 def fin(t):                                   # finesse des cercles, zone par zone
     R['tol'] = t*EC*(1 if JEU else .12)
 _lies, _arr, _barre, _plaque, _boite = B_.lies, B_.arrondir, B_.barre, B_.plaque, B_.boite
@@ -140,6 +140,9 @@ plaque('Voile_flanc', [arrondir([(70, 186), (-3, 186), (-3, 160), (8, 166), (58,
 for a, b in (((79, 1, 22), (79, 66, 98)), ((79, 66, 22), (79, 1, 98))): barre('Croix', a, b, 1., FN, n=8)
 bx('Lisse_cage', (77.6, 80), (0, 66), (98, 101), FO, .4); tour('Noeud_croix', [(3, -.6), (3, .6), (0, .8)], repere((79.2, 33.5, 60), UX), LA)
 rl((36, -4.3, 183), (77, -4.3, 183), -UY); rl((80.1, 2, 183), (80.1, 66, 183), UX, 6)
+# fond calme derrière le bras : une seule tôle de zinc, pour que le bras de laiton se détache
+with colle():
+    bx('Fond_calme', (50.2, 77.4), (65.2, 66.4), (22, 158), 'zinc', .15); rl((52, 65.1, 25), (76, 65.1, 25), -UY, 8, .55, 'acier'); rl((52, 65.1, 155), (76, 65.1, 155), -UY, 8, .55, 'acier')
 # --- corniche et linteau
 cor = [(0, 0), (4.6, 0), (4.6, 1.2), (3.4, 1.8), (3.2, 3.2), (1.6, 4.4), (1.6, 5.4), (0, 5.4)]
 balayage('Corniche', [(-80, 71, 185.6), (-80, FL, 185.6), (80, FL, 185.6), (80, 71, 185.6)], cor, LM)
@@ -271,14 +274,14 @@ with pris(TO):
     barre('Pivot_tourelle', S-UZ*7, S+UZ*7, 2.4, 'acier'); boite('Noix', (S.x, S.y, S.z), (4.6, 7, 9), FO, .8); tourillon(S, UX, 4.6, 12.6, LM, 6)
 BH = pivot('bielle_haute', S, TO, UX)
 with pris(BH):
-    for x in (-4.4, 4.4): longeron(S, K, UX, 5., 4.4, 1.1, x, FN, 2)
+    for x in (-4.4, 4.4): longeron(S, K, UX, 6.4, 5.6, 1.4, x, LM, 2)
     barre('Tube_vapeur', S+UX*6.4, K+UX*6.4, 1., 'cuivre'); [tour('Boite_joint', arrondir([(2.7, -1.4), (2.7, 1.2), (1.9, 1.7), (1.9, 2.6), (0, 2.6)], .2), repere(c+UX*6.4, UX), 'bronze') for c in (S, K)]
     [vis(c+UX*8.2+V3((0, a, b)), UX, .4) for c in (S, K) for a, b in ((-2.2, 0), (2.2, 0))]
     d = (K-S).normalized(); tz = (S.z-62)/-d.z; c = S+d*tz; boite('Trait_de_craie', (0, 0, 0), (.12, 4., .55), 'email_blanc', .02, Matrix.Translation((S.x-4.96, c.y, 62))@Matrix.Rotation(math.radians(3), 4, 'X'))
     m = S.lerp(K, .5); bx('Entretoise', (S.x-4.4, S.x+4.4), (m.y-1.2, m.y+1.2), (m.z-1.2, m.z+1.2), FN, .3)
 BB = pivot('bielle_basse', K, BH, UX)
 with pris(BB):
-    tourillon(K, UX, 4.2, 7.6, LM, 6); u = (W-K).normalized(); barre('Fut_bielle', K+u*3, W-u*3, 2.3, FN); [tour('Bague_bielle', arrondir([(2.2, -1), (3, -1), (3, 1), (2.2, 1)], .2), repere(K+u*t, u), LA) for t in (6, 21, 35)]
+    tourillon(K, UX, 4.2, 7.6, LM, 6); u = (W-K).normalized(); barre('Fut_bielle', K+u*3, W-u*3, 3., LM); [tour('Bague_bielle', arrondir([(2.9, -1), (3.8, -1), (3.8, 1), (2.9, 1)], .2), repere(K+u*t, u), LA) for t in (6, 21, 35)]
     n_ = u.cross(UX).normalized(); conduite([K+UX*4.6-u*0, K+UX*4.6+u*8, K+UX*3.4+u*12, W+UX*3.4-u*9, W+UX*3.6-u*0], .8, 'cuivre', coude=2)
     cq = K+u*24+n_*(-2.2 if n_.y > 0 else 2.2); ny = n_ if n_.y < 0 else -n_
     boite('Butee_genou', K+u*4.4-ny*3.4, (3.6, 2.4, 2.4), 'acier', .3); barre('Levier_rouge', K+u*4, K+u*4+ny*9, .6, 'acier'); tour('Pommeau', arrondir([(0, 0), (1.3, .2), (1.5, 1.6), (.9, 2.8), (0, 3)], .3), repere(K+u*4+ny*8.6, ny), 'peinture_rouge')
@@ -321,8 +324,8 @@ for s in (-1, 1):
     p = pivot('corne_d' if s > 0 else 'corne_g', (xr, yr-2, 150)); CO.append((p, s))
     with pris(p):
         boite('Coulant', (xr, yr-1.6, 150), (6.4, 3.6, 12), FO, .6); barre('Vis_blocage', (xr+s*2.5, yr-1.6, 153), (xr+s*6.4, yr-1.6, 153), .6, 'acier'); tour('Bouton', arrondir([(0, 0), (1.3, 0), (1.3, 1.2), (0, 1.4)], .2), repere((xr+s*6.2, yr-1.6, 153), UX*s), LA)
-        x1 = s*27; q = [(xr, yr-2, 150), (xr+s*3.4, -13, 151), (xr+s*3, -25, 151.5), (s*31, -36, 150), (s*27, -42, 148)]; tuyau('Corne', q, 2.2, FN, rayons=[1.2, 1.1, 1, .85, .6]); tour('Boule', arrondir([(0, -1.6), (1.2, -1.2), (1.7, 0), (1.2, 1.2), (0, 1.6)], .3), repere(q[-1], UY), LA)
-        G = Matrix.Translation((s*29.6, -27, 150)); boite('Dos_patin', (s*1.6, 0, 0), (1.2, 15, 15), 'bronze', .3, G); [barre('Tige_patin', G@V3((s*1.6, y, 0)), G@V3((s*5.6, y, .8)), .8, 'acier') for y in (-3.5, 3.5)]
+        x1 = s*27; q = [(xr, yr-2, 150), (xr+s*3.4, -13, 151), (xr+s*3, -25, 151.5), (s*31, -36, 150), (s*27, -42, 148)]; tuyau('Corne', q, 2.6, LM, rayons=[1.25, 1.15, 1.05, .9, .7]); tour('Boule', arrondir([(0, -1.6), (1.2, -1.2), (1.7, 0), (1.2, 1.2), (0, 1.6)], .3), repere(q[-1], UY), LA)
+        G = Matrix.Translation((s*29.6, -27, 150)); boite('Dos_patin', (s*1.6, 0, 0), (1.6, 17.5, 17.5), LA, .5, G); [barre('Tige_patin', G@V3((s*1.6, y, 0)), G@V3((s*5.6, y, .8)), .8, 'acier') for y in (-3.5, 3.5)]
         P, N, T = surface(lambda u, v: np.stack([-s*(1.9*np.sin(np.pi*v)*np.maximum(.35, 1)+.0)*np.ones_like(u)-s*0+s*1.2*(1-v)*0, 7.6*np.cos(2*np.pi*u)*np.sqrt(np.clip(1-(v*0), 0, 1))*np.minimum(1, 1), 7.6*np.sin(2*np.pi*u)], 1), 40, 24) if 0 else (None,)*3
         for i, (h, w_) in enumerate(((0, 13.6), (1.3, 12.6), (2.3, 9.6))): boite('Mailles', (-s*(h*.75), 0, 0), (2.4, w_, w_+.6), 'mailles', .9, G)
         rivets([G@V3((s*-.2, y, z)) for y in (-6.9, 6.9) for z in (-6, 0, 6)], [V3((-s, 0, 0))]*6, .5)
@@ -387,25 +390,45 @@ for y in (3, 65): bx('Semelle_chevalet', (-22, 22), (y-3, y+3), (210.4, 213.8), 
 
 # ================================================================ 8. L'OEIL DE LINTEAU
 fin(.02); PO_ = V3((0, 1., 240)); OE = pivot('oeil', PO_, None, -UY); d0 = -UY
-tour('Rotule_socle', arrondir([(0, -1), (6.4, -1), (6.4, 1), (5.6, 2), (4.6, 3)], .3), repere((0, 2.4, 240), -UY), LM); couronne_vis(repere((0, 2.4, 240), -UY), 5.6, 6, .4, 1.4)
+KO = 1.55; SKO = Matrix.Scale(KO, 4)                 # l'oeil doit se lire de la file : plus gros que le moyeu, sombre sur une orbite peinte
+with colle():
+    tour('Orbite_oeil', arrondir([(0, -2.6), (14.6, -2.6), (15.4, -1.8), (15.4, -.4), (13.2, .2), (12.2, -.6), (0, -.6)], .2), repere((0, 3.6, 240), -UY), BL, 24)
+    couronne_vis(repere((0, 3.6, 240), -UY), 14.2, 10, .55, -.1, tete='fendue')
+tour('Rotule_socle', arrondir([(0, -1), (6.4, -1), (6.4, 1), (5.6, 2), (4.6, 3)], .3), repere((0, 2.4, 240), -UY)@SKO, LM); couronne_vis(repere((0, 2.4, 240), -UY), 5.6*KO, 6, .45, 1.4*KO)
 with pris(OE):
-    F = repere(PO_, -UY); tour('Rotule', [(4.6*math.sin(t), 4.6*math.cos(t)) for t in np.linspace(math.pi*.72, .3, 7)], F, 'acier_poli')
-    tour('Tube_oeil', arrondir([(0, 2.6), (4.8, 2.6), (5.2, 3), (5.2, 5.4), (6.2, 6), (6.2, 8.2), (5.7, 8.8), (5.7, 13), (7.4, 13.8), (7.9, 14.4), (7.9, 16.6), (7.3, 17.2), (6.2, 17.2), (5.9, 16.4), (5.2, 13.6), (4.4, 12.4), (0, 12.4)], .22), F, LA)
+    F = repere(PO_, -UY)@SKO; tour('Rotule', [(4.6*math.sin(t), 4.6*math.cos(t)) for t in np.linspace(math.pi*.72, .3, 7)], F, 'acier_poli')
+    tour('Tube_oeil', arrondir([(0, 2.6), (4.8, 2.6), (5.2, 3), (5.2, 5.4), (6.2, 6), (6.2, 8.2), (5.7, 8.8), (5.7, 13), (7.4, 13.8), (7.9, 14.4), (7.9, 16.6), (7.3, 17.2), (6.2, 17.2), (5.9, 16.4), (5.2, 13.6), (4.4, 12.4), (0, 12.4)], .22), F, FN)
+    tour('Ourlet_oeil', arrondir([(7.6, 15.6), (8.5, 15.8), (8.5, 17), (7.2, 17.5)], .2), F, LA)
     tour('Molette_oeil', [(6.2, 6.4), (6.75, 6.6), (6.75, 7.8), (6.2, 8)], F, LM, mod=lambda a, k: .16*np.sign(np.sin(a*18)))
-    couronne_vis(F, 6.9, 8, .3, 17., tete='fendue')
+    couronne_vis(repere(PO_, -UY), 6.9*KO, 8, .4, 17.*KO, tete='fendue')
     for i in range(9):                    # iris à neuf lames
         a = i*2*math.pi/9; z = 13.05+.1*(i % 3); P = [(2.15*math.cos(a), 2.15*math.sin(a)), (2.15*math.cos(a+.75), 2.15*math.sin(a+.75)), (5.3*math.cos(a+1.15), 5.3*math.sin(a+1.15)), (5.4*math.cos(a+.7), 5.4*math.sin(a+.7)), (5.3*math.cos(a+.25), 5.3*math.sin(a+.25))]
         maillage('Lame_iris', [(x, y, z+(.18 if k < 2 else 0)) for k, (x, y) in enumerate(P)], [[0, 1, 2, 3, 4]], ('acier', FO, LM)[i % 3], lisse=15).matrix_world = F
-    tour('Couronne_iris', arrondir([(2.5, 13.1), (2.6, 13.6), (2.1, 13.7), (1.9, 13)], .08), F, LA); o = tour('Feu_oeil', [(2.7, 12.3), (1.7, 13.05), (0, 13.2)], F, 'lampe'); o['intensite'] = .55; tour('Selenium', [(.62, 13.15), (.5, 13.5), (0, 13.55)], F, 'encre')
+    tour('Couronne_iris', arrondir([(2.5, 13.1), (2.6, 13.6), (2.1, 13.7), (1.9, 13)], .08), F, LA); o = tour('Feu_oeil', [(3.6, 12.3), (2.3, 13.1), (0, 13.3)], F, 'lampe'); o['intensite'] = 1.5; tour('Selenium', [(.62, 13.0), (.5, 13.5), (0, 13.55)], F, 'encre')
     tour('Lentille', [(6.*math.sin(t), 14.3+2.3*math.cos(t)) for t in np.linspace(1.5, 0, 6)], F, 'verre')
     for i, x in enumerate((-1, 1)): conduite([F@V3((x*2.4, 4.4, 5)), F@V3((x*2.6, 7.2, 2.5)), F@V3((x*3, 7, -1.6))], .32, 'cuivre')
     lampe(F@V3((0, 0, 20)), 14, portee=3., d=(0, -1, -.2), angle=110); ancre('regard', F@V3((0, 0, 17)), -UY)
-VI = pivot('visiere', PO_-UY*13, OE, UX)
+VI = pivot('visiere', PO_-UY*13*KO, OE, UX)
 with pris(VI):          # visière cabossée, essuyée en demi-lune
     n = 15; V = []
     for r_, y in ((8.1, -11.5), (8.35, -15), (8.7, -19.5), (8.9, -22.), (8.65, -22.), (8.4, -19.5), (8.1, -15), (7.95, -11.5)):
-        for k in range(n): a = math.radians(-14+208*k/(n-1)); b = .55*math.exp(-((a-2.1)/.28)**2)*(1 if y < -14 else .2); V.append(((r_-b)*math.cos(a), y+(0 if abs(y) < 20 else 2.4*(1-math.sin(max(0, min(math.pi, a))))), 240+(r_-b)*math.sin(a)))
-    maillage('Visiere', V, [[i*n+k, i*n+k+1, ((i+1) % 8)*n+k+1, ((i+1) % 8)*n+k] for i in range(8) for k in range(n-1)]+[[i*n for i in range(8)], [i*n+n-1 for i in range(7, -1, -1)]], FN); [tour('Axe_visiere', arrondir([(0, -.6), (1.3, -.6), (1.3, .5), (0, .8)], .15), repere((s*8.2, -12.6, 240-1), UX*s), LA) for s in (-1, 1)]
+        for k in range(n): a = math.radians(-14+208*k/(n-1)); b = .55*math.exp(-((a-2.1)/.28)**2)*(1 if y < -14 else .2); V.append(tuple(PO_+(V3(((r_-b)*math.cos(a), y+(0 if abs(y) < 20 else 2.4*(1-math.sin(max(0, min(math.pi, a))))), 240+(r_-b)*math.sin(a)))-PO_)*KO))
+    maillage('Visiere', V, [[i*n+k, i*n+k+1, ((i+1) % 8)*n+k+1, ((i+1) % 8)*n+k] for i in range(8) for k in range(n-1)]+[[i*n for i in range(8)], [i*n+n-1 for i in range(7, -1, -1)]], FN); [tour('Axe_visiere', arrondir([(0, -.6), (1.3, -.6), (1.3, .5), (0, .8)], .15), repere(PO_+V3((s*8.2, -13.6, -1))*KO, UX*s), LA) for s in (-1, 1)]
+
+# ================================================================ 8b. BARILLET DU POSTIER
+# Le rochet du surpresseur arme le ressort : la grande roue tourne lentement, le pignon de 14 et la roue de 24 la suivent.
+fin(.06); FB0 = face(-6.4, 63, 209); w0 = .03
+roue('Roue_barillet', .4, 72, 2., FB0, LA, tours=w0, bras=5, trou=2., moyeu=4.6, jante=11.2)
+FB1, pb1 = engrener(FB0, .4, 72, 14, math.radians(76), 0); roue('Pignon_barillet', .4, 14, 2.4, FB1@Matrix.Rotation(pb1, 4, 'Z'), 'acier', tours=-w0*72/14, trou=.8)
+FB2, pb2 = engrener(FB1, .4, 14, 30, math.radians(122), pb1); roue('Roue_renvoi', .4, 30, 1.8, FB2@Matrix.Rotation(pb2, 4, 'Z'), LM, tours=w0*72/30, bras=4, trou=.9)
+for Fb, ra in ((FB0, 2.6), (FB1, 1.1), (FB2, 1.4)):
+    c = Fb.translation; barre('Arbre_barillet', c-UY*2.6, V3((c.x, 1.5, c.z)), .8, 'acier_poli'); tour('Chapeau_arbre', arrondir([(0, 0), (ra, 0), (ra*.9, 1.2), (0, 1.5)], .2), face(c.y-1.4, c.x, c.z), 'bronze', 12); vis((c.x, c.y-2.8, c.z), -UY, ra*.35)
+c0, c1, c2 = FB0.translation, FB1.translation, FB2.translation
+with colle():
+    plaque('Platine_barillet', [arrondir([(54, 190), (72, 190), (74, 209), (72.4, 229), (62, 236), (55, 234), (56, 222), (52, 209)], 2, 2, True)], 1.6, face(1.8), FO, .4)
+    for x, z in ((56, 193), (70, 193), (70.6, 224), (57.6, 231)): vis((x, 1., z), -UY, .8)
+tour('Tambour_ressort', arrondir([(0, -1), (8.4, -1), (8.4, 3.6), (7.6, 4.4), (0, 4.4)], .3), face(-2.6, 63, 209), FN, 24)
+tuyau('Spirale', [FB0@V3(((2.4+i*.085)*math.cos(i*.42), (2.4+i*.085)*math.sin(i*.42), 1.5)) for i in range(48)], .34, 'acier', n=3)
 
 # ================================================================ 9. LAMPE HAUTE ET INDEX
 fin(.06); P = coudes([(0, 66, 214), (0, 66, 316), (0, 20, 322), (0, -34, 322), (0, -34, 312)], 16); tuyau('Col_lampe', P, 1.6, FO, lisse=False); tour('Pied_col', arrondir([(1.6, 0), (4, 0), (4, 2), (2.4, 4), (1.6, 7)], .4), repere((0, 66, 213), UZ), LM); bx('Collier_col', (-3, 3), (62, 68.4), (243, 246), LM, .4)
@@ -451,10 +474,26 @@ with pris(MR):
     rivets([F@V3((*(bord(t)*.955), 1.)) for t in np.arange(14)*2*math.pi/14+.2], [nm]*14, .4)
     with colle():
         plaque('Glace', [[(x*.96, (y-.4)*.94+.4) for x, y in arc]], .5, F@Matrix.Translation((0, 0, .1)), 'acier_poli', .05)
-        # le visage dans la glace : l'image de l'oeil, posée où l'optique la place pour le client
-        G = F@Matrix.Translation((3.5, 2.4, .37)); tour('Reflet_visiere', [(4.6, 0), (3.4, .02)], G, FN, 18); tour('Reflet_tube', [(3.9, .03), (2.7, .05)], G, LA, 18); tour('Reflet_iris', [(2.7, .06), (1.1, .08)], G, 'acier', 18); o = tour('Reflet_pupille', [(.3, .12), (0, .13)], G, 'encre', 8)
+        # le visage dans la glace : ce que le client, de dos, voit de Mathurine. La roue de fourreaux en couronne, l'oeil sous sa visière,
+        # et les deux jalousies du linteau qui font la bouche. Images plates posées sur le tain, chacune à son étage de 0,3 mm.
+        G = F@Matrix.Translation((0, 3.0, .37))
+        def img(pts, z, m): maillage('Reflet', [(x, y, z) for x, y in pts], [list(range(len(pts)))], m).matrix_world = G
+        def anneau(r0, r1, z, m, a0=0., a1=2*math.pi, n=18):
+            for i in range(n):
+                u, v = a0+(a1-a0)*i/n, a0+(a1-a0)*(i+1)/n; img([(r0*math.cos(u), r0*math.sin(u)), (r1*math.cos(u), r1*math.sin(u)), (r1*math.cos(v), r1*math.sin(v)), (r0*math.cos(v), r0*math.sin(v))], z, m)
+        anneau(5.6, 6.9, .0, 'bronze')                                                   # flasque du tambour
+        for i in range(20):                                                              # fourreaux rayonnants
+            a = i*math.pi/10+.1; u = np.array((math.cos(a), math.sin(a))); w_ = np.array((-u[1], u[0])); R1 = 8.5+.7*(i % 3 == 0)
+            if u[1] > -.55: img([tuple(u*6.7-w_*.42), tuple(u*R1-w_*.55), tuple(u*R1+w_*.55), tuple(u*6.7+w_*.42)], .03, 'cuivre' if i % 3 else FN)
+        for i in range(4): a = i*math.pi/2+.79; img([(-.45*math.sin(a), .45*math.cos(a)), (5.7*math.cos(a)-.45*math.sin(a), 5.7*math.sin(a)+.45*math.cos(a)), (5.7*math.cos(a)+.45*math.sin(a), 5.7*math.sin(a)-.45*math.cos(a)), (.45*math.sin(a), -.45*math.cos(a))], .06, 'bronze')
+        tour('Reflet_tube', [(4.3, .09), (2.9, .11)], G, LA, 20); tour('Reflet_iris', [(2.9, .12), (1.35, .14)], G, FN, 20); o = tour('Reflet_pupille', [(.75, .2), (0, .21)], G, 'encre', 10)
+        anneau(3.6, 5.4, .17, FN, math.radians(8), math.radians(172), 14)                 # la visière : une paupière lourde
+        anneau(2.2, 2.6, .17, 'laiton', math.radians(200), math.radians(340), 8)          # la lèvre de l'oeil, en bas
+        for sx in (-1, 1):                                                               # jalousies : la bouche
+            img([(sx*1.0, -9.6), (sx*8.4, -9.6), (sx*8.4, -6.5), (sx*1.0, -6.5)][::sx], .0, FN)
+            for k in range(3): y = -9.2+k*.95; img([(sx*1.4, y), (sx*8.0, y), (sx*8.0, y+.5), (sx*1.4, y+.5)][::sx], .03, LA)
         maillage('Tain_pique', [(x, y, .37) for x, y in ((-14, -9), (-9, -9), (-10, -7.4), (-12, -6.6), (-13.4, -4.6), (-14, -4))], [list(range(6))], 'laiton_mat').matrix_world = F
-    o = tour('Reflet_feu', [(1.2, 0), (1.1, .09), (.32, .1)], G, 'lampe', 12); o['intensite'] = .5
+    o = tour('Reflet_feu', [(1.3, -.1), (1.15, .18), (.62, .19)], G, 'lampe', 14); o['intensite'] = .6
     tour('Rotule_miroir', [(1.9*math.sin(t), -1.9*math.cos(t)) for t in np.linspace(.01, math.pi-.01, 7)], repere(MI+UZ*11.8-UY*.8, UZ), 'acier_poli'); barre('Tige_miroir', MI+UZ*12.4-UY*.9, F@V3((0, 9, -1.2)), 1., LA)
     boite('Levier_miroir', MI+V3((.6, 1, 11.6)), (5.6, 1, 1), 'acier', .2); boite('Suie_du_bord', (0, 11.9, .3), (13, .9, 1.4), 'charbon', .3, F)
 tour('Cage_rotule', arrondir([(2.6, -2.4), (2.6, .6), (1.6, 1.4), (0, 1.4)], .3), repere((-37, -118.8, 220), UZ), LM)
@@ -537,7 +576,7 @@ def os_bras(a, b, r0, r1, m):
     for t in (.3, .68): plaque('Entretoise_bras', [rectangle(r0*1.9, r0*1.15, .5)], .7, base3(a.lerp(b, t), n, u), m, .12)
 hx = (A1-A0).cross(A2-A1).normalized()
 with pris(SB): tour('Rotule_epaule', [(3.4*math.sin(t), -3.4*math.cos(t)) for t in np.linspace(.02, math.pi-.02, 8)], repere(A0, UY), 'acier_poli'); os_bras(A0, A1, 2.9, 2.5, LM); tour('Collier_epaule', arrondir([(2.6, 1.6), (3.3, 2), (3.3, 3.6), (2, 4), (0, 4)], .2), repere(A0, A1-A0), LA)
-with pris(SA): tourillon(A1, hx, 2.6, 5.4, LM, 5); os_bras(A1, A2, 2.4, 1.8, LM); m_ = A1.lerp(A2, .5); u = (A2-A1).normalized(); tour('Manchette', arrondir([(2.5, 13), (2.8, 13.4), (2.6, 19.5), (2.2, 20), (1.6, 20)], .15), repere(A1, u), 'peinture_rouge'); tour('Tambour_cable', arrondir([(0, -1.2), (1.5, -1.2), (1.5, -.8), (1.1, -.7), (1.1, .7), (1.5, .8), (1.5, 1.2), (0, 1.2)], .1), repere(A1+u*6.6, hx), 'acier')
+with pris(SA): tourillon(A1, hx, 2.6, 5.4, LM, 5, gr=False); os_bras(A1, A2, 2.4, 1.8, LM); m_ = A1.lerp(A2, .5); u = (A2-A1).normalized(); tour('Manchette', arrondir([(2.5, 13), (2.8, 13.4), (2.6, 19.5), (2.2, 20), (1.6, 20)], .15), repere(A1, u), 'peinture_rouge'); tour('Tambour_cable', arrondir([(0, -1.2), (1.5, -1.2), (1.5, -.8), (1.1, -.7), (1.1, .7), (1.5, .8), (1.5, 1.2), (0, 1.2)], .1), repere(A1+u*6.6, hx), 'acier')
 DO = []
 with pris(SM):
     dm = (A3-A2).normalized(); xm = UX-dm*dm.x; xm.normalize(); zm = xm.cross(dm); Fm = Matrix.Translation(A2)@Matrix((xm, zm, dm)).transposed().to_4x4()      # z = vers les doigts, y = paume/dos
@@ -570,7 +609,7 @@ bx('Support_poignee', (36, 42), (-6, -3), (133.6, 138.4), FO, .4); barre('Cable_
 # manomètres du voile haut, plaques
 for x, v, m, t in ((46.4, 10, 16, 'VEINE'), (62, 19, 25, 'TAMPON')): cadran(face(-4.25, x, 173.6), 5.6, m, m*.8, v, 32, animer=(.012, 4)); pid((x, -4.35, 165.6), -UY, [(t, 1.7)], 9, 2.6, vs=False)
 conduite([(46.4, -3, 173.6), (46.4, 5, 173.6), (46.4, 5, 179), (74.4, 5, 179), (74.4, 5, 27), (74.4, 12, 27), (45, 12, 27), (40.6, 19, 27)], .5, 'cuivre', coude=2.5); conduite([(62, -3, 173.6), (62, 8.4, 173.6), (76.8, 8.4, 173.6), (76.8, 8.4, 24.6), (76.8, 20, 24.6), (53, 20, 27)], .5, 'cuivre', coude=2.5); [(boite('Bride_tube', (76, 4.6, z), (5, 1.4, 1.2), LM, .1), barre('Patte_tube', (76.6, 4.6, z), (77.6, 0, z), .5, FN)) for z in (52, 96, 140)]
-tour('Lampe_cage_socle', arrondir([(0, 0), (3, 0), (3, 1.6), (2, 2.4), (0, 2.4)], .2), repere((57, 30, 186), -UZ), LA); lampe_ampoule((57, 30, 183.8), -UZ, 2.4, cage=False, puissance=55, portee=3.5); [tuyau('Cage_lampe', [V3((57+a*2., 30+b*2., 183.4)), V3((57+a*3, 30+b*3, 179.6)), V3((57+a*1.6, 30+b*1.6, 176.8)), V3((57, 30, 176.2))], .16, FN, lisse=False, n=3) for a, b in ((1, 0), (-.5, .866), (-.5, -.866))]
+tour('Lampe_cage_socle', arrondir([(0, 0), (3, 0), (3, 1.6), (2, 2.4), (0, 2.4)], .2), repere((57, 30, 186), -UZ), LA); lampe_ampoule((57, 30, 183.8), -UZ, 2.4, cage=False, puissance=110, portee=3.5); [tuyau('Cage_lampe', [V3((57+a*2., 30+b*2., 183.4)), V3((57+a*3, 30+b*3, 179.6)), V3((57+a*1.6, 30+b*1.6, 176.8)), V3((57, 30, 176.2))], .16, FN, lisse=False, n=3) for a, b in ((1, 0), (-.5, .866), (-.5, -.866))]
 pid((0, -2.15, 203.4), -UY, [('MATHURINE', 2.5), ('COULÉE 62 · FIXÉE 91', 1.05)], 16.4, 6.4, 'email_blanc'); pid((0, -3.1, 183.6), -UY, [('PROPRIÉTÉ DE LA FONDERIE', 1.5)], 26, 2.6); pid((71.6, -4.4, 170), -UY, [('4 bar', 1.2), ('9 bar', 1.2), ('16 bar', 1.2)], 5.4, 7, vs=False) if 0 else None
 pid((0, -4.7, 110.6), -UY, [('RECULEZ JUSQU\'À LA BUTÉE', 1.35)], 25, 2.2, 'email_blanc', vs=False)
 pid((-57, -5.1, 156.9), -UY, [('COULÉE 62 · FIXÉE 91', 1.3)], 17, 2.2, vs=False) if 0 else None

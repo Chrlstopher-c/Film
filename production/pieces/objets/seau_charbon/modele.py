@@ -1,6 +1,6 @@
 """Seau à charbon de détail : tôle agrafée et rivée, bec verseur devant, poignée de bascule derrière, plein de houille.
 32 cm à la poignée de l'anse ; Ø 25 en haut, Ø 19 au fond, environ 8 L, soit les 5 kg vendus 1,5 th au détail (K-A09).
-Le prix est écrit chaque jour à la craie de métal sur un rectangle repeint en noir. Tare poinçonnée : 1,8 kg.
+Le prix est écrit chaque jour à la craie de métal sur un rectangle repeint en noir. Tare au pochoir : 1,8 kg.
 Énergie : le bras du porteur. Entretien : rustine rivée, oreille droite remplacée, boulonnée, avec une butée qui
 retient l'anse hors de la houille. Usures : bec frotté par la houille versée, poignée de porcelaine polie et ébréchée."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
@@ -100,14 +100,14 @@ traits('Craie_poids', mot('5 KG', .4, 8.8, 2.1, .22, .1, -.02), 'email_blanc', .
 traits('Craie_souligne', [[(-5.6, 10.45), (-1., 10.6), (5.4, 10.55)]], 'email_blanc', .2, .24, .08)
 # le prix de la veille, effacé à la main : poussière de craie restée dans la brosse
 traits('Craie_effacee', [[(-7.6, 15.4), (-5.4, 14.6), (-3.6, 15.2)], [(-7.2, 14.4), (-5.8, 14.0)], [(4.2, 8.3), (6.9, 8.9)]], 'laine_laitier', .14, .16, .12)
-# tare poinçonnée dans la bande du bas, sous l'ardoise
-traits('Tare', mot('TARE 1,8', -2.9, 3.7, 1.8, .22), 'acier', .1, .24)
+# tare au pochoir dans la bande du bas, sous l'ardoise : la bascule la retranche
+traits('Tare', mot('TARE 1,8', -2.7, 3.7, 1.9, .22), 'peinture_creme', .13, .28)
 
 # ---------------- plaque de rappel en laiton, rivée sur le flanc gauche
 def zz_pl(s): return (8.8, 13.4)
 plaquage('Plaque', lambda s: -1.95+.82*s, zz_pl, 'laiton_mat', .22, 6, 1)
 tc = -1.54
-traits('Grave_rendre', mot('A RENDRE', 0, 12.1, 1.35, .2)+mot('VIDE', 0, 9.95, 1.5, .24), 'encre', .34, .2, t0=tc, morde=False)
+traits('Grave_rendre', mot('A RENDRE', 0, 11.9, 1.35, .2)+[[(-4.15, 13.1), (-3.65, 12.78)]]+mot('VIDE', 0, 9.95, 1.5, .24), 'encre', .27, .2, t0=tc, morde=False)
 rivets([S(tc+s*.37, z, .2) for s in (1,-1) for z in (9.3, 12.9)], [S(tc+s*.37, z, 1)-S(tc+s*.37, z, 0) for s in (1,-1) for z in (9.3, 12.9)], .3, 'fer_noir')
 
 # ---------------- agrafure verticale rivée (à l'arrière gauche) et rustine rouillée
