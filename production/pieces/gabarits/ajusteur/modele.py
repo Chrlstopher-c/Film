@@ -6,7 +6,7 @@ Geste : il serre, lime et mesure en même temps sans se pencher ; le palpeur dit
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from export import exporter
 import meca, base, random
-demarrer('ajusteur', 'creature', tol=.19); rd = random.Random(3312)
+demarrer('ajusteur', 'creature', tol=.25); rd = random.Random(3312)
 T = Matrix.Translation; V = V3
 
 # ---------------- mode jeu : mille pièces dans 62 000 triangles. Vis fondues par métal, petits congés supprimés, dentures fines en trapèzes
@@ -97,18 +97,18 @@ with pris(bas):
         a_ = k*math.pi/4+.2; boite('Nervure_taille', (0,0,0), (1.6,1.4,9.4), 'fer_noir', .25, T(CB+V((11.1*math.cos(a_),11.1*math.sin(a_),60.4)))@Matrix.Rotation(a_, 4, 'Z'))
     couronne_vis(T(CB+V((0,0,69))), 9.5, 8, .6)
     # niveau à bulle sphérique et tubulaire, face au regard
-    disque('Niveau_boitier', (0,-13.0,49.4), -UY, [(0,-1.4), (2.6,-1.4), (2.6,.4), (2.1,.6), (2.0,.3)], 'laiton', 14)
-    disque('Niveau_bulle', (0,-13.0,49.4), -UY, [(2.35,.45), (.0,.8)], 'verre_ambre', 14); boule('Bulle', (.35,-13.6,49.7), .42, 'porcelaine', 8)
+    disque('Niveau_boitier', (0,-10.8,49.4), -UY, [(0,-1.4), (2.6,-1.4), (2.6,.4), (2.1,.6), (2.0,.3)], 'laiton', 14)
+    disque('Niveau_bulle', (0,-10.8,49.4), -UY, [(2.35,.45), (.0,.8)], 'verre_ambre', 14); boule('Bulle', (.35,-11.4,49.7), .42, 'porcelaine', 8)
     for x in (-5.6, 5.6): vis((x,-10.4,50), -UY, .5)
     for d in (DIRS[0], DIRS[1]): conduite([CB+V((0,0,55))+d*8, CB+V((0,0,46))+d*10, CB+V((0,0,44))+d*14], .65, 'cuivre')
     conduite([(0,8,58), (0,14,55), (0,16,48), (0,14,44)], .65, 'cuivre')
 
 with pris(bas):
-    roue('Couronne_taille', .5, 68, 2.6, T(V((CB.x, CB.y, 70.4))), 'laiton', 0, trou=6.8, bras=6)
+    roue('Couronne_taille', .4, 85, 2.6, T(V((CB.x, CB.y, 70.4))), 'laiton', 0, trou=6.8, bras=6)
     for a_d in (-58, -122):
-        a_ = math.radians(a_d); q_ = CB+V((math.cos(a_)*20.5, math.sin(a_)*20.5, 70.4))
-        roue('Pignon_taille', .5, 14, 3.0, T(q_)@Matrix.Rotation(a_+math.pi+math.pi/14, 4, 'Z'), 'acier', 0, trou=.7)
-        barre('Axe_pignon_taille', (q_.x, q_.y, 65.6), (q_.x, q_.y, 73.0), .75, 'acier_poli', n=8); vis(q_+V((0,0,2.6)), UZ, .9)
+        a_ = math.radians(a_d); q_ = CB+V((math.cos(a_)*19.8, math.sin(a_)*19.8, 70.4))
+        roue('Pignon_taille', .4, 14, 3.0, T(q_)@Matrix.Rotation(a_+math.pi+math.pi/14, 4, 'Z'), 'acier', 0, trou=.7)
+        barre('Axe_pignon_taille', (q_.x, q_.y, 65.6), (q_.x, q_.y, 73.0), .75, 'acier_poli', n=8); vis(q_+V((0,0,2.5)), UZ, .65)
         boite('Palier_pignon_taille', (0,0,0), (10, 3.2, 1.8), 'fonte', .5, T(CB+V((math.cos(a_)*16.4, math.sin(a_)*16.4, 66.6)))@Matrix.Rotation(a_, 4, 'Z'))
 
 # =============================== JAMBES ET PIEDS
@@ -145,7 +145,7 @@ for i, d in enumerate(DIRS):
         tour('Vis_calage', [(.7,2.0)]+[(.9 if k % 2 else .66, 3+k*.45) for k in range(13)]+[(.6,9.2), (0,9.2)], T(q), 'acier_poli', 8)
         tour('Moletage', arrondir([(.8,3.4), (2.1,3.4), (2.1,4.6), (.8,4.6)], .15), T(q), 'laiton', 16, mod=lambda a, k: .12*np.cos(a*16))
         boite('Tete_vis', (q.x, q.y, 9.6), (1.7,1.7,1.4), 'fer_noir', .5)
-        rivets([V((A.x+5.9*math.cos(a), A.y+5.9*math.sin(a), 2.7)) for a in np.arange(5)*1.2566+i], [UZ]*5, .45, 'bronze')
+        rivets([V((A.x+5.9*math.cos(a), A.y+5.9*math.sin(a), 3.5)) for a in np.arange(5)*1.2566+i], [UZ]*5, .45, 'bronze')
         if i == 2: boite('Cale_cuivre', (A.x+4.0, A.y+5.6, .25), (5.2, 4.0, .5), 'cuivre', .1)
     pa = K.lerp(H, .25)+V((0,0,6)); pb = K.lerp(A, .42)+d*-2.6
     with pris(cu): boite('Patte_verin_h', tuple((pa+H.lerp(K,.3))/2), (1.6,1.6,4.6), 'fer_noir', .2)
@@ -356,7 +356,7 @@ with pris(tbr):
             o_ = G@V((0,0,L-.2))
             for q in range(5): b = q*1.33+.4; barre('Etoile', o_, G@V((r*.68*math.cos(b), r*.68*math.sin(b), L-.52)), .05, 'porcelaine', 0, 4)
         if g == 8:                         # l'oeil ouvert : la mosaïque luit derrière le verre
-            tour('Iris', [(r*.62,L-.16), (1e-3,L-.1)], G, 'lueur', 12); tour('Pupille', [(r*.2,L-.06), (1e-3,L-.02)], G, 'trou', 8)
+            tour('Iris', [(r*.7,L-.58), (r*.4,L-.29), (1e-3,L-.19)], G, 'lueur', 12); tour('Pupille', [(r*.2,L-.23), (1e-3,L-.16)], G, 'trou', 8)
 # trois loupes sur un même axe au flanc : une abaissée devant l'oeil, deux relevées
 LH = P(8.4, .4, -3.0)
 loupe = pivot('loupe', LH, tete, Rh@UX)

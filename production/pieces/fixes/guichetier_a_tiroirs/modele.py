@@ -14,7 +14,7 @@ import meca as M_, base as B_, anim as A_
 def vis(p, n, r=.3, mat='acier', tete='carree', rondelle=True):
     # tête bombée à six pans
     F_ = repere(p, n, (p[0]*7+p[2]*13) % 3.1)
-    V = [F_@V3((r*1.2*math.cos(t), r*1.2*math.sin(t), -r*.5)) for t in np.arange(6)*math.pi/3]+[F_@V3((0, 0, r*.8))]
+    V = [F_@V3((r*1.2*math.cos(t), r*1.2*math.sin(t), -r*1.2)) for t in np.arange(6)*math.pi/3]+[F_@V3((0, 0, r*.8))]
     maillage('Vis', [tuple(q) for q in V], [(j, (j+1) % 6, 6) for j in range(6)], mat, lisse=50.)
 M_.vis = vis
 _dev0 = M_._developpante
@@ -118,7 +118,7 @@ def tiroir(c, r, out=0.):
     mh = BZ if bas else (AP if r in (2, 3) else (LA if r != 5 else LM))
     hz = z-2.6
     tuyau('Poignee', [V3(q) for q in ((x-7, y-1.3, hz), (x-7, y-4.4, hz), (x-5.8, y-5.6, hz), (x+5.8, y-5.6, hz), (x+7, y-4.4, hz), (x+7, y-1.3, hz))], 1.15, mh, lisse=False, n=6)
-    for s in (-1, 1): tour('Rosace', [(2.1, 0), (1.7, .9), (0, 1)], repere((x+s*7, y-1.2, hz), FV), mh, 6)
+    for s in (-1, 1): tour('Rosace', [(2.1, 0), (0, 1.2)], repere((x+s*7, y-1.2, hz), FV), mh, 6)
     # porte-étiquette et numéro
     num = c*6+(5-r)+1
     boite('Etiquette', (x, y-1.6, z+2.6), (13, .7, 5.0), 'email_blanc' if not bas else 'fer_blanc', .15)
@@ -175,7 +175,7 @@ for x in (-32, -16): v((x, -31.5, 148.2), .5); v((x, -31.5, 160.8), .5)
 # barres de cuivre à 110 V sur porcelaine
 for z in (206.5, 212):
     cyl('Barre_cuivre', (-64, -38, z), (64, -38, z), 1.1, CU, 8)
-    for x in (-61, -2, 61): tour('Isolateur', [(0, 0), (2.2, 0), (2.2, 2), (1.2, 3), (2.0, 4.4), (1.4, 8), (0, 8.4)], repere((x, -29.5, z), FV), 'porcelaine', 10)
+    for x in (-61, -2, 61): tour('Isolateur', [(0, 0), (2.2, 0), (2.2, 2), (1.2, 3), (2.0, 4.4), (1.4, 8), (0, 8.4)], repere((x, -29.5, z), FV), 'porcelaine', 8)
 
 # ================================================================ crémaillère et rail
 M_C, ZR, YR = .8, 186.0, -51.0
@@ -211,12 +211,12 @@ def chariot(nom, s, xc):
         pl('Joue_arriere', [(xc-9, 172), (xc+9, 172), (xc+9, 190), (xc+5, 212), (xc-5, 212), (xc-9, 190)], 1.2, -46.6, FO)
         for x, z in ((-7.5, 186), (7.5, 186), (-5, 209), (5, 209)): v((xc+x, -58.2, z), .9, AC)
         for x in (-5.4, 5.4):
-            tour('Galet', arrondir([(0, -3), (2.9, -3), (3.4, -2), (3.4, 2), (2.9, 3), (0, 3)], .4), repere((xc+x, YR, 174.8), UY), BZ, 14)
+            tour('Galet', arrondir([(0, -3), (2.9, -3), (3.4, -2), (3.4, 2), (2.9, 3), (0, 3)], .4), repere((xc+x, YR, 174.8), UY), BZ, 10)
             cyl('Axe_galet', (xc+x, -58.6, 174.8), (xc+x, -46, 174.8), .9, AP, 8)
         boite('Entretoise_basse', (xc, -51.8, 171), (16, 11, 2.6), FO, .5)
         # moteur à collecteur derrière la roue menante, frotteurs sur les barres
         zm = zc+12.0
-        tour('Moteur', arrondir([(0, 0), (4.6, 0), (5.0, 1), (5.0, 2.2), (4.2, 2.6), (4.2, 3.4), (5.0, 3.8), (5.0, 7), (3.0, 8), (0, 8)], .3), repere((xc, -46.6, zm), UY), FN, 14)
+        tour('Moteur', arrondir([(0, 0), (4.6, 0), (5.0, 1), (5.0, 2.2), (4.2, 2.6), (4.2, 3.4), (5.0, 3.8), (5.0, 7), (3.0, 8), (0, 8)], .3), repere((xc, -46.6, zm), UY), FN, 10)
         cyl('Arbre_moteur', (xc, -57.6, zm), (xc, -45, zm), 1.0, AP, 8); cyl('Arbre_pignon', (xc, -59, zc), (xc, -46, zc), 1.4, AP, 8)
         boite('Porte_frotteur', (xc+s*4, -41, 209), (2.4, 9, 9), 'porcelaine', .5)
         for z in (206.5, 212): boite('Frotteur', (xc+s*4, -38.2, z), (3.2, 3.6, 2.6), 'charbon', .4)
@@ -295,7 +295,7 @@ T1 = MB+DM*7
 tuyau('Tube_60', [T1, V3((-63, -54, 176)), V3((-68, -52.5, 190)), V3((-68, -52.5, 204))], 3.2, LM, n=12)
 tuyau('Tube_montant', coudes([(-68, -52.5, 204), (-68, -52.5, 281), (-68, -46, 283), (-60, -30, 283), (-60, -1, 283)], 7), 3.2, LM, lisse=False, n=12)
 for z in (206, 240, 268):
-    tour('Collier_tube', arrondir([(3.2, -1.4), (4.6, -1.4), (4.6, 1.4), (3.2, 1.4)], .3), repere((-68, -52.5, z), UZ), FO, 14); boite('Patte_tube', (-68, -49, z), (3, 5, 2.4), FO, .4)
+    tour('Collier_tube', arrondir([(3.2, -1.4), (4.6, -1.4), (4.6, 1.4), (3.2, 1.4)], .3), repere((-68, -52.5, z), UZ), FO, 10); boite('Patte_tube', (-68, -49, z), (3, 5, 2.4), FO, .4)
     v((-68, -57.3, z), .7)
 tour('Manchon_refait', arrondir([(3.2, -5), (4.0, -4.4), (4.0, 4.4), (3.2, 5)], .4), repere((-68, -52.5, 222), UZ), CU, 14)
 boite('Support_bouche', (-59, -51, 165), (13, 10, 5), FO, 1.0); boite('Potence_bouche', (-63, -46, 165), (6, 6, 9), FO, 1.0)
@@ -318,7 +318,7 @@ with pris(Tim):
     boite('Semelle_timbre', (TB.x, TB.y, 135.4), (11, 7, 2.0), AC, .3)
     for i in range(4):
         x = TB.x-3.9+i*2.6
-        tour('Molette', arrondir([(0, -1.0), (3.2, -1.0), (3.6, -.5), (3.6, .5), (3.2, 1.0), (0, 1.0)], .2), repere((x, TB.y, 139.4), UX), LA if i % 2 else LM, 16)
+        tour('Molette', arrondir([(0, -1.0), (3.2, -1.0), (3.6, -.5), (3.6, .5), (3.2, 1.0), (0, 1.0)], .2), repere((x, TB.y, 139.4), UX), LA if i % 2 else LM, 12)
         texte('0417'[i] if False else '5620'[i], base3((x, TB.y-3.54, 139.4), UX, FV), 2.0)
     cyl('Axe_molettes', (TB.x-7, TB.y, 139.4), (TB.x+7, TB.y, 139.4), .8, AP, 8)
     for s in (-1, 1): boite('Chape_timbre', (TB.x+s*5.8, TB.y, 139.4), (1.0, 3, 9), FO, .3)
@@ -421,9 +421,9 @@ cadran(repere((56, -46.2, 254), FV), 5.4, 40, 30, 22, 20, animer=(.02, 2.0))
 axc, _w = train('Compteur_file', F(33, -52.4, 268), [(.8, 12, 36, math.radians(24))], .12, (LA, LA, LA), ep=2.8)
 G_ = axc[1].translation
 for p in (axc[0].translation, G_):
-    cyl('Arbre_compteur', (p.x, -57, p.z), (p.x, -44, p.z), 1.3, AP, 8)
+    cyl('Arbre_compteur', (p.x, -56, p.z), (p.x, -44, p.z), 1.75, AP, 8)
     tour('Palier_compteur', [(3.0, 0), (3.0, 1.6), (1.8, 2.6), (1.8, 5.0), (0, 5.0)], repere((p.x, -45, p.z), FV), BZ, 10)
-    tour('Ecrou_compteur', [(2.6, 0), (2.6, 1.4), (1.0, 2.4), (0, 2.4)], repere((p.x, -54.4, p.z), FV), FN, 6)
+    tour('Ecrou_compteur', [(2.6, 0), (2.6, 1.4), (1.0, 2.4), (0, 2.4)], repere((p.x, -53.6, p.z), FV), FN, 6)
 pl('Col_compteur', [(29, 262), (38, 262), (G_.x+5, G_.z-2), (G_.x+2, G_.z+4), (G_.x-5, G_.z+2), (30, 273)], 2.0, -44.6, FN, [cercle(40, 270, 2.2)], .3)
 boite('Renvoi_angle', (33, -46.5, 265), (8, 6, 12), FO, 1.2); cyl('Arbre_renvoi', (33, -46.5, 250), (33, -46.5, 262), 1.2, AP, 8)
 # en haut à gauche : barillet de 30 h, carré de 9, cliquet
@@ -431,7 +431,7 @@ BL = V3((-44, -46, 240))
 pl('Platine_barillet', R4(-62, -27, 219.5, 262), 1.6, -45.6, FN, [cercle(-57, 256, 2)], .3)
 tour('Barillet', arrondir([(0, 0), (14, 0), (14, 7), (13, 8), (9, 8), (8.4, 9), (0, 9)], .7), repere(BL, FV), LM, 30)
 couronne_vis(repere(BL, FV), 11.4, 7, .8, 8.2)
-for i in range(3): tuyau('Cercle_barillet', [V3((BL.x+(5.2+i*1.3)*math.cos(t), -55.1, BL.z+(5.2+i*1.3)*math.sin(t))) for t in np.linspace(0, 6.283, 25)], .35, AP, lisse=False, n=4, bouts=False)
+for i in range(3): tuyau('Cercle_barillet', [V3((BL.x+(5.2+i*1.3)*math.cos(t), -55.1, BL.z+(5.2+i*1.3)*math.sin(t))) for t in np.linspace(0, 6.283, 19)], .35, AP, lisse=False, n=4, bouts=False)
 boite('Carre_cle', (BL.x, -57.5, BL.z), (2.6, 5, 2.6), AC, .3)
 pl('Cliquet', [(-58, 251), (-55, 253), (-49.5, 249), (-51, 247)], 1.4, -54.3, AC, (), .2); v((-56.6, -55.4, 251), 1.0, BZ)
 ressort((-57, -55, 244), (-55, -55, 251), 1.1, .25, 5, FN)

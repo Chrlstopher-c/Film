@@ -222,7 +222,7 @@ def lanterneau():
         L.boite(*sorted((s*(w-6), s*w)), y0, y1, zb-20, zb+38, 'zinc', '-z'); 
         for z in (zb+52, zb+78, zb+104): L.boite(-2, 2, 0, y1-y0, -14, 14, ('zinc', .8), '-y+y', T=Matrix.Translation((s*(w-4), y0, z))@Matrix.Rotation(s*.6, 4, 'Y'))
         for y in np.linspace(y0+4, y1-4, 11): L.boite(*sorted((s*(w-9), s*(w+2))), y-5, y+5, zb-20, zb+124, 'fer_noir', '-z+z')
-        f = bilin((s*(w+34), y0-30, zb+112), (s*(w+34), y1+30, zb+112), (0, y1+30, zb+196), (0, y0-30, zb+196)); chassis(L, f, V3((-s*84, 0, -184)).normalized(), 25, 2, casse=.07, tole=.13, ambre=.16, coul=.5); L.boite(*sorted((s*(w+28), s*(w+36))), y0-30, y1+30, zb+103, zb+113, 'zinc')
+        f = bilin((s*(w+34), y0-30, zb+112), (s*(w+34), y1+30, zb+112), (0, y1+30, zb+196), (0, y0-30, zb+196)); chassis(L, f, V3((-s*84, 0, -184)).normalized(), 24, 2, casse=.07, tole=.13, ambre=.16, coul=.5); L.boite(*sorted((s*(w+28), s*(w+36))), y0-30, y1+30, zb+103, zb+113, 'zinc')
         for y in np.linspace(y0, y1, 9): L.barreau((s*(w+30), y, zb+115), (0, y, zb+199), 4, 7, 'zinc', UZ, False)
         L.boite(*sorted((s*(w-14), s*(w+8))), y0, y1, zb-44, zb-14, 'fer_noir', '-y+y')
     for y in (y0, y1): L.prisme([(-w, zb-20), (w, zb-20), (w, zb+116), (0, zb+190), (-w, zb+116)], 4, 'tole', XZ(y+2), True); L.rev([(34, 0), (34, 4), (26, 5)], (0, y+(-1 if y == y0 else 1), zb+80), (0, -1 if y == y0 else 1, 0), 'fonte', 14)

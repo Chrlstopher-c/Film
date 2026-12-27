@@ -133,7 +133,7 @@ with pris(RO):
         prof = [(p.y, p.z) for p in (pol(3.3, a+.02), pol(3.95, a+.02), pol(4.5, a), pol(4.5, a-.2), pol(4.3, a-.34))]
         if i == 6:      # godet perdu : un capuchon de soupape ligaturé à sa place
             F_ = repere(pol(3.95, a-.14, -1.05), UX); tour('Capuchon', [(0,0), (.62,0), (.66,.2), (.56,.3), (.56,1.75), (.68,1.82), (.68,2.05), (.3,2.12), (.24,2.35), (0,2.38)], F_, 'fonte', 5)
-            anneau('Ligature', pol(3.95, a-.14, .35), UX, .66, .14, .14, 'fer_noir', 6)
+            anneau('Ligature', pol(3.95, a-.14, .35), UX, .66, .14, .14, 'fer_noir', 4)
             baton('Queue', pol(3.4, a-.14, 0), pol(3.6, a-.14, 0), .2, 'fer_noir', 6)
             continue
         cuve('Godet', prof, -1.16, 1.16, 'cuivre')
@@ -145,7 +145,7 @@ with pris(RO):
         fil('Jonc', [pol(4.3, a-.34, -1.18), pol(4.3, a-.34, 1.18)], .085, 'laiton' if i != 3 else 'fer_blanc', False)
         clou([pol(3.5, a-.04, s*1.17) for s in (1,-1)], [UX, -UX], .11, 'acier' if i % 3 else 'bronze')
         g = np.random.default_rng(i+5)
-        for j in range(2 if i % 2 else 1):      # tartre en écailles : sur la lèvre et le fond
+        for j in range(1):      # tartre en écailles : sur la lèvre et le fond
             f_ = .07 if j else .93; ecaille(pol(4.5, a).lerp(pol(4.5, a-.2), f_)+V3(((1 if j else -1)*1.1,0,0)), pol(1, a-.1)-pol(0, a-.1), g.uniform(.15,.3), 'pierre' if j else 'porcelaine', 100+i*3+j)
     for s, a in ((1,.9), (-1,3.8)): ecaille(pol(3.4, a, s*1.11), UX*s, .3, 'pierre', int(a*10))
 # pignon de 12 sur l'arbre de roue, roue de 60 sur l'arbre du barillet
@@ -158,12 +158,12 @@ with pris(BA):
 # tambour du barillet et poulie : libres sur l'arbre, ils tournent quand le ressort se détend
 TA = pivot('tambour', (3.0,RY,BZ), C, UX, UY)
 with pris(TA):
-    tour('Tambour', [(0,0), (.56,0), (.64,.08), (.64,.66), (.74,.7), (.74,.8), (0,.8)], repere((2.56,RY,BZ), UX), 'fer_noir', 9)
+    tour('Tambour', [(0,0), (.56,0), (.64,.08), (.64,.66), (.74,.7), (.74,.8), (0,.8)], repere((2.56,RY,BZ), UX), 'fer_noir', 8)
     tour('Gorge', [(.5,3.5), (.86,3.52), (.7,3.66), (.7,3.84), (.86,3.98), (.5,4.0)], repere((0,RY,BZ), UX), 'bronze', 10)
     for i in range(5):
         a = i*1.2566; fil('Rai', [(3.75,RY,BZ), (3.75,RY+.62*math.cos(a),BZ+.62*math.sin(a))], .11, 'bronze', False, 4)
 # lame spirale visible sur le carré, côté dehors
-sp = [(.2+.55*s, s*6.283*2.6) for s in np.linspace(0,1,13)]
+sp = [(.2+.55*s, s*6.283*2.6) for s in np.linspace(0,1,11)]
 with pris(C):
     fil('Spiral', [(4.06, RY+r*math.cos(a), BZ+r*math.sin(a)) for r, a in sp], .055, 'acier', False, 3)
     baton('Piton', (4.06,RY+.75*math.cos(sp[-1][1]),BZ+.75*math.sin(sp[-1][1])), (3.9,RY+1.55,BZ+.6), .08, 'acier', 4)
@@ -218,7 +218,7 @@ with pris(C):
 AN = pivot('ancre_ech', (-3.47,3.45,2.75), C, UX, UY)
 with pris(AN):
     plaque('Ancre_ech', [[(3.3,2.95), (3.6,2.95), (4.5,2.5), (4.55,2.0), (4.3,2.05), (4.2,2.35), (3.55,2.6), (3.2,2.0), (2.95,2.1), (3.1,2.75)]], .16, base3((-3.47,0,0), UY, UX), 'acier_poli', .025)
-    fil('Tige_mas', [(-3.47,3.4,2.9), (-3.47,3.15,4.2)], .08, 'acier', False, 4); tour('Masse', [(0,-.14), (.36,-.1), (.36,.1), (0,.14)], repere((-3.47,3.15,4.3), UX), 'bronze', 10)
+    fil('Tige_mas', [(-3.47,3.4,2.9), (-3.47,3.15,4.2)], .08, 'acier', False, 4); tour('Masse', [(0,-.14), (.36,-.1), (.36,.1), (0,.14)], repere((-3.47,3.15,4.3), UX), 'bronze', 8)
 with pris(C):
     baton('Axe_ancre', (-3.62,3.45,2.75), (-2.5,3.45,2.75), .14, 'acier', 6)
     pave('Patin_ancre', (-2.65,3.45,2.75), (.4,.55,.55), 'fer_noir')
@@ -248,14 +248,14 @@ EN = pivot('entonnoir', GI, CO)
 with pris(EN):
     Fe = Matrix.Translation((0,-5.55,0))
     tour('Entonnoir', [(.3,16.75), (.42,17.05), (2.15,18.55), (2.32,18.66), (.0+2.25,18.7)], Fe, 'laiton', 12)
-    tour('Levre_ent', [(2.2,18.62), (2.55,18.7), (2.55,18.98), (2.36,19.06), (2.12,18.9)], Fe, 'laiton', 12)
-    tour('Pavillon_int', [(2.16,18.92), (.85,17.8)], Fe, 'cuivre', 12)
-    tour('Pupille', [(.88,17.83), (.3,17.3), (0,17.25)], Fe, 'trou', 12)
-    anneau('Cercle_cardan', (0,-5.55,17.95), UZ, 1.5, .22, .22, 'bronze', 10)
+    tour('Levre_ent', [(2.2,18.62), (2.55,18.7), (2.55,18.98), (2.36,19.06), (2.12,18.9), (2.2,18.62)], Fe, 'laiton', 12)
+    tour('Pavillon_int', [(2.3,18.93), (.78,17.74)], Fe, 'cuivre', 12)
+    tour('Pupille', [(1.0,18.0), (.55,17.4), (0,17.25)], Fe, 'trou', 12)
+    anneau('Cercle_cardan', (0,-5.55,17.95), UZ, 1.5, .22, .22, 'bronze', 9)
     for s in (1,-1): baton('Tourillon_c', (s*1.3,-5.55,17.95), (s*1.85,-5.55,17.95), .17, 'acier', 6)
     # crépine contre les écailles de rouille
-    tour('Crepine', [(.5,17.45), (0,18.05)], Fe, 'bronze', 6)
-    clou([V3((1.9*math.cos(a), -5.55+1.9*math.sin(a), 18.66)) for a in (.5,3.6)], [V3((math.cos(a), math.sin(a), -.6)) for a in (.5,3.6)], .11, 'bronze')
+    tour('Crepine', [(.62,17.45), (0,18.1)], Fe, 'bronze', 6)
+    clou([V3((1.93*math.cos(a), -5.55+1.93*math.sin(a), 18.36)) for a in (.5,3.6)], [V3((math.cos(a), math.sin(a), -.6)) for a in (.5,3.6)], .11, 'bronze')
     ecaille((1.2,-6.4,18.04), (.55,-.45,-.7), .4, 'peinture_verte', 7, 'Vert_de_gris')
     bec = [(0,-5.55,16.85), (0,-5.2,16.4), (0,-3.9,16.75), (0,-2.4,17.25), (0,-1.55,17.0), (0,-1.45,16.7)]
     fil('Bec', bec, .2, 'cuivre', True, 6, None, 10); tour('Levre', [(.2,0), (.29,.04), (.29,.22), (.2,.26)], repere((0,-1.45,16.66), UZ), 'laiton', 6)
@@ -289,29 +289,29 @@ GT = pivot('goutte', (0,-1.45,16.45), C)
 with pris(GT): larme((0,-1.45,16.4), .3, 'Goutte')
 EA = pivot('eau', (0,-1.1,15.75), C)
 with pris(EA): tour('Eau', [(0,-.2), (.75,-.05), (.85,.1), (.5,.22), (0,.26)], Matrix.Translation((0,-1.1,15.8))@Matrix.Diagonal((1.15,.75,1,1)), 'verre', 6)
-def stalactite(x, y, z, L, r, mat='porcelaine'):
-    tour('Glacon', [(r,0), (0,-L)], Matrix.Translation((x,y,z)), mat, 4)
-GL = pivot('glacon', (0,.5,8.1), C)
+def stalactite(p, L, r, d=V3((0,0,-1)), mat='porcelaine'):
+    tour('Glacon', [(r,0), (0,L)], repere(p, d), mat, 4)
+GL = pivot('glacon', (0,RY,RZ), RO)
 with pris(GL):
-    g = np.random.default_rng(3)
+    g = np.random.default_rng(3); d = Matrix.Rotation(rad(-12), 3, 'X')@V3((0,0,-1))
     for i, n_ in ((3,3), (4,5), (5,3)):          # les trois godets pris au bas de la roue (roue calée à 12 degrés)
-        q = pol(4.46, i*.6283+1.95+.21-.1)
+        q = pol(4.47, i*.6283+1.95-.1)
         for j in range(n_):
             x = -1.0+2.0*(j+.5)/n_+g.uniform(-.12,.12); L = g.uniform(.6,1.3)*(1.6 if j == n_//2 else 1)
-            stalactite(x, q.y, q.z+.12, L, g.uniform(.17,.27))
+            stalactite(V3((x, q.y, q.z))-d*.12, L, g.uniform(.18,.27), d)
 GE = pivot('glacon_ent', (0,-7.8,18.7), EN)
 with pris(GE):
     for a, L in ((3.5,.9), (4.15,1.9), (4.6,1.1), (5.05,1.5), (5.85,.7)):
-        stalactite(2.42*math.cos(a), -5.55+2.42*math.sin(a), 18.8, L, .2)
+        stalactite(V3((2.42*math.cos(a), -5.55+2.42*math.sin(a), 18.8)), L, .2)
 RG = pivot('rond_glace', (0,.3,0), C)
 with pris(RG):
     g = np.random.default_rng(9)
     for i in range(17):         # plaques disjointes, dentelées, de tailles inégales
         a = i*6.283/17+g.uniform(-.12,.12); d = g.uniform(.86,1.04)
-        c = V3((5.2*d*math.cos(a), .3+6.4*d*math.sin(a), 0)); R = g.uniform(.45,1.15); k = 7
-        V = [tuple(c+V3((R*(1.0 if j % 2 else .5)*g.uniform(.7,1.2)*math.cos(a+j*6.283/k), R*(1.0 if j % 2 else .5)*g.uniform(.7,1.2)*math.sin(a+j*6.283/k), .02+.012*(i % 3)))) for j in range(k)]+[tuple(c+V3((0,0,g.uniform(.12,.3))))]
+        c = V3((4.7*d*math.cos(a), .3+5.9*d*math.sin(a), 0)); R = g.uniform(1.25,1.9); k = 7
+        V = [tuple(c+V3((R*(1.0 if j % 2 else .68)*g.uniform(.7,1.2)*math.cos(a+j*6.283/k), R*(1.0 if j % 2 else .68)*g.uniform(.7,1.2)*math.sin(a+j*6.283/k), .1+.03*(i % 3)))) for j in range(k)]+[tuple(c+V3((0,0,g.uniform(.35,.65))))]
         maillage('Glace_sol', V, [(j, (j+1) % k, k) for j in range(k)], 'zinc' if i % 4 == 1 else 'porcelaine', lisse=20.)
-        if i % 2: tour('Aiguille_givre', [(.16,0), (0,g.uniform(.4,1.0))], Matrix.Translation(c+V3((0,0,.05))), 'porcelaine', 4)
+        if i % 2: tour('Aiguille_givre', [(.16,0), (0,g.uniform(.6,1.3))], Matrix.Translation(c+V3((0,0,.12))), 'porcelaine', 4)
 
 # ================ ancres et émetteurs
 ancre('regard', (0,-5.55,19.0), (0,-.4,.9), parent=EN)
@@ -344,7 +344,7 @@ def repos(t):
     if u < .68: echelle(GT, min(1, g*2.2) if g < .7 else 1, (0,0,-.55*max(0, (g-.6)/.4)**2))
     else: cacher(GT)
     choc = math.exp(-max(0, u-.84)*22)*(u > .84)
-    placer(C, rx=.7*choc*math.sin(u*90)); tourner(TA); tourner(ES); tourner(AN); tourner(GA); tourner(FO, z=3*onde(t))
+    placer(C, rx=.22*choc*math.sin(u*90)); tourner(TA); tourner(ES); tourner(AN); tourner(GA); tourner(FO, z=3*onde(t))
     aplomb(1.6*onde(t,1)+.4*choc, 2.2*onde(t,2)*(1-.3*onde(t,1)))
     tourner(PL, x=3*onde(t,6), y=2*onde(t,5)); tourner(MA, y=.8*onde(t,2)); fanion(6*onde(t,3), 9*onde(t,3,-.18))
     cacher(GL, GE, RG)
@@ -353,7 +353,7 @@ def marche(t):
     pas = t*10; a = (math.floor(pas)+lisse01(0, 1, min(1, (pas % 1)/.6)))/10      # avance réglée, à petits coups
     rochet(0); tourner(TA, z=(144*a) % 72 if a > .999 else 144*a); tourner(ES, z=360*a); tourner(GA, z=(432*a) % 72 if a > .999 else 432*a); tourner(AN, z=11*onde(t,5))
     cacher(EA, GT, GL, GE, RG)
-    placer(C, dz=.04*abs(onde(t,5)), rx=1.1*onde(t,2)+.5*onde(t,5), ry=1.2*onde(t,1))
+    placer(C, dz=.012*abs(onde(t,5)), rx=.18*onde(t,2)+.1*onde(t,5), ry=.25*onde(t,1))
     tourner(FO, z=13*onde(t,1)); aplomb(-4+3*onde(t,2,.2), 6*onde(t,1,.25)); tourner(PL, x=13*onde(t,2), y=10*onde(t,1))
     tourner(MA, x=2.5*onde(t,5), y=2*onde(t,3)); fanion(17*onde(t,6), 28*onde(t,6,-.2))
 def travail(t):
@@ -368,7 +368,7 @@ def froid(t):
     c = float(lisse01(.55,.6,t)*(1-lisse01(.62,.75,t))); tr = c*onde(t,24)
     rochet(12+1.6*tr); tourner(CL, z=-3); tourner(TA, z=2*tr); tourner(ES, z=3*tr); tourner(AN, z=5*tr); tourner(GA); tourner(FO, z=-7)
     cacher(EA, GT); tourner(GL); tourner(GE); tourner(RG)
-    placer(C, dz=-.02, rx=1.8+.6*tr); aplomb(7+.5*onde(t), -5); tourner(PL, x=-7, y=5+1.0*tr)
+    placer(C, rx=.2+.25*tr); aplomb(7+.5*onde(t), -5); tourner(PL, x=-7, y=5+1.0*tr)
     tourner(MA, x=-4, y=-3+.6*tr); tourner(FA, x=-22+2*tr, z=4*tr); tourner(FA2, x=-14, z=5*tr)
 cycle('repos', 8., repos); cycle('marche', 2., marche, avance=2*math.pi*1.15*.01); cycle('travail', 3., travail); cycle('froid', 6., froid)
 exporter(dict(titre='Goutteuse', resume="Buveuse de condensat : sa roue à dix godets remonte un barillet sous les fuites que personne n'a déclarées.", espece='ECL-SAUV-06', metier='boire le condensat, signaler la fuite', fiche='docs/ecologie/machines-sauvages.md'), taille=(0, 16, 19), tolerer=('Goutte', 'Eau', 'Texte', 'Glace_sol', 'Aiguille_givre'), ao_dist=4)
