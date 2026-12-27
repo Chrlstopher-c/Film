@@ -5,6 +5,7 @@ Parti de forme
   Asymétrie : pignon et moteur à l'arrière droit, multiplicateur à l'arrière gauche, barillet d'un seul côté, train de laiton de l'autre, flexible à droite seul.
   Énergie : Veine 10 bar -> détendeur -> cylindre vapeur 253 mm -> piston d'huile 80 mm -> joint tournant -> vérins et moteur d'azimut ; retour des condensats, purge.
   Geste : elle frappe la langue de sa platine, attend trois secondes, frappe encore.
+  Travail : elle décroche la bride ratée de sa broche, la présente à la cisaille, la raccroche (prise et dépose à l'écran).
 Entretien : graisseurs aux axes, clé carrée de 9 mm au barillet, clés de rechange au flanc de la platine. Origine à la platine (z = 0 au plafond)."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../atelier'))
 from base import *; from meca import *; from anim import *; from export import exporter
